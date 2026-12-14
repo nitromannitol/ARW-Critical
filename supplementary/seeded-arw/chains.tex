@@ -1,181 +1,497 @@
-\documentclass[11pt]{article}
+\documentclass[11pt]{amsart}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
-\usepackage[bookmarksnumbered,hidelinks]{hyperref}
+\usepackage{nicefrac}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[square]{natbib}
+\usepackage[colorlinks=true,linkcolor=PineGreen,citecolor=RoyalBlue,urlcolor=BrickRed,bookmarksnumbered]{hyperref}
+
+\theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
-\numberwithin{equation}{section}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\N}{\mathbb N}
-\newcommand{\E}{\mathbb E}
-\renewcommand{\P}{\mathbb P}
-\newcommand{\R}{\mathbb R}
-\newcommand{\id}{\mathrm{Id}}
-\newcommand{\st}{\preceq_{\rm st}}
-\newcommand{\ind}{\mathbf1}
-\newcommand{\Var}{\operatorname{Var}}
-\newcommand{\Cov}{\operatorname{Cov}}
-\newcommand{\tv}{\mathrm{TV}}
-\newcommand{\eps}{\varepsilon}
-\newcommand{\dist}{\operatorname{dist}}
-\newcommand{\norm}[1]{\left\Vert #1\right\Vert}
-\newcommand{\abs}[1]{\left| #1\right|}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\raggedbottom
 
-\newcommand{\cB}{\mathcal B}
-\newcommand{\cM}{\mathcal M}
-\newcommand{\cU}{\mathcal U}
-\title{Chains and junctions in the jump graph of seeded activated random walk}
-\author{Research manuscript for WP3}
-\date{14 December 2026}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\nf}{\nicefrac}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\distg}{\operatorname{dist}_{\mathrm{tree}}}
+\newcommand{\rhostar}{\rho_\star}
+\newcommand{\rh}{r_h}
+\newcommand{\rsecond}{r_2}
+\newcommand{\Gam}{\Gamma}
+\newcommand{\Tcal}{\mathcal{T}}
+\newcommand{\Jcal}{\mathcal{J}}
+\newcommand{\Zed}{\mathcal{Z}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\Ka}{\mathcal{K}}
+\newcommand{\bfw}{B_{\mathrm{far}}}
+\newcommand{\far}{B_{\mathrm{far}}}
+\newcommand{\hz}{\mathfrak{h}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cU}{\mathcal{U}}
+
+
+\title[Chains and branch vertices in the jump multigraph]{Chains and branch vertices in the jump multigraph of seeded activated random walk}
+\date{}
+
 \begin{document}
-\maketitle
+
 \begin{abstract}
-We prove exponential bounds for long stretches of degree two and for blocks with few edges beyond a tree throughout the proposed high-dimensional critical window, without a block moment assumption. Even after allowing all side branches, a single opportunity for an immediate return lowers the weight per continuing site below one. We also prove an estimate for paths of bridges under the block moment hypothesis. Every prescribed invariant event on a bounded piece appears with at least a constant fraction of its unrestricted frequency on such paths up to an exponential error. The latter comparison uses the effect of a marked piece on the bridge expansion.
+For high-dimensional seeded activated random walk on an odd torus with independent killing per jump, we prove two exponential structural estimates on the multigraph of surviving jumps. First, without a susceptibility cutoff or component moment hypothesis, we prove exponential decay bounds for long directed chains of degree-$(1, 1)$ non-entry vertices inside $2$-edge-connected components and for large seed components whose cycle rank is at most $c n / (D \log D)$, where $D = 2d$. Second, under the susceptibility window $\chi \leq N^{\nf{1}{10}}$ and a uniform seventh-moment hypothesis $\E_r |B_0|^7 \leq A$, we prove that every signed-permutation invariant bounded-support event on cut factors appears along depth-$m$ bridge paths with at least a constant fraction of its unrestricted frequency up to an exponential error.
 \end{abstract}
 
-\section{Statements}
+\maketitle
 
-Take iid Bernoulli$(r)$ sleepers at all sites on the odd torus of side $N\ge5$ and add one active at zero. Activate the sleeper there if any. Jump to a uniform neighbor with independent loss probability $\kappa=1/N$, and use sleep rate $\lambda>0$ and jump rate one. Put $D=2d$, $s=\lambda/(1+\lambda)$ and $u=1-s$. Assume
-\[
- s/2\le r\le r_+=s+su/D+[su(2+u-2su)+s^2u^2/4]/D^2 .
-\]
-In the undirected multigraph on the visited set $W$ keep each retained jump separately. Keep track of its direction as a mark. Write $R=|W|$ and $\chi=\E R$. A block is a component after deleting all bridges. Let $\cB$ be the root block, $B=|\cB|$, $e$ its number of internal edges and $t=e-B+1$. Call a vertex in a block \emph{ordinary} if it has exactly one incoming and exactly one outgoing edge internal to that block, and is not the entry point of that block. The entry point is the seed for the root block and otherwise the endpoint of the incoming bridge. Measure the length of a directed string of distinct ordinary vertices by the number of vertices in it. Use $H$ for the maximum such length anywhere in the final graph, zero if there are none.
+\section{Introduction}\label{s:intro}
 
-\begin{theorem}\label{few}
-For all sufficiently large $D$ depending on $\lambda$ there are $c,C>0$ depending only on $\lambda$ such that
+Consider nearest-neighbor \textbf{activated random walk} (ARW) with jump rate~$1$ and fixed sleep rate $\lambda > 0$ on the odd discrete torus $\T = (\Z / N\Z)^d$ ($N \geq 5$): start with independent $\mathrm{Bernoulli}(r)$ sleepers at every site of~$\T$, add one extra active particle at the origin~$0$ (activating a sleeper at~$0$ if present), and kill each emitted jump independently with probability $\kappa = 1 / N$, sending surviving jumps to uniform nearest neighbors (see~\citet{RS}, \citet{Rolla}, \citet{LS}, and~\citet*{JKM}). Set $D = 2d$ and $\tau = D^{-1}$, with sleep probability $s = \lambda / (1 + \lambda)$ and jump probability $u = 1 - s$, and assume
+\begin{equation}\label{chn:eq:range}
+\frac{s}{2} \leq r \leq r_+ = s + s u \tau + \bigl(s u (2 + u - 2 s u) + \tfrac{1}{4} s^2 u^2\bigr) \tau^2\, .
+\end{equation}
+Write $W \subseteq \T$ for the visited set, $R = |W|$, and $\chi = \E_r R$. Form the undirected multigraph $G(W)$ on~$W$ with one edge per surviving jump (keeping multiplicities and recording jump orientations). Deleting all bridges partitions $W$ into its $2$-edge-connected components; let $B_0$ be the $2$-edge-connected component of~$0$, let $e$ count its internal edges, and let $t = e - |B_0| + 1$ be its cycle rank. Call a vertex in a $2$-edge-connected component a \emph{degree-$(1, 1)$ non-entry vertex} if it has exactly one incoming and one outgoing internal edge in that component and is not its entry vertex ($0$ for~$B_0$, or the far endpoint of the unique incoming bridge for every other component). Measure the length of a directed chain of distinct degree-$(1, 1)$ non-entry vertices by its vertex count, and let $H$ be the maximum such chain length anywhere in~$G(W)$ ($H = 0$ if none exists).
+
+\begin{theorem}\label{chn:th:few}
+Fix a sleep rate $\lambda > 0$. For all sufficiently large~$d$ depending only on~$\lambda$, there exist constants $c, C > 0$ depending only on~$\lambda$ such that throughout~\eqref{chn:eq:range},
 \begin{align}
- \P(B=n,\ t\le c n/(D\log D))&\le C e^{-c n/D},\qquad n\ge2,\label{ex}\\
- \P(H\ge m,\ R\le h)&\le h e^{-c m/D},\qquad h,m\ge1 .\label{str}
+\P_r\biggl(|B_0| = n,\, t \leq \frac{c n}{D \log D}\biggr) &\leq C e^{-c n / D} \qquad (n \geq 2)\, , \label{chn:eq:ex}\\
+\P_r(H \geq m,\, R \leq h) &\leq h e^{-c m / D} \qquad (h, m \geq 1)\, . \label{chn:eq:str}
 \end{align}
-These estimates do not require a bound on $\chi$ or any moment of $B$.
+These bounds require neither a susceptibility cutoff nor a moment hypothesis on~$|B_0|$.
 \end{theorem}
 
-In particular, for $n$ large, the estimate on excess edges here and Corollary 1.2 of \cite{dilute} constrain the range of $t$ that must still be considered. That corollary bounds the probability of $t$ above any fixed positive fraction of $B$ with sufficiently high dimension. We leave a gap between the thresholds.
-
-The next estimate uses the hypothesis
-\begin{equation}\label{mom}
- \chi\le N^{1/10},\qquad \E B^7\le A .
+Our second theorem is conditional on the finite-susceptibility and seventh-moment hypothesis
+\begin{equation}\label{chn:eq:mom}
+\chi \leq N^{\nf{1}{10}}\, , \qquad \E_r |B_0|^7 \leq A\, .
 \end{equation}
-Use a \emph{piece} as in Section 2 of \cite{lace}. In the ordinary test mark an outgoing bridge from $\cB$ to a leaf that finds an initial vacancy and causes immediate sleep. Sum over all possible marks. Remove from the support the marked leaf $y$ and its data, keeping the jump to $y$ and its position. Divide this measure by $a=(1-r)s$. Call the resulting finite measure $\cM$. Positions are relative to the entry point. Concatenate pieces, starting a new one at the distinguished $y$ of its predecessor, requiring their translated supports to be disjoint. The final distinguished $y$ of a list need not be outside all earlier pieces.
+Recall from Section~\ref{lac:sub:chain} the nonterminal cut-factor measure~$\cM$ obtained by marking an outgoing bridge of~$B_0$, forcing its far endpoint~$y$ to be an immediate-sleep leaf, erasing~$y$ and its data from the support, and dividing by $a = (1 - r) s$. Fix $b < \infty$ and a signed-permutation invariant event~$E$ on cut factors requiring support size at most~$b$, and set $w = \cM(E)$. For each visited vertex $v \in W$, cutting successively at the bridges along the unique component path from~$B_0$ to the component of~$v$ (whose length is $\operatorname{depth}(v)$) produces $\operatorname{depth}(v)$ nonterminal cut factors (omitting the terminal component and its descendants); let $K_E(v)$ count how many of these factors satisfy~$E$, and write $K_E$ for the analogous count on a pairwise disjoint concatenated list of $m$ nonterminal factors.
 
-Fix $b<\infty$ and an event $E$ on the piece, invariant under signed coordinate permutations, and requiring its support to have at most $b$ sites. It may prescribe the data or graph there, the marked jump and its location. Write $w=\cM(E)$. In a list let $K_E$ count the pieces satisfying $E$. In an ordinary experiment for a site $v$ in $W$, use the path of bridges from the seed block to the block containing $v$, of length called its depth. Make pieces by cutting successively at the bridges along this path. They include all side subtrees, with the marked leaf deleted as above. Write $K_E(v)$ for the resulting count, omitting the terminal block and its descendants.
-
-\begin{theorem}\label{freq}
-Under \eqref{mom}, with $D$ sufficiently large depending on $A,b,\lambda$,
-\begin{equation}\label{freqest}
- \E\#\{v\in W:\ \text{depth}(v)=m,\ K_E(v)\le cwm\}
- \le C e^{-cwm},\qquad m\ge1.
+\begin{theorem}\label{chn:th:freq}
+Fix a sleep rate $\lambda > 0$, a moment bound $A < \infty$, and a support bound $b < \infty$. Under~\eqref{chn:eq:range} and~\eqref{chn:eq:mom}, for all sufficiently large~$d$ depending on $\lambda, A, b$, there exist constants $c, C > 0$ depending only on $\lambda, A, b$ (uniformly in~$E$ and~$w = \cM(E)$) such that for every integer $m \geq 1$,
+\begin{equation}\label{chn:eq:freqest}
+\E_r \#\bigl\{v \in W : \operatorname{depth}(v) = m,\, K_E(v) \leq c w m\bigr\} \leq C e^{-c w m}\, .
 \end{equation}
-This also bounds the product mass of disjoint lists of $m$ pieces satisfying $K_E\le cwm$, with a change in $C$. Constants depend only on $A,b,\lambda$, uniformly in the event and its mass.
+The same exponential bound (with a modified constant~$C$) holds for the product mass of pairwise disjoint lists of $m$ nonterminal cut factors satisfying $K_E \leq c w m$.
 \end{theorem}
-Thus at $w>0$ one can sum over all lengths at least $l$ at cost $Cw^{-1}e^{-cwl}$. Events of polynomially small probability are allowed. The paths in Theorem~\ref{freq} are paths in the tree of blocks. The result does not assert that blocks on a route inside a single block have these frequencies.
 
-\section{The cost of ordinary sites}
+Theorem~\ref{chn:th:freq} controls paths of bridges in the contracted tree of $2$-edge-connected components; it does not assert analogous frequency bounds along paths inside a single $2$-edge-connected component, and Theorem~\ref{chn:th:few} leaves open the regime between cycle rank $c n / (D \log D)$ and linear cycle rank.
 
-Use the abelian single-arrival formulation. An arrival at a bit $a'$ leaves a fresh Bernoulli$(s)$ bit $b'$ and sends $1+a'-b'$ jumps. We can prepare independent bit sequences indexed by arrivals at each site and independent lists of jumps. At positive input count $m$ the total output $m+a_{\rm initial}-b_m$ is nondecreasing in $m$. These rules give the usual law by processing one arrival at a time, and the first-excess argument permits delaying any delivery. In particular the site data can be read at first discovery without inspecting any data at an unvisited destination.
+\subsection{Proof strategy and organization}\label{ss:strategy}
 
-At just one arrival the probabilities of one and two jumps are
-\[
- q_1=(1-r)u+rs,\qquad q_2=ru .
-\]
-Consider an ordinary site $v$. Every vertex is reachable from the seed by directed edges, so every bridge points away from the seed in the tree of blocks. Thus $v$ has just one input, and at most one extra jump besides its continuing jump. Suppose the extra jump goes to a site outside the block. It must be the sole entrance into a disjoint side subtree. In particular its target cannot send a jump back to $v$, including among its first outputs. A necessary condition in an independent test at the new site has probability at most $1-\beta$, where
-\[
- \beta=(1-\kappa)\left[q_1\frac{1-\kappa}{D}
-       +q_2\left(\frac{2(1-\kappa)}{D}
-                   -\frac{(1-\kappa)^2}{D^2}\right)\right].
-\]
-The first factor pays for retaining the extra jump. Its loss simply imposes no test. Consider a prescribed list of distinct ordinary sites and prescribed continuing destinations in their block. Conditional on the jumps from the sites, restrict all the retained extra jumps to targets outside the block and distinct from one another. For directions fulfilling these restrictions the first-output tests use distinct unused data. Thus, when summing the choices for the extra jumps, we can bound by the product of the corresponding costs and then drop the target restrictions. In this estimate the designated vertices and directions are prescribed before testing the data. It does not claim independence conditional on being ordinary.
+Section~\ref{s:basics} recalls the abelian stack representation and weak stabilization comparison (\citet{ST18}, \citet[Section~7.2]{Rolla}). Sections~\ref{brc:sec:cut}--\ref{inl:sec:levels} establish bridge cutting on~$\T$, the bridge lace expansion yielding $\|T - \delta_0\|_{\nf{48}{47}} \leq C D^{-\nf{1}{48}}$ from~\eqref{chn:eq:mom} (Theorem~\ref{lac:th:spatial}), and uniform expected bridge-level masses $\E_r L_h \leq C$ (Proposition~\ref{inl:pr:levels}). Section~\ref{chn:sec:few} proves Theorem~\ref{chn:th:few} directly from the abelian single-arrival law by observing that an immediate-return test on each side bridge lowers the continuing-site factor strictly below~$1$ by~$c_1 / D$, and combining this with discovery-tree contour enumeration inside~$B_0$. Section~\ref{chn:sec:freq} proves Theorem~\ref{chn:th:freq} by tilting the cut-factor measure to $\cM_* = e^{-\ind_E} \cM$, bounding the relative lace-coefficient perturbation by $C w / D$ via telescoping at a marked factor (Lemma~\ref{chn:lem:gap}), and invoking submultiplicativity and uniform boundedness of~$u_{*, j}$:
+\begin{align*}
+ &\text{Lemma~\ref{sb:lem:abelian}} \longrightarrow \text{side-bridge return factor~\eqref{chn:eq:factor}} \longrightarrow \text{Theorem~\ref{chn:th:few}}\,,\\
+ &\text{Theorem~\ref{lac:th:spatial} \& Proposition~\ref{inl:pr:levels}} \longrightarrow \text{Lemma~\ref{chn:lem:gap}} \longrightarrow \text{Theorem~\ref{chn:th:freq}}\,.
+\end{align*}
 
-Consequently the cost per ordinary site with specified continuing destination is at most $\gamma/D$, where
-\begin{equation}\label{factor}
- \gamma=(1-\kappa)\big[q_1+2q_2(1-\beta)\big]\le 1-c_1/D .
+\section{Stack representation and weak stabilization}\label{s:basics}
+
+We recall the stack representation and weak stabilization comparison for nearest-neighbor activated random walk (ARW) on~$\Z^d$ (or a finite torus) with jump rate~$1$ and sleep rate~$\lambda>0$; see~\citet*[Section~2]{RS}, \citet*[Section~2]{ST18}, and~\citet*[Sections~2 and~7.2]{Rolla}. Set~$D\coloneqq 2d$, let~$s\coloneqq\lambda/(1+\lambda)$, and write~$u\coloneqq 1-s$.
+
+At each site~$x$, store a stable occupation bit~$a\in\{0,1\}$ (initially the indicator of a sleeper at~$x$). Processing a single active arrival at~$x$ when its stored bit is~$a$ leaves a fresh~$\mathrm{Bernoulli}(s)$ bit~$b$ at~$x$ and emits~$1+a-b\in\{0,1,2\}$ pending jumps, whose destinations are independent uniform nearest neighbors of~$x$. Equivalently, assign to each site~$x$ an independent sequence~$(b_{x,k})_{k\geq 0}$ of i.i.d.\ $\mathrm{Bernoulli}(s)$ indicators recording whether a sleep instruction occurs in the~$k$-th inter-jump gap (including the initial gap~$k=0$), together with an independent sequence~$(e_{x,k})_{k\geq 1}$ of i.i.d.\ uniform nearest-neighbor jump destinations. Starting from initial bit~$a_x\in\{0,1\}$, after~$\ell\geq 1$ cumulative arrivals at~$x$ (not counting an initial sleeper as an arrival), the cumulative number of jumps emitted from~$x$ to achieve local stability is
+\begin{equation}\label{sb:eq:gap}
+ f_x(\ell)\coloneqq \ell+a_x-b_{x,\ell+a_x-1}\,,
 \end{equation}
-The factor two allows either jump slot to be the continuation. To verify the gap, $\beta=(1-\kappa)^2(1+r-s)/D+O(D^{-2})$. The expression inside brackets in \eqref{factor} is increasing in $r$ for large $D$, having derivative $1+O(D^{-1})$. At $r=r_+$ it is
-\[
- 1+su[1-2(1-\kappa)^2]/D+O_\lambda(D^{-2}),
-\]
-which suffices since $\kappa\le1/5$.
+while~$f_x(0)\coloneqq 0$. Indeed, each jump emitted from~$x$ advances the jump index by~$1$, and stability holds when either~$0$ particles remain or~$1$ particle remains and the sleep indicator at index~$\ell+a_x-1$ equals~$1$; earlier sleep indicators may have been ignored while at least two particles occupied~$x$, or followed by reactivation upon a subsequent arrival.
 
+In \textbf{weak stabilization} at a designated set of sites~$A$ (introduced by~\citet{ST18} and presented in~\citet*[Section~7.2]{Rolla}), once a site~$x\in A$ receives an arrival, one active particle is held at~$x$ without being allowed to jump or sleep, while every additional particle present at~$x$ jumps immediately. In terms of~\eqref{sb:eq:gap}, holding a site~$x\in A$ under weak stabilization replaces~$b_{x,k}$ by~$1$ for every~$k\geq 0$, yielding cumulative departure count~$f_x^{\mathrm{w}}(\ell)=\ell+a_x-1$ for~$\ell\geq 1$ (and~$0$ for~$\ell=0$). We may also retain each emitted jump independently with probability~$p\in(0,1]$ and kill it with probability~$1-p$ (still counting killed jumps as departures); conditional on retention, the step destination is uniform among the~$D$ neighbors.
 
-\begin{proof}[Proof of Theorem~\ref{few}]
-For \eqref{str}, take as candidate first vertex of a string the $j$th discovery, $1\le j\le h$, with discoveries ordered by any fixed online queue and the seed counted first. At that instant its site data are still fresh. All subsequent ordinary vertices in the string must be new at this instant, since their unique incoming edges are from the preceding vertices. The same applies to the heads of any side bridges in the string. Enumerate the possible string and its final continuing destination, allowing at most $D^m$ choices given the first vertex. For admissible choices all $m$ site tests and their necessary side tests are on fresh sites. Even if the last destination is already discovered, no data there are needed. Apply \eqref{factor} to get $\gamma^m$ as a conditional upper bound for this starting discovery. Sum over $j$.
+\begin{lemma}\label{sb:lem:abelian}
+For every initial configuration of finite active mass, every set~$A$ held under weak stabilization, and every retention probability~$p\in(0,1]$:
+\begin{enumerate}
+\item[(i)] The maps~$\ell\mapsto f_x(\ell)$ and~$\ell\mapsto f_x^{\mathrm{w}}(\ell)$ are nondecreasing on~$\N_0$, with~$f_x^{\mathrm{w}}(\ell)\leq f_x(\ell)$ for every~$\ell\geq 0$.
+\item[(ii)] Every legal partial execution (including one that postpones or discards pending deliveries, kills jumps on exit from a finite box, or holds sites in~$A$ under weak stabilization) has sitewise departure counts at most those of full stabilization on the same instruction stacks; consequently, final departure counts and the visited set are independent of the order in which active particles are processed, and are nondecreasing in the initial particle counts, initial sleeper bits, retention indicators, and killing domain.
+\item[(iii)] Releasing the held particle at a visited site~$x\in A$ after weak stabilization and continuing to stabilize produces the same final departure counts, visited set, and terminal bits as stabilizing without holding~$x$; moreover, the sleep indicator tested at the moment of release is fresh and independent of the entire weak-stabilization history.
+\end{enumerate}
+\end{lemma}
 
-For \eqref{ex} use the rooted discovery tree within $\cB$. Every site other than the seed there is discovered by a jump from this same block, as there is no incoming bridge. Order siblings by their discovery jumps in the list at their parent, using a queue in which instructions from each site are taken in order. There are $t$ other directed internal edges. At a vertex $v$ write $l_v$ for its number of children, $j_v$ for the number of other internal edges going out and $k_v$ for the number of other internal edges coming in. Both $\sum j_v$ and $\sum k_v$ are $t$. At a vertex with $j_v=k_v=0$ other than the seed we have $l_v\ge1$, since a nonsingleton block has minimum internal degree two. More generally at most $2t$ vertices are leaves of the discovery tree, because every leaf is incident to a nontree edge. There are at most $2t-1$ branching vertices by counting tree edges. For $n\ge2$ we have $t\ge1$ and at least $n-7t$ vertices other than the seed with $(l_v,j_v,k_v)=(1,0,0)$. Each of these is ordinary.
-
-The number of trees and counts up to plane order, for given $1\le t\le n/20$, is at most
-\[
- \exp\{C t\log(en/t)\},
-\]
-where in this expression $e$ denotes the base of the natural logarithm. Indeed the depth-first list of child counts determines the plane tree. Mark the at most $4t$ positions not equal to one, then specify their nonnegative entries with total at most $4t$. The number of possible lists is at most $(\sum_{j\le4t}\binom n j)2^{8t}$. Each of the two other count vectors has at most $\binom{n+t-1}{t}$ choices.
-
-Embed such a tree with distinct sites using at most $D^{n-1}$ choices. At each exceptional vertex, meaning one of the at most $7t$ not in the preceding ordinary list, the total number of arrivals is $1+k_v$, including the initial input at the seed. Thus the number of jump slots used there is at most $2+k_v$. Specify which slots are the discovery edges, in order, at cost at most $2^{2+k_v}$ choices. Requiring their destinations and retention costs at most $D^{-l_v}$ in probability. Impose no other tests at the exceptional vertices. On the ordinary list use \eqref{factor}. The necessary side tests there use sites outside the embedded tree, so they still give the same product upper bound. This argument requires no specification of the other internal edges' endpoints, nor any extra factor for possible legal orders. The $D^{n-1}$ choices cancel against the probability of the tree directions. Summing gives
-\begin{equation}\label{tree}
- \P(B=n,\ e=n-1+t)
- \le \exp\{C t\log(\exp(1)n/t)\}(1-c_1/D)^{n-7t}.
-\end{equation}
-For $t\le c_2 n/(D\log D)$, with $c_2$ sufficiently small and $D$ sufficiently large, the right side is at most $\exp(-c_1 n/(2D))$. The number of terms is at most $n/D$. This proves \eqref{ex}.
+\begin{proof}
+Part~(i) is immediate from~\eqref{sb:eq:gap} because~$b_{x,k}\in\{0,1\}$ and~$(\ell+1)-b_{x,\ell+a_x}\geq\ell+1-1\geq\ell-b_{x,\ell+a_x-1}$. For~(ii), compare a legal partial execution against a complete stabilization on the same stacks~$(b_{x,k},e_{x,k})$: at the first step where the partial execution would exceed the complete departure count at some site~$x$, all earlier departures at every site are at most those of the complete execution, so the cumulative arrivals~$\ell$ at~$x$ are at most the complete arrival count, contradicting monotonicity of~$f_x$ and~$f_x^{\mathrm{w}}\leq f_x$. Applying this symmetrically to two complete executions proves order independence, and comparing larger initial configurations, retention indicators, or domains yields monotonicity. For~(iii), during weak stabilization at~$x\in A$, every jump emitted from~$x$ is compulsory (occurring with at least two particles present), so no sleep indicator at~$x$ is inspected; releasing the held particle and continuing is a complete legal execution, so order independence identifies its outcome with ordinary stabilization and leaves the sleep indicator at the current jump index unread prior to release.
 \end{proof}
 
-In particular under \eqref{mom}, Theorem 1.1 of \cite{lace} and the range bound in the proof of Theorem 1.1 of \cite{mergers} give $\P(R>h)\le C h^{-1/2}$. Taking $h=\lceil\exp(c m/(2D))\rceil$ in \eqref{str} yields $\E\exp(c' H/D)\le C'$.
+\section{The killed torus process and cutting at bridges}\label{brc:sec:cut}
 
+Fix a sleep rate $\lambda > 0$, set $D = 2d$ and $\tau = D^{-1}$, and write $s = \lambda / (1 + \lambda)$ and $u = 1 - s$. For an integer $N \geq 3$, let $\T = (\Z / N\Z)^d$ be the $d$-dimensional discrete torus of side~$N$, with nearest-neighbor uniform jump kernel~$P$ and graph distance~$|x|$ from the origin~$0$. In the \emph{killed torus process} at sleeper density $r \in [0, 1)$, we place independent $\mathrm{Bernoulli}(r)$ sleepers at every site of~$\T$ (including~$0$) together with one extra active particle at~$0$, and each jump is killed independently with probability~$1/N$ instead of landing on a neighbor. By the gap representation~\eqref{sb:eq:gap} and Lemma~\ref{sb:lem:abelian}, the finite initial particle count and positive killing probability imply almost sure termination in finitely many jumps, and the terminal counts of visits, departures, and surviving jumps do not depend on the order of topplings.
 
-\section{Marking the expansion}
-
-We give details of the dependence on $w$ in Theorem~\ref{freq}. Write $U_j$ for the displacement measure of disjoint lists of $j$ nonterminal pieces, $U_0=\delta_0$. Write $u_j$ for its mass. By the artificial leaf comparison of Section 2 of \cite{lace}, for $T(x)=\P(x\in W)$ and $M(y)$ the distinguished displacement measure of $\cM$,
-\begin{equation}\label{u}
- U:=\sum_{j\ge0}U_j\le\delta_0+a^{-1}T*M,\qquad
- u_j\le C .
+Denote the visited set by $W \subseteq \T$, its cardinality by $R = |W|$, and write
+\begin{equation}\label{brc:eq:Tdef}
+I_x = \ind_{\{x \in W\}}\, , \qquad T(x) = \P_r(x \in W)\, , \qquad \chi = \E_r R = \sum_{x \in \T} T(x)\, .
 \end{equation}
-Indeed before the last piece place an artificial leaf at its starting position, then ignore restrictions on the last piece. For $j\ge1$ the leaf is at depth $j-1$, whose expected size is bounded by Theorem 1.1 of \cite{intrinsic}. Also $\sum M\le a^{-1}\E(1+B)\le C$ by conservation. We use
-\begin{equation}\label{smallT}
- \norm{T-\delta_0}_{48/47}\le C D^{-1/48}
-\end{equation}
-from Theorem 1.1 of \cite{lace}. As in \cite{intrinsic}, \eqref{mom} persists down to density $s/2$ by monotonicity in common sleep-gap stacks, so the estimate applies at the density under consideration.
+All spatial $\ell^q$ norms on~$\T$ use counting measure, convolution is denoted by $f * g$, convolution powers by $f^{*k}$ (with $f^{*0} = \delta_0$, the unit mass at~$0$), and inner products by $\langle f, g \rangle = \sum_{x \in \T} f(x) g(x)$. Form the undirected multigraph $G(W)$ on~$W$ with one edge between $x$ and~$y$ for each nonkilled jump from $x$ to~$y$, retaining multiplicities. An edge of $G(W)$ is a \emph{bridge} if deleting it disconnects $G(W)$. Deleting all bridges partitions $W$ into its $2$-edge-connected components; let $B_0 \subseteq W$ be the $2$-edge-connected component containing~$0$ (possibly $\{0\}$).
 
-Replace $\cM$ by $\cM_*=\exp(-\ind_E)\cM$ and use $u_{*,j}$ for the new masses. For either piece measure expand the indicators of pairwise disjointness in graphs on the ordered list, with each required intersection contributing a minus sign. Take the total signed masses $m_j$ and $m_{*,j}$ on lists of $j\ge1$ pieces for which every cut between successive pieces is crossed by a graph edge. The singleton is included. Splitting off the first such interval gives the formal series identities
-\begin{equation}\label{renew}
- \sum_{j\ge0}u_j z^j=\left(1-\sum_{j\ge1}m_j z^j\right)^{-1}
-\end{equation}
-and its starred version. In particular $m_1-m_{*,1}=(1-e^{-1})w$.
+\begin{lemma}[Monotonicity of $2$-edge-connected components]\label{brc:le:mono}
+On a common stack probability space on~$\T$ with shared jump directions, sleep gaps, and killing coins, if $0 \leq r' \leq r < 1$ and the initial sleeper configuration at~$r'$ is coupled below that at~$r$, then $W(r') \subseteq W(r)$ and $B_0(r') \subseteq B_0(r)$ almost surely. In particular, $\chi_{r'} \leq \chi_r$ and $\E_{r'} |B_0|^q \leq \E_r |B_0|^q$ for every $q > 0$. Moreover, if $r < s$, then $\chi_r \leq (s - r)^{-1}$.
+\end{lemma}
 
-We claim
-\begin{equation}\label{gap}
- \sum_{j\ge2}|m_j-m_{*,j}|\le Cw/D .
-\end{equation}
-Here the relative bound, even when $w$ is small, is important. We recall the grouped estimates in Sections 3--4 of \cite{lace} and the length marking argument in Section 2 of \cite{intrinsic} to justify it. For $w=0$ there is nothing to prove. For $w>0$, in subtracting the two products telescope at one piece. The laws before and after it are bounded by the original law. The difference at the piece itself has mass $(1-e^{-1})w$. Divide this out to have a probability law at the marked index, invariant under signed permutations and with support size at most $b$.
-
-Specifically, on each interval use the lace chosen by taking a longest-reaching edge out of the first index and then a longest-reaching edge crossing the cut after each new right endpoint until reaching the last index, breaking ties by earliest start. Summing optional edges imposes disjointness, in particular between all pairs in each open gap between consecutive lace endpoints. This grouping is the same for both measures, so it can precede telescoping. With $l$ selected edges there are at most $2l$ endpoint pieces, at most $2l$ gaps and at most $C^l$ patterns of order and equality. Retain the required intersections and the disjointness within each gap. The mark can belong to an endpoint or lie in a gap. In the latter case sum both parts of that gap with \eqref{u}, dropping disjointness across the mark, for a bound $U*M_E*U$, with $M_E$ the normalized displacement measure on $E$. This pays for the sum over mark positions within the gap. Each unmarked gap has bound $U$.
-
-At each endpoint of the lace one or two required intersections specify sites in its support. For an unmarked endpoint the joint bound with its distinguished displacement is that of Section 4 of \cite{lace}. For clarity, an intersection site is a root block site or is beyond a bridge off the root block. At a bridge force the first vertex to be a leaf, at cost at most $a^{-1}$, then use an independent $T$ for the remaining displacement. For two sites in the same such bridge branch, the common displacement and the two final displacements cost three $T$ factors and a bounded pair measure by Proposition 2.1 of \cite{bridges}. Thus each contact point uses at most two successive $T$ displacements and bounded measures. The root list choices have bounded total mass by \eqref{mom}, since including the distinguished position at most three entries are specified on that list. The initial slot of a contact is distinct from the distinguished position, which lies outside the support. At an endpoint marked with the normalized law on $E$, simply use the joint measure of the actual positions, of mass at most $b^2$ and with the same distinctness. No conditioning on $E$ is used to cut off side branches.
-
-Each selected edge imposes equality of the two contact sites. In the ordered lace, successive selected edges have strictly increasing starts and ends, and the start two edges later lies strictly after the present end. Thus one edge spans at most three gaps. By \eqref{u} each contributes at most one free $T$ displacement, except for the single marked gap which contributes at most two. Together with the two contacts, there are at most eight free displacements per equality. Each free displacement occurs in at least one and at most two equalities, with coefficients of magnitude one. Common displacements in a pair of contact sites may occur in both corresponding equalities.
-
-Expand $T=\delta_0+(T-\delta_0)$. When $h$ variables have the second factor, their sum subject to the equalities costs at most $C^h D^{-h/48}$ uniformly in the bounded-measure displacements. Indeed color the variables in at most 24 colors so two of a common equation get distinct colors, then apply H\"older over choices of the color whose factors to omit. In the sum for each color the values of the omitted variables are determined by all the others. The resulting bound is the product of the $\ell^{24/23}$ norms, which satisfies the claim by \eqref{smallT}. For $h\ge1$ it is also at most $C^h D^{-\max(1,h/48)}$ by the same argument with 1 color when $h=1$ and with $\min(h,24)$ colors otherwise, using $\norm{T-\delta_0}_\infty\le C/D$ by the orbit bound and interpolating. Here the one-color bound is direct evaluation.
-
-If $j_0$ equations have no such variable, select at least $j_0/3$ of them with pairwise disjoint index intervals by residue modulo three in the lace. Each uses the difference between the first piece's distinguished position and its initial slot for the contact. This is a nonzero invariant displacement, hence any prescribed value has mass at most $C/D$. Any further offsets for a common side branch are in a separate measure. This gives a further factor $(C/D)^{\lceil j_0/3\rceil}$ for $j_0>0$. Since $2h+j_0\ge l$, the bound for a fixed $l$, after restoring the mass at the mark and summing the at most $4l$ choices of endpoint or gap, is at most
-\[
- w C_b^l D^{-\max(1,l/96)} .
-\]
-All summations here are after grouping and bound the absolute values in \eqref{gap}. This proves \eqref{gap} on summing over $l\ge1$.
-
-\begin{proof}[Proof of Theorem~\ref{freq}]
-The unstarred grouped series is absolutely summable by \cite{lace}, as is the starred one by \eqref{gap}. The sums of the disjoint-list series are finite since every piece uses at least one support site. Thus \eqref{renew} gives $\sum_j m_j<1$ at $z=1$ and
-\[
- 1-\sum_j m_{*,j}\ge (1-e^{-1})w-Cw/D\ge c_0 w.
-\]
-For $w>0$, $\sum_j u_{*,j}\le1/(c_0 w)$. In particular there is a positive $j\le\lceil 3/(c_0 w)\rceil$ with $u_{*,j}\le1/2$. Dropping restrictions between successive lists gives $u_{*,j+k}\le u_{*,j}u_{*,k}$. The uniform bound in \eqref{u} and $w\le C$ give $u_{*,m}\le C e^{-c_2 wm}$. The same inequality holds at $w=0$ directly. For a complete path to a marked site of depth $m$, ignore intersections with the last, terminal piece, whose mass is $\E B\le C$. The expectation of the count weighted by $e^{-K_E(v)}$ is therefore at most $C u_{*,m}$. On $K_E(v)\le cwm$ this weight is at least $e^{-cwm}$. Take $c\le c_2/2$ to conclude. For the list estimate omit the terminal piece.
+\begin{proof}
+By the monotonicity of cumulative departures in initial sleepers from Lemma~\ref{sb:lem:abelian}, every site emits at least as many jumps at~$r$ as at~$r'$. Since each site consumes instructions sequentially from its stack, every nonkilled jump occurring at~$r'$ also occurs at~$r$ with at least the same multiplicity. Hence $G(W(r'))$ is a subgraph of $G(W(r))$, which gives $W(r') \subseteq W(r)$. Every edge of $B_0(r')$ lies on a cycle in $G(W(r'))$, hence also lies on a cycle in $G(W(r))$ and is therefore not a bridge of $G(W(r))$; since $B_0(r')$ is connected and contains~$0$, we obtain $B_0(r') \subseteq B_0(r)$. For $r < s$, particle conservation on~$\T$ gives $\E_r[I_x (\xi_x - \eta_x)] \geq (s - r) T(x)$ at every site~$x$ by holding~$x$ under weak stabilization and using the independence of $\eta_x$ from the event $\{x \in W\}$; summing over~$x \in \T$ and using nonnegativity of killed particles yields $(s - r) \chi_r \leq 1$.
 \end{proof}
 
-For example, for any fixed $k$ take a piece in which the root sends one particle to a new neighbor and receives it straight back $k$ times with distinct neighbors, then sends a final jump to another new neighbor, the distinguished leaf. Require all these sites initially vacant and all lone tests before the leaf to give jumps. The choice and order of the neighbors are unrestricted subject to distinctness. The mass in $\cM$ is comparable to $D^{-k}$, since each prescribed return costs $1/D$ and all other factors are bounded above and below at fixed $k$. This piece contains a block of $k+1$ sites. Thus the depth-$m$ estimate for too few such blocks has exponent of order $m/D^k$.
+We now derive a two-point diagram bound by cutting $G(W)$ along bridges. Set $a = (1 - r) s$. The next proposition holds for every $N \geq 3$, every positive killing probability, and every $r \in [0, 1)$.
+
+\begin{proposition}[Bridge cutting and two-point diagram bound]\label{brc:pr:diagram}
+There exists a nonnegative kernel $L(v, w)$ on $\T \times \T$ such that
+\begin{equation}\label{brc:eq:diagram}
+\sum_{v, w \in \T} L(v, w) \leq 9 a^{-3} \E_r |B_0|^2\, , \qquad \E_r[I_x I_y] \leq \sum_{z, v, w \in \T} T(z) L(v, w) T(x - z - v) T(y - z - w)\, .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Contracting every $2$-edge-connected component of $G(W)$ to a single node produces a tree rooted at the node of~$B_0$. Every site of~$W$ is reached by a directed path of nonkilled jumps from~$0$, so every bridge is traversed only once, directed away from the root. Each $2$-edge-connected component~$B$ receives a single input across its incoming bridge (or the initial extra particle when $B = B_0$), so by particle conservation inside~$B$ it has at most $1 + |B|$ outgoing bridges. For a component~$B$, form its \emph{incidence list} of vertices consisting of all sites of~$B$ together with the far endpoints of all outgoing bridges of~$B$; this list has length at most $2|B| + 1 \leq 3|B|$.
+
+We establish a product upper bound for cutting along a specified bridge whose far endpoint is $z \in \T$. Split off all sites on the far side of this bridge (including~$z$). In the near part (the seed side), retain the directed jump arriving at~$z$, but force~$z$ to be initially vacant and to sleep immediately upon that arrival, turning~$z$ into a terminal leaf of the near realization. In the detached far part, run an independent copy of the killed torus process started at~$z$ using the original variables of the far sites. A finite realization can be recorded by the consulted initial sleeper bits, arrival-indexed sleep gaps, jump directions, and killing outcomes at visited sites, with unused instructions left unrecorded. Because the bridge is the unique edge between the near and far parts, executing the near part first (delaying the bridge delivery to~$z$) and then the far part is a legal toppling order yielding identical counts by abelianness. In the near recording at most one bridge can end at a specified terminal leaf~$z$, since~$z$ receives only one incoming jump; hence the near recording with~$z$ marked as a leaf and the independent far recording uniquely reconstruct the original used data whenever their supports are disjoint. Forcing the immediate-sleep leaf at~$z$ costs probability $a = (1 - r) s$ on the fresh site~$z$, so summing over finite recordings bounds the probability of marked histories by $a^{-1}$ times the product law of the shortened near process (with~$z$ forced to be a leaf) and the independent far process started at~$z$. Dropping compatibility constraints yields a nonnegative upper bound. When several outgoing bridges of the same component~$B$ are cut simultaneously, their far subtrees are pairwise disjoint with distinct far endpoints, so the same bound applies with one factor~$a^{-1}$ per cut bridge.
+
+Given an ordered pair $(x, y) \in \T^2$, let $B$ be the last common ancestor of the $2$-edge-connected components of $x$ and~$y$ in the contracted tree. First suppose $B = B_0$. Each of $x$ and~$y$ either lies in~$B_0$ or lies strictly beyond an outgoing bridge of~$B_0$, and if both lie beyond outgoing bridges then those two bridges are distinct. Cut those zero, one, or two outgoing bridges and force their far endpoints to be immediate-sleep leaves; the root component~$B_0$ and its incidence list are unchanged. Summing over ordered entries $(v, w)$ of the incidence list of~$B_0$ in the shortened process (allowing $v = w$), a point $x \in B_0$ contributes $\ind_{\{x = v\}} \leq T(x - v)$, whereas a point detached beyond a bridge to~$v$ contributes $T(x - v)$ from the independent copy started at~$v$, and similarly for~$y$. Thus the contribution of $B = B_0$ is bounded by $\sum_{v, w} a^{-2} \E_r[n(v) n(w)] T(x - v) T(y - w)$, where $n(v)$ counts occurrences of~$v$ in the incidence list of~$B_0$ in the ordinary killed torus process.
+
+If $B \neq B_0$, first cut the incoming bridge of~$B$ at its far endpoint $z \in B$ (noting $z \neq 0$). The shortened near process contributes at most $T(z)$ for reaching the leaf~$z$, at cost $a^{-1}$, and the independent far process started at~$z$ falls into the root case just proved. Combining the two cases (using $z = 0$ and $T(0) = 1$ for $B = B_0$), we obtain~\eqref{brc:eq:diagram} with $L(v, w) = a^{-3} \E_r[n(v) n(w)]$, whose total mass is bounded by $9 a^{-3} \E_r |B_0|^2$.
+\end{proof}
+
+We record the spatial consequences of Proposition~\ref{brc:pr:diagram} under an $\ell^{p_m}$ bound on~$T$. For an integer $m \geq 48$, set $p_m = m / (m - 1)$. Define the symmetric kernels
+\begin{equation}\label{brc:eq:KHF}
+K(y) = \frac{\E_r[R I_y]}{\chi}\, , \qquad H = P * K\, , \qquad F = \delta_0 + T^{*4}\, .
+\end{equation}
+The convolution operator $F$ is positive semidefinite because $T(-x) = T(x)$ implies $\widehat{T}(\theta) \in \R$ for the unnormalized Fourier transform $\widehat{f}(\theta) = \sum_{x \in \T} f(x) e^{-i x \cdot \theta}$.
+
+\begin{lemma}[Consequences of bridge cutting and $\ell^{p_m}$ control]\label{brc:le:bounds}
+Fix a sleep rate $\lambda > 0$, a bound $C_0 < \infty$, and an integer $m \geq 48$. Suppose $r \in [s/2, 1 - u/2]$ and the killed torus process on~$\T$ satisfies $\|T\|_{p_m} \leq C_0$ and $\E_r |B_0|^2 \leq C_0$. Then there exist a constant $C = C(\lambda, C_0, m) < \infty$ and a nonnegative kernel $\Lambda$ of total mass at most~$C$ such that
+\begin{align}
+\E_r R^2 &\leq C \chi^3\, , \qquad K \leq T * T * \Lambda\, , \label{brc:eq:mom}\\
+\E_r \langle I, H * I \rangle &\leq C D^{-1 + 4/m} \chi\, , \qquad \E_r \langle I, F * I \rangle \leq C \chi\, . \label{brc:eq:small}
+\end{align}
+Moreover, for every integer $1 \leq j \leq m$ and every subset $A \subseteq \T$,
+\begin{equation}\label{brc:eq:mass}
+\|T^{*j} * \ind_A\|_\infty \leq C_0^j |A|^{j/m}\, ,
+\end{equation}
+and for all nonnegative functions $v, w$ on~$\T$,
+\begin{equation}\label{brc:eq:psd}
+\langle v, P * T * H * w \rangle \leq C \langle v, F * v \rangle^{\nf{1}{2}} \langle w, F * w \rangle^{\nf{1}{2}}\, .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Because $1 - r \geq u/2$, we have $a = (1 - r) s \geq s u / 2$. Summing~\eqref{brc:eq:diagram} over $x$ and~$y$ gives $\E_r R^2 \leq C \chi^3$, and summing over~$x$ alone (dividing by~$\chi$) gives $K \leq T * T * \Lambda$ where $\Lambda(w) = \sum_v L(v, w)$ has total mass at most $9 a^{-3} C_0$. For every nonnegative kernel~$Q$ on~$\T$, summing~\eqref{brc:eq:diagram} over $z$ first and using $T(-x) = T(x)$ yields
+\begin{equation}\label{brc:eq:inner}
+\E_r \langle I, Q * I \rangle \leq C \chi \|Q * T^{*2}\|_\infty\, .
+\end{equation}
+By Young's convolution inequality, for $1 \leq j \leq m$,
+\begin{equation}\label{brc:eq:young}
+\|T^{*j}\|_{m / (m - j)} \leq C_0^j\, , \qquad \|P * T^{*j}\|_\infty \leq \|P\|_{m/j} \|T^{*j}\|_{m / (m - j)} \leq C_0^j D^{-1 + j/m}\, ,
+\end{equation}
+with the exponent $m / (m - j)$ understood as~$\infty$ when $j = m$. H\"older's inequality applied to~\eqref{brc:eq:young} gives~\eqref{brc:eq:mass}. Combining~\eqref{brc:eq:inner} with $H \leq P * T^{*2} * \Lambda$ and $F = \delta_0 + T^{*4}$ gives~\eqref{brc:eq:small}, since $\|P * T^{*4}\|_\infty \leq C_0^4 D^{-1 + 4/m}$ and $\|T^{*6}\|_\infty \leq C_0^6$ (using $m \geq 48 \geq 6$). Finally, replacing $K$ by $T * T * \Lambda$ in~\eqref{brc:eq:psd} produces the kernel $P^{*2} * T^{*3} * \Lambda$, whose Fourier multiplier has modulus bounded by $C |\widehat{T}|^3 \leq C(1 + \widehat{T}^4) = C \widehat{F}$. Parseval's identity and Cauchy--Schwarz yield~\eqref{brc:eq:psd}.
+\end{proof}
+
+\section{The bridge lace expansion and spatial norm improvement}\label{lac:sec:lace}
+
+Throughout this section, let $\T = (\Z / N\Z)^d$ be an odd torus with $N \geq 5$, and fix a sleep rate $\lambda > 0$, a constant $A < \infty$, and an integer $m \geq 48$. Set $p_m = m / (m - 1)$ and define the weighted $\ell^1$ norm
+\begin{equation}\label{lac:eq:w14}
+\|f\|_{1, 4} = \sum_{x \in \T} (1 + |x|)^4 |f(x)|\, .
+\end{equation}
+We write $C$ for positive constants depending only on $\lambda, A, m$, and $C_\star$ for constants depending also on a bootstrap parameter~$C_1$. Our main goal in this section is to prove the following spatial norm estimate from the seventh moment of~$|B_0|$.
+
+\begin{theorem}[Spatial $\ell^{p_m}$ bound from the seventh moment]\label{lac:th:spatial}
+Fix a sleep rate $\lambda > 0$, a constant $A < \infty$, and an integer $m \geq 48$. For all sufficiently large~$d$ depending only on $\lambda, A, m$, if $N \geq 5$ is odd and $r \in [s/2, 1 - u/2]$ satisfies $\chi_r \leq N^{\nf{1}{10}}$ and $\E_r |B_0|^7 \leq A$, then
+\begin{equation}\label{lac:eq:goal}
+\|T - \delta_0\|_{p_m} \leq C_{\lambda, A, m} D^{-1/m}\, .
+\end{equation}
+\end{theorem}
+
+To prove Theorem~\ref{lac:th:spatial}, we assume temporarily the bootstrap inequality
+\begin{equation}\label{lac:eq:boot}
+\|T - \delta_0\|_{p_m} \leq C_1 D^{-1/m}\, ,
+\end{equation}
+at a density $r \in [s/2, 1 - u/2]$ with $\chi_r \leq N^{\nf{1}{10}}$ and $\E_r |B_0|^7 \leq A$, and we show that for $C_1$ chosen sufficiently large (depending only on $\lambda, A, m$) and then $d$ sufficiently large (depending also on~$C_1$), the left-hand side of~\eqref{lac:eq:boot} is at most $\nf{1}{2} C_1 D^{-1/m}$.
+
+\subsection{Chains of cut factors along bridges}\label{lac:sub:chain}
+
+We define two nonnegative measures on finite rooted realizations called \emph{cut factors}, each specified by its consulted site data, its support of visited sites, and a distinguished position relative to its root~$0$. Under the \emph{terminal measure}, take a realization of the killed torus process started at~$0$ and mark a vertex of~$B_0$, summing over all choices in~$B_0$; its distinguished position has distribution
+\begin{equation}\label{lac:eq:bdef}
+b(x) = \P_r(x \in B_0)\, .
+\end{equation}
+Under the \emph{nonterminal measure}, take a realization of the killed torus process started at~$0$, mark an outgoing bridge of~$B_0$ whose far endpoint $y$ is forced to be an immediate-sleep leaf (initially vacant and sleeping on its single arrival), retain the directed jump to~$y$ while deleting $y$ and its data from the support of the factor, and divide the probability measure by $a = (1 - r) s$. The distinguished position~$y$ lies outside the support and records the root of the next factor; denote its distribution by~$M(y)$. Both $b$ and~$M$ are invariant under signed coordinate permutations, and
+\begin{equation}\label{lac:eq:single}
+b(0) = 1\, , \qquad M(0) = 0\, , \qquad M \geq c_\lambda P\, , \qquad \|M\|_{1, 4} + \|b\|_{1, 4} \leq C\, .
+\end{equation}
+Indeed, the lower bound $M \geq c_\lambda P$ follows from the single-jump event at~$0$ (for example, when $0$ is initially vacant and its first jump survives and lands at a neighbor~$y$ which is forced to be a leaf, giving $M(y) \geq (1 - r) u (1 - 1/N) / D \geq c_\lambda / D$). For the fourth moment, $B_0$ has at most $1 + |B_0|$ outgoing bridges by particle conservation, and every vertex of $B_0$ or far endpoint of an outgoing bridge lies at graph distance at most~$|B_0|$ from~$0$, so $\E_r[(1 + |B_0|)^5] \leq C$ implies $\|M\|_{1, 4} + \|b\|_{1, 4} \leq C$.
+
+Concatenate $n \geq 0$ independent nonterminal factors sequentially, translating the root of each factor to the distinguished position of its predecessor, and finish with one independent terminal factor. Retain only those chains whose $n + 1$ supports are pairwise disjoint. Then $T(x)$ equals the sum over $n \geq 0$ of the weights of all disjoint chains whose final distinguished position is~$x$. Indeed, in every realization with $x \in W$, contracting $2$-edge-connected components yields a unique directed path of $n \geq 0$ bridges from $B_0$ to the component of~$x$; cutting each bridge along this path as in Proposition~\ref{brc:pr:diagram} turns the far endpoint into an immediate-sleep leaf, producing $n$ nonterminal factors (including all attached side subtrees) and one terminal factor, with pairwise disjoint supports. Conversely, disjoint supports allow executing the recorded data sequentially by delaying each distinguished bridge jump, so the distinguished jumps are bridges and division by~$a$ at each nonterminal factor cancels the forced leaf probability~$a$.
+
+Let $U$ denote the kernel summing over all finite chains of $n \geq 0$ pairwise disjoint nonterminal factors (without a terminal factor), recording the displacement from~$0$ to the final distinguished position (with the empty chain contributing~$\delta_0$). Note that for $n \geq 1$ the final distinguished position is not required to lie outside the supports of earlier factors. We claim
+\begin{equation}\label{lac:eq:gap}
+U \leq \delta_0 + C T * M\, .
+\end{equation}
+For every nonempty chain of $n \geq 1$ pairwise disjoint nonterminal factors, the root~$z$ of the last factor lies outside the supports of the preceding $n - 1$ factors. Stopping the preceding chain at~$z$ by forcing an immediate-sleep leaf at~$z$ costs a factor at most~$a^{-1}$; in the killed torus process with $z$ forced to be a leaf, the preceding chain is uniquely determined as the bridge path from~$0$ to~$z$ (with $T(0) = 1$ for $n = 1$). Dropping the disjointness constraints between the preceding chain and the last nonterminal factor yields~\eqref{lac:eq:gap}.
+
+\subsection{Inclusion-exclusion along bridges}\label{lac:sub:exp}
+
+Index the factors of a length-$(n + 1)$ chain by $0, \dots, n$, and let $H_{ij}$ indicate that the supports of factors $i$ and~$j$ intersect. Expand $\prod_{0 \leq i < j \leq n} (1 - H_{ij})$ as a sum over graphs~$G$ on $\{0, \dots, n\}$ with edge weight $-H_{ij}$. A graph~$G$ on an interval $[0, k]$ is \emph{connected across cuts} if for every $0 \leq j < k$ there is an edge $(u, v) \in G$ with $u \leq j < v$; a singleton interval $[0, 0]$ qualifies vacuously. Every graph on $[0, n]$ has a unique maximal initial interval $[0, k]$ that is connected across cuts, and no edge joins $[0, k]$ to $[k + 1, n]$.
+
+Define $M'$ as the signed sum over all chains of $k + 1 \geq 1$ nonterminal factors weighted by all graphs connected across cuts on $[0, k]$, tracking the displacement to the distinguished position of factor~$k$. Similarly define $b'$ for chains of $k$ nonterminal factors followed by one terminal factor. Splitting each graph at its maximal connected-across-cuts prefix gives the renewal identity
+\begin{equation}\label{lac:eq:lace}
+T = b' + M' * T\, ,
+\end{equation}
+once the grouped sums defining $M'$ and~$b'$ are proved to converge absolutely; note that the original disjoint-chain series for~$T$ is finite on~$\T$ because at most~$|\T|$ supports can be pairwise disjoint. The $k = 0$ terms of $M'$ and~$b'$ are $M$ and~$b$. We will prove under~\eqref{lac:eq:boot} that
+\begin{equation}\label{lac:eq:error}
+\|M' - M\|_{1, 4} + \|b' - b\|_{1, 4} \leq C_\star / D\, .
+\end{equation}
+
+For a connected-across-cuts graph~$G$ on $[0, k]$ with $k \geq 1$, extract its \emph{lace} of edges $(s_1, t_1), \dots, (s_\ell, t_\ell)$ greedily: set $s_1 = 0$ and let $t_1$ be maximal such that $(0, t_1) \in G$; while $t_i < k$, let $t_{i + 1}$ be maximal among endpoints of edges $(u, v) \in G$ with $u \leq t_i < v$, and let $s_{i + 1}$ be minimal among starting points~$u$ of edges reaching~$t_{i + 1}$. Stop at $t_\ell = k$. The lace satisfies
+\begin{equation}\label{lac:eq:laceord}
+s_1 = 0\, , \qquad t_\ell = k\, , \qquad s_{i + 1} \leq t_i < t_{i + 1}\, , \qquad s_2 > 0\, , \qquad s_{i + 2} > t_i\, ,
+\end{equation}
+whenever the indices exist. The lace edges determine their own selection, and a graph~$G$ has lace~$L$ if and only if $G$ contains~$L$ together with a subset of those non-lace edges whose individual addition leaves the extremal selections unchanged. Summing $(-1)^{|G|}$ over all graphs sharing a fixed lace~$L$ of size~$\ell$ therefore produces weight $(-1)^\ell$ times the product of~$H_{s_i, t_i}$ for $i = 1, \dots, \ell$, times the product of $(1 - H_{uv})$ over all compatible non-lace edges $(u, v)$. In particular, every pair $(u, v)$ strictly inside the same open gap between consecutive distinct lace endpoints is compatible (it crosses neither the cut after~$0$ nor the cut after~$t_i$ for every~$i$), so supports within each open gap remain pairwise disjoint.
+
+Dropping the disjointness constraints across different open gaps and between lace-endpoint factors and gaps gives a nonnegative upper bound for the absolute weight of each lace of size~$\ell$. There are at most $2\ell$ lace-endpoint factors, separated by open gaps of arbitrary length, with at most~$C^\ell$ ordering and coincidence patterns for the endpoints by~\eqref{lac:eq:laceord}. Each open gap is bounded by~$U$ via~\eqref{lac:eq:gap}. For each required intersection $H_{s_i, t_i}$, we sum over a marked common site belonging to both supports. Each lace-endpoint factor thus carries one or two required site positions (allowing coincidence when there are two) in addition to its distinguished position.
+
+\subsection{Positive majorants and coloring}\label{lac:sub:sum}
+
+In the upper bounds below, call a nonnegative measure of total mass at most~$C$ on a displacement or tuple of displacements, invariant under simultaneous signed coordinate permutations, a \emph{bounded symmetric measure}. All product factors in a majorant are summed independently subject to the linear displacement equalities.
+
+\noindent\textbf{Lace-endpoint factors.} At a lace-endpoint factor with distinguished displacement~$y$ (weighted by $(1 + |y|)^4$ when needed), there is a finite sum of upper-bound terms of the following form. A bounded symmetric measure specifies $y$ jointly with one or two base positions~$h$ relative to the root (with $h \neq y$ whenever the factor is nonterminal), and each required site has displacement relative to the root of one of the two forms
+\begin{equation}\label{lac:eq:forms}
+h + z\, , \qquad h + z + v + z'\, ,
+\end{equation}
+where $z, z'$ are free variables weighted by~$T$. The second form occurs only when two required sites share a common~$h$ and a common~$z$, in which case the two offsets~$v$ are drawn jointly from an independent bounded symmetric measure and the two variables~$z'$ are independent. To verify this description, if a required site lies in the root component~$B_0$, take $h$ to be that site and use $\ind_{\{z = 0\}} \leq T(z)$. If required sites lie in distinct outgoing bridge subtrees of~$B_0$, cut those bridges via Proposition~\ref{brc:pr:diagram} at cost~$a^{-1}$ each, taking~$h$ to be their far endpoints and~$z$ the displacement in each independent detached copy. For a nonterminal factor, its distinguished leaf~$y$ lies outside the support and hence differs from all chosen~$h$. If two required sites lie in the same outgoing bridge subtree, cut its incoming bridge once and apply Proposition~\ref{brc:pr:diagram} to the detached copy, giving the second form in~\eqref{lac:eq:forms} with $v$ drawn from the kernel~$L$. In all cases, summing over at most three entries from the incidence list of~$B_0$ together with the weight $(1 + |y|)^4$ costs at most $C \E_r[(1 + |B_0|)^7] \leq C$.
+
+\noindent\textbf{Weighted gaps.} By~\eqref{lac:eq:gap}, an unweighted open gap is bounded by a sum of products with at most one free $T$-variable and one bounded symmetric measure. For a gap with total displacement~$x$ weighted by $(1 + |x|)^4$, expand $(1 + \sum_j |x_j|)^4$ across its constituent nonterminal factors; this selects at most four distinct factors with individual powers summing to at most~$4$, separated by at most five unweighted subgaps. Dropping disjointness between selected factors and subgaps, using~\eqref{lac:eq:single} for the selected factors and~\eqref{lac:eq:gap} for the at most five subgaps, we bound the weighted gap by products with at most five free $T$-variables and boundedly many bounded symmetric measures. Across the $k' \leq 4\ell$ total displacements of lace-endpoint factors and full gaps, $(1 + |\sum_{j = 1}^{k'} x_j|)^4 \leq (k' + 1)^3 (1 + \sum_{j = 1}^{k'} |x_j|^4)$, so at most one factor or gap needs the fourth-power weight at a time, and polynomial factors in~$\ell$ are absorbed into~$C^\ell$.
+
+\noindent\textbf{Spatial equalities and coloring.} Each of the~$\ell$ lace edges $(s_i, t_i)$ enforces one linear equality equating the positions of the required sites at $s_i$ and~$t_i$. By~\eqref{lac:eq:laceord}, the interval $(s_i, t_i)$ contains at most two strictly interior lace endpoints (namely $t_{i - 1}$ and~$s_{i + 1}$), hence at most three open gaps. Each equality therefore involves at most $3 + 4 + 2 + 2 = 11$ free $T$-variables (allowing up to four extra variables in one weighted gap). Every free $T$-variable appears in at least one and at most two equalities, with coefficient $\pm 1$, because every open gap is covered by one or two lace intervals and shared variables in~\eqref{lac:eq:forms} belong to the two edges incident to that factor.
+
+Write $f = T - \delta_0 \geq 0$ and expand each free $T$-variable as $\delta_0 + f$. Since every nonzero orbit on the odd torus~$\T$ under signed coordinate permutations has size at least~$D$, the bootstrap assumption~\eqref{lac:eq:boot} gives $\|f\|_\infty \leq C_1 D^{-1}$, and interpolation gives
+\begin{equation}\label{lac:eq:norm}
+\|f\|_q \leq C_1 D^{-1 + 1/q} \qquad (p_m \leq q \leq \infty)\, .
+\end{equation}
+Fix a choice in the expansion having $h_0$ variables weighted by~$f$, and let $j_0$ be the number of lace equalities containing none of these $h_0$ variables. Hold all bounded-measure displacements fixed. If $h_0 > 0$, partition the $h_0$ $f$-variables into $k_0 = \min(h_0, 24)$ classes such that no equality contains two variables from the same class: take singletons when $h_0 \leq 24$, and color greedily otherwise (each variable shares equalities with at most $2 \cdot 10 = 20$ others). Given all other classes, each class has at most one assignment satisfying the linear equalities. For $k_0 \geq 2$, apply H\"older's inequality with $k_0$ equal exponents to the product of $f$-weights, omitting one class in each factor and raising the remaining weights to power $1 / (k_0 - 1)$; summing the $k_0$-th power of each factor determines the omitted class uniquely and leaves free sums over the remaining $f$-variables. Because $k_0 \leq 24 < m$, we have $k_0 / (k_0 - 1) > p_m$, so~\eqref{lac:eq:norm} yields a bound of
+\begin{equation}\label{lac:eq:fbound}
+\|f\|_{k_0 / (k_0 - 1)}^{h_0} \leq C_\star^{h_0} D^{-h_0 / k_0}\, .
+\end{equation}
+When $k_0 = 1$, use $\|f\|_\infty \leq C_1 D^{-1}$ directly; when $h_0 = 0$, the factor is~$1$.
+
+Since~\eqref{lac:eq:fbound} is uniform in all bounded-measure displacements, we now impose the $j_0$ remaining equalities. Choosing the most frequent residue class of $i \bmod 3$ among these $j_0$ equalities yields at least $j_0 / 3$ lace edges whose intervals $[s_i, t_i]$ are pairwise vertex-disjoint by~\eqref{lac:eq:laceord}. For each selected edge $(s_i, t_i)$, the left factor~$s_i$ is nonterminal and its joint root measure contributes $y - h$ (or $h - y$) to the equality, while the extra offset~$v$ in~\eqref{lac:eq:forms} comes from an independent measure. Since $y - h \neq 0$ and its law is a bounded symmetric measure, prescribing its value given all other bounded-measure variables costs at most~$C / D$ by orbit size. These root measures are distinct across the selected disjoint intervals, yielding a factor at most $C^{j_0} D^{-\max(1, j_0 / 3)}$ when $j_0 > 0$.
+
+Since each $f$-variable enters at most two equalities, we have $\ell \leq 2 h_0 + j_0$. Combining both bounds and summing over at most~$11\ell$ variable choices gives total contribution at most $C_\star^\ell D^{-\max(1, \ell / 48)}$ for lace size~$\ell \geq 1$. Summing over $\ell \geq 1$ yields~\eqref{lac:eq:error} for $d$ sufficiently large depending on $\lambda, A, m, C_1$.
+
+\subsection{Resolvent estimates on odd tori}\label{lac:sub:invert}
+
+Let $Q$ be a signed-permutation invariant probability kernel on the odd torus~$\T$ satisfying
+\begin{equation}\label{lac:eq:Qhyp}
+Q(0) = 0\, , \qquad Q \geq c P\, , \qquad \|Q\|_{1, 4} \leq C\, ,
+\end{equation}
+with $c, C$ independent of $d$ and~$N$. For $0 \leq t < 1$ with $(1 - t)^{-1} \leq 2 N^{\nf{1}{10}}$, write $G_t = (\delta_0 - t Q)^{-1} = \sum_{n = 0}^\infty t^n Q^{*n}$ in the convolution algebra on~$\T$.
+
+\begin{lemma}[Resolvent $\ell^{p_m}$ bound]\label{lac:le:green}
+Under~\eqref{lac:eq:Qhyp}, for all sufficiently large~$d$ depending only on $c, C, m$, one has $\|G_t - \delta_0\|_{p_m} \leq C' D^{-1/m}$, with $C' = C'(c, C, m)$ independent of $d, N, t$.
+\end{lemma}
+
+\begin{proof}
+By symmetry and orbit size, $\|Q^{*n}\|_\infty \leq D^{-1}$ for every $n \geq 1$. We first claim that for $d \geq 6m$ and every $j \geq 4$,
+\begin{equation}\label{lac:eq:heat}
+\|P^{*j}\|_\infty \leq C'_m \min\bigl(D^{-2},\, j^{-3m} + N^{-6m}\bigr)\, .
+\end{equation}
+The bound $\|P^{*j}\|_\infty \leq \|P^{*4}\|_\infty \leq C D^{-2}$ follows from Cauchy--Schwarz and counting paired steps in a four-step return to~$0$. For the second bound, partition the $d$ coordinates into $6m$ disjoint groups of sizes $\lfloor d / (6m) \rfloor$ or $\lceil d / (6m) \rceil$ and sum the coordinates within each group. The projected walk on $(\Z / N\Z)^{6m}$ has Fourier multiplier $\sum_{i = 1}^{6m} a_i \cos \theta_i$ with $\sum a_i = 1$ and $a_i \geq (12m)^{-1}$, so its $j$-th power is bounded in modulus by $\exp(-c'_m j \sum_i \operatorname{dist}(\theta_i, 2\pi \Z)^2) + \exp(-c'_m j \sum_i \operatorname{dist}(\theta_i, \pi + 2\pi \Z)^2)$. Averaging over $\theta \in (2\pi \Z / N)^{6m}$ factors across the $6m$ coordinates, each contributing at most $C'_m (j^{-\nf{1}{2}} + N^{-1})$ by integral comparison; this gives~\eqref{lac:eq:heat}.
+
+Write $Q = c P + (1 - c) \widetilde{Q}$ as a mixture. In $n$ independent steps, the probability of taking fewer than $\nf{1}{2} c n$ steps from~$P$ is at most $C' e^{-c' n}$, and on that event the supremum norm is still at most~$D^{-1}$ by orbit size (since each component has mass~$0$ at~$0$ and is symmetric). On the complementary event, taking the geometric mean of the two bounds in~\eqref{lac:eq:heat} gives $\|Q^{*n}\|_\infty \leq C'_m D^{-1} (e^{-c' n} + n^{-3m / 2} + N^{-3m})$ for all $n$ above a fixed constant~$n_0(c)$. Hence $\|Q^{*n}\|_{p_m} \leq \|Q^{*n}\|_\infty^{1/m} \leq C'_m D^{-1/m} (e^{-c' n / m} + n^{-\nf{3}{2}} + N^{-3})$ for $n \geq n_0$. Summing $t^n \|Q^{*n}\|_{p_m}$ over $n \geq 1$ (using the orbit bound for $n < n_0$, convergence of $\sum n^{-\nf{3}{2}}$, and $N^{-3} / (1 - t) \leq 2 N^{\nf{1}{10} - 3} \leq 2$) yields $\|G_t - \delta_0\|_{p_m} \leq C'_m D^{-1/m}$.
+\end{proof}
+
+\begin{lemma}[Resolvent operator bound on centered errors]\label{lac:le:invert}
+Under~\eqref{lac:eq:Qhyp}, for every signed-permutation invariant real kernel~$E$ on~$\T$ with $\sum_{x \in \T} E(x) = 0$, convolution by $G_t * E$ on $\ell^{p_m}(\T)$ has operator norm at most
+\begin{equation}\label{lac:eq:invert}
+C' D^{1 - 2/m} \|E\|_{1, 4}\, ,
+\end{equation}
+with $C' = C'(c, C)$ independent of $d, N, t, m$.
+\end{lemma}
+
+\begin{proof}
+We bound the $\ell^2$ and $\ell^1$ operator norms and interpolate. On~$\ell^2$, for $\theta \in (2\pi \Z / N)^d$ with shortest representatives $y_i \in [-(N - 1)/2, (N - 1)/2]$, symmetry of~$E$ and the bound $1 - \cos(y \cdot \theta) \leq |y| \sum_{i = 1}^d |y_i| (1 - \cos \theta_i)$ give $|\widehat{E}(\theta)| \leq \|E\|_{1, 4} (1 - \widehat{P}(\theta))$. For $t \geq \nf{1}{2}$, we have $1 - t \widehat{Q}(\theta) \geq \nf{1}{2} c (1 - \widehat{P}(\theta))$ and $1 - t \widehat{Q}(0) > 0$, while for $t < \nf{1}{2}$ the denominator is at least~$\nf{1}{2}$; thus $\|G_t * E\|_{2 \to 2} \leq C' \|E\|_{1, 4}$.
+
+On~$\ell^1$, we show $\|G_t * E\|_{1 \to 1} \leq C' D \|E\|_{1, 4}$, assuming without loss of generality that $t \geq \nf{1}{2}$. Set $\sigma(f) = \sum_{y \in \T} f(y) \sum_{i = 1}^d y_i^2$, so $\sigma(Q) \geq 1$. Subtracting $\sigma(E) (Q - \delta_0) / \sigma(Q)$ from~$E$ changes $\|G_t * E\|_1$ by at most $2 \|E\|_{1, 4}$ (since $\|G_t * (Q - \delta_0)\|_1 \leq 2$ by telescoping $G_t = \sum t^n Q^{*n}$). The remainder $E_0 = E - \sigma(E) (Q - \delta_0) / \sigma(Q)$ has zero total mass, zero second moments, and $\|E_0\|_{1, 4} \leq C' \|E\|_{1, 4}$. Let $p_v = \exp(v (P - \delta_0))$ be the continuous-time simple random walk heat kernel on~$\T$. We claim that
+\begin{equation}\label{lac:eq:heatdiff}
+\|p_v * E_0\|_1 \leq C' \|E_0\|_{1, 4} \min\bigl(1,\, (D / v)^2\bigr)\, .
+\end{equation}
+Indeed, every product of four coordinate first differences of~$p_v$ has $\ell^1$ norm at most $C' (D / v)^2$: split $p_v = p_{v/4}^{*4}$, assign one difference to each factor, and retain the independent $\mathrm{Poisson}(v / (4D))$ count of jumps along the relevant axis, whose mass function differs in~$\ell^1$ from its unit translate by at most $(v / (4D))^{-\nf{1}{2}}$ by Cauchy--Schwarz. For each coordinate~$i$, let $U_i$ be the unit shift and $C_i(k) = (U_i^k + U_i^{-k}) / 2$. Factoring geometric sums gives $C_i(k) - \id = (C_i(1) - \id) \sum_{0 \leq a, b < |k|} U_i^{a - b}$, and subtracting $k^2 (C_i(1) - \id)$ leaves translated fourth differences of coefficient $\ell^1$ norm at most~$C' k^4$. Telescoping $\prod_i C_i(y_i) - \id$ yields $\sum_i y_i^2 (C_i(1) - \id)$ plus translated fourth differences of total coefficient norm at most $C' (\sum_i y_i^4 + \sum_{i < j} y_i^2 y_j^2) \leq C' |y|^4$. Averaging against~$E_0$ (whose mass and second moments vanish) yields~\eqref{lac:eq:heatdiff}.
+
+Writing $G_t = \int_0^\infty e^{-(1 - t) v} \exp(t v (Q - \delta_0)) \, dv$ and using that $\exp(t v (Q - \delta_0))$ is the convolution of $p_{c t v}$ with a probability measure (since $Q \geq c P$), integrating~\eqref{lac:eq:heatdiff} over $v \geq 0$ gives $\|G_t * E_0\|_1 \leq C' D \|E_0\|_{1, 4}$. Riesz--Thorin interpolation between $\ell^1$ and~$\ell^2$ at $1 / p_m = 1 - 1 / m = (1 - 2/m) \cdot 1 + (2/m) \cdot \nf{1}{2}$ yields~\eqref{lac:eq:invert}.
+\end{proof}
+
+\subsection{Closing the bootstrap}\label{lac:sub:close}
+
+\begin{proof}[Proof of Theorem~\ref{lac:th:spatial}]
+By Lemma~\ref{brc:le:mono}, the hypotheses $\chi_{r'} \leq N^{\nf{1}{10}}$ and $\E_{r'} |B_0|^7 \leq A$ hold throughout the entire interval $r' \in [s/2, r]$. At every $r' \in [s/2, r]$ satisfying the bootstrap bound~\eqref{lac:eq:boot}, set $Q = M / \sum M$ and $t = \sum M'$. By~\eqref{lac:eq:single}, $Q$ satisfies~\eqref{lac:eq:Qhyp} with constants depending only on $\lambda, A$. By~\eqref{lac:eq:error}, for $d$ sufficiently large depending on $C_1$, we have $t > 0$ and $\sum b' \geq \nf{1}{2}$. Summing~\eqref{lac:eq:lace} gives $(1 - t) \chi_{r'} = \sum b'$, so $t < 1$ and $(1 - t)^{-1} \leq 2 \chi_{r'} \leq 2 N^{\nf{1}{10}}$. Set $E = M' - t Q$; then $E$ is signed-permutation invariant with $\sum E = 0$ and $\|E\|_{1, 4} \leq C_\star / D$ by~\eqref{lac:eq:error}. Rewrite~\eqref{lac:eq:lace} as $(\delta_0 - t Q) * T = b' + E * T$, so $T - G_t * b' = G_t * E * T$. By Lemma~\ref{lac:le:invert},
+\begin{equation}\label{lac:eq:diffT}
+\|T - G_t * b'\|_{p_m} \leq C_\star D^{-2/m} \|T\|_{p_m}\, .
+\end{equation}
+On the other hand, writing $G_t * b' - \delta_0 = (G_t - \delta_0) * b' + (b - \delta_0) + (b' - b)$, we have $\|b - \delta_0\|_{p_m} \leq C D^{-1/m}$ by~\eqref{lac:eq:single} and the orbit bound, $\|b'\|_1 \leq \|b\|_1 + \|b' - b\|_1 \leq C + C_\star / D$, and $\|b' - b\|_{p_m} \leq \|b' - b\|_1 \leq C_\star / D$ by~\eqref{lac:eq:error}. Applying Lemma~\ref{lac:le:green} and Young's inequality gives
+\begin{equation}\label{lac:eq:Gb}
+\|G_t * b' - \delta_0\|_{p_m} \leq \|G_t - \delta_0\|_{p_m} \|b'\|_1 + \|b - \delta_0\|_{p_m} + \|b' - b\|_1 \leq C_2 D^{-1/m} + C_\star D^{-1}\, ,
+\end{equation}
+where $C_2 = C_2(\lambda, A, m)$ is independent of~$C_1$. Combining~\eqref{lac:eq:diffT} and~\eqref{lac:eq:Gb} yields $\|T - \delta_0\|_{p_m} \leq C_2 D^{-1/m} + C_\star D^{-2/m}$ (since $\|T\|_{p_m} \leq 1 + C_1 D^{-1/m} \leq 2$ for large~$d$). Choosing $C_1 \geq 4 C_2$ and then taking $d$ sufficiently large depending on $C_1$ improves~\eqref{lac:eq:boot} to $\|T - \delta_0\|_{p_m} \leq \nf{1}{2} C_1 D^{-1/m}$.
+
+At the left endpoint $r' = s/2$, Lemma~\ref{brc:le:mono} gives $\chi_{s/2} \leq 2 / s$, so $\|T - \delta_0\|_\infty \leq 2 / (s D)$ by orbit size and hence $\|T - \delta_0\|_{p_m} \leq (2 / s) D^{-1/m}$; thus~\eqref{lac:eq:boot} holds strictly at $r' = s/2$ once $C_1 > 2 / s$. Because the killed torus process on~$\T$ depends on finitely many initial $\mathrm{Bernoulli}(r')$ bits, the map $r' \mapsto \|T - \delta_0\|_{p_m}$ is continuous on $[s/2, r]$. By connectedness of $[s/2, r]$, the inequality $\|T - \delta_0\|_{p_m} \leq \nf{1}{2} C_1 D^{-1/m}$ holds throughout $[s/2, r]$, proving~\eqref{lac:eq:goal}.
+\end{proof}
+
+\section{Expected level masses in the bridge tree}\label{inl:sec:levels}
+
+In the killed torus process on an odd torus $\T = (\Z / N\Z)^d$ ($N \geq 5$) of Section~\ref{brc:sec:cut}, define the \emph{bridge depth} of a visited site $x \in W$ as the number of bridges on the unique path of $2$-edge-connected components from~$B_0$ to the component containing~$x$. Write $W_h$ for the set of visited sites at bridge depth at most~$h$, set $R_h = |W_h|$, and define $L_h = R_h - R_{h - 1}$ (with $R_{-1} = 0$) as the number of visited sites at exact bridge depth~$h$.
+
+\begin{proposition}[Uniform expected bridge-level mass]\label{inl:pr:levels}
+Fix $\lambda > 0$ and $A < \infty$. For all sufficiently large~$d$ depending only on $\lambda$ and~$A$, if $N \geq 5$ is odd and $r \in [s/2, 1 - u/2]$ satisfies $\chi_r \leq N^{\nf{1}{10}}$ and $\E_r |B_0|^7 \leq A$, then there exists $q \in (0, 1)$ with $1 - q \asymp_{\lambda, A} \chi_r^{-1}$ such that for every integer $h \geq 0$,
+\begin{equation}\label{inl:eq:means}
+\E_r L_h = q^h \E_r |B_0| + O_{\lambda, A}(D^{-1})\, .
+\end{equation}
+In particular, $\E_r L_h \leq C_{\lambda, A}$ uniformly over $h \geq 0$, and $\E_r R_h \asymp_{\lambda, A} \min(1 + h, \chi_r)$.
+\end{proposition}
+
+\begin{proof}
+By Theorem~\ref{lac:th:spatial} (with $m = 48$), we have $\|T - \delta_0\|_{\nf{48}{47}} \leq C D^{-\nf{1}{48}}$. Retain a formal generating variable~$z$ for each nonterminal cut factor in the disjoint-chain representation of Section~\ref{lac:sub:chain} (each nonterminal factor corresponds to one bridge on the component path to the marked site), and sum over spatial displacements. Using primes to denote grouped lace coefficients (as in Section~\ref{lac:sub:exp}), define the power series
+\begin{equation}\label{inl:eq:series}
+g(z) = \sum_{h = 0}^\infty z^h \E_r L_h\, , \qquad m(z) = \sum_{j = 1}^\infty m'_j z^j\, , \qquad b(z) = \sum_{j = 0}^\infty b'_j z^j\, ,
+\end{equation}
+where $m'_j$ is the total signed mass of grouped connected-across-cuts graphs on chains of~$j$ nonterminal factors, and $b'_j$ is that on chains of~$j$ nonterminal factors followed by one terminal factor. Splitting at the maximal connected-across-cuts prefix gives $g(z) = b(z) + m(z) g(z)$, with $b'_0 = \E_r |B_0|$ and $m'_1 = \sum_x M(x) \geq c_\lambda > 0$ by~\eqref{lac:eq:single}.
+
+We claim that
+\begin{equation}\label{inl:eq:weighted}
+\sum_{j = 1}^\infty j |b'_j| + \sum_{j = 2}^\infty j |m'_j| \leq \frac{C}{D}\, .
+\end{equation}
+To prove~\eqref{inl:eq:weighted}, weight each chain by marking one of its nonterminal factors. In a lace of size~$\ell \geq 1$, there are at most $2\ell$ lace-endpoint factors and at most $2\ell$ open gaps; marking an endpoint factor costs at most a factor~$2\ell$. When the marked nonterminal factor lies inside an open gap, drop disjointness between the marked factor and the two subgaps flanking it; summing each flanking subgap via~\eqref{lac:eq:gap} bounds the displacement measure of the marked gap by $U * M * U$, which involves at most two free $T$-variables (plus bounded symmetric measures) and already sums over the position of the mark inside the gap. In each lace equality of Section~\ref{lac:sub:sum}, replacing one gap by a marked gap adds at most one free $T$-variable, leaving at most $3 + 1 + 4 = 8$ free $T$-variables per equality (well within the $24$-color bound of Section~\ref{lac:sub:sum}). The root recordings at lace-endpoint factors use only $\E_r |B_0|^7 \leq A$, and every equality with zero off-origin $f$-variables still has a nonzero root difference $y - h$ at its nonterminal left endpoint costing $C / D$. Thus lace size~$\ell \geq 1$ contributes at most $C^\ell D^{-\max(1, \ell / 48)}$, and summing over $\ell \geq 1$ proves~\eqref{inl:eq:weighted} (and justifies evaluating $g = b + m g$ at $z = 1$).
+
+Set $q = m(1)$. By~\eqref{inl:eq:weighted} and $m'_1 \geq c_\lambda$, we have $q > 0$ and $b(1) = \E_r |B_0| + O(D^{-1}) \geq \nf{1}{2}$ together with $(1 - q) \chi_r = b(1)$, so $q \in (0, 1)$ with $1 - q \asymp \chi_r^{-1}$. Denote by $\|f\|_{\mathrm{abs}} = \sum_{n = 0}^\infty |f_n|$ the absolute coefficient norm of a power series~$f(z) = \sum f_n z^n$. For every $j \geq 2$, expanding $(z^j - z) / (1 - q z) = -\sum_{k = 1}^{j - 1} q^{k - 1} z^k + (1 - q^{j - 1}) \sum_{k = j}^\infty q^{k - j} z^k$ yields
+\begin{equation}\label{inl:eq:abs}
+\biggl\|\frac{z^j - z}{1 - q z}\biggr\|_{\mathrm{abs}} = \frac{1 - q^{j - 1}}{1 - q} + \frac{1 - q^{j - 1}}{1 - q} = \frac{2(1 - q^{j - 1})}{1 - q} \leq 2(j - 1)\, .
+\end{equation}
+Now rewrite $g(z)$ as
+\begin{equation}\label{inl:eq:expandg}
+g(z) = \frac{b(z)}{1 - q z} \biggl(1 - \frac{m(z) - q z}{1 - q z}\biggr)^{-1}\, .
+\end{equation}
+Since $m(z) - q z = \sum_{j = 2}^\infty m'_j (z^j - z)$,~\eqref{inl:eq:weighted} and~\eqref{inl:eq:abs} give $\|(m(z) - q z) / (1 - q z)\|_{\mathrm{abs}} \leq C / D$. Expanding the geometric series in~\eqref{inl:eq:expandg} (and writing $b(z) = \E_r |B_0| + \sum_{j \geq 1} b'_j z^j$ with $\sum_{j \geq 1} |b'_j| \leq C / D$) gives $g(z) = (\E_r |B_0| + e(z)) / (1 - q z)$ with $\|e\|_{\mathrm{abs}} \leq C / D$. Extracting the coefficient of~$z^h$ yields $\E_r L_h = q^h \E_r |B_0| + \sum_{k = 0}^h e_k q^{h - k} = q^h \E_r |B_0| + O(D^{-1})$, proving~\eqref{inl:eq:means}. Summing~\eqref{inl:eq:means} over $0 \leq k \leq h$ gives $\E_r R_h \asymp \min(1 + h, \chi_r)$.
+\end{proof}
+
+\section{Exponential bounds for long chains and low excess}\label{chn:sec:few}
+
+In this section we prove Theorem~\ref{chn:th:few} without assuming a bound on~$\chi$ or a moment of~$|B_0|$. Throughout, work on the odd torus $\T = (\Z / N\Z)^d$ ($N \geq 5$) with killing probability $\kappa = 1 / N \leq \nf{1}{5}$ per jump and sleeper density $r \in [s/2, r_+]$. Recall that a vertex~$v$ in a $2$-edge-connected component is a \emph{degree-$(1, 1)$ non-entry vertex} if it has indegree~$1$ and outdegree~$1$ inside that component and is not the entry vertex of that component (the origin~$0$ for~$B_0$, or the far endpoint of the unique incoming bridge for every other component).
+
+By the single-arrival representation of Section~\ref{s:basics}, on its first arrival a site with initial $\mathrm{Bernoulli}(r)$ bit emits~$1$ jump with probability $q_1 = (1 - r) u + r s$ and~$2$ jumps with probability $q_2 = r u$. Every vertex of $G(W)$ is reachable from~$0$ by directed edges, so every bridge points away from~$0$. Hence every degree-$(1, 1)$ non-entry vertex~$v$ receives exactly~$1$ incoming jump (inside its component) and emits at most~$1$ extra jump beyond its unique continuing jump inside the component. If that extra jump is retained, it must be an outgoing bridge into a disjoint side subtree rooted at a neighbor $w$ outside the component; in particular, the first arrival at~$w$ cannot immediately send a retained jump back to~$v$. The probability of an immediate retained return from~$w$ to~$v$ on fresh data is
+\begin{equation}\label{chn:eq:beta}
+\beta = (1 - \kappa)\biggl[q_1 \frac{1 - \kappa}{D} + q_2\biggl(\frac{2(1 - \kappa)}{D} - \frac{(1 - \kappa)^2}{D^2}\biggr)\biggr]\, ,
+\end{equation}
+where the outer factor $(1 - \kappa)$ accounts for retaining the extra jump from~$v$ to~$w$ (a killed extra jump imposes no return test).
+
+Fix a prescribed list of distinct candidate degree-$(1, 1)$ non-entry vertices together with their prescribed continuing destinations inside their component. Conditional on the jumps from these vertices, restricting all retained extra jumps to land outside the component at pairwise distinct neighbors~$w$ ensures that the immediate-return avoidance tests at those targets~$w$ act on pairwise disjoint unread site data; multiplying these independent probabilities and then dropping the target disjointness restrictions gives an upper bound. Allowing either of the two jump slots to serve as the continuing jump when~$2$ jumps are emitted yields a per-vertex factor at most $\gamma / D$, where
+\begin{equation}\label{chn:eq:factor}
+\gamma = (1 - \kappa)\bigl[q_1 + 2 q_2 (1 - \beta)\bigr] \leq 1 - \frac{c_1}{D}\, ,
+\end{equation}
+for a constant $c_1 = c_1(\lambda) > 0$ and all sufficiently large~$d$. Indeed, $\beta = (1 - \kappa)^2 (1 + r - s) / D + O(D^{-2})$, and the bracket in~\eqref{chn:eq:factor} has $r$-derivative $1 + O(D^{-1}) > 0$; evaluating at $r = r_+$ gives $1 + s u (1 - 2(1 - \kappa)^2) / D + O_\lambda(D^{-2}) \leq 1 - c_1 / D$ because $\kappa \leq \nf{1}{5}$ implies $2(1 - \kappa)^2 \geq \nf{32}{25} > 1$.
+
+\begin{proof}[Proof of Theorem~\ref{chn:th:few}]
+For~\eqref{chn:eq:str}, run a fixed online queue and take as candidate first vertex of a directed chain of~$m$ degree-$(1, 1)$ non-entry vertices the $j$-th newly discovered site ($1 \leq j \leq h$, counting~$0$ first). At the moment of its discovery, its own site data are fresh; moreover, every subsequent vertex of the chain and every far endpoint of a retained side bridge leaving the chain must also be unvisited at that instant, since each has its unique incoming edge coming from earlier in the chain. There are at most $D^m$ choices for the sequence of~$m$ continuing step directions from the first vertex (no data at the final destination are tested even if it was already visited). Applying~\eqref{chn:eq:factor} across the~$m$ fresh sites gives conditional probability at most $\gamma^m \leq e^{-c_1 m / D}$ per choice of~$j$, and summing over $1 \leq j \leq h$ yields~\eqref{chn:eq:str}.
+
+For~\eqref{chn:eq:ex}, consider the rooted breadth-first discovery tree inside~$B_0$ (ordering siblings by their discovery jumps in each parent's stack; every vertex of $B_0 \setminus \{0\}$ is discovered by an internal jump of~$B_0$ because $B_0$ has no incoming bridge). On $\{|B_0| = n,\, t = e - n + 1\}$ with $n \geq 2$ (so $t \geq 1$), let $\ell_v$ be the number of tree children of~$v$, let $j_v$ be the number of non-tree internal edges leaving~$v$, and let $k_v$ be the number of non-tree internal edges entering~$v$, so $\sum_v j_v = \sum_v k_v = t$. Because $B_0$ has minimum internal degree~$2$, every leaf of the discovery tree is incident to at least one non-tree edge, so there are at most~$2t$ leaves and hence at most $2t - 1$ branching vertices ($\ell_v \geq 2$). Removing~$0$, all leaves, all branching vertices, and all endpoints of non-tree edges leaves at least $n - 7t$ vertices $v \in B_0 \setminus \{0\}$ with $(\ell_v, j_v, k_v) = (1, 0, 0)$, each of which is a degree-$(1, 1)$ non-entry vertex.
+
+For $1 \leq t \leq n / 20$, the depth-first list of child counts $(\ell_v)$ determines the plane tree; marking the at most $4t$ positions with $\ell_v \neq 1$ and specifying their nonnegative values (summing to at most~$4t$) yields at most $(\sum_{j \leq 4t} \binom{n}{j}) 2^{8t}$ plane trees, and each of $(j_v), (k_v)$ has at most $\binom{n + t - 1}{t}$ choices, giving at most $\exp(C t \log(\mathrm{e} n / t))$ plane trees with counts. Embed the $n - 1$ tree edges in~$\T$ in at most $D^{n - 1}$ ways. At each of the at most~$7t$ remaining vertices (other than the at least $n - 7t$ degree-$(1, 1)$ non-entry vertices), total arrivals equal $1 + k_v$ (counting the seed at~$0$), so at most $2 + k_v$ jump slots are used; specifying which $\ell_v$ slots carry the discovery edges costs at most $2^{2 + k_v}$ choices (product at most $2^{15 t}$ across all such vertices), and requiring their directions and retention costs at most $D^{-\ell_v}$ without testing non-tree endpoints. On the at least $n - 7t$ degree-$(1, 1)$ non-entry vertices,~\eqref{chn:eq:factor} gives factor $(\gamma / D)$ per vertex (their side tests lie outside~$B_0$, hence outside the embedded tree). The $D^{n - 1}$ choices cancel against the $n - 1$ tree-edge probabilities, yielding
+\begin{equation}\label{chn:eq:tree}
+\P_r\bigl(|B_0| = n,\, e = n - 1 + t\bigr) \leq \exp\bigl(C t \log(\mathrm{e} n / t)\bigr) (1 - c_1 / D)^{n - 7t}\, .
+\end{equation}
+For $t \leq c_2 n / (D \log D)$ with $c_2$ sufficiently small and $d$ sufficiently large, the right-hand side of~\eqref{chn:eq:tree} is at most $\exp(-c_1 n / (2D))$, and summing over the at most $n / D$ values of~$t$ proves~\eqref{chn:eq:ex}.
+\end{proof}
+
+\begin{remark}[Exponential tail of the maximum chain length]\label{chn:rem:H}
+Under the additional hypothesis $\chi \leq N^{\nf{1}{10}}$ and $\E_r |B_0|^7 \leq A$, Theorem~\ref{lac:th:spatial} and Lemma~\ref{brc:le:bounds} imply $\chi'(t) \geq c \chi(t)^2$ on $[s/2, r]$, whence the stopped relative-entropy comparison yields $\P_r(R > h) \leq C h^{-\nf{1}{2}}$. Setting $h = \lceil \exp(c m / (2D)) \rceil$ in~\eqref{chn:eq:str} then yields $\E_r[\exp(c' H / D)] \leq C'$.
+\end{remark}
+
+\section{Frequencies of bounded-support events along bridge paths}\label{chn:sec:freq}
+
+We now prove Theorem~\ref{chn:th:freq} under the hypotheses $\chi \leq N^{\nf{1}{10}}$ and $\E_r |B_0|^7 \leq A$. Recall from Section~\ref{lac:sub:chain} the nonterminal cut-factor measure~$\cM$ (obtained by marking an outgoing bridge of~$B_0$, forcing its far endpoint~$y$ to be an immediate-sleep leaf, erasing~$y$ and its data from the support, and dividing by $a = (1 - r) s$), with distinguished displacement distribution~$M(y)$. Let $U_j$ be the displacement measure of pairwise disjoint lists of $j \geq 0$ nonterminal factors ($U_0 = \delta_0$), and let $u_j = \sum_{x \in \T} U_j(x)$ be its total mass. By~\eqref{lac:eq:gap} and Proposition~\ref{inl:pr:levels},
+\begin{equation}\label{chn:eq:u}
+U = \sum_{j = 0}^\infty U_j \leq \delta_0 + a^{-1} T * M\, , \qquad u_j \leq C \qquad (j \geq 0)\, .
+\end{equation}
+Indeed, for $j \geq 1$, placing an immediate-sleep leaf at the root of the $j$-th factor gives a site at exact bridge depth $j - 1$, whose expected multiplicity is $\E_r L_{j - 1} \leq C$ by Proposition~\ref{inl:pr:levels}, while $\sum_y M(y) \leq a^{-1} \E_r(1 + |B_0|) \leq C$. Moreover, Theorem~\ref{lac:th:spatial} (with $m = 48$) gives
+\begin{equation}\label{chn:eq:smallT}
+\|T - \delta_0\|_{\nf{48}{47}} \leq C D^{-\nf{1}{48}}\, .
+\end{equation}
+
+Fix $b < \infty$ and a signed-permutation invariant event~$E$ on a nonterminal cut factor whose support has size at most~$b$, and set $w = \cM(E)$. Define the tilted measure $\cM_* = \exp(-\ind_E) \cM$, and let $u_{*, j}$ denote the total mass of pairwise disjoint lists of~$j$ factors under~$\cM_*$. Expanding the pairwise disjointness indicators $\prod_{i < k} (1 - H_{ik})$ into connected-across-cuts graphs on intervals as in Section~\ref{lac:sub:exp} gives the formal generating-series renewal identities
+\begin{equation}\label{chn:eq:renew}
+\sum_{j = 0}^\infty u_j z^j = \biggl(1 - \sum_{j = 1}^\infty m_j z^j\biggr)^{-1}\, , \qquad \sum_{j = 0}^\infty u_{*, j} z^j = \biggl(1 - \sum_{j = 1}^\infty m_{*, j} z^j\biggr)^{-1}\, ,
+\end{equation}
+where $m_j$ and $m_{*, j}$ are the signed grouped masses on chains of length $j \geq 1$. In particular, $m_1 - m_{*, 1} = (1 - \mathrm{e}^{-1}) w$.
+
+\begin{lemma}[Relative sensitivity of grouped lace masses]\label{chn:lem:gap}
+Under $\chi \leq N^{\nf{1}{10}}$ and $\E_r |B_0|^7 \leq A$, for all sufficiently large~$d$ depending on $\lambda, A, b$,
+\begin{equation}\label{chn:eq:gap}
+\sum_{j = 2}^\infty |m_j - m_{*, j}| \leq \frac{C w}{D}\, ,
+\end{equation}
+with $C = C(\lambda, A, b)$ independent of~$E$ and~$w$.
+\end{lemma}
+
+\begin{proof}
+The case $w = 0$ is immediate, so assume $w > 0$. Because the lace grouping rule of Section~\ref{lac:sub:exp} depends only on the intersection graph, we may first group graphs by their lace of size $\ell \geq 1$ and then telescope the product of $\cM$ minus the product of $\cM_*$ at one marked factor index. Factors before and after the marked index are bounded by the original measure~$\cM$, while the difference at the marked index equals $(1 - \mathrm{e}^{-1}) w$ times a signed-permutation invariant probability measure supported on factors of support size at most~$b$.
+
+Divide out $(1 - \mathrm{e}^{-1}) w$. For a lace of size~$\ell \geq 1$ (which has at most $2\ell$ lace-endpoint factors, at most $2\ell$ open gaps, and at most $C^\ell$ endpoint patterns), drop disjointness across distinct gaps while retaining disjointness inside each open gap. If the marked factor lies inside an open gap, drop disjointness across the marked factor and bound the two flanking subgaps by~$U$ via~\eqref{chn:eq:u}, obtaining total displacement measure at most $U * M_E * U$ (where $M_E$ is the normalized distinguished displacement law on~$E$), which introduces at most two free $T$-variables and sums over the mark's position inside the gap. Unmarked gaps use~\eqref{chn:eq:u} directly (at most one free $T$-variable).
+
+At each unmarked lace-endpoint factor, one or two required contact sites are bounded by the root recording measures of Section~\ref{lac:sub:sum} (using $\E_r |B_0|^7 \leq A$, with each contact site involving at most two free $T$-variables and initial slot distinct from the distinguished position~$y$). At a marked lace-endpoint factor, use the joint law of its actual support sites directly (mass at most $b^2$ without conditioning to cut off side branches; again every support site is distinct from~$y$). Since each lace edge spans at most three open gaps (at most one of which is marked), each of the~$\ell$ spatial equalities involves at most $3 + 1 + 4 = 8$ free $T$-variables, and every free variable enters one or two equalities with coefficient $\pm 1$.
+
+Expand each free $T$-variable as $\delta_0 + (T - \delta_0)$. On a choice with $h$ variables carrying $T - \delta_0$ and $j_0$ equalities carrying none, the greedy $\min(h, 24)$-coloring H\"older argument of Section~\ref{lac:sub:sum} together with~\eqref{chn:eq:smallT} and the orbit bound $\|T - \delta_0\|_\infty \leq C / D$ gives factor at most $C^h D^{-\max(1, h / 48)}$ (when $h \geq 1$), uniformly in all bounded-measure displacements. Choosing a most frequent residue class modulo~$3$ among the $j_0$ remaining equalities selects at least $j_0 / 3$ vertex-disjoint lace intervals whose nonterminal left endpoint contributes a nonzero invariant root displacement $y - h$ (costing at most $C_b / D$ each, even when that left endpoint is the marked factor). Since $2h + j_0 \geq \ell$, restoring the factor~$w$ and summing over the at most $4\ell$ choices of marked endpoint or gap gives bound at most $w C_b^\ell D^{-\max(1, \ell / 96)}$ for lace size~$\ell \geq 1$. Summing over $\ell \geq 1$ yields~\eqref{chn:eq:gap}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{chn:th:freq}]
+Both grouped series in~\eqref{chn:eq:renew} converge absolutely by~\eqref{lac:eq:error} and Lemma~\ref{chn:lem:gap}, while the disjoint-list series are finite on~$\T$ because every factor uses at least one site. Evaluating~\eqref{chn:eq:renew} at $z = 1$ gives $\sum_{j \geq 1} m_j < 1$ and hence
+\begin{equation}\label{chn:eq:defect}
+1 - \sum_{j = 1}^\infty m_{*, j} > \sum_{j = 1}^\infty (m_j - m_{*, j}) \geq (1 - \mathrm{e}^{-1}) w - \frac{C w}{D} \geq c_0 w\, ,
+\end{equation}
+for large~$d$. For $w > 0$,~\eqref{chn:eq:renew} and~\eqref{chn:eq:defect} yield $\sum_{j = 0}^\infty u_{*, j} \leq (c_0 w)^{-1}$, so there exists a positive integer $j_1 \leq \lceil 3 / (c_0 w) \rceil$ with $u_{*, j_1} \leq \nf{1}{2}$. Dropping disjointness between consecutive sublists gives submultiplicativity $u_{*, j + k} \leq u_{*, j} u_{*, k}$; combined with the uniform bound $u_{*, j} \leq u_j \leq C$ from~\eqref{chn:eq:u} and $w \leq C$, we obtain $u_{*, m} \leq C e^{-c_2 w m}$ for all $m \geq 1$ (which also holds trivially when $w = 0$).
+
+Finally, for the count of vertices $v \in W$ at bridge depth~$m$ weighted by $e^{-K_E(v)}$, dropping disjointness with the final terminal factor (whose total mass is $\E_r |B_0| \leq C$) bounds the expectation by $C u_{*, m} \leq C' e^{-c_2 w m}$. On $\{K_E(v) \leq c w m\}$ the weight is at least $e^{-c w m}$; taking $c \leq c_2 / 2$ proves~\eqref{chn:eq:freqest}. Omitting the terminal factor gives the same exponential bound for disjoint lists of $m$ nonterminal factors.
+\end{proof}
+
+\begin{remark}[Polynomial-frequency example]\label{chn:rem:ex}
+For every fixed integer $k \geq 1$, consider the signed-permutation invariant event~$E_k$ on a nonterminal cut factor in which the root sends one particle to a new neighbor and receives it straight back $k$ times along $k$ distinct neighbors, and then emits a final jump to a $(k + 1)$-st neighbor as the distinguished leaf (with all $k + 2$ sites initially vacant and all lone tests before the leaf producing jumps). Its support has size $k + 1$ (forming a $2$-edge-connected component of size $k + 1$), and its measure satisfies $w = \cM(E_k) \asymp_{\lambda, k} D^{-k}$, since each prescribed return costs~$D^{-1}$. Theorem~\ref{chn:th:freq} therefore controls deficit frequencies of such components at bridge depth~$m$ with exponential decay rate of order $m / D^k$.
+\end{remark}
 
 \begin{thebibliography}{9}
-\bibitem{bridges} \texttt{bridges.tex}, cutting the jump graph.
-\bibitem{lace} \texttt{lace.tex}, grouped expansion along a path of bridges.
-\bibitem{intrinsic} \texttt{intrinsic.tex}, moments through given bridge depth.
-\bibitem{mergers} \texttt{mergers.tex}, single closing jumps.
-\bibitem{dilute} \texttt{dilute.tex}, smoothed occupation of connected sets.
-\end{thebibliography}
-\end{document}
 
+\bibitem[Junge, Kaufman, and Meisel(2026)]{JKM}
+M.~Junge, H.~Kaufman, and J.~Meisel,
+\emph{Mean-field limit for activated random walk on the integer lattice},
+Electron. Commun. Probab. \textbf{31} (2026), Paper No.~40, 1--10,
+\href{https://arxiv.org/abs/2509.10616}{arXiv:2509.10616}.
+
+\bibitem[Levine and Silvestri(2024)]{LS}
+L.~Levine and V.~Silvestri,
+\emph{Universality conjectures for activated random walk},
+Probab. Surv. \textbf{21} (2024), 1--27,
+\href{https://arxiv.org/abs/2306.01698}{arXiv:2306.01698}.
+
+\bibitem[Rolla(2020)]{Rolla}
+L.~T.~Rolla,
+\emph{Activated random walks on~$\Z^d$},
+Probab. Surv. \textbf{17} (2020), 478--544,
+\href{https://arxiv.org/abs/1906.05037}{arXiv:1906.05037}.
+
+\bibitem[Rolla and Sidoravicius(2012)]{RS}
+L.~T.~Rolla and V.~Sidoravicius,
+\emph{Absorbing-state phase transition for driven-dissipative stochastic dynamics on~$\Z$},
+Invent. Math. \textbf{188} (2012), no.~1, 127--150,
+\href{https://arxiv.org/abs/0908.1152}{arXiv:0908.1152}.
+
+\bibitem[Stauffer and Taggi(2018)]{ST18}
+A.~Stauffer and L.~Taggi,
+\emph{Critical density of activated random walks on transitive graphs},
+Ann. Probab. \textbf{46} (2018), 2190--2220.
+
+\end{thebibliography}
+
+\end{document}
