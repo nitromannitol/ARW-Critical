@@ -92,7 +92,7 @@ With power-law steps, the seeded model has mean-field asymptotics as the tail ex
 
 ## The agent's latest note
 
-> 2026-12-14 08:51 UTC. Draft in notes/step through 10-dense.tex. Split counts and powers fixed including FAILED 206. Parameters a=10^−8/(d+1), b=a/(10^10(d+1)^2), γ=b/(10^4 a), α<10^−8 b, H=10^4/b, R0 first dyadic ≥α^−H. For R>R0^(2/γ), split at r≈R^γ for A_R and r≈R^(1/8) for D_R. Proved D_R with term R^(−a/25)|supp f| after capping, and term R^(−2a)z, probability ≤2exp(−R^(−22a)w). Dilute threshold p_R=R^−1000b, kernel norm ≤R^(100b) and remainder R^(−500b)D, fluctuations R^(−2a)w. Next sign and mixed proof using tiles of side ~R^(1+300b) and shells W=R^(300b). Current material remains unaudited in notes/.
+> 2026-12-14 09:06 UTC. Completed first adversarial audit of sections 2–13 in notes/step/audit.md. Corrected linear coefficient wording in transform after FAILED 208; no mathematical gap found. Exact finite polynomial tests notes/step/test_coefficients.py passed all input sets on small cycles. Next independent second audit as part of drafting the introduction, references and editing. Need full all-page visual inspection and check under results. Publication rule active, no previous papers edited.
 
 ## Supplementary results
 
