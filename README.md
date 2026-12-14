@@ -71,7 +71,7 @@ Found on 13 December 2026. Its papers cite Campailla and Forien (2026); Levine a
 
 The wired stationary law of ARW is stochastically monotone in the domain, so it converges locally under arbitrary exhaustions of $\mathbb Z^d$ in every dimension. This proves the infinite-volume limit conjecture of Levine and Silvestri, stated above.
 
-Found on 12 December 2026. Its papers cite Forien (2025); Levine and Liang (2024); Levine and Silvestri (2024); Rolla (2020); Armstrong and Bou-Rabee (2026).
+Found on 12 December 2026. Its papers cite Forien (2025); Levine and Liang (2024); Levine and Silvestri (2024); Rolla (2020); Armstrong and Bou-Rabee (2026). An earlier form of its positivity argument, a site-deletion operator with a positivity cone, appears in Section 5.1 of *Activated random walk: AI-generated results and proofs* (8 November 2026), a collection from the research program of Jacob Richey, on [his web page](https://jfrichey.github.io/ai.html) ([PDF](https://jfrichey.github.io/pagedocs/ai/arw-monotonicity.pdf)).
 
 - [wired](results/02-wired-limit/wired.pdf). (found 12 December 2026 · **self-contained** · [TeX](results/02-wired-limit/wired.tex))
 - [monotonicity](results/02-wired-limit/monotonicity.pdf). (found 12 December 2026 · **self-contained** · [TeX](results/02-wired-limit/monotonicity.tex))
@@ -89,7 +89,7 @@ Found from 12 December 2026 to 13 December 2026. Its papers cite Armstrong and B
 
 For symmetric nearest-neighbor ARW at every finite positive sleep rate, the hyperuniformity conjecture of Levine and Silvestri is false in dimensions four and above: the variance of $|\eta|_L$ is at least of order $L^d$ for $d\ge5$ and at least of order $L^4/\log L$ for $d=4$.
 
-Found on 13 December 2026. Its papers cite Forien (2025); Lawler and Limic (2010); Levine and Liang (2024); Levine and Silvestri (2024).
+Found on 13 December 2026. Its papers cite Forien (2025); Lawler and Limic (2010); Levine and Liang (2024); Levine and Silvestri (2024). An earlier form of its positivity argument, a site-deletion operator with a positivity cone, appears in Section 5.1 of *Activated random walk: AI-generated results and proofs* (8 November 2026), a collection from the research program of Jacob Richey, on [his web page](https://jfrichey.github.io/ai.html) ([PDF](https://jfrichey.github.io/pagedocs/ai/arw-monotonicity.pdf)).
 
 - [lower](results/04-conjecture-17-fails-in-high-dimensions/lower.pdf). (found 13 December 2026 · **self-contained** · [TeX](results/04-conjecture-17-fails-in-high-dimensions/lower.tex))
 
@@ -169,7 +169,7 @@ Found on 13 December 2026. Its papers cite Junge, Kaufman and Meisel (2026); Lev
 
 ## Credits
 
-The ideas here come from papers of S. Armstrong, A. Bou-Rabee, C. Campailla, N. Forien, C. Hoffman, T. Johnson, M. Junge, H. Kaufman, L. Levine, F. Liang, J. Meisel, J. Richey, L. T. Rolla, V. Sidoravicius, V. Silvestri, A. Stauffer and L. Taggi, and most of the problems come from Levine and Silvestri (2024). The papers behind the headline results cite these works:
+The ideas here come from papers of S. Armstrong, A. Bou-Rabee, C. Campailla, N. Forien, C. Hoffman, T. Johnson, M. Junge, H. Kaufman, L. Levine, F. Liang, J. Meisel, J. Richey, L. T. Rolla, V. Sidoravicius, V. Silvestri, A. Stauffer and L. Taggi, and from J. Richey's collection of AI-generated results on activated random walk, and most of the problems come from Levine and Silvestri (2024). The papers behind the headline results cite these works:
 
 - Armstrong and Bou-Rabee (2026): S. Armstrong and A. Bou-Rabee, *Fluctuation bounds for rotationally invariant first-passage percolation*, [arXiv:2610.42124](https://arxiv.org/abs/2610.42124), 2026.
 - Campailla and Forien (2026): C. Campailla and N. Forien, *Stochastic Sandpile Model: exact sampling and complete graph*, Electron. J. Probab. (accepted 2026), [arXiv:2507.01572](https://arxiv.org/abs/2507.01572).
@@ -182,6 +182,7 @@ The ideas here come from papers of S. Armstrong, A. Bou-Rabee, C. Campailla, N. 
 - Lawler and Limic (2010): G. F. Lawler and V. Limic, *Random Walk: A Modern Introduction*, Cambridge Studies in Advanced Mathematics, vol. 123, Cambridge University Press, Cambridge, 2010.
 - Levine and Liang (2024): L. Levine and F. Liang, *Exact sampling and fast mixing of activated random walk*, Electron. J. Probab. 29 (2024), Paper No. 1, 1-20, [arXiv:2110.14008](https://arxiv.org/abs/2110.14008).
 - Levine and Silvestri (2024): L. Levine and V. Silvestri, *Universality conjectures for activated random walk*, Probab. Surv. 21 (2024), 1-27, [arXiv:2306.01698](https://arxiv.org/abs/2306.01698).
+- Richey (2026): *Activated random walk: AI-generated results and proofs*, a collection from the research program of J. Richey, 8 November 2026, [jfrichey.github.io/ai.html](https://jfrichey.github.io/ai.html), [PDF](https://jfrichey.github.io/pagedocs/ai/arw-monotonicity.pdf).
 - Rolla (2020): L. T. Rolla, *Activated random walks on $\mathbb{Z*^d$}, Probab. Surv. 17 (2020), 478-544, [arXiv:1906.05037](https://arxiv.org/abs/1906.05037).
 - Rolla and Sidoravicius (2012): L. T. Rolla and V. Sidoravicius, *Absorbing-state phase transition for driven-dissipative stochastic dynamics on $\mathbb{Z*$}, Invent. Math. 188 (2012), 127-150, [arXiv:0908.1152](https://arxiv.org/abs/0908.1152).
 - Stauffer and Taggi (2018): A. Stauffer and L. Taggi, *Critical density of activated random walks on transitive graphs*, Ann. Probab. 46 (2018), 2190-2220.
