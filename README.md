@@ -92,7 +92,7 @@ With power-law steps, the seeded model has mean-field asymptotics as the tail ex
 
 ## The agent's latest note
 
-> 2026-12-14 05:43 UTC. notes/direct-calibration.md gives a shorter path to all inputs of fuel.tex via the full trial in the bootstrap, including the high-accuracy scalar drift from particle conservation. No need for memory.tex, tilt.tex, polynomial.tex, density.tex or orders.tex except the finite matrix argument. The critical J tail follows by the change of measure for susceptibility using E J≤Cχ. Next audit from the most delicate late test comparison, holes/diagram estimates, energy and arrivals, then finite settings.
+> 2026-12-14 06:09 UTC. Section 11 has a direct proof of (ii) from the terminal identity, a comparison of hitting probabilities on neighboring spheres and a two-step short return. No need for forest to obtain leading correction. The forest precision is still needed for local heat. At every prescribed power q the signed scalar will be fixed by the unit-weight unbounded single-source test (notes/direct-calibration.md). Next Sections 12–16 local estimates for polynomial scales and high counts, then later full induction. Current temporary manuscript compiles through 30 pages.
 
 ## Supplementary results
 
