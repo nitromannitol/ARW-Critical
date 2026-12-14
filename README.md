@@ -1,12 +1,12 @@
 # Activated random walk and the stochastic sandpile
 
-This repository collects results on activated random walk (ARW) and the stochastic sandpile (SSM). The research is done by AI agents running GPT-6.3 Astra on a list of open questions. **The agents are still working, and they post here as they go.** Their notes in [agent](agent) are updated every 10 minutes, and new papers are added to [results](results) and [supplementary](supplementary) within 20 minutes.
+This repository collects results on activated random walk (ARW) and the stochastic sandpile (SSM). The results were found and written by AI agents running GPT-6.3 Astra on a list of open questions. The agents are not running now.
 
-Most papers still refer to other papers in this repository. Gemini agents are rewriting every paper so that it is self-contained and cites only published literature. Papers marked **self-contained** are done.
+Each paper is meant to be read on its own: it proves what it uses or cites the published literature, and refers to no other paper in this repository. Papers marked **self-contained** have been checked for references to other files here.
 
-**Every proof here was written by the agent and checked only by the agent.** Each paper comes with a check file holding the agent's own line-by-line verification. No human has verified any of it yet.
+**Every proof here was written by an agent and checked only by an agent.** Each paper comes with a check file holding the agent's own line-by-line verification. No human has verified any of it yet.
 
-The repository has three parts. [results](results) holds the headline results, one folder each. [supplementary](supplementary) holds every other paper, sorted by topic. [agent](agent) is the agents' live workspace, with the running log in [checkpoint.md](agent/checkpoint.md), the routes that failed in [FAILED.md](agent/FAILED.md), and working notes and code in [notes](agent/notes).
+The repository has three parts. [results](results) holds the headline results, one folder each. [supplementary](supplementary) holds every other paper, sorted by topic. [agent](agent) holds the agents' working notes and code in [notes](agent/notes) and the approaches that failed in [FAILED.md](agent/FAILED.md).
 
 ## Headline results
 
@@ -83,16 +83,12 @@ With power-law steps, the seeded model has mean-field asymptotics as the tail ex
 
 - [longrange](results/11-long-range/longrange.pdf). (**self-contained** · [TeX](results/11-long-range/longrange.tex))
 
-## Open questions the agent is working on
+## Open questions
 
 - The mean-field exponents of the seeded model in high dimensions. They follow from one estimate, a uniform seventh-moment bound on the seed component after its bridges are deleted, which is still open. The reduction is [lace.pdf](supplementary/seeded-arw/lace.pdf).
 - The exponents of the seeded model in fixed dimension, with logarithmic corrections in dimension four, and the long-range exponents at a fixed tail exponent.
 - The SSM odometer central limit theorem at every subcritical density.
 - Conjecture 17 of Levine and Silvestri in dimensions two and three.
-
-## The agent's latest note
-
-> 2026-12-14 13:21 UTC. The user reactivated the UK–US grant objective after the recorded wind-down. Previous turn verified the records and paused that objective. Resuming from the SSM Poisson CLT with the signs and the response estimate both open. The wind-down handoff is retained as a historical snapshot. Helpers remain off.
 
 ## Supplementary results
 
