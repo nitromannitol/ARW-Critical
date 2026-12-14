@@ -2,287 +2,417 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
 \usepackage[bookmarksnumbered,hidelinks]{hyperref}
+
 \newtheorem{theorem}{Theorem}[section]
 \numberwithin{equation}{section}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\N}{\mathbb N}
-\newcommand{\E}{\mathbb E}
-\renewcommand{\P}{\mathbb P}
-\newcommand{\R}{\mathbb R}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
 \newcommand{\id}{\mathrm{Id}}
-\newcommand{\st}{\preceq_{\rm st}}
-\newcommand{\ind}{\mathbf1}
-\newcommand{\Var}{\operatorname{Var}}
-\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\st}{\preceq_{\mathrm{st}}}
+\newcommand{\ind}{\mathbf{1}}
 \newcommand{\tv}{\mathrm{TV}}
 \newcommand{\eps}{\varepsilon}
 \newcommand{\dist}{\operatorname{dist}}
 \newcommand{\norm}[1]{\left\Vert #1\right\Vert}
 \newcommand{\abs}[1]{\left| #1\right|}
+
 \title{The density conjecture and self-tuning from below\\for activated random walk}
-\author{Research manuscript for WP1}
-\date{13 December 2026}
+\author{}
+\date{}
+
 \begin{document}
 \maketitle
+
 \begin{abstract}
-We prove that the stationary density of driven activated random walk on boxes tends in probability to the critical density in every dimension. The law obtained by stabilizing subcritical Poisson inputs converges locally to the wired stationary limit as the mean tends to criticality. The proof uses stochastic order of terminal configurations. Above criticality one extra particle has a vanishing effect in total variation, even on the full terminal configuration of a growing box, when added far from the boundary. Indeed the effect on any bounded observable is asymptotically harmonic as a function of the source, and independent Poisson inputs impose a uniform square-summability bound.
+We prove that the stationary particle density of driven-dissipative activated random walk on boxes converges in probability to the infinite-volume critical density in every dimension. We also prove that the distribution obtained by stabilizing subcritical i.i.d.\ Poisson inputs converges locally to the wired stationary limit as the input mean approaches criticality from below. The proofs rely on a stochastic domination property for terminal configurations in finite networks. Above criticality, adding one extra particle far from the boundary has a vanishing effect in total variation—even on the entire terminal configuration of a growing box—because its effect on any bounded observable is asymptotically discrete harmonic as a function of the addition site, while independent Poisson inputs impose a uniform $\ell^2$-summability bound.
 \end{abstract}
 
-\section{Results}
+\section{Introduction and main results}
 
-Use continuous-time simple symmetric activated random walk on $\Z^d$, $d\ge1$, with jump rate one and sleep rate $\lambda\in(0,\infty)$. Let $\rho_c$ be the fixation threshold for independent Poisson numbers of active particles. Use $B_n=[-n,n]^d\cap\Z^d$. In a finite set $V$ particles leaving $V$ are killed. The driven chain adds one active at a uniformly chosen site and stabilizes. Denote its stationary law by $\pi_V$, coding a sleeper by one and a vacancy by zero. Write $N_U$ for the count on $U$. We use total variation distance defined by the supremum over events.
+Consider continuous-time simple symmetric activated random walk (ARW) on $\Z^d$ ($d \ge 1$) with jump rate $1$ and sleep rate $\lambda \in (0, \infty)$. Each active particle jumps at rate $1$ to a uniformly random nearest neighbor in $\Z^d$ and attempts to fall asleep at rate $\lambda$; a sleep attempt succeeds only when the particle is alone at its site, and a sleeping particle is awakened whenever an active particle jumps onto its site. Let $\rho_c \in [0, 1]$ denote the absorbing-state phase transition threshold (critical density) for the infinite-volume process started from i.i.d.\ Poisson numbers of active particles \cite[Theorem~2.13]{Rolla}: the system fixates almost surely for mean $r < \rho_c$ and stays active almost surely for mean $r > \rho_c$.
+
+Write $B_n = [-n, n]^d \cap \Z^d$ for integers $n \ge 0$. On a finite subset $V \subset \Z^d$, particles jumping out of $V$ are killed and removed from the system. A stable configuration on $V$ is encoded by a vector $\eta \in \{0,1\}^V$, where $\eta_x = 1$ denotes a sleeping particle at $x \in V$ and $\eta_x = 0$ denotes a vacancy. The driven-dissipative (wired) Markov chain on $\{0,1\}^V$ updates at each step by adding one active particle at a uniformly random site of $V$ and stabilizing the configuration. Denote its unique stationary distribution by $\pi_V$ (established in Section~\ref{monotonicity:sec:algebra}). For $U \subseteq V$, let $N_U(\eta) = \sum_{x \in U} \eta_x$ be the number of sleeping particles in $U$, and for a measure $\mu$ on $\{0,1\}^V$ let $\mu|_U$ denote its marginal on $\{0,1\}^U$. Given two probability measures $\mu, \nu$ on a finite set $\Omega$, their total variation distance is $d_{\tv}(\mu, \nu) = \sup_{E \subseteq \Omega} |\mu(E) - \nu(E)|$. For a measure $\mu$ and a real function $f$ on $\{0,1\}^V$, we write $\mu f = \langle f, \mu \rangle = \sum_{\eta \in \{0,1\}^V} f(\eta)\mu(\eta)$.
 
 \begin{theorem}\label{intro:limit}
-Along every exhaustion by finite sets the laws $\pi_V$ converge locally to the same translation-invariant law $\pi$. Its one-site mean is $\rho_c$. Moreover,
+As $V \uparrow \Z^d$ along any exhaustion of $\Z^d$ by finite subsets, the stationary distributions $\pi_V$ converge locally to a single translation-invariant probability measure $\pi$ on $\{0,1\}^{\Z^d}$. Its single-site occupation probability is $\pi(\eta_0 = 1) = \rho_c$. Moreover,
 \[
- \frac{N_{B_n}}{|B_n|}\ \xrightarrow[n\to\infty]{\P}\ \rho_c
- \qquad\text{under }\pi_{B_n}.
+ \frac{N_{B_n}}{|B_n|} \xrightarrow[n \to \infty]{\P} \rho_c \qquad \text{under } \pi_{B_n}.
 \]
 \end{theorem}
 
 \begin{theorem}\label{th:below}
-For $0\le r<\rho_c$ let $\nu_r$ be the infinite-volume stabilization of independent Poisson numbers of active particles of mean $r$. For each finite $W\subset\Z^d$,
+For $0 \le r < \rho_c$, let $\nu_r$ denote the distribution of the infinite-volume stable configuration obtained by stabilizing i.i.d.\ Poisson($r$) numbers of active particles on $\Z^d$. Then for every finite set $W \subset \Z^d$,
 \[
- d_{\tv}(\nu_r|_W,\pi|_W)\le |W|(\rho_c-r).
+ d_{\tv}(\nu_r|_W, \pi|_W) \le |W|(\rho_c - r).
 \]
-In particular the local limit from below equals the driven limit.
+In particular, $\nu_r \to \pi$ locally as $r \uparrow \rho_c$.
 \end{theorem}
 
-For a finite $V$ let $\xi$ have independent Poisson entries of mean $r$ there. For deterministic nonnegative integer input $h$ write $\mathcal L_V(h)$ for the terminal law with all particles initially active. Let $\mu_{V,r}=\E[\mathcal L_V(\xi)]$.
+For a finite set $V \subset \Z^d$ and a deterministic vector $h \in \N_0^V$ (where $\N_0 = \{0, 1, 2, \ldots\}$), write $\mathcal{L}_V(h)$ for the distribution on $\{0,1\}^V$ of the terminal stable configuration obtained by stabilizing $h_x$ initially active particles at each $x \in V$ (with no initial sleepers). For $r \ge 0$, let $\xi = (\xi_x)_{x \in V}$ be a vector of i.i.d.\ Poisson($r$) random variables, and set $\mu_{V,r} = \E[\mathcal{L}_V(\xi)]$.
 
 \begin{theorem}\label{th:poisson}
-For every $r\ge\rho_c$, the measures $\mu_{V,r}$ converge locally to $\pi$. For $r>\rho_c$ and each fixed nonnegative finitely supported integer vector $h$,
+For every $r \ge \rho_c$, the measures $\mu_{V,r}$ converge locally to $\pi$ as $V \uparrow \Z^d$ along any exhaustion by finite sets. Moreover, for every $r > \rho_c$ and every fixed finitely supported vector $h \in \N_0^{\Z^d}$,
 \[
- d_{\tv}\big(\E[\mathcal L_V(\xi+h)],\mu_{V,r}\big)\longrightarrow 0
- \qquad(V\uparrow\Z^d).
+ d_{\tv}\big(\E[\mathcal{L}_V(\xi + h|_V)],\, \mu_{V,r}\big) \longrightarrow 0 \qquad (V \uparrow \Z^d),
 \]
-The latter distance uses all sites of $V$.
+where the total variation distance is taken over the entire configuration space $\{0,1\}^V$.
 \end{theorem}
 
-The one-dimensional density conjecture was proved by Hoffman, Johnson and Junge \cite{HJJ}. Forien \cite{Forien} gave a new proof using superadditivity. We include the finite comparison from the wired-limit manuscript of this project in Section~\ref{sec:monotonicity}, so the argument here needs no other project proofs. The key new use of the comparison is as follows. At a supercritical input, add one particle throughout a fixed subbox. This forces the terminal law to dominate the stationary law of that subbox. By the last assertion of Theorem~\ref{th:poisson}, these additions have vanishing cost in distribution. The mean number retained in the large box is bounded by the input mean, giving the desired upper bound after a bulk limit.
+In dimension $d = 1$, the density conjecture (the equality of the limiting stationary density and $\rho_c$) was first proved by Hoffman, Johnson, and Junge \cite{HJJ}, and Forien \cite{Forien} subsequently gave another proof via superadditivity. In higher dimensions, the conjecture was formulated by Levine and Silvestri \cite[Section~4]{LS}. Here we establish the density conjecture, the existence of the infinite-volume wired limit, and the convergence of subcritical stabilized Poisson measures to that limit in all dimensions $d \ge 1$.
+
+Our proof begins in Section~\ref{sec:monotonicity} with a finite-network stochastic comparison theorem for terminal configurations under both input additions and domain enlargement. Section~\ref{sec:active} establishes the total variation stability of supercritical Poisson stabilization under single-particle additions (Theorem~\ref{th:poisson} for $r > \rho_c$): adding one particle at every site of a fixed subbox $U \subset V$ forces the terminal law on $U$ to dominate $\pi_U$ by domain monotonicity, yet alters the global terminal law by $o(1)$ in total variation as $V \uparrow \Z^d$. Section~\ref{sec:identify} combines this domination with particle conservation and subcritical fixation bounds to identify $\pi(\eta_0 = 1) = \rho_c$ and complete the proofs of Theorems~\ref{intro:limit}, \ref{th:below}, and~\ref{th:poisson}.
+
 
 \section{Domain monotonicity}\label{sec:monotonicity}
+
 \subsection{A finite-network comparison}
-Let $V$ be finite and let $P$ be a nonnegative substochastic matrix on $V$ of spectral radius less than one, with zero diagonal. Write $\partial$ for an absorbing sink, $P_{i\partial}=1-\sum_{j\in V}P_{ij}$. We may distinguish the edges to the sink by labels. A particle jumps at rate one according to these probabilities and attempts to sleep at rate $\lambda_i\in(0,\infty)$ at $i$. A sleep attempt succeeds only for a lone particle. A new arrival awakens a sleeper. A jump to the sink removes the particle. We write $s_i=\lambda_i/(1+\lambda_i)$ and $a_i=(1-s_i)/s_i$. Identify stable configurations with subsets of $V$ by coding a sleeper as one. Use $\st$ for stochastic order, testing against every increasing real function on this finite partially ordered set.
 
-For a vector $h$ of nonnegative integers let $\mathcal L_V(h)$ denote the terminal law from $h$ active particles and no sleepers. Write $\pi_V=\mathcal L_V(\mathbf 1_V)$, the wired law of Proposition 9 in Levine and Silvestri \cite{LS}. On subsets take the induced matrix and send jumps leaving the subset to the sink.
+Let $V$ be a finite vertex set, and let $P = (P_{ij})_{i,j \in V}$ be a nonnegative substochastic matrix on $V$ with zero diagonal and spectral radius strictly less than $1$. Introduce an absorbing sink $\partial$ with transition probabilities $P_{i\partial} = 1 - \sum_{j \in V} P_{ij}$ ($i \in V$). We allow the jump edges from $i$ to $\partial$ to carry distinct labels (for instance, to distinguish exits through different boundary edges). Each active particle at $i \in V$ jumps at rate $1$ according to $(P_{ij})_{j \in V}$ and $P_{i\partial}$, and attempts to sleep at rate $\lambda_i \in (0, \infty)$; a sleep attempt succeeds only when the particle is alone at $i$, arrivals wake sleepers, and jumps to $\partial$ remove the particle. Set $s_i = \lambda_i / (1 + \lambda_i) \in (0, 1)$ and $a_i = (1 - s_i)/s_i = \lambda_i^{-1}$.
+
+Identify each stable configuration $\eta \in \{0,1\}^V$ with its occupied subset $\{i \in V : \eta_i = 1\} \subseteq V$, equipped with the coordinatewise partial order. For two probability measures $\mu, \nu$ on $\{0,1\}^V$, write $\mu \st \nu$ ($\nu$ stochastically dominates $\mu$) if $\mu f \le \nu f$ for every coordinatewise nondecreasing function $f : \{0,1\}^V \to \R$.
+
+For $h \in \N_0^V$, let $\mathcal{L}_V(h)$ be the terminal distribution on $\{0,1\}^V$ starting from $h_i$ active particles at each $i \in V$ and no sleepers. Write $\ind_V$ for the all-ones vector on $V$. By the exact sampling theorem of Levine and Liang \cite{LL24} (see also \cite[Section~4]{LS}, and the short self-contained proof in Section~\ref{monotonicity:sec:algebra}), $\pi_V = \mathcal{L}_V(\ind_V)$ is the unique stationary distribution of the driven chain on $V$ with uniform additions. For a subset $U \subseteq V$, we equip $U$ with the restricted substochastic matrix $(P_{ij})_{i,j \in U}$, routing all jumps from $U$ into $V \setminus U$ to the sink.
+
 \begin{theorem}\label{monotonicity:th:main}
-For every such network,
+For every finite network $(V, P, (\lambda_i)_{i \in V})$ as above,
 \begin{align}
- h\le h'&\quad\Longrightarrow\quad
-      \mathcal L_V(h)\st\mathcal L_V(h'),\label{monotonicity:eq:input}\\
- U\subset V&\quad\Longrightarrow\quad
-      \mathcal L_U(h|_U)\st \mathcal L_V(h)|_U .
-      \label{monotonicity:eq:domain}
+ h \le h' \quad &\Longrightarrow \quad \mathcal{L}_V(h) \st \mathcal{L}_V(h'), \label{monotonicity:eq:input}\\
+ U \subseteq V \quad &\Longrightarrow \quad \mathcal{L}_U(h|_U) \st \mathcal{L}_V(h)|_U. \label{monotonicity:eq:domain}
 \end{align}
-In particular $\pi_U\st\pi_V|_U$.
+In particular, $\pi_U \st \pi_V|_U$ whenever $U \subseteq V$.
 \end{theorem}
-\begin{proof}[Local convergence in Theorem~\ref{intro:limit}]
 
-Every finite restriction of simple random walk on $\Z^d$ has a transient walk since from each vertex there is a path to the sink. For each finite $T$ the probability that all sites in $T$ are occupied tends to its supremum over the finite supersets, by \eqref{monotonicity:eq:domain}. This also holds along any sequence eventually containing every fixed finite set. Finite inclusion-exclusion gives convergence of every cylinder probability. The resulting probability distributions are consistent and give a probability measure by extension. The supremum description commutes with translations.
+Before proving Theorem~\ref{monotonicity:th:main}, we deduce the local convergence assertion of Theorem~\ref{intro:limit}.
+
+\begin{proof}[Proof of local convergence in Theorem~\ref{intro:limit}]
+On any finite $V \subset \Z^d$, the restricted simple random walk matrix has spectral radius strictly less than $1$ because every site has a path to $\Z^d \setminus V$. For any finite $T \subset \Z^d$, the function $\eta \mapsto \prod_{x \in T} \eta_x$ is nondecreasing on $\{0,1\}^T$, so by \eqref{monotonicity:eq:domain} applied to $h = \ind_V$, the probability $\pi_V(\eta_x = 1 \text{ for all } x \in T)$ is nondecreasing in $V$ (for $V \supseteq T$). Therefore it converges along any exhaustion $V \uparrow \Z^d$ to its supremum over all finite sets $V \supseteq T$. By inclusion--exclusion, every cylinder probability $\pi_V(\eta|_W = \sigma)$ converges to a limit independent of the exhaustion. These finite-dimensional limits are consistent and hence define a unique probability measure $\pi$ on $\{0,1\}^{\Z^d}$ by Kolmogorov's extension theorem. Since the supremum over finite supersets commutes with lattice translations, $\pi$ is translation-invariant.
 \end{proof}
 
-Forien \cite[Lemma 7 and Section 3]{Forien} proved monotonicity of the total count in the active input and a stochastic superadditivity theorem for counts on the line. We use his idea of modifying the instructions at a vertex from infinity backwards. We compare full configurations by working with measures in a cone, defined in Section~\ref{monotonicity:sec:cone}. A version with a count of returns to the vertex permits us to dispense with any ordering of the other vertices in space.
+Forien \cite[Lemma~7 and Section~3]{Forien} proved stochastic monotonicity of the total particle count with respect to the active input and a stochastic superadditivity property on $\Z$ by modifying instructions at a vertex from infinity backwards. We adapt that backward-modification idea to compare full configurations on arbitrary finite networks by working with measures in a positivity cone (Section~\ref{monotonicity:sec:cone}) and tracking return counts to a single vertex (Section~\ref{monotonicity:sec:exits}).
 
 \subsection{A projection for avoiding a site}\label{monotonicity:sec:algebra}
-Here and below, one may use independent site instructions. At each toppling of an active site $i$ the next instruction is a sleep attempt with probability $s_i$ and otherwise a jump with the given jump law. We use the usual abelian property, including the counts of jumps through labelled edges. To recall the reason, given the initial stable bit $b$ and a positive total of $l$ active inputs, the cumulative number of jumps to local stability is $l+b-\beta_{l+b-1}$, where $\beta_k$ indicates a sleep attempt in the gap after $k$ jumps and before the next jump. This is nondecreasing in $l$, with value zero assigned at $l=0$. A legal partial sequence cannot be first to exceed any site's jump count in a complete stabilization, by comparing the available inputs there. This proves uniqueness of the jump counts, hence of the final bits. Inputs may be held for later delivery. Termination for bounded total particle number follows from the positive probability in a bounded batch of making only jumps towards the sink along shortest paths. These facts also justify successive additions with fresh instructions. We use the same argument with a site held as an extra sink.
 
-These observations also verify the sampling assertion for the finite chain. After one addition at each site of any stable configuration, hold one active particle at every vertex and route all excess by compulsory jumps to the sink. The remaining fresh instructions give exactly the law $\pi_V$. The product of the addition operators thus sends every probability measure to $\pi_V$, which by commutation is invariant under every individual addition. For the uniform drive the common word containing each site once has positive probability in $|V|$ steps and gives exactly the same law from any state. Hence the chain contracts total variation after that many steps and this invariant probability is unique. This argument also covers disconnected sets. We use uniform drive throughout, with no uniqueness claim for driving a single component.
+We use the standard sitewise instruction representation of ARW (see \cite[Section~2.1]{Rolla}): each site $i \in V$ carries an infinite stack of independent instructions, each of which is a sleep attempt with probability $s_i$ and a jump to $j \in V \cup \{\partial\}$ with probability $(1 - s_i) P_{ij}$. Toppling an active site $i$ executes its next unused instruction; a sleep attempt when at least two particles are present has no effect.
 
-The same calculation shows that $\mathcal L_V(h)=\pi_V$ whenever $h\ge\mathbf1_V$. In particular \eqref{monotonicity:eq:input} implies
+We recall the abelian property (including counts of jumps across labeled sink edges). Suppose site $i \in V$ initially holds $b \in \{0, 1\}$ sleeping particles and receives a total of $l \ge 1$ active arrivals (counting initial active particles). Between each consecutive pair of jumps in the stack at $i$, let $\beta_k \in \{0, 1\}$ ($k \ge 0$) indicate whether at least one sleep instruction appears after the $k$th jump and before the $(k+1)$st jump. To reach a locally stable state at $i$, the cumulative number of jumps executed from $i$ must equal $l + b - \beta_{l+b-1}$: the first $l + b - 1$ departures are forced because at least two particles are present whenever fewer jumps have occurred, and when one particle remains it either sleeps ($\beta_{l+b-1} = 1$) or makes one last jump ($\beta_{l+b-1} = 0$). Assigning $0$ jumps when $l = 0$, the required jump count is a nondecreasing function of $l$ for each fixed $b \in \{0,1\}$. Consequently, no legal partial sequence of topplings can ever be the first to exceed the jump count of a complete stabilizing sequence at any site $i$, because up to that step every other site has used a prefix of the complete sequence's jump instructions, so the arrivals at $i$ cannot exceed those of the complete sequence. It follows that the terminal configuration and the counts of all jumps (including labeled sink exits) do not depend on the order of legal topplings, and active inputs may be delayed. Stabilization terminates almost surely from any finite initial configuration: because the spectral radius of $P$ is strictly less than $1$, every vertex has a directed path of length at most $|V|$ to $\partial$, so with uniformly positive probability the next bounded batch of instructions routes particles along shortest paths to $\partial$ until the system stabilizes. Moreover, after any legal stabilization, all unused instructions remain independent with their original law, justifying sequential additions with fresh stacks. The same facts hold when any subset $D \subseteq V$ is turned into an additional absorbing sink.
+
+These observations also yield a short proof that $\pi_V = \mathcal{L}_V(\ind_V)$ is the unique stationary distribution of the driven chain on $V$. Starting from any stable configuration $\eta \in \{0,1\}^V$ and adding one active particle at every site of $V$, we may hold one active particle at each vertex and route the remaining $\eta$ particles by compulsory jumps until they exit to $\partial$. The remaining fresh instructions stabilize $\ind_V$ to a configuration with law $\mathcal{L}_V(\ind_V)$. Thus the composition of the $|V|$ single-site addition operators maps every probability measure to $\mathcal{L}_V(\ind_V)$. Since the addition operators commute by the abelian property, $\mathcal{L}_V(\ind_V)$ is invariant under every single-site addition. Under uniform additions, the sequence of $|V|$ additions visiting every site of $V$ once occurs with positive probability in $|V|$ steps and produces $\mathcal{L}_V(\ind_V)$ regardless of the starting state; hence total variation distance to $\mathcal{L}_V(\ind_V)$ contracts geometrically and the stationary distribution is unique (even if $V$ is disconnected).
+
+The same holding argument shows that $\mathcal{L}_V(h) = \pi_V$ whenever $h \ge \ind_V$. In particular, once \eqref{monotonicity:eq:input} is proved, comparing $h$ with $h + \ind_V$ gives the saturation bound
 \begin{equation}\label{eq:saturation}
- \mathcal L_V(h)\st\pi_V\qquad(h\ge0)
+ \mathcal{L}_V(h) \st \pi_V \qquad (h \in \N_0^V).
 \end{equation}
-by adding one input everywhere.
 
-Let $z$ weight one designated class of jumps to the sink. For each $i$, $A_i=A_i(z)$ is the operator on column measures obtained by adding one active at $i$ and stabilizing, weighting outcomes by $z^k$ for $k$ designated exits. These are matrices of polynomials, since the number of exits is bounded by the initial mass. For now $z=1$ is allowed everywhere. For $D\subset V$ use $A_j^D$ on $V\setminus D$, giving weight zero to any outcome with a jump into $D$, and set $A_j^D=0$ for $j\in D$. Labelled sink jumps elsewhere are still weighted. Write
+Now fix a designated subset of edges from $V$ to the sink $\partial$, and let $z$ be a formal indeterminate tracking the number of exits along designated edges. Write $P_{i\partial} = p_i^0 + p_i^1$, where $p_i^1$ is the probability of jumping from $i$ along a designated sink edge and $p_i^0$ is the probability of jumping along an ordinary sink edge. Identify column vectors on $\{0,1\}^V$ with signed measures on $\{0,1\}^V$, with standard basis vectors $\delta_T$ (point mass on the configuration $T \subseteq V$, where $\delta_\varnothing$ is the empty configuration). For each $i \in V$, let $A_i = A_i(z)$ be the linear operator on measures obtained by adding one active particle at $i$ and stabilizing, multiplying each outcome by $z^k$ where $k$ is the number of particles exiting along designated sink edges during that stabilization. Because the number of exits is bounded by the total number of particles, the matrix entries of $A_i(z)$ are polynomials in $z$ with nonnegative coefficients. For any subset $D \subseteq V$, let $A_j^D = A_j^D(z)$ ($j \in V \setminus D$) be the corresponding operator on measures on $\{0,1\}^{V \setminus D}$ where jumps into $D$ are given weight $0$ (discarded), while designated exits elsewhere are still weighted by $z$; set $A_j^D = 0$ for $j \in D$. Define
 \[
- B_i^D=\sum_{j\in V}P_{ij}A_j^D+
-             (p_i^0+p_i^1 z)\id,\qquad
- R_i^D=s_i^{-1} A_i^D-a_i B_i^D ,
+ B_i^D = \sum_{j \in V} P_{ij} A_j^D + (p_i^0 + p_i^1 z)\id, \qquad
+ R_i^D = s_i^{-1} A_i^D - a_i B_i^D \qquad (i \in V),
 \]
-where $p_i^0,p_i^1$ sum to $P_{i\partial}$ and distinguish ordinary and designated sink edges. Omit the superscript when $D$ is empty. In particular $B_i^D$ is defined also at $i\in D$. We have
+omitting the superscript when $D = \varnothing$. Note that $B_i^D$ is defined for $i \in D$ as well (representing one jump out of $i$ that avoids $D$, followed by stabilization in $V \setminus D$). We claim that
 \begin{equation}\label{monotonicity:eq:alg}
- A_i^D(A_i^D-B_i^D)=0,\qquad
- \prod_{i\in T}R_i^D\,\delta_\varnothing=\delta_T
- \quad (T\subset V\setminus D).
+ A_i^D(A_i^D - B_i^D) = 0 \quad (i \in V), \qquad
+ \prod_{i \in T} R_i^D \delta_\varnothing = \delta_T \quad (T \subseteq V \setminus D).
 \end{equation}
-Indeed all additions commute, including the weights. Two particles added at $i$ force a jump, giving the first identity. For the second, on any state empty at $i\notin D$ the operator $A_i^D$ produces a sleeper there with probability $s_i$ and otherwise acts by $B_i^D$. Solving for insertion of the sleeper gives $R_i^D$.
+Indeed, all operators $A_j^D$ commute by the abelian property (including exit weights). Adding two active particles at $i \in V \setminus D$ forces at least one particle to jump from $i$ before stabilization, giving $(A_i^D)^2 = A_i^D B_i^D$, which is the first identity (and for $i \in D$ both sides vanish since $A_i^D = 0$). For the second identity, on any configuration $S \subseteq V \setminus D$ with $i \notin S$, adding an active particle at $i$ either produces a sleeper at $i$ on the first instruction (probability $s_i$, yielding $\delta_{S \cup \{i\}}$) or jumps on the first instruction (probability $1 - s_i$, acting by $B_i^D$); thus $A_i^D \delta_S = s_i \delta_{S \cup \{i\}} + (1 - s_i) B_i^D \delta_S$, and solving for $\delta_{S \cup \{i\}}$ gives $R_i^D \delta_S = \delta_{S \cup \{i\}}$. Inducting on $|T|$ yields the second identity of \eqref{monotonicity:eq:alg}.
 
-It is useful to identify a measure with a polynomial in the addition operators applied to $\delta_\varnothing$. We give details to justify substitutions. Work over the field of rational functions of $z$, or over the reals for $z=1$. In the commutative algebra with generators $A_i$ and the first relations in \eqref{monotonicity:eq:alg} for $D=\varnothing$, squarefree monomials span. For any fixed degree bound, move one excess particle at a multiply occupied site by a jump according to the relation. For designated exits include the corresponding scalar weight. The finite system of linear equations reducing these monomials to squarefree ones has invertible transient part $I-H$ at $z=1$, since the procedure terminates by the same distance-to-sink argument. Thus $I-H$ is invertible over the rational functions as well. The second relation in \eqref{monotonicity:eq:alg} now shows that evaluation on the empty state is an isomorphism of vector spaces. The argument is unchanged in a reduced graph, with terms hitting a forbidden site removed.
+We now identify measures with polynomials in the commuting operators $(A_i)_{i \in V}$ applied to $\delta_\varnothing$. Work over the field $\R(z)$ of rational functions of $z$ (or over $\R$ when $z = 1$). Let $\mathcal{A}_V$ be the commutative algebra over $\R(z)$ generated by symbols $(A_i)_{i \in V}$ subject to the relations $A_i^2 = A_i B_i$ ($i \in V$). We claim that the $2^{|V|}$ squarefree monomials $\prod_{i \in S} A_i$ ($S \subseteq V$) span $\mathcal{A}_V$. Indeed, fix a degree bound $m \ge 1$. For any non-squarefree monomial of degree at most $m$, pick an index $i$ appearing with exponent at least $2$ and replace $A_i^2$ by $A_i B_i = \sum_{j \in V} P_{ij} A_i A_j + (p_i^0 + p_i^1 z) A_i$, which moves one excess particle by a step of the walk $P$ (or removes it to the sink) without increasing the degree. Collecting these linear equations over all non-squarefree monomials of degree at most $m$ yields a finite linear system $(I - H(z)) u = v$, where $v$ is a linear combination of squarefree monomials and $H(1)$ is the substochastic transition matrix of one step of moving an excess particle among non-squarefree monomials of degree at most $m$. Because every excess particle eventually reaches the sink with probability $1$, the matrix $H(1)$ has spectral radius strictly less than $1$, so $\det(I - H(1)) \ne 0$. Hence $\det(I - H(z))$ is a nonzero polynomial in $z$, so $I - H(z)$ is invertible over $\R(z)$ and every monomial reduces uniquely to a linear combination of squarefree monomials. On the other hand, the second identity of \eqref{monotonicity:eq:alg} expresses all $2^{|V|}$ basis states $\delta_T$ ($T \subseteq V$) as polynomials in $(A_i)$ applied to $\delta_\varnothing$. Therefore $\dim_{\R(z)} \mathcal{A}_V = 2^{|V|}$, the squarefree monomials form a basis of $\mathcal{A}_V$, and the evaluation map $p(A) \mapsto p(A)\delta_\varnothing$ is a vector-space isomorphism from $\mathcal{A}_V$ onto the space of measures on $\{0,1\}^V$ over $\R(z)$. The identical argument shows that for any $D \subseteq V$, the algebra $\mathcal{A}_{V \setminus D}$ has dimension $2^{|V \setminus D|}$ and maps isomorphically onto measures on $\{0,1\}^{V \setminus D}$.
 
-Define $q_D$ by substituting $A_j^D$ for $A_j$ and evaluating on the reduced empty state. This is well defined by the relations and has polynomial entries in the stable bases by the formula for $\delta_T$. It intertwines multiplication by $A_j$ with $A_j^D$. Successive substitutions on reduced graphs compose to the substitution for the union, in either order. Let $e_D$ embed the reduced stable measures with every site of $D$ empty. Then $q_D e_D=\id$ by \eqref{monotonicity:eq:alg}. For singletons abbreviate $q_{\{i\}}=q_i$, $Q_i=e_{\{i\}}q_i$. From $R_i^{\{i\}}=-a_i B_i^{\{i\}}$ we get, writing $\mu_i^b$ for the unnormalized slice at bit $b$ on the other sites,
+Because the operators $(A_j^D)_{j \in V}$ satisfy the defining relations $A_i^D(A_i^D - B_i^D) = 0$ of $\mathcal{A}_V$, substitution $A_j \mapsto A_j^D$ induces a well-defined algebra homomorphism $\mathcal{A}_V \to \mathcal{A}_{V \setminus D}$, and via the evaluation isomorphisms a linear map $q_D = q_D(z)$ from measures on $\{0,1\}^V$ to measures on $\{0,1\}^{V \setminus D}$ satisfying
+\[
+ q_D\big(p(A)\delta_\varnothing\big) = p(A^D)\delta_\varnothing^{(V \setminus D)}.
+\]
+Since every basis vector $\delta_T$ ($T \subseteq V$) equals $\prod_{i \in T} R_i \delta_\varnothing$, we have $q_D(\delta_T) = \prod_{i \in T} R_i^D \delta_\varnothing^{(V \setminus D)}$, which is a polynomial in $z$ (so $q_D(z)$ has polynomial matrix entries in the standard basis and may be evaluated at $z = 1$). By definition, $q_D$ intertwines $A_j$ with $A_j^D$ ($q_D A_j = A_j^D q_D$), and successive substitutions compose cleanly: $q_{D_2}^{(V \setminus D_1)} q_{D_1} = q_{D_1 \cup D_2}$ for disjoint $D_1, D_2 \subseteq V$.
+
+Let $e_D$ embed measures on $\{0,1\}^{V \setminus D}$ into measures on $\{0,1\}^V$ by setting all sites of $D$ to be empty: $e_D(\delta_S^{(V \setminus D)}) = \delta_S$ for $S \subseteq V \setminus D$. By \eqref{monotonicity:eq:alg}, $q_D e_D = \id$. For a singleton $D = \{i\}$, write $q_i = q_{\{i\}}$ and $Q_i = e_{\{i\}} q_i$. Since $R_i^{\{i\}} = -a_i B_i^{\{i\}}$, applying $q_i$ to $\delta_T = \prod_{j \in T} R_j \delta_\varnothing$ gives $q_i(\delta_T) = \delta_T^{(V \setminus \{i\})}$ if $i \notin T$, and $q_i(\delta_T) = -a_i B_i^{\{i\}} \delta_{T \setminus \{i\}}^{(V \setminus \{i\})}$ if $i \in T$. Decomposing any measure $\mu$ on $\{0,1\}^V$ into its unnormalized slices $\mu_i^0, \mu_i^1$ on $\{0,1\}^{V \setminus \{i\}}$ according to $\eta_i = 0$ or $\eta_i = 1$, we obtain
 \begin{equation}\label{monotonicity:eq:projection}
- q_i\mu=\mu_i^0-a_i B_i^{\{i\}}\mu_i^1 .
+ q_i \mu = \mu_i^0 - a_i B_i^{\{i\}} \mu_i^1.
 \end{equation}
-This formula holds within each reduced graph too. In particular the projection $Q_i$ is signed. On products of active additions applied to the empty state, $q_i$ gives exactly their terminal law on the event that $i$ receives no input, with the same exit weights.
+The same formula holds inside every reduced graph $V \setminus D$ for $i \notin D$. Notice that $q_i$ has negative matrix entries in general. However, on any product of active additions applied to the empty state, $q_i\big(\prod_{j \in V} A_j^{h_j} \delta_\varnothing\big) = \prod_{j \in V} (A_j^{\{i\}})^{h_j} \delta_\varnothing^{(V \setminus \{i\})}$, which is precisely the unnormalized exit-weighted terminal distribution of stabilizing $h$ active particles restricted to the event that site $i$ receives no particles (neither initially nor by jumps).
 
 \subsection{Positivity and the effect of one more input}\label{monotonicity:sec:cone}
-In this section set $z=1$. Consider the cone of measures
+
+Throughout this subsection we set $z = 1$. Define the cone of nonnegative measures
 \[
- \mathcal K=\{\mu\ge0:\ Q_i\mu\ge0\text{ for all }i\}.
+ \mathcal{K} = \big\{\mu \ge 0 : Q_i \mu \ge 0 \text{ for all } i \in V\big\},
 \]
-All these inequalities are entrywise. The laws $\mathcal L_V(h)$ belong to $\mathcal K$ by the last observation. In particular they have the correct sign even though the operators $Q_i$ have negative entries.
+where inequalities between measures are understood entrywise in the standard basis $\{\delta_T : T \subseteq V\}$. By the probabilistic interpretation at the end of Section~\ref{monotonicity:sec:algebra}, $\mathcal{L}_V(h) \in \mathcal{K}$ for every $h \in \N_0^V$.
 
 \begin{lemma}\label{monotonicity:le:preserve}
-For $\mu\in\mathcal K$ and any $i,j$,
+For every $\mu \in \mathcal{K}$ and all $i, j \in V$,
 \[
- Q_i Q_j\mu\le Q_i\mu .
+ Q_i Q_j \mu \le Q_i \mu.
 \]
-Consequently $M_j=\id-s_j Q_j$ takes $\mathcal K$ into itself without increasing total mass.
+Consequently, for every $j \in V$, the operator $M_j = \id - s_j Q_j$ maps $\mathcal{K}$ into $\mathcal{K}$ and does not increase total mass ($\|M_j \mu\|_1 \le \|\mu\|_1$).
 \end{lemma}
+
 \begin{proof}
-The case $i=j$ is idempotence. Suppose $i\ne j$. Let $\nu=q_j\mu\ge0$ on $V\setminus\{j\}$. Apply \eqref{monotonicity:eq:projection} at $i$ to the embedding of $\nu$ with $j$ empty. The subtracted term includes the law of the outcomes that also avoid $j$, since its input $\nu_i^1$ is nonnegative. Removing all other outcomes of that term therefore gives an upper bound, precisely the projection in the graph already avoiding $j$, embedded with $i,j$ empty. Hence
+If $i = j$, then $Q_i^2 = Q_i$ since $q_i e_{\{i\}} = \id$. Suppose $i \ne j$, and put $\nu = q_j \mu \ge 0$ on $\{0,1\}^{V \setminus \{j\}}$. Applying \eqref{monotonicity:eq:projection} at $i$ to $Q_j \mu = e_{\{j\}} \nu$ gives
 \[
- Q_i Q_j\mu\le e_{\{i,j\}} q_{\{i,j\}}\mu.
+ q_i Q_j \mu = (e_{\{j\}} \nu)_i^0 - a_i B_i^{\{i\}} (e_{\{j\}} \nu)_i^1.
 \]
-Conversely, compute the right hand side by first projecting off $i$ and then off $j$ in the reduced graph. Since $q_i\mu\ge0$, dropping the entire subtracted term in the second projection gives at most $Q_i\mu$. This proves the inequality. By \eqref{monotonicity:eq:projection}, $0\le Q_j\mu\le\mu$, and
+Because $(e_{\{j\}} \nu)_i^1 \ge 0$ and the matrix $B_i^{\{i\}}$ has nonnegative entries whose outcomes avoiding $j$ form precisely the embedded operator $e_{\{j\}}^{(V \setminus \{i\})} B_i^{\{i,j\}}$, discarding the outcomes of $B_i^{\{i\}} (e_{\{j\}} \nu)_i^1$ that visit $j$ can only increase the right-hand side. The resulting upper bound is precisely the projection at $i$ within the reduced graph $V \setminus \{j\}$, embedded with $j$ empty, which equals $e_{\{j\}}^{(V \setminus \{i\})} q_{\{i,j\}} \mu$. Embedding with $i$ empty gives
 \[
- Q_i M_j\mu\ge (1-s_j)Q_i\mu\ge0.
+ Q_i Q_j \mu \le e_{\{i,j\}} q_{\{i,j\}} \mu.
 \]
-These give all assertions.
+Conversely, compute $q_{\{i,j\}} \mu$ by first projecting off $i$ to obtain $q_i \mu \ge 0$ on $V \setminus \{i\}$, and then projecting off $j$ in $V \setminus \{i\}$ via the reduced-graph version of \eqref{monotonicity:eq:projection}:
+\[
+ q_{\{i,j\}} \mu = (q_i \mu)_j^0 - a_j B_j^{\{i,j\}} (q_i \mu)_j^1 \le (q_i \mu)_j^0.
+\]
+Embedding with $i, j$ empty gives $e_{\{i,j\}} q_{\{i,j\}} \mu \le Q_i \mu$, since $(q_i \mu)_j^0$ is the restriction of $q_i \mu \ge 0$ to configurations with $j$ empty. Combining the two inequalities gives $Q_i Q_j \mu \le Q_i \mu$.
+
+Furthermore, by \eqref{monotonicity:eq:projection} applied to $\mu \ge 0$, we have $0 \le Q_j \mu \le e_{\{j\}} \mu_j^0 \le \mu$. Hence $M_j \mu = \mu - s_j Q_j \mu \ge (1 - s_j)\mu \ge 0$, $\|M_j \mu\|_1 \le \|\mu\|_1$, and for every $i \in V$,
+\[
+ Q_i M_j \mu = Q_i \mu - s_j Q_i Q_j \mu \ge (1 - s_j) Q_i \mu \ge 0,
+\]
+so $M_j \mu \in \mathcal{K}$.
 \end{proof}
 
 \begin{lemma}\label{monotonicity:le:diff}
-If $\mu\in\mathcal K$ and $f$ is increasing, then
-$\langle f,(A_i-\id)\mu\rangle\ge0$ for every $i$.
+If $\mu \in \mathcal{K}$ and $f : \{0,1\}^V \to \R$ is coordinatewise nondecreasing, then $\langle f, (A_i - \id)\mu \rangle \ge 0$ for every $i \in V$.
 \end{lemma}
+
 \begin{proof}
-The kernel of $q_i$ is spanned by squarefree active monomials containing $A_i$, viewed as measures. Indeed they are in the kernel, and the others project to a basis of the reduced space by the dimension argument in Section~\ref{monotonicity:sec:algebra}. Thus $(A_i-B_i)(\id-Q_i)=0$ by \eqref{monotonicity:eq:alg}. We get the exact recursion
+Under the isomorphism of Section~\ref{monotonicity:sec:algebra}, the $2^{|V|-1}$ squarefree monomials in $(A_j)_{j \in V}$ that contain $A_i$ lie in $\ker q_i$ (since $A_i^{\{i\}} = 0$), while the remaining $2^{|V|-1}$ squarefree monomials map under $q_i$ to a basis of measures on $\{0,1\}^{V \setminus \{i\}}$. Therefore $\ker q_i$ (and hence $\operatorname{im}(\id - Q_i)$) is spanned by $\{A_i \nu : \nu \in \R^{\{0,1\}^V}\}$. By \eqref{monotonicity:eq:alg}, $(A_i - B_i) A_i = 0$, so $(A_i - B_i)(\id - Q_i) = 0$, i.e.\ $(A_i - B_i)\mu = (A_i - B_i) Q_i \mu$.
+
+Using $s_i R_i = A_i - (1 - s_i) B_i$, we verify the exact recursion
 \begin{equation}\label{monotonicity:eq:diff}
- (A_i-\id)\mu
-   =s_i(R_i-\id) Q_i\mu
-     +\sum_{j\in V}P_{ij}(A_j-\id)M_i\mu .
+ (A_i - \id)\mu = s_i (R_i - \id) Q_i \mu + \sum_{j \in V} P_{ij} (A_j - \id) M_i \mu.
 \end{equation}
-To check this, the sum is $(B_i-\id)M_i\mu$, and $s_i R_i=A_i-(1-s_i)B_i$.
-The first term paired with $f$ is nonnegative, since $R_i$ simply fills site $i$ in the nonnegative measure $Q_i\mu$. Iterate the recursion along a killed walk, updating the measure by $M_i$ before each jump from $i$. Every new first term has the same sign by Lemma~\ref{monotonicity:le:preserve}. After $l$ iterations the remaining pairing is bounded in absolute value by $2\|f\|_\infty\|\mu\|_1$ times the probability the walk survives $l$ jumps. This goes to zero.
+Indeed, the sum on the right equals $(B_i - \id) M_i \mu = (B_i - \id)(\mu - s_i Q_i \mu)$ (since $B_i = \sum_{j \in V} P_{ij} A_j + P_{i\partial}\id$ at $z = 1$), so the right-hand side of \eqref{monotonicity:eq:diff} equals
+\[
+ \big(A_i - (1 - s_i) B_i - s_i \id\big) Q_i \mu + (B_i - \id)\mu - s_i (B_i - \id) Q_i \mu
+ = (A_i - B_i) Q_i \mu + (B_i - \id)\mu
+ = (A_i - \id)\mu.
+\]
+For the first term of \eqref{monotonicity:eq:diff}, since $Q_i \mu \ge 0$ is supported on configurations with site $i$ empty and $R_i$ simply places a sleeping particle at $i$ on every such configuration, monotonicity of $f$ yields $\langle f, s_i(R_i - \id) Q_i \mu \rangle \ge 0$.
+
+Now iterate \eqref{monotonicity:eq:diff} $l$ times along the killed random walk with transition matrix $P$, updating the current measure $\nu \in \mathcal{K}$ to $M_k \nu \in \mathcal{K}$ before each step out of site $k$. By Lemma~\ref{monotonicity:le:preserve}, every intermediate measure stays in $\mathcal{K}$ with $\ell^1$-norm at most $\|\mu\|_1$, so every first term has nonnegative pairing with $f$. The remaining tail after $l$ steps is a sum over $l$-step walk paths $(i = k_0, k_1, \ldots, k_l)$ in $V$ of $P_{k_0 k_1} \cdots P_{k_{l-1} k_l} \langle f, (A_{k_l} - \id) M_{k_{l-1}} \cdots M_{k_0} \mu \rangle$, whose absolute value is at most $2 \|f\|_\infty \|\mu\|_1 \sum_{k_l \in V} (P^l)_{i, k_l}$. Since $P$ has spectral radius strictly less than $1$, this remainder tends to $0$ as $l \to \infty$, proving $\langle f, (A_i - \id)\mu \rangle \ge 0$.
 \end{proof}
-Applying the lemma to $\mathcal L_V(h)$ and iterating the resulting comparisons proves \eqref{monotonicity:eq:input}.
+
+Applying Lemma~\ref{monotonicity:le:diff} to $\mu = \mathcal{L}_V(h) \in \mathcal{K}$ shows $\mathcal{L}_V(h) \st \mathcal{L}_V(h + \ind_{\{i\}})$ for each $i \in V$, and iterating over coordinates proves \eqref{monotonicity:eq:input} (and hence also \eqref{eq:saturation}).
 
 \subsection{Keeping track of exits}\label{monotonicity:sec:exits}
-Return to the polynomial weight. For a vector polynomial $g(z)=\sum_{k\ge0}z^k g_k$ write $T_r g=\sum_{k\ge r}g_k$ for its tail, with negative thresholds allowed. Suppose $\mu(z)$ has nonnegative coefficients and satisfies
-\begin{equation}\label{monotonicity:eq:tails}
- T_r\big(q_i(z)\mu(z)\big)\ge0
- \qquad(i\in V,\ r\in\Z).
-\end{equation}
-The empty state has this property. We use two operations that preserve this property.
-\begin{enumerate}
- \item add an active at a specified site $j$, stabilize and include the new designated exits in the count,
- \item discard the outcomes with current exit count less than a specified integer $b$.
-\end{enumerate}
-For the first, $q_i(z) A_j(z)\mu(z)=A_j^{\{i\}}(z)q_i(z)\mu(z)$. Multiplication by a polynomial matrix with nonnegative coefficients preserves the sign of all tails by convolution.
 
-For the second, let $\nu(z)=\sum_{k\ge b}z^k\mu_k$. At $r\ge b$ the first term of \eqref{monotonicity:eq:projection} has unchanged tail and the subtracted term can only decrease in that tail, by coefficient positivity of $B_i^{\{i\}}(z)$. At $r<b$ the new tail equals the one at $b$ because no degrees below $b$ occur. This proves preservation. In particular, after any finite list of such operations, evaluating at $1$ gives a measure in $\mathcal K$, by taking $r=0$. The argument does not condition on an exact exit count.
+We now restore the formal variable $z$ tracking designated exits to the sink. For a measure-valued polynomial $g(z) = \sum_{k \ge 0} z^k g_k$ and any integer threshold $r \in \Z$, define the tail sum $T_r g = \sum_{k \ge \max(r, 0)} g_k$. Consider polynomials $\mu(z) = \sum_{k \ge 0} z^k \mu_k$ with nonnegative coefficient measures $\mu_k \ge 0$ satisfying the tail positivity condition
+\begin{equation}\label{monotonicity:eq:tails}
+ T_r\big(q_i(z)\mu(z)\big) \ge 0 \qquad (i \in V,\ r \in \Z).
+\end{equation}
+Clearly $\mu(z) = \delta_\varnothing$ satisfies \eqref{monotonicity:eq:tails}. We show that \eqref{monotonicity:eq:tails} is preserved by two operations:
+\begin{enumerate}
+\item multiplying by $A_j(z)$ for any $j \in V$ (adding an active particle at $j$, stabilizing, and adding new designated exits to the exponent of $z$);
+\item truncating below any integer $b \ge 0$, replacing $\mu(z)$ by $\nu(z) = \sum_{k \ge b} z^k \mu_k$ (discarding outcomes with fewer than $b$ designated exits).
+\end{enumerate}
+
+For operation~1, intertwining gives $q_i(z) A_j(z) \mu(z) = A_j^{\{i\}}(z) q_i(z) \mu(z)$. Write $A_j^{\{i\}}(z) = \sum_{m \ge 0} z^m C_m$, where every matrix $C_m$ has nonnegative entries. Then for every $r \in \Z$,
+\[
+ T_r\big(A_j^{\{i\}}(z) q_i(z) \mu(z)\big) = \sum_{m \ge 0} C_m T_{r-m}\big(q_i(z)\mu(z)\big) \ge 0.
+\]
+For operation~2, let $\nu(z) = \sum_{k \ge b} z^k \mu_k$, and write $B_i^{\{i\}}(z) = \sum_{m \ge 0} z^m D_m$, where every matrix $D_m$ has nonnegative entries. By \eqref{monotonicity:eq:projection}, for any $r \ge b$,
+\begin{align*}
+ T_r\big(q_i(z)\nu(z)\big) &= \sum_{k \ge r} (\mu_k)_i^0 - a_i \sum_{m \ge 0} D_m \sum_{k \ge \max(b,\, r-m)} (\mu_k)_i^1 \\
+ &\ge \sum_{k \ge r} (\mu_k)_i^0 - a_i \sum_{m \ge 0} D_m \sum_{k \ge r-m} (\mu_k)_i^1
+ = T_r\big(q_i(z)\mu(z)\big) \ge 0,
+\end{align*}
+because $\mu_k \ge 0$ and $D_m$ has nonnegative entries. For $r < b$, since $\nu(z)$ has no terms of degree less than $b$ and $B_i^{\{i\}}(z)$ has only nonnegative powers of $z$, we have $T_r(q_i(z)\nu(z)) = T_b(q_i(z)\nu(z)) \ge 0$.
+
+In particular, after any finite sequence of operations~1 and~2 starting from $\delta_\varnothing$, evaluating the resulting polynomial at $z = 1$ gives $T_0(\mu(z)) \ge 0$ and $q_i(1)\mu(1) = T_0(q_i(z)\mu(z)) \ge 0$ for all $i \in V$, hence $\mu(1) \in \mathcal{K}$. Crucially, this argument applies only lower thresholds on the exit count, never conditioning on an exact exit count.
 
 \subsection{Changing the instructions at one site}
-Fix $x\in V$ and write $U=V\setminus\{x\}$. For $k\ge1$ modify all instructions at $x$ from the $k$th onwards into jumps to the sink, leaving all other instructions unchanged. Write $\xi_k$ for the resulting final configuration from $h$. Always stabilize $U$ first, holding $x$ fixed. After each instruction at $x$, stabilize $U$ again. This is a legal choice when $x$ is active, with stabilization complete as soon as $x$ is also stable. We have
-\[
- \mathcal L(\xi_1)|_U=\mathcal L_U(h|_U),\qquad
- \xi_k\longrightarrow \xi_\infty\quad\text{almost surely},
-\]
-where $\xi_\infty$ is the unmodified result. The second assertion follows by using the same order and the almost surely finite number of instructions in the unmodified experiment.
 
-Fix the first $k-1$ ordinary instructions at $x$. We claim that the unnormalized law on $U$ just before the $k$th instruction at $x$, giving zero weight to outcomes on which this instruction is never reached, belongs to $\mathcal K$ for $U$. In Section~\ref{monotonicity:sec:exits} designate the sink jumps from $U$ to $x$. First add and stabilize all the initial inputs on $U$, counting these jumps. If $r$ have occurred and $D$ jumps have so far been performed at $x$, the number at $x$ before the next instruction, provided the procedure continues, is
-\[
- h_x+r-D.
-\]
-For each prescribed jump among the first $k-1$ instructions impose that this number is at least one, increase $D$ by one, and if the destination lies in $U$ perform the corresponding addition and stabilization there. For each prescribed sleep attempt among the first $k-1$ instructions impose that the number is at least two. Indeed a successful sleep at this stage finishes the entire procedure since $U$ is stable. Finally impose the lower bound one for reaching the $k$th instruction. All the bounds are lower thresholds on $r$, with $D$ deterministic on the surviving outcomes. These are exactly the two operations of Section~\ref{monotonicity:sec:exits}, so the claim follows.
+We now prove \eqref{monotonicity:eq:domain}. By removing vertices one at a time, it suffices to consider $U = V \setminus \{x\}$ for a single vertex $x \in V$. Fix $h \in \N_0^V$. For each integer $k \ge 1$, modify the instruction stack at $x$ by replacing the $k$th and all subsequent instructions at $x$ with jumps directly to the sink $\partial$, leaving the first $k - 1$ instructions at $x$ and all stacks on $U$ unchanged. Let $\eta^{(k)} \in \{0,1\}^V$ be the resulting terminal configuration from $h$, and let $\eta^{(\infty)} \in \{0,1\}^V$ be the terminal configuration under the unmodified stacks.
 
-Now couple the first $k-1$ instructions for $\xi_k$ and $\xi_{k+1}$ and expose the ordinary $k$th instruction independently. If it is never reached, the results agree. Otherwise for $\xi_k$ the vertex $x$ empties out and $U$ retains its current configuration. For $\xi_{k+1}$ a sleep attempt at this instruction can only fill $x$, leaving $U$ unchanged. A sink jump gives equality. For a jump into $U$ at $j$, the result has $x$ empty and is obtained by adding at $j$ and stabilizing in $U$, since all further arrivals at $x$ will be ejected. The unused instructions on $U$ are fresh, by sequential exposure. The unnormalized measure in the claim therefore allows the use of Lemma~\ref{monotonicity:le:diff} for the restriction of any increasing test to configurations with $x$ empty. We obtain
+To stabilize under either the $k$-modified or unmodified stacks, execute the following legal toppling order: first stabilize $U$ completely while keeping $x$ frozen; thereafter, whenever $x$ is active (either holding at least two particles, or holding one active particle), execute the next instruction at $x$ and then stabilize $U$ completely again. Stabilization finishes as soon as both $U$ and $x$ are stable. Under this order,
 \[
- \mathcal L(\xi_k)\st\mathcal L(\xi_{k+1}).
+ \mathcal{L}(\eta^{(1)})|_U = \mathcal{L}_U(h|_U), \qquad \eta^{(k)} \longrightarrow \eta^{(\infty)} \quad \text{almost surely as } k \to \infty,
 \]
-Pass to the limit, restrict off $x$, and remove vertices one at a time to obtain \eqref{monotonicity:eq:domain}. This completes the proof of Theorem~\ref{monotonicity:th:main}.
+where the first equality holds because for $k = 1$ every particle at $x$ is immediately sent to the sink without ever jumping into $U$, and the almost sure convergence holds because the unmodified stabilization uses only finitely many instructions at $x$ almost surely.
 
-\section{One more particle in the active phase}
+Fix $k \ge 1$ and condition on any deterministic realization of the first $k - 1$ unmodified instructions at $x$. Let $\nu$ be the unnormalized distribution on $\{0,1\}^U$ of the stable configuration on $U$ immediately before the $k$th instruction at $x$ is executed, assigning weight $0$ to realizations where stabilization finishes before the $k$th instruction at $x$ is reached. We claim that $\nu \in \mathcal{K}_U$ (the positivity cone of Section~\ref{monotonicity:sec:cone} for the network $U$).
 
-We now use constant $\lambda$ and nearest-neighbor simple random walk. Take $r>0$ and an arbitrary deterministic extra input $a\ge0$ on $V$. For any function $0\le f\le1$ of the stable configuration let
+To prove this claim, apply Section~\ref{monotonicity:sec:exits} on the network $U$, designating all jumps from $U$ to $x$ as the $z$-weighted sink edges. Start from $\delta_\varnothing^{(U)}$ and apply operation~1 for each of the initial $h_u$ particles at each $u \in U$. Track the deterministic number $D$ of jump instructions among the prefix of the first $k - 1$ instructions at $x$ processed so far (initially $D = 0$). Whenever $r$ particles have jumped from $U$ to $x$ so far and the stabilization has not yet terminated, the number of particles currently at $x$ is $h_x + r - D$. Process the fixed instructions $1, \ldots, k - 1$ at $x$ sequentially:
+\begin{itemize}
+\item If the next prescribed instruction at $x$ is a jump (to some $j \in U \cup \{\partial\}$), it is executed if and only if $x$ holds at least one particle, i.e.\ $r \ge D + 1 - h_x$. Apply operation~2 with threshold $b = \max(0, D + 1 - h_x)$, increment $D$ by $1$, and if $j \in U$ apply operation~1 (operator $A_j(z)$) to add the jumping particle at $j$ and stabilize $U$.
+\item If the next prescribed instruction at $x$ is a sleep attempt, the procedure continues past it if and only if the sleep fails, i.e.\ $x$ holds at least two particles ($r \ge D + 2 - h_x$); indeed, if $x$ holds only one particle then it falls asleep and the entire system is already stable because $U$ is stable. Apply operation~2 with threshold $b = \max(0, D + 2 - h_x)$.
+\end{itemize}
+Finally, to reach the $k$th instruction at $x$, site $x$ must hold at least one particle ($r \ge D + 1 - h_x$); apply operation~2 once more with $b = \max(0, D + 1 - h_x)$. Evaluating at $z = 1$ produces exactly $\nu$, so $\nu \in \mathcal{K}_U$ by Section~\ref{monotonicity:sec:exits}.
+
+Now couple $\eta^{(k)}$ and $\eta^{(k+1)}$ using the same stacks on $U$ and the same first $k - 1$ instructions at $x$, and expose the $k$th unmodified instruction at $x$ independently of the history up to that moment. On the event that the $k$th instruction is never reached, $\eta^{(k)} = \eta^{(k+1)}$. On the event that it is reached, for $\eta^{(k)}$ every particle remaining at $x$ is immediately sent to the sink, leaving $x$ empty and $U$ in its current configuration (distributed according to $\nu$). For $\eta^{(k+1)}$, after executing the $k$th unmodified instruction at $x$, all subsequent instructions at $x$ are sink jumps:
+\begin{itemize}
+\item If the $k$th instruction is a sleep attempt, $U$ remains unchanged and $x$ either holds a sleeper (if $x$ held one particle) or becomes empty (if $x$ held at least two particles, which are then ejected by the subsequent sink jumps). Thus $\eta^{(k)} \le \eta^{(k+1)}$ pointwise.
+\item If the $k$th instruction is a jump to $\partial$, then $\eta^{(k)} = \eta^{(k+1)}$ pointwise.
+\item If the $k$th instruction is a jump to $j \in U$, then all remaining particles at $x$ (and any later arrivals at $x$) are ejected to $\partial$, so $\eta^{(k+1)}$ has $x$ empty and its restriction to $U$ is obtained by applying $A_j^{(U)}$ to the fresh unused stacks on $U$, giving unnormalized law $A_j^{(U)} \nu$.
+\end{itemize}
+For any coordinatewise nondecreasing function $f : \{0,1\}^V \to \R$, letting $f_0(\sigma) = f(\sigma, 0)$ (setting $\eta_x = 0$), Lemma~\ref{monotonicity:le:diff} applied to $\nu \in \mathcal{K}_U$ yields $\langle f_0, (A_j^{(U)} - \id)\nu \rangle \ge 0$. Averaging over the first $k - 1$ instructions and the $k$th instruction at $x$ gives $\E[f(\eta^{(k)})] \le \E[f(\eta^{(k+1)})]$, i.e.\ $\mathcal{L}(\eta^{(k)}) \st \mathcal{L}(\eta^{(k+1)})$. Passing to the limit $k \to \infty$ gives $\mathcal{L}(\eta^{(1)}) \st \mathcal{L}(\eta^{(\infty)})$, and restricting to $U$ yields $\mathcal{L}_U(h|_U) \st \mathcal{L}_V(h)|_U$. Iterating over vertices proves \eqref{monotonicity:eq:domain} and completes the proof of Theorem~\ref{monotonicity:th:main}.
+
+
+\section{One more particle in the active phase}\label{sec:active}
+
+We now return to simple symmetric ARW on $\Z^d$ with constant sleep rate $\lambda \in (0, \infty)$, and let $P$ denote the transition matrix of simple symmetric random walk on $\Z^d$. Fix a finite set $V \subset \Z^d$, an input mean $r > 0$, a deterministic vector $a \in \N_0^V$, and a function $f : \{0,1\}^V \to [0, 1]$. Let $\xi = (\xi_x)_{x \in V}$ have i.i.d.\ Poisson($r$) entries, write $e_x \in \N_0^V$ for the unit vector with $1$ at $x$ and $0$ elsewhere, and define
 \[
- F(h)=\mathcal L_V(h) f,\qquad
- D_x=\E\big[F(\xi+a+\delta_x)-F(\xi+a)\big]\qquad (x\in V).
+ F(h) = \mathcal{L}_V(h) f \quad (h \in \N_0^V), \qquad
+ D_x = \E\big[F(\xi + a + e_x) - F(\xi + a)\big] \quad (x \in V).
 \]
-Extend $D$ by zero outside $V$. Use $P$ for the unrestricted one-step transition matrix. Let $e_{V,r}(x)$ be the probability that site $x$ receives no particle, including at time zero, during stabilization from $\xi$ in $V$.
+Extend $D$ to all of $\Z^d$ by setting $D_x = 0$ for $x \notin V$. Let $e_{V,r}(x)$ be the probability that site $x \in V$ receives no particle at any time (neither initially in $\xi$ nor by jumps) during the stabilization of $\xi$ in $V$.
 
 \begin{lemma}\label{le:harmonic}
-Uniformly in $a$ and $f$,
+Uniformly over all finite $V \subset \Z^d$, $r > 0$, $a \in \N_0^V$, and $f : \{0,1\}^V \to [0,1]$,
 \[
- \sum_x D_x^2\le 1/(4r),\qquad
- |D_x-(PD)_x|\le e_{V,r}(x)\quad (x\in V).
+ \sum_{x \in \Z^d} D_x^2 \le \frac{1}{4r}, \qquad
+ |D_x - (PD)_x| \le e_{V,r}(x) \quad (x \in V).
 \]
 \end{lemma}
+
 \begin{proof}
-The Poisson identity gives $rD_x=\E[(\xi_x-r)F(\xi+a)]$. The random variables $(\xi_x-r)/\sqrt r$, $x\in V$, are orthonormal and centered. Bessel's inequality gives the first bound since the variance of $F(\xi+a)$ is at most $1/4$.
-
-For deterministic input $h$ the measure $Q_x\mathcal L_V(h)$ is the unnormalized terminal law on missing $x$, with $Q_x$ from Section~\ref{sec:monotonicity}. By the identity $(A_x-B_x)(\id-Q_x)=0$ used in Lemma~\ref{monotonicity:le:diff},
+For each $x \in V$, the Poisson integration-by-parts identity $\E[\xi_x g(\xi)] = r \E[g(\xi + e_x)]$ applied to $g(\xi) = F(\xi + a)$ gives
 \[
- (A_x-B_x)\mathcal L_V(h)=(A_x-B_x)Q_x\mathcal L_V(h).
+ r D_x = \E\big[(\xi_x - r) F(\xi + a)\big] = \E\big[(\xi_x - r)\big(F(\xi + a) - \E[F(\xi + a)]\big)\big].
 \]
-Both $A_x$ and $B_x$ are stochastic at $z=1$. Testing the right side by $f$ therefore costs at most the miss probability. A direct interpretation is to hold the extra particle back until the original experiment first puts an active particle at $x$. Then delivering the extra one there forces a jump with the same law as delivering it straight to a random neighbor. Sleep attempts with two or more particles present have no effect. If the original experiment misses $x$, use the trivial bound one.
+The random variables $(\xi_x - r)/\sqrt{r}$ ($x \in V$) are orthonormal in $L^2$. Because $0 \le F \le 1$, we have $\operatorname{Var}(F(\xi + a)) \le 1/4$, so Bessel's inequality yields
+\[
+ \sum_{x \in V} r D_x^2 = \sum_{x \in V} \Big(\E\Big[\frac{\xi_x - r}{\sqrt{r}} \big(F(\xi + a) - \E[F(\xi + a)]\big)\Big]\Big)^2 \le \operatorname{Var}\big(F(\xi + a)\big) \le \frac{1}{4},
+\]
+which gives the first bound.
 
-For $h=\xi+a$, missing $x$ implies missing it from $\xi$ in the same stacks, by monotonicity of jump counts. Indeed additional inputs may be kept in reserve until $\xi$ has stabilized. Averaging the left side tested by $f$ gives exactly $D_x-(PD)_x$, since delivery to the sink makes no change. This proves the second bound.
+For the second bound, let $A_x, B_x, Q_x$ be the operators of Section~\ref{monotonicity:sec:algebra} on $V$ at $z = 1$. As proved in Lemma~\ref{monotonicity:le:diff}, $(A_x - B_x)(\id - Q_x) = 0$, so for every $h \in \N_0^V$,
+\[
+ (A_x - B_x)\mathcal{L}_V(h) = (A_x - B_x) Q_x \mathcal{L}_V(h).
+\]
+Recall from Section~\ref{monotonicity:sec:algebra} that $Q_x \mathcal{L}_V(h)$ is the unnormalized terminal law on $\{0,1\}^V$ restricted to the event that site $x$ receives no particle during the stabilization of $h$ in $V$; in particular, $Q_x \mathcal{L}_V(h)$ is a nonnegative measure whose total mass equals the miss probability of $x$ from $h$. Since $A_x$ and $B_x$ are stochastic operators and $0 \le f \le 1$, pairing both sides with $f$ yields
+\[
+ \abs{\langle f, (A_x - B_x)\mathcal{L}_V(h) \rangle} \le \|Q_x \mathcal{L}_V(h)\|_1.
+\]
+(Probabilistically, if $x$ is visited during the stabilization of $h$, holding an extra particle at $x$ until the first visit forces a compulsory jump from $x$ distributed identically to routing the extra particle directly to a random neighbor via $B_x$; if $x$ is missed, the difference in $f$ is at most $1$.)
+
+Now set $h = \xi + a$. By delaying the extra particles $a$ until $\xi$ is stabilized in $V$, if $x$ receives no particle from $\xi + a$ then it receives no particle from $\xi$ on the same instruction stacks; hence $\E[\|Q_x \mathcal{L}_V(\xi + a)\|_1] \le e_{V,r}(x)$. On the other hand, since $B_x = \sum_{y \in V} P_{xy} A_y + P_{x\partial}\id$ and $D_y = 0$ for $y \notin V$,
+\begin{align*}
+ \E\big[\langle f, (A_x - B_x)\mathcal{L}_V(\xi + a)\rangle\big]
+ &= \E\big[F(\xi + a + e_x) - F(\xi + a)\big] \\
+ &\quad - \sum_{y \in V} P_{xy} \E\big[F(\xi + a + e_y) - F(\xi + a)\big]
+ = D_x - (PD)_x.
+\end{align*}
+Taking expectations of the pointwise bound therefore gives $|D_x - (PD)_x| \le e_{V,r}(x)$.
 \end{proof}
 
 \begin{proposition}\label{pr:invisible}
-For $r>\rho_c$, the total variation cost of a single additional particle at $x\in V$ goes to zero as $\dist(x,V^c)\to\infty$, uniformly in $V$ and the deterministic extra input $a$.
+For every $r > \rho_c$, as $\dist(x, \Z^d \setminus V) \to \infty$ (where $\dist$ denotes the $\ell^\infty$-distance on $\Z^d$),
+\[
+ \sup_{a \in \N_0^V} d_{\tv}\big(\E[\mathcal{L}_V(\xi + a + e_x)],\, \E[\mathcal{L}_V(\xi + a)]\big) \longrightarrow 0,
+\]
+uniformly over finite sets $V \subset \Z^d$ and sites $x \in V$.
 \end{proposition}
-\begin{proof}
-By the odometer criterion and the phase transition \cite[Theorems 2.7 and 2.13]{Rolla}, $e_{B_k,r}(0)\to0$. The instruction count at zero diverges almost surely in the increasing boxes and a missed vertex uses no instructions. If $x+B_k\subset V$, restriction of legal topplings to this smaller box shows $e_{V,r}(x)\le e_{B_k,r}(0)$.
 
-If the conclusion failed, choose a sequence with diverging distances and events $f$ for which $|D_x|$ stays bounded below. Translate $x$ to zero. Pass to a pointwise subsequence on the lattice, using $|D_y|\le1$. Lemma~\ref{le:harmonic} implies that the limit is harmonic everywhere and square-summable, the latter by Fatou. Such a function tends to zero at infinity and must vanish, since a strictly positive maximum of the function or its negative would propagate to every neighbor. This contradicts the bound at zero.
+\begin{proof}
+First we check that $e_{B_k, r}(0) \to 0$ as $k \to \infty$. Since $r > \rho_c$, the infinite-volume ARW started from i.i.d.\ Poisson($r$) active particles stays active almost surely \cite[Theorem~2.13]{Rolla}, so by the odometer criterion \cite[Theorem~2.7]{Rolla}, the limiting instruction count at the origin as $k \to \infty$ is almost surely infinite. On the event that the origin is never visited during the stabilization of $\xi$ in $B_k$, the instruction count at the origin is $0$; hence $e_{B_k, r}(0) \to 0$ as $k \to \infty$. Whenever $x + B_k \subseteq V$, stabilizing $x + B_k$ inside $V$ before releasing particles that exit $x + B_k$ shows by translation invariance that $e_{V,r}(x) \le e_{B_k, r}(0)$.
+
+Suppose for contradiction that the proposition fails. Then there exist $\eps > 0$ and a sequence of triples $(V_m, x_m, a^{(m)})$ with $d_m := \dist(x_m, \Z^d \setminus V_m) \to \infty$, together with events $E_m \subseteq \{0,1\}^{V_m}$ (with indicator functions $f_m = \ind_{E_m}$), such that the corresponding difference functions $D^{(m)}$ satisfy $|D^{(m)}_{x_m}| \ge \eps$ for all $m$. Translate each $V_m$ by $-x_m$ so that $x_m = 0$ and $B_{d_m - 1} \subseteq V_m$. Since $|D^{(m)}_y| \le 1$ for all $y \in \Z^d$, a diagonal subsequence converges pointwise on $\Z^d$ to a function $D : \Z^d \to [-1, 1]$ with $|D_0| \ge \eps$.
+
+For every fixed $y \in \Z^d$, eventually $y \in V_m$ and $\dist(y, \Z^d \setminus V_m) \to \infty$, so Lemma~\ref{le:harmonic} and $e_{B_k, r}(0) \to 0$ yield $D_y = (PD)_y$. Thus $D$ is discrete harmonic on all of $\Z^d$. By Fatou's lemma and Lemma~\ref{le:harmonic}, $\sum_{y \in \Z^d} D_y^2 \le 1/(4r) < \infty$. In particular $D_y \to 0$ as $|y| \to \infty$, so $|D|$ attains its maximum at some site $y^* \in \Z^d$. Replacing $D$ by $-D$ if necessary so that $D_{y^*} = \max_{\Z^d} |D| \ge \eps > 0$, harmonicity $D_y = (PD)_y$ forces $D$ to equal $D_{y^*}$ at every neighbor of $y^*$ and hence everywhere on $\Z^d$, contradicting $D_y \to 0$ as $|y| \to \infty$.
 \end{proof}
 
-Telescoping one extra particle at a time gives the second assertion of Theorem~\ref{th:poisson}. The deterministic inputs in Proposition~\ref{pr:invisible} may vary at every step.
+Applying Proposition~\ref{pr:invisible} inductively, one particle at a time (updating the deterministic offset $a$ at each step), immediately proves the second assertion of Theorem~\ref{th:poisson} for any fixed finitely supported $h \in \N_0^{\Z^d}$.
 
 \begin{corollary}\label{co:sup}
-If $r>\rho_c$, then $\mu_{V,r}\to\pi$ locally along every exhaustion.
+For every $r > \rho_c$, the measures $\mu_{V,r}$ converge locally to $\pi$ as $V \uparrow \Z^d$ along any exhaustion by finite subsets.
 \end{corollary}
+
 \begin{proof}
-Take an increasing $f$ with values in $[0,1]$ supported on a fixed finite window $W$. For each finite $U\supset W$ and all sufficiently large $V$ containing $U$, we have
+Fix a finite window $W \subset \Z^d$ and a coordinatewise nondecreasing function $f : \{0,1\}^W \to [0, 1]$ (identified with a cylinder function on $\{0,1\}^V$ for $V \supseteq W$). Let $U \subset \Z^d$ be any finite set containing $W$. For every finite $V \supseteq U$, we have
 \[
- \pi_U f
- \ \le\ \E[\mathcal L_V(\xi+\mathbf1_U)f],
- \qquad \mu_{V,r} f\le\pi_V f .
+ \pi_U f \le \E\big[\mathcal{L}_V(\xi + \ind_U) f\big], \qquad \mu_{V,r} f \le \pi_V f.
 \]
-The first inequality follows by restriction to $U$ using \eqref{monotonicity:eq:domain} and saturation there. The second is \eqref{eq:saturation}. With $U$ fixed the first right side differs from $\mu_{V,r} f$ by $o(1)$ by Proposition~\ref{pr:invisible}. Take $V$ to infinity and then $U$ to infinity. Increasing occupancies determine the law by inclusion-exclusion.
+Here the first inequality holds because $\mathcal{L}_U(\xi|_U + \ind_U) = \pi_U$ (by saturation on $U$) and $\mathcal{L}_U(\xi|_U + \ind_U) \st \mathcal{L}_V(\xi + \ind_U)|_U$ by \eqref{monotonicity:eq:domain}; the second inequality follows by taking expectations in \eqref{eq:saturation}. With $U$ fixed and $V \uparrow \Z^d$, Theorem~\ref{th:poisson} (second assertion, with $h = \ind_U$) gives $\E[\mathcal{L}_V(\xi + \ind_U) f] - \mu_{V,r} f \to 0$. Hence
+\[
+ \pi_U f \le \liminf_{V \uparrow \Z^d} \mu_{V,r} f \le \limsup_{V \uparrow \Z^d} \mu_{V,r} f \le \lim_{V \uparrow \Z^d} \pi_V f = \pi f.
+\]
+Letting $U \uparrow \Z^d$ gives $\pi_U f \to \pi f$ by Theorem~\ref{intro:limit}, so $\mu_{V,r} f \to \pi f$. Applying this to all indicator functions $\eta \mapsto \prod_{x \in T} \eta_x$ ($T \subseteq W$) and using inclusion--exclusion proves local convergence $\mu_{V,r} \to \pi$.
 \end{proof}
 
-\section{Identifying the density}
 
-Write $m=\pi(\eta_0=1)$. The threshold is finite since for mean $r>1$ the expected loss fraction is at least $r-1$ and \cite[Theorem 2.11]{Rolla} implies activity. A family of terminal laws with an exhaustion-independent local limit of mean $b$, using the same rule at every translate, has one-site means tending uniformly to $b$ as the boundary distance grows. Indeed a counterexample translated to zero would itself give domains eventually containing every finite set. Thus the expected density on $B_n$ tends to $b$ by discarding a layer of fixed width. This applies to $\pi_V$ and, by Corollary~\ref{co:sup}, to $\mu_{V,r}$ for $r>\rho_c$. Since the latter cannot retain more particles than arrive,
+\section{Identifying the density and concluding the main theorems}\label{sec:identify}
+
+Put $m = \pi(\eta_0 = 1)$. Note first that $\rho_c \le 1$: for any $r > 1$, the expected number of particles exiting $B_n$ during stabilization of $\xi$ is at least $\E[\sum_{x \in B_n} \xi_x - |B_n|] = (r - 1)|B_n|$, so \cite[Theorem~2.11]{Rolla} implies that the infinite system stays active almost surely, whence $\rho_c \le 1$.
+
+Observe next a general bulk-average consequence of exhaustion-independent local convergence. Suppose a translation-covariant family of probability measures $(\sigma_V)$ indexed by finite sets $V \subset \Z^d$ converges locally along every exhaustion $V \uparrow \Z^d$ to a translation-invariant probability measure $\sigma$ with mean $b = \sigma(\eta_0 = 1)$. Then $\sigma_V(\eta_x = 1) \to b$ uniformly as $\dist(x, \Z^d \setminus V) \to \infty$: indeed, if not, translating a sequence of counterexamples $(V_k, x_k)$ by $-x_k$ would yield sets $V_k - x_k$ eventually containing every finite subset of $\Z^d$ whose single-site probabilities at $0$ stay bounded away from $b$, contradicting exhaustion-independent local convergence. Discarding a boundary layer of width $L$ in $B_n$ and letting $n \to \infty$ followed by $L \to \infty$ therefore yields
 \[
- m=\lim_{n\to\infty}\frac{\mu_{B_n,r} N_{B_n}}{|B_n|}\le r
- \qquad(r>\rho_c).
+ \lim_{n \to \infty} \frac{\sigma_{B_n} N_{B_n}}{|B_n|} = b.
 \]
-Consequently $m\le\rho_c$. In particular $\rho_c>0$, since even on the singleton the occupation probability is $\lambda/(1+\lambda)$ and domain comparison gives $m\ge\lambda/(1+\lambda)$.
 
-For $r<\rho_c$ the infinite system fixates and the expected number lost in $B_n$ is $o(|B_n|)$ by \cite[Theorems 2.11 and 2.13]{Rolla}. Thus \eqref{eq:saturation} gives
+This applies both to $\pi_V$ (by local convergence in Theorem~\ref{intro:limit}) and, for every $r > \rho_c$, to $\mu_{V,r}$ (by Corollary~\ref{co:sup}). Because stabilization cannot increase the total number of particles in $B_n$, for every $r > \rho_c$ we have $\mu_{B_n, r} N_{B_n} \le \E[\sum_{x \in B_n} \xi_x] = r |B_n|$, and therefore
 \[
- r=\lim_{n\to\infty}\frac{\mu_{B_n,r} N_{B_n}}{|B_n|}\le m.
+ m = \lim_{n \to \infty} \frac{\mu_{B_n, r} N_{B_n}}{|B_n|} \le r.
 \]
-This proves $m=\rho_c$.
+Letting $r \downarrow \rho_c$ gives $m \le \rho_c$. In particular, $\rho_c > 0$: on a singleton $U = \{0\}$, a single active particle sleeps before jumping with probability $\lambda/(1 + \lambda)$, so domain monotonicity \eqref{monotonicity:eq:domain} gives $m \ge \pi_{\{0\}}(\eta_0 = 1) = \lambda/(1 + \lambda) > 0$.
 
-For convergence in probability, fix $k$ and pack $B_n$ with disjoint translates of $B_k$ on a grid of spacing $2k+2$, using all those fully contained in $B_n$. They have no edges between them. On their union the stationary law is a product by the sampling formula. Theorem~\ref{monotonicity:th:main} gives a stochastic lower bound on $N_{B_n}$ by the sum of their independent counts. Dividing by $|B_n|$, the lower bound converges in probability, at fixed $k$, to
+Now take $0 < r < \rho_c$. By \cite[Theorem~2.13]{Rolla}, the infinite-volume ARW started from i.i.d.\ Poisson($r$) active particles fixates almost surely. Hence by the contrapositive of \cite[Theorem~2.11]{Rolla}, the expected number $M_n$ of particles exiting $B_n$ during stabilization of $\xi$ satisfies $\E[M_n] / |B_n| \to 0$ as $n \to \infty$. Since $\mu_{B_n, r} N_{B_n} = r |B_n| - \E[M_n]$ and $\mu_{B_n, r} N_{B_n} \le \pi_{B_n} N_{B_n}$ by \eqref{eq:saturation}, dividing by $|B_n|$ and letting $n \to \infty$ yields
 \[
- \left(\frac{2k+1}{2k+2}\right)^d
- \frac{\pi_{B_k}N_{B_k}}{|B_k|}.
+ r = \lim_{n \to \infty} \frac{\mu_{B_n, r} N_{B_n}}{|B_n|} \le \lim_{n \to \infty} \frac{\pi_{B_n} N_{B_n}}{|B_n|} = m.
 \]
-This tends to $m$ as $k\to\infty$. Hence the negative part of $N_{B_n}/|B_n|-m$ tends to zero in probability and in mean by boundedness. The mean convergence already proved gives the same result for the positive part. This finishes Theorem~\ref{intro:limit}.
+Letting $r \uparrow \rho_c$ gives $\rho_c \le m$, so $m = \rho_c$.
 
-\begin{proof}[Proof of Theorem~\ref{th:below} and the remaining assertion of Theorem~\ref{th:poisson}]
-For $r<\rho_c$ the increasing finite-box instruction counts are almost surely eventually constant at every fixed site, by \cite[Lemma 2.5 and Theorems 2.7 and 2.13]{Rolla}. The same holds along every exhaustion by comparison with fixed boxes and the full limit. Local final configurations are thus eventually constant as well, by taking the site and its neighbors. Their law in the limit is $\nu_r$. Translation invariance and the preceding mean argument give $\nu_r(\eta_0=1)=r$.
+\begin{proof}[Completion of the proof of Theorem~\ref{intro:limit}]
+It remains to show that $N_{B_n}/|B_n| \to \rho_c$ in probability under $\pi_{B_n}$. Fix an integer $k \ge 1$. Inside $B_n$, consider all translates of $B_k$ centered at points of $(2k + 2)\Z^d$ that are completely contained in $B_n$, and let $U_{n,k}$ be their union. Adjacent translates are separated by at least one site not in $U_{n,k}$, so there are no edges between distinct translates. Consequently, under $\pi_{U_{n,k}}$, the configurations on the distinct translates are independent and identically distributed with law $\pi_{B_k}$. By domain monotonicity \eqref{monotonicity:eq:domain}, $\pi_{U_{n,k}} \st \pi_{B_n}|_{U_{n,k}}$, so under $\pi_{B_n}$ the random variable $N_{B_n} \ge N_{U_{n,k}}$ stochastically dominates a sum of $L_{n,k}$ independent copies of $N_{B_k}$ (under $\pi_{B_k}$), where $L_{n,k} = (1 + o(1)) |B_n| / (2k + 2)^d$ as $n \to \infty$. By the weak law of large numbers for i.i.d.\ bounded random variables, for fixed $k$ this stochastic lower bound divided by $|B_n|$ converges in probability as $n \to \infty$ to
+\[
+ \Big(\frac{2k + 1}{2k + 2}\Big)^d \frac{\pi_{B_k} N_{B_k}}{|B_k|}.
+\]
+As $k \to \infty$, this deterministic quantity tends to $m = \rho_c$. Therefore, for every $\eps > 0$, $\pi_{B_n}(N_{B_n}/|B_n| < \rho_c - \eps) \to 0$ as $n \to \infty$. Since $0 \le N_{B_n}/|B_n| \le 1$, it follows that $\E_{\pi_{B_n}}[(\rho_c - N_{B_n}/|B_n|)_+] \to 0$, where $u_+ = \max(u, 0)$. Because $\E_{\pi_{B_n}}[N_{B_n}/|B_n| - \rho_c] \to 0$, we also obtain
+\[
+ \E_{\pi_{B_n}}\!\Big[\Big|\frac{N_{B_n}}{|B_n|} - \rho_c\Big|\Big]
+ = \E_{\pi_{B_n}}\!\Big[\frac{N_{B_n}}{|B_n|} - \rho_c\Big] + 2 \E_{\pi_{B_n}}\!\Big[\Big(\rho_c - \frac{N_{B_n}}{|B_n|}\Big)_+\Big] \longrightarrow 0,
+\]
+which implies convergence in probability and completes the proof of Theorem~\ref{intro:limit}.
+\end{proof}
 
-By \eqref{eq:saturation} we have $\nu_r|_W\st\pi|_W$. In a monotone coupling on $W$ the expected number of discrepancies is $|W|(m-r)$, so the chance of any discrepancy is at most that number. For clarity, such a coupling on a finite ordered space follows by the max-flow theorem. Send the first law to the second through all pairs $a\le b$ with edge capacities one. The mass to send from each subset is bounded by the second law of its upward closure by stochastic order, so every cut has capacity at least one. This proves Theorem~\ref{th:below}.
+\begin{proof}[Proof of Theorem~\ref{th:below} and the $r = \rho_c$ case of Theorem~\ref{th:poisson}]
+Fix $0 \le r < \rho_c$. On a common probability space of i.i.d.\ Poisson($r$) initial active particles $\xi$ and i.i.d.\ instruction stacks on $\Z^d$, let $m_{V, \xi}(x)$ denote the number of instructions executed at $x \in V$ during stabilization of $\xi|_V$ in $V$. By \cite[Lemma~2.5 and Theorems~2.7 and~2.13]{Rolla}, $m_{V,\xi}(x)$ is nondecreasing in $V$ and converges almost surely as $V \uparrow \Z^d$ along any exhaustion to a finite random limit $m_\xi(x) < \infty$ independent of the exhaustion. For any fixed finite $W \subset \Z^d$, once $m_{V,\xi}(y) = m_\xi(y)$ for all $y$ in $W$ and its nearest-neighbor boundary, the final configuration on $W$ no longer changes with $V$; hence the finite-volume terminal configurations converge almost surely locally along every exhaustion to a well-defined translation-invariant limiting configuration with law $\nu_r$, and $\mu_{V,r} \to \nu_r$ locally along every exhaustion. Applying the bulk-average observation above to $\mu_{V,r}$ together with $\E[M_n]/|B_n| \to 0$ gives $\nu_r(\eta_0 = 1) = r$.
 
-Finally $\mu_{V,r}\st\mu_{V,\rho_c}\st\pi_V$ for $r<\rho_c$ by Poisson coupling, \eqref{monotonicity:eq:input} and \eqref{eq:saturation}. Let $V$ exhaust the lattice, then $r\uparrow\rho_c$, testing increasing functions on every fixed window. This yields the claimed local convergence at criticality without an assumption about fixation at that parameter.
+For any finite $W \subset \Z^d$ and any finite $V \supseteq W$, equation \eqref{eq:saturation} gives $\mu_{V,r}|_W \st \pi_V|_W$. Passing to the limit $V \uparrow \Z^d$ yields $\nu_r|_W \st \pi|_W$. We construct a monotone coupling of $\nu_r|_W$ and $\pi|_W$, i.e.\ a joint distribution of $(\sigma, \eta)$ on $\{0,1\}^W \times \{0,1\}^W$ with marginals $\nu_r|_W$ and $\pi|_W$ satisfying $\sigma \le \eta$ almost surely. (By the max-flow min-cut theorem, consider the directed network with source $s$, left vertices $\Omega = \{0,1\}^W$ with capacities $\nu_r|_W(a)$ from $s$ to $a$, right vertices $\Omega$ with capacities $\pi|_W(b)$ from $b$ to a sink $t$, and directed edges of capacity $1$ from $a$ to $b$ whenever $a \le b$. Any finite-capacity $s$--$t$ cut separating $A \subseteq \Omega$ on the left must place the upward closure $A^\uparrow = \{b \in \Omega : \exists\, a \in A,\ a \le b\}$ on the $s$-side of the right layer, so its capacity is $\nu_r|_W(\Omega \setminus A) + \pi|_W(A^\uparrow) = 1 + \pi|_W(A^\uparrow) - \nu_r|_W(A) \ge 1$ because $\ind_{A^\uparrow}$ is nondecreasing and $\nu_r|_W \st \pi|_W$. Thus a flow of value $1$ exists and yields the desired monotone coupling.) Under this coupling, $\eta_x - \sigma_x \in \{0, 1\}$ for all $x \in W$, so
+\[
+ d_{\tv}(\nu_r|_W, \pi|_W) \le \P(\sigma \ne \eta) \le \E\!\bigg[\sum_{x \in W} (\eta_x - \sigma_x)\bigg] = |W|(\rho_c - r),
+\]
+proving Theorem~\ref{th:below}.
+
+Finally, to prove local convergence $\mu_{V, \rho_c} \to \pi$ in Theorem~\ref{th:poisson}, take any $r \in (0, \rho_c)$. Coupling i.i.d.\ Poisson($r$) and Poisson($\rho_c$) inputs monotonically and applying \eqref{monotonicity:eq:input} and \eqref{eq:saturation} gives $\mu_{V,r} \st \mu_{V,\rho_c} \st \pi_V$ for every finite $V \subset \Z^d$. For any finite $W \subset \Z^d$ and any nondecreasing $f : \{0,1\}^W \to [0, 1]$, letting $V \uparrow \Z^d$ gives
+\[
+ \nu_r f \le \liminf_{V \uparrow \Z^d} \mu_{V,\rho_c} f \le \limsup_{V \uparrow \Z^d} \mu_{V,\rho_c} f \le \pi f.
+\]
+Letting $r \uparrow \rho_c$ and applying Theorem~\ref{th:below} gives $\nu_r f \to \pi f$, hence $\mu_{V, \rho_c} f \to \pi f$. By inclusion--exclusion, $\mu_{V,\rho_c} \to \pi$ locally along every exhaustion, completing the proof of Theorem~\ref{th:poisson}.
 \end{proof}
 
 \begin{thebibliography}{9}
-\bibitem{Forien} N. Forien, \emph{A new proof of superadditivity and of the density conjecture for Activated Random Walks on the line}, \href{https://arxiv.org/abs/2502.02579v2}{arXiv:2502.02579v2}.
-\bibitem{HJJ} C. Hoffman, T. Johnson and M. Junge, \emph{The density conjecture for activated random walk}, \href{https://arxiv.org/abs/2406.01731}{arXiv:2406.01731}.
-\bibitem{LS} L. Levine and V. Silvestri, \emph{Universality conjectures for activated random walk}, Probab. Surv. 21 (2024), Section 4.
-\bibitem{Rolla} L. T. Rolla, \emph{Activated random walks on $\Z^d$}, Probab. Surv. 17 (2020), 478--544. \href{https://arxiv.org/abs/1906.05037}{arXiv:1906.05037}.
+\bibitem{Forien}
+N.~Forien,
+\emph{A new proof of superadditivity and of the density conjecture for Activated Random Walks on the line},
+\href{https://arxiv.org/abs/2502.02579}{arXiv:2502.02579}.
+
+\bibitem{HJJ}
+C.~Hoffman, T.~Johnson, and M.~Junge,
+\emph{The density conjecture for activated random walk},
+\href{https://arxiv.org/abs/2406.01731}{arXiv:2406.01731}.
+
+\bibitem{LL24}
+L.~Levine and F.~Liang,
+\emph{Exact sampling and fast mixing of activated random walk},
+Electron.\ J.\ Probab.\ 29 (2024), Paper No.~1, 1--20,
+\href{https://arxiv.org/abs/2110.14008}{arXiv:2110.14008}.
+
+\bibitem{LS}
+L.~Levine and V.~Silvestri,
+\emph{Universality conjectures for activated random walk},
+Probab.\ Surv.\ 21 (2024), 1--27,
+\href{https://arxiv.org/abs/2306.01698}{arXiv:2306.01698}.
+
+\bibitem{Rolla}
+L.~T.~Rolla,
+\emph{Activated random walks on $\Z^d$},
+Probab.\ Surv.\ 17 (2020), 478--544,
+\href{https://arxiv.org/abs/1906.05037}{arXiv:1906.05037}.
 \end{thebibliography}
+
 \end{document}

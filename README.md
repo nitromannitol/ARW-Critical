@@ -14,28 +14,28 @@ The repository has three parts. [results](results) holds the headline results, o
 
 For driven ARW on boxes, the stationary laws converge locally along every exhaustion to one translation-invariant law whose one-site mean is the critical density $\rho_c$, and the particle density of a box tends to $\rho_c$ in probability. Stabilizing independent Poisson active particles of mean $r<\rho_c$ gives a law within total variation $|W|(\rho_c-r)$ of this limit on every finite set $W$. For both ARW and the SSM the stationary density concentrates, with deviations exponentially unlikely in the volume.
 
-- [The density conjecture and self-tuning from below for activated random walk](results/01-density-conjecture/tuning.pdf). (**self-contained** · [TeX](results/01-density-conjecture/tuning.tex) · [check](results/01-density-conjecture/tuning-check.md))
-- [A limiting density and exponential concentration for the driven stochastic sandpile](results/01-density-conjecture/thermodynamic.pdf). ([TeX](results/01-density-conjecture/thermodynamic.tex) · [check](results/01-density-conjecture/thermodynamic-check.md))
+- [The density conjecture and self-tuning from below for activated random walk](results/01-density-conjecture/tuning.pdf). (**self-contained** · [TeX](results/01-density-conjecture/tuning.tex))
+- [A limiting density and exponential concentration for the driven stochastic sandpile](results/01-density-conjecture/thermodynamic.pdf). (**self-contained** · [TeX](results/01-density-conjecture/thermodynamic.tex))
 
 ### 2. The wired limit
 
 The wired stationary law of ARW is stochastically monotone in the domain, so it converges locally under arbitrary exhaustions of $\mathbb Z^d$ in every dimension. This is Conjecture 12 of Levine and Silvestri.
 
-- [The wired limit and number fluctuations of activated random walk](results/02-wired-limit/wired.pdf). (**self-contained** · [TeX](results/02-wired-limit/wired.tex) · [check](results/02-wired-limit/wired-check.md))
-- [Domain monotonicity and the wired limit for activated random walk](results/02-wired-limit/monotonicity.pdf). (**self-contained** · [TeX](results/02-wired-limit/monotonicity.tex) · [check](results/02-wired-limit/monotonicity-check.md))
+- [The wired limit and number fluctuations of activated random walk](results/02-wired-limit/wired.pdf). (**self-contained** · [TeX](results/02-wired-limit/wired.tex))
+- [Domain monotonicity and the wired limit for activated random walk](results/02-wired-limit/monotonicity.pdf). (**self-contained** · [TeX](results/02-wired-limit/monotonicity.tex))
 
 ### 3. Hyperuniformity in one dimension
 
 In dimension one, at every positive sleep rate, the number of ARW particles in a window of length $n$ has variance $O(n^{1-\varepsilon})$, uniformly in the ambient domain. This is Conjecture 17 of Levine and Silvestri in dimension one. The same power saving holds for the SSM with paired jumps.
 
-- [Sublinear number variance for the stationary wired activated random walk on the line](results/03-hyperuniformity-in-one-dimension/hyperuniformity.pdf). ([TeX](results/03-hyperuniformity-in-one-dimension/hyperuniformity.tex) · [check](results/03-hyperuniformity-in-one-dimension/hyperuniformity-check.md))
-- [Power savings for stationary counts in the one-dimensional stochastic sandpile](results/03-hyperuniformity-in-one-dimension/paired.pdf). ([TeX](results/03-hyperuniformity-in-one-dimension/paired.tex) · [check](results/03-hyperuniformity-in-one-dimension/paired-check.md))
+- [Sublinear number variance for the stationary wired activated random walk on the line](results/03-hyperuniformity-in-one-dimension/hyperuniformity.pdf). (**self-contained** · [TeX](results/03-hyperuniformity-in-one-dimension/hyperuniformity.tex))
+- [Power savings for stationary counts in the one-dimensional stochastic sandpile](results/03-hyperuniformity-in-one-dimension/paired.pdf). (**self-contained** · [TeX](results/03-hyperuniformity-in-one-dimension/paired.tex))
 
 ### 4. Conjecture 17 fails in dimension four and up
 
 For symmetric nearest-neighbor ARW at every finite positive sleep rate, the power bound of Conjecture 17 of Levine and Silvestri is false in dimensions four and above.
 
-- [Lower bounds on number fluctuations in wired activated random walk](results/04-conjecture-17-fails-in-high-dimensions/lower.pdf). (**self-contained** · [TeX](results/04-conjecture-17-fails-in-high-dimensions/lower.tex) · [check](results/04-conjecture-17-fails-in-high-dimensions/lower-check.md))
+- [Lower bounds on number fluctuations in wired activated random walk](results/04-conjecture-17-fails-in-high-dimensions/lower.pdf). (**self-contained** · [TeX](results/04-conjecture-17-fails-in-high-dimensions/lower.tex))
 
 ### 5. Incompressibility
 
@@ -47,7 +47,7 @@ In dimension $d\ge2$ the wired stationary law has exponential upper tails in the
 
 Starting $n$ particles at the origin, ARW and the SSM visit a ball of volume asymptotic to $n/\rho_c$, in the sense of inner and outer inclusions, and the scaled number of jumps converges to an explicit profile. Error probabilities are exponentially small in $n^{1/d}$.
 
-- [The point-source ball and odometer for activated random walk and the stochastic sandpile](results/06-point-source-shape/source.pdf). ([TeX](results/06-point-source-shape/source.tex) · [check](results/06-point-source-shape/source-check.md))
+- [The point-source ball and odometer for activated random walk and the stochastic sandpile](results/06-point-source-shape/source.pdf). (**self-contained** · [TeX](results/06-point-source-shape/source.tex))
 
 ### 7. Subcritical behavior
 
@@ -55,7 +55,7 @@ The driven density equals the fixation threshold of Poisson data. Below it, $k$ 
 
 - [The Poisson threshold, local odometers and exponential confinement in two stochastic sandpiles](results/07-subcritical-behavior/spread.pdf). ([TeX](results/07-subcritical-behavior/spread.tex) · [check](results/07-subcritical-behavior/spread-check.md))
 - [A subcritical odometer central limit theorem for activated random walk](results/07-subcritical-behavior/localization.pdf). ([TeX](results/07-subcritical-behavior/localization.tex) · [check](results/07-subcritical-behavior/localization-check.md))
-- [Exponential localization and Gaussian fluctuations in the stochastic sandpile at fixed density below one half in high dimensions](results/07-subcritical-behavior/highdim.pdf). ([TeX](results/07-subcritical-behavior/highdim.tex) · [check](results/07-subcritical-behavior/highdim-check.md))
+- [Exponential localization and Gaussian fluctuations in the stochastic sandpile at fixed density below one half in high dimensions](results/07-subcritical-behavior/highdim.pdf). (**self-contained** · [TeX](results/07-subcritical-behavior/highdim.tex))
 
 ### 8. The driven odometer on a line
 
@@ -92,7 +92,7 @@ With power-law steps, the seeded model has mean-field asymptotics as the tail ex
 
 ## The agent's latest note
 
-> 2026-12-14 02:32 UTC. Start transfer idea. At each adaptive start x_i maintain μ=sum of accepted starts, F=H_m μ where H_m=exp(m(P−I)). Take a=L/h⁴ and b=min(F/a,1). Reject start when H_m b(x_i)>δ, else accept. The integral of b as F grows bounds ∑F b≤2δn+o(n), permitting removal of only O(δ)n mass with F>a. Every rejected start with H_m b large should give ch² selected good sites sampling this bounded test with constant probability unless it hits the past. For all rejected starts use the final larger b and Cauchy with ||b||₂≤√(2δn/a), ||H_m f_good||₂≤C√n by packing at χ'≍h. L large thus Few rejections, except for e^−cn mass. This transfers packing to adaptively placed starts even for n≫m^d.
+> 2026-12-14 02:52 UTC. Switching to the remaining SSM CLT after recording ARW graph steps. New angle for Hessian sign. Use continuous time in which each unordered pair at i has rate one to move to independent neighbors. Abelianity gives same terminal bits and mean odometer. Generating function obeys ∂_t F=½ Σ_i ((Pz)_i²−z_i²) ∂_{ii}F. Homogeneous Poisson data give a definite sign upon summing at the first instant by the walk energy. Try following its curvature using the reaction time evolution or switching pairs of tags.
 
 ## Supplementary results
 
