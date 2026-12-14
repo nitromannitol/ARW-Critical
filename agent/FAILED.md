@@ -419,3 +419,6 @@ Follow-up to 38 and 62. I checked the missing derivative numerically. The two-si
 
 201. **Deducing order m² usable vacancies with probability of order 1/m from a first moment and an upper bound alone.** 14 Dec 06:54 UTC. The first draft of the high-dimensional survival argument ended the vacancy lemma using E X≥c₀m/2 and X≤Am². A count identically c₀m would satisfy these alone and never be of order m². The missing input is that X vanishes unless the range exceeds bm². Its probability is ≤1/(bm) by the mean range. Taking a₂≤bc₀/4 bounds the discarded first moment by c₀m/4. Correcting notes/seed/04-survival.tex.
 
+
+202. **Discarding a listed site carrying a multiplicity in the general terminal-record estimate.** 14 Dec 07:02 UTC. In the general form of the long-walk bound, the first listed site pays a factor 1+J there. It need not be the beginning of the long walk. Deleting its path with all the unused list positions would leave no bound on that factor. In notes/seed/19-long.tex it is now retained in addition to the walk endpoints, a possible separate branch witnessing the last common ancestor and the one needed at a change of absorption. This still keeps the number of paths independent of the generation cutoff. In the application the first site is the beginning of the walk.
+
