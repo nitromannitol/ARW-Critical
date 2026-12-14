@@ -63,6 +63,7 @@ def formatmath(s,disp):
     s=s.replace(r"(1-1/p')/30",r"\nf{1-\nf{1}{p'}}{30}").replace(r"(1-1/p')/8",r"\nf{1-\nf{1}{p'}}{8}")
     s=s.replace(r'\eta m/2',r'\nf{\eta m}{2}').replace(r'(1-m)/2',r'\nf{1-m}{2}')
     s=s.replace(r'3\eta_1/2',r'\nf{3\eta_1}{2}')
+    s=s.replace('Cm/A',r'\frac{Cm}{A}').replace(r'c(\lambda)n/D^2',r'\frac{c(\lambda)n}{D^2}').replace('(v-n-1)/2',r'\nf{v-n-1}{2}').replace('v/4',r'\nf{v}{4}').replace(r'\leq1/2',r'\leq\nf{1}{2}').replace('M/2',r'\nf{M}{2}').replace(r'\nu/20',r'\nf{\nu}{20}').replace(r'\epsilon/8',r'\nf{\epsilon}{8}')
     # Exponents and subscripts
     s=simple(r"m/(m-1)|m/(m-j)|r/(r-1)|48/(48-j)|48/47|24/23|1/(8\ell)|1/B_0|1/H|1/\xi|1/p'|2/p'|\gamma'/d|\eta_1/2|\kappa_1/2|\kappa_1/4|\sigma d/12|\sigma d/20|\sigma d/2|\sigma d/4|\sigma d/8|\ell/100|\ell/10|\ell/4|\ell/2|\mu_r/4|\mu_r/2|3S/2|S/2|w'_y/m'|m'/30|m'/40|a_1/8|k_1/4|1/h|3m/2|h/r|h/2|d/30|d/6|d/3|b/4|e/10|k/2|k/4|n'/2|n/2|m/2|j/2",s,True)
     s=simple(r"j/48|h/2|K/2|m/3|m/5|d/2|L/2^{\ell_*+1}|L/2^{\ell_*}|(\ell_0+1)/\sqrt K|(U_i^k+U_i^{-k})/2|(a-C(b+1))_+/3|(h-\ell)/(1+\ell)|(z^j-z)/(1-tz)|2(1-t^{j-1})/(1-t)|(v_1-v_0)/s|1/(1-m(z))|1/(100(C_0+10))|1/(1-tz)|1/(s-\rho)|1/(r-1)|1/(4n)|1/(4r)|1/(bm)|1/(2\sqrt K)|1/(2p')|8\alpha/(1-\alpha)|2\alpha/(1-\alpha)|\alpha/(1-\alpha)|c_0/(4Am)|g_j(y)/(g_j(y)+e_j(y))|d_0m^2/(2M_0)|C_5m/(dL)|v/(4D)|100/(\epsilon \gamma_0)|v^{\gamma_0}/(d\log t)|\gamma'/(2d)|(\log D)/8|(\log D)/4|(1+v)/h",s)
