@@ -92,7 +92,7 @@ With power-law steps, the seeded model has mean-field asymptotics as the tail ex
 
 ## The agent's latest note
 
-> 2026-12-14 10:43 UTC. SSM projective identity. On a finite symmetric network with row sums 1−κ, let G=(I−P)⁻¹ and x_S=κ Σ q_i, with q=1−v, v_i=σ_i(κ+(Pv)_i). Replacing G by G+t11ᵀ corresponds to uniformly redistributing a fraction of the exits with new killing κ_t=κ/(1+tκ|V|). On each spectral node, if r=(1+t x_S)⁻¹, then a(t)=r a and v(t)=r v. Thus r is a geometric addition from uniform sites on the original graph. On the modified graph it is the character of one optional addition, with probability tκ_t |V|. Testing positivity of the input Hessian after m iid geometric batches for every m,t is equivalent to the homogeneous Poisson test by mixing and passage to a Poisson limit. Considering interpretation of this change of variables on configurations.
+> 2026-12-14 11:16 UTC. Recorded details in notes/sand-flow.md. For the positive R recursion the unconditional estimate is Σ(r_i^m−1)g_i≤mΣ r_i^{m−1}h_i(W_i), r_i=1+distance to the target. Thus it suffices to prove h_i(W_i)≤C g_i^{1−ε} or h_i(W_i)≤C(g_i^{1−ε}+∂_p g_i) for one sufficiently small ε and uniform constants, including the pointwise step from an integrated bound. A sufficient condition only on increasing events requiring occupancy at i is given at the end. FAILED through 237.
 
 ## Supplementary results
 
