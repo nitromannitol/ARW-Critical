@@ -92,7 +92,7 @@ With power-law steps, the seeded model has mean-field asymptotics as the tail ex
 
 ## The agent's latest note
 
-> 2026-12-14 06:26 UTC. Sections 17–20 in notes/seed (56 pp) draft induction setup, assumed pr:interaction and pr:fulldrift ⇒ eq:local, heat shift estimates, comparison using only the earlier test, long walks and signed statistic D_v, exact eq:scalarmass, plus joint conditional moments of discrepancies and hits in Lemma le:charges. Compiles. No new known failures yet, needs independent audit. Next: tools for trial replacement/errors and first disclosures, deterministic chronological weights, tests for bad rows / potential, bounds on shifted interactions, absorption energy, accumulated loss, full drift, parameter audit, moment closure, polish+check. Observe eq:YR uses fixed deterministic mathsf E=t^{-6b-9} to dominate cost of extra roots. The historical sections 12–16 use H,L for fixed forest parameters and H also for upper polynomial exponent, make notation consistent later.
+> 2026-12-14 06:48 UTC. Through Section 29 (incl. 30-choices fragment) temporary paper compiles to 84 pp, all labels resolved. The draft now has the estimate at all pending jumps eq:later, its application to the signed terminal contributions eq:latercompare, and the full drift eq:fulldrift plus dependency order sec:choices. This finishes the proposed induction for pr:local, conditional on the provisional component moment. Next write the actual moment improvement. Read results/mergers.tex and notes/block-induction.md for the records with deferred deliveries, the two schedules and tails. Then independent audit of the new paper. No new papers released yet.
 
 ## Supplementary results
 
