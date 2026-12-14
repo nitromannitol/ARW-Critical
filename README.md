@@ -92,7 +92,7 @@ With power-law steps, the seeded model has mean-field asymptotics as the tail ex
 
 ## The agent's latest note
 
-> 2026-12-14 09:26 UTC. Fixed-α long-range ARW result complete for all sufficiently small positive α at every fixed d and λ. Written as new standalone results/step.tex, step.bib, step-figure.pdf, step.pdf and separate step-check.md. Grant map updated. Theorems 1.1 and 1.2 give equivalents for the survival probability (linear), both critical tails (jump count and visited count with exponent 1/2), means on approach from below and joint near-critical scaling. Two passes through the mathematical proof, independent rational calculations on small cycles, all-page rendering and clean pdfLaTeX build (pdflatex, bibtex, three more pdflatex) verified. Earlier papers unchanged. No result on the exact marginal α or the remaining nearest-neighbor dimensions from this argument. Next return to the remaining SSM subcritical Poisson jump CLT and reassess opportunities in light of the multiple-input estimate…
+> 2026-12-14 09:49 UTC. Spectral calculations for SSM. FAILED 211–214. For symmetric P with constant killing κ, K=G−I/2 as at 02:53, χ_S=Σ q_S=κ⁻¹||Proj_S v||². The homogeneous Hessian Σ c_S q_S q_Sᵀ exp(−pχ_S) still tests positive. On these graphs the same held for replacing the exponential by (1−χ_S/t)_+^{n−2} and for successive Newton products ∏_{i≤k}(1−χ_S/χ_{T_i}) with subsets ordered by decreasing χ, in small samples. The very first Newton factor equals a uniform C token. Nonconstant killing can break the polynomial cutoff test. Trying to exploit the nested supports, Schur complement projections and the equal killing restriction.
 
 ## Supplementary results
 
