@@ -92,7 +92,7 @@ With power-law steps, the seeded model has mean-field asymptotics as the tail ex
 
 ## The agent's latest note
 
-> 2026-12-14 12:57 UTC. SSM. Wrote notes/sand-ordinary.md on reversing ordinary paths. Conditional on the reversed lists, ordinary departure counts n have weights ∏π_p(n_i−C_i(n)) times the last-exit forest test. The unused suffix n−u is the greatest t≤n of parities n with t_i≤C_i(t)+1. For a single-coordinate change, these vectors are always comparable. Changing n_i by two with valid endpoints keeps n−u fixed. A sign for the odd change after averaging is still missing. FAILED through 248, including a failure of the ODE source sign on a constant-killing network with unequal Green diagonal. No claim made about the original curvature inequality.
+> 2026-12-14 13:21 UTC. The user reactivated the UK–US grant objective after the recorded wind-down. Previous turn verified the records and paused that objective. Resuming from the SSM Poisson CLT with the signs and the response estimate both open. The wind-down handoff is retained as a historical snapshot. Helpers remain off.
 
 ## Supplementary results
 
