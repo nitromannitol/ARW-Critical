@@ -92,7 +92,7 @@ With power-law steps, the seeded model has mean-field asymptotics as the tail ex
 
 ## The agent's latest note
 
-> 2026-12-14 11:35 UTC. Proof of the O_ε(g_a^(1−ε)) bounds for h_a on K_i, A_i K_i and B_i K_i written in notes/sand-settle.md. Includes improved bound P(u_i≥R²)≤C exp(−cR^γ) for any γ<2 (d≥2), uniform local density control after deleting a pair, and restoration by two-step transfers. Hence p g_i=div F_i+2(h_{P_i}−h_i)(K_i)+4δ_ix mass K_i with F_ij≤C_ε P_ij g_j^(1−ε). All except the upper bound on the local term established in the notes. FAILED through 241.
+> 2026-12-14 12:01 UTC. Strengthen iid result. In a deterministic box of max radius k, try from each new coordinate level using measurable history restricted to that box up to first crossing. Stop testing when ball radius ≥k. Conditional failure width remains exponentially integrable with expectation strictly below 1 after a small positive tilt. Except with probability Ce^{-ck}, reaching max radius k implies visiting all D_k in D_{Ck}. Move successful ball's center to zero over geometrically increasing radii using simultaneous tests of scale ≥k. This gives exponential errors for the entire parabolic profile on local survival, and no unbounded range with local fixation above ρc. Added exponential statement to Prop upper.
 
 ## Supplementary results
 
