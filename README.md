@@ -107,6 +107,8 @@ Starting $n$ particles at the origin, ARW and the SSM visit a ball of volume asy
 
 Found on 13 December 2026. Its papers cite Campailla and Forien (2026); Campailla, Forien and Taggi (2024); Hoffman, Johnson and Junge (2024); Levine and Silvestri (2024); Rolla (2020); Rolla and Sidoravicius (2012).
 
+In dimension two, [planar-sandpile](supplementary/stochastic-sandpile/planar-sandpile.pdf) gives a second proof for the stochastic sandpile by a different method, and also shows that the final configuration converges to $\rho_c$ times the indicator of the disk.
+
 - [source](results/06-point-source-shape/source.pdf). (found 13 December 2026 · **self-contained** · [TeX](results/06-point-source-shape/source.tex))
 
 ### 7. Subcritical behavior
@@ -224,8 +226,9 @@ Lemmas, partial results and work toward the open questions, sorted by topic, new
 - [step](supplementary/long-range/step.pdf). An active particle jumps among sleeping particles placed independently on the integer lattice. (found 14 December 2026 · **self-contained** · [TeX](supplementary/long-range/step.tex) · [check](supplementary/long-range/step-check.md))
 - [converse](supplementary/long-range/converse.pdf). In activated random walk on finite boxes of $\Z^d$ with wired boundary conditions, active particles perform simple symmetric random walks and fall asleep at a positive rate, while sleeping particles awaken on contact with active ones. (found 13 December 2026 · **self-contained** · [TeX](supplementary/long-range/converse.tex))
 
-### The stochastic sandpile (6)
+### The stochastic sandpile (7)
 
+- [planar-sandpile](supplementary/stochastic-sandpile/planar-sandpile.pdf). For the two-particle stochastic sandpile on the plane started from $n$ particles at the origin, the visited set is close to the disk of area $n/\rho_c$, the rescaled odometer converges to the solution of an obstacle problem, and the final configuration converges to $\rho_c$ times the indicator of the disk. This is a second proof, by a different method, of the planar case of headline result 6, and it also gives the limit of the final configuration. (found 12 December 2026, checked 14 December 2026 · [TeX](supplementary/stochastic-sandpile/planar-sandpile.tex) · [check](supplementary/stochastic-sandpile/planar-sandpile-check.md))
 - [influence](supplementary/stochastic-sandpile/influence.pdf). For the nearest-neighbor stochastic sandpile with paired independent jumps and subcritical Poisson initial particle counts on the integer lattice, we study the total jump response triggered by adding a single particle at the origin. (found 13 December 2026 · **self-contained** · [TeX](supplementary/stochastic-sandpile/influence.tex))
 - [pressure](supplementary/stochastic-sandpile/pressure.pdf). For the nearest-neighbor paired stochastic sandpile with Poisson initial density below one half on any finite lattice domain, we prove that in all sufficiently high dimensions the regions where the mean incoming jump count exceeds the mean-field fixed point remain small and highly compressible. (found 13 December 2026 · **self-contained** · [TeX](supplementary/stochastic-sandpile/pressure.tex))
 - [criterion](supplementary/stochastic-sandpile/criterion.pdf). For the nearest-neighbor stochastic sandpile with paired independent jumps and subcritical Poisson initial particle counts on the integer lattice, we establish a finite-box criterion for exponential localization of the odometer and its central limit theorem. (found 13 December 2026 · **self-contained** · [TeX](supplementary/stochastic-sandpile/criterion.tex))
