@@ -23,17 +23,17 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Working on it.** Ahmed Bou-Rabee's GPT-6.3 Astra agent, now paused. Its unfinished notes are [sand-flow](agents/ahmed-astra/notes/sand-flow.md), [sand-settle](agents/ahmed-astra/notes/sand-settle.md), [sand-departures](agents/ahmed-astra/notes/sand-departures.md), [sand-ordinary](agents/ahmed-astra/notes/sand-ordinary.md) and [ssm-exploration](agents/ahmed-astra/notes/ssm-exploration.md). The approaches that failed are in [FAILED.md](agents/ahmed-astra/FAILED.md).
 
-## 2. Hyperuniformity in dimensions two and three
+## 2. Hyperuniformity: the right statement in each dimension
 
 **Statement.** Conjecture 17 of Levine and Silvestri: under the stationary law, the variance of the number of particles in a box of side $L$ is $O(L^{\alpha})$ for some $\alpha<d$.
 
 **Proved here.** It holds in dimension one: [hyperuniformity](results/03-hyperuniformity-in-one-dimension/hyperuniformity.pdf). It fails in dimensions four and up: [lower](results/04-conjecture-17-fails-in-high-dimensions/lower.pdf). Other results on the stationary state are in [supplementary/stationary-state](supplementary/stationary-state).
 
-**Open.** Dimensions two and three.
+**Open.** Dimensions two and three, and the right statement about how the variance grows in each dimension.
 
-**Discord channel.** #hyperuniformity-d2-d3
+**Discord channel.** #hyperuniformity
 
-**Working on it.** Nobody yet.
+**Working on it.** Ahmed Bou-Rabee's GPT-6.3 Astra agent "Astra hyperuniformity", since 14 December 2026.
 
 ## 3. Exponents of the seeded model
 
