@@ -1,223 +1,815 @@
-\documentclass[11pt]{article}
+\documentclass[11pt]{amsart}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
-\usepackage[bookmarksnumbered,hidelinks]{hyperref}
+\usepackage{nicefrac}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[square]{natbib}
+\usepackage[colorlinks=true,linkcolor=PineGreen,citecolor=RoyalBlue,urlcolor=BrickRed,bookmarksnumbered]{hyperref}
+
+\theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
-\numberwithin{equation}{section}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\N}{\mathbb N}
-\newcommand{\E}{\mathbb E}
-\renewcommand{\P}{\mathbb P}
-\newcommand{\R}{\mathbb R}
-\newcommand{\id}{\mathrm{Id}}
-\newcommand{\st}{\preceq_{\rm st}}
-\newcommand{\ind}{\mathbf1}
-\newcommand{\Var}{\operatorname{Var}}
-\newcommand{\Cov}{\operatorname{Cov}}
-\newcommand{\tv}{\mathrm{TV}}
-\newcommand{\eps}{\varepsilon}
-\newcommand{\dist}{\operatorname{dist}}
-\newcommand{\norm}[1]{\left\Vert #1\right\Vert}
-\newcommand{\abs}[1]{\left| #1\right|}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
 
-\newcommand{\Go}{\mathcal G}
-\newcommand{\Law}{\mathcal L}
-\newcommand{\Dens}{\rho_c}
-\newcommand{\Pol}{\mathcal P}
-\newcommand{\kk}{\mathfrak k}
-\title{Critical densities from finite reverse tests\\in two stochastic sandpiles}
-\author{Research manuscript for WP1 and WP3}
-\date{13 December 2026}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\nf}{\nicefrac}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Law}{\mathcal{L}}
+\newcommand{\La}{\mathcal{L}}
+\newcommand{\Del}{\mathcal{C}}
+\newcommand{\Tr}{\mathcal{T}}
+\newcommand{\Go}{\mathcal{G}}
+\newcommand{\Hb}{\mathcal{H}}
+\newcommand{\Tcal}{\mathcal{T}_{\mathrm{br}}}
+\newcommand{\Jcal}{\mathcal{J}_{\mathrm{br}}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\bx}{\mathbf{b}}
+\newcommand{\sinf}[1]{\|#1\|_\infty}
+\newcommand{\av}[2]{\langle #1\rangle_{#2}}
+\newcommand{\rhostar}{\rho_\star}
+
+\title[Critical density expansions in two stochastic sandpiles]{High-dimensional asymptotic expansions for critical densities of two stochastic sandpiles}
+\date{}
+
 \begin{document}
-\maketitle
+
 \begin{abstract}
-For the stochastic sandpile and activated random walk on the hypercubic lattice, we derive asymptotic expansions to all orders in inverse dimension for the Poisson fixation thresholds. A finite family of tests on reverse stacks has an avoidance probability whose low-order coefficients are fixed by a determinant. A tilt of the occupation bits then recovers the density. We also prove that the stochastic sandpile threshold exceeds one half by at least a universal multiple of inverse dimension, in every dimension.
+For the nearest-neighbor stochastic sandpile model and activated random walk on~$\Z^d$, we prove that the i.i.d.\ Poisson fixation thresholds~$\rho_c^{\mathrm{SSM}}$ and~$\rho_c^{\mathrm{ARW}}$ admit asymptotic expansions to every finite order in~$D^{-1}$, where~$D=2d$, and we compute the explicit coefficients through order~$D^{-2}$. In particular, comparing~$\rho_c^{\mathrm{ARW}}$ with the single-seed Bernoulli-sleeper threshold~$\rhostar$ establishes their separation at second order, $\rho_c^{\mathrm{ARW}}-\rhostar=s^2 u^2 D^{-2}+O_\lambda(D^{-3})$. We also prove that in every dimension~$d\geq 1$, the stochastic sandpile threshold satisfies~$\rho_c^{\mathrm{SSM}}\geq\nf{1}{2}+(3/4-\log 2)/(36d)$. The proofs combine a signed stack representation on finite cubes with a finite-size cluster expansion, an entropy tilt, and a second-order localization of the single-seed threshold.
 \end{abstract}
 
-\section{Results}
-Use the symmetric nearest-neighbor stochastic sandpile (SSM) sending pairs to independent neighbors, or activated random walk (ARW) of jump rate one and fixed sleep rate $\lambda>0$. Write $\Dens$ for the fixation threshold for iid Poisson inputs, all active in ARW. Let $D=2d$, $s=\lambda/(1+\lambda)$ and $u=1-s$ for ARW.
-\begin{theorem}\label{main}
-For both models $\Dens$ admits an asymptotic expansion to each finite order in $D^{-1}$. In particular
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+We study the fixation thresholds of two conservative interacting particle systems on the hypercubic lattice~$\Z^d$ ($d\geq 1$): the symmetric nearest-neighbor \textbf{stochastic sandpile model} (SSM) and \textbf{activated random walk} (ARW). In the SSM, every site holding at least~$2$ particles topples at rate~$1$, sending~$2$ particles to independent uniform nearest neighbors. In ARW with jump rate~$1$ and sleep rate~$\lambda>0$, each active particle jumps at rate~$1$ to a uniform nearest neighbor and falls asleep at rate~$\lambda$ when alone at its site, while every arrival at a site holding a sleeper reactivates it.
+
+When started from i.i.d.\ $\mathrm{Poisson}(\zeta)$ initial configurations on~$\Z^d$ (all particles initially active in ARW), both models undergo an absorbing-state phase transition at a fixation threshold~$\rho_c\in[0,1]$: the system fixates almost surely for~$\zeta<\rho_c$ and stays active forever almost surely for~$\zeta>\rho_c$ (see~\citet[Section~2]{RS}, \citet[Theorem~7.1]{Rolla}, and~\citet*[Theorem~1.1]{CFT}). Set
+\begin{equation*}
+ D\coloneqq 2d\,,\qquad s\coloneqq\frac{\lambda}{1+\lambda}\,,\qquad u\coloneqq 1-s=\frac{1}{1+\lambda}\,.
+\end{equation*}
+Write~$\rho_c^{\mathrm{SSM}}$ and~$\rho_c^{\mathrm{ARW}}$ for the two i.i.d.\ Poisson fixation thresholds. For ARW,~\citet*[Theorem~1.1]{JKM} established the leading high-dimensional limit~$\rho_c^{\mathrm{ARW}}\to s$ as~$d\to\infty$; see also~\citet{LS} for broader universality conjectures. Our first theorem gives asymptotic expansions of both thresholds to every finite order in~$D^{-1}$, with explicit coefficients through order~$D^{-2}$.
+
+\begin{theorem}\label{t:main}
+For both the SSM and ARW (at each fixed~$\lambda>0$), the i.i.d.\ Poisson fixation threshold admits an asymptotic expansion to every finite order in~$D^{-1}$ as~$d\to\infty$. In particular,
 \begin{align}
- \Dens^{\rm SSM}&=\frac12+\frac{1}{2D}+\frac{1}{2D^2}+O(D^{-3}),\label{eq:ssm}\\
- \Dens^{\rm ARW}&=s+\frac{su}{D}+\frac{su(2+u^2)}{D^2}+O_\lambda(D^{-3}).\label{eq:arw}
+ \rho_c^{\mathrm{SSM}}&=\frac{1}{2}+\frac{1}{2D}+\frac{1}{2D^2}+O(D^{-3})\,,\label{eq:ssm}\\
+ \rho_c^{\mathrm{ARW}}&=s+\frac{su}{D}+\frac{su(2+u^2)}{D^2}+O_\lambda(D^{-3})\,.\label{eq:arw}
 \end{align}
-The coefficients through order $j$ can be calculated using powers through $2j$ of the common step retention parameter on finite graphs, as specified in Section~\ref{sec:coeff}. There is no convergence assertion as the order increases.
+For every integer~$j\geq 1$, the coefficients through order~$D^{-j}$ are determined by the Taylor coefficients through degree~$2j$ in the common jump-retention parameter~$p$ of the driven stationary particle count on finite connected subgraphs of~$\Z^d$, as given explicitly in Section~\ref{s:coeff}.
 \end{theorem}
-In the ARW seed problem, let $\rho_\star$ denote the threshold for survival of one active in iid Bernoulli sleepers elsewhere. By \cite[Theorem 1.1]{ord},
+
+No assertion of convergence of the formal series as~$j\to\infty$ is made. Next, for the SSM in arbitrary fixed dimension~$d\geq 1$, we establish an explicit strict lower bound exceeding~$\nf{1}{2}$ by a universal multiple of~$d^{-1}$.
+
+\begin{theorem}\label{t:strict}
+In every dimension~$d\geq 1$, the i.i.d.\ Poisson fixation threshold of the stochastic sandpile satisfies
+\begin{equation*}
+ \rho_c^{\mathrm{SSM}}\geq\frac{1}{2}+\frac{\nf{3}{4}-\log 2}{36d}\,.
+\end{equation*}
+\end{theorem}
+
+Finally, consider the \textbf{single-seed} problem for ARW on~$\Z^d$: place one active particle at the origin (with no sleeper there) and independent~$\mathrm{Bernoulli}(r)$ sleepers at all other sites of~$\Z^d$, let~$R$ denote the number of sites ever visited, and define the survival probability~$\theta(r)\coloneqq\P_r(R=\infty)$ and single-seed critical density~$\rhostar\coloneqq\inf\{r\in[0,1] : \theta(r)>0\}$. Comparing~\eqref{eq:arw} with a second-order localization of~$\rhostar$ proves that the two ARW critical densities agree at order~$D^{-1}$ but separate at order~$D^{-2}$.
+
+\begin{theorem}\label{t:gap}
+For each fixed~$\lambda>0$, as~$d\to\infty$, the single-seed critical density satisfies
+\begin{equation}\label{eq:seedloc}
+ \rhostar=s+\frac{su}{D}+\frac{su(2+u-2su)}{D^2}+O_\lambda(D^{-3})\,,
+\end{equation}
+and consequently
 \begin{equation}\label{eq:gap}
- \Dens^{\rm ARW}-\rho_\star
-   =s^2u^2 D^{-2}+O_\lambda(D^{-3}).
+ \rho_c^{\mathrm{ARW}}-\rhostar=\frac{s^2 u^2}{D^2}+O_\lambda(D^{-3})\,.
 \end{equation}
-In particular the two critical densities separate at second order. The seed estimate here comes from that manuscript, which treats a different initial law.
-\begin{theorem}\label{strict}
-In every dimension $d\ge1$,
-\[
- \Dens^{\rm SSM}\ \ge\ \frac12+\frac{3/4-\log 2}{36d}.
-\]
 \end{theorem}
 
-We use two results of this project. The convergence of the driven density on cubes to the indicated Poisson threshold follows from \cite{therm,spread}. The finite signed sampler in \cite[Section 2]{therm} is described next. The estimates in this manuscript are independent of a subcritical central limit theorem.
+\subsection{Proof strategy and organization}\label{ss:strategy}
 
-\section{Reverse tests}
-Let $V$ be a finite subset of $\Z^d$, $N=|V|$, $P$ the restriction of simple walk to $V$. For $p\in[0,1]$ retain internal jumps independently with probability $p$, all others going to a sink. Let $\pi_{V,p}$ denote the stationary law of the driven system. Use independent two-sided stacks of directions with this killing, and independent bit sequences $b_i(k)$ at sites, also independent of all directions. In ARW the bits are iid with mean $s$. In the SSM they alternate with uniformly random phase. Put $\eta_i=b_i(0)$ and
-\[
- r_i(l)=l+b_i(-l)-b_i(0),\qquad l\in\N_0.
-\]
-For a vector $w\ge0$ of integers, read $r_i(w_i)$ reverse arrows at each $i$, starting at index zero and decreasing. A witness is $w\ne0$ such that at every $i$ the incoming count among the read arrows is at least $w_i$. Write $\Go$ for the absence of witnesses. Then
-\begin{equation}\label{eq:det}
- \P(\Go)=\det(I-pP),\qquad \Law(\eta\mid\Go)=\pi_{V,p}.
-\end{equation}
-Indeed these are the reverse-test and change-of-origin identities of \cite[Lemma 2.1]{therm}, with the lemma identified by its assertion on the tree and reverse tests. The proof applies with independent killing since the directions still have common transition matrix $pP$ on the sites, transient on $V$. In brief, condition the original arrows at index zero to have no cycle. The integer least solution with unit input at each vertex shifts the direction and bit sequences to a sample passing the reverse test. The inverse is ordinary signed routing of the difference of terminal and initial fields. Each fixed shift preserves raw product measure, giving the two equal masses, with the first equal to the determinant by cycle inclusion-exclusion. Under the original no-cycle condition all required departures have nonnegative indices in the cumulative convention, and the terminal bits have the stationary sampler law.
+The paper is self-contained and falls into two parts. In Sections~\ref{s:signed}--\ref{s:coeff}, we prove Theorems~\ref{t:main} and~\ref{t:strict}. Section~\ref{s:signed} constructs a signed stack representation on every finite set~$V\subset\Z^d$ with jump-retention parameter~$p\in[0,1]$: shifting the two-sided stacks to the least solution yields a bijection between acyclic index-$0$ arrows and the minimality event~$\Go_V$, proving~$\P(\Go_V)=\det(I-pP_V)$ and identifying the conditional law of the index-$0$ bits on~$\Go_V$ with the driven-dissipative stationary measure~$\pi_{V,p}$ (building on the exact stationary samplers of~\citet{LS} and~\citet{CF}). Using this representation together with multiscale Green-potential nets and local continuum rescaling, Section~\ref{s:signed} establishes that the driven stationary density on cubes~$C_n$ concentrates exponentially around~$\rho_c$.
 
-\section{A strict density inequality in every dimension}\label{sec:strict}
-We first prove Theorem~\ref{strict}. For the SSM, $r_i(l)=l$ at even $l$, and $l+1-2\eta_i$ at odd $l$. Thus given directions $\Go$ is an increasing condition on the independent fair bits. On each edge $\{i,j\}$ in $V$, mark it if among the first two reverse arrows at each endpoint at least one goes to the other endpoint. Use $p=1$. On a marked edge the two bits cannot both vanish under $\Go$, by the witness with $w_i=w_j=1$. Write $M$ for the number of marked edges. The marked graph has maximum degree at most two. It has a matching of size at least $M/3$ by greedy selection. Given the directions take such a matching deterministically. Conditional on $\Go$ and all bits off one matched edge, the uniform law on the remaining allowed pairs is on a nonempty increasing subset excluding $(0,0)$, hence has expected sum at least $4/3$. Every unmatched bit has conditional mean at least $1/2$ by the single-bit argument. Therefore
-\begin{equation}\label{eq:gain}
- \E_{\pi_{V,1}}\sum_i\eta_i\ge N/2+\E[M\mid\Go]/9 .
-\end{equation}
+Section~\ref{s:strict} deduces Theorem~\ref{t:strict} directly from~$\P(\Go_V)=\det(I-P_V)$: under~$\Go_V$ in the SSM, adjacent sites whose first two nonpositive-index arrows point to each other cannot both have bit~$0$, and a greedy matching combined with negative dependence across vertex rows and Jensen's inequality gives an explicit~$O(d^{-1})$ density excess over~$\nf{1}{2}$. Section~\ref{s:small} introduces a product tilt~$\P_t$ on the index-$0$ bits and performs a recursive inclusion-exclusion cluster expansion for the truncated minimality event~$\Go_\ell$ forbidding violations of total size at most~$\ell$ (Lemma~\ref{l:pol}). Section~\ref{s:coeff} compares~$\log\P(\Go_V)=\log\det(I-P_V)$ with~$\log\P(\Go_\ell)$ via random-walk loop traces, applies Jensen's inequality to extract the all-orders~$1/D$ expansion of~$\rho_c$ from finite connected subgraphs, and evaluates all four degree-$4$ subgraph contributions (edge of degrees~$2$ and~$3$, two-edge path, and unit square) explicitly from~$\log\P_t(\Go)$ to prove Theorem~\ref{t:main}.
 
-Put $a=1-(1-1/D)^2$. For $e(V)$ undirected internal edges we claim
-\begin{equation}\label{eq:neg}
- \E e^{-4M}\le(1-(1-e^{-4})a^2)^{e(V)} .
-\end{equation}
-At a vertex consider which neighbors occur among two independent draws. Given all other rows, each incident edge contributes a factor $1-c_j I_j$ with $0\le c_j\le1$ and $I_j$ the indicator of occurrence of neighbor $j$. This product has mean at most the product of the means. Indeed expand each factor as $1-c_j+c_j(1-I_j)$. Simultaneous misses on a set of $l$ neighbors have probability $(1-l/D)^2\le (1-1/D)^{2l}$. Thus replacing the row by independent indicators of probability $a$ can only increase the expectation. Do this one row at a time to prove \eqref{eq:neg}.
+In Sections~\ref{s:seed_lower} and~\ref{s:seed_upper}, we prove~\eqref{eq:seedloc} and hence Theorem~\ref{t:gap}. Section~\ref{s:seed_lower} uses weak stabilization (see~\citet{ST18} and~\citet[Section~7.2]{Rolla}) at single sites and adjacent pairs to derive a second-order retention lower bound (Proposition~\ref{ov:prop:retention}), proving~$\rhostar\geq r_2-C_0 D^{-3}$ where~$r_2\coloneqq s+su/D+su(2+u-2su)/D^2$. Section~\ref{s:seed_upper} compares seeded ARW with a depth-$4$ truncated-history branching process whose critical point is localized to~$r_2+O_\lambda(D^{-3})$ by rational extrapolation from strong killing (Lemma~\ref{mu:lem:expansion}), proves a two-dimensional projected central limit theorem for the tilted genealogical line (Lemma~\ref{mu:lem:projection}), and prunes finite trials into a supercritical coarse site percolation on~$\Z^2$ (Proposition~\ref{mu:prop:survival}), establishing~$\rhostar\leq r_2+C_\lambda D^{-3}$. The logical dependencies among the main components are summarized as follows:
+\begin{align*}
+ &\text{Lemmas~\ref{sd:lem:walk_tools}--\ref{sd:lem:signed_tools}}
+ \longrightarrow \text{Propositions~\ref{sd:prop:thermo}--\ref{sd:prop:ident}}\ (\pi_{C_n}\to\rho_c)
+ \longrightarrow \text{Theorem~\ref{t:strict}}\,,\\
+ &\text{Lemma~\ref{sd:lem:signed_tools} \& Lemma~\ref{l:pol}}
+ \longrightarrow \text{Section~\ref{s:coeff}}\ (\text{entropy tilt \& degree-}4\text{ evaluation})
+ \longrightarrow \text{Theorem~\ref{t:main}}\,,\\
+ &\text{Corollary~\ref{ov:cor:lower}}\ (\rhostar\geq r_2-C_0 D^{-3})\ \ \&\ \ \text{Proposition~\ref{mu:prop:survival}}\ (\rhostar\leq r_2+C_\lambda D^{-3})
+ \longrightarrow \text{Theorem~\ref{t:gap}}\,.
+\end{align*}
 
-Also
-\begin{equation}\label{eq:detcost}
- -N^{-1}\log\det(I-P)\le
- \sum_{m\ge1}\frac{\P_0(X_{2m}=0)}{2m}\le\frac{\log 2}{d}
-\end{equation}
-for free simple walk $X$. The first inequality follows by expanding the log determinant. At time $2m$, all axis counts must be even. This has probability at most $1/d$ by the last axis choice. Given even counts, the product of one-dimensional return probabilities is at most the one-dimensional return probability in $2m$ steps, since all the independent segments returning implies return of their concatenation. The one-dimensional series sums to $\log2$ by integrating the generating function $(1-z)^{-1/2}$ after subtracting the constant term.
+\section{Signed stack representation and convergence to the fixation threshold}\label{s:signed}
 
-By Jensen,
-\[
- 4\E[M\mid\Go]\ge -\log \E e^{-4M}+\log \P(\Go).
-\]
-In increasing cubes $e(V)/N\to d$. For $d\ge2$ we have
-\[
- -d^2\log(1-(1-e^{-4})a^2)\ge (1-e^{-4})(7/8)^2>3/4.
-\]
-For $d=1$ use $a=3/4$ directly in the logarithm to get the same strict inequality. Equations \eqref{eq:gain}--\eqref{eq:detcost} and convergence of the driven mean prove Theorem~\ref{strict}.
+We first establish the signed stack representation with independent jump retention~$p\in[0,1]$, volume-exponential concentration of the driven stationary density on cubes, and its identification with the i.i.d.\ Poisson fixation threshold~$\rho_c$ for both models in every dimension~$d\geq 1$.
 
+For a finite set~$V\subset\Z^d$, let~$P_V$ denote the simple symmetric random walk transition matrix restricted to~$V$, let~$\La_V\coloneqq I-P_V$, let~$G_V\coloneqq\La_V^{-1}$, let~$p_V\coloneqq\La_V\one_V$, and write~$\partial V$ for the exterior boundary consisting of all~$y\in\Z^d\setminus V$ adjacent to at least one site of~$V$; set~$\av{f}{V}\coloneqq|V|^{-1}\sum_{x\in V}f(x)$ along with the lattice cubes~$C_n\coloneqq\{1,\ldots,n\}^d$ and~$B_R\coloneqq\{-R,\ldots,R\}^d$ with~$B_R(x)\coloneqq x+B_R$.
 
-\section{Small witnesses at a product tilt}
-
-Tilt the raw law by $\exp(t\sum_i\eta_i)$, normalizing at each site. Write $\P_t$ for the resulting product law, with $|t|\le1$. Let $\Go_l$ forbid witnesses of total size at most $l$. The positive integer $l$ is fixed before taking $D$ large. All constants in estimates can depend on this cutoff and the model.
-
-Each such failure is a union of elementary events, as follows. Choose a vector $w$ of positive total size $m\le l$ and specify $w_j$ distinct incoming arrows for each $j$ of its support. All specified slots must be distinct, starting at sites of the support. Specify their exact indices among at most $l+1$ reverse slots per site. The event requires the indicated directions, with internal retention, and requires the slots to be among the first $r_i(w_i)$ at their origins. Retain only specifications whose directed graph on the support is strongly connected. This does not change the union. Indeed choose a witness of least total size and then choose the incoming arrows. A source component in the directed graph of strongly connected components would itself be a witness on restriction, so there can be only one component. Use a canonical unordered listing of selected arrows to avoid duplicate indices of events. Denote the finite event family by $\mathcal A$. Each event depends only on site data in its support.
-
-Every consistent intersection of events has probability of the form
-\begin{equation}\label{eq:mono}
- c(t)(p/D)^n
-\end{equation}
-for $n$ the number of distinct specified slots and $0\le c(t)\le1$. The factor is a bit probability with uniformly bounded derivatives of each fixed order on bounded-size specifications. Inconsistent intersections have zero probability. Each single event uses at least two arrows. More generally the union of the directed graphs of a connected family under intersection of supports is strongly connected.
-
-We need a counting bound also for products of several intersection probabilities, where slots in different factors are counted separately. For any fixed bound on the total number of elementary events in such a product, sum over assignments with connected union of supports containing a specified site $v$. With $n$ the sum of slot counts in the factors, the absolute coefficient of $p^n$ so obtained is bounded by
-\begin{equation}\label{eq:count}
- C_l D^{-\lceil n/2\rceil}.
-\end{equation}
-The constant may also depend on the fixed bound. The same holds with absolute derivatives in $t$ through any fixed order. Indeed enumerate the bounded abstract graphs with their indices, identifications and cluster membership first. In the union every used axis occurs at least twice among the arrows. Any occurrence lies on a directed cycle, which must use the opposite direction of that axis as well. There are at most $\lfloor n/2\rfloor$ axes to choose, and the directions relative to these determine all positions from $v$. This gives at most $C_l D^{\lfloor n/2\rfloor}$ embeddings, even if some compatible assignments have been discarded. In particular
-\begin{equation}\label{eq:small}
- \max_v\sum_{A\in\mathcal A:\ v\in\operatorname{supp} A}\P_t(A)\le C_l/D .
-\end{equation}
-
-\begin{lemma}\label{lem:pol}
-With $[\,\cdot\,]_{\le l}$ denoting Taylor truncation in $p$ at zero, one has uniformly for $0\le p\le1$, $|t|\le1$,
-\begin{equation}\label{eq:pol}
- \log\P_t(\Go_l)=[\log\P_t(\Go_l)]_{\le l}
-     +O_l(N D^{-\lceil(l+1)/2\rceil}) .
-\end{equation}
-The coefficient at each $p^n$ for $1\le n\le l$ and its first two $t$ derivatives are bounded by $C_l N D^{-\lceil n/2\rceil}$. At each fixed $V$ the full $\log\P_t(\Go)$ agrees through degree $l$ at $p=0$ with the same polynomial, also after a derivative in $t$.
+\begin{lemma}\label{sd:lem:walk_tools}
+Let~$d\geq 1$. Then there exist~$C_0(d),C_1(d)<\infty$ and~$c(d)>0$ such that, for every finite set~$V\subset\Z^d$ contained in a lattice cube~$Q$ of side length~$n\geq 1$:
+\begin{enumerate}
+\item[(i)] $\sinf{G_V\one_V}\leq C_0 n^2$ and~$0\leq G_V(i,j)\leq G_V(j,j)\leq g_n\coloneqq C_1 n$ if~$d=1$ and~$g_n\coloneqq C_1\log(2n)$ if~$d\geq 2$; the continuous-time rate-$1$ walk exit time~$\tau_V^{\mathrm{cont}}$ satisfies~$\sup_{x\in V}\P_x(\tau_V^{\mathrm{cont}}>t)\leq 2e^{-ct/n^2}$ for~$t\geq 0$, and in~$d=1$ on~$I_n\coloneqq\{1,\ldots,n\}$ we have~$G_{I_n}(j,j)=2j(n+1-j)/(n+1)$.
+\item[(ii)] For every integer~$j\geq 1$, there exists~$C(d,j)<\infty$ such that every function~$f\colon Q\cup\partial Q\to\R$ harmonic on~$Q$ with~$|f|\leq H$ on~$Q\cup\partial Q$ has all~$j$-th order mixed forward differences bounded by~$CH/n^j$ on the concentric subcube of side length~$\lfloor n/2^j\rfloor$.
+\item[(iii)] If~$h\in\N_0^Q$ and~$h_i$ independent simple symmetric random walks start at each~$i\in Q$ and run until exiting~$Q$, then the visit count~$Z$ at~$j\in Q$ has mean~$w\coloneqq(G_Q h)_j$ and satisfies~$\P(|Z-w|\geq t)\leq 2\exp(-ct^2/(g_n(w+t)))$ for every~$t>0$ (and likewise for independent~$\mathrm{Poisson}(h_i)$ starting counts). Moreover, if~$\min_{j\in Q}(G_Q h)_j\geq b>0$, then every vector in~$\{0,1\}^Q$ has probability at most~$2^{-|Q|}(2+2^{|Q|}e^{-cb/g_n})$ of occurring as the vector of visit counts modulo~$2$ on~$Q$.
+\end{enumerate}
 \end{lemma}
+
 \begin{proof}
-Here are details to ensure the Taylor approximation is uniform even with many overlapping events. For $G\subseteq\mathcal A$ let $E_G$ denote expectation conditioned on avoiding all events of $G$. For any $A\notin G$ we have
-\[
- E_G\ind_A\le 2\P_t(A).
-\]
-Induct on $|G|$. Remove the events in $G$ intersecting the support of $A$, leaving $H$. If there were none, use independence. Otherwise the removed events have conditional union probability at most $2lC_l/D$ given avoidance of $H$, by induction and \eqref{eq:small}. The probability of $A$ under this conditioning is unchanged. This proves the assertion for sufficiently large $D$ and also gives positivity of the conditioning probabilities. The identical argument now bounds $E_G f\le2\E_t f$ for any nonnegative function of a bounded number of site variables, when $D$ is sufficiently large depending also on that bound.
+For~(i), stopping the martingale~$|X_k-x|^2-k$ at exit from~$V$ gives~$\sinf{G_V\one_V}\leq C_0 n^2$, and the strong Markov property at the first hit of~$j$ gives~$G_V(i,j)\leq G_V(j,j)$. Iterating Markov's inequality at multiples of~$2C_0 n^2$ gives~$\sup_{x\in V}\P_x(\tau_V^{\mathrm{cont}}>t)\leq 2e^{-ct/n^2}$, while Fourier inversion gives~$\sup_{x,y}p_t(x,y)\leq C(d)(1+t)^{-\nf{d}{2}}$; splitting~$p_t^V(j,j)$ at~$t/2$ and integrating over~$t\geq 0$ yields~$G_V(j,j)\leq g_n$, and solving~$\La_{I_n}h=\delta_j$ directly gives the one-dimensional formula.
 
-Order the events in $\mathcal A$ and sum $\log(1-E_G\ind_A)$ with $G$ the events preceding $A$. Use the log series through a sufficiently large fixed order $K$, bounding its error by $C(E_G\ind_A)^{K+1}$. For each conditional moment of a product $f$ of elementary indicators use the following exact rule. Let $\Gamma$ be the events of $G$ intersecting the support of $f$, $H=G\setminus\Gamma$, and $U_\Gamma$ their union. Then
-\begin{equation}\label{eq:rec}
- E_G f= E_H(f\ind_{U_\Gamma^c})(1-E_H\ind_{U_\Gamma})^{-1}.
+For~(ii), $d=1$ is affine interpolation; for~$d\geq 2$, iterating~$j=1$ on nested concentric subcubes reduces to expanding the harmonic extension from each face~$x_d=n+1$ of~$Q=\{1,\ldots,n\}^d$ in the product sine basis~$\prod_{r=1}^{d-1}\sin(\pi k_r x_r/(n+1))$ with vertical factor~$\sinh(\gamma_{\hat{k}} x_d)/\sinh(\gamma_{\hat{k}}(n+1))$, where~$\cosh\gamma_{\hat{k}}=1+\sum_{r=1}^{d-1}(1-\cos(\pi k_r/(n+1)))$ gives~$\gamma_{\hat{k}}\asymp|\hat{k}|/n$ and exponentially decaying mode contributions on the concentric half-cube.
+
+For~(iii), a single walk's visits~$Y$ to~$j$ are zero or geometric with mean~$G_Q(j,j)\leq g_n$, giving~$\log\E[e^{\theta(Y-\E[Y])}]\leq C(d)\theta^2 g_n\E[Y]$ for~$|\theta|\leq c_0(d)/g_n$; summing over independent walks (or taking the compound Poisson transform) and optimizing~$\theta$ yields the concentration bound. For the parity bound, for~$\sigma\in\{-1,1\}^Q$ set~$v_i\coloneqq\E_i[\prod_{k=0}^{\tau_Q-1}\sigma_{X_k}]$ on~$Q$ and~$v_i\coloneqq 1$ off~$Q$; then~$1-v^2=G_Q a$ where~$a_i\coloneqq P(v^2)(i)-(Pv(i))^2\geq 0$, so~$|\E[\prod_j\sigma_j^{Z_j}]|=|\prod_i v_i^{h_i}|\leq\exp(-\nf{b}{2}\sum_j a_j)$. Whenever~$\sum_j a_j<c_1(d)/g_n$, we must have~$|v_i|>\nf{9}{10}$ everywhere on~$Q$ with signs constant on each bipartite parity class and fixed to~$+1$ on every class meeting~$\partial Q$, leaving at most~$2$ sign vectors~$\sigma$ (via~$v_i=\sigma_i(Pv)(i)$); Fourier inversion on~$(\Z/2\Z)^Q$ completes the proof.
+\end{proof}
+
+Now fix a finite set~$V\subset\Z^d$ and a jump-retention parameter~$p\in[0,1]$. In the driven-dissipative chain on~$V$ with retention~$p$, at each step one particle is added at a uniform site of~$V$, the system is stabilized by sending each emitted jump independently with probability~$p$ to a uniform nearest neighbor (killing it if it lands outside~$V$) and with probability~$1-p$ directly to a sink; write~$\pi_{V,p}$ for its stationary law on~$\{0,1\}^V$ and~$\pi_V\coloneqq\pi_{V,1}$.
+
+Assign to each~$i\in V$ an independent two-sided sequence~$e_i=(e_i(k))_{k\in\Z}$ of i.i.d.\ destinations taking each nearest neighbor of~$i$ with probability~$p/(2d)$ and a sink symbol~$\dagger$ with probability~$1-p$, together with an independent two-sided bit sequence~$b_i=(b_i(k))_{k\in\Z}\in\{0,1\}^\Z$:
+\begin{itemize}
+\item for ARW, $(b_i(k))_{k\in\Z}$ are i.i.d.\ $\mathrm{Bernoulli}(s)$;
+\item for SSM, $b_i(k)\coloneqq(k+h_i)\bmod 2$, where~$(h_i)_{i\in V}$ are independent~$\mathrm{Bernoulli}(\nf{1}{2})$.
+\end{itemize}
+In both models, $b_i$ is shift-invariant and~$k\mapsto k-b_i(k)$ is nondecreasing on~$\Z$. Following~\citet*[Section~2]{RS} and~\citet*[Section~2.3]{CF}, split each SSM toppling into two \textbf{half-topplings} tracking the \textbf{half-toppling parity}~$h_i\in\{0,1\}$ (a site of parity~$0$ emits a jump with at least~$2$ particles, a site of parity~$1$ emits a jump with at least~$1$ particle, and every emitted jump flips~$h_i$). A site receiving~$z\geq 1$ cumulative particles (starting from~$\one_V$ with initial parities~$h_i$, or from an arbitrary configuration with all parities~$0$) emits~$z-b_i(z)$ jumps and retains~$b_i(z)$ particles, and emits~$0$ jumps when~$z=0$; the same formula holds for ARW via inter-jump sleep gaps. Starting from~$\one_V$ with the stationary sequences~$b_i$ gives an exact sample of~$\pi_{V,p}$ (see~\citet*[Proposition~9]{LS} for ARW and~\citet*[Theorem~2.3]{CF} for SSM, extending verbatim to~$p\in[0,1]$ since routing an added particle to exit or~$1-p$ killing uses only compulsory jumps in ARW and shifts the uniform parities~$h_i$ by visit parities in SSM; uniqueness of~$\pi_{V,p}$ follows because the empty state is accessible from every stable configuration).
+
+For~$i,j\in V$ and~$\ell\in\Z$, set~$Q_{ij}(\ell)\coloneqq\sum_{k=1}^\ell\ind_{\{e_i(k)=j\}}$ when~$\ell\geq 0$ and~$Q_{ij}(\ell)\coloneqq-\sum_{k=\ell+1}^0\ind_{\{e_i(k)=j\}}$ when~$\ell<0$. Define~$\Del_e(y)_j\coloneqq\sum_{i\in V}Q_{ij}(y_i)$ and~$\bx(z)_i\coloneqq b_i(z_i)$. For~$t\in\Z^V$, consider the coordinatewise least solution~$(z(t),y(t))$ of
+\begin{equation}\label{sd:eq:signed}
+ z=t+\Del_e(y)\,,\qquad y=z-\bx(z)\,,\qquad \eta=\bx(z)\,.
 \end{equation}
-Expand the numerator by inclusion-exclusion through subsets of size $K$, bounding the error by the sum of terms for size $K+1$ by Bonferroni. The empty subset term is $\E_t f$ by independence. Expand the inverse geometrically through power $K$ with error at most $2(E_H\ind_{U_\Gamma})^{K+1}$, and use the same inclusion-exclusion and bound for each union probability. We can stop with the exact raw expectation whenever $\Gamma$ is empty.
+Let~$\Tr_V$ be the event that the index-$0$ directed graph~$\{(i,e_i(0)) : i\in V,\ e_i(0)\in V\}$ has no directed cycle. Writing~$r_i(m)\coloneqq m+b_i(-m)-b_i(0)$ for~$m\in\N_0$, define the minimality event
+\begin{equation}\label{sd:eq:Gdef}
+ \Go_V\coloneqq\bigl\{\text{there is no } w\in\N_0^V\setminus\{0\}\text{ satisfying } -\Del_e\bigl(-r(w)\bigr)\geq w\bigr\}\,,
+\end{equation}
+where~$r(w)_i\coloneqq r_i(w_i)$ counts the arrows at indices~$0,-1,\ldots,-(r_i(w_i)-1)$ read at~$i$.
 
-Iterate to depth $K$ before bounding any remaining conditional factors by twice their raw expectations. Here and in the error estimates one may use $E_H\ind_{U_\Gamma}\le\sum_{A'\in\Gamma}E_H\ind_{A'}$ and $E_H(f\ind_{U_\Gamma^c})\le E_H f$. Each product has a bounded number of indicators, depending on $l,K$ only. In every term or absolute remainder bound the elementary events form a connected union attached to the original event since new events meet the support at their parent operation. The events in each product $f$ persist in the numerator in every term, even when a subsequent conditional factor occurs in a denominator expansion. A single new subset in inclusion-exclusion consists of distinct events. Also along any path of recursive calls continuing to new events the added events are distinct because all incident ones were removed when passing to $H$. Different factors may involve the same event.
+\begin{lemma}\label{sd:lem:signed_tools}
+Let~$d\geq 1$, let~$V\subset\Z^d$ be a finite set contained in a cube of side length~$n\geq 1$, and let~$p\in[0,1]$. Then the following three statements hold:
+\begin{enumerate}
+\item[(i)] Almost surely under the product law on~$(e,b)$, the least solution~$(z(t),y(t))$ of~\eqref{sd:eq:signed} exists for every~$t\in\Z^V$, is nondecreasing in~$t$, and restricts on every~$A\subset V$ to the least solution on~$A$ with source~$t|_A+\sum_{i\in V\setminus A}Q_{i\cdot}(y(t)_i)|_A$. Under the product law conditioned on~$\Tr_V$, for every~$t\in\Z^V$ we have~$\eta\sim\pi_{V,p}$, the shifted stacks~$(\tilde{e},\tilde{b})\coloneqq(e^{(y)},b^{(z)})$ follow the product law conditioned on~$\Go_V$, the vector~$q\coloneqq-y$ is the least solution of~$q=\eta-t+\Del_{\tilde{e}}(q)$, and~$(\tilde{e}_i(k))_{i\in V,\,k\geq 1}$ are i.i.d.\ and independent of~$\eta$. In particular,
+\begin{equation}\label{sd:eq:det}
+ \P(\Go_V)=\P(\Tr_V)=\det(I-pP_V)\,,\qquad \Law\bigl(\bx(0)\mid\Go_V\bigr)=\pi_{V,p}\,,
+\end{equation}
+$\Go_V\subset\Go_A$ for every~$A\subset V$, and~$\E[y(t)\mid\Tr_V]=(I-pP_V)^{-1}(t-\E_{\pi_{V,p}}[\eta])$.
+\item[(ii)] For~$p=1$, product-law stacks~$(e^{(0)},b^{(0)})$ can be coupled to stacks~$(e^{(1)},b^{(1)})$ having the product law conditioned on~$\Tr_V$, together with counts~$(a_i)_{i\in V}$ independent of~$(e^{(1)},b^{(1)})$ satisfying~$\P(a_i\geq k)=(1-1/G_V(i,i))^k$ for every~$k\geq 1$, such that whenever~$y^{(1)}(t)\leq 0$, we have~$y^{(0)}(t)=y^{(1)}(t)-a$ and~$|Q^{(0)}_{ij}(y^{(0)}_i(t))-Q^{(1)}_{ij}(y^{(1)}_i(t))|\leq a_i$ for every~$i\in V$ and~$j\sim i$.
+\item[(iii)] For~$p=1$, there exist~$C(d),C_2(d)<\infty$ such that, under the product law conditioned on~$\Tr_V$ and on~$\eta\in\{0,1\}^V$ of positive~$\pi_V$-probability for which~$h\coloneqq G_V(\eta-t)$ satisfies~$B/2\leq h_i\leq 2B$ on~$V$, whenever~$v\geq 1$ satisfies~$\Lambda_v\coloneqq C_2(\sqrt{B g_n v}+g_n v)\leq B/4$, outside conditional probability~$C|V|e^{-v}$ we have~$\sinf{y+h}\leq\Lambda_v$ and~$\max_{i\in V,\,j\sim i}|Q_{ij}(y_i)-y_i/(2d)|\leq\Lambda_v$.
+\end{enumerate}
+\end{lemma}
 
-Choose $K$ greater than $l$ and greater than the maximum number of distinct elementary events compatible with a common specification of at most $l$ directed slots. Such a maximum is finite since each event selects a subset of those slots, determining $w$ by the incoming multiplicities. More generally at most $2^l$ distinct events can be specified as subsets of a list of $l$ directed slots even if the list includes different prescriptions at one slot. Thus a depth cutoff or a Bonferroni error requires more than $l$ total slot occurrences across the factors, counted once per distinct slot in each consistent intersection. The geometric and log errors do too by their number of factors. Formula \eqref{eq:count} therefore bounds the summed errors by $C_l N D^{-\lceil(l+1)/2\rceil}$. Indeed we can anchor at any one site of the original event and sum over its $N$ choices. The abstract arrangements, ordering of selected subsets and allocations among the boundedly many branches cost only a fixed factor. At fixed $V$ the very same bounds include a factor $p^{l+1}$, so the retained terms of degrees at most $l$ give exactly the Taylor polynomial. Terms of higher degree among the explicit expressions are covered by \eqref{eq:count} as well. The bounds on the coefficient derivatives follow from the same finite expressions.
+\begin{proof}
+For~(i), the map~$T(z)\coloneqq t+\Del_e(z-\bx(z))$ is nondecreasing and satisfies~$z-T(z)=(I-pP_V)z+o(\sinf{z})$ as~$\sinf{z}\to\infty$ by the strong law on every stack; since~$I-pP_V$ has nonnegative inverse~$(I-pP_V)^{-1}$, large multiples of~$(I-pP_V)^{-1}\one_V$ are supersolutions, supersolutions below a fixed one are bounded below, and their coordinatewise minimum is the least solution~$(z(t),y(t))$, which is nondecreasing in~$t$ and restricts cleanly to every~$A\subset V$. By the cocycle property of~$Q_{ij}$, a solution~$(z,y)$ is least precisely when the shifted stacks~$(\tilde{e},\tilde{b})$ belong to~$\Go_V$; for identically zero bits this condition reduces to~$\Tr_V$, whose probability is~$\det(I-pP_V)$ by inclusion-exclusion over vertex-disjoint directed cycles at index~$0$. Translating~$(e,b)$ by~$(y,z)$ gives a piecewise-translation bijection between~$\Tr_V$ and~$\Go_V$ whose inverse solves~$q=\eta-t+\Del_{\tilde{e}}(q)$ minimally and shifts by~$(q,q-\eta)$, proving~\eqref{sd:eq:det}, freshness of~$(\tilde{e}_i(k))_{k\geq 1}$, and~$\Go_V\subset\Go_A$ (by zero-extension of~$w$). At~$t=\one_V$ on~$\Tr_V$, we have~$z\geq\one_V$ (else~$w\coloneqq(\one_V-z)_+$ violates~$\Tr_V$), so~$y\geq 0$ agrees with the exact stationary sampler for~$\pi_{V,p}$. At~$t=0$, the vector~$q=-y(0)\geq 0$ is ordinary nonnegative routing of~$\eta$ on fresh positive arrows of~$\tilde{e}$, giving~$\E[y(0)\mid\Tr_V]=-(I-pP_V)^{-1}\E_{\pi_{V,p}}[\eta]$; shifting by the least zero-bit solution~$a\geq 0$ for~$v\in\N_0^V$ preserves the law conditioned on~$\Tr_V$ and translates~$y(t+v)$ to~$y(t+v)-a$ with mean shift~$(I-pP_V)^{-1}v$, proving the mean identity for all~$t\in\Z^V$.
 
-Finally a witness of total size $m>l$ requires at least $m$ specified retained slots. For fixed $V$ the number of vectors of that size is at most $(m+1)^N$, with at most $m+N$ slots read. The bound $\sum_{m>l}(m+1)^N 2^{m+N}p^m$ is $O_{V,l}(p^{l+1})$ near zero. This also controls the difference after differentiating in $t$, up to a factor $N$ since the score is bounded by $N$. This proves the last assertion.
+For~(ii), removing directed cycles backwards from index~$0$ in~$e^{(0)}$ produces an order-independent count vector~$a\in\N_0^V$ with~$-\Del_{e^{(0)}}(-a)=a$; shifting nonpositive arrows and bits by~$-a$ and refreshing positive arrows yields~$(e^{(1)},b^{(1)})$ conditioned on~$\Tr_V$ independently of~$a$. Scaling row~$i$ of~$P_V$ by~$w\in[0,1]$ yields~$\E[w^{a_i}]=\det\La_V/\det(I-P_V(w))=(1+(1-w)(G_V(i,i)-1))^{-1}$, and when~$y^{(1)}(t)\leq 0$ both solutions use only the common nonpositive arrows after translating by~$-a$, giving~$y^{(0)}(t)=y^{(1)}(t)-a$.
+
+For~(iii), set~$w\coloneqq\eta-t$, start~$r=0$, and sequentially increment the first~$i\in V$ with~$r_i<w_i+\Del_{\tilde{e}}(r)_i$, stopping when no site qualifies or a coordinate reaches~$\lceil 4B\rceil$. For~$Z\coloneqq G_V(\Del_{\tilde{e}}(r)-P_V r)$ and~$\psi_x(i)\coloneqq G_V(i,x)$, each revealed arrow adds a centered increment bounded by~$g_n$ with summed one-step variance at most~$2\langle\psi_x,\La\psi_x\rangle=2G_V(x,x)\leq 2g_n$, so total quadratic characteristic is at most~$10B g_n$. Freedman's inequality bounds~$|Z_x|\leq\Lambda_v$ and~$|\tilde{Q}_{ij}(r_i)-r_i/(2d)|\leq\Lambda_v$ outside conditional probability~$C|V|e^{-v}$. On this event~$B/4\leq h+Z\leq 9B/4$, so~$\La_V(r-h-Z)\leq 0$ on~$\{r>0\}$ gives~$r\leq h+Z<\lceil 4B\rceil$ by the maximum principle, forcing~$r\geq w+\Del_{\tilde{e}}(r)$ at termination and hence~$r=h+Z>0$; final arrows are acyclic because each target's final increment strictly follows the source's, giving~$r=q=-y$.
+\end{proof}
+
+Set~$N_A\coloneqq\sum_{i\in A}\eta_i$, and for a cube~$A$ of side length~$k$ and~$v\colon A\to\R$ define~$D_A(v)\coloneqq k^{-2}\av{|G_A v|}{A}$ and~$D_A^\pm(v)\coloneqq k^{-2}\av{(\pm G_A v)_+}{A}$.
+
+\begin{proposition}\label{sd:prop:thermo}
+Let~$d\geq 1$, and consider either ARW with fixed~$\lambda>0$ or SSM on~$\Z^d$. Then there exists a unique~$\rho\in[0,1]$ such that, for every~$\delta>0$, there exist~$c>0$ and~$n_0\geq 1$ satisfying~$\pi_{C_n}(|N_{C_n}/n^d-\rho|>\delta)\leq e^{-c n^d}$ for every~$n\geq n_0$.
+\end{proposition}
+
+\begin{proof}
+We establish concentration in four steps from Lemmas~\ref{sd:lem:walk_tools} and~\ref{sd:lem:signed_tools}.
+
+\emph{Step 1.} We obtain a product bound for profile tests on disjoint cubes. Fix~$V=C_N$, a profile~$\xi\in\{0,1\}^V$, disjoint translates~$A\in\mathcal{A}$ of~$C_k$ inside~$V$ (with~$A^+\coloneqq V\cap(A\cup\partial A)$), a tolerance~$\eps\in(0,1)$, and an event~$E\subset\{0,1\}^V$ on which~$\max_{A\in\mathcal{A}}\max_{x\in A^+}|G_V(\eta-\xi)(x)|\leq\eps k^2$. Assume as~$k\to\infty$ either that~(a)~$N/k$ is bounded, or that~(b)~the bound holds on all of~$V$ with~$N\leq k^{d+2}$ and~$g_N\log(2N)=o(k^2)$. Taking~$B$ equal to~$10(C_0+1)N^2$ in~(a) or~$10(C_0+1)k^2$ in~(b) (rounded up to a multiple of~$2d$) and~$t\coloneqq\xi-B p_V$, Lemma~\ref{sd:lem:signed_tools}(ii)--(iii) with~$v\coloneqq(2d+5)\log(2N)$ give, conditional on every~$\eta\in E$, probability at least~$\nf{1}{2}$ that~$y^{(1)}\leq 0$ while~$|y_i^{(0)}+B|\leq 3\eps k^2$ and~$|Q_{ij}^{(0)}(y_i^{(0)})+B/(2d)|\leq 4\eps k^2$ on~$\bigcup_{A\in\mathcal{A}}A^+$. Taking~$a\coloneqq 10d\eps k^2$ rounded up to a multiple of~$2d$ (for~$a\leq B/4$) and local sources~$t_A^\pm\coloneqq\xi|_A-(B\mp a)p_A$, the independent local events~$E_A\coloneqq\{y_A^{(0),-}\leq(-B+3\eps k^2)\one_A\text{ and }y_A^{(0),+}\geq(-B-3\eps k^2)\one_A\}$ satisfy~$\pi_V(E)\leq 2\prod_{A\in\mathcal{A}}\P(E_A)$ by restriction and monotonicity. Coupling back to~$\Tr_A$ via Lemma~\ref{sd:lem:signed_tools}(i)--(iii) (with~$\E[\av{y_A^{(1),+}-y_A^{(1),-}}{A}\mid\Tr_A]=2a$) yields, for~$\zeta\sim\pi_A$, both signs, and~$b\in(0,1]$,
+\begin{equation}\label{sd:eq:localtest}
+ \P(E_A)\leq\P\bigl(D_A^\pm(\xi|_A-\zeta)\leq C(d)\eps\bigr)+o(1)\,,\qquad
+ \P(E_A)\leq\P\bigl(D_A(\xi|_A-\zeta)\leq b\bigr)+\frac{C(d)\eps}{b}+o(1)\,,
+\end{equation}
+uniformly in~$\xi,\mathcal{A},A$.
+
+\emph{Step 2.} We construct multiscale Green-potential nets and a scale of quadratic approximation. Extending~$f\coloneqq G_{C_R}\eta$ oddly across~$\{x_r=0\}$ and~$\{x_r=R+1\}$ gives~$\sinf{f}\leq C_0 R^2$ and~$\sinf{\La f}\leq 1$. Comparing~$f$ against harmonic extensions on dyadic cubes of radii~$2^j A_1\ell$ via Lemma~\ref{sd:lem:walk_tools}(ii) ($j=3$) approximates~$f$ within~$C(d)\ell^2$ by a degree-$\leq 2$ polynomial on every~$x+[0,6\ell]^d$; tensor quadratic interpolation on dyadic grids~$\ell_0,2\ell_0,\ldots,S$ rounded to multiples of~$\ell_0^2$ yields a deterministic set~$\Xi\subset\{0,1\}^{C_R}$ with~$\log|\Xi|\leq C(d,\eps)(R/k)^d$ and~$\min_{\xi\in\Xi}\sinf{G_{C_R}(\eta-\xi)}\leq\eps k^2$ for every~$\eta$. On~$V=C_N$ ($N$ a power of two), letting~$p_U$ minimize~$\|f-p_U\|_{2,U}^2$ over quadratics on each cube~$U$ of dyadic side~$M\geq 8$, splitting the periodic Fourier series at~$|\theta|=1/M$, matching mean differences of the low-frequency part via three discrete Poincar\'e inequalities, and applying Parseval gives~$\sum_M M^{-4}\sum_U\|f-p_U\|_{2,U}^2\leq C_3(d)N^d$. Since~$\sup_U|f-p_U|\leq C(d)M^2$ and~$|\La(f-p_U)|\leq C(d)$, Lemma~\ref{sd:lem:walk_tools}(ii) shows that every cube~$U$ failing~$\sup_{U_{\nf{1}{2}}}|f-p_U|\leq\tau M^2$ on its concentric half-cube~$U_{\nf{1}{2}}$ contributes at least~$c(d,\tau)M^d$, so for~$J(d,\tau)>2C_3/c$ some dyadic scale~$M=N2^{-j}$ ($0\leq j<J$) has~$\sup_{U_{\nf{1}{2}}}|f-p_U|\leq\tau M^2$ on at least half the~$M$-cubes.
+
+\emph{Step 3.} Suppose for a contradiction that~$\pi_{C_k}(D_{C_k}(\eta-c\one_{C_k})\leq 2b)\leq 1-q$ for some~$b,q\in(0,1)$, all large~$k$, and all~$c\in\R$. Fix~$\eps\in(0,b)$ with~$C(d)\eps/b\leq q/4$ in~\eqref{sd:eq:localtest}, a large power of two~$K$, and~$\tau\coloneqq\eps/(16K^2)$. For large powers of two~$N$ and~$k\coloneqq M/K$, classify~$\eta$ by a net representative~$\xi_0$ at accuracy~$M^2$, the subset of~$M$-cubes~$U$ with~$\sup_{U_{\nf{1}{2}}}|f-p_U|\leq\tau M^2$, and an~$\eps k^2/8$-cover of~$p_U-G_{C_N}\xi_0$ on~$U_{\nf{1}{2}}$ (at most~$\exp(C(d)\log(C(d)K/\eps)(N/M)^d)$ classes). On the~$c_1(d)K^d(N/M)^d$ disjoint~$k$-cubes~$A\subset U_{\nf{1}{2}}$, harmonic restriction~$G_A(v|_A)=(G_V v)|_A-\Hb_A(G_V v)$ gives~$D_A(\xi|_A-(\La p_U)\one_A)\leq 2\tau M^2/k^2<b$, so Step~1~(a) bounds each class probability by~$2\exp(-c_2(d)q K^d(N/M)^d)$; taking~$K$ large makes the sum over all classes and~$0\leq j<J$ strictly less than~$1$, a contradiction. Extracting a diagonal sequence~$k_j\to\infty$ (using~$D_{C_k}(\one_{C_k})\geq c(d)>0$) gives~$\rho\in[0,1]$ with~$D_{C_{k_j}}(\eta-\rho\one_{C_{k_j}})\to 0$ in~$\pi_{C_{k_j}}$-probability.
+
+\emph{Step 4.} Pairing~$v\colon C_k\to[-1,1]$ with a product quadratic boundary cutoff~$\phi$ of width~$\lceil\gamma k/(8d)\rceil$ shows that~$\av{v}{C_k}\geq\gamma$ implies~$D_{C_k}^+(v)\geq c(d,\gamma)>0$ (and symmetrically for~$-v$). For~$k=k_j$, setting~$R\coloneqq k\lfloor k^{\nf{1}{2}}\rfloor$ ($d=1$) or~$R\coloneqq k^{d+2}$ ($d\geq 2$) with~$H\coloneqq(R/k)^d$, Step~2's net and Step~1~(b) give~$\pi_{C_R}(|N_{C_R}/R^d-\rho|>\delta)\leq e^{-H}$ for large~$k_j$. Finally, deleting sites~$x_1,\ldots,x_r$ from~$V$ to leave~$U$ satisfies~$\pi_V(E)\leq(\det\La_U/\det\La_V)\pi_U(E)=\pi_U(E)\prod_{i=1}^r G_{V_i}(x_i,x_i)$ by~$\Go_V\subset\Go_U$ and the cofactor identity. Keeping~$\lfloor n/(R+1)\rfloor^d$ disjoint copies of~$C_R$ in~$C_n$ and deleting the~$O(n^d/R+Rn^{d-1})$ separator sites from the outside in (using~$G_{V_i}(x_i,x_i)\leq 2d$ for~$d\geq 2$ and~$G_{V_i}(x_i,x_i)\leq 2(R+1)$ for~$d=1$ by Lemma~\ref{sd:lem:walk_tools}(i)) bounds~$\log\pi_{C_n}(|N_{C_n}/n^d-\rho|>\delta)$ by~$C(d)(n^d/R+Rn^{d-1})\log(2R)+(\log 2)n^d/R^d-c(d)\delta n^d/k^d\leq -c n^d$ once~$k=k_j$ and then~$n$ are sufficiently large.
+\end{proof}
+
+We now identify~$\rho$ with the i.i.d.\ Poisson fixation threshold~$\rho_c$ for both models. Write~$m_V(x)$ for the odometer (total number of jumps emitted from~$x$) in stabilization on a finite set~$V\subset\Z^d$ with all particles initially active in ARW and all initial half-toppling parities~$0$ in SSM.
+
+\begin{proposition}\label{sd:prop:ident}
+In every dimension~$d\geq 1$, for both ARW (at fixed~$\lambda>0$) and SSM, the limiting driven density~$\rho$ of Proposition~\ref{sd:prop:thermo} equals the i.i.d.\ Poisson fixation threshold~$\rho_c$.
+\end{proposition}
+
+\begin{proof}
+We outline the local rescaling argument in three steps.
+
+\emph{Step 1.} We relate high local odometers to~$\pi_Q$. On a cube~$Q$ of side length~$k\geq 1$ with deterministic input~$h\in\N_0^Q$, event~$E\subset\{0,1\}^Q$, and integer~$\ell\geq C_1(d)(k^2+g_k|Q|)$, we claim
+\begin{equation}\label{sd:eq:high}
+ \P\left(\min_{j\in Q}m_Q(j)\geq\ell\text{ and }\eta|_Q\in E\right)\leq 3\pi_Q(E)+C(d)|Q|e^{-c(d)\ell/g_k}\,.
+\end{equation}
+Indeed, if~$\min_{j\in Q}(G_Q h)_j<\ell/2$ then Lemma~\ref{sd:lem:walk_tools}(iii) bounds~$\P(\min_{j\in Q}m_Q(j)\geq\ell)\leq 2e^{-c(d)\ell/g_k}$. Otherwise split~$h=h_1+h_2$ with~$(h_1)_i\coloneqq\lfloor h_i/2\rfloor$, so~$\min_Q G_Q h_1\geq\ell/8$ and~$\min_Q G_Q h_2\geq\ell/4$. Route the~$h_1$ particles until each exits~$Q$ or occupies an empty site (holding one particle per site); continuing held particles to exit shows by Lemma~\ref{sd:lem:walk_tools}(iii) that~$Q$ is full outside probability~$4|Q|e^{-c(d)\ell/g_k}$. Then route the~$h_2$ particles to exit maintaining one particle per site: in ARW finishing stabilization gives exact law~$\pi_Q$ by~\citet*[Proposition~9]{LS}, while in SSM Lemma~\ref{sd:lem:walk_tools}(iii) bounds every post-stage parity vector by~$3\cdot 2^{-|Q|}$ for~$C_1$ large, yielding terminal probability at most~$3\pi_Q(E)$ by~\citet*[Theorem~2.3]{CF}.
+
+\emph{Step 2.} We establish a continuum PDE limit and rule out bounded quadratic odometers off~$\rho$. Fix a density~$\zeta\geq 0$, a radius~$A>0$, and a bound~$M\geq 1$, and consider stabilizations~$(V,S,m,\eta)$ of~$\nu=\nu_0+q$ (with~$\nu_0$ i.i.d.\ $\mathrm{Poisson}(\zeta)$ and~$q\equiv 0$ or~$q=2\one_S$ for a cube~$S$) on a cube~$V$ (or~$\Z^d$) satisfying~$0\leq m\leq MR^2$ on~$B_{\lceil AR\rceil+1}$ and mass balance~$(\La m)(x)=\nu(x)-\eta(x)+(\Div E)(x)$ on~$V\cap B_{\lceil AR\rceil-1}$, where~$E_{y,e}(\ell)\coloneqq\sum_{r=1}^\ell(\ind_{\{e_y(r)=y+e\}}-\nf{1}{2d})$ and~$(\Div E)(x)\coloneqq\sum_{y,e:\,y+e=x}E_{y,e}(m(y))$.
+
+Set~$\alpha_*\coloneqq 2d/(2d-1)$. By odd reflection and spectral calculus on~$p_t^Q$, interpolating~$\ell^1$ and~$\ell^2$ gradient bounds and integrating over~$t\geq 0$ using Lemma~\ref{sd:lem:walk_tools}(i) gives~$(\sum_{y,e}|\psi_x(y+e)-\psi_x(y)|^{\alpha_*})^{\nf{1}{\alpha_*}}\leq C(d)k^{\nf{1}{2}}$ for~$\psi_x\coloneqq G_Q(x,\cdot)$ on a cube~$Q$ of side~$k$. Setting~$\Phi_y\coloneqq R^{-1}\max_{e,\,0\leq\ell\leq MR^2}|E_{y,e}(\ell)|$, Hoeffding's maximal inequality and a union bound over order statistics yield~$\sum_{y\in B_{\lceil AR\rceil+1}}\Phi_y^{2d}\leq C R^d$ outside probability~$Ce^{-cR}$, on which summation by parts and H\"older's inequality give~$\sinf{G_Q\Div E}\leq C R^{\nf{3}{2}}k^{\nf{1}{2}}$. Similarly, outside probability~$Ce^{-cR}$ we have: (a)~$R^{-2}\sinf{G_{B_{\lceil AR\rceil}}(\nu_0-\zeta\one)}\leq\delta$; (b)~weak convergence of~$R^{-d}\sum_{y,e}E_{y,e}(L_y)(\phi((y+e)/R)-\phi(y/R))$ and uniform~$O(\sqrt{h}R^d)$ oscillation bounds on~$E_{y,e}$ for rational test functions~$\phi$ and step levels~$L_y$; and~(c)~on every grid cube~$Q\subset V\cap B_{\lceil AR\rceil}$ of side~$k\coloneqq\lfloor(\alpha R)^{\nf{1}{d}}\rfloor$, the bound~$\min_Q m\geq bR^2$ implies~$|\av{\eta}{Q}-\rho|\leq\gamma$ (by a union bound over~$O(R^d)$ cubes, $(k+2)^{2d}$ choices for~$q|_Q$, and~$(2dMR^2+1)^{2dk^{d-1}}$ boundary inflows using~\eqref{sd:eq:high} and Proposition~\ref{sd:prop:thermo}).
+
+On every deterministic sequence eventually satisfying these countable conditions as~$R\to\infty$, interior harmonic comparison via Lemma~\ref{sd:lem:walk_tools}(ii) and one-dimensional reflection near killing faces give precompactness of~$R^{-2}m_R$ locally uniformly on~$(-A,A)^d$, with every subsequential limit~$U\in[0,M]$ vanishing off the scaled domain interior~$\Omega$ and solving~$-\Delta U/(2d)=(\zeta+q_*-\rho)\ind_{\{U>0\}}$ distributionally and almost everywhere on~$\Omega$ (identifying the weak-star limit~$\bar{\eta}=\rho$ on~$\{U>0\}$ via~(c) and using~$U\in W_{\mathrm{loc}}^{2,2}(\Omega)$ to give~$\Delta U=0$ a.e.\ on~$\{U=0\}$). When~$\zeta\neq\rho$, taking~$A_0\geq 2$ with~$|\zeta-\rho|A_0^2/4>M$, no such limit~$U\in[0,M]$ with~$U(0)\geq 1$ can exist (for~$\zeta<\rho$ with~$q\equiv 0$, the function~$U-(\rho-\zeta)|x|^2$ contradicts the maximum principle on the component of~$\{U>0\}\cap\{|x|<A_0/2\}$ containing~$0$; for~$\zeta>\rho$ with~$B_{A_0 R}\subset V$, superharmonicity forces~$U>0$ on~$(-A_0,A_0)^d$, and~$U+(\zeta-\rho)|x|^2$ contradicts the minimum principle on~$\{|x|<A_0/2\}$). By diagonal extraction, there exist local events~$\mathcal{E}_R(x)$ measurable on~$B_{A_0 R+1}(x)$ with~$\P(\mathcal{E}_R(x))\leq Ce^{-cR}$ outside which no stabilization satisfies~$m(x)\geq R^2$ and~$\max_{B_{A_0 R+1}(x)}m\leq MR^2$ in either regime.
+
+\emph{Step 3.} We conclude~$\rho=\rho_c$. If~$0\leq\zeta<\rho$, apply Step~2 with~$M=4$ and~$q\equiv 0$: on a finite cube~$V$, whenever~$m_V(0)\geq R_0^2$, iterating~$R_j\coloneqq 2^j R_0$ to find~$x_{j+1}\in B_{A_0 R_j+1}(x_j)$ with~$m_V(x_{j+1})\geq R_{j+1}^2$ must stop at some~$j$ where~$\mathcal{E}_{R_j}(x_j)$ occurs, yielding~$\P(m_V(0)\geq R_0^2)\leq\sum_{j\geq 0}|B_{(A_0+1)R_j}|Ce^{-cR_j}\leq C_1 e^{-c_1 R_0}$ uniformly in~$V$. Letting~$V\uparrow\Z^d$ gives almost sure finiteness of~$m(0)$ and hence fixation by~\citet*[Lemma~4]{RS}, so~$\rho\leq\rho_c$. Conversely, if~$\zeta>\rho$ and fixation held, apply Step~2 with~$M=4$ and~$\tilde{\nu}\coloneqq\nu_0+2\one_{B_r}$ (absolutely continuous with respect to~$\nu_0$). Exiting~$B_r$ forces~$\max_{B_r}\tilde{m}_{B_r}\geq c(d)r$; setting~$R_0\coloneqq\lfloor\sqrt{c(d)r}\rfloor$ and choosing~$r$ large enough that all~$\mathcal{E}_{R_j}(x)$ fail with probability at least~$\nf{3}{4}$ forces~$\max_{B_n}\tilde{m}_{B_n}\geq c_* n^2$ for all large~$n$, while Lemma~\ref{sd:lem:walk_tools}(iii) gives~$\max_{B_n}\tilde{m}_{B_n}\leq M_* n^2$ with probability~$1-o(1)$ and fixation plus translation invariance forces~$|B_n|^{-1}\sum_{x\in B_n}\min(1,\tilde{m}_{B_n}(x)/n^2)\to 0$ in probability. Extracting a continuum limit~$U$ on~$[-\nf{3}{2},\nf{3}{2}]^d$ via Step~2 gives~$U\in C([-\nf{3}{2},\nf{3}{2}]^d)$ with~$\max_{[-1,1]^d}U\geq c_*>0$ yet~$\int_{[-1,1]^d}\min(1,U)=0$, a contradiction. Thus~$\rho=\rho_c$.
+\end{proof}
+
+\section{Strict density lower bound for the stochastic sandpile}\label{s:strict}
+
+In this section we prove Theorem~\ref{t:strict}. Fix a finite subset~$V\subset\Z^d$ with~$N\coloneqq|V|$ sites and~$e(V)$ undirected internal nearest-neighbor edges, and apply~\eqref{sd:eq:det} at~$p=1$ for the SSM. Because~$b_i(k)=(k+h_i)\bmod 2$ with~$\eta_i=b_i(0)=h_i$, the arrow-count function~$r_i(m)=m+b_i(-m)-b_i(0)$ satisfies~$r_i(m)=m$ for even~$m$ and~$r_i(m)=m+1-2\eta_i$ for odd~$m$. In particular, for fixed direction stacks~$e$, the function~$r_i(m)$ is nonincreasing in~$\eta_i$, so the minimality event~$\Go_V$ in~\eqref{sd:eq:Gdef} is an increasing event in the independent~$\mathrm{Bernoulli}(\nf{1}{2})$ bits~$\eta\in\{0,1\}^V$.
+
+Mark an internal undirected edge~$\{i,j\}$ of~$V$ if among the two nonpositive-index arrows~$e_i(0),e_i(-1)$ at~$i$ at least one points to~$j$, and among~$e_j(0),e_j(-1)$ at~$j$ at least one points to~$i$. Let~$M$ be the number of marked edges. Since~$r_i(1)=2(1-\eta_i)$, on a marked edge~$\{i,j\}$ the vector~$w\coloneqq\ind_{\{i\}}+\ind_{\{j\}}$ violates~$\Go_V$ whenever~$\eta_i=\eta_j=0$; hence~$\Go_V$ forbids~$(\eta_i,\eta_j)=(0,0)$ on every marked edge. Because each vertex emits only two arrows at indices~$0$ and~$-1$, the graph of marked edges has maximum degree at most~$2$, so greedy selection deterministically produces a matching~$\mathcal{M}$ of at least~$M/3$ marked edges as a function of~$e$ alone. Conditional on~$e$, on~$\Go_V$, and on all bits outside a single matched edge~$\{i,j\}\in\mathcal{M}$, the allowed pairs~$(\eta_i,\eta_j)$ form a nonempty increasing subset of~$\{0,1\}^2\setminus\{(0,0)\}$, whose uniform average of~$\eta_i+\eta_j$ is at least~$\nf{4}{3}$ (attained on~$\{(0,1),(1,0),(1,1)\}$). Similarly, every unmatched vertex~$i$ has conditional mean at least~$\nf{1}{2}$ because~$\Go_V$ is increasing. Summing over vertices and taking expectations under~$\Law(\eta\mid\Go_V)=\pi_{V,1}$ yields
+\begin{equation}\label{eq:gain}
+ \E_{\pi_{V,1}}\left[\sum_{i\in V}\eta_i\right]\geq\frac{N}{2}+\frac{1}{9}\E[M\mid\Go_V]\,.
+\end{equation}
+
+Set~$a\coloneqq 1-(1-1/D)^2$. We claim that under the product law on~$e$,
+\begin{equation}\label{eq:neg}
+ \E\bigl[e^{-4M}\bigr]\leq\bigl(1-(1-e^{-4})a^2\bigr)^{e(V)}\,.
+\end{equation}
+To verify~\eqref{eq:neg}, fix a vertex~$i\in V$ and condition on all direction stacks at vertices other than~$i$. Let~$I_j$ be the indicator that neighbor~$j\sim i$ occurs among~$\{e_i(0),e_i(-1)\}$. Each incident edge~$\{i,j\}$ whose other endpoint~$j$ already sends one of its two arrows to~$i$ contributes a factor~$1-(1-e^{-4})I_j$ to~$e^{-4M}$, so the conditional expectation is~$\E[\prod_j(1-c_j I_j)]$ with~$c_j\in[0,1]$. Writing~$1-c_j I_j=(1-c_j)+c_j(1-I_j)$ and expanding the product, for every subset~$S$ of~$\ell$ neighbors of~$i$ we have~$\P(\bigcap_{j\in S}\{I_j=0\})=(1-\ell/D)^2\leq(1-1/D)^{2\ell}=(1-a)^\ell$, because~$(1-1/D)^\ell\geq 1-\ell/D$. Hence replacing~$(I_j)$ by independent~$\mathrm{Bernoulli}(a)$ indicators can only increase the expectation. Repeating vertex by vertex proves~\eqref{eq:neg}.
+
+Next, let~$(X_n)_{n\geq 0}$ be simple symmetric random walk on~$\Z^d$ started at~$0$. Expanding~$-\log\det(I-P_V)=\sum_{m\geq 1}\operatorname{tr}(P_V^{2m})/(2m)$ gives
+\begin{equation}\label{eq:detcost}
+ -\frac{1}{N}\log\det(I-P_V)\leq\sum_{m=1}^\infty\frac{\P_0(X_{2m}=0)}{2m}\leq\frac{\log 2}{d}\,.
+\end{equation}
+Indeed, at time~$2m$, returning to~$0$ requires every coordinate axis to be chosen an even number of times; given the first~$2m-1$ axis choices, at most one axis parity can complete all even counts (and when zero odd counts remain, none can), so all axis counts are even with probability at most~$1/d$. Conditional on even axis counts~$2k_1,\ldots,2k_d$ summing to~$2m$, the probability of returning in every coordinate is~$\prod_{r=1}^d\P_0(S_{2k_r}=0)\leq\P_0(S_{2m}=0)=\binom{2m}{m}4^{-m}$ for one-dimensional simple random walk~$S$, because returning in each independent segment implies returning in their concatenation. Integrating~$\sum_{m\geq 1}\binom{2m}{m}(z/4)^m=(1-z)^{-\nf{1}{2}}-1$ divided by~$2z$ over~$z\in(0,1)$ yields~$\sum_{m\geq 1}\binom{2m}{m}4^{-m}/(2m)=\log 2$, proving~\eqref{eq:detcost}.
+
+\begin{proof}[Proof of Theorem~\ref{t:strict}]
+By Jensen's inequality and~\eqref{sd:eq:det},
+\begin{equation*}
+ 4\E[M\mid\Go_V]\geq -\log\E\bigl[e^{-4M}\mid\Go_V\bigr]\geq -\log\E\bigl[e^{-4M}\bigr]+\log\P(\Go_V)\,.
+\end{equation*}
+Substituting~\eqref{eq:neg} and~\eqref{eq:detcost} into~\eqref{eq:gain} on~$V=C_n$, where~$e(C_n)/n^d\to d$ as~$n\to\infty$, and using Propositions~\ref{sd:prop:thermo} and~\ref{sd:prop:ident} to pass to the limit~$\rho_c^{\mathrm{SSM}}$ gives
+\begin{equation*}
+ \rho_c^{\mathrm{SSM}}\geq\frac{1}{2}+\frac{1}{36}\left(-d\log\bigl(1-(1-e^{-4})a^2\bigr)-\frac{\log 2}{d}\right)\,.
+\end{equation*}
+For~$d\geq 2$, we have~$a=(4d-1)/(4d^2)\geq 7/(8d)$, so~$-d^2\log(1-(1-e^{-4})a^2)\geq(1-e^{-4})(7/8)^2>\nf{3}{4}$. For~$d=1$, we have~$a=\nf{3}{4}$ and~$-\log(1-(1-e^{-4})\cdot\nf{9}{16})>\nf{3}{4}$ directly. This completes the proof of Theorem~\ref{t:strict}.
+\end{proof}
+
+\section{Finite-size violations at a tilted product law}\label{s:small}
+
+We now prepare the high-dimensional cluster expansion for Theorem~\ref{t:main}. Fix a finite subset~$V\subset\Z^d$ with~$N\coloneqq|V|$ sites, jump retention~$p\in[0,1]$, and a positive integer cutoff~$\ell$ (fixed before taking~$D=2d$ large; all constants below may depend on~$\ell$ and the model, including~$\lambda$ for ARW). Tilt the product law on~$(e,b)$ by~$\exp(t\sum_{i\in V}\eta_i)$, normalized independently at each site, and denote the resulting tilted product law by~$\P_t$ (and expectation by~$\E_t$), for~$|t|\leq 1$. Thus~$\eta_i=b_i(0)$ has mean~$b_t\coloneqq b e^t/(1-b+b e^t)$ under~$\P_t$, where~$b\coloneqq s$ in ARW and~$b\coloneqq\nf{1}{2}$ in SSM; in ARW all bits~$b_i(k)$ for~$k\neq 0$ remain i.i.d.\ $\mathrm{Bernoulli}(s)$, while in SSM~$b_i(k)=(k+\eta_i)\bmod 2$.
+
+Let~$\Go_\ell$ denote the event that no vector~$w\in\N_0^V\setminus\{0\}$ of total size~$|w|_1\coloneqq\sum_{i\in V}w_i\leq\ell$ violates~$\Go_V$ in~\eqref{sd:eq:Gdef}. We decompose~$\Go_\ell^c$ as a union of a finite family~$\mathcal{A}$ of elementary events as follows. Choose a vector~$w\in\N_0^V\setminus\{0\}$ with~$m\coloneqq|w|_1\leq\ell$ and, for each~$j\in\operatorname{supp}(w)$, choose~$w_j$ distinct directed arrows entering~$j$ from sites~$i\in\operatorname{supp}(w)$, specifying for each arrow its exact nonpositive stack slot index among the first~$\ell+1$ slots~$0,-1,\ldots,-\ell$ at its origin~$i$, with all~$m$ chosen slots pairwise distinct. The elementary event requires each specified slot to hold an internally retained arrow pointing to its designated target and to lie among the first~$r_i(w_i)$ nonpositive slots at its origin~$i$. Retain in~$\mathcal{A}$ only those specifications whose directed multigraph on~$\operatorname{supp}(w)$ is strongly connected (indexing each event canonically by the unordered set of its specified directed slots so there are no duplicates).
+
+This restriction to strongly connected specifications does not alter the union~$\bigcup_{A\in\mathcal{A}}A=\Go_\ell^c$: given a violating vector~$w$ of minimal~$|w|_1\leq\ell$ and~$w_j$ incoming arrows into each~$j\in\operatorname{supp}(w)$, restricting~$w$ to a source component of the condensation of its directed graph would still satisfy~$-\Del_e(-r(w))\geq w$, contradicting minimality unless there is a single strongly connected component. Each~$A\in\mathcal{A}$ depends only on the site data in its support~$\operatorname{supp}(A)\coloneqq\operatorname{supp}(w)$ and uses at least~$2$ directed slots.
+
+Every consistent intersection~$A_1\cap\cdots\cap A_q$ of events in~$\mathcal{A}$ has probability
+\begin{equation*}
+ \P_t(A_1\cap\cdots\cap A_q)=c(t)\left(\frac{p}{D}\right)^n\,,
+\end{equation*}
+where~$n$ is the number of distinct specified directed slots in the intersection and~$c(t)\in[0,1]$ is a bit-configuration probability whose~$t$-derivatives of every fixed order are uniformly bounded for bounded specification sizes; inconsistent intersections have probability~$0$. Moreover, if a family of events in~$\mathcal{A}$ has connected support union, then the union of their strongly connected directed graphs is again strongly connected.
+
+We also need a counting bound for products of several intersection probabilities in which slots belonging to different factors are summed separately. Fix an upper bound~$M_0$ on the total number of elementary events appearing across the factors of such a product, and sum over all assignments whose union of supports is connected and contains a prescribed site~$v\in V$. Letting~$n$ denote the sum of the numbers of distinct specified slots across the factors, the total absolute coefficient of~$p^n$ (and likewise for every fixed order~$t$-derivative) is bounded by
+\begin{equation}\label{eq:count}
+ C_{\ell,M_0}D^{-\lceil n/2\rceil}\,.
+\end{equation}
+Indeed, first enumerate the finitely many abstract directed multigraph patterns with slot indices, vertex identifications, and factor memberships. Because the union of the directed graphs is strongly connected, every coordinate axis used by an arrow lies on a directed cycle and therefore occurs at least twice among the~$n$ slot occurrences (in opposite orientations). Thus at most~$\lfloor n/2\rfloor$ distinct coordinate axes appear, and fixing their relative signs determines every vertex position from~$v$, yielding at most~$C_{\ell,M_0}D^{\lfloor n/2\rfloor}$ embeddings multiplied by~$D^{-n}$. In particular, taking a single event gives
+\begin{equation}\label{eq:small}
+ \max_{v\in V}\sum_{A\in\mathcal{A}:\,v\in\operatorname{supp}(A)}\P_t(A)\leq\frac{C_\ell}{D}\,.
+\end{equation}
+
+\begin{lemma}\label{l:pol}
+Let~$[\,\cdot\,]_{\leq\ell}$ denote Taylor truncation in~$p$ at~$p=0$ through degree~$\ell$. For every fixed integer~$\ell\geq 1$, uniformly over finite sets~$V\subset\Z^d$ (with~$N=|V|$), retention~$p\in[0,1]$, tilt~$|t|\leq 1$, and all sufficiently large~$d$,
+\begin{equation*}
+ \log\P_t(\Go_\ell)=\bigl[\log\P_t(\Go_\ell)\bigr]_{\leq\ell}+O_\ell\bigl(N D^{-\lceil(\ell+1)/2\rceil}\bigr)\,.
+\end{equation*}
+For each~$1\leq n\leq\ell$, the coefficient of~$p^n$ in~$[\log\P_t(\Go_\ell)]_{\leq\ell}$ and its first two~$t$-derivatives are bounded in absolute value by~$C_\ell N D^{-\lceil n/2\rceil}$. Moreover, at each fixed~$V$, the full logarithm~$\log\P_t(\Go_V)$ and its~$t$-derivative agree through degree~$\ell$ at~$p=0$ with~$[\log\P_t(\Go_\ell)]_{\leq\ell}$ and its~$t$-derivative.
+\end{lemma}
+
+\begin{proof}
+For~$G\subset\mathcal{A}$, let~$E_G$ denote expectation under~$\P_t$ conditioned on avoiding every event in~$G$. We first verify by induction on~$|G|$ that for~$D$ sufficiently large (depending on~$\ell$) and every~$A\in\mathcal{A}\setminus G$,
+\begin{equation*}
+ E_G[\ind_A]\leq 2\P_t(A)\,.
+\end{equation*}
+Let~$\Gamma\coloneqq\{A'\in G : \operatorname{supp}(A')\cap\operatorname{supp}(A)\neq\varnothing\}$ and~$H\coloneqq G\setminus\Gamma$. If~$\Gamma=\varnothing$, then~$E_G[\ind_A]=\P_t(A)$ by independence. Otherwise, by the induction hypothesis and~\eqref{eq:small}, the union~$U_\Gamma\coloneqq\bigcup_{A'\in\Gamma}A'$ satisfies~$E_H[\ind_{U_\Gamma}]\leq\sum_{A'\in\Gamma}E_H[\ind_{A'}]\leq 2|\operatorname{supp}(A)|C_\ell/D\leq 2\ell C_\ell/D\leq\nf{1}{2}$ for large~$D$, while~$A$ is independent of~$H$; thus~$E_G[\ind_A]\leq\P_t(A)/(1-E_H[\ind_{U_\Gamma}])\leq 2\P_t(A)$, which also guarantees positivity of the conditioning events. By the identical argument, $E_G[f]\leq 2\E_t[f]$ for every nonnegative random variable~$f$ depending on a bounded number of sites once~$D$ is sufficiently large depending on that bound.
+
+Fix an ordering of~$\mathcal{A}$ and write~$\log\P_t(\Go_\ell)=\sum_{A\in\mathcal{A}}\log(1-E_{G(A)}[\ind_A])$, where~$G(A)$ consists of the events preceding~$A$. Choose a fixed integer~$K>\max(\ell,2^\ell)$. Expand each logarithm through power~$K$ with remainder at most~$C(E_{G(A)}[\ind_A])^{K+1}$. To expand a conditional expectation~$E_G[f]$ of a product~$f$ of elementary indicators, let~$\Gamma$ be the subset of~$G$ whose supports meet~$\operatorname{supp}(f)$, let~$H\coloneqq G\setminus\Gamma$, and set~$U_\Gamma\coloneqq\bigcup_{A'\in\Gamma}A'$. Then
+\begin{equation}\label{eq:rec}
+ E_G[f]=E_H\bigl[f\ind_{U_\Gamma^c}\bigr]\bigl(1-E_H[\ind_{U_\Gamma}]\bigr)^{-1}\,.
+\end{equation}
+If~$\Gamma=\varnothing$, stop with~$E_G[f]=\E_t[f]$. Otherwise expand~$E_H[f\ind_{U_\Gamma^c}]$ by inclusion-exclusion over subsets of~$\Gamma$ of size at most~$K$, bounding the Bonferroni error by the sum over subsets of size~$K+1$ (the empty subset contributes~$\E_t[f]$ by independence), and expand~$(1-E_H[\ind_{U_\Gamma}])^{-1}$ geometrically through power~$K$ with error at most~$2(E_H[\ind_{U_\Gamma}])^{K+1}$, applying the same~$K$-step inclusion-exclusion and Bonferroni bound to each factor~$E_H[\ind_{U_\Gamma}]$.
+
+Iterate~\eqref{eq:rec} to recursion depth~$K$, and then bound every remaining conditional expectation by twice its unconditioned expectation (using~$E_H[\ind_{U_\Gamma}]\leq\sum_{A'\in\Gamma}E_H[\ind_{A'}]$ and~$E_H[f\ind_{U_\Gamma^c}]\leq E_H[f]$ in error terms). Every resulting term or remainder bound is a product of a bounded number (depending only on~$\ell,K$) of consistent intersection probabilities whose union of supports is connected and contains~$\operatorname{supp}(A)$, because each step attaches events meeting the current support and every event in~$f$ persists in the numerator. Within a single inclusion-exclusion subset all events are distinct, and along every branch of recursive calls every newly introduced event is distinct from all earlier ones on that branch because all incident events were removed in forming~$H$.
+
+Because~$K>2^\ell$, at most~$2^\ell<K$ distinct elementary events can be formed from subsets of a list of at most~$\ell$ directed slots (each subset determines~$w$ via incoming multiplicities). Hence every recursion-depth cutoff and every Bonferroni error involves strictly more than~$\ell$ total slot occurrences summed over its factors, and the same holds for the geometric and logarithm remainders since~$K>\ell$ and each event uses at least~$2$ slots. Anchoring the connected support union at a site~$v\in\operatorname{supp}(A)$ and summing over~$v\in V$,~\eqref{eq:count} bounds the sum of all remainder terms (and all explicit terms of total degree exceeding~$\ell$) by~$C_\ell N D^{-\lceil(\ell+1)/2\rceil}$, while bounding each degree-$n$ explicit coefficient ($1\leq n\leq\ell$) and its first two~$t$-derivatives by~$C_\ell N D^{-\lceil n/2\rceil}$. At fixed~$V$, every remainder carries a factor~$p^{\ell+1}$, so the retained terms of degree at most~$\ell$ equal~$[\log\P_t(\Go_\ell)]_{\leq\ell}$.
+
+Finally, at fixed~$V$, every violating vector~$w$ of total size~$m>\ell$ requires at least~$m$ retained internal slots among at most~$m+N$ read slots; since there are at most~$(m+1)^N$ vectors~$w$ of size~$m$, we have~$\P_t(\Go_\ell\setminus\Go_V)\leq\sum_{m>\ell}(m+1)^N 2^{m+N}p^m=O_{V,\ell}(p^{\ell+1})$ as~$p\downarrow 0$. Since~$|\sum_{i\in V}\eta_i|\leq N$, differentiating in~$t$ loses at most a factor~$N$, establishing the final assertion.
+\end{proof}
+
+\section{Entropy comparison, all-orders expansion, and degree-four evaluation}\label{s:coeff}
+
+We now combine Lemma~\ref{l:pol} with~\eqref{sd:eq:det} to prove Theorem~\ref{t:main}. At~$t=0$,~\eqref{sd:eq:det} gives~$\log\P(\Go_V)=\log\det(I-pP_V)=-\sum_{n=1}^\infty p^n\operatorname{tr}(P_V^n)/n$. Set~$j_0\coloneqq\lfloor\ell/2\rfloor+1=\lceil(\ell+1)/2\rceil$. We claim that at~$p=1$,
+\begin{equation}\label{eq:loop}
+ \sum_{n>\ell}\frac{\operatorname{tr}(P_V^n)}{n}\leq C_\ell N D^{-j_0}\,.
+\end{equation}
+Indeed, for even~$n=2m\geq 2j_0$, the probability that simple random walk on~$\Z^d$ chooses every coordinate axis an even number of times in~$2m$ steps equals~$\E[(d^{-1}\sum_{a=1}^d\sigma_a)^{2m}]$ for i.i.d.\ uniform signs~$\sigma_a\in\{-1,1\}$, which is nonincreasing in~$m$ and hence at most~$\E[(d^{-1}\sum_{a=1}^d\sigma_a)^{2j_0}]\leq C_\ell d^{-j_0}$ (pairing identical indices in the~$2j_0$-th moment). Multiplying by the one-dimensional return probability~$\binom{2m}{m}4^{-m}$ and summing over~$m\geq j_0$ via~$\sum_{m\geq 1}\binom{2m}{m}4^{-m}/(2m)=\log 2$ gives~\eqref{eq:loop}.
+
+Combining~\eqref{eq:loop} with Lemma~\ref{l:pol} at~$t=0,p=1$ shows that~$\log\P(\Go_V)\geq[\log\P(\Go_\ell)]_{\leq\ell}|_{p=1}-C_\ell N D^{-j_0}$. Recall~$b=s$ in ARW and~$b=\nf{1}{2}$ in SSM, and define
+\begin{equation*}
+ H_\ell(t)\coloneqq\log(1-b+b e^t)+\frac{1}{N}\bigl[\log\P_t(\Go_\ell)\bigr]_{\leq\ell}\Big|_{p=1}\qquad(|t|\leq 1)\,.
+\end{equation*}
+By Lemma~\ref{l:pol}, $H_\ell''(t)$ is uniformly bounded on~$|t|\leq 1$. Because~$\Go_V\subset\Go_\ell$ and~$\E_{\pi_{V,1}}[\exp(t\sum_{i\in V}\eta_i)]=(1-b+b e^t)^N\P_t(\Go_V)/\P(\Go_V)$ by~\eqref{sd:eq:det}, we obtain
+\begin{equation*}
+ \frac{1}{N}\log\E_{\pi_{V,1}}\left[\exp\left(t\sum_{i\in V}\eta_i\right)\right]\leq H_\ell(t)-H_\ell(0)+C_\ell D^{-j_0}\qquad(|t|\leq 1)\,.
+\end{equation*}
+Applying Jensen's inequality at~$t=\pm D^{-j_0/2}$ yields
+\begin{equation}\label{eq:mean}
+ \frac{1}{N}\E_{\pi_{V,1}}\left[\sum_{i\in V}\eta_i\right]=H_\ell'(0)+O_\ell(D^{-j_0/2})\,.
+\end{equation}
+At each fixed finite~$V$, differentiating~$\log\E_{\pi_{V,p}}[\exp(t\sum_i\eta_i)]=N\log(1-b+b e^t)+\log\P_t(\Go_V)-\log\P(\Go_V)$ at~$t=0$ and applying the final statement of Lemma~\ref{l:pol} identifies~$H_\ell'(0)$ as precisely the Taylor polynomial through degree~$\ell$ in~$p$ of~$N^{-1}\E_{\pi_{V,p}}[\sum_{i\in V}\eta_i]$, evaluated at~$p=1$.
+
+To obtain the asymptotic expansion of~$\rho_c$ through order~$D^{-j}$ for a fixed integer~$j\geq 1$, set~$\ell\coloneqq 4j+2$, so~$j_0/2=j+1$. By the coefficient derivative bounds in Lemma~\ref{l:pol}, discarding all terms of degree exceeding~$2j$ in~$H_\ell'(0)$ inside~\eqref{eq:mean} incurs an error of~$O_j(D^{-j-1})$ uniformly in~$V$. Now assign a separate nonnegative variable~$x_{uv}$ to each oriented nearest-neighbor edge~$(u,v)$ in~$V$ (sending the remaining mass~$1-\sum_v x_{uv}$ to the sink). The recursive expansion~\eqref{eq:rec} and the large-violation remainder bound at fixed~$V$ (with~$p$ replaced by the maximum row sum) apply verbatim in these edge variables, so through total degree~$2j$ each nonconstant monomial in~$[\partial_t|_{t=0}\log\P_t(\Go_V)]_{\leq 2j}$ is supported on a finite strongly connected subgraph~$H\subset V$ of bounded diameter, and its coefficient depends only on~$H$ (computed by setting~$x_{uv}=0$ outside~$H$, where sites outside~$H$ are independent of~$H$ with mean~$b$).
+
+On cubes~$V=C_n$, the boundary fraction within bounded diameter vanishes as~$n\to\infty$. In the bulk of~$\Z^d$, the number of embeddings per vertex of each fixed strongly connected pattern using~$a$ distinct coordinate axes is a rational constant times the falling factorial~$d(d-1)\cdots(d-a+1)$ (enumerating axis identifications and step signs before assigning the~$a$ distinct axes, with a fixed symmetry factor). Strong connectivity forces~$a\leq n/2$ at degree~$n$, and substituting~$x_{uv}=1/D$ multiplies by~$D^{-n}$, producing a polynomial in~$D^{-1}$. Passing to the limit~$n\to\infty$ via Propositions~\ref{sd:prop:thermo} and~\ref{sd:prop:ident} proves the all-orders~$1/D$ expansion in Theorem~\ref{t:main}.
+
+\subsection{Explicit finite-graph recurrence and evaluation through degree four}\label{ss:deg4}
+
+For arbitrary order~$j$, the Taylor coefficients in~$x$ on a finite graph~$H$ (where each oriented internal edge has probability~$x$ and the remainder goes to the sink) can also be extracted directly from the exact stationary sampler of Section~\ref{s:signed}. Starting one particle per site with the stationary initial bits leaves i.i.d.\ $\mathrm{Bernoulli}(b)$ bits~$\xi\in\{0,1\}^H$ and one pending jump at each site with~$\xi_i=0$ (in ARW from the lone sleep tests, and in SSM from the compulsory jumps at sites of initial half-toppling parity~$1$). Thereafter, each arrival at~$z$ with current bit~$a=\xi_z$ replaces~$\xi_z$ by~$b'$ (an independent~$\mathrm{Bernoulli}(s)$ bit in ARW, or~$1-a$ in SSM) and emits~$1+a-b'$ pending jumps. For a bit vector~$\xi$ and a list~$v$ of pending jump origins, define~$F_0(\xi,v)\coloneqq\sum_{i\in H}\xi_i$ and~$F_n(\xi,\varnothing)\coloneqq 0$ for~$n\geq 1$, and recursively for~$n\geq 1$,
+\begin{equation*}
+ F_n(\xi,yv)\coloneqq F_n(\xi,v)+\sum_{z\sim y}\Bigl(\E_{b'}\bigl[F_{n-1}\bigl(\xi^{z\gets b'},v z^{1+\xi_z-b'}\bigr)\bigr]-F_{n-1}(\xi,v)\Bigr)\,,
+\end{equation*}
+where~$z^k$ appends~$k$ copies of~$z$ to~$v$ and~$\xi^{z\gets b'}$ updates the bit at~$z$ to~$b'$. Because at most~$|H|$ particles are initially pending and the continuation matrix at~$x=0$ is nilpotent, averaging~$F_n(\xi,v(\xi))$ over~$\xi\sim\mathrm{Bernoulli}(b)^{\otimes H}$ (with~$v(\xi)$ listing~$\{i : \xi_i=0\}$) gives the exact coefficient of~$x^n$ in~$\E_{\pi_{H,x}}[\sum_{i\in H}\eta_i]$.
+
+We now evaluate all subgraph contributions through degree~$4$ directly in closed form by computing~$\partial_t|_{t=0}\log\P_t(\Go_H)$ on each contributing graph~$H$, thereby proving~\eqref{eq:ssm} and~\eqref{eq:arw}. Because~$\Z^d$ is bipartite and every contributing support is strongly connected of degree at most~$4$, the only contributing finite subgraphs through order~$D^{-2}$ are:
+\begin{itemize}
+\item a single edge~$\{0,1\}$ at degrees~$2$ and~$3$ ($D/2$ edges per bulk vertex; the edge at degree~$4$ contributes~$O(D^{-3})$);
+\item an unoriented two-edge path~$0\text{--}1\text{--}2$ at degree~$4$, subtracting lower supports ($D(D-1)/2$ per bulk vertex);
+\item a unit square~$0\text{--}1\text{--}2\text{--}3\text{--}0$ at degree~$4$, subtracting lower supports ($D(D-2)/8$ per bulk vertex).
+\end{itemize}
+
+For a single site under~$\P_t$, set~$\Delta_i\coloneqq r_i(2)-r_i(1)\in\{0,1,2\}$ and define the four single-site functions
+\begin{align*}
+ \alpha(t)&\coloneqq\E_t[r_i(1)]\,, & \beta(t)&\coloneqq\P_t(r_i(1)=2)\,,\\
+ \gamma(t)&\coloneqq\E_t[\Delta_i]\,, & \kappa(t)&\coloneqq\E_t[\Delta_i(\Delta_i-1)]\,.
+\end{align*}
+Since~$b_0=b$ and~$b_0'=b(1-b)$, direct evaluation of~$r_i(1)=1+b_i(-1)-\eta_i$ and~$\Delta_i=1+b_i(-2)-b_i(-1)$ gives:
+\begin{itemize}
+\item In the SSM, $r_i(1)=2(1-\eta_i)$ and~$\Delta_i=2\eta_i$, so~$\alpha(t)=2(1-b_t)$ with~$\beta(t)=1-b_t$ and~$\gamma(t)=\kappa(t)=2b_t$; at~$t=0$, we have~$\alpha(0)=\gamma(0)=\kappa(0)=1$ and~$\beta(0)=\nf{1}{2}$, while~$\alpha'(0)=-\nf{1}{2}$ with~$\beta'(0)=-\nf{1}{4}$ and~$\gamma'(0)=\kappa'(0)=\nf{1}{2}$.
+\item In ARW, $b_i(-1)$ and~$b_i(-2)$ are independent of~$\eta_i$, so~$\alpha(t)=1+s-b_t$ with~$\beta(t)=s(1-b_t)$ while~$\gamma(t)\equiv 1$ and~$\kappa(t)\equiv 2su$; at~$t=0$, we have~$\alpha(0)=\gamma(0)=1$ with~$\beta(0)=su$ and~$\kappa(0)=2su$, while~$\alpha'(0)=-su$ with~$\beta'(0)=-s^2 u$ and~$\gamma'(0)=\kappa'(0)=0$.
+\end{itemize}
+Notice that in both models,~$\alpha(0)=\gamma(0)=1$ and~$2\beta(0)-\kappa(0)=0$.
+
+\emph{Step 1.} On a single edge~$H=\{0,1\}$ with common step probability~$x$, failure of~$\Go_H$ up to~$O(x^4)$ occurs in two disjoint ways: either~$w=(1,1)$ violates~$\Go_H$ (each endpoint~$i$ has at least one internal arrow among its first~$r_i(1)\in\{0,1,2\}$ slots, of probability~$[\alpha(t)x-\beta(t)x^2+O(x^3)]^2$), or~$w=(1,1)$ fails while~$w=(2,1)$ or~$w=(1,2)$ violates~$\Go_H$ (one endpoint sends two internal arrows in its~$r_i(1)=2$ slots, probability~$\beta(t)x^2$, and the other sends zero arrows in its first~$r_j(1)$ slots and at least one in its next~$\Delta_j$ slots, probability~$\gamma(t)x+O(x^2)$). Therefore,
+\begin{equation*}
+ \log\P_t(\Go_{\{0,1\}})=-\alpha(t)^2 x^2+2\beta(t)\bigl(\alpha(t)-\gamma(t)\bigr)x^3+O(x^4)\,.
+\end{equation*}
+Differentiating at~$t=0$ (using~$\alpha(0)=\gamma(0)=1$) yields the edge coefficients:
+\begin{align*}
+ \text{edge, degree } 2&:\quad -2\alpha'(0)=\begin{cases} 1 & (\mathrm{SSM})\,,\\ 2su & (\mathrm{ARW})\,,\end{cases}\\
+ \text{edge, degree } 3&:\quad 2\beta(0)\bigl(\alpha'(0)-\gamma'(0)\bigr)=\begin{cases} -1 & (\mathrm{SSM})\,,\\ -2s^2 u^2 & (\mathrm{ARW})\,.\end{cases}
+\end{align*}
+
+\emph{Step 2.} On the two-edge path~$H=\{0,1,2\}$, assign step probability~$x_1$ to edge~$\{0,1\}$ and~$x_2$ to edge~$\{1,2\}$; subtracting the two single-edge contributions extracts the coefficient of~$x_1^2 x_2^2$ in~$\log\P_t(\Go_H)$. Let~$E_1$ be the violation~$w=(1,1,0)$, let~$E_2$ be the violation~$w=(0,1,1)$, and let~$E_{12}$ be the violation~$w=(1,2,1)$ (no other strongly connected vector uses both edges with~$4$ arrows total). Up to higher-degree terms, $\P_t(E_1)=\alpha(t)^2 x_1^2$ and~$\P_t(E_2)=\alpha(t)^2 x_2^2$, while~$\P_t(E_1\cap E_2)=\alpha(t)^2\cdot 2\beta(t)x_1^2 x_2^2$ (vertex~$1$ requires two distinct slots among~$r_1(1)=2$ pointing to~$0$ and~$2$, giving~$2$ orderings). On~$E_{12}\setminus(E_1\cup E_2)$, vertices~$0$ and~$2$ each point to~$1$ in~$r_0(1)$ and~$r_2(1)$, so avoiding~$E_1\cup E_2$ forces neither arrow from~$1$ to~$0$ or~$2$ to lie in~$r_1(1)$; both must occupy distinct slots among the~$\Delta_1$ subsequent slots, contributing~$\alpha(t)^2\kappa(t)x_1^2 x_2^2$. Expanding~$\log(1-\P_t(E_1)-\P_t(E_2)+\P_t(E_1\cap E_2)-\P_t(E_{12}\setminus(E_1\cup E_2)))$ yields the~$x_1^2 x_2^2$ coefficient~$-\alpha(t)^4+\alpha(t)^2(2\beta(t)-\kappa(t))$. Differentiating at~$t=0$ (using~$\alpha(0)=1$ and~$2\beta(0)-\kappa(0)=0$) gives the subtracted path coefficient at degree~$4$:
+\begin{equation*}
+ -4\alpha'(0)+2\beta'(0)-\kappa'(0)=\begin{cases} 1 & (\mathrm{SSM})\,,\\ 2su(2-s) & (\mathrm{ARW})\,.\end{cases}
+\end{equation*}
+
+\emph{Step 3.} On the unit square~$H=\{0,1,2,3\}$ with edge weights~$x_1,x_2,x_3,x_4$, subtracting all proper subgraphs (four edges and four two-edge paths; a three-edge tree cannot form a strongly connected graph with fewer than~$6$ directed steps) extracts the coefficient of~$x_1 x_2 x_3 x_4$ in~$\log\P_t(\Go_H)$. Using each edge once in a strongly connected graph leaves only the two directed~$4$-cycles, both with~$w=(1,1,1,1)$, contributing~$-2\alpha(t)^4 x_1 x_2 x_3 x_4$. Differentiating at~$t=0$ gives the subtracted square coefficient at degree~$4$:
+\begin{equation*}
+ -8\alpha(0)^3\alpha'(0)=-8\alpha'(0)=\begin{cases} 4 & (\mathrm{SSM})\,,\\ 8su & (\mathrm{ARW})\,.\end{cases}
+\end{equation*}
+
+\emph{Step 4.} Combining these four subtracted subgraph coefficients with their bulk embedding counts~$D/2$ for edges, $D(D-1)/2$ for paths, and~$D(D-2)/8$ for unit squares at~$x=1/D$ gives
+\begin{align*}
+ \rho_c^{\mathrm{SSM}}
+ &=\frac{1}{2}+\frac{D}{2}\left(\frac{1}{D^2}-\frac{1}{D^3}\right)+\frac{D(D-1)}{2}\cdot\frac{1}{D^4}+\frac{D(D-2)}{8}\cdot\frac{4}{D^4}+O(D^{-3})\\
+ &=\frac{1}{2}+\frac{1}{2D}+\frac{1}{2D^2}+O(D^{-3})\,,
+\end{align*}
+and, using~$u=1-s$ so that~$-su+(2-s)+1=3-2s+s^2=2+u^2$,
+\begin{align*}
+ \rho_c^{\mathrm{ARW}}
+ &=s+\frac{D}{2}\left(\frac{2su}{D^2}-\frac{2s^2 u^2}{D^3}\right)+\frac{D(D-1)}{2}\cdot\frac{2su(2-s)}{D^4}+\frac{D(D-2)}{8}\cdot\frac{8su}{D^4}+O_\lambda(D^{-3})\\
+ &=s+\frac{su}{D}+\frac{su(2+u^2)}{D^2}+O_\lambda(D^{-3})\,.
+\end{align*}
+This establishes~\eqref{eq:ssm} and~\eqref{eq:arw} and completes the proof of Theorem~\ref{t:main}.
+
+\section{Second-order lower bound for the activated random walk seed threshold}\label{s:seed_lower}
+
+To prove Theorem~\ref{t:gap}, we establish~\eqref{eq:seedloc} by combining a second-order weak-stabilization lower bound in this section with a truncated-history branching upper bound in Section~\ref{s:seed_upper}.
+
+We recall the stack representation and weak stabilization comparison for nearest-neighbor activated random walk (ARW) on~$\Z^d$ (or a finite torus) with jump rate~$1$ and sleep rate~$\lambda>0$; see~\citet*[Section~2]{RS}, \citet*[Section~2]{ST18}, and~\citet*[Sections~2 and~7.2]{Rolla}. Set~$D\coloneqq 2d$, let~$s\coloneqq\lambda/(1+\lambda)$, and write~$u\coloneqq 1-s$.
+
+At each site~$x$, store a stable occupation bit~$a\in\{0,1\}$ (initially the indicator of a sleeper at~$x$). Processing a single active arrival at~$x$ when its stored bit is~$a$ leaves a fresh~$\mathrm{Bernoulli}(s)$ bit~$b$ at~$x$ and emits~$1+a-b\in\{0,1,2\}$ pending jumps, whose destinations are independent uniform nearest neighbors of~$x$. Equivalently, assign to each site~$x$ an independent sequence~$(b_{x,k})_{k\geq 0}$ of i.i.d.\ $\mathrm{Bernoulli}(s)$ indicators recording whether a sleep instruction occurs in the~$k$-th inter-jump gap (including the initial gap~$k=0$), together with an independent sequence~$(e_{x,k})_{k\geq 1}$ of i.i.d.\ uniform nearest-neighbor jump destinations. Starting from initial bit~$a_x\in\{0,1\}$, after~$\ell\geq 1$ cumulative arrivals at~$x$ (not counting an initial sleeper as an arrival), the cumulative number of jumps emitted from~$x$ to achieve local stability is
+\begin{equation}\label{sb:eq:gap}
+ f_x(\ell)\coloneqq \ell+a_x-b_{x,\ell+a_x-1}\,,
+\end{equation}
+while~$f_x(0)\coloneqq 0$. Indeed, each jump emitted from~$x$ advances the jump index by~$1$, and stability holds when either~$0$ particles remain or~$1$ particle remains and the sleep indicator at index~$\ell+a_x-1$ equals~$1$; earlier sleep indicators may have been ignored while at least two particles occupied~$x$, or followed by reactivation upon a subsequent arrival.
+
+In \textbf{weak stabilization} at a designated set of sites~$A$ (introduced by~\citet{ST18} and presented in~\citet*[Section~7.2]{Rolla}), once a site~$x\in A$ receives an arrival, one active particle is held at~$x$ without being allowed to jump or sleep, while every additional particle present at~$x$ jumps immediately. In terms of~\eqref{sb:eq:gap}, holding a site~$x\in A$ under weak stabilization replaces~$b_{x,k}$ by~$1$ for every~$k\geq 0$, yielding cumulative departure count~$f_x^{\mathrm{w}}(\ell)=\ell+a_x-1$ for~$\ell\geq 1$ (and~$0$ for~$\ell=0$). We may also retain each emitted jump independently with probability~$p\in(0,1]$ and kill it with probability~$1-p$ (still counting killed jumps as departures); conditional on retention, the step destination is uniform among the~$D$ neighbors.
+
+\begin{lemma}\label{sb:lem:abelian}
+For every initial configuration of finite active mass, every set~$A$ held under weak stabilization, and every retention probability~$p\in(0,1]$:
+\begin{enumerate}
+\item[(i)] The maps~$\ell\mapsto f_x(\ell)$ and~$\ell\mapsto f_x^{\mathrm{w}}(\ell)$ are nondecreasing on~$\N_0$, with~$f_x^{\mathrm{w}}(\ell)\leq f_x(\ell)$ for every~$\ell\geq 0$.
+\item[(ii)] Every legal partial execution (including one that postpones or discards pending deliveries, kills jumps on exit from a finite box, or holds sites in~$A$ under weak stabilization) has sitewise departure counts at most those of full stabilization on the same instruction stacks; consequently, final departure counts and the visited set are independent of the order in which active particles are processed, and are nondecreasing in the initial particle counts, initial sleeper bits, retention indicators, and killing domain.
+\item[(iii)] Releasing the held particle at a visited site~$x\in A$ after weak stabilization and continuing to stabilize produces the same final departure counts, visited set, and terminal bits as stabilizing without holding~$x$; moreover, the sleep indicator tested at the moment of release is fresh and independent of the entire weak-stabilization history.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(i) is immediate from~\eqref{sb:eq:gap} because~$b_{x,k}\in\{0,1\}$ and~$(\ell+1)-b_{x,\ell+a_x}\geq\ell+1-1\geq\ell-b_{x,\ell+a_x-1}$. For~(ii), compare a legal partial execution against a complete stabilization on the same stacks~$(b_{x,k},e_{x,k})$: at the first step where the partial execution would exceed the complete departure count at some site~$x$, all earlier departures at every site are at most those of the complete execution, so the cumulative arrivals~$\ell$ at~$x$ are at most the complete arrival count, contradicting monotonicity of~$f_x$ and~$f_x^{\mathrm{w}}\leq f_x$. Applying this symmetrically to two complete executions proves order independence, and comparing larger initial configurations, retention indicators, or domains yields monotonicity. For~(iii), during weak stabilization at~$x\in A$, every jump emitted from~$x$ is compulsory (occurring with at least two particles present), so no sleep indicator at~$x$ is inspected; releasing the held particle and continuing is a complete legal execution, so order independence identifies its outcome with ordinary stabilization and leaves the sleep indicator at the current jump index unread prior to release.
+\end{proof}
+
+Set~$\mu\coloneqq s+su/D$ and~$r_2\coloneqq\mu+su(2+u-2su)/D^2$. Start on~$\Z^d$ with i.i.d.\ $\mathrm{Bernoulli}(r)$ sleepers and a deterministic finite multiset~$\alpha\in\N_0^{\Z^d}$ of additional active particles of total size~$|\alpha|\coloneqq\sum_x\alpha(x)$. Write~$V$ for the set of sites ever visited by an active particle (including sites with~$\alpha(x)\geq 1$), $R\coloneqq|V|$ for the range, $g(x)$ for the expected number of departures from~$x$, and~$B_v\coloneqq\sum_{i\sim v}\P(i,v\in V)$ (with ordered neighbor pairs). All constants~$c,C,C_0$ below may depend on~$\lambda$ but not on~$d$ or~$\alpha$.
+
+First work on a discrete torus~$\mathbb{T}$ of even side length at least~$10$, retaining each emitted jump independently with probability~$h\coloneqq 1-\kappa$ and killing it with probability~$\kappa\in(0,D^{-4}]$ (counting killed jumps as departures). Termination is geometric because the total number of particles is bounded and there is a uniform positive probability that all next attempted jumps are killed. Write~$P$ for the simple random walk transition matrix on~$\mathbb{T}$, set~$H_v\coloneqq\{v\in V\}$ and~$T_v\coloneqq\P(H_v)$, let~$\xi_v\in\{0,1\}$ be the terminal occupation bit at~$v$, and define~$X_v\coloneqq\E[\ind_{H_v}\xi_v]-s T_v$. Because~$H_v$ is independent of the initial sleeper bit at~$v$ (which is only read upon a visit to~$v$), expected particle conservation and the lower bound~$u$ on the first-visit jump probability give
+\begin{equation}\label{ov:eq:flow}
+ X=\alpha+(r-s)T-(I-hP)g\,,\qquad g_v\geq u T_v\,.
+\end{equation}
+Throughout the local estimates below we restrict~$r$ to the window
+\begin{equation}\label{ov:eq:window}
+ |r-\mu|\leq\frac{2}{D^2}\,,\qquad r\geq s\,.
+\end{equation}
+
+For a finite set~$A$ of sites held under weak stabilization, write~$V^A$ and~$\eta^A$ for the visited set and terminal occupation configuration of that weak stabilization (omitting braces for singletons and pairs, e.g., $V^w$ and~$\eta^{v,i}$). For~$w\neq v$, set
+\begin{equation*}
+ L_{wv}^A\coloneqq\P(v\in V^A)-\P(v\in V^{A\cup\{w\}})\,,\qquad
+ L_{wv}\coloneqq L_{wv}^\varnothing\,,\qquad
+ b_{vi}\coloneqq\P(v,i\in V^{v,i})\,.
+\end{equation*}
+By Lemma~\ref{sb:lem:abelian}(ii)--(iii), $L_{wv}^A\geq 0$ and~$H_v=\{v\in V^v\}$.
+
+After weak stabilization holding~$w$ alone, on~$H_w$ release the particle held at~$w$. If it jumps rather than sleeping, perform weak stabilization at~$w$ again; if a particle returns to~$w$, repeat by making a second release, and continue until a release results in a sleep or fails to return. Write~$p_w$ for the probability that~$w$ is visited, makes a first release jump, and receives a return before the ensuing weak stabilization ends; write~$q_w$ for the probability that a second release occurs and receives a return. Write~$\mathcal{D}_w$ for the event of a two-step return at the first release: $w$ is visited, its first release jump lands at a neighbor~$i\sim w$, and the local stabilization of that single arrival at~$i$ sends at least one jump back to~$w$. Set
+\begin{equation*}
+ p_w^0\coloneqq\P(\mathcal{D}_w)\,,\qquad
+ e_w\coloneqq p_w-p_w^0\,,\qquad
+ A_w\coloneqq e_w+q_w\,,\qquad
+ F_w\coloneqq X_w-s p_w^0\,.
+\end{equation*}
+By Lemma~\ref{sb:lem:abelian}(iii), each release offers a fresh sleep opportunity of probability~$s$ (disjoint across releases), while~$p_w^0\leq 2T_w/D$ because the first jump from~$w$ has at most two outgoing jumps from its landing neighbor; therefore
+\begin{equation}\label{ov:eq:F}
+ F_w\geq s A_w\,,\qquad X_w\geq s p_w\,,\qquad X_w\leq\frac{C T_w}{D}+F_w\,.
+\end{equation}
+
+\begin{lemma}\label{ov:lem:shell}
+For every~$w\notin A$ and~$v\neq w$, we have~$L_{wv}\leq T_w$ and
+\begin{equation}\label{ov:eq:weakL}
+ L_{wv}^A\leq s^{-|A|}L_{wv}\,,\qquad
+ \sum_{\dist(w,v)=k}L_{wv}\leq C D^k X_w\qquad(k=1,2)\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since a new visit to~$v$ upon releasing~$w$ requires~$H_w$, we have~$L_{wv}\leq T_w$. For the first inequality in~\eqref{ov:eq:weakL}, perform weak stabilization with~$A\cup\{w\}$ held; on the event that releasing~$w$ while keeping~$A$ held produces a new visit to~$v$, require that every visited site in~$A$ have a sleep as its next unused gap bit at the end of the initial weak stabilization. Since weak stabilization on~$A$ inspects no sleep gap bits there, this event has conditional probability at least~$s^{|A|}$. On this event the initial stabilization is already complete with only~$w$ held, and releasing~$w$ under ordinary stabilization still reaches~$v$ by Lemma~\ref{sb:lem:abelian}(ii) (every compulsory jump of a held particle remains available when it is asleep until its next arrival).
+
+For the shell sum, release~$w$ after weak stabilization at~$w$ alone. Before the first return to~$w$, whenever a site~$v$ at graph distance~$k\in\{1,2\}$ is visited for the first time, give priority to testing a shortest path of length~$k$ from~$v$ to~$w$ using the next unread instruction at each site along the path. For~$k=2$ the intermediate site has distance~$1$, so for fixed~$k$ these priority tests use disjoint sites and do not interfere; each succeeds with probability at least~$(uh/D)^k$, producing a return to~$w$, and successes before or producing the first return are disjoint. After a return to~$w$, at most~$D^k$ additional sites at distance~$k$ can be visited. By order independence, the expected number of sites at distance~$k$ newly reached after releasing~$w$ is~$\sum_{\dist(w,v)=k}L_{wv}$, so~$p_w\leq X_w/s$ from~\eqref{ov:eq:F} completes the proof.
+\end{proof}
+
+As an immediate consequence, for every set~$I$ of at most~$3$ sites with~$v\notin I$,
+\begin{equation}\label{ov:eq:product}
+ \E\left[\ind_{H_v}\prod_{j\in I}\eta_j^v\right]\geq s^{|I|}T_v-C\sum_{j\in I}L_{jv}\,.
+\end{equation}
+Indeed, hold~$I\cup\{v\}$ under weak stabilization, losing at most~$\sum_{j\in I}L_{jv}^A\leq C\sum_{j\in I}L_{jv}$ in the probability of reaching~$v$ by adding sites of~$I$ successively and applying~\eqref{ov:eq:weakL}; on~$v\in V^{I\cup\{v\}}$, require a first sleep at each visited site in~$I$ and use the unread initial bit (mean~$r\geq s$) at each unvisited site in~$I$, yielding conditional probability at least~$s^{|I|}$ by freshness. The exact same argument applied to the joint event~$\{v,i\in V^{v,i}\}$ gives, for every~$t\notin\{v,i\}$,
+\begin{equation}\label{ov:eq:triple}
+ \E\bigl[\ind_{\{v,i\in V^{v,i}\}}\eta_t^{v,i}\bigr]\geq s b_{vi}-C(L_{tv}+L_{ti})\,,
+\end{equation}
+since adding~$t$ to the held set loses at most~$L_{tv}^{\{i\}}+L_{ti}^{\{v\}}\leq C(L_{tv}+L_{ti})$ by nesting.
+
+Define the local visit-loss sum
+\begin{equation*}
+ \ell_v\coloneqq \frac{1}{D}\sum_{j\sim v}L_{jv}+\frac{1}{D^2}\sum_{\dist(j,v)=2}L_{jv}+\frac{1}{D^2}\sum_{i\sim v}\sum_{t\sim i}L_{ti}\,.
+\end{equation*}
+
+\begin{lemma}\label{ov:lem:direct}
+Under~\eqref{ov:eq:window}, we have
+\begin{align}
+ \sum_{i\sim v}\E[\ind_{H_v}\eta_i^v]
+ &\geq \mu D T_v-s\sum_{i\sim v}L_{iv}-C\left(\frac{T_v}{D}+\ell_v\right)\,,\label{ov:eq:occup}\\
+ p_v^0&\geq \frac{u}{D}T_v-\frac{su}{D^2}\sum_{i\sim v}L_{iv}-C\left(\frac{T_v}{D^3}+\frac{\ell_v}{D^2}\right)\,.\label{ov:eq:p0}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Fix~$i\sim v$ and hold~$\{v,i\}$ under weak stabilization. The event~$\{v\in V^{v,i},\,i\notin V^{v,i}\}$ has probability~$T_v-L_{iv}-b_{vi}$, and on it the unread initial bit at~$i$ has mean~$r$. On~$\{v,i\in V^{v,i}\}$, release~$i$ while keeping~$v$ held. Counting both an immediate sleep at~$i$ and a two-step return through a neighbor~$t\sim i$ with~$t\neq v$ followed by a sleep at the next release gives expected occupation at~$i$ on~$\{v,i\in V^{v,i}\}$ at least
+\begin{equation*}
+ s b_{vi}+\frac{su h^2}{D^2}\sum_{\substack{t\sim i\\ t\neq v}}\Bigl(u b_{vi}+\bigl(1-\nf{uh}{D}\bigr)\E\bigl[\ind_{\{v,i\in V^{v,i}\}}\eta_t^{v,i}\bigr]\Bigr)\,,
+\end{equation*}
+since an arrival at~$t$ with bit~$a\in\{0,1\}$ emits at least one retained jump to~$i$ with probability~$(h/D)(u+(1-uh/D)a)$. Applying~\eqref{ov:eq:triple} makes the main term at least~$(\mu-C/D^2)b_{vi}$; summing the loss~$C(L_{tv}+L_{ti})$ over~$i\sim v$ and~$t\sim i$ ($t\neq v$) gives at most~$C\ell_v$ because each site at distance~$2$ from~$v$ has at most~$2$ length-$2$ paths to~$v$. Combining with~$r\geq\mu-2/D^2$ from~\eqref{ov:eq:window} on~$\{v\in V^{v,i},\,i\notin V^{v,i}\}$ and writing~$\mu L_{iv}=s L_{iv}+O(L_{iv}/D)$ proves~\eqref{ov:eq:occup}. Finally, the exact two-step return formula
+\begin{equation*}
+ p_v^0=\frac{u h^2}{D^2}\left(u D T_v+\bigl(1-\nf{uh}{D}\bigr)\sum_{i\sim v}\E[\ind_{H_v}\eta_i^v]\right)\,,
+\end{equation*}
+together with~$u+(1-uh/D)\mu=1+O(D^{-2})$ yields~\eqref{ov:eq:p0}.
+\end{proof}
+
+Next we control neighbor changes during a two-step return and obtain a sharp weighted bound on~$L_{wv}$. On~$\mathcal{D}_w$, write~$\widetilde{\eta}^w$ for the configuration immediately before the second release at~$w$.
+
+\begin{lemma}\label{ov:lem:separate}
+For every nonnegative weight vector~$W$ on~$\mathbb{T}$, writing~$W_w^+\coloneqq\max_{v\sim w}W_v$, we have
+\begin{align}
+ \E\left[\ind_{\mathcal{D}_w}\sum_{v\sim w}|\widetilde{\eta}_v^w-\eta_v^w|\right]
+ &\leq C\left(\frac{T_w}{D}+e_w\right)\,,\label{ov:eq:change}\\
+ \sum_{v\sim w}W_v L_{wv}
+ &\leq uh(PW)_w T_w-\frac{uh}{D}\sum_{v\sim w}W_v b_{wv}+C W_w^+\left(\frac{T_w}{D}+D A_w\right)\,.\label{ov:eq:Lsharp}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Suppose the first release jump from~$w$ lands at~$i\sim w$, and process that arrival locally at~$i$, emitting~$K\in\{0,1,2\}$ jumps. Changing the bit at~$i$ itself on~$\mathcal{D}_w$ costs at most~$p_w^0\leq 2T_w/D$. Two retained jumps both returning straight to~$w$ occur with probability at most~$T_w/D^2$, so charging all~$D$ neighbors on that event costs at most~$T_w/D$.
+
+On the remaining part of~$\mathcal{D}_w$, we have~$K=2$ with one jump returning straight to~$w$ and the other not returning straight to~$w$ (either killed or jumping to a neighbor of~$i$ other than~$w$). Condition on the history through determining~$K=2$ before revealing the two jump destinations. Designate one of the two jumps to be held pending, and let~$a$ be the conditional probability that the other jump is not a retained jump to~$w$ and its continuation (while the designated jump stays pending) hits~$w$. Before such a hit, testing the first instruction after each first arrival at a neighbor of~$w$ (including a second arrival at~$i$) yields a hit on~$w$ with probability at least~$uh/D$; charging all~$D$ neighbors upon a hit bounds the conditional expected number of distinct neighbors touched by the continuation (when the non-designated jump is not straight to~$w$) by~$CD a$. Independently, the designated jump goes to~$w$ with probability~$h/D$, and otherwise (with probability~$1-h/D$) it is not a retained jump to~$w$, in which case the event counted by~$a$ produces a return to~$w$ outside~$\mathcal{D}_w$ (holding the designated jump until the hit is legal and preserves the visit to~$w$). Multiplying by~$(h/D)/(1-h/D)\leq C/D$, summing over the two designations, and integrating bounds the continuation cost by~$C e_w$, proving~\eqref{ov:eq:change} and bounding the expected number of distinct neighbors touched on~$\mathcal{D}_w$ before the second release by the same expression.
+
+For~\eqref{ov:eq:Lsharp}, the first release jump creates a new visit to~$v\sim w$ with probability at most~$(uh/D)(T_w-b_{wv})$, because~$v,w\in V^{v,w}$ precludes~$v\notin V^w$ on~$H_w$. On the complement of~$\mathcal{D}_w$, after determining the~$K$ outgoing jumps at~$i$ (with deliveries pending), testing every further newly visited neighbor of~$w$ before a return to~$w$ and charging at most~$D$ neighbors after a return bounds the additional expected new neighbors by~$CD e_w$. On~$\mathcal{D}_w$, the preceding paragraph bounds new neighbors before the second release by~$C(T_w/D+e_w)$, and from the second release onward the same first-instruction tests before the next return (charging~$D$ neighbors after a return) contribute at most~$CD q_w$. Bounding each later neighbor's weight by~$W_w^+$ gives~\eqref{ov:eq:Lsharp}.
+\end{proof}
+
+\begin{lemma}\label{ov:lem:other}
+Under~\eqref{ov:eq:window}, we have
+\begin{align}
+ e_v&\geq \frac{u(2-su)}{D^2}T_v-C\left(\frac{T_v}{D^3}+\frac{\ell_v}{D^2}\right)\,,\label{ov:eq:e}\\
+ q_v&\geq \frac{u^2}{D^2}T_v-C\left(\frac{T_v}{D^3}+\frac{\ell_v}{D^2}+\frac{e_v}{D^2}\right)\,.\label{ov:eq:q}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For~\eqref{ov:eq:e}, consider length-$4$ paths~$(v,i,y,k,v)$ with~$y\neq v$ starting from the first release at~$v$. Fix~$\eta=\eta^v$ on~$H_v$, set~$a_x\coloneqq\eta_x$, and let~$b_i$ be the fresh~$\mathrm{Bernoulli}(s)$ bit left at~$i$ by the release arrival, which emits~$K_i=1+a_i-b_i$ jumps. If~$k=i$, a second arrival at~$i$ emits mean~$u+b_i$ jumps, and~$\E[K_i(u+b_i)]=u(u+a_i)+s a_i=u^2+a_i$; if~$k\neq i$, then~$i,y,k$ are distinct. Preparing a full ordered binary tree of independent direction, retention, and sleep-bit proposals through depth~$4$ (with one edge at depth~$1$), testing along each candidate path whether the child indices fall below the local departure counts computed along that path alone gives summed expectation
+\begin{equation}\label{ov:eq:four}
+ \frac{u h^4}{D^4}\left[\sum_{i\sim v}\sum_{\substack{y\sim i\\ y\neq v}}(u^2+a_i)(u+a_y)+\sum_{\substack{v\sim i\sim y\sim k\sim v\\ y\neq v,\,k\neq i}}(u+a_i)(u+a_y)(u+a_k)\right]\,.
+\end{equation}
+Require in addition that no off-path edge of this depth-$4$ binary proposal tree lands in~$\{v,i,y,k\}$. Conditional on the path data, each off-path edge independently hits~$\{v,i,y,k\}$ with probability at most~$4/D$, so imposing this avoidance loses at most a relative factor~$C/D$. Surviving proposals are pairwise disjoint (a second returning path would use an off-path edge into~$v$) and guarantee an actual return to~$v$ without~$\mathcal{D}_v$, so~$(1-C/D)$ times~\eqref{ov:eq:four} lower-bounds~$e_v$. There are~$D(D-1)$ paths with~$k=i$ and~$D(D-2)$ four-cycles with~$k\neq i$. Expanding the products and applying~\eqref{ov:eq:product} (each site at distance~$1$ appears in at most~$CD$ terms and each site at distance~$2$ in at most~$C$ terms) replaces every~$a_x$ by~$s$ up to~$C\ell_v/D^2$, giving factors~$(u^2+s)(u+s)=1-su$ and~$(u+s)^3=1$, whose sum is~$2-su$. This proves~\eqref{ov:eq:e}.
+
+For~\eqref{ov:eq:q}, restricting the two-step return event~$\mathcal{D}_v$ to a first jump to~$i\sim v$ and summing over~$t\sim v$ with~$t\neq i$ gives, by~\eqref{ov:eq:product},
+\begin{equation*}
+ \E\left[\ind_{\mathcal{D}_v}\sum_{t\sim v}\eta_t^v\right]
+ \geq\frac{u h^2}{D^2}\sum_{i\sim v}\sum_{\substack{t\sim v\\ t\neq i}}\E\bigl[\ind_{H_v}(u+(1-\nf{uh}{D})\eta_i^v)\eta_t^v\bigr]
+ \geq us T_v-C\left(\frac{T_v}{D}+\ell_v\right)\,.
+\end{equation*}
+Replacing~$\eta^v$ by~$\widetilde{\eta}^v$ costs at most~$C(T_v/D+e_v)$ by~\eqref{ov:eq:change}. Applying the two-step return probability at the second release on~$\mathcal{D}_v$,
+\begin{equation*}
+ q_v\geq\frac{u h^2}{D^2}\left(u D p_v^0+(1-\nf{uh}{D})\E\left[\ind_{\mathcal{D}_v}\sum_{t\sim v}\widetilde{\eta}_t^v\right]\right)\,,
+\end{equation*}
+and substituting~$D p_v^0\geq u T_v-C(T_v/D+\ell_v)$ from~\eqref{ov:eq:p0} yields~\eqref{ov:eq:q}.
+\end{proof}
+
+For positive weights~$W$ on~$\mathbb{T}$ satisfying~$hPW\leq W$, define
+\begin{equation*}
+ M_w\coloneqq\max\left(1\,,\,\max_{0<\dist(w,v)\leq 2}(W_v/W_w)^{\nf{1}{\dist(w,v)}}\right)\,.
+\end{equation*}
+
+\begin{proposition}\label{ov:prop:retention}
+Under~\eqref{ov:eq:window}, uniformly over all positive weight vectors~$W$ on~$\mathbb{T}$ satisfying~$hPW\leq W$,
+\begin{equation}\label{ov:eq:weighted}
+ \sum_v W_v X_v\geq(r_2-s)\sum_v W_v T_v+\frac{c}{D^3}\sum_v W_v B_v-\frac{C}{D^3}\sum_v W_v M_v^2 T_v\,.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write~$\langle Y\rangle\coloneqq\sum_v W_v Y_v$, let~$\Lambda_w\coloneqq\sum_{v\sim w}W_v L_{wv}$, and set~$\mathcal{E}\coloneqq D^{-3}\langle M^2 T\rangle$. Fix a small constant~$\delta\in(0,1]$ chosen below, let~$\mathcal{S}\coloneqq\{w\in\mathbb{T} : M_w\leq\delta D\}$, and write~$\langle Y\rangle_{\mathcal{S}}\coloneqq\sum_{w\in\mathcal{S}}W_w Y_w$.
+
+First, we claim that
+\begin{equation}\label{ov:eq:ell}
+ \frac{1}{D^2}\langle\ell\rangle\leq C_\delta\mathcal{E}+C\bigl\langle(M/D)^2 F\bigr\rangle_{\mathcal{S}}\,.
+\end{equation}
+Assign each term~$L_{wj}$ in~$\langle\ell\rangle$ to its first index~$w$. If~$w\in\mathcal{S}$, then the total weight multiplying~$L_{wj}$ when~$\dist(w,j)=k\in\{1,2\}$ is at most~$C W_w M_w^2/D^k$ (for the double sum~$\sum_{i\sim v}\sum_{t\sim i}L_{ti}$ there are at most~$D$ neighbors~$v$ of~$i$ once~$(t,i)$ is fixed), so~\eqref{ov:eq:weakL} and~$X_w\leq CT_w/D+F_w$ bound the sum over~$w\in\mathcal{S}$ by~$C\mathcal{E}+C\langle(M/D)^2 F\rangle_{\mathcal{S}}$. If~$w\notin\mathcal{S}$, then~$M_w>\delta D$ and~$L_{wj}\leq T_w$, while~$PW\leq W/h$ and~$P^2 W\leq W/h^2$ bound the summed weights assigned to~$w$ by~$C W_w$, giving at most~$C W_w T_w/D^2\leq C_\delta W_w M_w^2 T_w/D^3$ after dividing by~$D^2$; summing yields~\eqref{ov:eq:ell}.
+
+Second, summing~\eqref{ov:eq:Lsharp} over~$w\in\mathcal{S}$ (using~$W_w^+\leq M_w W_w$ and~$A_w\leq F_w/s$) and bounding~$w\notin\mathcal{S}$ by~$\Lambda_w\leq D(PW)_w T_w$ and~$b_{wv}\leq T_w$ (which costs~$C W_w T_w/D\leq C_\delta W_w M_w^2 T_w/D^3$ after dividing by~$D^2$) gives
+\begin{equation*}
+ \frac{1}{D^2}\sum_w\Lambda_w\leq\frac{u}{D^2}\langle T\rangle-\frac{uh}{D^3}\sum_v\sum_{i\sim v}W_v b_{vi}+C_\delta\mathcal{E}+C\bigl\langle(M/D)F\bigr\rangle_{\mathcal{S}}\,,
+\end{equation*}
+using~$b_{wv}=b_{vw}$. Replacing~$b_{vi}$ by~$\P(H_v\cap H_i)$ incurs an error of at most~$L_{iv}+L_{vi}$ by nesting of weak-stabilization visited sets; summing~$W_v L_{iv}$ is bounded by~$D^{-2}\langle\ell\rangle$, and summing~$W_v L_{vi}$ is bounded by~\eqref{ov:eq:weakL} on~$v\in\mathcal{S}$ and~$L_{vi}\leq T_v$ on~$v\notin\mathcal{S}$, giving the same error terms. Substituting this and~\eqref{ov:eq:p0} and~\eqref{ov:eq:ell} into~$\langle X\rangle=s\langle p^0\rangle+\langle F\rangle$ yields
+\begin{equation}\label{ov:eq:inter}
+ \langle X\rangle\geq\left(\frac{su}{D}-\frac{s^2 u^2}{D^2}\right)\langle T\rangle+\frac{s^2 u^2 h}{D^3}\langle B\rangle+\langle F\rangle-C_1\bigl\langle(M/D)F\bigr\rangle_{\mathcal{S}}-C_\delta\mathcal{E}\,,
+\end{equation}
+with~$C_1$ independent of~$\delta\leq 1$.
+
+Meanwhile, adding~\eqref{ov:eq:e} and~\eqref{ov:eq:q} (using~$e_v\leq A_v$ and dividing by~$1+C/D^2$) together with~$F_v\geq s A_v$ gives
+\begin{equation*}
+ F_v\geq\frac{su(2+u-su)}{D^2}T_v-C_3\left(\frac{T_v}{D^3}+\frac{\ell_v}{D^2}\right)\,.
+\end{equation*}
+Choose~$C_2$ larger than~$C_3$ times the constant multiplying~$\langle(M/D)^2 F\rangle_{\mathcal{S}}$ in~\eqref{ov:eq:ell}, and take~$\delta\in(0,1]$ small enough that~$1-C_1\delta-C_2\delta^2\geq 0$. In~\eqref{ov:eq:inter}, reserve~$C_2\langle(M/D)^2 F\rangle_{\mathcal{S}}$ to absorb~$C_3 D^{-2}\langle\ell\rangle$ via~\eqref{ov:eq:ell}, and apply the lower bound on~$F_v$ with multiplier~$1-C_1 M_v/D-C_2(M_v/D)^2$ on~$\mathcal{S}$ and multiplier~$1$ off~$\mathcal{S}$. The reduction of the leading coefficient~$su(2+u-su)/D^2$ costs at most~$C\mathcal{E}$, and combining~$su/D-s^2 u^2/D^2+su(2+u-su)/D^2=r_2-s$ establishes~\eqref{ov:eq:weighted}.
+\end{proof}
+
+\begin{corollary}\label{ov:cor:lower}
+There exist positive constants~$C_0,c$ depending only on~$\lambda$ such that, for~$r_b\coloneqq r_2-C_0/D^3$ and all sufficiently large~$d$, on~$\Z^d$ we have
+\begin{equation}\label{ov:eq:mass}
+ (r_b-r)\E_r[R]+\frac{c}{D^3}\sum_v B_v\leq|\alpha|\qquad(\mu\leq r<r_b)\,.
+\end{equation}
+In particular, the seed critical density satisfies~$\rhostar\geq r_b$.
+\end{corollary}
+
+\begin{proof}
+Taking constant weights~$W\equiv 1$ in Proposition~\ref{ov:prop:retention} (so~$M_v\equiv 1$) and substituting~\eqref{ov:eq:flow} gives, on every large torus~$\mathbb{T}$ with killing probability~$\kappa\in(0,D^{-4}]$ and~$r$ in~\eqref{ov:eq:window},
+\begin{equation*}
+ (r_2-C_0/D^3-r)\sum_v T_v+\frac{c}{D^3}\sum_v B_v+\kappa\sum_v g_v\leq|\alpha|\,.
+\end{equation*}
+Note that~$0<su(2+u-2su)<2$, so~$[\mu,r_b]$ lies inside~\eqref{ov:eq:window} for all large~$d$. For every fixed finite box~$\Lambda\subset\Z^d$ containing the support of~$\alpha$, couple the torus dynamics with dynamics killed on exit from~$\Lambda$ using identical stacks inside~$\Lambda$; by Lemma~\ref{sb:lem:abelian}(ii), the torus expectations dominate the~$\Lambda$-killed expectations. Passing first to the limit as the torus side tends to infinity, then letting~$\kappa\downarrow 0$ (every finite legal execution uses finitely many jumps and eventually has zero kills), and finally exhausting~$\Z^d$ by boxes~$\Lambda$ proves~\eqref{ov:eq:mass}. Taking~$\alpha=\ind_{\{0\}}$ and removing the initial sleeper at~$0$ can only decrease~$R$ by Lemma~\ref{sb:lem:abelian}(ii), so~$\E_r[R]<\infty$ for every~$r\in[\mu,r_b)$, yielding~$\rhostar\geq r_b$ by monotonicity.
+\end{proof}
+
+\section{Truncated-history branching upper bound for the seed threshold}\label{s:seed_upper}
+
+Fix a lookback depth~$H_0\coloneqq 4$. Temporarily retain each emitted jump independently with probability~$p\in(0,1]$ and kill it with probability~$1-p$ (still counting killed jumps as departures). Consider the \textbf{depth-$H_0$ truncated-history branching tree} started from one arrival with an independent~$\mathrm{Bernoulli}(r)$ initial bit at its root. Process visits in breadth-first order (by generation and from left to right), letting each visit generate an ordered list of~$0,1$, or~$2$ retained pending children whose jump directions are drawn only when processed. At generation~$k$, look up only the earlier visits within the subtree rooted at the ancestor at generation~$\max(0,k-H_0)$: if an earlier visit in that ancestor subtree occurred at the same lattice position, take the stored bit~$a$ to be its most recent new bit~$b$; otherwise mark the visit as new and draw~$a\sim\mathrm{Bernoulli}(r)$ independently. Then draw an independent new bit~$b\sim\mathrm{Bernoulli}(s)$ and emit~$1+a-b$ jumps (retaining each independently with probability~$p$). Independent trees are used for distinct starts. This branching model retains all spatial coincidences within relative depth~$H_0$ while forgetting coincidences outside the ancestor subtree.
+
+Define the \textbf{state}~$t$ at a vertex of the tree to record its processed descendant subtree through relative depth~$H_0-1$ (positions relative to the vertex, new bits, ordering, and counts of pending children), writing~$W(t)$ for the size of its pending frontier at relative depth~$H_0$. Keep only states with~$W(t)>0$. One state transition processes the entire depth-$H_0$ frontier in order using the state data and assigns to each child of the state root its shifted descendant subtree (dropping children whose frontier is empty). Given the list of child states, their future evolutions are independent because subsequent ancestor subtrees move strictly downward into their own subtrees, and a vertex with empty frontier has no further descendants. Writing~$N_j$ for the number of pending visits at generation~$j$ in the underlying tree (before their directions are revealed), we have
+\begin{equation}\label{mu:eq:frontier}
+ N_{j+H_0}=\sum_{\text{states } t\text{ at depth } j} W(t)\,.
+\end{equation}
+
+Identifying states modulo signed coordinate permutations produces a single finite state space for all sufficiently large~$d$ (including all ordered binary subtrees of depth~$H_0-1$ with edge labels and bits consistent with some assignment of old bits). Write~$\pi$ for the subprobability row vector of the initial state (after discarding empty frontiers) and~$M$ for the mean offspring matrix of the state branching process. Both~$\pi$ and~$M$ are polynomials in~$r,p$, and~$\tau\coloneqq 1/D$: when~$\ell$ coordinate axes have already appeared in a transition, each newly revealed edge follows a specified previous direction with probability~$\tau$ and uses a previously unused axis with probability~$1-2\ell\tau$.
+
+Set~$m\coloneqq u+r$. At~$\tau=0$, every new edge uses a new coordinate axis, so each newly processed frontier vertex starts an independent tree for the next~$H_0$ generations; regarding~$W$ as a column vector and~$\pi$ as a row vector,
+\begin{equation}\label{mu:eq:rank}
+ M^{H_0}=W\pi\,,\qquad M W=pm\,W\,,\qquad \pi W=(pm)^{H_0}\qquad(\tau=0)\,.
+\end{equation}
+At~$(r,p,\tau)=(s,1,0)$, the eigenvalue~$1$ is simple and every other eigenvalue vanishes. By the implicit function theorem applied to the characteristic polynomial (with one entry of the eigenvector normalized), in a neighborhood of~$(s,1,0)$ there is a simple analytic eigenvalue~$\gamma$ near~$pm$ with an analytic right eigenvector~$V$ reducing to~$W$ at~$\tau=0$. On this neighborhood for physical parameters, $cW\leq V\leq CW$, so~$\gamma$ is the spectral radius of~$M$. Consequently, at~$p=1$,
+\begin{equation}\label{mu:eq:mean}
+ c\gamma^j\leq\E[N_j]\leq C\gamma^j\qquad(j\geq 0)\,,
+\end{equation}
+from a single root (for~$j<H_0$ by continuity from~$\tau=0$). Uniform upper bounds also hold from an arbitrary starting state by~\eqref{mu:eq:frontier}: conditional on all data through generation~$k$, the expected number of generation-$n$ descendants of a given generation-$k$ vertex is at most~$C\gamma^{n-k}$ for every~$n\geq k$ (applying the eigenvector bound to the state rooted at generation~$(k-H_0+1)_+$ containing that vertex).
+
+Let~$\Tcal$ denote the expected total number of visits marked new and~$\Jcal$ the expected total number of emitted departures (including killed jumps) in the depth-$4$ truncated-history branching tree from a single root. For subcritical parameters both are rational functions of~$(r,p,\tau)$ with denominators dividing~$\det(I-M)$: the first~$H_0$ levels contribute polynomial expectations, and thereafter each state transition contributes a polynomial expected reward, summed via~$\pi(I-M)^{-1}$. At~$\tau=0$, every visit is marked new and~$\Tcal=(1-pm)^{-1}$ while~$\Jcal=m\Tcal$, so~$\det(I-M)\Tcal=1$ at~$\tau=0$ by~\eqref{mu:eq:rank} and polynomial continuation. Hence~$1/\Tcal$ and~$\Jcal/\Tcal$ extend analytically to a neighborhood of~$(s,1,0)$, where~$1/\Tcal=0$ precisely when~$\gamma=1$.
+
+\begin{lemma}\label{mu:lem:expansion}
+At~$p=1$, the density~$r$ near~$s$ at which~$\gamma=1$ satisfies~$r=r_2+O(D^{-3})$. Consequently, for every fixed~$C_{\mathrm{hi}}>0$, there exists~$C_\lambda<\infty$ such that, for all sufficiently large~$d$ and every~$r=r_2+\eps$ with~$C_\lambda D^{-3}\leq\eps\leq C_{\mathrm{hi}}/D$,
+\begin{equation*}
+ 1+\frac{\eps}{2}\leq\gamma\leq 1+2\eps\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Fix~$p\in(0,\nf{1}{8})$ and~$r$ in a small neighborhood of~$s$. Compare the depth-$4$ truncated-history branching tree against actual ARW on~$\Z^d$ with retention~$p$ started from one extra active particle at~$0$ on i.i.d.\ $\mathrm{Bernoulli}(r)$ sleepers everywhere (including~$0$). Write~$T$ for the expected range, $J_0$ for the expected departures, and~$X\coloneqq\sum_v(\E[\ind_{H_v}\xi_v]-s\P(H_v))$. Both processes are dominated in total size by a binary branching process with offspring~$\mathrm{Bin}(2,p)$ (preparing two independent retention indicators per visit), whose total progeny has an exponential tail (reaching~$\ell+1$ visits requires at least~$\ell$ successes among the first~$2\ell$ retention trials), with independent uniform direction proposals given the tree shape.
+
+Call an edge step an \textbf{axis repetition} if its coordinate axis was used by an earlier edge (in either direction). Conditional on a dominating tree of~$\ell$ vertices, revealing edge directions successively shows that at least~$a$ axis repetitions occur with probability at most~$C_a\ell^{2a}D^{-a}$; thus~$a$ repetitions contribute~$O(D^{-a})$ even when weighted by a fixed power of~$\ell$. Because~$H_0=4$, a pair of visits to the same site outside the ancestor subtree of relative depth~$4$ has tree distance at least~$5$, hence at least~$6$ by bipartiteness, forcing at least~$3$ axis repetitions along the connecting path. Until the first such coincidence, actual ARW and the truncated-history tree agree identically, including all labels of new visits. By particle conservation with one extra particle and first-visit independence,
+\begin{equation}\label{mu:eq:compare}
+ T=\Tcal+O(D^{-3})\,,\qquad J_0=\Jcal+O(D^{-3})\,,\qquad \frac{1}{T}=s-r+(1-p)\frac{J_0}{T}+\frac{X}{T}\,.
+\end{equation}
+
+We expand~$X/T$ through~$D^{-2}$ using weak stabilization at each site~$v$. Let~$\eta^v$ be the terminal configuration of weak stabilization holding~$v$ alone; releasing the held particle on~$H_v$ and repeatedly weakly stabilizing at~$v$ after each return yields~$X=s\sum_v\sum_{j\geq 1}\P(\text{release } j\text{ at } v\text{ occurs and returns})$. First we claim
+\begin{equation}\label{mu:eq:nbr}
+ \sum_v\E\left[\ind_{H_v}\sum_{i\sim v}\eta_i^v\right]=rDT+p C(r)T+O(D^{-1})\,,\qquad C(r)\coloneqq rs-rm+r(s-r)\,.
+\end{equation}
+Indeed, in~$\sum_{i\sim v}(\eta_i^v-r)$, unvisited neighbors have mean~$0$ by deferred decisions. Coupling each weak run to the ordinary run on the same stacks, on the event of zero axis repetitions in the ordinary run (which by Lemma~\ref{sb:lem:abelian}(ii) also holds in every weak run), the only visited neighbors of~$v$ in the weak run on~$H_v$ are its parent (if~$v\neq 0$) and the child of its possible retained compulsory departure (when the initial bit at~$v$ is~$1$). For every ordinary first visit, the parent's centered new bit summed over its retained departures has unconditioned mean~$p\E[(b-r)(1+a-b)]=p(rs-rm)$; for the weak compulsory child (present with probability~$pr$, leaving a fresh bit of mean~$s$ when processed immediately), the unconditioned mean is~$pr(s-r)$. Using these unconditioned sums as proxies on all outcomes agrees with the visited-neighbor contribution off the single-repetition event, while both the proxy and actual visited-neighbor counts are bounded by~$C(R+1)^2$; the~$a=1$ repetition bound proves~\eqref{mu:eq:nbr}.
+
+After a first release jump to~$i\sim v$, local stabilization at~$i$ produces a two-step return to~$v$ with conditional probability~$(p/D)(u+(1-up/D)\eta_i^v)$, so by~\eqref{mu:eq:nbr} the two-step first returns divided by~$T$ contribute
+\begin{equation*}
+ \frac{u p^2 m}{D}+\frac{u p^3(C(r)-ur)}{D^2}+O(D^{-3})\,.
+\end{equation*}
+For first returns outside two-step returns, consider length-$4$ paths~$(v,i,y,k,v)$ with~$y\neq v$. Conditional on~$H_v$ and~$\eta^v$, preparing a full depth-$4$ binary proposal tree after the release and testing each path's child indices along that path alone gives summed expectation
+\begin{equation*}
+ \frac{u p^4}{D^4}\left[\sum_{i\sim v}\sum_{\substack{y\sim i\\ y\neq v}}(u^2+\eta_i^v)(u+\eta_y^v)+\sum_{\substack{v\sim i\sim y\sim k\sim v\\ y\neq v,\,k\neq i}}(u+\eta_i^v)(u+\eta_y^v)(u+\eta_k^v)\right]\,,
+\end{equation*}
+since~$\E[(1+\eta_i^v-b_i)(u+b_i)]=u^2+\eta_i^v$ when~$k=i$. An off-path edge landing on a candidate path site has conditional probability~$O(D^{-1})$ given the path data, so interference on a geometric length-$4$ return occurs with probability~$O(D^{-3})$, while return paths of length~$j\geq 6$ have expected count at most~$C(2p)^j D^{-3}$ (the last six steps return to the origin with probability~$O(D^{-3})$ by Cauchy--Schwarz and three opposite axis pairs). Replacing every~$\eta_x^v$ by~$r$ in the length-$4$ sum affects at most~$CD$ summands per site of~$V^v$ and costs~$O(D^{-3})$ after summing over~$v$ (since~$\sum_v\E[\ind_{H_v}|V^v|]\leq\E[R^2]\leq C$), leaving~$u p^4((u^2+r)m+m^3)/D^2+O(D^{-3})$ per unit~$T$ from the~$D(D-1)$ and~$D(D-2)$ paths.
+
+Finally, after weak stabilization at~$v$, a return on the next release has probability~$O(D^{-1})$ uniformly in the stable bits by binary domination, so the third and later releases contribute~$O(D^{-3})$ per unit~$T$, as does a second release combined with a non-two-step return in either release. Given a two-step first return, the remaining descendants of the landing neighbor have bounded expected size by binary domination, so the expected number of neighbors whose bit changes on a two-step first return is~$O(D^{-1})$ conditional on~$H_v$ and~$\eta^v$; replacing the post-first-release neighbor bits by~$\eta^v$ in the second two-step return probability therefore costs~$O(D^{-3})$, and averaging the square of the two-step return probability (replacing distinct unvisited pairs by~$r^2$ at cost~$O(D^{-3})$) contributes~$u^2 p^4 m^2/D^2+O(D^{-3})$ per unit~$T$.
+
+Combining these three contributions with~\eqref{mu:eq:compare} yields, for every~$p\in(0,\nf{1}{8})$ and~$r$ near~$s$,
+\begin{align*}
+ \frac{1}{\Tcal}-(1-p)\frac{\Jcal}{\Tcal}
+ &=s-r+su\Bigl[p^2 m\tau\\
+ &\qquad+\bigl(p^3(C(r)-ur)+p^4((u^2+r)m+m^3+um^2)\bigr)\tau^2\Bigr]+O(\tau^3)\,.
+\end{align*}
+Because the coefficients of~$\tau^0,\tau^1,\tau^2$ on the left are rational functions of~$(r,p)$ regular near~$(s,1)$, equality on~$p\in(0,\nf{1}{8})$ identifies them identically, including at~$p=1$ where the left side is~$1/\Tcal$. At~$p=1$ and~$r=s$, we have~$m=1$ and~$C(s)=-su$, so the coefficient of~$\tau^2$ inside the brackets equals~$-2su+(u^2+s)+1+u=2+u-3su$. Solving~$1/\Tcal=0$ near~$r=s$ using~$m=u+r=1+su\tau+O(\tau^2)$ adds~$s^2 u^2\tau^2$ from~$su m\tau$, yielding~$r=s+su\tau+su(2+u-2su)\tau^2+O(\tau^3)=r_2+O(D^{-3})$. Since~$\partial_r\gamma\to 1$ at~$(s,1,0)$ by~\eqref{mu:eq:rank}, the lemma follows.
+\end{proof}
+
+From now on set~$p=1$ and take~$r=r_2+\eps$ with~$C_\lambda D^{-3}\leq\eps\leq C_{\mathrm{hi}}/D$. In the next two lemmas all constants are independent of the eventual trial length~$n$ (and the proofs apply verbatim to every fixed lookback depth~$H_0\geq 4$).
+
+\begin{lemma}\label{mu:lem:moments}
+For the depth-$H_0$ truncated-history branching tree at~$p=1$, we have
+\begin{equation*}
+ \E[N_j^2]\leq C(j+1)\gamma^{2j}\,,\qquad
+ \P(N_j>0)\leq C\left(\gamma-1+\frac{1}{j+1}\right)\qquad(j\geq 0)\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+By~\eqref{mu:eq:frontier}, it suffices to bound the state branching process, which has bounded offspring and bounded frontier~$W(t)$. Grouping distinct ordered pairs of generation-$j$ state vertices by the depth~$\ell<j$ of their last common ancestor, conditional on the child list at that ancestor, the descendant counts from distinct children are independent with means at most~$C\gamma^{j-\ell-1}$ by~\eqref{mu:eq:mean}; summing over~$\ell<j$ (at most~$2$ ordered pairs of distinct children per ancestor and~$C\gamma^\ell$ ancestors in expectation) and bounding the diagonal by the mean yields~$\E[N_j^2]\leq C(j+1)\gamma^{2j}$.
+
+For the survival bound, sample the state process every~$b\coloneqq 2H_0$ generations. Write~$\mathcal{U}_0$ for the set of states having positive probability under~$\pi$ at~$(r,p,\tau)=(s,1,0)$ (that is, states arising with pairwise distinct coordinate axes). By~\eqref{mu:eq:rank} and bounded reproduction, every state has a probability bounded below by~$c>0$ of producing each state in~$\mathcal{U}_0$ in one~$b$-step transition. Fix a state~$t_0\in\mathcal{U}_0$ consisting of a single line with a prescribed admissible bit sequence; every state has probability at least~$c>0$ of producing at least two individuals of state~$t_0$ in one~$b$-step transition (forcing a split from one pending frontier edge followed by two single lines using fresh axes). Meanwhile, the expected number of offspring outside~$\mathcal{U}_0$ in one~$b$-step transition is~$O(1/D)$, since it vanishes at~$\tau=0$ for~$r$ near~$s$.
+
+Writing~$q_j(t)$ for the probability of survival to~$b$-sampled generation~$j$ from state~$t$, we obtain
+\begin{equation*}
+ q_{j+1}(t)\geq c\max_{a\in\mathcal{U}_0}q_j(a)\,,\qquad q_{j+1}\leq M^b q_j-c\,q_j(t_0)^2\mathbf{1}\,,
+\end{equation*}
+where the second inequality subtracts the probability that two designated children of state~$t_0$ both survive given the offspring list. Because~$q_{j+1}(t_0)\leq q_j(t_0)$, every~$a\in\mathcal{U}_0$ satisfies~$q_j(a)\leq C q_j(t_0)$, and induction from~$q_0=\mathbf{1}$ using~$\max_t q_{j+1}(t)\leq C q_j(t_0)+(C/D)\max_t q_j(t)$ and~$q_{j+1}(t_0)\geq c q_j(t_0)$ extends~$q_j(t)\leq C q_j(t_0)$ to all states~$t$. Pairing the upper inequality with the nonnegative left eigenvector~$\ell_*$ of~$M$ at~$\gamma$ (normalized to sum to~$1$, whose~$t_0$-entry is bounded below by the~$b$-step lower bound), $v_j\coloneqq\ell_* q_j$ is comparable to~$q_j(t_0)$ and satisfies~$v_{j+1}\leq\gamma^b v_j-c' v_j^2$. Taking reciprocals and summing the geometric series gives~$v_j\leq C(\gamma^b-1+(j+1)^{-1})$, and monotonicity in generation fills in intermediate times.
+\end{proof}
+
+Let~$\Pi\colon\Z^d\to\Z^2$ be the projection onto the first two coordinates, equipped with the~$\ell^\infty$ norm on~$\Z^2$.
+
+\begin{lemma}\label{mu:lem:projection}
+There exist constants~$c_0>0$ and~$B_0>20$, together with an arbitrarily large~$L_0$, such that, for all sufficiently large~$d$, whenever~$L\coloneqq\sqrt{n/d}\geq L_0$, a depth-$H_0$ truncated-history branching tree started at a lattice point~$x$ with~$\|\Pi x-w\|_\infty\leq L$ satisfies the following: for every~$w'\in\Z^2$ with~$\|w'-w\|_\infty\leq 10L$, the expected number of generation-$n$ pending visits~$z$ such that~$\|\Pi z-w'\|_\infty\leq L$ and every ancestor~$z'$ of~$z$ satisfies~$\|\Pi z'-w\|_\infty\leq(B_0-1)L$ is at least~$c_0\gamma^n$.
+\end{lemma}
+
+\begin{proof}
+Retain actual coordinate orientations in the state description and keep the same right eigenvector~$V$ (invariant under signed coordinate permutations). Define a Markov chain~$(S_\ell)_{\ell\geq 0}$ of oriented states starting from~$\pi$ tilted by~$V$ (normalized by~$\pi V$): from state~$t$, sample an offspring list together with a distinguished child~$t'$ by weighting the original probability by~$V(t')/(\gamma V(t))$, and record the step displacement~$U_{\ell+1}\in\Z^d$ from the root of~$t$ to the root of~$t'$. By the eigenvector identity, this is a transition kernel~$K$ on states, and multiplying weights along a length-$j$ path shows that the probability of a path event multiplied by~$(\pi V)\gamma^j$ equals the expected sum of~$V$ over generation-$j$ state vertices satisfying that ancestral event.
+
+We first show that~$K^{H_0}(t,\cdot)$ lies within~$O(1/D)$ in total variation of a single probability measure, uniformly in~$t$. Unfolding the branching process for~$H_0$ transitions and weighting terminal states by~$V/(\gamma^{H_0}V(t))$, outside probability~$O(1/D)$ every newly drawn edge uses an axis absent from~$t$ and distinct from all other new edges (bounding the bounded binary tree of independent directions). On that event, all~$W(t)$ pending frontier vertices start independent depth-$H_0$ trees with fresh bits, so before weighting the expected terminal state counts equal~$W(t)$ times a common law (up to~$O(1/D)$ in total variation); weighting by~$V$ and normalizing yields the~$O(1/D)$ contraction. Thus~$K$ has a unique stationary law and mixes exponentially in total variation at rate~$Ce^{-c\ell}$.
+
+By signed permutation symmetry, under the stationary law~$\E[U_i]=0$ and~$\|U_i\|_2=1$. Exponential mixing gives~$|\E_{\mathrm{stat}}[U_1\cdot U_{1+\ell}]|\leq Ce^{-c\ell}$, while for each fixed~$\ell\geq 1$, unfolding~$\ell+1$ steps from the~$O(1/D)$ approximation to stationarity shows that distinct edges share an axis with probability~$O_\ell(1/D)$, so~$\E_{\mathrm{stat}}[U_1\cdot U_{1+\ell}]\to 0$ as~$d\to\infty$. Consequently,
+\begin{equation*}
+ \sigma_D^2\coloneqq 1+2\sum_{\ell=1}^\infty\E_{\mathrm{stat}}[U_1\cdot U_{1+\ell}]\longrightarrow 1\qquad(d\to\infty)\,.
+\end{equation*}
+Set~$f(t)\coloneqq\E[U_{\ell+1}\mid S_\ell=t]$ and~$g\coloneqq\sum_{j=0}^\infty K^j f$ (uniformly bounded in Euclidean norm by mixing), so~$Y_i\coloneqq U_i+g(S_i)-g(S_{i-1})$ are uniformly bounded martingale differences with stationary second moment~$\E_{\mathrm{stat}}[\|Y_i\|_2^2]=\sigma_D^2$ and isotropic covariance~$(\sigma_D^2/d)I$ by symmetry. For fixed~$a\in\R^2$, the function~$b(S_{i-1})\coloneqq\E[(a\cdot\Pi Y_i)^2\mid S_{i-1}]$ is nonnegative, bounded, and has stationary mean~$\|a\|_2^2\sigma_D^2/d$; for every starting state, $\sum_{i=1}^j b(S_{i-1})$ has mean~$j\|a\|_2^2\sigma_D^2/d+O_a(1)$ and variance~$O_a(1+j/d)$ by mixing.
+
+Set~$j\coloneqq n-H_0$ and~$Z_i\coloneqq(a\cdot\Pi Y_i)/L$ with conditional variance~$v_i\coloneqq b(S_{i-1})/L^2$. Along every sequence~$d,L\to\infty$, the sum~$\sum_{i=1}^j v_i\to\|a\|_2^2$ in probability and~$|Z_i|=O_a(1/L)$. Stopping before~$\sum_{i=1}^m v_i$ exceeds~$2\|a\|_2^2+1$ (an event of probability~$o(1)$), Taylor expansion gives~$|\E[\exp(\mathrm{i}Z_i+\nf{v_i}{2})\mid\mathcal{F}_{i-1}]-1|\leq C_a v_i/L$, so telescoping bounded products proves~$\E[\exp(\mathrm{i}\sum_{i=1}^j Z_i)]\to\exp(-\|a\|_2^2/2)$. Because~$(g(S_j)-g(S_0))/L\to 0$, the rescaled sum~$L^{-1}\sum_{i=1}^j\Pi U_i$ converges in law to a standard two-dimensional normal vector, while Doob's maximal inequality gives~$\E[\max_{m\leq j}\|\sum_{i=1}^m\Pi U_i\|_\infty^2]\leq C(L^2+1)$. By compactness over rescaled offsets in~$[-11,11]^2$, choosing~$L_0$ and~$B_0$ large yields a uniform positive probability that the chain lands within~$L/2$ of~$w'$ while keeping its entire projection within~$(B_0-2)L$ of~$w$. Converting back via the terminal weight identity and~$W\asymp V$ (the final~$H_0$ steps fit inside the spare margins~$L/2$ and~$L$ for~$L_0\geq 2H_0$) completes the proof.
+\end{proof}
+
+Fix~$H\coloneqq 200$, set~$S\coloneqq 10H$ and~$L_0\geq 10S$, and fix an integer~$Q>2\sum_{\ell=0}^{8S}3^\ell$ (so every ball of graph radius~$8S$ in a binary tree has fewer than~$Q/2$ vertices). Choose large constants~$R_0,K_1$, then~$C_\lambda$, and define
+\begin{equation*}
+ n\coloneqq\lfloor K_1/\eps\rfloor\,,\qquad L\coloneqq\sqrt{n/d}\,,\qquad m_0\coloneqq\lceil R_0 n\rceil\,,\qquad \Gamma\coloneqq\gamma^n\,.
+\end{equation*}
+By Lemma~\ref{mu:lem:expansion}, choosing~$K_1$ large in terms of~$C_{\mathrm{hi}},L_0$ and then~$C_\lambda$ sufficiently large gives
+\begin{equation}\label{mu:eq:range}
+ L\geq L_0\,,\qquad \frac{n}{D^3}\leq\frac{K_1}{C_\lambda}\leq 1\,,\qquad e^{K_1/3}\leq\Gamma\leq e^{2K_1}\,.
+\end{equation}
+
+Consider a finite trial centered at~$w\in\Z^2$, given a set~$F\subset\Z^d$ of previously exposed sites (outside which all site variables are fresh) and a set~$T_0\subset\Z^d$ of reserved sites for other trials (with unread variables). Start with~$b\in\{1,m_0\}$ pending arrivals at distinct unused sites projecting within~$L$ of~$w$, pairwise at~$\ell^1$ distance greater than~$S$, each at distance greater than~$S$ from~$T_0$, and each having at most~$Q$ sites of~$F$ within its radius-$H$ ball; assume further that at most~$D^{16}$ sites of~$F\cup T_0$ project within~$B_0 L+2S$ of~$w$.
+
+Run~$b$ independent depth-$4$ truncated-history branching trees to generation~$n$, pruning them to obtain a legal partial ARW execution as follows. Real placements must project within~$B_0 L$ of~$w$ and avoid~$F$ and the closed radius-$H$ balls around~$T_0$. The~$b$ starting visits are retained as real. At each generation~$1\leq k<n$, partition the pending generation-$k$ visits into groups sharing the same ancestor at generation~$\max(0,k-H_0)$ in the same tree, and process surviving groups in order: draw all positions in the group before reading site bits; discard the entire group (and all its future descendants) if some placement is forbidden or collides with a previously registered real site outside the group's ancestor subtree of relative depth~$H_0$; otherwise process the group in order, registering every visited site (allowing repeats inside that ancestor subtree). At generation~$n$, retain only allowed, previously unused sites with one pending arrival each and unread site bits. Abort the trial immediately before the number of real visits would exceed~$D^{12}$. Complete discarded portions of the~$b$ truncated-history trees using independent private randomness, so the unpruned forest has the exact product law of~$b$ independent depth-$4$ truncated-history trees conditional on the incoming trial history. Because cutoff depths~$\max(0,k-H_0)$ are nondecreasing, no surviving group ever consults a discarded group, and by Lemma~\ref{sb:lem:abelian}(ii) this produces a legal partial ARW execution; mark all sites exposed during the trial as added to~$F$.
+
+For a target square~$\{z : \|\Pi z-w'\|_\infty\leq L\}$ with~$\|w'-w\|_\infty\leq 10L$, let~$Y$ count the unpruned generation-$n$ endpoints satisfying Lemma~\ref{mu:lem:projection} and let~$N$ be the total unpruned generation-$n$ size. Lemmas~\ref{mu:lem:moments} and~\ref{mu:lem:projection} and independence across trees yield
+\begin{equation}\label{mu:eq:ideal}
+ \E[Y]\geq c_0 b\Gamma\,,\qquad \Var(Y)\leq C b n\Gamma^2\,,\qquad \E[N^2]\leq C(bn+b^2)\Gamma^2\,.
+\end{equation}
+
+\begin{lemma}\label{mu:lem:loss}
+From the retained real generation-$n$ pending arrivals in the target square, one can select a subset pairwise at distance greater than~$S$ from one another and from~$T_0$, each having at most~$Q$ exposed sites in its radius-$H$ ball after the trial, of cardinality at least~$(Y-Z)/Q$ for a nonnegative random variable~$Z$ satisfying
+\begin{equation}\label{mu:eq:loss}
+ \E[Z]\leq b\Gamma\left(\frac{C n}{D^3}+o(1)\right)\,,
+\end{equation}
+where~$C$ is independent of~$R_0,K_1,C_\lambda$, and~$o(1)\to 0$ as~$d\to\infty$ uniformly over valid incoming histories and~$\eps$ in~\eqref{mu:eq:range}. The statement holds simultaneously for several target squares at pairwise distance greater than~$S$.
+\end{lemma}
+
+\begin{proof}
+Every vertex in a group checked for an ancestor of an endpoint counted by~$Y$ lies within~$\ell^1$ distance~$2H_0$ of that ancestor, hence stays within projected distance~$B_0 L$ of~$w$. By~\eqref{mu:eq:mean}, the expected total size of the~$b$ trees through generation~$n$ is at most~$Cb(n+1)\Gamma$, so by Markov's inequality, Cauchy--Schwarz, and~\eqref{mu:eq:ideal}, losing all endpoints when total size exceeds~$D^{12}$ contributes at most~$C b\Gamma\sqrt{(b+n)(n+1)\Gamma/D^{12}}=o(b\Gamma)$ to~$\E[Z]$. We bound the remaining sources of loss on the event of total size at most~$D^{12}$ without conditioning on the realized abstract tree shape.
+
+\emph{Step 1.} We bound collisions with relatives at genealogical distance at most~$H$ and early hits on~$F$. For~$1\leq k<n$, a group at generation~$k$ discarded due to an earlier visit in the same tree outside its ancestor subtree of relative depth~$H_0$ but within genealogical distance~$H$ forces a spatial coincidence at tree distance between~$H_0+1=5$ and~$H$, hence even distance at least~$6$. Both visits lie under a common ancestor at generation~$\ell\coloneqq\max(0,k-H)$; conditional on processing through generation~$\ell$, dominating all subsequent placements from each generation-$\ell$ ancestor by a full binary tree of independent uniform steps to relative depth~$k-\ell$ gives probability at most~$C_H D^{-3}$ per candidate pair. Summing over boundedly many candidate pairs and lost group members per ancestor, then applying the conditional descendant mean bound~$C\gamma^{n-k}$ from~\eqref{mu:eq:mean} and summing over~$1\leq k<n$, contributes at most~$C b\Gamma n/D^3$ to~$\E[Z]$. At the terminal generation~$n$, collisions at genealogical distance between~$1$ and~$H$ (including duplicates and visits within relative depth~$H_0$) have even length at least~$2$ and cost at most~$C b\Gamma/D$. For~$k\leq H$, hits on~$F$ can only reach the at most~$Q$ sites of~$F$ within radius~$H$ of each start, with point probability at most~$1/D$ from the last step, contributing~$O(b\Gamma/D)$.
+
+\emph{Step 2.} We bound distant collisions, cross-tree collisions, protected-ball hits, and terminal separation. Whenever we cut the forest after a generation~$m$ and restrict to past size at most~$D^{12}$, expanding a fixed number of subsequent layers as full binary trees of independent uniform steps yields at most~$C D^{12}$ candidate positions whose~$2a$-step displacement probabilities are at most~$C_a D^{-a}$ by Cauchy--Schwarz and opposite-axis pairing. For~$k>H$, cutting at~$k-H/2$: every coincidence with a vertex at or before the cut, or with a vertex after the cut in a different tree or at genealogical distance greater than~$H$ (hence from a distinct cut ancestor), or with one of the at most~$D^{16}$ sites of~$F$ projecting within~$B_0 L+2S$ of~$w$, costs at most~$C_H D^{-H/4}=C_H D^{-50}$ per pair. For~$k\leq H$, cross-tree collisions are impossible by the start separation~$S>2H$. Summing over at most~$n\leq D^3$ generations and~$C D^{12}(D^{12}+D^{16})$ pairs gives total probability~$O(D^{-19})$. Reaching a radius-$H$ ball around~$T_0$ requires at least~$S-H$ steps, so using the last~$4H$ steps and ball volume~$C_H D^H$ yields an even smaller probability. Similarly, disallowing terminal endpoints within distance~$S$ of~$F\cup T_0$, another tree, or a vertex of the same tree at genealogical distance greater than~$8S$ (cutting at~$n-4S$, point probability~$C_S D^{-2S}$, ball volume~$C_S D^S$) has probability~$O(D^{-19})$. By Cauchy--Schwarz and~\eqref{mu:eq:ideal}, all events in Step~2 contribute~$o(b\Gamma)$ to~$\E[Z]$.
+
+After discarding the events above, every exposed site within radius~$H$ of a surviving real endpoint belongs to its genealogical ball of radius~$8S$ (fewer than~$Q/2$ sites). Selecting surviving real endpoints greedily at pairwise distances greater than~$S$ retains at least~$1/Q$ of them (each selection eliminates fewer than~$Q/2$ candidates within distance~$S$, and selection uses only realized real data). Because distinct target squares lie more than~$S$ apart, greedy selections in different target squares do not interfere.
+\end{proof}
+
+\begin{proposition}\label{mu:prop:survival}
+For every fixed~$\lambda>0$ and~$C_{\mathrm{hi}}>0$, there exist~$C_\lambda<\infty$ and~$c_\lambda>0$ such that, for all sufficiently large~$d$, the single-seed survival probability~$\theta(r)=\P_r(R=\infty)$ satisfies
+\begin{equation}\label{mu:eq:goal}
+ \theta(r)\geq c_\lambda(r-r_2)\qquad(C_\lambda D^{-3}\leq r-r_2\leq C_{\mathrm{hi}}/D)\,.
+\end{equation}
+In particular, $\rhostar\leq r_2+C_\lambda D^{-3}$.
+\end{proposition}
+
+\begin{proof}
+Tile~$\Z^2$ by the coarse lattice of centers~$w_0+10L\Z^2$, each with an entry square of radius~$L$. Declare a site-percolation exploration on~$\Z^2$ open at a center when a trial started from~$m_0$ reserved arrivals in its entry square succeeds in supplying a valid group of~$m_0$ reserved arrivals in the entry square of each of the four adjacent coarse centers not yet tested; test each center at most once in breadth-first order, keeping all other reserved groups in~$T_0$ (so their radius-$H$ exclusions keep their local exposure counts unchanged) and discarding surplus pending arrivals. Because the enlarged projected region of radius~$B_0 L+2S$ around a center meets the trial regions and entry squares of only boundedly many coarse centers, the~$D^{12}$ cap per trial and~$m_0=O(D^3)$ preserve the incoming history bound~$|F\cup T_0\cap\Pi^{-1}(B_{B_0 L+2S}(w))|\leq D^{16}$ indefinitely.
+
+Choose~$\eta\in(0,\nf{1}{16})$ small enough that independent site percolation on~$\Z^2$ with parameter~$1-\eta$ has positive probability of an infinite open cluster from the origin (by a Peierls dual-contour sum: a finite cluster containing the origin is enclosed by a~$\Z^2$~$*$-connected circuit of~$j\geq 4$ closed sites passing within distance~$j$ of the origin, costing at most~$\sum_{j\geq 4}C(j+1)^2 8^j\eta^j<1$). In a trial with~$b=m_0$, Chebyshev's inequality and~\eqref{mu:eq:ideal} bound~$\P(Y<c_0 m_0\Gamma/2)\leq C/R_0$ per target square; fix~$R_0$ large so that summing over the four targets gives at most~$\eta/2$. Next choose~$K_1$ large so that~$c_0\Gamma/(4Q)>1$ by~\eqref{mu:eq:range}, and then choose~$C_\lambda$ large (and~$d$ sufficiently large) so that Markov's inequality on~\eqref{mu:eq:loss} bounds~$\P(Z>c_0 m_0\Gamma/4)$ summed over the four targets by~$\eta/2$. Then every coarse trial succeeds with conditional probability at least~$1-\eta$.
+
+To create the initial group of~$m_0$ arrivals, first let the seed particle at~$0$ make its initial jump (probability~$u$) to a neighbor~$x_0$, set~$w_0\coloneqq\Pi x_0$ and~$F\coloneqq\{0\}$, and run a single~$b=1$ trial from~$x_0$ targeting its own entry square around~$w_0$. Let~$U$ be the number of selected real endpoints supplied by Lemma~\ref{mu:lem:loss}; then~$\E[U]\geq c_0\Gamma/(2Q)$ and~$U\leq N$, while Lemma~\ref{mu:lem:moments} and~\eqref{mu:eq:range} give~$\E[U\ind_{\{U<m_0\}}]\leq m_0\P(N>0)\leq C(R_0+1)(K_1+1)$. Enlarging~$K_1$ after fixing~$R_0$ so that this last bound is at most~$c_0 e^{K_1/3}/(4Q)$, Cauchy--Schwarz and~\eqref{mu:eq:ideal} yield~$\P(U\geq m_0)\geq(\E[U\ind_{\{U\geq m_0\}}])^2/\E[N^2]\geq c/n$.
+
+Given this initial group of~$m_0$ reserved arrivals at~$w_0$, the queue of coarse-lattice trials stochastically dominates site percolation on~$\Z^2$ with parameter~$1-\eta$ (deciding each center's indicator with an independent uniform variable at conditional probability~$1-\eta$), and every finite prefix of the exploration is a legal partial ARW execution by Lemma~\ref{sb:lem:abelian}(ii). Visiting infinitely many coarse centers forces unbounded range, yielding~$\theta(r)\geq c u/n\geq c_\lambda\eps$ and completing the proof.
 \end{proof}
 
 
-\section{Entropy comparison and coefficients}\label{sec:coeff}
-
-At $t=0$ the full logarithm equals the log determinant in \eqref{eq:det}. Its Taylor remainder through $l$ at $p=1$ satisfies
-\begin{equation}\label{eq:loop}
- \sum_{n>l}\operatorname{tr}(P^n)/n\le C_l N D^{-\lceil(l+1)/2\rceil}.
-\end{equation}
-To see this take $j_0=\lfloor l/2\rfloor+1$. In \eqref{eq:detcost}, for $m\ge j_0$ the probability all axis counts are even is
-\[
- \E\left(d^{-1}\sum_{a=1}^d \epsilon_a\right)^{2m}
- \le \E\left(d^{-1}\sum_{a=1}^d \epsilon_a\right)^{2j_0}
- \le C_l d^{-j_0}
-\]
-by expanding with iid fair signs $\epsilon_a$ and pairing identical indices in the fixed moment. Use the one-dimensional series as before. Thus by Lemma~\ref{lem:pol} the extra log cost for the full test beyond the finite test at $t=0$ is at most $C_l N D^{-j_0}$.
-
-Let $b=s$ in ARW and $b=1/2$ in SSM. Write
-\[
- H_l(t)=\log(1-b+b e^t)+
-       N^{-1}[\log\P_t(\Go_l)]_{\le l}\big|_{p=1}.
-\]
-By the lemma its second derivative is bounded uniformly for $|t|\le1$. At $p=1$,
-\[
- N^{-1}\log\E_{\pi_{V,1}} \exp\left(t\sum_i\eta_i\right)
- \le H_l(t)-H_l(0)+C_l D^{-j_0}
-\]
-since $\Go\subseteq\Go_l$ and we have the exact normalizing cost at zero to this accuracy. Jensen's inequality with $t=\pm D^{-j_0/2}$ gives
-\begin{equation}\label{eq:mean}
- N^{-1}\E_{\pi_{V,1}}\sum_i\eta_i=H_l'(0)+O_l(D^{-j_0/2}).
-\end{equation}
-For fixed $V$, $H_l'(0)$ is precisely the Taylor polynomial through degree $l$ of $N^{-1}\E_{\pi_{V,p}}\sum_i\eta_i$, evaluated at one. This follows by differentiating the identity with the full reverse test in both numerator and denominator and using Lemma~\ref{lem:pol}. Analyticity of the mean near zero also follows from the elementary sampler recursion below.
-
-Take $l=4j+2$ for the expansion through $D^{-j}$. In \eqref{eq:mean} we may then discard all terms above $p^{2j}$ at cost $O_j(D^{-j-1})$ by the coefficient bounds in Lemma~\ref{lem:pol}. To describe the surviving coefficients more explicitly, allow a separate variable for each oriented step probability near zero, completing each row by the sink. In the log expansion, each nonconstant term comes from a connected family of witnesses and its graph is strongly connected, with multiplicities among the slots. Indeed the argument of \eqref{eq:rec} is an expansion in products of the individual step probabilities as well, with the omitted terms of total degree above the cutoff. At fixed $V$ the final large-witness estimate applies with $p$ an upper bound on the internal row sums. Thus through degree $2j$ the multivariate assertion follows also by substitution of arbitrary fixed nonnegative relative weights and uniqueness of polynomials. The coefficients on any support can be computed with all other oriented edges set to zero, where the other sites are independent with mean $b$.
-
-In the bulk, the number of embeddings per vertex of each fixed connected pattern with $a$ used axes is a fixed constant times the falling factorial $(d)_a$. Enumerate step signs and which steps share an axis before assigning the distinct axes. Closure and distinctness of the required positions depend only on those choices, and choosing the position of one vertex determines the translation. Multiplicities from symmetries of a pattern are fixed. For fixed $d$ the boundary fraction goes to zero on increasing cubes since the diameters are bounded. By strong connectivity $a\le n/2$ at degree $n$, and the probability factor is $D^{-n}$ after evaluating the common retention at one. This gives polynomials in $1/D$. The approximation error above is uniform in $V$ and therefore proves the all-orders assertion after taking the cube limit.
-
-\subsection{Evaluation through degree four}
-For a finite graph with common probability $x$ for each indicated oriented internal step and the rest going to the sink, start one particle per site with the prescribed initial rule of the stationary sampler. This first leaves iid bits of parameter $b$ and one pending jump at each zero bit. In ARW these are the outcomes of the lone tests, and in SSM a phase-one particle makes its compulsory jump, leaving phase zero. At later arrivals use the usual local rule for the current bit $a$. In ARW replace it by a Bernoulli$(s)$ bit $b'$ and emit $1+a-b'$ jumps. In SSM replace it by $1-a$ and use the same formula, giving zero or two.
-
-Here is an explicit recurrence for the coefficients of the final total. For a bit vector $\xi$ and list $v$ of origins of pending jumps define $F_0(\xi,v)=\sum_i\xi_i$ and $F_n(\xi,\varnothing)=0$ for $n>0$. For $n\ge1$,
-\[
- F_n(\xi,yv)=F_n(\xi,v)
- +\sum_{z\sim y}\left(\E_{b'}F_{n-1}
-    (\xi^{z\gets b'},v z^{1+\xi_z-b'})-F_{n-1}(\xi,v)\right).
-\]
-The exponent in the list means that many repeated entries, and the sum is only over internal neighbors. This is coefficient extraction by trying one pending step. For a fixed graph it gives the actual Taylor coefficients, since at most the initial particle count can be pending and the finite transient system at zero has nilpotent continuation matrix. Average over the indicated iid bits with the list of their zero sites in any fixed order.
-
-For reference, the following table gives coefficients of the \emph{total} mean, with lower supports subtracted. At degree four subtract twice the edge coefficient from the three-site path total. Subtract four edge and four already subtracted path coefficients from the square total. These are the only proper connected supports relevant to the square since a tree with three edges would need at least six directed steps. The entries follow from the recurrence, also implemented in \texttt{notes/driven\_series.py}.
-\[
-\begin{array}{c|cc|cc}
- &\text{edge, degree 2}&\text{edge, degree 3}
- &\text{path, degree 4}&\text{square, degree 4}\\\hline
- \mathrm{SSM}&1&-1&1&4\\
- \mathrm{ARW}&2su&-2s^2u^2&2su(2-s)&8su
-\end{array}
-\]
-For example the raw degree-four coefficients on edge, path, square are $1,3,12$ in SSM and
-\[
- 2su^2(s^2+1),\qquad
- -2su(2s^3-2s^2+3s-4),\qquad
- -8su(s^3-s^2+2s-4)
-\]
-in ARW. The edge coefficient at degree four only affects order $D^{-3}$. There are $D/2$ edges, $D(D-1)/2$ unoriented paths of length two and $D(D-2)/8$ unit squares per bulk vertex. Strong connectivity and bipartiteness leave no other supports through degree four. Substituting $x=1/D$ proves \eqref{eq:ssm} and \eqref{eq:arw}.
+\begin{proof}[Proof of Theorem~\ref{t:gap}]
+Combining Corollary~\ref{ov:cor:lower} ($\rhostar\geq r_2-C_0 D^{-3}$) and Proposition~\ref{mu:prop:survival} ($\rhostar\leq r_2+C_\lambda D^{-3}$) establishes~\eqref{eq:seedloc}, because~$r_2=s+su/D+su(2+u-2su)/D^2$. Subtracting~\eqref{eq:seedloc} from~\eqref{eq:arw} and noting that~$su(2+u^2)-su(2+u-2su)=su(u^2-u+2su)=su(u(u-1)+2su)=s^2 u^2$ proves~\eqref{eq:gap}.
+\end{proof}
 
 \begin{thebibliography}{9}
-\bibitem{therm} This project, \texttt{results/thermodynamic.tex}, Section 2 and Theorem 1.1.
-\bibitem{spread} This project, \texttt{results/spread.tex}, Theorem 1.1.
-\bibitem{ord} This project, \texttt{results/orders.tex}, Theorem 1.1.
+
+\bibitem[Campailla and Forien(2026)]{CF}
+C.~Campailla and N.~Forien,
+\emph{Stochastic sandpile model: exact sampling and complete graph},
+preprint, 2026,
+\href{https://arxiv.org/abs/2507.01572}{arXiv:2507.01572}.
+
+\bibitem[Campailla, Forien, and Taggi(2025)]{CFT}
+C.~Campailla, N.~Forien, and L.~Taggi,
+\emph{The critical density of the stochastic sandpile model},
+preprint, 2025,
+\href{https://arxiv.org/abs/2410.18905}{arXiv:2410.18905}.
+
+\bibitem[Junge, Kaufman, and Meisel(2026)]{JKM}
+M.~Junge, H.~Kaufman, and J.~Meisel,
+\emph{Mean-field limit for activated random walk on the integer lattice},
+Electron. Commun. Probab. \textbf{31} (2026), Paper No.~40, 1--10,
+\href{https://arxiv.org/abs/2509.10616}{arXiv:2509.10616}.
+
+\bibitem[Levine and Silvestri(2024)]{LS}
+L.~Levine and V.~Silvestri,
+\emph{Universality conjectures for activated random walk},
+Probab. Surv. \textbf{21} (2024), 1--27,
+\href{https://arxiv.org/abs/2306.01698}{arXiv:2306.01698}.
+
+\bibitem[Rolla(2020)]{Rolla}
+L.~T.~Rolla,
+\emph{Activated random walks on~$\Z^d$},
+Probab. Surv. \textbf{17} (2020), 478--544,
+\href{https://arxiv.org/abs/1906.05037}{arXiv:1906.05037}.
+
+\bibitem[Rolla and Sidoravicius(2012)]{RS}
+L.~T.~Rolla and V.~Sidoravicius,
+\emph{Absorbing-state phase transition for driven-dissipative stochastic dynamics on~$\Z$},
+Invent. Math. \textbf{188} (2012), no.~1, 127--150,
+\href{https://arxiv.org/abs/0908.1152}{arXiv:0908.1152}.
+
+\bibitem[Stauffer and Taggi(2018)]{ST18}
+A.~Stauffer and L.~Taggi,
+\emph{Critical density of activated random walks on transitive graphs},
+Ann. Probab. \textbf{46} (2018), 2190--2220.
+
 \end{thebibliography}
+
 \end{document}

@@ -1,151 +1,234 @@
-\documentclass[11pt]{article}
+\documentclass[11pt]{amsart}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amsthm,amssymb,mathtools}
-\usepackage[hidelinks]{hyperref}
-\newtheorem{theorem}{Theorem}
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{corollary}[theorem]{Corollary}
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\N}{\mathbb N}
-\newcommand{\E}{\mathbb E}
-\renewcommand{\P}{\mathbb P}
-\newcommand{\ind}{\mathbf1}
-\newcommand{\G}{\mathcal G}
-\newcommand{\T}{\mathcal T}
-\newcommand{\Emax}{\mathcal E}
-\newcommand{\Lout}{\mathsf L}
-\newcommand{\Rout}{\mathsf R}
-\newcommand{\rev}{\mathrm{rev}}
-\newcommand{\diam}{\mathrm{diam}}
-\newcommand{\bx}{\mathbf b}
-\newcommand{\ee}{\mathrm e}
-\newcommand{\eps}{\varepsilon}
-\newcommand{\Om}{\Omega}
-\newcommand{\norm}[1]{\left\Vert #1\right\Vert}
-\newcommand{\abs}[1]{\left| #1\right|}
-\newcommand{\inftybox}[1]{\left| #1\right|_\infty}
-\newcommand{\Qm}{Q}
-\newcommand{\Dmax}{\mathcal D}
-\newcommand{\err}{\mathcal E}
-\newcommand{\ov}{\overline}
-\newcommand{\R}{\mathbb R}
-\newcommand{\Cset}{\mathcal C}
-\newcommand{\HH}{\mathcal H}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[square]{natbib}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[citecolor=PineGreen,colorlinks=true,linkcolor=RoyalBlue,urlcolor=BrickRed]{hyperref}
+\usepackage{nicefrac}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
 
-\newcommand{\tree}{\mathcal D}
-\newcommand{\stat}{\mathcal G}
+\newcommand{\nf}{\nicefrac}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\uvec}{\mathbf{1}}
 \newcommand{\Id}{\mathrm{Id}}
-\title{Signed jump noise and local changes of sleep probabilities\\in the wired chain}
-\author{Research note on higher-dimensional fluctuations}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\Tr}{\mathcal{T}}
+\newcommand{\tree}{\mathcal{D}}
+\newcommand{\bx}{\mathbf{b}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+\title[Signed jump noise and sleep-rate derivatives]{Signed jump noise, Green approximations, and sleep-rate derivatives in the wired chain}
 \date{}
+
 \begin{document}
+
+\begin{abstract}
+We study the stationary distribution of the driven-dissipative wired Markov chain of activated random walk on an arbitrary finite transient network using a measure-preserving bijection between two-sided instruction stacks conditioned on acyclicity of index-zero jump arrows and stacks conditioned on the absence of a nonzero reverse flow. For every deterministic signed integer source $t$, we prove exact orthogonality of positive-index and negative-index centered jump-destination sums up to the random signed departure counts, yielding a Green-potential $L^2$ approximation that stays uniformly bounded by twice the terminal-potential fluctuation norm on arbitrary finite subsets of $\Z^d$ ($d \geq 3$). We also express single-bit covariances and log sleep-rate derivatives through a forced-jump experiment from the shifted stacks, obtaining a Poisson equation for mean occupancy derivatives and a Cauchy--Schwarz localization inequality.
+\end{abstract}
+
 \maketitle
 
-\section{The experiment}
-Work on a finite killed network $V$ as in Section 2 of \texttt{wired.tex}, with jump matrix $P$ of spectral radius below one. Use positive finite sleep rates $\lambda_i$, $s_i=\lambda_i/(1+\lambda_i)$, and index the sink by $\partial$. Write $G=(\Id-P)^{-1}$, $P_{i\partial}=1-\sum_{j\in V}P_{ij}$, $G_{\partial x}=0$. Use the tree law on a pair of two-sided stacks at each site. The directions $e_i(k)$ have the jump distribution, and bits $b_i(k)$ are Bernoulli$(s_i)$, all independent before conditioning the directions at zero to have no internal directed cycle. For an arbitrary deterministic signed integer source $t$ use the least solution
+\section{Introduction}
+
+Let $V$ be a nonempty finite vertex set equipped with a nonnegative substochastic transition matrix $P = (P_{ij})_{i, j \in V}$ having spectral radius strictly less than~$1$, and an absorbing sink~$\partial$ with exit probability $P_{i\partial} = 1 - \sum_{j \in V} P_{ij}$ from each $i \in V$ (allowing labeled sink edges). Set $G = (\Id - P)^{-1}$ with $G_{\partial x} = 0$. Equip each site $i \in V$ with a finite positive sleep rate $\lambda_i \in (0, \infty)$, and write $s_i = \lambda_i / (1 + \lambda_i) \in (0, 1)$. In \textbf{activated random walk} on $(V, P)$, an active particle at~$i$ jumps at rate~$1$ according to~$P$ and attempts to sleep at rate~$\lambda_i$; a sleep attempt succeeds only when the particle is alone at~$i$, every arrival wakes a sleeper, and every jump to~$\partial$ removes the particle. Coding a sleeper by~$1$ and a vacancy by~$0$, let $\pi_V$ denote the unique stationary distribution on $\{0, 1\}^V$ of the \textbf{wired Markov chain}, obtained by stabilizing one initially active particle per site from the empty state~\citep[Theorem~1]{LL24}; see also~\citet*[Section~4]{LS}.
+
+Sample independent two-sided stacks at all sites $i \in V$ under a product measure~$\P$: bits $b_i(k) \sim \mathrm{Bernoulli}(s_i)$ and outgoing jump destinations $e_i(k) \in V \cup \{\partial\}$ with law~$P_{i\cdot}$ ($k \in \Z$). Let~$\tree$ denote the event that the index-zero jump arrows $i \mapsto e_i(0)$ contain no directed cycle inside~$V$. For $m \in \Z$, let $Q_{ij}(m)$ be $\sum_{\ell = 1}^m \ind_{\{e_i(\ell) = j\}}$ for $m \geq 0$ and $-\sum_{\ell = m + 1}^0 \ind_{\{e_i(\ell) = j\}}$ for $m < 0$, and put $C_e(y)_j = \sum_{i \in V} Q_{ij}(y_i)$ and $\bx(z)_i = b_i(z_i)$. In Section~\ref{sec:bijection} we prove that under $\P(\,\cdot \mid \tree)$, for every deterministic signed integer source $t \in \Z^V$, the system
 \begin{equation}\label{eq:system}
- z=t+C_e(y),\qquad y=z-\bx(z),\qquad \eta=\bx(z)
+ z = t + C_e(y)\,, \qquad y = z - \bx(z)\,, \qquad \eta = \bx(z)
 \end{equation}
-as in Section 3 of \texttt{wired.tex}, with $\bx(z)_i=b_i(z_i)$. Signed counts from $1$ to a negative $y_i$ mean minus the counts on indices $y_i+1,\ldots,0$. As there, $C_e$ counts internal deliveries.
-
-The argument of Lemma 3.1 and Proposition 3.2 of \texttt{wired.tex} applies verbatim on this finite network, apart from the explicit value of the tree probability on a line. In particular $\eta$ has stationary law $\pi_V$. In the shifted stacks $e',b'$ with origins at $y,z$, respectively, the law is the independent product conditioned on the reverse test $\stat_V$. The test uses only nonpositive indices, and the inverse is given by
+admits a unique coordinatewise least solution $(z, y) \in \Z^V \times \Z^V$ having finite moments of all orders, with $\eta \sim \pi_V$, and shifting the stacks by $(y, z)$ maps $\P(\,\cdot \mid \tree)$ bijectively onto the product law conditioned on the past event $\G_V$ (absence of a nonzero reverse flow), where $u = -y$ solves the inverse equation
 \begin{equation}\label{eq:inv}
- u=\eta-t+C_{e'}(u),\qquad u=-y,
+ u = \eta - t + C_{e'}(u)
 \end{equation}
-with the least signed solution for the ordinary walk counts. These statements are also proved on networks in \texttt{reverse.tex} and \texttt{tree.tex}.
+as the least signed solution on the shifted stacks $(e', b')$ (Proposition~\ref{pr:bijection}).
 
-The signed counts have finite moments of all orders on a fixed network. For an explicit justification take positive weights $h=G\mathbf1$ with $h_\partial=0$. For each $i$ the sum of $h(e_i(k))$ along either half of the directions has mean per term $(Ph)_i=h_i-1$ before conditioning. The absolute discrepancy is bounded simultaneously at all lengths $l$ by $l/2+Z$ for some $Z$ with an exponential tail by the bounded-sum inequality and a union bound, also after conditioning. The weighted $\ell^1$ norm of $C_e(y)$ is bounded by the sum of the absolute contributions. Thus
-\[
- \sum_i h_i|y_i|\le\sum_i h_i(|t_i|+1)+\sum_i(h_i-1/2)|y_i|+|V|Z.
-\]
-This gives the claim. No uniformity in $V$ is needed for this observation.
+Our first main theorem establishes orthogonality and a second-moment bound for centered jump-destination sums stopped at the signed departures~$y$. Let $f_i \colon V \cup \{\partial\} \to \R$ satisfy $\sum_{j \in V \cup \{\partial\}} P_{ij} f_i(j) = 0$ and $\sigma_i^2 = \sum_{j \in V \cup \{\partial\}} P_{ij} f_i(j)^2 < \infty$, and define the signed sum
+\begin{equation*}
+ M = \sum_{i \in V} \sum_{k = 1}^{y_i} f_i\big(e_i(k)\big)\,,
+\end{equation*}
+where $\sum_{k = 1}^{y_i} a_k$ denotes $-\sum_{k = y_i + 1}^0 a_k$ when $y_i < 0$ (and~$0$ when $y_i = 0$).
 
-\section{Orthogonality}
-Let $f_i$ be functions of one destination, of mean zero in the jump law at $i$ and with second moments $\sigma_i^2$. Define the signed sum
-\[
- M=\sum_{i\in V}\sum_{k=1}^{y_i} f_i(e_i(k)).
-\]
 \begin{theorem}\label{th:noise}
-We have
-\[
- \E M=0,\qquad \E M^2\le 2\sum_i\sigma_i^2\E |y_i|.
-\]
-More precisely, the terms with positive indices in the original stacks are orthogonal and have total second moment $\sum_i\sigma_i^2\E(y_i)_+$. The negative contribution, read at positive indices in the shifted stacks, has the same assertions with $(-y_i)_+$ in place of $(y_i)_+$.
+Under $\P(\,\cdot \mid \tree)$ for every deterministic $t \in \Z^V$,
+\begin{equation*}
+ \E[M] = 0 \qquad \text{and} \qquad \E[M^2] \leq 2 \sum_{i \in V} \sigma_i^2\,\E\big[|y_i|\big]\,.
+\end{equation*}
+More precisely, the positive-index terms in the original stacks are pairwise orthogonal with total second moment $\sum_{i \in V} \sigma_i^2\,\E[(y_i)_+]$, and the negative-index terms (read at positive indices in the shifted stacks~$e'$) are pairwise orthogonal with total second moment $\sum_{i \in V} \sigma_i^2\,\E[(-y_i)_+]$.
 \end{theorem}
-\begin{proof}
-At $k>0$, the event $y_i<k$ is the existence of a supersolution of \eqref{eq:system} with this same upper bound on departures at $i$. Indeed the least supersolution is below every supersolution, and the departures are nondecreasing in the arrival indices. This event is measurable without using $e_i(k)$, since checking any candidate satisfying the bound uses only indices below $k$ at $i$. The same reasoning shows the intersection of two such events is measurable without either of the two indicated directions. This includes two distinct indices at the same site. The intersection is equivalent to the existence of one supersolution satisfying both bounds.
 
-In the cross term for distinct positive indices, expand the two indicators of being used as one minus the indicator of each upper bound. In the single-bound terms the corresponding direction is independent and centered, and in the double-bound term both are. Thus the cross term vanishes. The same reasoning for one indicator gives centering and the diagonal contribution. Sum first over finitely many indices and use the finite first moments to take the $L^2$ limit. For the negative sum, changing to the shifted directions gives precisely minus the positive-index sum up to $(-y_i)_+$ at each site. Apply the same proof to \eqref{eq:inv}, using independence of the positive directions in $e'$ from all other directions and the source $\eta-t$. Adding the two contributions gives the bound by the elementary square inequality.
-\end{proof}
+Pairing the conservation identity with a Green column immediately yields an $L^2$ approximation of~$y$ by the terminal potential (Corollary~\ref{co:green} in Section~\ref{sec:orth}): on every finite subset $V \subset \Z^d$ ($d \geq 3$) with simple symmetric nearest-neighbor jumps, setting $H = \max_{x \in V} \|\sum_{i \in V} G_{ix}(t_i - \eta_i)\|_2$ yields $\max_{x \in V} \|y_x\|_2 \leq 2 H + C_d$, where $C_d$ depends only on~$d$.
 
-The same upper-bound argument for a supersolution with $z_i<k$ shows that
-\begin{equation}\label{eq:positivebits}
- \sum_{i\in V}\sum_{k\ge1} c_{ik}(b_i(k)-s_i)\ind_{\{z_i\ge k\}}
-\end{equation}
-has mean zero and second moment $\sum_{i,k}c_{ik}^2s_i(1-s_i)\P(z_i\ge k)$ for bounded deterministic coefficients.
-
-\begin{corollary}\label{co:green}
-For each $x\in V$, writing $m_i=\E\eta_i$ and using $G_{\partial x}=0$, we have
-\begin{align*}
- \E y_x&=\sum_i G_{ix}(t_i-m_i),\\
- \left\|y_x-\sum_i G_{ix}(t_i-\eta_i)\right\|_2^2
- &\le 2\sum_i\left(\sum_jP_{ij}(G_{jx}-(PG)_{ix})^2\right)\E|y_i|.
-\end{align*}
-Here and below sums over jump destinations include the sink. In particular on any finite subset of $\Z^d$ for $d\ge3$ with simple symmetric jumps, put
-\[
- H=\max_x\left\|\sum_i G_{ix}(t_i-\eta_i)\right\|_2 .
-\]
-Then $\max_x\|y_x\|_2\le 2H+C_d$.
-\end{corollary}
-\begin{proof}
-Pair the conservation equation $(\Id-P^{\mathsf T})y=t-\eta+C_e(y)-P^{\mathsf T}y$ with the column $G_{\cdot x}$. Use Theorem~\ref{th:noise} for $f_i(j)=G_{jx}-(PG)_{ix}$. In the lattice case the sum of the variances over $i$ is at most
-\[
- \sum_i\sum_j P_{ij}(G_{jx}-G_{ix})^2\le2G_{xx},
-\]
-by the Dirichlet identity after extension by zero to the lattice. The diagonal is bounded by the free transient Green function. Thus $Y=\max_x\|y_x\|_2$ satisfies $Y\le H+C_d\sqrt Y$. This proves the assertion.
-\end{proof}
-
-\section{A derivative and a localization bound}
-For every $i$, define a new bit configuration $\eta^{(i)}$ from the shifted stacks. If $\eta_i=0$ keep $\eta$ unchanged. If $\eta_i=1$, force that sleeper to jump by the first positive direction at $i$, and stabilize, using the remaining fresh positive directions and fresh positive bits in the arrival experiment of \texttt{wired.tex}. Let $W_{ix}$ count the number of jumps at $x$ in this experiment, including the initial jump. These variables are defined using the same shifted stacks as \eqref{eq:inv}.
+Next, using the shifted stacks $(e', b')$ from~\eqref{eq:inv}, define for each $i \in V$ a forced-jump configuration~$\eta^{(i)}$ and jump counts $(W_{ix})_{x \in V}$ as follows: if $\eta_i = 0$, keep $\eta^{(i)} = \eta$ and $W_{i\cdot} = 0$; if $\eta_i = 1$, force the sleeper at~$i$ to jump along the fresh direction $e'_i(1)$ and stabilize on the fresh positive stacks $(e'_j(k), b'_j(k))_{k \geq 1}$ (letting $W_{ix}$ count total jumps out of~$x$, including the initial jump at~$i$). Write $\partial_i = \partial / \partial \log\lambda_i$, $m_x = \E[\eta_x]$, and $N_V(\eta) = \sum_{x \in V} \eta_x$.
 
 \begin{proposition}\label{pr:bit}
-For every test $f$ of the stable configuration and integer $k$,
+Under $\P(\,\cdot \mid \tree)$ for every deterministic $t \in \Z^V$, every real test $f \colon \{0, 1\}^V \to \R$, every $i \in V$, and every integer $k \in \Z$,
 \begin{equation}\label{eq:bit}
- \E[(b_i(k)-s_i) f(\eta)]
-   =(1-s_i)\E\big[(f(\eta)-f(\eta^{(i)}))\ind_{\{z_i=k\}}\big].
+ \E\big[(b_i(k) - s_i) f(\eta)\big]
+ = (1 - s_i)\,\E\Big[\big(f(\eta) - f(\eta^{(i)})\big)\ind_{\{z_i = k\}}\Big]\,.
 \end{equation}
-Writing $\partial_i$ for differentiation in $\log\lambda_i$, we have
+Furthermore,
 \begin{equation}\label{eq:rate}
- \partial_i \pi_V f
- =(1-s_i)\E[f(\eta)-f(\eta^{(i)})]
- =\sum_{k\in\Z}\E[(b_i(k)-s_i)f(\eta)] .
+ \partial_i(\pi_V f)
+ = (1 - s_i)\,\E\big[f(\eta) - f(\eta^{(i)})\big]
+ = \sum_{k \in \Z} \E\big[(b_i(k) - s_i) f(\eta)\big]\,.
 \end{equation}
-In particular
-\[
- \partial_i \pi_V N_V=(1-s_i)\E[\text{number of exits in the forced-jump experiment}]
- \ \ge 0.
-\]
-Moreover $0\le\E W_{ix}\le G_{ix}$ and
+In particular, $\partial_i(\pi_V N_V) = (1 - s_i)\,\E[\text{exits to } \partial \text{ in the forced-jump experiment}] \geq 0$, and the forced-jump counts satisfy $0 \leq \E[W_{ix}] \leq G_{ix}$ and
 \begin{equation}\label{eq:poisson}
- \partial_i m_x=(1-s_i)\big(\E W_{ix}-\sum_j P_{jx}\E W_{ij}\big).
+ \partial_i m_x = (1 - s_i)\!\left(\E[W_{ix}] - \sum_{j \in V} P_{jx}\,\E[W_{ij}]\right)\,.
 \end{equation}
 \end{proposition}
+
+Section~\ref{sec:bijection} establishes the two-sided stack bijection and finite moments of all orders for $(z, y)$. Section~\ref{sec:orth} proves Theorem~\ref{th:noise}, the positive-index bit orthogonality identity, and Corollary~\ref{co:green}. Section~\ref{sec:deriv} proves Proposition~\ref{pr:bit} and deduces the localization bound~\eqref{eq:loc}. Throughout, $\N_0 = \{0, 1, 2, \ldots\}$, $u_+ = \max(u, 0)$, and inequalities between vectors are coordinatewise.
+
+\section{Two-sided stack bijection and finite moments}\label{sec:bijection}
+
+We first verify the bijection between $\P(\,\cdot \mid \tree)$ and $\P(\,\cdot \mid \G_V)$ and establish finite moments for the signed solution~\eqref{eq:system}. Recall from the product measure~$\P$ on $\omega = ((b_i(k), e_i(k))_{k \in \Z})_{i \in V}$ that for $\ell \in \N_0$ we set $d_i^-(\ell) = \ell + b_i(-\ell) - b_i(0)$ and let $C^-(a)_j = \sum_{i \in V} \sum_{k = 1 - d_i^-(a_i)}^0 \ind_{\{e_i(k) = j\}}$ for $a \in \N_0^V$. Define the past event
+\begin{equation*}
+ \G_V = \big\{\text{there is no nonzero } a \in \N_0^V \text{ with } C^-(a) \geq a\big\}\,.
+\end{equation*}
+Note that~$\tree$ is precisely the event~$\G_V$ with all bits set identically to~$0$: a nonzero reverse subsolution $C_e^-(a) \geq a$ with zero bits has no sink exits (total particles sent equal total received), so the index-zero arrows $i \mapsto e_i(0)$ on the nonempty support map inside the support and hence contain a directed cycle; conversely, the indicator of a directed cycle is a nonzero reverse subsolution.
+
+\begin{proposition}\label{pr:bijection}
+Under~$\P$, $\P(\tree) = \P(\G_V) = \det(\Id - P) > 0$, and $\mathcal{L}(b(0) \mid \G_V) = \pi_V$. Under $\P(\,\cdot \mid \tree)$, almost surely for every deterministic $t \in \Z^V$, the system~\eqref{eq:system} admits a unique coordinatewise least solution $(z, y)$ with finite moments of all orders. Shifting $e_i$ by~$y_i$ and $b_i$ by~$z_i$ (putting $e_i(y_i)$ and $b_i(z_i)$ at index~$0$) defines a map $\Phi_t$ taking $\P(\,\cdot \mid \tree)$ bijectively modulo null sets onto $\P(\,\cdot \mid \G_V)$, with inverse given by solving~\eqref{eq:inv} for the least signed solution~$u$ on the shifted stacks $(e', b')$ and setting $y = -u$, $z = \eta - u$. In particular, $\eta = \bx(z) \sim \pi_V$. When $t \geq \uvec_V$, we have $z \geq \uvec_V$ and $y \geq 0$, and $(z, y, \eta)$ coincide with ordinary forward stabilization starting from~$t$ active particles on the fresh forward stacks ($k \geq 1$).
+\end{proposition}
+
 \begin{proof}
-Fix every variable except $b_i(k)$ in the original tree law. Call the two solutions high and low according to the bit. The low-bit solution is at least the high-bit solution since reducing the bit increases the right-hand side. The solutions and their terminal bits agree if the high-bit arrival index at $i$ differs from $k$, since the high-bit solution is then still a solution. Otherwise, from the high-bit solution the low bit releases exactly one jump. For nonnegative extra arrivals, all sites now have the response to those arrivals starting with the previous terminal bits except that $i$ is empty, in addition to the pending jump at $i$. This follows by subtracting the equations. At $i$, if there are $l\ge1$ extra arrivals the total extra departure count is $1+l-b'_i(l)$, and at $l=0$ it is one. The other sites use $l+\eta_j-b'_j(l)$ for $l\ge1$, zero for $l=0$. The least solution above the old one is given by forward processing of this pending jump, by the first-excess comparison. This gives $\eta^{(i)}$. Since the original bit was independent Bernoulli$(s_i)$, taking the two-point covariance gives \eqref{eq:bit}.
+Set $M = \Id - P^{\mathsf{T}}$; its inverse $M^{-1} = G^{\mathsf{T}}$ is entrywise nonnegative and $w := M^{-1}\uvec_V$ satisfies $w_i \geq 1$. For $z \in \Z^V$, put $d_i(z_i) = z_i + b_i(0) - b_i(z_i)$, $C(z)_j = \sum_{i \in V} Q_{ij}(d_i(z_i))$, and $H_\omega(z) = z - C(z)$ (so $C(-a) = -C^-(a)$). Let $\Tr_z$ shift $b_i(z_i)$ and $e_i(d_i(z_i))$ to index~$0$; then $(\Tr_z)_{z \in \Z^V}$ preserves~$\P$ and obeys $H_{\Tr_z\omega}(x) = H_\omega(z + x) - H_\omega(z)$. By the strong law of large numbers in both halves of each direction stack, $H_\omega(z) = M z + o(\|z\|_\infty)$ a.s.\ uniformly as $\|z\|_\infty \to \infty$, and likewise $z - C_e(z - \bx(z)) = M z + o(\|z\|_\infty)$.
 
-These identities are valid at every source. The sum on the right of \eqref{eq:rate} is absolutely convergent by \eqref{eq:bit}. The shifted law used in the middle is source independent. To identify the derivative choose $t=\mathbf1$, so the positive-index experiment with one input per site is ordinary stabilization and all $z_i\ge1$. Differentiate its expectation by the likelihood of the Bernoulli trials at $i$. The score is the sum of the centered bits used there because $\partial_i s_i=s_i(1-s_i)$. Indeed histories of the finite experiment have exponentially decaying lengths uniformly in a neighborhood of the given rates by a bounded-batch sink routing, justifying differentiation. Equivalently truncate and let the truncation grow. Entries past the used indices have zero covariance by \eqref{eq:bit}. This proves \eqref{eq:rate}.
+Consequently, for every $t \in \Z^V$, large multiples $\lceil K w \rceil$ are supersolutions of $H_\omega(z) \geq t$, coordinatewise minima preserve supersolutions by monotonicity of~$C$, and supersolutions below a fixed one are bounded below (otherwise normalizing a diverging sequence yields $v \leq 0$ with $\|v\|_\infty = 1$ and $M v \geq 0$, contradicting $M^{-1} \geq 0$). Thus a unique least supersolution $z_\omega(t)$ exists a.s.\ simultaneously for all $t \in \Z^V$ and attains equality $H_\omega(z_\omega(t)) = t$, with $\Tr_z\omega \in \G_V$ if and only if $z = z_\omega(H_\omega(z))$. Counting $z \in [-K, K]^V \cap \Z^V$ with $\Tr_z\omega \in \G_V$ matches counting $t$ with $z_\omega(t) \in [-K, K]^V$; since $M^{-1} H_\omega(z) = z + o(\|z\|_\infty)$, dividing by $(2 K + 1)^{|V|}$, letting $K \to \infty$, and taking expectations gives $\P(\G_V) = \det M = \det(\Id - P) > 0$. Setting bits identically to~$0$ yields $\P(\tree) = \det(\Id - P)$. On~$\G_V$, $U_t\omega = \Tr_{z_\omega(t)}\omega$ defines a measure-preserving $\Z^V$-action on $\P(\,\cdot \mid \G_V)$ lifting forward stabilization for $t \in \N_0^V$ (using fresh forward stacks $k \geq 1$); exact sampling~\citep[Theorem~1]{LL24} implies that $U_{\uvec_V}$ maps every time-zero bit law to~$\pi_V$, forcing $\mathcal{L}(b(0) \mid \G_V) = \pi_V$.
 
-With a sleeper at $i$, adding an active particle there makes the initial jump compulsory and leaves one more active particle at $i$. Under shared ordinary instruction stacks, the process from this addition can perform the entire forced-jump sequence legally, so its departure counts dominate. If the site was empty the forced count is zero. For an ordinary addition to stationarity the mean count at $x$ is $G_{ix}$ by conservation and stationarity, since each next direction is independent of the decision to use it. Thus the bounds on $\E W_{ix}$ hold, and conservation in the forced experiment together with \eqref{eq:rate} gives \eqref{eq:poisson}.
+The exact same strong-law and monotonicity argument supplies a unique coordinatewise least solution $(z, y)$ of~\eqref{eq:system} for every $t \in \Z^V$, and a unique least solution~$u$ of~\eqref{eq:inv} on $(e', b')$. Under the shift $\Phi_t$ sending $(e_i(y_i), b_i(z_i))$ to index~$0$, an increment $w \in \Z^V$ in~$z$ changes $y$ by $w + \bx'(0) - \bx'(w)$, so~$z$ is least for~\eqref{eq:system} if and only if $(e', b') \in \G_V$. Conversely, starting from $(e', b') \in \G_V$, solving~\eqref{eq:inv} for the least signed~$u$, and shifting $e'$ by~$u$ and $b'$ by $u - \bx'(0)$ produces directions passing~$\tree$ (by the zero-bit selection criterion) and $(y, z) = (-u, \bx'(0) - u)$ solving~\eqref{eq:system} minimally (using $C_e(-u) = -C_{e'}(u)$). Partitioning~$\tree$ by $(z, y)$ writes $\Phi_t$ piecewise as $\P$-preserving shifts whose images disjointly exhaust~$\G_V$ modulo null sets, proving $\Phi_t$ maps $\P(\,\cdot \mid \tree)$ bijectively onto $\P(\,\cdot \mid \G_V)$ (so $\eta = \bx(z) \sim \pi_V$).
+
+When $t \geq \uvec_V$, we have $z \geq \uvec_V$: otherwise $a = (\uvec_V - z)_+$ is nonzero and satisfies $y = z - \bx(z) \geq z - \uvec_V \geq -a$, whence $a \leq \uvec_V - z = \uvec_V - t - C_e(y) \leq -C_e(-a)$, yielding a nonzero zero-bit reverse subsolution and contradicting~$\tree$. Hence $y = z - \bx(z) \geq 0$, and processing $t$ one arrival at a time on the fresh forward stacks ($k \geq 1$) terminates at~$z$ by the first-excess comparison.
+
+Finally, to verify that $(z, y)$ has finite moments of all orders on a fixed network, set $h = G\uvec_V > 0$ (with $h_\partial = 0$), so $(P h)_i = h_i - 1$ for every $i \in V$. Before conditioning on~$\tree$, at each $i \in V$ the sum of $h(e_i(k))$ over $1 \leq k \leq \ell$ (or $-\ell + 1 \leq k \leq 0$) has mean $\ell(h_i - 1)$; by Hoeffding's inequality and a union bound over $\ell \geq 1$ and $i \in V$, the maximum discrepancy over all $\ell \geq 1$ is bounded by $\ell / 2 + Z$ for a random variable~$Z$ with an exponential tail (retaining an exponential tail after conditioning on the positive-probability event~$\tree$). Bounding the $h$-weighted $\ell^1$ norm of $C_e(y)$ by the sum of absolute contributions yields
+\begin{equation*}
+ \sum_{i \in V} h_i |y_i|
+ \leq \sum_{i \in V} h_i(|t_i| + 1) + \sum_{i \in V} \left(h_i - \frac{1}{2}\right)|y_i| + |V| Z\,,
+\end{equation*}
+so $\frac{1}{2}\sum_{i \in V} |y_i| \leq \sum_{i \in V} h_i(|t_i| + 1) + |V| Z$, giving finite exponential moments (and hence finite moments of all orders) for $y$ and~$z$.
 \end{proof}
 
-For any finite index sets $J_i\subset\Z$ and any real coefficients $v_i$, the original bits are independent under the tree law. Cauchy--Schwarz and \eqref{eq:bit} imply
-\begin{equation}\label{eq:loc}
- \left|\sum_i v_i(1-s_i)\E\big[(f(\eta)-f(\eta^{(i)}))\ind_{\{z_i\in J_i\}}\big]\right|^2
- \le \operatorname{Var}_{\pi_V}(f)\sum_i v_i^2 s_i(1-s_i)|J_i| .
-\end{equation}
-The event in this formula need not be independent of the future directions used in the forced jumps. In particular one cannot simply replace a flux on this event by the unconditional mean times its probability.
+\section{Orthogonality of signed jump sums and Green approximation}\label{sec:orth}
 
-\paragraph{Application sought.}
-For homogeneous rates, if for each cube $B$ of side $L$ one could choose $v_i=\ind_{\{i\in B\}}$, sources and index sets of sizes at most $L^{o(1)}$ on arbitrarily large surrounding volumes with the absolute sum on the left of \eqref{eq:loc} before squaring at least $L^{d-o(1)}$ for $f=N_B$, this would disprove power hyperuniformity by local convergence. The estimate on that sum is unproved. The finite-graph identities alone do not decide the variance exponent.
+We now prove Theorem~\ref{th:noise}, the bit orthogonality identity, and Corollary~\ref{co:green}.
+
+\begin{proof}[Proof of Theorem~\ref{th:noise}]
+Fix $i \in V$ and an integer $k \geq 1$. Under~\eqref{eq:system}, because the least supersolution $(z, y)$ lies coordinatewise below every supersolution and $y = z - \bx(z)$ is nondecreasing in~$z$, the event $\{y_i < k\}$ holds if and only if there exists a supersolution $(z', y')$ of $z' \geq t + C_e(z' - \bx(z'))$ with $y'_i < k$. Checking whether a candidate $(z', y')$ with $y'_i < k$ is a supersolution inspects only jump directions at~$i$ with indices strictly below~$k$; in particular, it never inspects $e_i(k)$. Because~$\tree$ depends only on index~$0$, under $\P(\,\cdot \mid \tree)$ the direction $e_i(k)$ is independent of $\{y_i < k\}$ (and hence of $\{y_i \geq k\}$) with the unconditioned jump law~$P_{i\cdot}$.
+
+By the exact same reasoning, for every pair of distinct positive-index entries $(i, k) \ne (j, \ell)$ ($k, \ell \geq 1$, including $i = j$ with $k \ne \ell$), the intersection $\{y_i < k\} \cap \{y_j < \ell\}$ equals the existence of a single supersolution satisfying both upper bounds (since coordinatewise minima preserve supersolutions), which inspects neither $e_i(k)$ nor $e_j(\ell)$. Writing
+\begin{equation*}
+ \ind_{\{y_i \geq k\}}\ind_{\{y_j \geq \ell\}}
+ = 1 - \ind_{\{y_i < k\}} - \ind_{\{y_j < \ell\}} + \ind_{\{y_i < k,\, y_j < \ell\}}
+\end{equation*}
+and multiplying by $f_i(e_i(k)) f_j(e_j(\ell))$, every term on the right has expectation~$0$ because at least one of the centered directions $e_i(k), e_j(\ell)$ is independent of the indicator and the other direction. Likewise, $\E[f_i(e_i(k))\ind_{\{y_i \geq k\}}] = 0$ and $\E[f_i(e_i(k))^2 \ind_{\{y_i \geq k\}}] = \sigma_i^2\,\P(y_i \geq k)$. Truncating at $k \leq K$ and passing to the $L^2$ limit as $K \to \infty$ using $\sum_{k = 1}^\infty \P(y_i \geq k) = \E[(y_i)_+] < \infty$ (Proposition~\ref{pr:bijection}) shows that the positive-index sum $M_+ = \sum_{i \in V} \sum_{k \geq 1} f_i(e_i(k))\ind_{\{y_i \geq k\}}$ has mean~$0$ and $\E[M_+^2] = \sum_{i \in V} \sigma_i^2\,\E[(y_i)_+]$.
+
+For the negative-index sum $M_- = -\sum_{i \in V} \sum_{k = y_i + 1}^0 f_i(e_i(k))\ind_{\{y_i < 0\}}$, changing variables to the shifted directions $e'_i(r) = e_i(y_i + r)$ gives
+\begin{equation*}
+ M_- = -\sum_{i \in V} \sum_{r = 1}^{u_i} f_i\big(e'_i(r)\big)\ind_{\{u_i \geq r\}}\,,
+\end{equation*}
+where $u = -y$ is the least signed solution of~\eqref{eq:inv}. Under $\P(\,\cdot \mid \G_V)$, the positive directions $(e'_i(r))_{r \geq 1}$ are mutually independent and independent of all nonpositive indices (in particular, independent of $\eta - t$). Applying the exact same supersolution-bound argument to~\eqref{eq:inv} shows that the terms of~$M_-$ are pairwise orthogonal with $\E[M_-] = 0$ and $\E[M_-^2] = \sum_{i \in V} \sigma_i^2\,\E[(u_i)_+] = \sum_{i \in V} \sigma_i^2\,\E[(-y_i)_+]$. Combining $M = M_+ + M_-$ via $\E[(M_+ + M_-)^2] \leq 2\E[M_+^2] + 2\E[M_-^2]$ completes the proof.
+\end{proof}
+
+Applying the exact same supersolution-bound argument to $\{z_i < k\}$ ($k \geq 1$) in~\eqref{eq:system} shows that for every bounded array of deterministic coefficients $(c_{ik})$, the positive-index bit sum
+\begin{equation*}
+ \sum_{i \in V} \sum_{k = 1}^\infty c_{ik}\big(b_i(k) - s_i\big)\ind_{\{z_i \geq k\}}
+\end{equation*}
+has mean~$0$ and second moment $\sum_{i \in V} \sum_{k = 1}^\infty c_{ik}^2 s_i(1 - s_i)\P(z_i \geq k)$.
+
+\begin{corollary}\label{co:green}
+Under $\P(\,\cdot \mid \tree)$ for every deterministic $t \in \Z^V$, writing $m_i = \E[\eta_i]$ and $G_{\partial x} = 0$, we have for every $x \in V$
+\begin{align}
+ \E[y_x] &= \sum_{i \in V} G_{ix}(t_i - m_i)\,, \label{eq:ey}\\
+ \left\|y_x - \sum_{i \in V} G_{ix}(t_i - \eta_i)\right\|_2^2
+ &\leq 2 \sum_{i \in V} \left(\sum_{j \in V \cup \{\partial\}} P_{ij}\big(G_{jx} - (P G)_{ix}\big)^2\right)\E\big[|y_i|\big]\,. \label{eq:green-l2}
+\end{align}
+In particular, on every finite subset $V \subset \Z^d$ ($d \geq 3$) with simple symmetric nearest-neighbor jumps, putting $H = \max_{x \in V} \|\sum_{i \in V} G_{ix}(t_i - \eta_i)\|_2$, there is a dimensional constant $C_d < \infty$ independent of $V, t, (\lambda_i)$ such that
+\begin{equation*}
+ \max_{x \in V} \|y_x\|_2 \leq 2 H + C_d\,.
+\end{equation*}
+\end{corollary}
+
+\begin{proof}
+Rewrite~\eqref{eq:system} as $(\Id - P^{\mathsf{T}})y = t - \eta + (C_e(y) - P^{\mathsf{T}} y)$. Multiplying on the left by row~$x$ of $(\Id - P^{\mathsf{T}})^{-1} = G^{\mathsf{T}}$ gives
+\begin{equation*}
+ y_x - \sum_{i \in V} G_{ix}(t_i - \eta_i) = \sum_{i \in V} \sum_{k = 1}^{y_i} f_i\big(e_i(k)\big)\,,
+ \qquad f_i(j) = G_{jx} - (P G)_{ix}\,,
+\end{equation*}
+where $f_i$ has mean~$0$ under $P_{i\cdot}$. Applying Theorem~\ref{th:noise} yields~\eqref{eq:ey} and~\eqref{eq:green-l2}. On a finite subset $V \subset \Z^d$ ($d \geq 3$) with simple symmetric jumps, extending $G_{\cdot x}$ by~$0$ outside~$V$ gives
+\begin{equation*}
+ \sum_{i \in V} \sum_{j \in V \cup \{\partial\}} P_{ij}\big(G_{jx} - (P G)_{ix}\big)^2
+ \leq \sum_{i \in V} \sum_{j \in V \cup \{\partial\}} P_{ij}(G_{jx} - G_{ix})^2
+ = 2 \big\langle (\Id - P)G_{\cdot x}, \, G_{\cdot x} \big\rangle = 2 G_{xx}\,,
+\end{equation*}
+since $G_{ix} - (P G)_{ix} = \ind_{\{i = x\}}$ and $P$ is symmetric. Because $G_{xx}$ is bounded uniformly by the free transient Green function $G_{\Z^d}(0, 0)$ in $d \geq 3$ (see, for example, \citep[Theorem~4.3.1]{LL}), setting $Y = \max_{x \in V} \|y_x\|_2$ gives $Y \leq H + (4 G_{\Z^d}(0, 0) Y)^{\nf{1}{2}} \leq H + \frac{1}{2} Y + 2 G_{\Z^d}(0, 0)$ by~\eqref{eq:green-l2} and Cauchy--Schwarz, yielding $Y \leq 2 H + C_d$.
+\end{proof}
+
+\section{Single-bit derivatives and a localization inequality}\label{sec:deriv}
+
+We now prove Proposition~\ref{pr:bit} and deduce the Cauchy--Schwarz localization bound.
+
+\begin{proof}[Proof of Proposition~\ref{pr:bit}]
+Fix $i \in V$ and $k \in \Z$. Condition on all variables in the two-sided stacks under $\P(\,\cdot \mid \tree)$ except the single independent $\mathrm{Bernoulli}(s_i)$ bit $b_i(k)$. Call the least solution of~\eqref{eq:system} the high-bit solution $(z^{(1)}, y^{(1)}, \eta^{(1)})$ when $b_i(k) = 1$, and the low-bit solution $(z^{(0)}, y^{(0)}, \eta^{(0)})$ when $b_i(k) = 0$. Reducing $b_i(k)$ from~$1$ to~$0$ increases $z \mapsto z - \bx(z)$, so $(z^{(0)}, y^{(0)}) \geq (z^{(1)}, y^{(1)})$ coordinatewise.
+
+If $z_i^{(1)} \ne k$, then $(z^{(1)}, y^{(1)})$ still solves~\eqref{eq:system} when $b_i(k) = 0$, so $(z^{(0)}, y^{(0)}) = (z^{(1)}, y^{(1)})$ and $\eta^{(0)} = \eta^{(1)}$. If instead $z_i^{(1)} = k$ (so $\eta_i^{(1)} = 1$), setting $b_i(k) = 0$ releases exactly one extra departure from~$i$ at arrival count $z^{(1)}$. Writing $z = z^{(1)} + \ell$ ($\ell \in \N_0^V$) and subtracting~\eqref{eq:system} for $z^{(1)}$, the extra departure counts on the shifted stacks $(e', b')$ at index $\ell_j$ are $\ell_j + \eta_j^{(1)} - b'_j(\ell_j)$ for $j \ne i$ (with~$0$ at $\ell_j = 0$) and $1 + \ell_i - b'_i(\ell_i)$ at $j = i$ (with~$1$ at $\ell_i = 0$). This is precisely the arrival departure rule starting from $\eta^{(1)}$ with the sleeper at~$i$ removed and one pending jump from~$i$ along $e'_i(1)$; by the first-excess comparison, the least solution above $z^{(1)}$ equals forward stabilization of that pending jump on the fresh positive shifted stacks, yielding $\eta^{(0)} = \eta^{(i)}$. Writing $b_i(k) - s_i$ as $(1 - s_i)\ind_{\{b_i(k) = 1\}} - s_i \ind_{\{b_i(k) = 0\}}$ and using independence of $b_i(k)$ from all other variables gives
+\begin{align*}
+ \E\big[(b_i(k) - s_i) f(\eta)\big]
+ &= s_i(1 - s_i)\,\E\Big[\big(f(\eta^{(1)}) - f(\eta^{(0)})\big)\ind_{\{z_i^{(1)} = k\}}\Big] \\
+ &= (1 - s_i)\,\E\Big[\big(f(\eta) - f(\eta^{(i)})\big)\ind_{\{z_i = k,\, b_i(k) = 1\}}\Big]\,.
+\end{align*}
+Since $\eta^{(i)} = \eta$ whenever $\eta_i = b_i(z_i) = 0$, the condition $b_i(k) = 1$ on $\{z_i = k\}$ is redundant in $f(\eta) - f(\eta^{(i)})$, proving~\eqref{eq:bit}.
+
+By~\eqref{eq:bit}, the sum $\sum_{k \in \Z} \E[(b_i(k) - s_i) f(\eta)]$ converges absolutely and equals $(1 - s_i)\,\E[f(\eta) - f(\eta^{(i)})]$, whose value is independent of~$t$ because the shifted law $\P(\,\cdot \mid \G_V)$ does not depend on~$t$. To identify this expression with $\partial_i(\pi_V f)$, specialize to $t = \uvec_V$. By Proposition~\ref{pr:bijection}, we then have $z_i \geq 1$ for all $i \in V$, and $\eta$ is produced by ordinary forward stabilization of $\uvec_V$ on the fresh positive stacks $(e_j(k), b_j(k))_{k \geq 1}$ (reading exactly $b_i(1), \ldots, b_i(z_i)$ at site~$i$). Because $\partial_i s_i = s_i(1 - s_i)$ and stabilization lengths have locally uniform exponential tails in the sleep rates (via bounded-batch sink-directed routing), differentiating the probability of each finite stabilizing history in a fixed legal order gives the score $\sum_{k = 1}^{z_i} (b_i(k) - s_i)$:
+\begin{equation*}
+ \partial_i(\pi_V f) = \E\!\left[f(\eta)\sum_{k = 1}^{z_i} \big(b_i(k) - s_i\big)\right]
+ = \sum_{k = 1}^\infty \E\big[(b_i(k) - s_i) f(\eta)\big]\,,
+\end{equation*}
+where indices $k > z_i$ (as well as $k \leq 0$) have zero expectation against $f(\eta)$ by~\eqref{eq:bit} (or independence from the forward history). This proves~\eqref{eq:rate}.
+
+Taking $f = N_V$ in~\eqref{eq:rate} gives $\partial_i(\pi_V N_V) = (1 - s_i)\,\E[\text{exits in the forced-jump experiment}] \geq 0$ by total particle conservation. Finally, when $\eta_i = 1$, adding an active particle at~$i$ forces one compulsory jump out of~$i$ and leaves one extra active particle at~$i$, so under coupled forward instruction stacks the ordinary stationary addition at~$i$ can legally execute the entire forced-jump stabilization first, giving $W_{ix} \leq (\text{departures at } x \text{ in stationary addition of } \delta_i)$ (and $W_{ix} = 0$ when $\eta_i = 0$). Taking expectations yields $0 \leq \E[W_{ix}] \leq G_{ix}$ (since the expected departure vector of stationary addition of $\delta_i$ solves $v = \delta_i + P^{\mathsf{T}} v$, so $v_x = G_{ix}$). Particle conservation at~$x$ in the forced-jump experiment reads $\eta_x - \eta_x^{(i)} = W_{ix} - \sum_{j \in V} (\text{jumps } j \to x)$; taking expectations (using freshness of forward jump directions) and substituting $f(\eta) = \eta_x$ into~\eqref{eq:rate} yields~\eqref{eq:poisson}.
+\end{proof}
+
+Because all bits $(b_i(k))_{i \in V, k \in \Z}$ are mutually independent under $\P(\,\cdot \mid \tree)$, summing~\eqref{eq:bit} over arbitrary finite index sets $J_i \subset \Z$ with arbitrary real weights $v_i \in \R$ and applying the Cauchy--Schwarz inequality gives
+\begin{equation}\label{eq:loc}
+ \left|\sum_{i \in V} v_i(1 - s_i)\,\E\Big[\big(f(\eta) - f(\eta^{(i)})\big)\ind_{\{z_i \in J_i\}}\Big]\right|^2
+ \leq \Var_{\pi_V}(f)\sum_{i \in V} v_i^2 s_i(1 - s_i)|J_i|\,.
+\end{equation}
+Notice that the event $\{z_i \in J_i\}$ is not in general independent of the future directions used in the forced-jump experiment, so one cannot replace the expectation inside~\eqref{eq:loc} by the unconditional forced-jump mean times $\P(z_i \in J_i)$. For homogeneous rates on large volumes surrounding a cube $B \subset \Z^d$ of side~$L$, exhibiting sources~$t$ and index sets $J_i$ of size $L^{o(1)}$ making the unsquared left-hand side of~\eqref{eq:loc} at least $L^{d - o(1)}$ for $f = N_B$ and $v_i = \ind_{\{i \in B\}}$ would refute power-law hyperuniformity~\citep[Conjecture~26]{LS}, whereas the finite-network identities proved here do not establish such a lower bound.
+
+\begin{thebibliography}{9}
+\bibitem[Lawler and Limic(2010)]{LL}
+G.~F.~Lawler and V.~Limic,
+\emph{Random Walk: A Modern Introduction},
+Cambridge Studies in Advanced Mathematics, vol.~123,
+Cambridge University Press, Cambridge, 2010.
+
+\bibitem[Levine and Liang(2024)]{LL24}
+L.~Levine and F.~Liang,
+\emph{Exact sampling and fast mixing of activated random walk},
+Electron.\ J.\ Probab.\ 29 (2024), Paper No.~1, 1--20,
+\href{https://arxiv.org/abs/2110.14008}{arXiv:2110.14008}.
+
+\bibitem[Levine and Silvestri(2024)]{LS}
+L.~Levine and V.~Silvestri,
+\emph{Universality conjectures for activated random walk},
+Probab.\ Surv.\ 21 (2024), 1--27,
+\href{https://arxiv.org/abs/2306.01698}{arXiv:2306.01698}.
+\end{thebibliography}
+
 \end{document}

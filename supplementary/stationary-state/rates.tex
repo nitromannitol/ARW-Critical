@@ -1,193 +1,243 @@
-\documentclass[11pt]{article}
+\documentclass[11pt]{amsart}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amsthm,amssymb,mathtools}
-\usepackage[hidelinks]{hyperref}
-\newtheorem{theorem}{Theorem}
-\newtheorem{lemma}[theorem]{Lemma}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[square]{natbib}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[citecolor=PineGreen,colorlinks=true,linkcolor=RoyalBlue,urlcolor=BrickRed]{hyperref}
+\usepackage{nicefrac}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\newcommand{\nf}{\nicefrac}
+
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\N}{\mathbb N}
-\newcommand{\E}{\mathbb E}
-\renewcommand{\P}{\mathbb P}
-\newcommand{\ind}{\mathbf1}
-\newcommand{\G}{\mathcal G}
-\newcommand{\T}{\mathcal T}
-\newcommand{\Emax}{\mathcal E}
-\newcommand{\Lout}{\mathsf L}
-\newcommand{\Rout}{\mathsf R}
-\newcommand{\rev}{\mathrm{rev}}
-\newcommand{\diam}{\mathrm{diam}}
-\newcommand{\bx}{\mathbf b}
-\newcommand{\ee}{\mathrm e}
-\newcommand{\eps}{\varepsilon}
-\newcommand{\Om}{\Omega}
-\newcommand{\norm}[1]{\left\Vert #1\right\Vert}
-\newcommand{\abs}[1]{\left| #1\right|}
-\newcommand{\inftybox}[1]{\left| #1\right|_\infty}
-\newcommand{\Qm}{Q}
-\newcommand{\Dmax}{\mathcal D}
-\newcommand{\err}{\mathcal E}
-\newcommand{\ov}{\overline}
-\newcommand{\R}{\mathbb R}
-\newcommand{\Cset}{\mathcal C}
-\newcommand{\HH}{\mathcal H}
+\numberwithin{equation}{section}
 
-
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\uvec}{\mathbf{1}}
+\newcommand{\id}{\mathrm{Id}}
 \newcommand{\Var}{\operatorname{Var}}
 \newcommand{\Cov}{\operatorname{Cov}}
-\newcommand{\D}{\mathcal D}
-\newcommand{\h}{\mathcal H}
-\newcommand{\sinf}[1]{\|#1\|_\infty}
-\newcommand{\mx}[1]{|#1|_\infty}
-\newcommand{\dist}{\operatorname{dist}}
-\newcommand{\psin}[1]{\left\|#1\right\|_{\psi_1}}
-\newcommand{\SBox}{\mathsf S}
-\newcommand{\uvec}{\mathbf1}
 
-\newcommand{\rate}{\lambda}
-\newcommand{\up}{\Lambda}
-\newcommand{\m}{\operatorname{mass}}
-\newcommand{\score}{\partial}
-\title{Changing the sleep rates of a wired stationary sample}
-\author{Finite-network identities for the fluctuation problem}
-\date{13 December 2026}
+\title[Changing sleep rates in the wired Markov chain]{Changing sleep rates, variance integrals, and return counts in the wired Markov chain}
+\date{}
+
 \begin{document}
+
+\begin{abstract}
+We study the dependence on site sleep rates of the stationary distribution of the driven-dissipative wired Markov chain of activated random walk on an arbitrary finite transient network. For every pair of ordered sleep-rate vectors $\lambda \leq \Lambda$, we prove that the thinning-and-stabilization kernel $K_{\lambda, \Lambda}$—which independently reactivates each sleeper at site $i$ with probability $1 - \lambda_i / \Lambda_i$ and stabilizes at rates $\lambda$—forms a semigroup mapping $\pi_\Lambda$ to $\pi_\lambda$ and intertwining with active additions. Differentiating along the scaling path $\lambda(t) = e^t \lambda$ yields an exact variance integral for every observable, a moment-monotonicity bound for predictable reactivation effects of nonnegative walk potentials, and an exact representation of the difference between a site covariance and a log sleep-rate derivative via a conditional return count in the single-vertex trace network.
+\end{abstract}
+
 \maketitle
 
-\section{Reactivation}
-Use a finite killed network as in Section 2 of \texttt{lower.tex}. Its jump matrix $P$ has zero diagonal and spectral radius less than one. Stable states are subsets of $V$ with one sleeping particle at each site of the subset. We allow site-dependent sleep rates $\lambda_i\in(0,\infty)$ and write $\pi_\lambda$ for the stationary law, equivalently stabilization from one active at each site. All kernels act on columns of measures. For $\up\ge\lambda$ coordinatewise define $K_{\lambda,\up}$ as follows on any stable input. Independently at every occupied site $i$ activate the sleeper with probability
-\[
- 1-\frac{\lambda_i}{\up_i}.
-\]
-Then stabilize with rates $\lambda$. Use activation with probability one at $\up_i=\infty$.
+\section{Introduction}
+
+Let $V$ be a nonempty finite vertex set equipped with a nonnegative substochastic transition matrix $P = (P_{ij})_{i,j \in V}$ having zero diagonal and spectral radius strictly less than~$1$, and an absorbing sink~$\partial$ with killing probability $P_{i\partial} = 1 - \sum_{j \in V} P_{ij}$ from each $i \in V$. Equip each site $i \in V$ with a finite positive sleep rate $\lambda_i \in (0, \infty)$, and write
+\begin{equation*}
+ s_i = \frac{\lambda_i}{1 + \lambda_i} \in (0, 1)\,, \qquad
+ u_i = 1 - s_i = \frac{1}{1 + \lambda_i}\,.
+\end{equation*}
+In \textbf{activated random walk} on $(V, P)$ with rate vector $\lambda = (\lambda_i)_{i \in V}$, an active particle at~$i$ jumps at rate~$1$ according to~$P$ and attempts to sleep at rate~$\lambda_i$; a sleep attempt succeeds only when the particle is alone at~$i$, every arrival wakes a sleeping particle, and jumps to~$\partial$ remove the particle. Identify stable configurations $\eta \in \{0, 1\}^V$ with subsets of~$V$, and write $\pi_\lambda$ for the unique stationary distribution of the \textbf{wired Markov chain} on $\{0, 1\}^V$, obtained by stabilizing one initially active particle at every site of~$V$ from the empty state~\citep[Theorem~1]{LL24}; see also~\citet*[Section~4]{LS}. All linear kernels below act on column vectors of signed measures in $\mathcal{M}(V) = \R^{\{0, 1\}^V}$, with standard basis $\delta_S$ ($S \subseteq V$), and for a function $f \colon \{0, 1\}^V \to \R$ we write $\pi f = \langle f, \pi \rangle = \sum_\eta f(\eta)\pi(\eta)$.
+
+For two sleep-rate vectors $\lambda, \Lambda \in (0, \infty)^V$ with $\lambda \leq \Lambda$ coordinatewise, define the Markov kernel $K_{\lambda, \Lambda}$ on $\mathcal{M}(V)$ as follows: starting from a stable configuration $\eta \in \{0, 1\}^V$, independently at every occupied site $i \in V$ activate the sleeper with probability $1 - \nf{\lambda_i}{\Lambda_i}$, and then stabilize the resulting configuration using sleep rates~$\lambda$. Extend the definition to $\Lambda_i = \infty$ by activating with probability~$1$. For $h \in \N_0^V$, write $\mathsf{A}_h(\lambda)$ for the kernel adding $h$ initially active particles and stabilizing at rates~$\lambda$.
 
 \begin{theorem}\label{th:K}
-For finite intermediate rates and $\Theta\ge\up\ge\lambda$,
-\begin{equation}\label{eq:comp}
- K_{\lambda,\up}K_{\up,\Theta}=K_{\lambda,\Theta},\qquad
- K_{\lambda,\up}\pi_\up=\pi_\lambda.
-\end{equation}
-If $A_h(\lambda)$ denotes addition of $h\in\Z_{\ge0}^V$ active particles followed by stabilization,
-\begin{equation}\label{eq:inter}
- K_{\lambda,\up}A_h(\up)= A_h(\lambda)K_{\lambda,\up}.
-\end{equation}
-The statements using $\up$ extend by continuity to infinite coordinates. In particular the total count at the lower rates is stochastically smaller.
+On every finite transient network $(V, P)$ with zero diagonal and all finite sleep-rate vectors $\lambda \leq \Lambda \leq \Theta$ in $(0, \infty)^V$,
+\begin{align}
+ K_{\lambda, \Lambda} K_{\Lambda, \Theta} &= K_{\lambda, \Theta}\,, \qquad K_{\lambda, \Lambda}\pi_\Lambda = \pi_\lambda\,, \label{eq:comp}\\
+ K_{\lambda, \Lambda}\mathsf{A}_h(\Lambda) &= \mathsf{A}_h(\lambda) K_{\lambda, \Lambda} \qquad (h \in \N_0^V)\,. \label{eq:inter}
+\end{align}
+The identities involving~$\Lambda$ extend by continuity to coordinates $\Lambda_i = \infty$. In particular, for $\lambda \leq \Lambda$, the total particle count $N(\eta) = \sum_{i \in V} \eta_i$ under~$\pi_\lambda$ is stochastically dominated by~$N$ under~$\pi_\Lambda$.
 \end{theorem}
 
-\begin{proof}
-Use the common algebra with generators $A_i$ for active additions and relations $A_i(A_i-B_i)=0$, where $B_i=P_{i\partial}I+\sum_jP_{ij}A_j$, $P_{i\partial}$ the killing probability. We use the basis argument in Section 2 of \texttt{lower.tex}. In brief, excess particles can be routed off multiply occupied sites by these relations until at most one remains per site, giving spanning by squarefree monomials. The reduction equations at each bounded degree have transient part since a bounded string of sink-directed jumps suffices to finish. At rates $\lambda$ the products
-\[
- R_S(\lambda)=\prod_{i\in S}R_i(\lambda),\qquad
- R_i(\lambda)=A_i+\lambda_i^{-1}(A_i-B_i)
-\]
-evaluate on the empty state to the distinct point masses at $S$. This follows by conditioning the first action at an empty site. Thus the linear evaluation map $E_\lambda$ on the empty state is a bijection. Neither the algebra nor the element for an active addition depends on the rates. The formula for $R_i$ gives
-\[
- R_i(\up)=\frac{\lambda_i}{\up_i}R_i(\lambda)
-          +\left(1-\frac{\lambda_i}{\up_i}\right)A_i .
-\]
-Expanding $R_S(\up)$ and commuting all additions to act after the remaining sleeper insertions gives $K_{\lambda,\up}=E_\lambda E_\up^{-1}$. This proves composition and intertwining. The stationary column is evaluation of $\prod_i A_i$, proving the other identity. Infinite upper rates correspond to zero reciprocal rates, by the same basis calculation or by continuity of the invertible changes of basis. Finally, reactivation and stabilization can only remove particles by exits. This compares total counts, with no pointwise spatial comparison asserted.
-\end{proof}
+Let $\mathcal{R}_i^\lambda$ be the Markov kernel that activates a sleeper at~$i$ (if present) and stabilizes at rates~$\lambda$, acting as the identity when~$i$ is vacant; let $\Pi_i$ be the diagonal operator multiplying by $\ind_{\{\eta_i = 1\}}$; and write $\partial_i = \partial / \partial \log\lambda_i$. Setting $\pi = \pi_\lambda$, $\sigma_i = \mathcal{R}_i^\lambda \Pi_i \pi$, and $m_i = \pi \eta_i$, differentiating~\eqref{eq:comp} yields Corollary~\ref{co:diff} below: for every real function~$f$, $\partial_i \pi = \Pi_i \pi - \sigma_i$, and for every linear functional $f_v(\eta) = \sum_{i \in V} v_i \eta_i$,
+\begin{equation*}
+ \Var_\pi f_v = \sum_{i \in V} v_i \partial_i(\pi f_v) + \sum_{i \in V} v_i \langle f_v - \pi f_v, \, \sigma_i \rangle\,.
+\end{equation*}
 
-For a function $f$ on stable states let $\pi f$ mean its expectation. Let $\mathcal R_i^\lambda$ activate the sleeper at $i$ and stabilize with rates $\lambda$, acting as the identity at a vacancy. Denote by $\Pi_i$ the diagonal indicator of occupation at $i$. Define $\partial_i=\partial/\partial\log\lambda_i$.
+Moving along the multiplicative ray $\lambda(t) = e^t \lambda$ ($t \geq 0$) with $\pi_t = \pi_{\lambda(t)}$, $F_t = K_{\lambda, \lambda(t)}^* f$, and $\mathcal{R}_i(t) = \mathcal{R}_i^{\lambda(t)}$, we derive an exact variance integral (Proposition~\ref{pr:var}), an explicit moment-monotonicity inequality for the predictable reactivation change $D_i(t) = F_t - \mathcal{R}_i(t)^* F_t$ when~$f$ is a nonnegative walk potential (Lemma~\ref{le:predict}), and a single-vertex trace-network representation of $\sigma_i$ and $\Cov_{\pi_\lambda}(f, \eta_i) - \partial_i(\pi_\lambda f)$ via a conditional return count~$R^{(i)}$ (Proposition~\ref{pr:stat}).
+
+Section~\ref{sec:react} proves Theorem~\ref{th:K} and Corollary~\ref{co:diff}. Section~\ref{sec:int} proves Proposition~\ref{pr:var}, Lemma~\ref{le:predict}, and the conditional-variance inequality~\eqref{eq:coins}. Section~\ref{sec:return} constructs the trace network on $U = V \setminus \{i\}$ and proves Proposition~\ref{pr:stat}. Throughout, $\N_0 = \{0, 1, 2, \ldots\}$ and inequalities between vectors or measures are coordinatewise.
+
+\section{Reactivation semigroup and sleep-rate derivatives}\label{sec:react}
+
+We recall the Abelian addition algebra on $(V, P)$ and prove Theorem~\ref{th:K} by exhibiting $K_{\lambda, \Lambda}$ as an explicit change of basis between the sleeper-insertion bases at rates~$\Lambda$ and~$\lambda$.
+
+\begin{proof}[Proof of Theorem~\ref{th:K}]
+In the sitewise instruction representation on $(V, P)$ with rates~$\lambda$, each site $i \in V$ carries an independent stack of i.i.d.\ instructions (a sleep attempt with probability~$s_i$, a jump to $j \in V \cup \{\partial\}$ with probability $u_i P_{ij}$). After $\ell \geq 1$ arrivals at~$i$ starting from bit $b \in \{0, 1\}$, the cumulative jump count to local stability is $\ell + b - \beta_{\ell + b - 1}$ (where $\beta_k$ indicates a sleep attempt between the $k$th and $(k + 1)$st jumps), which is nondecreasing in~$\ell$ and~$0$ at $\ell = 0$. A first-excess comparison establishes the Abelian property (in particular, the operators $\mathsf{A}_i(\lambda) = \mathsf{A}_{\delta_i}(\lambda)$ commute), almost sure termination with exponential tails (since a bounded batch of instructions routes every particle along shortest paths to~$\partial$ with uniformly positive probability), and exact sampling $\pi_\lambda = \mathsf{A}_{\uvec_V}(\lambda)\delta_\varnothing$~\citep[Theorem~1]{LL24}.
+
+Consider the abstract commutative $\R$-algebra~$\mathcal{A}$ generated by indeterminates $(A_i)_{i \in V}$ subject to the rate-independent relations
+\begin{equation*}
+ A_i(A_i - B_i) = 0 \qquad (i \in V)\,, \qquad
+ B_i := P_{i\partial} \cdot 1 + \sum_{j \in V} P_{ij} A_j\,.
+\end{equation*}
+For every bounded degree $m \geq 1$, rewriting each non-squarefree monomial of degree at most~$m$ using $A_i^2 = A_i B_i$ expresses the non-squarefree monomials~$v$ in terms of the squarefree ones~$u$ via $(I - K)v = L u$, where~$K$ is the transition matrix of a finite Markov step moving one excess particle according to~$P$ and absorbing once the configuration becomes squarefree or exits to~$\partial$. By transience of~$P$, $K^k \to 0$ as $k \to \infty$, so $I - K$ is invertible and the $2^{|V|}$ squarefree monomials $\prod_{i \in S} A_i$ ($S \subseteq V$) span~$\mathcal{A}$.
+
+At sleep rates $\lambda \in (0, \infty)^V$, adding two active particles at~$i$ forces one compulsory jump out of~$i$, so $\mathsf{A}_i(\lambda)^2 = \mathsf{A}_i(\lambda)\mathsf{B}_i(\lambda)$ (where $\mathsf{B}_i(\lambda) = P_{i\partial}\id + \sum_{j \in V} P_{ij}\mathsf{A}_j(\lambda)$). Hence there is an algebra homomorphism sending $A_i \mapsto \mathsf{A}_i(\lambda)$, and evaluating on~$\delta_\varnothing$ defines a linear map $E_\lambda \colon \mathcal{A} \to \mathcal{M}(V)$. Conditioning on the first action at a vacant site~$i$ gives $\mathsf{A}_i(\lambda)\delta_T = s_i \delta_{T \cup \{i\}} + u_i \mathsf{B}_i(\lambda)\delta_T$; solving for sleeper insertion shows that the elements
+\begin{equation*}
+ R_i(\lambda) = A_i + \lambda_i^{-1}(A_i - B_i)\,, \qquad
+ R_S(\lambda) = \prod_{i \in S} R_i(\lambda) \qquad (S \subseteq V)
+\end{equation*}
+satisfy $E_\lambda(R_S(\lambda)) = \delta_S$. Because $\dim \mathcal{A} \leq 2^{|V|} = \dim \mathcal{M}(V)$ and $E_\lambda$ is surjective, $E_\lambda$ is a linear isomorphism for every $\lambda \in (0, \infty)^V$ (and also when some coordinates equal~$\infty$, taking $\lambda_i^{-1} = 0$ so $R_i(\infty) = A_i$).
+
+For $\lambda \leq \Lambda$, the definition of $R_i$ directly gives the rate-independent identity in~$\mathcal{A}$:
+\begin{equation*}
+ R_i(\Lambda) = \frac{\lambda_i}{\Lambda_i}\,R_i(\lambda) + \left(1 - \frac{\lambda_i}{\Lambda_i}\right) A_i\,.
+\end{equation*}
+Expanding $R_S(\Lambda) = \prod_{i \in S} R_i(\Lambda)$ and commuting every $A_i$ factor to act after the remaining $R_j(\lambda)$ factors shows that $E_\lambda(R_S(\Lambda))$ is precisely $K_{\lambda, \Lambda}\delta_S$. Since $E_\Lambda(R_S(\Lambda)) = \delta_S$, it follows that
+\begin{equation*}
+ K_{\lambda, \Lambda} = E_\lambda E_\Lambda^{-1}\,.
+\end{equation*}
+Composition $K_{\lambda, \Lambda} K_{\Lambda, \Theta} = E_\lambda E_\Lambda^{-1} E_\Lambda E_\Theta^{-1} = K_{\lambda, \Theta}$ is immediate. Because $\pi_\Lambda = E_\Lambda(\prod_{i \in V} A_i)$ and the algebra element $\prod_{i \in V} A_i$ is rate-independent, we obtain $K_{\lambda, \Lambda}\pi_\Lambda = E_\lambda(\prod_{i \in V} A_i) = \pi_\lambda$, proving~\eqref{eq:comp}. Similarly, for $h \in \N_0^V$, writing $A^h = \prod_{i \in V} A_i^{h_i}$ gives $K_{\lambda, \Lambda}\mathsf{A}_h(\Lambda)\delta_S = E_\lambda(A^h R_S(\Lambda)) = \mathsf{A}_h(\lambda) E_\lambda(R_S(\Lambda)) = \mathsf{A}_h(\lambda) K_{\lambda, \Lambda}\delta_S$, proving~\eqref{eq:inter}. Continuity of $E_\Lambda^{-1}$ extends both identities to $\Lambda_i = \infty$. Finally, executing $K_{\lambda, \Lambda}$ from $\zeta \sim \pi_\Lambda$ can only lose particles via exits to~$\partial$, so the coupled realization satisfies $N(\eta) \leq N(\zeta)$ pathwise, giving stochastic domination of total particle counts (without asserting a coordinatewise comparison).
+\end{proof}
 
 \begin{corollary}\label{co:diff}
-With $\pi=\pi_\lambda$ and $\sigma_i=\mathcal R_i^\lambda \Pi_i\pi$,
-\[
- \partial_i\pi=\Pi_i\pi-\sigma_i,\qquad
- \partial_i\pi f-\Cov_\pi(f,\eta_i)=m_i\pi f-\langle f,\sigma_i\rangle,
- \quad m_i=\pi\eta_i .
-\]
-For any real weights $v$ and $f_v(\eta)=\sum_i v_i\eta_i$,
-\begin{equation}\label{eq:cov}
- \Var_\pi f_v=\sum_i v_i\partial_i\pi f_v
-      +\sum_i v_i \langle f_v-\pi f_v,\sigma_i\rangle .
+Let $\pi = \pi_\lambda$, $\sigma_i = \mathcal{R}_i^\lambda \Pi_i \pi$, and $m_i = \pi \eta_i$. Then for every $i \in V$ and every $f \colon \{0, 1\}^V \to \R$,
+\begin{equation}\label{eq:diff}
+ \partial_i \pi = \Pi_i \pi - \sigma_i\,, \qquad
+ \partial_i(\pi f) - \Cov_\pi(f, \eta_i) = m_i \pi f - \langle f, \sigma_i \rangle\,.
 \end{equation}
+In particular, for every real weight vector $v \in \R^V$ and $f_v(\eta) = \sum_{i \in V} v_i \eta_i$,
+\begin{equation}\label{eq:cov}
+ \Var_\pi f_v = \sum_{i \in V} v_i \partial_i(\pi f_v) + \sum_{i \in V} v_i \big\langle f_v - \pi f_v, \, \sigma_i \big\rangle\,,
+\end{equation}
+and for total count $N(\eta) = \sum_{i \in V} \eta_i$ we have $0 \leq \partial_i(\pi N) \leq u_i < 1$.
 \end{corollary}
+
 \begin{proof}
-Take $\up$ differing from $\lambda$ only at $i$ by a factor $e^t$ with $t\downarrow0$. The kernel in \eqref{eq:comp} is $I+(1-e^{-t})(\mathcal R_i^\lambda-I)$. Differentiation gives the first identity. The rest follows by centering.
+Let $\Lambda(t)$ agree with~$\lambda$ off~$i$ and satisfy $\Lambda_i(t) = e^t \lambda_i$ ($t > 0$). Then $K_{\lambda, \Lambda(t)} = \id + (1 - e^{-t})(\mathcal{R}_i^\lambda - \id)$, so~\eqref{eq:comp} gives $\pi_\lambda = \pi_{\Lambda(t)} + (1 - e^{-t})(\mathcal{R}_i^\lambda - \id)\pi_{\Lambda(t)}$. Differentiating at $t = 0^+$ (justified by smoothness of $E_\lambda$) yields $\partial_i \pi = (\id - \mathcal{R}_i^\lambda)\pi = \Pi_i \pi - \sigma_i$ (as $\mathcal{R}_i^\lambda$ fixes configurations with $\eta_i = 0$). Centering gives $\partial_i(\pi f) = \langle f, \Pi_i \pi \rangle - \langle f, \sigma_i \rangle = \Cov_\pi(f, \eta_i) + m_i \pi f - \langle f, \sigma_i \rangle$, proving~\eqref{eq:diff}. Multiplying by~$v_i$, summing over $i \in V$, and noting $\langle 1, \sigma_i \rangle = m_i$ yields~\eqref{eq:cov}.
+
+For total count~$N$, $\partial_i(\pi N) = \langle N, \Pi_i \pi - \sigma_i \rangle$ equals the expected number of exits to~$\partial$ when activating a sleeper at~$i$ under~$\pi$ (counting~$0$ when~$i$ is vacant), so $\partial_i(\pi N) \geq 0$. To bound it above by~$u_i$, compare with adding an active particle at~$i$ to $\zeta \sim \pi$: conditional on immediate sleep of the reactivated particle (probability~$s_i$) there are~$0$ exits; conditional on an immediate jump (probability~$u_i$), couple with the compulsory jump of a pair at~$i$ in the stationary addition $\mathsf{A}_i\pi$, holding the remaining active particle at~$i$ until the released jump stabilizes. Since stationary addition of one particle at~$i$ has expected total exits equal to~$1$, we obtain $\partial_i(\pi N) \leq u_i$.
 \end{proof}
 
-The derivative agrees with the forced-jump identity of \texttt{signed-noise.tex}, since a reactivated sleeper can go directly back to sleep. For total count $N$, $\partial_i\pi N$ is the mean number of exits under reactivation, including zero on vacancy, and lies in $[0,1]$. For the last bound compare with a stationary addition at $i$. Conditional on immediate failure of the reactivated sleep test, use the compulsory jump of the pair, hold the remaining particle, and stabilize the released jump. Reactivation on immediate success has zero exits. This bounds its mean by $(1-s_i)$ times the mean exits in the addition, where $s_i=\lambda_i/(1+\lambda_i)$. The addition has mean exits one by stationarity.
+\section{A variance integral along scaled sleep rates}\label{sec:int}
 
-\section{An integral for the variance}
+For $t \geq 0$, set $\lambda(t) = e^t \lambda$, $\pi_t = \pi_{\lambda(t)}$, $F_t = K_{\lambda, \lambda(t)}^* f$ (so $F_t(\zeta) = \langle f, K_{\lambda, \lambda(t)}\delta_\zeta \rangle$), and $\mathcal{R}_i(t) = \mathcal{R}_i^{\lambda(t)}$. Given $\zeta \sim \pi_t$, let $\zeta^{i, t}$ denote the random stable configuration produced by applying $\mathcal{R}_i(t)$ to~$\zeta$.
 
-For $t\ge0$ set $\lambda(t)=e^t\lambda$ and
-\[
- \pi_t=\pi_{\lambda(t)},\quad
- F_t=K_{\lambda,\lambda(t)}^* f,\qquad
- \mathcal R_i(t)=\mathcal R_i^{\lambda(t)}.
-\]
-Given $\zeta\sim\pi_t$, let $\zeta^{i,t}$ be obtained from $\zeta$ by $\mathcal R_i(t)$. The test $F_t$ includes averaging over all activations and all subsequent instructions from the intermediate state down to the target rates.
 \begin{proposition}\label{pr:var}
-For every real $f$,
+For every real function $f \colon \{0, 1\}^V \to \R$,
 \begin{align}
  -\frac{d}{dt}\Var_{\pi_t} F_t
-  &=\sum_i \E\big[(F_t(\zeta^{i,t})-F_t(\zeta))^2\big],\label{eq:dir}\\
+ &= \sum_{i \in V} \E\Big[\big(F_t(\zeta^{i, t}) - F_t(\zeta)\big)^2\Big]\,, \label{eq:dir}\\
  \Var_{\pi_\lambda} f
-  &=\int_0^\infty\sum_i \E\big[(F_t(\zeta^{i,t})-F_t(\zeta))^2\big]\,dt.\label{eq:int}
+ &= \int_0^\infty \sum_{i \in V} \E\Big[\big(F_t(\zeta^{i, t}) - F_t(\zeta)\big)^2\Big]\,dt\,. \label{eq:int}
 \end{align}
 \end{proposition}
+
 \begin{proof}
-Let $L_t=\sum_i(\mathcal R_i(t)-I)$. By \eqref{eq:comp} and the first-order probabilities of single activations,
-\[
- \dot\pi_t=-L_t\pi_t,\quad
- \dot F_t=L_t^* F_t,\quad \pi_t F_t=\pi_0 f.
-\]
-Differentiability follows also from the change of basis. Differentiate $\pi_t F_t^2$ and subtract twice the cross term in the resulting negative derivative. Each summand is the expectation of the indicated square. As $t\to\infty$ the law $\pi_t$ converges to full occupation since the first tests in the saturated experiment all succeed with probability tending to one. The functions $F_t$ are uniformly bounded for this fixed graph. Integration gives \eqref{eq:int}.
+Set $L_t = \sum_{i \in V}(\mathcal{R}_i(t) - \id)$. By~\eqref{eq:comp} and first-order expansion of $K_{\lambda(t), \lambda(t + h)} = \id + h L_t + O(h^2)$ as $h \downarrow 0$ (with smoothness from $K_{\lambda, \Lambda} = E_\lambda E_\Lambda^{-1}$),
+\begin{equation*}
+ \frac{d}{dt}\pi_t = -L_t \pi_t\,, \qquad
+ \frac{d}{dt} F_t = L_t^* F_t\,, \qquad
+ \pi_t F_t = \pi_\lambda f\,.
+\end{equation*}
+Differentiating $\Var_{\pi_t} F_t = \pi_t(F_t^2) - (\pi_\lambda f)^2$ gives
+\begin{equation*}
+ -\frac{d}{dt}\Var_{\pi_t} F_t
+ = \langle F_t^2, L_t \pi_t \rangle - 2\langle F_t, (L_t^* F_t)\pi_t \rangle
+ = \sum_{i \in V} \E\big[F_t(\zeta^{i, t})^2 - F_t(\zeta)^2 - 2 F_t(\zeta)\big(F_t(\zeta^{i, t}) - F_t(\zeta)\big)\big]\,,
+\end{equation*}
+which simplifies to~\eqref{eq:dir}. As $t \to \infty$, $s_i(t) = e^t \lambda_i / (1 + e^t \lambda_i) \to 1$ at every $i \in V$, so the first sleep attempts in the exact-sampling experiment all succeed with probability tending to~$1$, forcing $\pi_t \to \delta_V$. Since $\|F_t\|_\infty \leq \|f\|_\infty$, $\Var_{\pi_t} F_t \to 0$ as $t \to \infty$; integrating~\eqref{eq:dir} over $[0, \infty)$ establishes~\eqref{eq:int}.
 \end{proof}
 
-For the predictable part of the changes we have the following more explicit formula. Write $D_i(t)=F_t-\mathcal R_i(t)^* F_t$. Let $f=f_v$ for a nonnegative walk potential $v$ with $(I-P)v=w\ge0$, including $v=\uvec$ for total count. Given $\zeta$ occupied at $i$, hold that sleeper as a sink, apply the activations with probability $1-e^{-t}$ elsewhere, and stabilize off $i$ at rates $\lambda$. Let $E$ be the event of no arrival at $i$ and, on $E$, let $\eta$ be the terminal configuration with that sleeper still present. Define $d_i^\lambda(\eta)$ to be the expected total reward giving $w_j$ for each departure from $j$ during reactivation at $i$ at the target rates.
+We next analyze the predictable reactivation drift $D_i(t) = F_t - \mathcal{R}_i(t)^* F_t$. Let $f = f_v$ for a nonnegative walk potential $v = (I - P)^{-1} w$ with $w = (I - P)v \geq 0$ (including $v = \uvec_V$ for total count~$N$). Given a configuration~$\zeta$ with $\zeta_i = 1$, hold the sleeper at~$i$ as a sink, activate each sleeper at $j \ne i$ independently with probability $1 - e^{-t}$, and stabilize on $V \setminus \{i\}$ at target rates~$\lambda$. Let~$E$ be the event that no particle arrives at~$i$ during this stabilization, and on~$E$ let~$\eta$ be the resulting configuration (still occupied at~$i$). Define $d_i^\lambda(\eta) \geq 0$ to be the expected total reward (earning $w_j$ per departure from $j \in V$) accumulated when reactivating the sleeper at~$i$ from~$\eta$ at rates~$\lambda$.
+
 \begin{lemma}\label{le:predict}
-For such $f$,
-\[
- D_i(t)(\zeta)=e^{-t}\E_\zeta[\ind_E d_i^\lambda(\eta)]\ge0
-\]
-when $\zeta_i=1$, and $D_i(t)=0$ at a vacancy. For $0\le a\le t$ and every $q\ge1$,
+For $f = f_v$ with $w = (I - P)v \geq 0$, we have $D_i(t)(\zeta) = 0$ when $\zeta_i = 0$ and
+\begin{equation*}
+ D_i(t)(\zeta) = e^{-t}\,\E_\zeta\big[\ind_E\, d_i^\lambda(\eta)\big] \geq 0 \qquad (\zeta_i = 1)\,.
+\end{equation*}
+Moreover, for all $0 \leq a \leq t$ and every $q \geq 1$,
 \begin{equation}\label{eq:moment}
- e^{(q-1)t}\,\pi_t D_i(t)^q\le e^{(q-1)a}\,\pi_a D_i(a)^q.
+ e^{(q - 1)t}\,\pi_t\big(D_i(t)^q\big) \leq e^{(q - 1)a}\,\pi_a\big(D_i(a)^q\big)\,.
 \end{equation}
-In particular $\pi_t D_i(t)$ decreases from $\partial_i\pi_\lambda f$.
+In particular, $t \mapsto \pi_t D_i(t)$ is nonincreasing on $[0, \infty)$ with initial value $\pi_0 D_i(0) = \partial_i(\pi_\lambda f)$.
 \end{lemma}
+
 \begin{proof}
-In $K_{\lambda(a),\lambda(t)}\mathcal R_i(t)$ applied to an occupied $i$, reactivation replaces $R_i(\lambda(t))$ by $A_i$ in the product for the initial state. This is unchanged on evaluating at $\lambda(a)$. Thus this composition is exactly the intermediate activation experiment with the site $i$ required to activate. In the usual experiment the difference in the means only comes from the probability $e^{a-t}$ of no activation at $i$. Compare the two alternatives by first stabilizing off $i$ holding any arrivals there. If any arrive, either choice gives exactly the same continuation in law. Otherwise one has the intermediate sleeper or its reactivation. For $E_a$ the no-arrival event in this intermediate step and $\eta_a$ the outcome keeping $i$ asleep,
-\[
- D_i(t)(\zeta)=e^{a-t}\E_\zeta[\ind_{E_a}D_i(a)(\eta_a)] .
-\]
-Here $F_t=K_{\lambda(a),\lambda(t)}^* F_a$ by composition. At $a=0$ the loss of expected potential is exactly the stated reward by conservation and the fresh jump destinations. Raising the formula to the power $q$ by Jensen and using that the terminal sublaw on $E_a$ with the sleeper retained, including probability $e^{a-t}$, is dominated entrywise by $\pi_a$ gives \eqref{eq:moment}. The value for $q=1$ at zero follows from Corollary~\ref{co:diff}.
+Suppose $\zeta_i = 1$. In $K_{\lambda(a), \lambda(t)}\mathcal{R}_i(t)\delta_\zeta$, reactivating the sleeper at~$i$ replaces $R_i(\lambda(t))$ by $A_i$ in the algebra element representing~$\zeta$, which remains $A_i$ under $E_{\lambda(a)} E_{\lambda(t)}^{-1}$; hence $K_{\lambda(a), \lambda(t)}\mathcal{R}_i(t)\delta_\zeta$ is precisely the intermediate thinning experiment from $\lambda(t)$ down to $\lambda(a)$ with site~$i$ forced to activate. Comparing $K_{\lambda(a), \lambda(t)}\delta_\zeta$ with forced activation at~$i$, the two experiments coincide except on the event (of probability $e^{a - t}$) that site~$i$ is not activated in $K_{\lambda(a), \lambda(t)}$. Couple both on common thinning coins off~$i$ and common instruction stacks by first stabilizing on $V \setminus \{i\}$ while holding every arrival at~$i$: if a particle arrives at~$i$ (complement of the no-arrival event~$E_a$), site~$i$ is woken regardless, yielding identical continuations in law; on~$E_a$, one branch keeps the sleeper at~$i$ in state~$\eta_a$ while the other applies $\mathcal{R}_i(a)$ to~$\eta_a$. Since $F_t = K_{\lambda(a), \lambda(t)}^* F_a$ by~\eqref{eq:comp}, we obtain
+\begin{equation*}
+ D_i(t)(\zeta) = e^{a - t}\,\E_\zeta\big[\ind_{E_a}\, D_i(a)(\eta_a)\big]\,.
+\end{equation*}
+At $a = 0$, $F_0 = f_v$; along every jump from~$j$, the expected potential loss $v_j - (P v)_j$ equals $w_j \geq 0$, so conservation of potential gives $D_i(0)(\eta) = d_i^\lambda(\eta)$, proving the first formula. For general $q \geq 1$, Jensen's inequality gives
+\begin{equation*}
+ D_i(t)(\zeta)^q \leq e^{q(a - t)}\,\E_\zeta\big[\ind_{E_a}\, D_i(a)(\eta_a)^q\big]\,.
+\end{equation*}
+Under $\zeta \sim \pi_t$, the sub-probability measure of $\eta_a$ on the event that site~$i$ is not activated (probability $e^{a - t}$) and $E_a$ occurs is dominated entrywise by $K_{\lambda(a), \lambda(t)}\pi_t = \pi_a$. Averaging over $\zeta \sim \pi_t$ therefore yields $\pi_t(D_i(t)^q) \leq e^{(q - 1)(a - t)}\pi_a(D_i(a)^q)$, proving~\eqref{eq:moment}. At $q = 1$ and $t = 0$, Corollary~\ref{co:diff} gives $\pi_0 D_i(0) = \langle f, \Pi_i \pi - \sigma_i \rangle = \partial_i(\pi_\lambda f)$.
 \end{proof}
 
-For a general real test there is also the inequality
+We also record a lower bound on the variance drop for an arbitrary real function $f \colon \{0, 1\}^V \to \R$:
 \begin{equation}\label{eq:coins}
- (e^t-1)\sum_i \pi_t D_i(t)^2
- \le \Var_{\pi_\lambda}f-\Var_{\pi_t}F_t .
+ (e^t - 1)\sum_{i \in V} \pi_t\big(D_i(t)^2\big) \leq \Var_{\pi_\lambda} f - \Var_{\pi_t} F_t\,.
 \end{equation}
-In fact conditional on the starting state the activation decisions in $K_{\lambda,\lambda(t)}$ are independent. For any occupied $i$ the difference of the two means given no activation or activation there is $e^t D_i(t)$ by the forced-activation calculation. The squared norms of the projections onto the centered decisions sum to at most the conditional variance. Use $e^{-t}(1-e^{-t})$ for the variance of each decision, and average.
+Indeed, write $\Var_{\pi_\lambda} f - \Var_{\pi_t} F_t = \E[\Var(f(\eta) \mid \zeta)]$, where $\zeta \sim \pi_t$ and $\eta$ is generated from~$\zeta$ by $K_{\lambda, \lambda(t)}$. Conditional on~$\zeta$, the activation coins $(\xi_i)_{i \in \zeta}$ (each $\mathrm{Bernoulli}(1 - e^{-t})$) are independent. By the forced-activation calculation in Lemma~\ref{le:predict}, for each occupied $i \in \zeta$ the difference between $\E[f(\eta) \mid \zeta, \xi_i = 0]$ and $\E[f(\eta) \mid \zeta, \xi_i = 1]$ equals $e^t D_i(t)(\zeta)$. By orthogonality of the projections onto the centered independent indicators $\xi_i - (1 - e^{-t})$ (each of variance $e^{-t}(1 - e^{-t})$), we have
+\begin{equation*}
+ \Var\big(f(\eta) \mid \zeta\big)
+ \geq \sum_{i \in \zeta} e^{-t}(1 - e^{-t})\big(e^t D_i(t)(\zeta)\big)^2
+ = (e^t - 1)\sum_{i \in V} D_i(t)(\zeta)^2\,,
+\end{equation*}
+and averaging over $\zeta \sim \pi_t$ yields~\eqref{eq:coins}.
 
-\section{A conditional return statistic}
-Let $U=V\setminus\{i\}$ and use the trace construction of \texttt{insertion.tex}. From a saturated input keep one active at $i$ and treat $i$ as transparent for any excess there until all of $U$ is stable. At that time the law on $U$ is its trace stationary law $\nu$. Now test the held particle for sleep. On failure let it jump. Keep the first returning particle if any, and route further arrivals at $i$ through it, until $U$ is stable. Let $C$ be the kernel for this jump stage without return, $D$ that with a return. Continue in the latter case with another sleep test of the held particle. Write $R$ for the number of jump stages with a return in this experiment, and $\eta$ for the final bits. The statistic is defined using this particular order separately for each $i$.
+\section{A conditional return statistic on the trace network}\label{sec:return}
+
+Fix a vertex $i \in V$ and let $U = V \setminus \{i\}$. Trace the killed random walk~$P$ onto~$U$ by recording its first visit to~$U$ (or absorption at~$\partial$) after at least one step, yielding the transient substochastic matrix $\widetilde{P}_{jk} = P_{jk} + P_{ji} P_{ik}$ on~$U$ (with self-loops $j \to i \to j$ allowed). Keep the sleep rates $(\lambda_j)_{j \in U}$ and let~$\nu$ be the stationary distribution of the wired Markov chain on this trace network.
+
+Sample $\pi = \pi_\lambda$ on~$V$ from one initially active particle at every site of~$V$ in the following ordered procedure: first hold one active particle at~$i$ and set the sleep rate at~$i$ temporarily to~$0$ for every other arrival at~$i$ (routing each excess arrival immediately out along the jump distribution~$b$ from~$i$) until~$U$ is completely stable; at this moment the configuration on~$U$ has law~$\nu$. Next execute a lone-particle sleep test on the held particle at~$i$: with probability~$s_i$ it sleeps and stabilization terminates; with probability $u_i = 1 - s_i$ it jumps out along~$b$, after which we stabilize~$U$ while holding the first particle that returns to~$i$ (if one returns) and routing every subsequent arrival at~$i$ immediately out along~$b$ until~$U$ is stable. Let $C$ and $\widetilde{D}$ be the unnormalized kernels on $\mathcal{M}(U)$ recording the resulting configuration on~$U$ on the no-return event (where stabilization terminates with~$i$ empty) and on the return event (where one active particle is again pending at~$i$, restarting the lone-particle sleep test). Let $R^{(i)} \in \N_0$ be the total number of return steps executed before termination, and let $\eta \sim \pi$ be the final stable configuration.
+
 \begin{proposition}\label{pr:stat}
-With $s=s_i$, $u=1-s$, we have
-\[
- \sigma_i(\zeta)=s\,\E[(1+R)\ind_{\{\eta=\zeta\}}],\qquad
- \Cov_{\pi_\lambda}(f,\eta_i)-\partial_i\pi_\lambda f
-       =s\Cov(f(\eta),R).
-\]
+For every $i \in V$ and every real function $f \colon \{0, 1\}^V \to \R$,
+\begin{equation}\label{eq:stat}
+ \sigma_i(\zeta) = s_i\,\E\Big[\big(1 + R^{(i)}\big)\ind_{\{\eta = \zeta\}}\Big] \quad (\zeta \in \{0, 1\}^V)\,, \qquad
+ \Cov_{\pi_\lambda}(f, \eta_i) - \partial_i(\pi_\lambda f) = s_i\,\Cov\big(f(\eta), \, R^{(i)}\big)\,.
+\end{equation}
+In particular, for total particle count~$N$ (and likewise for the particle count $N_B = \sum_{i \in B} \eta_i$ of every subset $B \subseteq V$, summing over $i \in B$),
+\begin{equation*}
+ \Var_{\pi_\lambda} N = \sum_{i \in V} \partial_i(\pi_\lambda N) + \sum_{i \in V} s_i\,\Cov\big(N(\eta), \, R^{(i)}\big)\,.
+\end{equation*}
 \end{proposition}
+
 \begin{proof}
-For an arbitrary starting column $\beta$ on $U$ and one particle to be tested at $i$, the kernel $H$ giving the final configuration has its occupied and vacant slices
-\[
- (H\beta)^1=s(I-uD)^{-1}\beta,\qquad
- (H\beta)^0=uC(I-uD)^{-1}\beta .
-\]
-The probability column $\pi=H\nu$ has occupied slice $s(I-uD)^{-1}\nu$, and $\sigma_i=H\pi_i^1$. Expand the two resolvents in this product. The coefficient of $(uD)^k$ has the extra factor $s(k+1)$ compared to the expansion of $\pi$, which proves the formula. The series converge since $u<1$ and $D$ is substochastic. The covariance identity is Corollary~\ref{co:diff}.
+For every starting column $\beta \in \mathcal{M}(U)$ with one pending active particle to be tested at~$i$, summing over the number $k \geq 0$ of return steps before termination shows that the linear operator $H \colon \mathcal{M}(U) \to \mathcal{M}(V)$ outputting the final configuration has occupied and vacant slices at~$i$ given by
+\begin{equation*}
+ (H \beta)_i^1 = s_i (I - u_i \widetilde{D})^{-1}\beta = s_i \sum_{k = 0}^\infty u_i^k \widetilde{D}^k \beta\,, \qquad
+ (H \beta)_i^0 = u_i C (I - u_i \widetilde{D})^{-1}\beta = u_i C \sum_{k = 0}^\infty u_i^k \widetilde{D}^k \beta\,,
+\end{equation*}
+where both Neumann series converge because $\widetilde{D}$ is substochastic and $u_i \in (0, 1)$. Starting from~$\nu$ on~$U$ gives $\pi = H \nu$, so $\pi_i^1 = s_i (I - u_i \widetilde{D})^{-1}\nu$. On the other hand, $\sigma_i = \mathcal{R}_i^\lambda \Pi_i \pi$ starts from the occupied slice $\pi_i^1$ on~$U$ with one reactivated particle to be tested at~$i$, so $\sigma_i = H \pi_i^1$: its two slices are
+\begin{align*}
+ (\sigma_i)_i^1 &= s_i^2 (I - u_i \widetilde{D})^{-2}\nu = s_i \sum_{k = 0}^\infty (k + 1)\, s_i u_i^k \widetilde{D}^k \nu\,, \\
+ (\sigma_i)_i^0 &= s_i u_i C (I - u_i \widetilde{D})^{-2}\nu = s_i \sum_{k = 0}^\infty (k + 1)\, u_i C u_i^k \widetilde{D}^k \nu\,.
+\end{align*}
+Because the $k$th term of $\pi = H\nu$ is precisely the sub-distribution of~$\eta$ on the event $\{R^{(i)} = k\}$, multiplying the $k$th term by $s_i(k + 1)$ yields $\sigma_i(\zeta) = s_i\,\E[(1 + R^{(i)})\ind_{\{\eta = \zeta\}}]$. In particular, $\E[1 + R^{(i)}] = s_i^{-1}\langle 1, \sigma_i \rangle = m_i / s_i$, so
+\begin{equation*}
+ s_i\,\Cov\big(f(\eta), \, R^{(i)}\big)
+ = \langle f, \sigma_i \rangle - m_i \pi f
+ = \Cov_{\pi_\lambda}(f, \eta_i) - \partial_i(\pi_\lambda f)
+\end{equation*}
+by Corollary~\ref{co:diff}, proving~\eqref{eq:stat}. Setting $f = N$ (or $f = N_B$) and summing over $i \in V$ (or $i \in B$) yields the variance identity.
 \end{proof}
 
-In particular,
-\[
- \Var_{\pi_\lambda} N=\sum_i \partial_i\pi_\lambda N+
-                    \sum_i s_i\Cov(N(\eta),R^{(i)}).
-\]
-The first sum is bounded by $|V|$. The corresponding count formula for a subregion $B$ uses only $i\in B$ and $f=N_B$ in the covariance identity. Neither the signs nor the required cancellation of these covariances are established in this note. Also, \eqref{eq:moment} and \eqref{eq:coins} concern squares of conditional means, whereas \eqref{eq:int} includes the conditional variances of the actual reactivations. A subvolume estimate would require more information.
-\end{document}
+By Corollary~\ref{co:diff}, the derivative sum $\sum_{i \in V} \partial_i(\pi_\lambda N)$ is bounded by $|V|$ (and $\sum_{i \in B} \partial_i(\pi_\lambda N_B)$ is nonnegative when $B = V$), whereas neither the signs nor possible cancellations of $\Cov(N(\eta), R^{(i)})$ are determined by these finite-network identities alone; similarly, \eqref{eq:moment} and~\eqref{eq:coins} control squared conditional means $D_i(t)^2$, whereas~\eqref{eq:int} also includes the conditional variances of individual reactivations.
 
+\begin{thebibliography}{9}
+\bibitem[Levine and Liang(2024)]{LL24}
+L.~Levine and F.~Liang,
+\emph{Exact sampling and fast mixing of activated random walk},
+Electron.\ J.\ Probab.\ 29 (2024), Paper No.~1, 1--20,
+\href{https://arxiv.org/abs/2110.14008}{arXiv:2110.14008}.
+
+\bibitem[Levine and Silvestri(2024)]{LS}
+L.~Levine and V.~Silvestri,
+\emph{Universality conjectures for activated random walk},
+Probab.\ Surv.\ 21 (2024), 1--27,
+\href{https://arxiv.org/abs/2306.01698}{arXiv:2306.01698}.
+\end{thebibliography}
+
+\end{document}

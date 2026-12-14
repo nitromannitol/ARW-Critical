@@ -1,157 +1,194 @@
-\documentclass[11pt]{article}
+\documentclass[11pt]{amsart}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amsthm,amssymb,mathtools}
-\usepackage[hidelinks]{hyperref}
-\newtheorem{theorem}{Theorem}
-\newtheorem{lemma}[theorem]{Lemma}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[square]{natbib}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[citecolor=PineGreen,colorlinks=true,linkcolor=RoyalBlue,urlcolor=BrickRed]{hyperref}
+\usepackage{nicefrac}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\newcommand{\nf}{\nicefrac}
+
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\N}{\mathbb N}
-\newcommand{\E}{\mathbb E}
-\renewcommand{\P}{\mathbb P}
-\newcommand{\ind}{\mathbf1}
-\newcommand{\G}{\mathcal G}
-\newcommand{\T}{\mathcal T}
-\title{A reverse stack test for the wired stationary law\\of activated random walk}
-\author{Research note on the wired-chain conjectures}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\uvec}{\mathbf{1}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\Tr}{\mathcal{T}}
+\newcommand{\eps}{\varepsilon}
+
+\title[Stationary two-sided stacks for activated random walk]{A two-sided stack characterization of the stationary distribution of the wired Markov chain}
 \date{}
+
 \begin{document}
-\maketitle
+
 \begin{abstract}
-The wired stationary law on a finite graph can be obtained by conditioning independent marked stacks on the absence of a nonzero reverse flow. The probability of passing the test is the determinant of the killed walk operator, independently of the sleep rates. On the resulting environment the addition maps extend to a measure-preserving action of an integer lattice. In one dimension a cut has a scalar test using two independent stationary boundary currents. The results here are finite-volume identities.
+We show that on every finite transient network with positive finite site sleep rates, the stationary distribution of the driven-dissipative wired Markov chain of activated random walk arises by conditioning independent two-sided stacks of sleep bits and jump directions on the absence of a nonzero reverse self-sustaining flow. The probability of this conditioning event equals $\det(I - P)$, independently of the sleep rates. On the conditioned environment, single-particle additions and stabilizations lift to an invertible measure-preserving action of $\Z^V$, yielding exact distributional identities between forward and backward boundary currents. In one dimension, gluing two adjacent intervals reduces to a scalar condition comparing two independent stationary boundary currents, illustrated by an explicit two-site calculation.
 \end{abstract}
 
-\section{The test}
-Let $V$ be a nonempty finite set, $P$ a substochastic transition matrix on $V$ with spectral radius strictly less than one. A jump from $i$ goes to $j\in V$ with probability $P_{ij}$ and otherwise dies at a sink. We allow labels on sink jumps. Take finite positive sleep rates $\lambda_i$, with
-\[
- s_i=\frac{\lambda_i}{1+\lambda_i}.
-\]
-Sample the following independent variables at all sites $i$:
+\maketitle
+
+\section{Introduction}
+
+Let $V$ be a nonempty finite vertex set equipped with a nonnegative substochastic transition matrix $P = (P_{ij})_{i, j \in V}$ having spectral radius strictly less than~$1$, and an absorbing sink~$\partial$ with exit probability $P_{i\partial} = 1 - \sum_{j \in V} P_{ij}$ from each $i \in V$ (allowing distinct directed sink edges from~$i$ to carry labels). Assign to every site $i \in V$ a finite positive sleep rate $\lambda_i \in (0, \infty)$, and set
+\begin{equation*}
+ s_i = \frac{\lambda_i}{1 + \lambda_i} \in (0, 1)\,.
+\end{equation*}
+In \textbf{activated random walk} on $(V, P)$, an active particle at~$i$ jumps at rate~$1$ according to~$P$ and attempts to sleep at rate~$\lambda_i$; a sleep attempt succeeds only when the particle is alone at~$i$, every arrival wakes a sleeper, and jumps to~$\partial$ remove the particle. Coding a sleeper by~$1$ and a vacancy by~$0$, let $\pi_V$ denote the unique stationary distribution on $\{0, 1\}^V$ of the \textbf{wired Markov chain}, obtained by stabilizing one initially active particle at every site of~$V$ from the empty state~\citep[Theorem~1]{LL24}; see also~\citet*[Section~4]{LS}.
+
+Sample independent random variables at all sites $i \in V$ under a product probability measure~$\P$:
 \begin{itemize}
- \item bits $b_i(k)$ with law Bernoulli$(s_i)$ for $k\in\Z$,
- \item directions $e_i(j)$ with the jump law at $i$ for $j\in\Z$.
+\item two-sided sleep bits $b_i(k) \sim \mathrm{Bernoulli}(s_i)$ for $k \in \Z$, and
+\item two-sided jump directions $e_i(j)$ for $j \in \Z$, distributed according to the outgoing jump law from~$i$ (retaining sink edge labels).
 \end{itemize}
-For $l\ge0$ put $d_i^-(l)=l+b_i(-l)-b_i(0)$. This is a nondecreasing function with value zero at zero. For a vector $a\in\Z_{\ge0}^{V}$ send $d_i^-(a_i)$ particles out of each $i$ using the directions
-\[
- e_i(0), e_i(-1),\ldots,e_i(1-d_i^-(a_i)).
-\]
-Write $C^-(a)$ for the vector of numbers received in $V$, ignoring sink jumps. Define the event
+Write $\omega = ((b_i(k), e_i(k))_{k \in \Z})_{i \in V}$ for the full two-sided environment. For every integer $\ell \geq 0$, set
+\begin{equation*}
+ d_i^-(\ell) = \ell + b_i(-\ell) - b_i(0)\,,
+\end{equation*}
+which is nondecreasing in~$\ell$ with $d_i^-(0) = 0$. For $a \in \N_0^V$ (where $\N_0 = \{0, 1, 2, \ldots\}$ and inequalities between vectors are coordinatewise), send $d_i^-(a_i)$ particles out of each $i \in V$ along the reverse direction list $e_i(0), e_i(-1), \ldots, e_i(1 - d_i^-(a_i))$, and let $C^-(a) \in \N_0^V$ record the number of internal deliveries received at each site of~$V$ (ignoring jumps to~$\partial$). Define the past event
 \begin{equation}\label{eq:good}
- \G_V=\{\text{there is no nonzero }a\in\Z_{\ge0}^V
-                      \text{ with }C^-(a)\ge a\}.
+ \G_V = \big\{\text{there is no nonzero } a \in \N_0^V \text{ with } C^-(a) \geq a\big\}\,.
 \end{equation}
-Inequalities on vectors are coordinatewise. If the bits are viewed as vacancies, the reverse output rule is the arrival rule of activated random walk with sleep rates $1/\lambda_i$. The test asks for the absence of a self-sustaining flow, with no sources.
+Viewing $1 - b_i(k)$ as occupancy, the reverse output rule $d_i^-(\ell)$ matches the arrival departure rule of activated random walk with reciprocal sleep rates $\lambda_i^{-1}$, so~$\G_V$ asks for the absence of a self-sustaining reverse flow with no external sources. By~\eqref{eq:good} and extending a vector~$a$ by~$0$ outside a nonempty subset $U \subseteq V$, the event~$\G_V$ is hereditary: $\omega \in \G_V$ implies $\omega|_U \in \G_U$ when jumps exiting~$U$ are routed to~$\partial$.
 
 \begin{theorem}\label{th:main}
-For the above product law,
-\[
- \P(\G_V)=\det(I-P),\qquad
- \mathcal L\big((b_i(0))_{i\in V}\mid\G_V\big)=\pi_V ,
-\]
-where $\pi_V$ is the law of stabilizing one active particle at every site with the indicated sink and rates, coding a sleeper by one. The conditional law of the entire environment is invariant under invertible commuting lifts of each single-particle addition and stabilization.
+For every finite transient network $(V, P, (\lambda_i)_{i \in V})$ as above, under the two-sided product measure~$\P$,
+\begin{equation*}
+ \P(\G_V) = \det(I - P) \qquad \text{and} \qquad
+ \mathcal{L}\big((b_i(0))_{i \in V} \mid \G_V\big) = \pi_V\,.
+\end{equation*}
+Moreover, the conditional law $\P(\,\cdot \mid \G_V)$ of the full two-sided environment is preserved by an invertible commuting $\Z^V$-action $(U_t)_{t \in \Z^V}$ lifting single-particle addition and stabilization for $t \in \N_0^V$.
 \end{theorem}
-Thus for a nearest-neighbor interval of length $n$ with both ends wired,
-\begin{equation}\label{eq:interval}
- \P(\G_{[1,n]})=(n+1)2^{-n}.
-\end{equation}
-In particular the selected time-zero bits can have a systematic bias even though the probability of selection is independent of the sleep rates. By \eqref{eq:good} the test on $V$ implies the test on any subset with new sink edges, by extending $a$ by zero.
 
-\section{Signed input coordinates}
-Define the signed count of jumps from $i$ to $j$ among $m$ directions by
-\[
- Q_{ij}(m)=
+Specializing to the nearest-neighbor simple symmetric interval $[1, n] \cap \Z$ with both ends wired to~$\partial$, expanding the tridiagonal determinant $D_n = \det(I - P_{[1, n]})$ gives $D_n = D_{n - 1} - \frac{1}{4} D_{n - 2}$ with $D_0 = D_1 = 1$, yielding
+\begin{equation}\label{eq:interval}
+ \P(\G_{[1, n]}) = (n + 1) 2^{-n}\,.
+\end{equation}
+Thus the conditioned time-zero bits can carry a systematic bias even though $\P(\G_V)$ is independent of the sleep rates.
+
+In Section~\ref{sec:signed}, we introduce signed input coordinates and prove existence of coordinatewise least supersolutions (Lemma~\ref{le:least}). Section~\ref{sec:count} computes $\P(\G_V)$ by lattice-point counting and constructs the measure-preserving action $(U_t)_{t \in \Z^V}$. Section~\ref{sec:currents} identifies the time-zero law with~$\pi_V$, completing Theorem~\ref{th:main}, and derives the exact distributional equivalence between forward and backward boundary currents. Section~\ref{sec:cut} proves Proposition~\ref{pr:cut} characterizing the gluing of two adjacent intervals in one dimension via a scalar comparison of independent boundary currents, and works out the two-site example explicitly.
+
+\section{Signed input coordinates and least supersolutions}\label{sec:signed}
+
+For $i, j \in V$ and $m \in \Z$, define the signed count of jumps from~$i$ to~$j$ among~$m$ consecutive directions by
+\begin{equation*}
+ Q_{ij}(m) =
  \begin{cases}
- \sum_{l=1}^m\ind_{\{e_i(l)=j\}},&m\ge0,\\
- -\sum_{l=m+1}^0\ind_{\{e_i(l)=j\}},&m<0 .
+  \sum_{\ell = 1}^m \ind_{\{e_i(\ell) = j\}}, & m \geq 0, \\
+  -\sum_{\ell = m + 1}^0 \ind_{\{e_i(\ell) = j\}}, & m < 0\,.
  \end{cases}
-\]
-For $z\in\Z^V$ put
-\[
- d_i(z_i)=z_i+b_i(0)-b_i(z_i),\qquad
- C_j(z)=\sum_{i\in V} Q_{ij}(d_i(z_i)),\qquad
- H(z)=z-C(z).
-\]
-Here $C$ is nondecreasing and $C(-a)=-C^-(a)$. Define $\T_z$ by shifting each bit sequence so that $b_i(z_i)$ is at zero and each direction sequence so that $e_i(d_i(z_i))$ is at zero. These maps form an action of $\Z^V$ because the changes of bits telescope. Each preserves the product law, since conditional on all the bits the direction shifts are deterministic. Subscripts denoting the environment $\omega$ give the identity
+\end{equation*}
+For $z \in \Z^V$, set
+\begin{equation*}
+ d_i(z_i) = z_i + b_i(0) - b_i(z_i)\,, \qquad
+ C_j(z) = \sum_{i \in V} Q_{ij}\big(d_i(z_i)\big)\,, \qquad
+ H(z) = z - C(z)\,.
+\end{equation*}
+Then~$C$ is coordinatewise nondecreasing and satisfies $C(-a) = -C^-(a)$ for all $a \in \N_0^V$. For each $z \in \Z^V$, define the shift map $\Tr_z$ on environments by shifting each bit stack so that $b_i(z_i)$ moves to index~$0$ and shifting each direction stack so that $e_i(d_i(z_i))$ moves to index~$0$. Because the bit increments $b_i(0) - b_i(z_i)$ telescope, $(\Tr_z)_{z \in \Z^V}$ is a $\Z^V$-action preserving~$\P$ (conditional on all bits, the direction shifts are deterministic). Writing subscripts for the underlying environment~$\omega$, we have the cocycle identity
 \begin{equation}\label{eq:cocycle}
- H_{\T_z\omega}(y)=H_\omega(z+y)-H_\omega(z).
+ H_{\Tr_z\omega}(y) = H_\omega(z + y) - H_\omega(z) \qquad (y, z \in \Z^V)\,.
 \end{equation}
 
 \begin{lemma}\label{le:least}
-Almost surely, for every $t\in\Z^V$ there is a least vector $z=z_\omega(t)$ among the vectors with $H(z)\ge t$. It satisfies $H(z)=t$. Moreover,
+Almost surely under~$\P$, simultaneously for every $t \in \Z^V$, there exists a coordinatewise least vector $z = z_\omega(t) \in \Z^V$ satisfying $H_\omega(z) \geq t$, and it satisfies $H_\omega(z) = t$. Moreover,
 \begin{equation}\label{eq:select}
- \T_z\omega\in\G_V \quad\Longleftrightarrow\quad
- z=z_\omega(H_\omega(z)).
+ \Tr_z\omega \in \G_V \quad \Longleftrightarrow \quad z = z_\omega\big(H_\omega(z)\big)\,.
 \end{equation}
 \end{lemma}
+
 \begin{proof}
-Set $M=I-P^{\mathsf T}$. The inverse $M^{-1}$ is entrywise nonnegative by the geometric series. Set $w=M^{-1}\mathbf1$, so $w_i\ge1$. The strong law on each end of each direction stack gives, almost surely,
+Set $M = I - P^{\mathsf{T}}$. Because $P$ has spectral radius strictly less than~$1$, $M^{-1} = \sum_{k = 0}^\infty (P^{\mathsf{T}})^k$ is entrywise nonnegative, and $w = M^{-1}\uvec_V$ satisfies $w_i \geq 1$ for every $i \in V$. By the strong law of large numbers in both directions of each of the finitely many direction stacks, almost surely
 \begin{equation}\label{eq:asym}
- H(z)=M z+o(\|z\|_\infty)\qquad(\|z\|_\infty\to\infty)
+ H_\omega(z) = M z + o(\|z\|_\infty) \qquad (\|z\|_\infty \to \infty)
 \end{equation}
-uniformly over the vectors in question. Indeed the discrepancy at any one coordinate input $m$ is at most $\epsilon|m|+C_\epsilon$, and there are finitely many coordinates. The bounded bit correction has no effect here.
+uniformly over $z \in \Z^V$, since the discrepancy at each coordinate input~$m$ is bounded by $\eps |m| + C_\eps$ and the bit correction $b_i(0) - b_i(z_i)$ is bounded by~$1$.
 
-The vectors $\lceil K w\rceil$ give supersolutions $H(z)\ge t$ for $K$ large. If $x,y$ are supersolutions, then so is $x\wedge y$ by monotonicity of $C$. Restrict to those below one fixed supersolution. They are bounded below, since otherwise by \eqref{eq:asym} a sequence divided by its diverging norm would have a limit point $v\le0$ with $\|v\|_\infty=1$ and $Mv\ge0$, which is impossible. Taking coordinatewise minima gives a least supersolution even among all supersolutions. At this vector, $t+C(z)\le z$ and the former vector is again a supersolution. This proves equality.
+Fix $t \in \Z^V$. For large $K > 0$, $z^{(0)} = \lceil K w \rceil$ satisfies $H_\omega(z^{(0)}) \geq t$ by~\eqref{eq:asym}. If $x, y \in \Z^V$ satisfy $H_\omega(x) \geq t$ and $H_\omega(y) \geq t$, then their coordinatewise minimum $x \wedge y$ also satisfies $H_\omega(x \wedge y) \geq t$ by monotonicity of~$C$. Furthermore, supersolutions $z \leq z^{(0)}$ are bounded below: otherwise normalizing a sequence with $\|z^{(k)}\|_\infty \to \infty$ would yield a limit point $v \leq 0$ with $\|v\|_\infty = 1$ and $M v \geq 0$ by~\eqref{eq:asym}, contradicting $M^{-1} \geq 0$ (which forces $v = M^{-1}(M v) \geq 0$). Hence the finite set of supersolutions below~$z^{(0)}$ has a unique coordinatewise minimum $z_\omega(t)$, which is therefore the least supersolution over all of~$\Z^V$. Since $t + C(z_\omega(t)) \leq z_\omega(t)$ is again a supersolution by monotonicity of~$C$, minimality forces $H_\omega(z_\omega(t)) = t$.
 
-By \eqref{eq:cocycle}, a failure of the test at $\T_z\omega$ is precisely a vector $z-a\le z$, different from $z$, with $H(z-a)\ge H(z)$. By the least-vector property this proves \eqref{eq:select}.
+By~\eqref{eq:cocycle} and $C(-a) = -C^-(a)$, the event $\Tr_z\omega \notin \G_V$ holds if and only if there exists a nonzero $a \in \N_0^V$ with $H_\omega(z - a) \geq H_\omega(z)$, i.e., if and only if $z$ fails to be the least supersolution for $t = H_\omega(z)$. This proves~\eqref{eq:select}.
 \end{proof}
 
-\section{Counting and the action on the selected environments}
-For $B_K=[-K,K]^V\cap\Z^V$, \eqref{eq:select} shows that
-\[
- \sum_{z\in B_K}\ind_{\G_V}(\T_z\omega)
-   =\#\{t\in\Z^V:z_\omega(t)\in B_K\}.
-\]
-For any fixed $0<\epsilon<1$, almost surely for all sufficiently large $K$, the set on the right contains the lattice points of $M[-(1-\epsilon)K,(1-\epsilon)K]^V$ and is contained in the corresponding set with $1+\epsilon$. Indeed $M^{-1}H(z)=z+o(\|z\|_\infty)$, so the first inclusion follows by excluding every $z$ outside $B_K$, and the second by applying the estimate to the points inside. By lattice counting in a parallelepiped the ratio of the displayed count to $|B_K|$ tends to $\det M$ as $K\to\infty$ and $\epsilon\to0$. Here $\det M$ is positive by continuity along $I-rP^{\mathsf T}$ for $0\le r\le1$. Taking expectations by bounded convergence and using invariance of each fixed shift proves the probability formula. For the interval, expanding a tridiagonal determinant gives $D_n=D_{n-1}-D_{n-2}/4$ with $D_0=D_1=1$, proving \eqref{eq:interval}.
+\section{Determinant probability and the measure-preserving action}\label{sec:count}
 
-On $\G_V$ define
-\[
- U_t\omega=\T_{z_\omega(t)}\omega .
-\]
-These environments pass the test by \eqref{eq:select}, and $z_\omega(0)=0$ there. From \eqref{eq:cocycle} and the least-vector property,
-\[
- z_\omega(t+h)=z_\omega(t)+z_{U_t\omega}(h).
-\]
-Consequently $U$ is an action, in particular each map is invertible with inverse $U_{-t}$. All of these statements can be used on a common invariant set of full probability for the underlying shifts. Each map $U_t$ preserves the product law conditioned on $\G_V$, since on the countable partition by the value of $z_\omega(t)$ it is given by measure-preserving shifts, and the shifted pieces are disjoint and exhaust $\G_V$.
+For $K \geq 1$, set $B_K = [-K, K]^V \cap \Z^V$. By~\eqref{eq:select},
+\begin{equation*}
+ \sum_{z \in B_K} \ind_{\G_V}(\Tr_z\omega) = \#\big\{t \in \Z^V : z_\omega(t) \in B_K\big\}\,.
+\end{equation*}
+Fix $\eps \in (0, 1)$. Because $M^{-1} H_\omega(z) = z + o(\|z\|_\infty)$ a.s.\ by~\eqref{eq:asym}, for all sufficiently large~$K$ the set $\{t \in \Z^V : z_\omega(t) \in B_K\}$ contains all lattice points of $M[-(1 - \eps)K, (1 - \eps)K]^V$ (since every $z \notin B_K$ has $M^{-1} H_\omega(z)$ outside $[-(1 - \eps)K, (1 - \eps)K]^V$) and is contained in the lattice points of $M[-(1 + \eps)K, (1 + \eps)K]^V$. Dividing by $|B_K| = (2 K + 1)^{|V|}$, letting $K \to \infty$, and then sending $\eps \downarrow 0$ shows that $|B_K|^{-1}\sum_{z \in B_K} \ind_{\G_V}(\Tr_z\omega) \to \det M = \det(I - P)$ almost surely (where $\det(I - P) > 0$ by continuity along $I - r P^{\mathsf{T}}$ for $r \in [0, 1]$). Taking expectations by bounded convergence and using shift invariance $\P(\Tr_z\omega \in \G_V) = \P(\G_V)$ yields $\P(\G_V) = \det(I - P)$.
 
-\section{Forward and backward currents}
-Given $\G_V$, the bits $b_i(k)$ and directions $e_i(k)$ for $k\ge1$ remain independent of the entire past through index zero, with their original laws. Start with sleepers $b_i(0)$ and introduce $t\in\Z_{\ge0}^V$ active particles. Process arrivals one at a time, allowing pending deliveries. If the old stable bit at $i$ is $a$, an arrival produces $1+a-b$ jumps and leaves a fresh Bernoulli$(s_i)$ bit $b$. Indeed two active particles require a compulsory jump, then a lone particle attempts to sleep before jumping. Ordinary independent instruction stacks realize this description by using the next fresh lone-particle test after compulsory jumps. Thus we may use $b_i(k)$ for the new bit at the $k$th arrival and the forward $e_i$ in order as jump destinations. The cumulative number of departures at $i$ after $z_i$ inputs is $d_i(z_i)$.
+Restricting to the full-probability shift-invariant event on which Lemma~\ref{le:least} holds, define on~$\G_V$ the maps
+\begin{equation*}
+ U_t \omega = \Tr_{z_\omega(t)}\omega \qquad (t \in \Z^V)\,.
+\end{equation*}
+By~\eqref{eq:select}, $U_t\omega \in \G_V$ and $z_\omega(0) = 0$ on~$\G_V$. By~\eqref{eq:cocycle} and minimality, $z_\omega(t + h) = z_\omega(t) + z_{U_t\omega}(h)$ for all $t, h \in \Z^V$, so $(U_t)_{t \in \Z^V}$ is a commuting group action of~$\Z^V$ on~$\G_V$ with $U_t^{-1} = U_{-t}$. Partitioning~$\G_V$ into the countable disjoint pieces $\{z_\omega(t) = z\}$ ($z \in \Z^V$), on each piece $U_t$ acts by the $\P$-preserving shift~$\Tr_z$, and the shifted images partition~$\G_V$ (since $U_{-t}$ is its inverse); hence every $U_t$ preserves the conditional measure $\P(\,\cdot \mid \G_V)$.
 
-The final vector of input counts is $z_\omega(t)$. To see this, the least vector is nonnegative by monotonicity of $z_\omega(t)$ in $t$ and $z_\omega(0)=0$. A legal processing order cannot make the first excess at a site, since with all counts still at most $z_\omega(t)$ the total available there is at most $t_i+C_i(z_\omega(t))=z_\omega(t)_i$. Processing until no pending inputs remain then gives equality in the count equations, proving the assertion. Consequently the time-zero bits after $U_t$ give the updated configuration.
+\section{Forward stabilization and backward currents}\label{sec:currents}
 
-For clarity, the finite stationary law is identified directly. With the usual site instructions, a stabilization is independent of the processing order. With initial stable bit $a$ and $l\ge1$ incoming particles the cumulative jump count at a site is $l+a-\beta_{l+a-1}$, where $\beta_j$ indicates a nonempty sleep gap after exactly $j$ jumps. This is nondecreasing in $l$ with count zero at zero input. The same first-excess argument applies to arbitrary legal topplings, as no site can exceed the count obtained by stabilizing all its available input. Stabilization terminates almost surely on the finite graph, since there is positive probability in a bounded batch to use only jumps decreasing distance to the sink and the total number of particles is bounded. On introducing one active particle at each site of any stable configuration, keep one active particle at each site and send the excess along walk paths to the sink. This is legal using compulsory jumps alone, and terminates by transience on the finite graph. The fresh instructions then stabilize exactly one active per site. The result has law $\pi_V$ from every initial configuration. Since the time-zero law on $\G_V$ is preserved by this addition, it equals $\pi_V$. This finishes the proof of Theorem~\ref{th:main}.
+Because~$\G_V$ depends only on indices $k \leq 0$, conditional on~$\G_V$ the forward variables $(b_i(k), e_i(k))$ ($k \geq 1$, $i \in V$) remain independent of the past ($k \leq 0$) with their original i.i.d.\ product laws. Starting from initial sleepers $b_i(0)$ and introducing $t \in \N_0^V$ active particles, process arrivals one at a time in an arbitrary legal order while queuing pending deliveries: if an arrival at~$i$ encounters current bit~$a$, reading a fresh $\mathrm{Bernoulli}(s_i)$ bit~$b$ produces $1 + a - b$ outgoing jumps along the next unused forward directions (matching one compulsory jump when $a = 1$ followed by one lone-particle sleep test) and leaves bit~$b$. Thus after $z_i$ arrivals at~$i$, the cumulative departure count is $d_i(z_i) = z_i + b_i(0) - b_i(z_i)$ and the terminal bit is $b_i(z_i)$.
 
-For $t\ge0$, define $A(t)=-z_\omega(-t)$ under the conditional law. This is the greatest nonnegative solution of
+We check that the final arrival vector equals $z_\omega(t)$. Since $t \geq 0$ and $z_\omega(0) = 0$ on~$\G_V$, monotonicity gives $z_\omega(t) \geq 0$. No legal processing order can be the first to exceed $z_\omega(t)$ at a site, because while all arrival counts remain at most $z_\omega(t)$, the total available inputs at~$i$ are at most $t_i + C_i(z_\omega(t)) = z_\omega(t)_i$. Processing until no pending arrivals remain produces a solution $z \leq z_\omega(t)$ of $H_\omega(z) = t$, so minimality forces $z = z_\omega(t)$. Consequently, the time-zero bits of $U_t\omega$ give the updated stable configuration after stabilizing~$t$ from $b(0)$.
+
+To identify $\mathcal{L}(b(0) \mid \G_V)$ with~$\pi_V$, recall that in the standard sitewise instruction representation, starting from bit $a \in \{0, 1\}$ with $\ell \geq 1$ arrivals at~$i$ produces cumulative jump count $\ell + a - \beta_{\ell + a - 1}$ (where $\beta_j$ indicates at least one sleep attempt after the $j$th jump), which is nondecreasing in~$\ell$ with value~$0$ at $\ell = 0$. The same first-excess argument gives the Abelian property, and transience gives almost sure termination with finite expectations (a bounded batch of instructions routes every particle along shortest paths to~$\partial$ with uniformly positive probability). Introducing one active particle at every site of an arbitrary stable configuration, holding one active particle per site, and routing all excess particles to~$\partial$ via compulsory jumps leaves fresh instructions stabilizing $\uvec_V$~\citep[Theorem~1]{LL24}; hence adding $\uvec_V$ maps every distribution on $\{0, 1\}^V$ to~$\pi_V$. Because $U_{\uvec_V}$ preserves $\P(\,\cdot \mid \G_V)$, we conclude that $\mathcal{L}(b(0) \mid \G_V) = \pi_V$, completing the proof of Theorem~\ref{th:main}.
+
+For $t \in \N_0^V$ under $\P(\,\cdot \mid \G_V)$, define the backward arrival vector $A(t) = -z_\omega(-t) \in \N_0^V$. By Lemma~\ref{le:least} and $C(-a) = -C^-(a)$, $A(t)$ is the greatest nonnegative vector solving
 \begin{equation}\label{eq:reverse}
- A(t)=t+C^-(A(t)).
+ A(t) = t + C^-\big(A(t)\big)\,,
 \end{equation}
-It is also the greatest vector with $a\le t+C^-(a)$. The outgoing counts to each sink, formed from the first $d_i^-(A_i(t))$ reverse directions at each $i$, have the law of the outgoing counts in forward stationary addition of $t$. Indeed $U_{-t}$ preserves the conditional law, and the forward addition from there to the initial environment uses exactly the same directions in opposite index order. With $t=k\delta_i$ the outgoing counts as processes in $k\ge0$ have stationary increments. Their mean at time $k$ is $k$ times the corresponding absorption probability for a single walk from $i$. For this last assertion the expected forward input and departure vectors agree by stationarity. If this common vector is $v$, then $v=t+P^{\mathsf T}v$ by independence at successive jump draws. The finite expectation follows from the bounded-batch termination argument.
+and also the greatest vector satisfying $a \leq t + C^-(a)$. Because $U_{-t}$ preserves $\P(\,\cdot \mid \G_V)$ and forward stabilization from $U_{-t}\omega$ back to~$\omega$ uses the exact same outgoing directions in reverse index order, the vector of outgoing sink counts formed from the first $d_i^-(A_i(t))$ reverse directions at each $i \in V$ has the exact same joint distribution as the outgoing sink counts in forward stationary stabilization of~$t$. In particular, for $t = k \delta_i$ ($k \geq 0$), these outgoing counts have stationary increments in~$k$. Moreover, by stationarity of~$\pi_V$, the expected forward arrival vector and expected forward departure vector coincide: calling this common finite vector~$v$, Wald's identity on the independent forward directions yields $v = t + P^{\mathsf{T}} v$, so $v = (I - P^{\mathsf{T}})^{-1} t$, and the mean outgoing count to each labeled sink edge equals~$k$ times the corresponding absorption probability of a single killed random walk started from~$i$.
 
-\section{A cut on the line}
-Consider two adjacent intervals of lengths $l,r$ with simple symmetric jumps. First condition the independent environments within each on their respective tests, temporarily killing jumps across the cut. Denote by $F_l(k)$ the outgoing reverse count across the cut using \eqref{eq:reverse} on the left with $k$ inputs at its right endpoint. Define $F_r$ symmetrically. These are independent nondecreasing functions starting at zero, with stationary increments and means
-\[
- \E F_l(k)=\frac{l}{l+1}k,\qquad \E F_r(k)=\frac{r}{r+1}k.
-\]
+\section{Gluing two adjacent intervals in one dimension}\label{sec:cut}
+
+Specialize now to two adjacent finite intervals in~$\Z$ of lengths $\ell, r \geq 1$ with simple symmetric nearest-neighbor jumps and absorbing sinks at the two outer ends. First condition the independent two-sided environments on the left and right intervals on their respective events $\G_{\mathrm{left}}$ and $\G_{\mathrm{right}}$, temporarily killing jumps across the cut between them. Let $F_\ell(k)$ denote the number of reverse jumps sent from the left interval across the cut into the right interval under~\eqref{eq:reverse} when $k \geq 0$ units of input are placed at the rightmost vertex of the left interval; define $F_r(k)$ symmetrically for the right interval with $k$ inputs at its leftmost vertex. By Section~\ref{sec:currents}, $F_\ell$ and $F_r$ are independent nondecreasing processes starting at~$0$ with stationary increments and means
+\begin{equation*}
+ \E[F_\ell(k)] = \frac{\ell}{\ell + 1}\,k\,, \qquad
+ \E[F_r(k)] = \frac{r}{r + 1}\,k\,.
+\end{equation*}
+
 \begin{proposition}\label{pr:cut}
-The conditional environment on the combined interval is the above independent pair further conditioned on
+The conditioned environment on the combined interval of length $\ell + r$ is obtained from the independent conditioned pair on the two subintervals by further conditioning on the scalar event
 \begin{equation}\label{eq:cut}
- F_l(F_r(k))<k\qquad\text{for every integer }k\ge1 .
+ F_\ell\big(F_r(k)\big) < k \qquad \text{for every integer } k \geq 1\,.
 \end{equation}
-The probability of this further event is
-\[
- \frac{l+r+1}{(l+1)(r+1)} .
-\]
+The conditional probability of~\eqref{eq:cut} equals
+\begin{equation*}
+ \frac{\ell + r + 1}{(\ell + 1)(r + 1)}\,.
+\end{equation*}
 \end{proposition}
+
 \begin{proof}
-A nonzero reverse subsolution on the combined interval must send particles both ways across the cut. Otherwise the side receiving none would have an internal subsolution, necessarily zero, and so would the other. If the actual flux from left to right is $k>0$, the right subsolution is bounded above by the greatest reverse response with input $k$, so it sends at most $F_r(k)$ back. The left then sends at most $F_l(F_r(k))$. Conversely, if $F_l(F_r(k))\ge k$ for some positive $k$, concatenate the two greatest responses with these inputs. Each gets at least its required incoming flux so the concatenation is a nonzero subsolution. The probability follows by dividing \eqref{eq:interval} for the combined interval by the two individual probabilities, using heredity.
+Because $\G_{\mathrm{left} \cup \mathrm{right}} \subseteq \G_{\mathrm{left}} \cap \G_{\mathrm{right}}$ by heredity, assume both subinterval environments pass their respective tests. Every nonzero reverse subsolution $a \in \N_0^{\ell + r}$ of $C^-(a) \geq a$ on the combined interval must transmit positive flux in both directions across the cut: if one side received zero incoming flux across the cut, its restriction would be a reverse subsolution on that isolated subinterval, hence identically zero, forcing the other side to be zero as well. If the flux from left to right is $k \geq 1$, the restriction of~$a$ to the right subinterval is bounded above by the greatest reverse response to input~$k$ at its left endpoint, so it sends at most $F_r(k)$ particles back to the left; in turn the left subinterval sends at most $F_\ell(F_r(k))$ particles to the right, forcing $F_\ell(F_r(k)) \geq k$. Conversely, if $F_\ell(F_r(k)) \geq k$ for some integer $k \geq 1$, concatenating the greatest reverse response on the right to input~$k$ with the greatest reverse response on the left to input $F_r(k)$ supplies each side with at least its required incoming flux, producing a nonzero reverse subsolution on the combined interval. Dividing~\eqref{eq:interval} at length $\ell + r$ by the product of~\eqref{eq:interval} at lengths~$\ell$ and~$r$ gives the stated conditional probability.
 \end{proof}
 
-For example, on two sites consider fixing both marks at zero to be one before conditioning, with constant sleep probability $s$. Then $d_i^-(a_i)\le a_i$ and any nonzero subsolution needs equality, equal inputs at the two sites and all directions to go across. In that case the least positive common input for which both terminal bits are one need not be one. More explicitly, writing $K$ for the minimum of the two initial runs of across directions, the event of a subsolution is that some $1\le j\le K$ has both $b_i(-j)=1$. Its probability is
-\[
- \sum_{j\ge1}4^{-j}(1-s^2)^{j-1}s^2=\frac{s^2}{3+s^2}.
-\]
-Thus the probability of two sleepers is $4s^2/(3+s^2)$.
+As an explicit illustration, consider the two-site interval $V = \{1, 2\}$ with constant sleep probability $s \in (0, 1)$, and condition on fixing both time-zero bits $b_1(0) = b_2(0) = 1$ before imposing~$\G_{\{1, 2\}}$. Then $d_i^-(a_i) = a_i + b_i(-a_i) - 1 \leq a_i$, so every nonzero reverse subsolution $C^-(a) \geq a$ requires equality $d_i^-(a_i) = a_i$ (meaning $b_i(-a_i) = 1$), equal inputs $a_1 = a_2 = j \geq 1$, and all first~$j$ reverse directions at both sites jumping across to the other site. Writing $K \geq 0$ for the length of the common initial run of across-jumps at both sites (so $\P(K \geq j) = 4^{-j}$), the failure event $\G_{\{1, 2\}}^c$ given $b_1(0) = b_2(0) = 1$ is the event that $b_1(-j) = b_2(-j) = 1$ for some $1 \leq j \leq K$. By independence of bits and directions,
+\begin{equation*}
+ \P\big(\G_{\{1, 2\}}^c \mid b_1(0) = b_2(0) = 1\big)
+ = \sum_{j = 1}^\infty 4^{-j} (1 - s^2)^{j - 1} s^2
+ = \frac{s^2}{3 + s^2}\,.
+\end{equation*}
+Dividing $s^2 (1 - s^2 / (3 + s^2)) = 3 s^2 / (3 + s^2)$ by $\P(\G_{\{1, 2\}}) = \nf{3}{4}$ from~\eqref{eq:interval} gives $\pi_{\{1, 2\}}(\eta_1 = \eta_2 = 1) = 4 s^2 / (3 + s^2)$. Notice that the least common index $j \geq 1$ witnessing failure need not be $j = 1$, and in Proposition~\ref{pr:cut} the conditioning probability vanishes as $\ell, r \to \infty$; controlling the bulk fluctuations of the conditioned time-zero bits in large volumes requires additional multiscale arguments beyond these finite-volume identities.
 
-\paragraph{Scope.}
-The reverse characterization holds for arbitrary finite killed networks of the stated kind. In \eqref{eq:cut} the conditioning probability vanishes when both lengths grow. Controlling this conditioning in the bulk and the fluctuations of the time-zero bits is still required for the two infinite-volume conjectures.
+\begin{thebibliography}{9}
+\bibitem[Levine and Liang(2024)]{LL24}
+L.~Levine and F.~Liang,
+\emph{Exact sampling and fast mixing of activated random walk},
+Electron.\ J.\ Probab.\ 29 (2024), Paper No.~1, 1--20,
+\href{https://arxiv.org/abs/2110.14008}{arXiv:2110.14008}.
+
+\bibitem[Levine and Silvestri(2024)]{LS}
+L.~Levine and V.~Silvestri,
+\emph{Universality conjectures for activated random walk},
+Probab.\ Surv.\ 21 (2024), 1--27,
+\href{https://arxiv.org/abs/2306.01698}{arXiv:2306.01698}.
+\end{thebibliography}
+
 \end{document}
