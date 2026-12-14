@@ -1,0 +1,192 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[bookmarksnumbered,hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\numberwithin{equation}{section}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\st}{\preceq_{\rm st}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\norm}[1]{\left\Vert #1\right\Vert}
+\newcommand{\abs}[1]{\left| #1\right|}
+
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\rc}{\rho_*}
+\title{Cutting the seeded jump graph at articulation vertices}
+\author{Research manuscript for WP3}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the jump multigraph of a seeded activated random walk, retain the cycles in all biconnected components of bounded cycle rank. We bound every fixed moment of the number of vertices accessible from the root using just those edges. The hypothesis, in addition to the finite susceptibility window, is a spatial norm of one-input visits. No moment assumption on any graph component is needed for this implication. In particular the seventh-moment bootstrap bounds much higher moments even on unrestricted chains and trees of cycles. The proof separates the graph at individual vertices, treats paths of arbitrary lengths by one-input tests and sums their junction positions by averaging spanning trees.
+\end{abstract}
+
+\section{The graph and the estimate}
+Use the finite test for WP3 from \cite{bridges,lace}. On a torus of odd side $N$ and degree $D=2d$ start with iid Bernoulli$(r)$ sleepers at every site, including the seed, and add one active at zero. Use sleep rate $\lambda>0$, nearest-neighbor jump rate one, and independent loss with probability $\kappa=1/N$ per jump. Write $P$ for the nearest-neighbor kernel before loss,
+\[
+ s=\lambda/(1+\lambda),\quad u=1-s,\quad
+ r_+=s+su/D+[su(2+u-2su)+s^2u^2/4]/D^2 .
+\]
+For the set $W$ of sites visited, including the seed, use $T(x)=\P(x\in W)$ and $\chi=\sum_x T(x)$. Assume
+\begin{equation}\label{win}
+ s/2\le r\le r_+,\qquad \chi\le N^{1/10}.
+\end{equation}
+We use sufficiently large $D$ and then sufficiently large $N$ depending on $D$. All fixed constants in the hypotheses may enter these thresholds.
+
+The jump graph on $W$ has an undirected edge for every retained jump, with its orientation recorded. Keep parallel edges separate. Delete all bridges and call the connected component containing zero $\cB$, of size $B$. Split $\cB$ further at its articulation vertices. We call the resulting biconnected components \emph{parts}. A pair of parallel edges forms a cycle. For a connected multigraph $Q$ let $\ell(Q)=|E(Q)|-|V(Q)|+1$ be its cycle rank. The parts here have positive cycle rank. When $B=1$ there are no parts.
+
+For integer $k\ge1$ keep just the edges of the parts of rank at most $k$. Let $X_k$ count the sites connected to zero by the retained edges, including zero. In particular $X_1$ allows any number of simple cycles joined at vertices.
+
+\begin{theorem}\label{main}
+Fix integers $k,p\ge1$, and put $M=100(k+p+1)$. Suppose in addition to \eqref{win} that, in counting norms,
+\begin{equation}\label{space}
+ \norm{T-\delta_0}_{M/(M-1)}\le A D^{-1/M}.
+\end{equation}
+Then, for constants depending only on $\lambda,k,p,A$,
+\begin{equation}\label{goal}
+ \E X_k^p\le1+C/D .
+\end{equation}
+In particular this holds if \eqref{space} is replaced by $\E B^7\le A$.
+\end{theorem}
+
+In the last implication use Theorem 1.1 of \cite{lace} with the norm change of Section 2 of \cite{holes}. As in \cite{intrinsic}, the hypotheses hold throughout the density interval from $s/2$ to the tested density since all old nonbridges remain nonbridges under additional initial sleepers in the common sleep-gap realization. We do not require the seventh moment for the proof from \eqref{space} itself. The theorem gives, for instance, $\E[(B^p-1)\ind_{\{\text{all parts have rank at most } k\}}]\le C/D$ even at $p>7$. It leaves the contribution of parts of unbounded rank open.
+
+\section{Several inputs at one site}
+
+The following local estimate is useful because a junction in a marked graph may have several incident paths directed into it. For integer $b\ge1$, let $J^{(b)}_0$ be the number of departures, including losses, at zero with $b$ extra active inputs there instead of one, with all sleepers still random.
+
+\begin{lemma}\label{site}
+Under just \eqref{win}, for every fixed $b,q\ge1$ integral,
+\[
+ \E (1+J^{(b)}_0)^q\le C_{\lambda,b,q}.
+\]
+\end{lemma}
+
+\begin{proof}
+We detail the dependence on the number of inputs and on the torus size. The first step of the proof of Lemma 2.1 of \cite{cycles} uses only \eqref{win} for the ordinary one-input test to show
+\begin{equation}\label{close}
+ r\le\rc+D^{-l}
+\end{equation}
+for any prescribed fixed integer $l\ge5$ when $D$ is sufficiently large and $N\ge D^{40l}$, where $\rc$ is the seed survival threshold on $\Z^d$. In brief, at $\rc+D^{-l}$ the lattice seed without a sleeper at zero survives with probability at least $cD^{-l}$ by \cite{orders}. Reaching $\lfloor N^{3/20}\rfloor$ sites in the first $\lfloor N^{3/4}\rfloor$ jumps has probability at least $cD^{-l}-O(N^{-9/20})$ by the confinement estimate there. Up to this stopping rule we can couple on the torus except for original losses of probability at most $N^{-1/4}$ and can add the initial sleeper by monotonicity. This contradicts the cutoff on $\chi$ if $r$ exceeds the indicated bound.
+
+Take any fixed $a_0>0$. We claim, for some fixed $j_0=j_0(a_0,b,\lambda)$,
+\begin{equation}\label{poly}
+ \P(J^{(b)}_0\ge j_0)\le C D^{-a_0}.
+\end{equation}
+First, except with this order of probability, the entire experiment uses at most a fixed power $D^a$ of jumps. To see this take a fixed integer $l>2a_0+6$ in \eqref{close}, and $m=D^{2l}$. Up to reaching $m$ sites we can dominate the range by the lattice process with $b$ inputs and density $\rc+D^{-l}$, omitting killing. The ball of radius $m$ lifts injectively. At $\rc-D^{-l}$, Theorem 1.1 of \cite{tilt} yields $\P(R\ge m)\le C_b D^{-l}$ by testing $\exp(cD^{-2l}R)-1$. Here $R$ denotes the range size in that experiment. Changing to $\rc+D^{-l}$ on the first $m$ initial bits read has likelihood ratio with second moment bounded by $(1+C D^{-2l})^m$ under the former law. We may pad the draws independently after extinction and take limits of finite stopped tests. Thus the probability of reaching $m$ sites is $O_b(D^{-l/2})$. The confinement bound of \cite{cycles} applies with $b$ inputs. Until reaching $m$ sites the increase of squared-radius potential with the stated sink convention in that proof is at most $(m+b)m^2$, the conditional drift at least $1-1/N$, and each increment bounded by $C m^2$. Consequently the probability of $n=D^{10l}$ jumps before reaching $m$ sites is $O(m^4/n)$ by the stopped second-moment bound. This proves the cutoff.
+
+Represent deliveries by a breadth-first binary forest with $b$ roots at zero. Each arrival at old bit $c$ leaves a fresh Bernoulli$(s)$ bit $c'$ and emits $1+c-c'$ jumps. Use independent proposed directions on the potential edges, even unused ones. A visit to zero at depth at least $h$ on the cutoff event, for fixed even $h$, costs at most $C_{h,b} D^{2a-h/2}$ after a union bound. Indeed, for each generation and each accepted vertex $h$ levels earlier, stop just after processing that earlier level with the new directions still unread. The last $h$ proposed steps of each of its at most $2^h$ potential descendants have probability at most $C_h D^{-h/2}$ to end at zero by the fixed-time walk bound in Section 3 of \cite{cycles}. There are at most $b+D^a$ choices of level and as many candidate ancestors, restricting the count before the independent directions are used. Choose $h>4a+2a_0+2$. Below depth $h$ there are fewer than $b2^h$ vertices. Since departures from zero are bounded by one plus its number of inputs, this proves \eqref{poly}.
+
+For moments above a polynomial cutoff use Theorem 1.2 of \cite{fuel}. We spell out its use with $b$ inputs. In a ball of maximum-norm radius $j^2$ the local test there, with budgets $2j$ or larger as specified in that theorem, allows $2Dj+1$ inputs per boundary site and one additional interior input. Allow instead $b$ additional inputs at the origin if present in the ball, even on top of the boundary inputs. The proof of that theorem is unchanged: the heat-weighted input $b(t)$ there is at most $b+e^{-c j^2}$ until $2jD^3$. In the early interval $t\le j^{1/10}$ the resulting additional integrated term is $O_b(j^{1/10})=o(j)$. On the later interval the interior or prescribed extra contribution is at most $C b(D/t)^{40}=o(D^{-5})$ for $j\ge D^{100}$. No other estimates of that proof restrict the sources. By \eqref{close} with $l\ge5$ its density hypothesis holds. Thus at a specified center a necessary test of probability at most $C e^{-c j^{1/10}}$ is available if that center has at least $j$ departures and the whole ball has at most $2j$ per site. This holds for every legal prefix: restrict to the ball with all deliveries from outside postponed or given as inputs, increase them to the boundary allowance and restore original losses, as in \cite{fuel}. The deterministic budget $2j$ suffices in this comparison. We use injectively embedded balls only.
+
+
+Put $K=D^{200}$ and consider $j=K,2K,\ldots$ up to the largest such $j_*\le N^{1/4}$. Enlarge the lower bound on $N$ as needed. On first reaching $j_*$ anywhere, a test at that site is necessary, at total probability cost at most $CN^d e^{-c j_*^{1/10}}$. On this exceptional event use Cauchy--Schwarz and the bound $C_{q,b}N^{2q(d+1)}$ on the $2q$th moment of total jumps, since at most $N^d+b$ independent killing successes are possible. The waiting time to that many successes is a sum of geometric variables of mean $N$. The exceptional contribution is bounded for all sufficiently large $N$ given $D$.
+
+Off that event, if the origin has at least $j$ departures, its test succeeds or there is a vertex within $j^2$ with more than $2j$ departures. Repeat the procedure at such a vertex, doubling the threshold. Thus at some scale $i\ge j$ a test succeeds within radius $2i^2$ of zero. Its probability summed over these possibilities is at most
+\[
+ \sum_{i\ge j}(5i^2)^d C e^{-c i^{1/10}}\le C'e^{-c' j^{1/10}},
+\]
+where $j\ge D^{200}$ and the sum can even use all integers. This bounds the contribution above $K$ by dyadic summation. For counts up to $K$ take $a_0>200q+1$ in \eqref{poly}. This proves the lemma.
+\end{proof}
+
+\section{A diagram for specified junctions}
+
+We use the following graph convention. For a realized recording, select a connected union $S$ of whole parts of $\cB$ containing the root, with at least one part. Components omitted from this union can be attached at only one vertex of it, including the trees beyond the bridges. In particular each vertex of $S$ is reachable by a directed path in $S$. To see the attachment property, one can split a graph at an articulation vertex into its branches with the vertex restored in each, repeating until no further split is possible. All cycles remain whole at each split. The incidence graph of the final parts and their vertices, using an edge for membership, is a tree: it is obtained from the incidence trees for branches by identifying the shared vertex. No edge in $\cB$ is lost since every edge belongs to a cycle. The tree gives the assertion for any connected collection of its part nodes and all their incident vertices. An excursion outside $S$ along a directed route between vertices of $S$ can therefore be erased.
+
+Mark the seed and possibly other vertices in $S$. Call all marked vertices junctions. Also call a vertex a junction if its incoming and outgoing degrees in $S$ are not both one. We may designate additional junctions, for instance articulations of $S$. Compress every remaining directed path with nonjunction interior down to a link. This yields a directed multigraph $\cH$ on the junctions. The paths are well defined since every nonjunction has one incoming and one outgoing edge. An isolated directed cycle with no junction cannot occur since $S$ is connected and has a marked vertex. Loops in $\cH$ are allowed. Write $d_v^-,d_v^+$ for its in- and outdegrees.
+
+\begin{proposition}\label{diag}
+Assume \eqref{win} and a fixed bound $m_0$ on junction degrees. Fix the marked directed multigraph $\cH$ and distinct positions $x_v$ of its junctions with $x_{\rm root}=0$. The probability that the recording admits such a union and compression is at most
+\begin{equation}\label{prod}
+ C^{|V(\cH)|}\prod_{v\to w\text{ in }\cH} (P*T)(x_w-x_v)
+\end{equation}
+for a constant depending only on $m_0,\lambda$. In this assertion the marks specify vertices, not any data at them. Multiple links have separate factors. No upper bound on the number of vertices of $S$ is needed.
+\end{proposition}
+
+\begin{proof}
+At a junction $v$ assign to it all the off-$S$ pieces attached at $v$. Give this group
+$b_v=d_v^-+\ind_{\{v={\rm root}\}}$
+external active inputs at $x_v$. This is at least one by reachability. Its only outgoing marked jumps are the $c_v=d_v^+$ departures of the links. For each link assign to it its interior path and the off-$S$ pieces attached to that interior. The group for a nonempty interior has exactly one incoming jump at its start and one outgoing jump at its end. All groups have disjoint site sets. These statements are valid for parallel edges and a link beginning and ending at the same junction.
+
+We describe the cost of prescribed slots for the $c_v$ departures of a junction, matched to the outgoing links, with slot numbers counted from the beginning of the jump list at $x_v$. In a separate copy run the $b_v$-input test with these slots suppressed, sending their particles to a sink. Require all specified slots to be used. At cost at most $D^{-c_v}$ we can require the actual prescribed first steps of the links, since the directions and loss coins in these suppressed slots have no effect on the test. Summing the probabilities of slot usage over the ordered lists of distinct slots costs at most
+\[
+ \E \big(J^{(b_v)}_0\big)^{c_v}\le C .
+\]
+Indeed restoring the suppressed jumps increases the total departures at every site under common stacks. For each fixed list this bounds the probability by that of its use in the ordinary test, and the latter list count is bounded by the indicated power. Apply Lemma~\ref{site}.
+
+If a link from $v$ to $w$ takes first step to $z$, a direct link has $z=x_w$ and requires no further group. Otherwise the separate test from $z$ visits $x_w$ on its single outgoing step. In this test give the latter site a vacant initial bit and immediate sleep as a leaf, at probability cost $a=(1-r)s$. This requires only that the contact be made before reading any data at $x_w$. Thus the cost of all interiors, for specified $z\ne x_w$, is at most $a^{-1}T(x_w-z)$. The bound includes the direct case using $T(0)=1$. On summing $z$ with $D^{-1}$ over neighbors of $x_v$ the result is $a^{-1}(P*T)(x_w-x_v)$.
+
+Here are details of the independence comparison when there can be returns to a junction. Use finite recordings of the initial bits, sleep decisions and instructions used at visited sites, or equivalently the stable-bit draws indexed by arrivals and the departures used in order. The original probability is the product of their weights. In each group the restricted history is legal with the indicated departures suppressed or ending at artificial leaves, and with all its incoming deliveries supplied at the start. In fact one may delay and supply the latter in their original order. All other jumps in that group use exactly its own data. It ends stable for that list of inputs. The abelian rule thus gives this same recording of used local data on stabilization in the separate test. In the interior groups the last delivery to the artificial leaf requires independent data, paid for by $a^{-1}$ above, and these data are excluded from the group.
+
+For prescribed slots and first destinations, a list of compatible separate recordings uniquely determines the original data on the visited sites. Remove the artificial leaves and restore the prescribed jumps, then use the union of the per-site data. If there are several possible witnesses for a given event, one may select one by a fixed ordering. Hence the product of independent experiments, with a separate copy even for each occurrence of the same artificial leaf, bounds the probability after the stated costs. Dropping the compatibility and disjointness requirements increases the sum. In particular one does not sum a separate factor for the length of a link, the chronological interleaving of groups, or the positions of unmarked vertices. This proves \eqref{prod}.
+\end{proof}
+
+
+\section{Summing over the junctions}
+
+We give a useful general form of the summation. Let $v,e$ denote the vertex and link counts of a connected directed multigraph with a distinguished root, ignoring orientations when forming spanning trees. Suppose there is a probability distribution on those trees with
+\begin{equation}\label{cover}
+ p_f:=\P(f\text{ belongs to the tree})\le1-1/M
+ \qquad \text{for every link }f.
+\end{equation}
+Under \eqref{space}, the product on the right of \eqref{prod}, summed over positions with the root fixed, including even coincidences, has upper bound
+\begin{equation}\label{sum}
+ C^{v+e} D^{-(e-v+1)}.
+\end{equation}
+Indeed signed permutations give $\norm{T-\delta_0}_{\infty}\le A/D$ since every nonzero orbit contains at least $D$ sites. By interpolation, with $K=P*T$,
+\[
+ \norm K_q\le \norm P_q+\norm{T-\delta_0}_q
+ \le C D^{-1+1/q},\qquad M/(M-1)\le q\le\infty.
+\]
+Links with $p_f=0$ take a supremum bound. For the others write the product as the weighted geometric mean over trees of the products, over their edges $f$, of the corresponding factor to the power $1/p_f$. Use H\"older to take the sum over embeddings into each tree product. On a tree its directed displacements are free coordinates given the root. This gives the bound by the product of the $\ell^{1/p_f}$ norms. Since $\sum_f p_f=v-1$, this proves \eqref{sum}.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Expand $X_k^p$ in ordered tuples of $p$ sites, repetitions allowed. The tuple identically zero costs one. For any other tuple use the incidence tree of parts described above. Take the union of the parts on its minimal subtree joining the root and the tuple, restoring all their vertices. Let $l\ge1$ be the number of such parts, each of rank at most $k$. Mark the sites of the tuple, the root and all vertices shared by at least two of these parts. Compress as in Proposition~\ref{diag}.
+
+We verify bounds on the resulting graphs. In one part $Q$, which has minimum degree two, there are at most $2k-2$ vertices of degree greater than two, and the maximum degree is at most $2k$. At most $p+1$ vertices of the part are needed as marks or interfaces to other parts: every incident branch in the minimal subtree at its part node leads to at least one of the $p+1$ labels. The part has a unique entry from the root side, using the root if it belongs to the part. Every vertex is reachable from this entry along directed edges in the part itself, again by erasing excursions. Thus every vertex other than the entry has indegree at least one in the part and
+\[
+ \#\{z\in V(Q):\ \text{indegree in }Q\ge2\}
+ \le |E(Q)|-(|V(Q)|-1)\le k .
+\]
+All remaining vertices of degree two, except possibly the entry, have one incoming and one outgoing edge. The entry is marked. Suppression of unmarked ordinary vertices leaves at most $3k+p+1$ junctions and at most $4k+p+1$ links in this part, preserving its rank. Each shared vertex belongs to at most $p+1$ selected parts, by the same leaf count in the incidence tree. Thus the degree bound in Proposition~\ref{diag} is fixed. Every compressed link still lies on a cycle of its own part, possibly a loop.
+
+Construct a spanning tree independently within each compressed part by choosing a uniform link and taking a fixed spanning tree omitting that link. Such a tree exists since the link is not a bridge. The union of these trees is a spanning tree on all the junctions, by the incidence tree property. This proves \eqref{cover}, since each part has at most $M$ links. The rank of the union is the sum of the ranks, at least $l$. The total numbers of junctions and links are $O_{k,p}(l)$.
+
+The number of marked directed graph types at a fixed $l$ is at most $C_{k,p}^l$. Indeed retain in the minimal subtree its part nodes and the vertex nodes on it, using one tag per label even when some coincide. The number of nodes is $O_p(l)$ by the degree bound at each part node. Root the tree and choose a plane order at its nodes, costing at most exponentially many trees by their contour words. Label assignments cost at most a polynomial in this number of nodes for fixed $p$. At each part node choose a directed multigraph on the bounded number of local junctions, with the incident tree vertices identified among them. There are boundedly many such choices including orders of parallel edges. This enumeration can overcount.
+
+For each of these types \eqref{sum} and Proposition~\ref{diag} sum over the junction positions and hence over all the marked site choices. The total is at most
+\[
+ 1+\sum_{l\ge1} C_{\lambda,k,p,A}^l D^{-l}\le1+C'/D.
+\]
+This completes the proof.
+\end{proof}
+
+\paragraph{More general use.}
+For any family of such rooted compressed graphs with a fixed bound on degree, \eqref{cover} with fixed $M$, and at most $C^e$ marked types with $e$ links, the total contribution for $e\ge n$ is at most $C'(C''D^{-1/M})^n$. This follows from $e-v+1=\sum_f(1-p_f)\ge e/M$. The argument by itself gives neither that counting bound nor that spanning-tree condition for unrestricted parts. Large rank within a single part is still an obstruction to proving the full block moment in \cite{lace}.
+
+\begin{thebibliography}{9}
+\bibitem{bridges} \texttt{bridges.tex}, finite avalanche tests.
+\bibitem{lace} \texttt{lace.tex}, spatial bounds from the root block moment.
+\bibitem{holes} \texttt{holes.tex}, Section 2 on changing the spatial norm.
+\bibitem{intrinsic} \texttt{intrinsic.tex}, depth marks and monotonicity.
+\bibitem{cycles} \texttt{cycles.tex}, cutoffs and fixed-time coincidences.
+\bibitem{orders} \texttt{orders.tex}, survival from the lattice seed.
+\bibitem{tilt} \texttt{tilt.tex}, range bounds with several inputs.
+\bibitem{fuel} \texttt{fuel.tex}, large local jump counts.
+\end{thebibliography}
+\end{document}
+
