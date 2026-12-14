@@ -704,3 +704,9 @@ Fixed-set concentration exponent can be c·#high independent of |S|/#high. Appro
 
 2026-12-14 06:48 UTC. Through Section 29 (incl. 30-choices fragment) temporary paper compiles to 84 pp, all labels resolved. The draft now has the estimate at all pending jumps eq:later, its application to the signed terminal contributions eq:latercompare, and the full drift eq:fulldrift plus dependency order sec:choices. This finishes the proposed induction for pr:local, conditional on the provisional component moment. Next write the actual moment improvement. Read results/mergers.tex and notes/block-induction.md for the records with deferred deliveries, the two schedules and tails. Then independent audit of the new paper. No new papers released yet.
 
+
+2026-12-14 06:53 UTC. First full candidate body for high-dimensional ARW exponents in notes/seed/00–34. Compiles 91 pp with one long line in the last section. The introduction, figure, diagram, comparison and stylistic review are still due after audit. Steps 31–34 include the two size ranges with the full-torus schedules, one-contact bridge count (a direct improvement using deferred deliveries with no forced leaf needed), and closing the moment at the same p. Next independently reconstruct and check every argument. Keep REVIEW.md in notes/seed/ during review, FAILED.md on actual failures. No results/ claim until ready and checked. Helpers remain off.
+
+
+2026-12-14 07:02 UTC. Independent audit in notes/seed/REVIEW.md through fragments 01–16. Corrected a missing input in the survival vacancy estimate, FAILED.md #201. The inverse estimate and calibration use different regimes of torus size, which are sufficient for the polynomial bounds. Next check 17–30, then full-torus closure, bibliography and writing/first-page/figure/render passes. Hashes and verification records stay out of the paper.
+
