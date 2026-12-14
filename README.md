@@ -161,7 +161,7 @@ Found on 13 December 2026. Its papers cite Junge, Kaufman and Meisel (2026); Lev
 
 ## Credits
 
-The mathematics here builds on the published work of many people. Each paper's bibliography says what it uses. The papers behind the headline results cite these works:
+The ideas here come from papers of S. Armstrong, A. Bou-Rabee, C. Campailla, N. Forien, C. Hoffman, T. Johnson, M. Junge, H. Kaufman, L. Levine, F. Liang, J. Meisel, J. Richey, L. T. Rolla, V. Sidoravicius, V. Silvestri, A. Stauffer and L. Taggi, and most of the problems come from Levine and Silvestri (2024). The papers behind the headline results cite these works:
 
 - Armstrong and Bou-Rabee (2026): S. Armstrong and A. Bou-Rabee, *Fluctuation bounds for rotationally invariant first-passage percolation*, [arXiv:2610.42124](https://arxiv.org/abs/2610.42124), 2026.
 - Campailla and Forien (2026): C. Campailla and N. Forien, *Stochastic Sandpile Model: exact sampling and complete graph*, Electron. J. Probab. (accepted 2026), [arXiv:2507.01572](https://arxiv.org/abs/2507.01572).
