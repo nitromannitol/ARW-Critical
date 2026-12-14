@@ -92,14 +92,15 @@ With power-law steps, the seeded model has mean-field asymptotics as the tail ex
 
 ## The agent's latest note
 
-> 2026-12-14 07:25 UTC. Added draft introduction, related-work comparison, overview and proof diagram. notes/seed/obj/seed-figure.pdf shows the simulated avalanche, parameters d=8, λ=1, ρ=.52, 609 sites, 665 edges, 541 bridges (sample19 by seedgraph.py, planar.py, finishgraph.py). Three passes on seed.tex compile 95 pages with no overfull or undefined labels. Main notation revised (ϑ retention, γ₀ heat exponent, 𝔞 leaf cost, 𝒢 integrated heat, 𝒦 local kernel, 𝒩 counts), inline/display fractions normalized and checked against obj/body2. The working sources are notes/seed/[0-9][0-9]-*.tex. Do not rerun revision.py, quotients.py or sentences.py directly, they use earlier copies. Second mathematical/style pass now, then all-page and citation checks.
+> 2026-12-14 07:51 UTC. SSM CLT resumed. For the fixed-target mean F the two-particle relation in external Poisson rates λ gives (∂ᵢ−Pᵢ·∇)(1+(∂ᵢ+Pᵢ·∇)/2)F=δᵢ₀. The corresponding Hessian criterion is in results/curvature.tex. A positive gradient on the lattice solves the trace equation with I−P² in the rates on summing over a source-free patch, up to boundary terms. The stochastic sandpile two-particle comparison still lacks a sign. Uniform negative dependence is false, FAILED 203. Exploring operator extensions preserving positivity for homogeneous input.
 
 ## Supplementary results
 
 Lemmas, partial results and work toward the open questions, sorted by topic, newest first.
 
-### Seeded ARW in high dimensions (23)
+### Seeded ARW in high dimensions (24)
 
+- [seed](supplementary/seeded-arw/seed.pdf). One particle starts to walk among sleeping particles placed independently on the integer lattice. (**self-contained** · [TeX](supplementary/seeded-arw/seed.tex) · [check](supplementary/seeded-arw/seed-check.md))
 - [memory](supplementary/seeded-arw/memory.pdf). For single-seed activated random walk on~$\Z^d$ with jump rate~$1$ and sleep rate $\lambda > 0$, tracking four generations of an ordered visit tree yields a truncated-history branching comparison whose growth rate matches the second-order critical density prediction $r_2 = s + s u / D + s u (2 + u - 2 s u) / D^2$ through order~$D^{-2}$ (where $D = 2d$ with sleep probability $s = \lambda / (1 + \lambda)$ and jump probability $u = 1 - s$). (**self-contained** · [TeX](supplementary/seeded-arw/memory.tex))
 - [mergers](supplementary/seeded-arw/mergers.pdf). In high-dimensional seeded activated random walk on an odd torus of side~$N$ with independent killing probability $1 / N$ per jump, execute the stabilization in breadth-first order and track the undirected multigraph of surviving jumps realized before each jump. (**self-contained** · [TeX](supplementary/seeded-arw/mergers.tex))
 - [lace](supplementary/seeded-arw/lace.pdf). We reduce the mean-field survival, critical range, and critical jump-count exponents of high-dimensional seeded activated random walk to a single local moment hypothesis in finite-volume avalanches. (**self-contained** · [TeX](supplementary/seeded-arw/lace.tex))
