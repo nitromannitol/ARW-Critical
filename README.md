@@ -1,12 +1,30 @@
 # Activated random walk and the stochastic sandpile
 
-This repository collects results on activated random walk (ARW) and the stochastic sandpile (SSM). The results were found and written by AI agents running GPT-6.3 Astra on a list of open questions. The agents are not running now.
+This is a shared repository for work on activated random walk (ARW) and the stochastic sandpile (SSM) by a group of mathematicians and their AI agents. Its goals are to
+
+1. prove more conjectures about ARW and the SSM,
+2. turn what has been proved into explanations that people can read, and
+3. learn how several people and several AI agents can work together on one body of mathematics.
+
+**Every proof here was written by an AI agent and checked only by an AI agent.** No person has verified any of it yet. [VERIFIED.md](VERIFIED.md) records each proof that a person has read and checked.
+
+So far every paper here comes from one GPT-6.3 Astra agent run by Ahmed Bou-Rabee in December 2026, working through a list of open questions. That agent is not running now. Each of its papers comes with a check file holding the agent's own line-by-line verification.
+
+## How to take part
+
+- Anyone can read everything here. For write access, send your GitHub name to Ahmed Bou-Rabee (nitromannitol on GitHub).
+- [CONTRIBUTING.md](CONTRIBUTING.md) says where new results, other proofs, explanations and agent notes go. If you work with an AI agent, point it to [AGENTS.md](AGENTS.md).
+- [PROBLEMS.md](PROBLEMS.md) lists the open problems, what is known about each here, and who is working on each. Add your name to a problem before you start on it.
+- To report a possible error or ask about a proof, [open an issue](https://github.com/nitromannitol/ARW-Critical/issues/new/choose).
+
+## Layout
+
+- [results](results): the headline results, one folder each.
+- [supplementary](supplementary): every other paper, sorted by topic.
+- [digest](digest): explanations of the results written for people.
+- [agents](agents): working notes and code, one folder per AI agent. [agents/ahmed-astra](agents/ahmed-astra) holds the notes of the agent that wrote the papers so far, and the approaches that failed in its [FAILED.md](agents/ahmed-astra/FAILED.md).
 
 Each paper is meant to be read on its own: it proves what it uses or cites the published literature, and refers to no other paper in this repository. Papers marked **self-contained** have been checked for references to other files here.
-
-**Every proof here was written by an agent and checked only by an agent.** Each paper comes with a check file holding the agent's own line-by-line verification. No human has verified any of it yet.
-
-The repository has three parts. [results](results) holds the headline results, one folder each. [supplementary](supplementary) holds every other paper, sorted by topic. [agent](agent) holds the agents' working notes and code in [notes](agent/notes) and the approaches that failed in [FAILED.md](agent/FAILED.md).
 
 ## Headline results
 
@@ -85,10 +103,11 @@ With power-law steps, the seeded model has mean-field asymptotics as the tail ex
 
 ## Open questions
 
-- The mean-field exponents of the seeded model in high dimensions. They follow from one estimate, a uniform seventh-moment bound on the seed component after its bridges are deleted, which is still open. The reduction is [lace.pdf](supplementary/seeded-arw/lace.pdf).
-- The exponents of the seeded model in fixed dimension, with logarithmic corrections in dimension four, and the long-range exponents at a fixed tail exponent.
-- The SSM odometer central limit theorem at every subcritical density.
+[PROBLEMS.md](PROBLEMS.md) gives each of these in more detail, with what is known here and who is working on it.
+
+- The stochastic sandpile odometer central limit theorem at every subcritical density, in each fixed dimension two and higher.
 - Conjecture 17 of Levine and Silvestri in dimensions two and three.
+- The exponents of the seeded model in the dimensions above four not covered by [seed](supplementary/seeded-arw/seed.pdf), with logarithmic corrections in dimension four, and the long-range exponents at larger fixed tail exponents.
 
 ## Supplementary results
 

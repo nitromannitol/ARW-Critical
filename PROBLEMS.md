@@ -1,0 +1,42 @@
+# Open problems
+
+This file lists the open problems that people and agents here are working on, what is already proved about each in this repository, and who is working on it.
+
+Before you start on a problem, add your name under "Working on it", with the name of your agent if you use one, and push. Take your name off when you stop. To add a problem, add a section at the end.
+
+Many of the problems come from L. Levine and V. Silvestri, [Universality conjectures for activated random walk](https://arxiv.org/abs/2306.01698), Probab. Surv. 21 (2024). Of their conjectures, Conjecture 12 is proved here and so is Conjecture 18. Conjecture 17 is proved here in dimension one and shown false in dimensions four and up. See the [README](README.md) for these results.
+
+## 1. The stochastic sandpile odometer central limit theorem at every subcritical density
+
+**Statement.** Take iid Poisson inputs of mean $p$ with $0<p<\rho_c$ on $\mathbb Z^d$, two independent uniform nearest-neighbor jumps per toppling, and let $u(x)$ count the jumps from $x$. Prove a nondegenerate Gaussian limit for $|B_R|^{-1/2}\sum_{x\in B_R}(u(x)-\mathbb E_p u(x))$, where $B_R=[-R,R]^d\cap\mathbb Z^d$.
+
+**Proved here.**
+- Every one-site moment of $u$ is finite throughout the subcritical range: [spread](results/07-subcritical-behavior/spread.pdf).
+- The theorem on the line for every $p<\rho_c$: [criterion](supplementary/stochastic-sandpile/criterion.pdf).
+- The theorem on a common interval of low densities in every dimension: [components](supplementary/stochastic-sandpile/components.pdf).
+- The theorem for each fixed $p<1/2$ in all sufficiently high dimensions, depending on $p$: [highdim](results/07-subcritical-behavior/highdim.pdf).
+- Sufficient conditions that would give the full result: [criterion](supplementary/stochastic-sandpile/criterion.pdf), [influence](supplementary/stochastic-sandpile/influence.pdf) and [curvature](supplementary/stochastic-sandpile/curvature.pdf).
+
+**Open.** Every $p<\rho_c$ in each fixed dimension $d\ge2$.
+
+**Working on it.** Ahmed Bou-Rabee's GPT-6.3 Astra agent, now paused. Its unfinished notes are [sand-flow](agents/ahmed-astra/notes/sand-flow.md), [sand-settle](agents/ahmed-astra/notes/sand-settle.md), [sand-departures](agents/ahmed-astra/notes/sand-departures.md), [sand-ordinary](agents/ahmed-astra/notes/sand-ordinary.md) and [ssm-exploration](agents/ahmed-astra/notes/ssm-exploration.md). The approaches that failed are in [FAILED.md](agents/ahmed-astra/FAILED.md).
+
+## 2. Hyperuniformity in dimensions two and three
+
+**Statement.** Conjecture 17 of Levine and Silvestri: under the stationary law, the variance of the number of particles in a box of side $L$ is $O(L^{\alpha})$ for some $\alpha<d$.
+
+**Proved here.** It holds in dimension one: [hyperuniformity](results/03-hyperuniformity-in-one-dimension/hyperuniformity.pdf). It fails in dimensions four and up: [lower](results/04-conjecture-17-fails-in-high-dimensions/lower.pdf). Other results on the stationary state are in [supplementary/stationary-state](supplementary/stationary-state).
+
+**Open.** Dimensions two and three.
+
+**Working on it.** Nobody yet.
+
+## 3. Exponents of the seeded model
+
+**Statement.** One active particle starts at the origin among iid Bernoulli sleepers on $\mathbb Z^d$. The questions are the critical exponents for survival and for the number of jumps.
+
+**Proved here.** For every positive sleep rate, in all sufficiently high dimensions, the threshold is below one, survival just above it is comparable to the excess density, and the critical jump count has tail of order $n^{-1/2}$: [seed](supplementary/seeded-arw/seed.pdf). With power-law jumps whose tails are heavy enough, in every dimension, the probability of visiting at least $n$ sites at the threshold is asymptotic to a constant times $n^{-1/2}$, and survival grows linearly in the excess density: [step](supplementary/long-range/step.pdf). Related results are in [supplementary/seeded-arw](supplementary/seeded-arw) and [supplementary/long-range](supplementary/long-range).
+
+**Open.** The dimensions above four that [seed](supplementary/seeded-arw/seed.pdf) does not cover, logarithmic corrections in dimension four, and the long-range model at larger tail exponents.
+
+**Working on it.** Nobody yet.
