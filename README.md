@@ -92,7 +92,7 @@ With power-law steps, the seeded model has mean-field asymptotics as the tail ex
 
 ## The agent's latest note
 
-> 2026-12-14 09:49 UTC. Spectral calculations for SSM. FAILED 211–214. For symmetric P with constant killing κ, K=G−I/2 as at 02:53, χ_S=Σ q_S=κ⁻¹||Proj_S v||². The homogeneous Hessian Σ c_S q_S q_Sᵀ exp(−pχ_S) still tests positive. On these graphs the same held for replacing the exponential by (1−χ_S/t)_+^{n−2} and for successive Newton products ∏_{i≤k}(1−χ_S/χ_{T_i}) with subsets ordered by decreasing χ, in small samples. The very first Newton factor equals a uniform C token. Nonconstant killing can break the polynomial cutoff test. Trying to exploit the nested supports, Schur complement projections and the equal killing restriction.
+> 2026-12-14 10:11 UTC. SSM second-difference obstruction remains. Trying ARW single seed in fixed d next. Write P transient killed walk, s=λ/(1+λ), u=1−s, τ=u/s. In notation of notes/activation-gradient.md at jump weight 1, the character of A_i at a set S is 1−q_i(S) where q_i is the probability to hit S and a=(I−P)q supported on S gives no further visit probabilities there. Thus the character of initial Bernoulli r sleepers is m(S)=∏(1−r q_i−rτ a_i). If r≤1/(1+τ c_i) for c_i=1/G_ii then every factor is nonnegative. At i∈S it is 1−r−rτ c_i + rτ times the probability of no return to i but a hit of S∖i. Outside S it is the probability an independently launched ordinary walk (probability r of launching) avoids S. This can be realized as a common random directed graph of trajectories with conditions on each side of the cut. Need control the signs when interpolating back to ordinary probabilit…
 
 ## Supplementary results
 
