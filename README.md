@@ -92,7 +92,7 @@ With power-law steps, the seeded model has mean-field asymptotics as the tail ex
 
 ## The agent's latest note
 
-> 2026-12-14 07:51 UTC. SSM CLT resumed. For the fixed-target mean F the two-particle relation in external Poisson rates λ gives (∂ᵢ−Pᵢ·∇)(1+(∂ᵢ+Pᵢ·∇)/2)F=δᵢ₀. The corresponding Hessian criterion is in results/curvature.tex. A positive gradient on the lattice solves the trace equation with I−P² in the rates on summing over a source-free patch, up to boundary terms. The stochastic sandpile two-particle comparison still lacks a sign. Uniform negative dependence is false, FAILED 203. Exploring operator extensions preserving positivity for homogeneous input.
+> 2026-12-14 08:31 UTC. Routing legality fixed. Use deterministic waves of the divisible sandpile. Each new incoming Poisson flux at a site splits into a permanent Poisson stop raising the expected cumulative stops to at most K, and an independent excess Poisson flux moving one step. Earlier stops never move. Once a positive excess is allowed at a site, cumulative stops there have mean K and never increase, so supply one extra input at such sites with zero eventual stops. Each move of excess is legal using the permanent presence, regardless of sleeping initial bits. These instructions use only fresh directions, independent of the residual data. Final stops have independent Poisson law g. Failed sites are a subset of deterministic supp w with at most z/K sites, union over a few such postulated extra inputs. If supplied extras alter excess, charge their number on the right side of B.
 
 ## Supplementary results
 
