@@ -1,304 +1,397 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amsthm,amssymb,mathtools}
-\usepackage[hidelinks]{hyperref}
-\newtheorem{theorem}{Theorem}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[bookmarksnumbered,hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\numberwithin{equation}{section}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\N}{\mathbb N}
-\newcommand{\E}{\mathbb E}
-\renewcommand{\P}{\mathbb P}
-\newcommand{\ind}{\mathbf1}
-\newcommand{\G}{\mathcal G}
-\newcommand{\T}{\mathcal T}
-\newcommand{\Emax}{\mathcal E}
-\newcommand{\Lout}{\mathsf L}
-\newcommand{\Rout}{\mathsf R}
-\newcommand{\rev}{\mathrm{rev}}
-\newcommand{\diam}{\mathrm{diam}}
-\newcommand{\bx}{\mathbf b}
-\newcommand{\ee}{\mathrm e}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\uvec}{\mathbf{1}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\st}{\preceq_{\mathrm{st}}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\Tr}{\mathcal{T}}
+\newcommand{\h}{\mathcal{H}}
+\newcommand{\Lap}{\mathcal{L}}
 \newcommand{\eps}{\varepsilon}
-\newcommand{\Om}{\Omega}
-\newcommand{\norm}[1]{\left\Vert #1\right\Vert}
-\newcommand{\abs}[1]{\left| #1\right|}
-\newcommand{\inftybox}[1]{\left| #1\right|_\infty}
-\newcommand{\Qm}{Q}
-\newcommand{\Dmax}{\mathcal D}
-\newcommand{\err}{\mathcal E}
-\newcommand{\ov}{\overline}
-\newcommand{\R}{\mathbb R}
-\newcommand{\Cset}{\mathcal C}
-\newcommand{\HH}{\mathcal H}
-
-
-\newcommand{\Var}{\operatorname{Var}}
-\newcommand{\Cov}{\operatorname{Cov}}
-\newcommand{\D}{\mathcal D}
-\newcommand{\h}{\mathcal H}
+\newcommand{\abs}[1]{\left|#1\right|}
 \newcommand{\sinf}[1]{\|#1\|_\infty}
-\newcommand{\mx}[1]{|#1|_\infty}
 \newcommand{\dist}{\operatorname{dist}}
-\newcommand{\psin}[1]{\left\|#1\right\|_{\psi_1}}
-\newcommand{\SBox}{\mathsf S}
-\newcommand{\uvec}{\mathbf1}
 \newcommand{\raw}{\mathrm{raw}}
 \newcommand{\tr}{\mathrm{tree}}
-\newcommand{\Lap}{\mathcal L}
+
 \title{Incompressibility of wired activated random walk}
-\author{Research note on the stationary law}
-\date{13 December 2026}
+\author{}
+\date{}
+
 \begin{document}
 \maketitle
 
 \begin{abstract}
-For the wired stationary law of activated random walk in dimension at least two we prove exponential upper tails in the volume for every fixed density excess above the limiting mean. This gives Conjecture 18 of Levine and Silvestri in these dimensions. We cover configurations by a finite list in the metric of their walk potentials. Each list entry specifies a signed source for which the departures of the stationary sampler are almost constant, with high probability even conditional on any terminal configuration covered by that entry. This permits simultaneous tests in independent subcubes. A comparison using the determinant of the killed walk operator then removes the restriction on the size of the ambient cube.
+For the wired stationary law of activated random walk in dimension $d \ge 2$, we prove exponential upper tails in the volume for every fixed density excess above the limiting mean, together with the matching exponential lower tails for large cubes. This establishes the incompressibility conjecture of Levine and Silvestri in dimensions $d \ge 2$. We cover configurations by a finite deterministic net in the metric of their walk potentials. Each net element specifies a signed source for which the departures of the signed stationary sampler are almost constant, with high probability even conditional on any terminal configuration covered by that net element, permitting simultaneous tests in independent subcubes. A comparison using the determinant of the killed walk Laplacian then removes the restriction on the size of the ambient cube.
 \end{abstract}
 
-\section{Statement and inputs}
-Use nearest-neighbor simple symmetric walk on $\Z^d$, $d\ge2$, with sleep rate $0<\lambda<\infty$. Write $\pi_U$ for the law of stabilizing one active particle per site in a finite set $U$ with killing on exit. Code a sleeper by one and write $\eta$ for the resulting vector, $N_A=\sum_{i\in A}\eta_i$. Use the domain monotonicity and convergence of \texttt{wired.tex} and \texttt{lower.tex}. In particular $\pi_U$ on any union of nonadjacent subcubes stochastically dominates the product of their individual wired laws, and on $U$ it is dominated by the translation invariant limit $\pi$. Write $\rho=\E_\pi\eta_0$, $B_L=\{1,\ldots,L\}^d$.
+\section{Introduction and main result}
+
+Consider simple symmetric nearest-neighbor activated random walk (ARW) on $\Z^d$ ($d \ge 2$) with jump rate $1$ and fixed sleep rate $\lambda \in (0, \infty)$. Each active particle jumps at rate $1$ to a uniformly random nearest neighbor in $\Z^d$ and attempts to fall asleep at rate $\lambda$ when alone at its site; arrivals of active particles wake sleeping particles. On a finite subset $U \subset \Z^d$, particles jumping out of $U$ are killed and removed. Let $\pi_U$ denote the stationary distribution of the driven-dissipative (wired) ARW Markov chain on $U$, obtained by stabilizing one active particle per site of $U$ \cite{LL24} (see also \cite[Section~4]{LS} and Section~\ref{sec:mono}). Represent a stable configuration by a bit vector $\eta \in \{0,1\}^U$ (coding a sleeper by $1$ and a vacancy by $0$), and write $N_A = \sum_{i \in A} \eta_i$ for $A \subseteq U$.
+
+In Section~\ref{sec:mono} we establish stochastic domain monotonicity of $\pi_U$, which implies that as $U \uparrow \Z^d$ along any exhaustion by finite subsets, $\pi_U$ converges locally to a unique translation-invariant probability measure $\pi$ on $\{0,1\}^{\Z^d}$. Write $\rho = \E_\pi[\eta_0]$ for its limiting single-site density, and let $B_L = \{1, \ldots, L\}^d$.
 
 \begin{theorem}\label{th:main}
-For each $\delta>0$ there is $c=c(d,\lambda,\delta)>0$ such that for all $L\ge1$,
+Let $d \ge 2$ and $\lambda \in (0, \infty)$. For every $\delta > 0$, there exists $c = c(d, \lambda, \delta) > 0$ such that for all $L \ge 1$,
 \[
- \P_\pi(N_{B_L}\ge(\rho+\delta)L^d)\le e^{-cL^d}.
+ \P_\pi\!\big(N_{B_L} \ge (\rho + \delta) L^d\big) \le e^{-c L^d}.
 \]
-The same upper bound holds for any $\pi_U$ with $U\supset B_L$. For the lower tail $N_{B_L}\le(\rho-\delta)L^d$ the same conclusions hold for all sufficiently large $L$.
+The same upper bound holds under $\pi_U$ for every finite $U \subset \Z^d$ containing $B_L$. For the lower tail $\{N_{B_L} \le (\rho - \delta) L^d\}$, the same exponential bound holds under $\pi$ and under every $\pi_U$ with $U \supseteq B_L$ for all sufficiently large $L$.
 \end{theorem}
 
-The upper tail is the statement of Conjecture 18 in Section 4.5 of Levine and Silvestri, \emph{Universality Conjectures for Activated Random Walk}, in the supplied version. The one-dimensional question is treated separately in the project records. Our argument concerns a fixed density gap. It gives no variance exponent below $d$.
+The upper tail in Theorem~\ref{th:main} establishes the incompressibility conjecture of Levine and Silvestri \cite[Section~4]{LS} in all dimensions $d \ge 2$. Our proof addresses a fixed density gap $\delta > 0$ and does not give a variance exponent below $d$.
 
-Here and below $P$ is the full walk kernel, $P_U$ its restriction to $U$, $\Lap=I-P$, $G_U=(I-P_U)^{-1}$ and $p_U=(I-P_U)\uvec$. For $U$ contained in a cube of side $n$,
-\begin{equation}\label{eq:green}
- \sinf{G_U\uvec}\le C_0n^2,\qquad
- 0\le G_U(i,x)\le G_U(x,x)\le g_n=C_0\log(2n).
+We fix notation used throughout. Let $\N_0 = \{0, 1, 2, \ldots\}$. Write $i \sim j$ if $i, j \in \Z^d$ are nearest neighbors, $u_+ = \max(u, 0)$ for reals or coordinatewise for vectors, and $\sinf{f} = \max_x |f(x)|$. Let $P$ be the simple symmetric walk transition matrix on $\Z^d$, $P_U$ its restriction to $U \times U$, $\Lap = I - P$, $G_U = (I - P_U)^{-1}$, and $p_U = (I - P_U)\uvec$, where $\uvec$ is the constant function $1$ on the domain under consideration. Extend functions on a finite set $U$ by zero outside $U$ unless noted otherwise, and write $\langle f, g \rangle = \sum_{x \in \Z^d} f(x)g(x)$ for finitely supported functions. Constants $c, C, C_0, C_d, \ldots$ may depend on $d$ (and on no other parameters unless indicated).
+
+
+\section{Domain monotonicity and the wired local limit}\label{sec:mono}
+
+In this section we work on an arbitrary finite vertex set $V$ equipped with a nonnegative substochastic matrix $P = (P_{ij})_{i,j \in V}$ having zero diagonal and spectral radius strictly less than $1$, an absorbing sink $\partial$ with $P_{i\partial} = 1 - \sum_{j \in V} P_{ij}$ (allowing labeled sink edges), and site sleep rates $\lambda_i \in (0, \infty)$. Set $s_i = \lambda_i / (1 + \lambda_i) \in (0, 1)$ and $\alpha_i = (1 - s_i)/s_i = \lambda_i^{-1}$. Identify stable configurations $\eta \in \{0,1\}^V$ with subsets of $V$, and write $\mu \st \nu$ if $\langle f, \mu \rangle \le \langle f, \nu \rangle$ for every coordinatewise nondecreasing $f : \{0,1\}^V \to \R$, where $\langle f, \mu \rangle = \sum_\eta f(\eta)\mu(\eta)$ and $\|\mu\|_1 = \sum_\eta |\mu(\eta)|$. For $h \in \N_0^V$, write $\mathcal{L}_V(h)$ for the terminal distribution starting from $h_i$ active particles at each $i \in V$ and no sleepers, and set $\pi_V = \mathcal{L}_V(\uvec_V)$. On any subset $U \subseteq V$, restrict $P$ to $U \times U$ and send jumps leaving $U$ to $\partial$.
+
+\begin{theorem}\label{mono:th}
+For every transient finite network $(V, P, (\lambda_i)_{i \in V})$ as above,
+\begin{align}
+ h \le h' \quad &\Longrightarrow \quad \mathcal{L}_V(h) \st \mathcal{L}_V(h'), \label{mono:input}\\
+ U \subseteq V \quad &\Longrightarrow \quad \mathcal{L}_U(h|_U) \st \mathcal{L}_V(h)|_U. \label{mono:domain}
+\end{align}
+In particular, $\pi_U \st \pi_V|_U$ whenever $U \subseteq V$.
+\end{theorem}
+
+\begin{corollary}\label{mono:cor}
+For simple symmetric random walk on $\Z^d$ ($d \ge 1$) and fixed $\lambda \in (0, \infty)$, the measures $\pi_U$ converge locally along every exhaustion $U \uparrow \Z^d$ by finite subsets to a single translation-invariant probability measure $\pi$ on $\{0,1\}^{\Z^d}$. For every finite $U \subset \Z^d$, $\pi_U \st \pi|_U$; moreover, if $A_1, \ldots, A_m \subset U$ are pairwise disjoint and nonadjacent finite subsets (no edge connects distinct $A_k$), then $\bigotimes_{k=1}^m \pi_{A_k} \st \pi_U|_{\bigsqcup_k A_k} \st \pi|_{\bigsqcup_k A_k}$.
+\end{corollary}
+
+\begin{proof}[Proof of Corollary~\ref{mono:cor} from Theorem~\ref{mono:th}]
+Every finite subset $U \subset \Z^d$ has a transient restricted walk. For any finite $T \subset \Z^d$, the probability $\pi_U(\eta_x = 1 \text{ for all } x \in T)$ is nondecreasing in $U \supseteq T$ by \eqref{mono:domain}, so it converges along any exhaustion to its supremum over all finite supersets. Finite inclusion--exclusion yields consistent cylinder limits independent of the exhaustion, defining a unique translation-invariant measure $\pi$ on $\{0,1\}^{\Z^d}$, with $\pi_U \st \pi|_U$ by taking limits in $\pi_U \st \pi_W|_U$. For pairwise nonadjacent $A_1, \ldots, A_m \subset U$, letting $W = \bigsqcup_{k=1}^m A_k$, the disconnected network $W$ has independent stabilizations on its components, so $\pi_W = \bigotimes_{k=1}^m \pi_{A_k}$; applying \eqref{mono:domain} to $W \subseteq U$ gives $\bigotimes_{k=1}^m \pi_{A_k} \st \pi_U|_W \st \pi|_W$.
+\end{proof}
+
+We adapt the backward-instruction-modification method of Forien \cite[Lemma~7 and Section~3]{Forien} to compare full configurations on arbitrary finite networks via site-avoidance projections.
+
+\begin{proof}[Proof of Theorem~\ref{mono:th}]
+Work in the sitewise instruction representation: each $i \in V$ carries an independent stack of i.i.d.\ instructions, each a sleep attempt with probability $s_i$ and a jump to $j \in V \cup \{\partial\}$ with probability $(1-s_i)P_{ij}$. Given initial bit $b \in \{0,1\}$ and $l \ge 1$ cumulative active arrivals at $i$, the required number of jumps to local stability is $l + b - \beta_{l+b-1}$ (where $\beta_k$ indicates a sleep attempt between the $k$th and $(k+1)$st jumps), and $0$ if $l = 0$; this is nondecreasing in $l$. A first-excess comparison against any complete stabilization proves the abelian property (including counts across labeled sink edges), delayed additions, almost sure termination (via shortest paths to $\partial$), and freshness of unused instructions. Moreover, starting from any stable state and adding $\uvec_V$, holding one active particle at each site and routing the excess by compulsory jumps to $\partial$ leaves fresh instructions stabilizing $\uvec_V$, so the product of single-site addition operators maps every probability measure to $\pi_V = \mathcal{L}_V(\uvec_V)$; by commutation, $\pi_V$ is invariant under every single-site addition (and unique under uniform drive).
+
+Introduce a formal indeterminate $\zeta$ weighting a designated subset of sink edges, with $P_{i\partial} = p_i^0 + p_i^1$ separating ordinary and designated sink probabilities. On signed measures on $\{0,1\}^V$ (standard basis $\delta_T$ for $T \subseteq V$), let $\mathsf{A}_i(\zeta)$ add an active particle at $i$ and stabilize, multiplying outcomes with $k$ designated exits by $\zeta^k$. For $D \subseteq V$, let $\mathsf{A}_j^D(\zeta)$ ($j \in V \setminus D$) act on measures on $\{0,1\}^{V \setminus D}$ by assigning weight $0$ to outcomes with any jump into $D$, and set $\mathsf{A}_j^D = 0$ for $j \in D$. Put
+\[
+ \mathsf{B}_i^D = \sum_{j \in V} P_{ij} \mathsf{A}_j^D + (p_i^0 + p_i^1 \zeta)\id, \qquad
+ \mathsf{R}_i^D = s_i^{-1}\mathsf{A}_i^D - \alpha_i \mathsf{B}_i^D \qquad (i \in V),
+\]
+omitting the superscript for $D = \varnothing$. By commutation, compulsory jumping of two particles at $i$, and conditioning on the first instruction at an empty site $i \notin D$,
+\begin{equation}\label{mono:alg}
+ \mathsf{A}_i^D(\mathsf{A}_i^D - \mathsf{B}_i^D) = 0 \quad (i \in V), \qquad
+ \prod_{i \in T} \mathsf{R}_i^D \delta_\varnothing = \delta_T \quad (T \subseteq V \setminus D).
 \end{equation}
-These estimates follow by stopping squared displacement and integrating the continuous-time heat kernel, as detailed in Section 2 of \texttt{local.tex}. We use also the interior harmonic difference bound from that note. In a cube of side $n$ a harmonic function bounded by $H$ including the exterior neighbor boundary has first neighbor differences at most $C H/n$ in the central half. Further differences of any fixed order $j$ are bounded by $C_j H/n^j$ on a smaller central cube by iterating the first bound on nested cubes, since differences are harmonic where the translated equations hold. Constants may depend on $d$ throughout.
+In the commutative $\R(\zeta)$-algebra generated by $(\mathsf{A}_i)_{i \in V}$ modulo $\mathsf{A}_i^2 = \mathsf{A}_i \mathsf{B}_i$, reducing non-squarefree monomials of bounded degree by replacing $\mathsf{A}_i^2$ with $\mathsf{A}_i \mathsf{B}_i$ gives a finite linear system $(I - H(\zeta)) u = v$ whose transition matrix $H(1)$ is transient, hence $\det(I - H(1)) \ne 0$ and $I - H(\zeta)$ is invertible over $\R(\zeta)$. Thus the $2^{|V|}$ squarefree monomials span, while \eqref{mono:alg} shows the evaluation map $p(\mathsf{A}) \mapsto p(\mathsf{A})\delta_\varnothing$ is surjective onto the $2^{|V|}$-dimensional measure space, hence an isomorphism (and likewise on each $V \setminus D$).
 
-\subsection{Stack facts used}
-We state explicitly the results from \texttt{reverse.tex}, \texttt{tree.tex} and \texttt{ceilings.tex} which we use. The raw stacks at each site $i$ consist of independent directions $e_i(l)$ uniform on the $2d$ neighbors and independent Bernoulli bits $b_i(l)$ of parameter $\lambda/(1+\lambda)$, $l\in\Z$. Sites are independent. For $y\in\Z^U$ use directions at indices $1,\ldots,y_i$ for $y_i\ge0$ and subtract the directions at indices $y_i+1,\ldots,0$ for $y_i<0$. Denote the directed counts by $Q_{ij}(y_i)$ and internal deliveries by $C_e(y)_j=\sum_{i\in U}Q_{ij}(y_i)$ for $j\in U$.
+Substitution $\mathsf{A}_j \mapsto \mathsf{A}_j^D$ therefore defines a linear map $\mathfrak{q}_D(\zeta)$ from measures on $\{0,1\}^V$ to measures on $\{0,1\}^{V \setminus D}$ with polynomial entries in $\zeta$ (by \eqref{mono:alg}), satisfying $\mathfrak{q}_D \mathsf{A}_j = \mathsf{A}_j^D \mathfrak{q}_D$ and composing across disjoint $D_1, D_2$ to $\mathfrak{q}_{D_1 \cup D_2}$. Let $\mathfrak{e}_D$ embed measures on $\{0,1\}^{V \setminus D}$ with $D$ empty; then $\mathfrak{q}_D \mathfrak{e}_D = \id$. For $D = \{i\}$, set $\mathfrak{q}_i = \mathfrak{q}_{\{i\}}$ and $\mathfrak{Q}_i = \mathfrak{e}_{\{i\}} \mathfrak{q}_i$. Since $\mathsf{R}_i^{\{i\}} = -\alpha_i \mathsf{B}_i^{\{i\}}$, decomposing $\mu$ into its slices $\mu_i^0, \mu_i^1$ at $\eta_i = 0, 1$ gives
+\begin{equation}\label{mono:proj}
+ \mathfrak{q}_i \mu = \mu_i^0 - \alpha_i \mathsf{B}_i^{\{i\}} \mu_i^1
+\end{equation}
+(and identically in each reduced graph $V \setminus D$). On any active-addition product $\prod_j \mathsf{A}_j^{h_j} \delta_\varnothing$, $\mathfrak{q}_i$ gives the unnormalized exit-weighted terminal law on the event that $i$ receives no particles.
 
-\begin{enumerate}
-\item The selection event $\G_U$ of \texttt{reverse.tex} uses only indices at most zero. Its probability is $\det(I-P_U)$, the conditional law of $b(0)$ is $\pi_U$, and $\G_U$ implies $\G_A$ for every $A\subset U$.
-\item In the tree law the only conditioning on the raw stacks is that the index-zero arrows have no internal cycle. For any deterministic $t\in\Z^U$ consider the least signed solution
+Set $\zeta = 1$ and define the cone $\mathcal{K} = \{\mu \ge 0 : \mathfrak{Q}_i \mu \ge 0 \text{ for all } i \in V\}$. Then $\mathcal{L}_V(h) \in \mathcal{K}$ for every $h \in \N_0^V$. We verify two cone properties:
+\begin{itemize}
+\item \emph{Cone preservation:} For $\mu \in \mathcal{K}$ and $i, j \in V$, we have $\mathfrak{Q}_i \mathfrak{Q}_j \mu \le \mathfrak{Q}_i \mu$. Indeed, for $i = j$ this is idempotence; for $i \ne j$, putting $\nu = \mathfrak{q}_j \mu \ge 0$, applying \eqref{mono:proj} at $i$ to $\mathfrak{e}_{\{j\}}\nu$ and discarding outcomes of $\mathsf{B}_i^{\{i\}}(\mathfrak{e}_{\{j\}}\nu)_i^1$ that visit $j$ increases the expression to $\mathfrak{e}_{\{i,j\}}\mathfrak{q}_{\{i,j\}}\mu$; computing $\mathfrak{q}_{\{i,j\}}\mu$ by projecting $i$ first and dropping the subtracted term at $j$ bounds it above by $\mathfrak{Q}_i \mu$. Since $0 \le \mathfrak{Q}_j \mu \le \mu$, the operator $\mathcal{M}_j = \id - s_j \mathfrak{Q}_j$ preserves $\mathcal{K}$ without increasing $\|\cdot\|_1$.
+\item \emph{Single-addition monotonicity:} For $\mu \in \mathcal{K}$ and coordinatewise nondecreasing $f$, $\langle f, (\mathsf{A}_i - \id)\mu \rangle \ge 0$. Indeed, $\ker \mathfrak{q}_i = \operatorname{im}(\id - \mathfrak{Q}_i)$ is spanned by squarefree monomials containing $\mathsf{A}_i$, so $(\mathsf{A}_i - \mathsf{B}_i)(\id - \mathfrak{Q}_i) = 0$ by \eqref{mono:alg}. Using $s_i \mathsf{R}_i = \mathsf{A}_i - (1-s_i)\mathsf{B}_i$ gives the recursion
+\[
+ (\mathsf{A}_i - \id)\mu = s_i(\mathsf{R}_i - \id)\mathfrak{Q}_i \mu + \sum_{j \in V} P_{ij} (\mathsf{A}_j - \id) \mathcal{M}_i \mu.
+\]
+The first term pairs nonnegatively with $f$ since $\mathfrak{Q}_i \mu \ge 0$ is vacant at $i$ and $\mathsf{R}_i$ fills $i$. Iterating $l$ times along $P$ (updating by $\mathcal{M}_k$ before jumping from $k$) leaves a remainder bounded by $2\sinf{f}\|\mu\|_1 \sum_j (P^l)_{ij} \to 0$.
+\end{itemize}
+Iterating the second property on $\mathcal{L}_V(h) \in \mathcal{K}$ proves \eqref{mono:input}.
+
+Now restore $\zeta$. For a measure-valued polynomial $g(\zeta) = \sum_{k \ge 0} \zeta^k g_k$ and $r \in \Z$, let $\mathsf{T}_r g = \sum_{k \ge \max(r, 0)} g_k$. The tail positivity condition $\mathsf{T}_r(\mathfrak{q}_i(\zeta)\mu(\zeta)) \ge 0$ ($\forall\, i \in V, r \in \Z$) holds for $\delta_\varnothing$ and is preserved by: (1) multiplying by $\mathsf{A}_j(\zeta)$ (by intertwining $\mathfrak{q}_i \mathsf{A}_j = \mathsf{A}_j^{\{i\}} \mathfrak{q}_i$ and convolution with nonnegative coefficients); and (2) truncating $\nu(\zeta) = \sum_{k \ge b} \zeta^k \mu_k$ below any $b \ge 0$ (for $r \ge b$, the first term of \eqref{mono:proj} keeps its tail while the subtracted term decreases; for $r < b$, the tail equals the tail at $b$). Evaluating at $\zeta = 1$ after any finite sequence of operations~(1) and~(2) yields a measure in $\mathcal{K}$.
+
+To prove \eqref{mono:domain}, it suffices to take $U = V \setminus \{x\}$. For $k \ge 1$, modify the stack at $x$ by replacing its $k$th and all subsequent instructions with jumps to $\partial$, letting $\xi_k$ be the terminal configuration from $h$ and $\xi_\infty$ the unmodified result. Stabilize $U$ completely before each instruction at $x$; then $\mathcal{L}(\xi_1)|_U = \mathcal{L}_U(h|_U)$ and $\xi_k \to \xi_\infty$ a.s. Condition on the first $k - 1$ unmodified instructions at $x$, and designate jumps from $U$ to $x$ as the $\zeta$-weighted sink edges of $U$. Starting from $\delta_\varnothing^{(U)}$, add $h|_U$ via operation~(1), and step through instructions $1, \ldots, k-1$ at $x$: letting $D$ count previous jumps at $x$, require $h_x + r - D \ge 1$ for a jump (applying operation~(2), incrementing $D$, and applying $\mathsf{A}_j(\zeta)$ if the jump enters $U$) and $h_x + r - D \ge 2$ for a sleep attempt (since a lone particle would sleep and finish stabilization). Finally impose $h_x + r - D \ge 1$ to reach the $k$th instruction, and set $\zeta = 1$. The resulting unnormalized law $\nu$ on $\{0,1\}^U$ just before instruction $k$ belongs to $\mathcal{K}_U$. Exposing the $k$th instruction at $x$ independently: if it is a sleep attempt then $\xi_k \le \xi_{k+1}$; if it is a sink jump then $\xi_k = \xi_{k+1}$; if it jumps to $j \in U$ then both $\xi_k, \xi_{k+1}$ leave $x$ empty while $U$ changes from $\nu$ to $\mathsf{A}_j^{(U)}\nu$, so single-addition monotonicity on $\mathcal{K}_U$ gives $\mathcal{L}(\xi_k) \st \mathcal{L}(\xi_{k+1})$. Letting $k \to \infty$, restricting to $U$, and iterating vertex removal proves \eqref{mono:domain}.
+\end{proof}
+
+
+\section{Signed tree sampler, reverse selection, and cycle popping}\label{sec:stacks}
+
+Fix a finite subset $U \subset \Z^d$ ($d \ge 2$). Under the \emph{raw law}, each site $i \in U$ carries independent two-sided sequences $(e_i(l))_{l \in \Z}$ of i.i.d.\ uniform nearest neighbors of $i$ in $\Z^d$ and $(b_i(l))_{l \in \Z}$ of i.i.d.\ Bernoulli($\lambda/(1+\lambda)$) bits, independent across sites. For $l \in \Z$, set $Q_{ij}(l) = \sum_{k=1}^l \ind_{\{e_i(k) = j\}}$ if $l \ge 0$ and $Q_{ij}(l) = -\sum_{k=l+1}^0 \ind_{\{e_i(k) = j\}}$ if $l < 0$. For $y, z \in \Z^U$, write $C_e(y)_j = \sum_{i \in U} Q_{ij}(y_i)$ ($j \in U$) and $b(z)_i = b_i(z_i)$. For deterministic $t \in \Z^U$, consider the coordinatewise least solution of
 \begin{equation}\label{eq:sampler}
- z=t+C_e(y),\qquad y=z-b(z),\qquad \eta=b(z).
+ z = t + C_e(y), \qquad y = z - b(z), \qquad \eta = b(z).
 \end{equation}
-Here $b(z)_i=b_i(z_i)$. Under either stack law $y$ is the least supersolution of $y\ge t+C_e(y)-b(t+C_e(y))$, by monotonicity of $k\mapsto k-b_i(k)$. Under the tree law $\eta\sim\pi_U$. Shift the directions by $y$ and the bits by $z$ so these indices become zero. The resulting stacks have the raw law conditional on $\G_U$, by Theorem 1 of \texttt{tree.tex}. In particular the shifted directions $e'$ at strictly positive indices are fresh independent directions even given $\eta$. The vector $q=-y$ is the \emph{least signed} ordinary solution
+The \emph{ordinary} problem replaces $b$ by $0$ (so $y = z$). Let $\Tr_U$ be the event that the index-zero arrows $(e_i(0))_{i \in U}$ contain no directed cycle inside $U$ (conditioning the raw law on $\Tr_U$ gives the \emph{tree law}), and define the reverse selection event
+\[
+ \G_U = \big\{\text{no } w \in \N_0^U \setminus \{0\} \text{ satisfies } -C_e(-w + b(0) - b(-w)) \ge w\big\}.
+\]
+
+\begin{lemma}\label{le:tree}
+Almost surely under the raw law on $U$, the coordinatewise least solution $(z(t), y(t))$ of \eqref{eq:sampler} exists simultaneously for all $t \in \Z^U$, and $y(t)$ is also the coordinatewise least supersolution of $y \ge t + C_e(y) - b(t + C_e(y))$. Under the tree law, $\eta = b(z(t))$ has distribution $\pi_U$ for every deterministic $t \in \Z^U$. Shifting directions by $y = y(t)$ and bits by $z = z(t)$ (setting $e'_i(l) = e_i(y_i + l)$ and $b'_i(l) = b_i(z_i + l)$) pushes forward the tree law onto the raw law conditioned on $\G_U$. In particular, the shifted positive directions $((e'_i(l))_{l \ge 1})_{i \in U}$ are i.i.d.\ uniform and independent of $\eta$, and $q = -y$ is the coordinatewise least signed ordinary solution of
 \begin{equation}\label{eq:inverse}
- q=\eta-t+C_{e'}(q).
+ q = \eta - t + C_{e'}(q),
 \end{equation}
-Also $Q_{ij}(y_i)=-Q'_{ij}(q_i)$, with the prime indicating the shifted directions. In ordinary routing with any integer source a solution is least signed exactly when the arrows at its final indices have no internal cycle. This is the zero-bit instance of selection in \texttt{tree.tex}.
-\item By Lemma 1 of \texttt{ceilings.tex}, backward cycle popping couples the raw and tree samples with counts $a_i\ge0$ having tails $\P(a_i\ge k)=(1-1/G_U(i,i))^k$, $k\ge1$. The popped lists are independent of the resulting tree sample. Indeed conditional on those lists the unused nonpositive directions have the tree law, the positive directions are freshly sampled, and shifting the independent bit stacks preserves their law. If $y^\tr\le0$ then
+with $Q_{ij}(y_i) = -Q'_{ij}(q_i)$ (where $Q'_{ij}$ counts arrows in $e'$). In the ordinary problem with any integer source, a solution is least signed if and only if the arrows at its final indices have no internal directed cycle. Finally, under the raw law, $\G_U$ depends only on indices $l \le 0$, $\P(\G_U) = \P(\Tr_U) = \det(I - P_U)$, and $\G_U \subseteq \G_A$ for every $A \subseteq U$.
+\end{lemma}
+
+\begin{proof}
+Since $k \mapsto k - b_i(k)$ and $l \mapsto Q_{ij}(l)$ are nondecreasing, both $F(z) = t + C_e(z - b(z))$ and $\widetilde{F}(y) = t + C_e(y) - b(t + C_e(y))$ are monotone. By the strong law of large numbers in both directions of every stack, $z - F(z) = (I - P_U)z + o(\sinf{z})$ as $\sinf{z} \to \infty$ simultaneously for all $t \in \Z^U$. Large multiples of $G_U\uvec$ rounded up are supersolutions, finite minima preserve supersolutions, and supersolutions below a fixed one are bounded below (otherwise normalizing a diverging sequence produces a nonzero $v \le 0$ with $(I - P_U)v \ge 0$, contradicting $G_U \ge 0$). Thus the least supersolution exists and is fixed by $F$ (and similarly for $\widetilde{F}$, with $y(t) = z(t) - b(z(t))$ by monotonicity).
+
+At any solution $(z, y)$ with shifted lists $(e', b')$, subtracting $w \in \N_0^U \setminus \{0\}$ from $z$ gives a supersolution if and only if $-C_{e'}(-w + b'(0) - b'(-w)) \ge w$, so leastness is equivalent to $(e', b') \in \G_U$. In the zero-bit case, any $w \in \N_0^U \setminus \{0\}$ with $-C_e(-w) \ge w$ forces all reverse arrows from the support $S = \{i : w_i > 0\}$ to remain in $S$ (summing over $j \in U$), hence forces a directed cycle in $(e_i(0))_{i \in S}$; conversely, the indicator of a directed cycle is a witness. Thus the zero-bit selection test is $\Tr_U$, and inclusion--exclusion over vertex-disjoint directed cycles in $U$ gives $\P(\Tr_U) = \det(I - P_U)$.
+
+On $\Tr_U$, shifting by $(z(t), y(t))$ gives $(e', b') \in \G_U$ with $q = -y(t)$ solving \eqref{eq:inverse} (by additivity $C_{e'}(-y) = -C_e(y)$) and $Q_{ij}(y_i) = -Q'_{ij}(q_i)$, and $q$ is least signed because shifting $e'$ by $q$ recovers $e \in \Tr_U$. Conversely, on $\G_U$, solving \eqref{eq:inverse} with $\eta = b'(0)$ and shifting $e'$ by $q$ and $b'$ by $q - \eta$ recovers $(e, b) \in \Tr_U$ with least solution $y = -q, z = \eta - q$. Partitioning $\Tr_U$ by the countable pair $(z(t), y(t))$ yields a measure-preserving bijection modulo null sets between $\Tr_U$ and $\G_U$ under the raw law, proving $\P(\G_U) = \P(\Tr_U) = \det(I - P_U)$ and pushing the tree law forward to the raw law given $\G_U$. Clearly $\G_U$ and $\eta = b'(0)$ use only indices $l \le 0$ (so positive shifted directions are independent of $\eta$), and extending a witness $w$ by zero yields $\G_U \subseteq \G_A$ for $A \subseteq U$.
+
+Finally, the distribution of $\eta$ is independent of $t$. At $t = \uvec$, we must have $z(\uvec) \ge \uvec$ on $\Tr_U$: otherwise $w = (\uvec - z(\uvec))_+ \ne 0$ satisfies $y(\uvec) \ge -w$ and $-C_e(-w) \ge w$, contradicting $\Tr_U$. Hence $y(\uvec) \ge 0$, using only fresh positive directions and i.i.d.\ bits $(b_i(l))_{l \ge 1}$; a first-excess comparison identifies this solution with the stabilization of $\uvec_U$, so $\eta \sim \pi_U$.
+\end{proof}
+
+\begin{lemma}[Backward cycle-popping coupling]\label{le:pop}
+On any finite $U \subset \Z^d$, there is a coupling of a raw sample $(e^\raw, b^\raw)$ and a tree sample $(e^\tr, b^\tr)$ together with a random vector $a \in \N_0^U$ independent of $(e^\tr, b^\tr)$ such that
+\[
+ \P(a_i \ge k) = \Big(1 - \frac{1}{G_U(i,i)}\Big)^k \qquad (i \in U,\ k = 1, 2, \ldots).
+\]
+For every deterministic $t \in \Z^U$:
+\begin{enumerate}
+\item If $y^\tr(t) \le 0$, then
 \begin{equation}\label{eq:pop}
- y^\raw=y^\tr-a,\qquad \eta^\raw=\eta^\tr,\qquad
- |Q^\raw_{ij}(y^\raw_i)-Q^\tr_{ij}(y^\tr_i)|\le a_i.
+ y^\raw(t) = y^\tr(t) - a, \qquad \eta^\raw(t) = \eta^\tr(t), \qquad
+ \abs{Q^\raw_{ij}(y^\raw_i(t)) - Q^\tr_{ij}(y^\tr_i(t))} \le a_i.
 \end{equation}
-Conversely if $y^\raw+a\le0$ then $y^\tr\le y^\raw+a$. In fact shifting raw stacks back by $a$ translates their solutions by $+a$ because every popped cycle has equal incoming and outgoing counts. A translated solution with nonpositive departures is unaffected by the refresh of positive directions.
+\item Conversely, if $y^\raw(t) + a \le 0$, then $y^\tr(t) \le y^\raw(t) + a$.
 \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Starting from the raw sample $(e^\raw, b^\raw)$ at index vector $m = 0$, repeatedly locate any directed cycle in $U$ formed by $(e^\raw_i(m_i))_{i \in U}$ and decrement $m_i$ by $1$ on that cycle. At every stage $a = -m \in \N_0^U$ satisfies $C_{e^\raw}(-a) = -a$, so termination holds a.s.\ by the strong law argument of Lemma~\ref{le:tree}. Distinct simultaneously available cycles are vertex-disjoint and commute, so by induction on the maximum remaining pops the final vector $a$ and the collection of popped arrow lists are independent of popping order.
+
+Any finite collection of arrow lists poppable in some legal order occurs with probability equal to the product of its arrow probabilities times $\P(\Tr_U) = \det(I - P_U)$, since one may execute that order and then require only that the next layer be acyclic. Thus the remaining nonpositive directions $e^\tr_i(l) = e^\raw_i(l - a_i)$ ($l \le 0$) follow the nonpositive marginal of the tree law independently of the popped lists and $a$. Set $b^\tr_i(l) = b^\raw_i(l - a_i)$ ($l \in \Z$), preserving the i.i.d.\ bit law independently of all directions and $a$, and sample positive directions $(e^\tr_i(l))_{l \ge 1}$ independently. Multiplying row $i$ of $P_U$ by $w \in [0, 1]$ (sending the rest to $\Z^d \setminus U$) multiplies each popped collection's weight by $w^{a_i}$ (since only internal arrows are popped), so the matrix determinant lemma gives
+\[
+ \E[w^{a_i}] = \frac{\det(I - P_U)}{\det(I - P_U(w))} = \frac{1}{1 + (1 - w)(G_U(i,i) - 1)},
+\]
+yielding the stated geometric tails.
+
+Finally, let $\hat{e}_i(l) = e^\raw_i(l - a_i)$ and $\hat{b}_i(l) = b^\raw_i(l - a_i)$ ($l \in \Z$). Because $C_{e^\raw}(-a) = -a$, shifting the raw lists back by $a$ translates every supersolution (and hence the least solution) by $+a$, so $\hat{y}(t) = y^\raw(t) + a$ and $\hat{\eta}(t) = \eta^\raw(t)$. Note that $\hat{e}$ and $e^\tr$ agree on all $l \le 0$ and $\hat{b} = b^\tr$. If $y^\tr(t) \le 0$, then $y^\tr(t)$ uses only nonpositive directions, so it solves the $(\hat{e}, \hat{b})$ equations, giving $\hat{y}(t) \le y^\tr(t) \le 0$; hence $\hat{y}(t)$ also uses only nonpositive directions and solves the $(e^\tr, b^\tr)$ equations, giving $y^\tr(t) \le \hat{y}(t)$. Thus $y^\raw(t) + a = \hat{y}(t) = y^\tr(t)$, $\eta^\raw(t) = \eta^\tr(t)$, and $Q^\raw_{ij}(y^\raw_i) - Q^\tr_{ij}(y^\tr_i)$ is minus the number of popped arrows from $i$ to $j$, bounded in magnitude by $a_i$. Conversely, if $y^\raw(t) + a = \hat{y}(t) \le 0$, then $\hat{y}(t)$ uses only nonpositive directions, so it is a solution (and supersolution) for $(e^\tr, b^\tr)$, giving $y^\tr(t) \le \hat{y}(t) = y^\raw(t) + a$.
+\end{proof}
+
+
+\section{Elementary Green and discrete harmonic estimates}\label{sec:green}
+
+For any finite set $U \subset \Z^d$ ($d \ge 2$) contained in a translate of $B_n$,
+\begin{equation}\label{eq:green}
+ \sinf{G_U \uvec} \le C_0 n^2, \qquad
+ 0 \le G_U(i, x) \le G_U(x, x) \le g_n := C_0 \log(2n).
+\end{equation}
+To verify \eqref{eq:green}, stop the squared Euclidean displacement martingale $|S_k - x|^2 - k$ of simple symmetric random walk at exit from $U$ to get $(G_U\uvec)(x) \le d(n+1)^2 \le C_0 n^2$; the middle inequality follows by stopping at the first visit to $x$. For the diagonal bound, continuous-time rate-$1$ walk $(X_t)_{t \ge 0}$ has independent coordinates, each with max transition probability at most $C(1+t)^{-1/2}$ by integrating $\exp(-(t/d)(1-\cos\theta))$ over $[-\pi,\pi]$, so $\sup_{x,y} \P_x(X_t = y) \le C(1+t)^{-d/2}$. By the lifetime bound and the Markov property on intervals of length $2 C_0 n^2$, survival past $t/2$ has probability at most $C e^{-c t / n^2}$; applying the Markov property at $t/2$ gives $\P_x(X_t = x, \sigma_U > t) \le C(1+t)^{-d/2} e^{-c t / n^2}$, and integrating over $t \ge 0$ yields $G_U(x,x) \le C_0 \log(2n)$ for $d \ge 2$.
+
+We also record the interior difference bound for discrete harmonic functions. Let $u$ be discrete harmonic ($\Lap u = 0$) on a cube of side $n$, with $|u| \le H$ on the cube and its exterior boundary. Then every nearest-neighbor difference of $u$ on the concentric half-cube has magnitude at most $C H / n$. Indeed, shifting to $\{1, \ldots, m-1\}^d$ ($m = n + 1$) and decomposing $u$ into $2d$ face contributions, the contribution of the face $x_d = m$ has the discrete sine expansion
+\[
+ \sum_{1 \le k_1, \ldots, k_{d-1} < m} c_k \frac{\sinh(\gamma_k x_d)}{\sinh(\gamma_k m)} \prod_{j=1}^{d-1} \sin\!\Big(\frac{\pi k_j x_j}{m}\Big), \qquad
+ \cosh \gamma_k = 1 + \sum_{j=1}^{d-1}\Big(1 - \cos\frac{\pi k_j}{m}\Big),
+\]
+with $|c_k| \le 2^{d-1} H$. Since $\gamma_k \asymp |k|/m$, on the concentric half each mode contributes at most $C H (|k|/m) e^{-c|k|}$ to a nearest-neighbor difference, and summing over $k$ yields $C H / n$. Iterating on nested concentric cubes bounds mixed forward differences of any fixed order $j$ on a smaller concentric cube by $C_j H / n^j$.
+
+For any subcube $A \subset U$ and $f = G_U v$ extended by zero outside $U$, letting $\h_A f$ denote the discrete harmonic extension to $A$ of the boundary values of $f$ on $\partial A$, applying $I - P_A$ gives
+\begin{equation}\label{eq:restriction}
+ G_A(v|_A) = f|_A - \h_A f, \qquad \sinf{G_A(v|_A)} \le 2\sinf{f}.
+\end{equation}
+
 
 \section{Conditional control of the inverse}
+
 \begin{lemma}\label{le:inverse}
-Let $U$ be contained in a cube of side $n$ and use a deterministic signed source $t$. Fix any terminal configuration $\eta$ of positive probability in the tree experiment. Suppose
+Let $U \subset \Z^d$ be contained in a translate of $B_n$ and fix a deterministic signed source $t \in \Z^U$. Fix any terminal configuration $\eta \in \{0,1\}^U$ with $\pi_U(\eta) > 0$, and put $h = G_U(\eta - t)$. Suppose
 \begin{equation}\label{eq:high}
- B/2\le h_i\le 2B\quad(i\in U),\qquad h=G_U(\eta-t).
+ B/2 \le h_i \le 2B \qquad (i \in U).
 \end{equation}
-For $v\ge1$ put $D=C(\sqrt{B g_n v}+g_n v)$. If $D\le B/4$ then, conditional on this $\eta$, outside probability $C |U|e^{-v}$,
+For $v \ge 1$, put $D = C(\sqrt{B g_n v} + g_n v)$ with $C$ a sufficiently large dimensional constant. If $D \le B/4$, then under the tree law on $U$ conditioned on terminal configuration $\eta$, outside probability $C |U| e^{-v}$,
 \[
- \sinf{y+h}\le D,\qquad
- \max_{i\in U,\ j\sim i}|Q_{ij}(y_i)-y_i/(2d)|\le D .
+ \sinf{y(t) + h} \le D, \qquad
+ \max_{i \in U,\, j \sim i} \abs{Q_{ij}(y_i(t)) - \frac{y_i(t)}{2d}} \le D.
 \]
 \end{lemma}
+
 \begin{proof}
-Set $w=\eta-t$. Start $r=0$ and whenever some $i$ satisfies $r_i<w_i+C_{e'}(r)_i$ choose the first such site in a fixed ordering, increase $r_i$ by one and read its next positive arrow. Stop if no site qualifies or as soon as any coordinate reaches $\lceil4B\rceil$. This procedure uses only fresh positive arrows given $\eta$. Its final vector satisfies
+Set $w = \eta - t$. Using the fresh positive shifted directions $e'_i(l)$ ($l \ge 1$) of Lemma~\ref{le:tree}, initialize $r = 0 \in \N_0^U$, and whenever some $i \in U$ satisfies $r_i < w_i + C_{e'}(r)_i$ and $\sinf{r} < \lceil 4B \rceil$, choose the first such site in a fixed ordering, increment $r_i$ by $1$, and reveal $e'_i(r_i)$. Stop when no site qualifies or as soon as any coordinate reaches $\lceil 4B \rceil$. Since deliveries are nondecreasing, the final vector satisfies
 \begin{equation}\label{eq:active}
- r_i\le w_i+C_{e'}(r)_i\quad\text{wherever } r_i>0,
+ r_i \le w_i + C_{e'}(r)_i \qquad \text{wherever } r_i > 0.
 \end{equation}
-since deliveries do not decrease. Define $Z=G_U(C_{e'}(r)-P_Ur)$.
+Define $Z = G_U(C_{e'}(r) - P_U r)$.
 
-To bound $Z_x$ extend $F(i)=G_U(i,x)$ by zero off $U$. Each arrow read at $i$ contributes $F(e'_i(l))-PF(i)$ of conditional mean zero. The absolute value is at most $g_n$, and the sum over sites of the one-step variances is at most
+For a fixed $x \in U$, extend $F(i) = G_U(i, x)$ by zero off $U$. Each revealed arrow $e'_i(l)$ adds the centered increment $X = F(e'_i(l)) - (PF)(i)$ to $Z_x$, with $|X| \le g_n$. Padding by zero increments after stopping, the total conditional variance is bounded deterministically by
 \[
- \sum_{i\in\Z^d}\sum_j P_{ij}(F(j)-F(i))^2
-   =2\langle F,\Lap F\rangle=2G_U(x,x).
+ \lceil 4B \rceil \sum_{i \in \Z^d} \sum_{j \in \Z^d} P_{ij}(F(j) - F(i))^2
+ = 2 \lceil 4B \rceil \langle F, \Lap F \rangle
+ = 2 \lceil 4B \rceil G_U(x,x) \le 2 \lceil 4B \rceil g_n.
 \]
-Pad the process by zero increments after stopping. Its total conditional variance is bounded deterministically by $2\lceil4B\rceil g_n$. For a centered increment $X$ bounded by $g_n$, its conditional exponential moment at $|\theta|\le 1/g_n$ is at most $\exp(C\theta^2\E[X^2\mid\text{past}])$ by Taylor expansion. Multiplying the compensated exponentials and choosing $|\theta|$ of order $\min(1/g_n,\sqrt{v/(B g_n)})$ bounds $|Z_x|$ by $D$ outside probability $2e^{-v}$ with a suitable constant. The same argument for the centered indicator of a particular neighbor on steps at $i$ gives $|Q'_{ij}(r_i)-r_i/(2d)|\le D$. Take the union bound.
+For $|\theta| \le 1/g_n$, Taylor expansion gives $\E[e^{\theta X} \mid \text{past}] \le \exp(C \theta^2 \E[X^2 \mid \text{past}])$. Multiplying the compensated exponentials and choosing $|\theta|$ of order $\min(1/g_n, \sqrt{v/(B g_n)})$ bounds $|Z_x|$ by $D$ outside probability $2 e^{-v}$. The same argument for the centered neighbor indicator gives $|Q'_{ij}(r_i) - r_i/(2d)| \le D$ outside $2 e^{-v}$. Take a union bound over $x \in U$ and $i \in U, j \sim i$.
 
-On this good event $h+Z$ is strictly positive. The function $r-h-Z$ extended by zero is subharmonic on the support of $r$ by \eqref{eq:active}, and nonpositive outside that support. Thus $r\le h+Z$ and the cap was never reached. At termination $r\ge w+C_{e'}(r)$, whence $r\ge h+Z$ by applying $G_U$ after subtracting $P_Ur$. Now $r=h+Z$ and $r$ is positive everywhere. It solves the ordinary equation. Moreover if the last arrow at $i$ goes to $j\in U$, the final departure at $j$ must be later. Indeed the last increase of deliveries to $j$ is required for its final departure by equality and the strict rule for increasing $r_j$. This excludes cycles of final arrows. The least signed criterion gives $r=q$ in \eqref{eq:inverse}, proving the result.
+On this good event, $h + Z \in [B/4, 3B]$ is strictly positive. The function $r - h - Z$ extended by zero is subharmonic on the support of $r$ by \eqref{eq:active} and negative off that support, so $r \le h + Z < 3B$ by the maximum principle and the cap never binds. At termination $r \ge w + C_{e'}(r)$, so subtracting $P_U r$ and applying $G_U$ gives $r \ge h + Z$. Hence $r = h + Z > 0$ solves \eqref{eq:inverse}. Moreover, whenever $e'_i(r_i) = j \in U$, the final increment at $j$ must occur strictly later than the revelation of $e'_i(r_i)$ (by equality and the strict increment condition), ruling out directed cycles in the final arrows. By Lemma~\ref{le:tree}, $r = q = -y(t)$, and $Q_{ij}(y_i) = -Q'_{ij}(r_i)$ gives both bounds.
 \end{proof}
 
 
 \section{Potentials on cubes}
-For a subcube $A\subset U$ and $f=G_U v$ extended by zero, we have
-\begin{equation}\label{eq:restriction}
- G_A(v|_A)= f|_A-\h_A f,\qquad
- \sinf{G_A(v|_A)}\le 2\sinf f,
-\end{equation}
-where $\h_A f$ is the harmonic extension from the exterior neighbor boundary. This follows by applying $I-P_A$.
 
 \begin{lemma}\label{le:weak}
-For $\eta\sim\pi_{B_r}$,
+For $\eta \sim \pi_{B_r}$,
 \[
- r^{-2}\sinf{G_{B_r}(\eta-\rho\uvec)}\longrightarrow0
- \quad\text{in probability as }r\to\infty .
+ r^{-2}\sinf{G_{B_r}(\eta - \rho\uvec)} \longrightarrow 0
+ \qquad \text{in probability as } r \to \infty.
 \]
 \end{lemma}
-\begin{proof}
-The mean density under $\pi_{B_k}$ converges to $\rho$ by local convergence and domain comparison, since the fraction within any fixed distance of the boundary tends to zero. In each fixed positive-volume rational subrectangle of the rescaled unit cube, pack nonadjacent $k$-cubes at spacing $k+1$. The count there dominates the sum of the counts of independent wired $k$-cubes. For fixed $k$ their average density converges in probability to the corresponding mean, and then letting $k$ grow bounds the lower tail of the rectangle density at every value below $\rho$ by a quantity tending to zero. The expectation is at most $\rho$. Boundedness therefore gives convergence to $\rho$ in $L^1$. Approximation by step functions gives weak convergence in probability of $r^{-d}\sum_i(\eta_i-\rho)\delta_{i/(r+1)}$ to zero.
 
-For a deterministic sequence on which this weak convergence holds, put $f=G_{B_r}(\eta-\rho\uvec)$. Extend it by odd reflection across each coordinate plane with coordinate $0$ or $r+1$, repeating periodically and setting it to zero on the reflection planes. Then $\sinf f\le C r^2$ and $\sinf{\Lap f}\le1$ everywhere by symmetry. On a cube of side $s\le r$ its difference from the harmonic extension is at most $Cs^2$ by \eqref{eq:green}. At points at lattice distance $t$ in the central half we thus have oscillation at most $C(s^2+r^2 t/s)$. This gives equicontinuity of the rescaled, multilinearly interpolated functions $f/r^2$ on the unit cube along $r\to\infty$, first taking $s/r$ small, then $t/s$ small. Any subsequential uniform limit vanishes on the boundary. Testing the discrete equation against a smooth compactly supported function in the interior and summing by parts gives zero distributional Laplacian for the limit, by the weak convergence and the uniform convergence of rescaled test differences to $-\Delta/(2d)$ applied to the test. Thus the limit is harmonic and zero. The assertion in probability follows by taking from each subsequence a further subsequence with almost sure convergence on all rational rectangles.
+\begin{proof}
+By Corollary~\ref{mono:cor}, local convergence and domain comparison imply that $\E_{\pi_{B_k}}[N_{B_k}/k^d] \to \rho$ as $k \to \infty$ (since the fraction of sites within any fixed distance of the boundary tends to $0$). On any fixed rational subrectangle of $(0,1)^d$ (scaled by $r$), pack nonadjacent $k$-cubes at spacing $k+1$. By Corollary~\ref{mono:cor}, the particle count there stochastically dominates a sum of independent copies of $N_{B_k}$ under $\pi_{B_k}$. For fixed $k$ this normalized sum converges in probability to $((k/(k+1))^d)\E_{\pi_{B_k}}[N_{B_k}/k^d]$, which approaches $\rho$ as $k \to \infty$. Since the expected density is at most $\rho$ (by $\pi_{B_r} \st \pi|_{B_r}$) and the density is bounded, it converges to $\rho$ in $L^1$. Approximating continuous functions by step functions shows that the signed measures $r^{-d}\sum_{i \in B_r}(\eta_i - \rho)\delta_{i/(r+1)}$ converge weakly in probability to $0$.
+
+Consider any deterministic sequence along which this weak convergence holds, and put $f = G_{B_r}(\eta - \rho\uvec)$. Extend $f$ to $\Z^d$ by odd reflection across each coordinate hyperplane $x_m \in (r+1)\Z$ ($1 \le m \le d$), setting $f = 0$ on the reflection hyperplanes. By symmetry, $\sinf{f} \le C r^2$ and $\sinf{\Lap f} \le 1$ everywhere. On any cube of side $s \le r$, $f$ differs from its harmonic extension by at most $C s^2$ by \eqref{eq:green}, so the interior harmonic difference bound of Section~\ref{sec:green} gives oscillation at most $C(s^2 + r^2 t/s)$ between sites at distance $t$ in the central half. Taking $s/r$ small and then $t/s$ small proves equicontinuity of the rescaled, multilinearly interpolated functions $f/r^2$ on $[0,1]^d$. Any uniform subsequential limit vanishes on $\partial [0,1]^d$, and testing $\Lap f = \eta - \rho\uvec$ against smooth compactly supported functions in $(0,1)^d$ and summing by parts shows that its distributional Laplacian is $0$, so the limit is harmonic and hence identically $0$. Passing to a.s.\ convergent subsequences over all rational subrectangles yields convergence in probability.
 \end{proof}
 
 \begin{lemma}\label{le:net}
-For any $\eps>0$ and large enough $r$ there is, for each $R\ge r$, a deterministic list $\Xi$ of bit configurations on $V=B_R$ such that
+For every $\eps > 0$ and all sufficiently large $r$, for every $R \ge r$ there is a deterministic list $\Xi \subseteq \{0,1\}^{B_R}$ of bit configurations on $V = B_R$ such that
 \[
- \log|\Xi|\le C_\eps(R/r)^d,\qquad
- \min_{\xi\in\Xi}\sinf{G_V(\eta-\xi)}\le\eps r^2
- \quad\text{for every bit configuration }\eta.
+ \log |\Xi| \le C_\eps (R/r)^d, \qquad
+ \min_{\xi \in \Xi} \sinf{G_V(\eta - \xi)} \le \eps r^2 \quad \text{for every } \eta \in \{0,1\}^V.
 \]
 \end{lemma}
+
 \begin{proof}
-We give the counting details to avoid a factor $\log R$ per mesh point. Extend $f=G_V\eta$ by the same odd reflection, so $\sinf f\le C R^2$ and $\sinf{\Lap f}\le1$. For every integer $s$ between $1$ and $R$ and any lattice point $x$, on the lattice cube $x+[0,6s]^d$ this extension is within $Cs^2$ of a polynomial of total degree at most two.
+Extend $f = G_V \eta$ oddly across coordinate hyperplanes as in Lemma~\ref{le:weak}, so $\sinf{f} \le C R^2$ and $\sinf{\Lap f} \le 1$. We claim that for every integer $s \in [1, R]$ and every $x \in \Z^d$, on $x + [0, 6s]^d$ the function $f$ lies within $C s^2$ of a polynomial of total degree at most $2$. For $s$ comparable to $R$ take the zero polynomial. Otherwise let $H_j$ be the harmonic extension of $f$ on cubes centered at $x$ of radii $a_j = 2^j A s$ ($j = 0, \ldots, J$, with $A$ a large dimensional constant and $R/2 \le a_J < R$). Then $\sinf{f - H_j} \le C a_j^2$ on each cube. On $x + [0, 6s]^d$, the third forward differences of the harmonic function $H_{j+1} - H_j$ are at most $C/a_j$ by the iterated interior bound of Section~\ref{sec:green}, and those of $H_J$ are at most $C/R$. Telescoping bounds all third forward differences of $H_0$ on $x + [0, 6s]^d$ by $C/s$. Expanding $H_0$ in its discrete Taylor polynomial of degree $2$ at $x$ (in binomial polynomials) leaves a remainder of size at most $C s^3 / s = C s^2$, and adding $f - H_0$ proves the claim.
 
-To see this, for $s$ comparable to $R$ use the zero polynomial. Otherwise take harmonic approximations $H_j$ on cubes centered at $x$ of radii $a_j=2^j A s$, starting at $j=0$ with $A$ a sufficiently large dimensional constant, stopping at $a_J$ between $R/2$ and $R$. Use the values of $f$ on each exterior boundary. Then $\sinf{f-H_j}\le C a_j^2$ on each cube. The difference $H_{j+1}-H_j$ is harmonic on the smaller cube and bounded there and on its boundary by $C a_j^2$. Its mixed third forward differences on $x+[0,6s]^d$ are bounded by $C/a_j$ by the interior estimate. Those of $H_J$ are bounded by $C/R$. Telescoping gives a bound $C/s$ on third differences of $H_0$. Its discrete Taylor polynomial of degree two at $x$ then has error at most $C s^3/s$. Indeed use the products of binomial polynomials in the coordinate increments with coefficients the forward differences at $x$ of total order at most two. For the remainder, all second differences start at zero and change by at most $C/s$ per step, and summing along coordinate paths twice more gives the claim. Adding back $f-H_0$ proves the approximation.
+On a grid of spacing $2s$, tensor-product quadratic Lagrange interpolation at the $3^d$ points obtained from the nearest lower grid point by coordinate increments $\{0, 2s, 4s\}^d$ reproduces degree-$2$ polynomials with bounded weight sum and therefore predicts any point in the mesh cell to within $C s^2$ (and likewise on spacing $s$ with $\{0, s, 2s\}^d$).
 
-On a grid of spacing $2s$ the values of $f$ at the $3^d$ points obtained from the nearest lower grid point by coordinate increments $0,2s,4s$ predict any value in the corresponding mesh cell to within $Cs^2$. Use tensor quadratic interpolation, which is exact on the indicated polynomials and has bounded sum of absolute coefficients. The same argument works on a grid of spacing $s$ with increments $0,s,2s$.
-
-Choose a power of two $l$ within a factor two below $a r$, where $a\in(0,1)$ will be small depending on $\eps$. At grid spacings $s=l,2l,\ldots,S$ with $R\le S<2R$, record the values within maximum distance $8s$ of $V$, rounded to the nearest multiple of $l^2$. At the coarsest scale there are $O(1)$ points with $O(1+R^2/l^2)$ choices each. Given the coarser entries, prediction at each point of spacing $s<S$ uses available coarse data since $8s+4s\le16s$. The prediction error including rounding is at most $Cs^2$, so the number of possible records there is at most $C(1+s^2/l^2)$. The log count of records is thus bounded by
+Choose a power of two $l \in (ar/2, ar]$ with $a \in (0, 1)$ small depending on $\eps$. At spacings $s = l, 2l, \ldots, S$ ($R \le S < 2R$), record the values of $f$ at all grid points within $\ell^\infty$-distance $8s$ of $V$, rounded to multiples of $l^2$. At $s = S$ there are $O(1)$ points with $O(1 + R^2/l^2)$ choices each. At each finer $s < S$, the $3^d$ coarse interpolation nodes lie within distance $8s + 4s \le 8(2s)$ of $V$ and predict the value to within $C s^2$ (including rounding), leaving at most $C(1 + s^2/l^2)$ choices per point. Thus the log number of records is at most
 \[
- C\sum_{s=l,2l,\ldots,S}(R/s)^d\log(2+s/l)
- \le C'(R/l)^d .
+ C \sum_{s = l, 2l, \ldots, S} (R/s)^d \log(2 + s/l) \le C' (R/l)^d \le C_\eps (R/r)^d.
 \]
-At the finest grid the predictions using those rounded values approximate all sites of $V$ to within $Cl^2$. Take one configuration per realized record and choose $a$ small enough that $2Cl^2\le\eps r^2$.
+At $s = l$, interpolation predicts all sites of $V$ to within $C l^2$. Picking one representative $\xi$ per realized record and choosing $a$ so that $2 C l^2 \le \eps r^2$ proves the lemma.
 \end{proof}
 
 \begin{lemma}\label{le:detect}
-For each $0<\gamma\le1$ there is $\tau>0$ such that on any cube $A$ of large enough side $r$,
+For each $\gamma \in (0, 1]$ there exists $\tau > 0$ such that on every cube $A$ of sufficiently large side $r$,
 \[
- N_A\ge(\rho+\gamma)r^d
- \quad\Longrightarrow\quad
- \max G_A(\eta|_A-\rho\uvec)\ge\tau r^2.
+ N_A \ge (\rho + \gamma) r^d \quad \Longrightarrow \quad \max_{x \in A} G_A(\eta|_A - \rho\uvec)(x) \ge \tau r^2.
 \]
 \end{lemma}
+
 \begin{proof}
-On $[0,r+1]$ use a concave cutoff $u$ equal to one except on the two end intervals of length $b=\gamma r/(8d)$, with $u(x)=1-(1-x/b)^2$ on the first and its reflection on the last. The product $\phi$ of the $d$ cutoffs is between zero and one with zero exterior boundary values. Its sum of deficits on $A$ is at most $\gamma r^d/2$. Also $0\le (I-P_A)\phi\le C_\gamma/r^2$ by coordinate concavity and the Lipschitz derivative in each coordinate. Now
+Translate $A$ to $B_r$. On $[0, r+1]$, define a concave cutoff $u$ equal to $1$ except on the two end intervals of length $b = \gamma r / (8d)$, with $u(x) = 1 - (1 - x/b)^2$ on $[0, b]$ and its reflection on $[r+1-b, r+1]$. Let $\phi(x_1, \ldots, x_d) = \prod_{m=1}^d u(x_m)$. Then $0 \le \phi \le 1$, $\phi$ vanishes on $\partial B_r$, $\sum_{x \in B_r}(1 - \phi(x)) \le \gamma r^d / 2$, and $0 \le (I - P_{B_r})\phi \le C_\gamma / r^2$. By symmetry,
 \[
- \gamma r^d/2\le\langle\phi,\eta|_A-\rho\uvec\rangle
- =\langle(I-P_A)\phi,G_A(\eta|_A-\rho\uvec)\rangle.
+ \frac{\gamma r^d}{2} \le \langle \phi, \eta|_A - \rho\uvec \rangle = \langle (I - P_A)\phi, G_A(\eta|_A - \rho\uvec) \rangle \le \frac{C_\gamma}{r^2} r^d \max_{x \in A} G_A(\eta|_A - \rho\uvec)(x),
 \]
-This implies the assertion.
+proving the assertion.
 \end{proof}
 
 
 \section{A bound on polynomially large cubes}
+
 \begin{proposition}\label{pr:large}
-Fix $0<\delta\le1$. For every sufficiently large integer $r$, put $R=r^{d+2}$ and $K=(R/r)^d$. Then
+Fix $\delta \in (0, 1]$. For every sufficiently large integer $r$, put $R = r^{d+2}$ and $K = (R/r)^d$. Then
 \[
- \P_{\pi_{B_R}}\big(N_{B_R}\ge(\rho+\delta)R^d\big)\le e^{-K}.
+ \P_{\pi_{B_R}}\!\big(N_{B_R} \ge (\rho + \delta) R^d\big) \le e^{-K}.
 \]
 \end{proposition}
+
 \begin{proof}
-Partition $V=B_R$ into $K$ cubes $A$ of side $r$. On the event in the proposition at least $(\delta/2)K$ of these cubes have density at least $\rho+\delta/2$, since the density is bounded by one. Let $\tau$ be from Lemma~\ref{le:detect} at $\gamma=\delta/2$, decreased if necessary to be at most one. Choose $0<\eps<\tau/(1000d)$ and use Lemma~\ref{le:net}. For any representative $\xi$ covering $\eta$, that is,
+Partition $V = B_R$ into $K$ cubes $A$ of side $r$. On $\{N_{B_R} \ge (\rho + \delta) R^d\}$, at least $(\delta/2) K$ cubes $A$ satisfy $N_A \ge (\rho + \delta/2) r^d$. Let $\tau \in (0, 1]$ be given by Lemma~\ref{le:detect} for $\gamma = \delta/2$, choose $\eps \in (0, \tau / (1000 d))$, and let $\Xi$ be the net of Lemma~\ref{le:net}. For any $\xi \in \Xi$ covering $\eta$, i.e.\
 \begin{equation}\label{eq:cover}
- \sinf{G_V(\eta-\xi)}\le\eps r^2,
+ \sinf{G_V(\eta - \xi)} \le \eps r^2,
 \end{equation}
-each of the indicated dense cubes must belong to the deterministic set
+each dense cube belongs to the deterministic collection
 \[
- \mathcal A_\xi=\{ A:\max G_A(\xi|_A-\rho\uvec)\ge\tfrac12\tau r^2\}
+ \mathcal{A}_\xi = \big\{A : \max G_A(\xi|_A - \rho\uvec) \ge \tfrac{1}{2}\tau r^2\big\}
 \]
-by \eqref{eq:restriction}. We need consider only $\xi$ with $|\mathcal A_\xi|\ge(\delta/2)K$.
+by \eqref{eq:restriction}. We need only consider $\xi \in \Xi$ with $|\mathcal{A}_\xi| \ge (\delta/2) K$.
 
-Let $B$ be the next multiple of $2d$ at or above $10(C_0+1)r^2$, with $C_0$ from \eqref{eq:green}. Let $B'$ be rounded up in the same way from $B+12d\eps r^2$. Fix an indicated $\xi$. Use the tree experiment on $V$ with source
+Let $B$ be $10(C_0 + 1) r^2$ rounded up to a multiple of $2d$ (with $C_0$ from \eqref{eq:green}), and let $B'$ be $B + 12 d \eps r^2$ rounded up similarly. Fix $\xi \in \Xi$ and run the tree experiment on $V$ with integer source $t = \xi - B p_V$. For any $\eta$ satisfying \eqref{eq:cover}, $h = G_V(\eta - t) = B\uvec + G_V(\eta - \xi)$ satisfies \eqref{eq:high}. Applying Lemma~\ref{le:inverse} with $v = (2d + 4)\log(2R)$ (where $D = o(r^2)$ since $R = r^{d+2}$ and $g_R = O(\log R)$) gives, with conditional probability tending uniformly to $1$,
 \[
- t=\xi-Bp_V .
+ \sinf{y^\tr + B\uvec} \le 2\eps r^2, \qquad
+ \max_{i \in V,\, j \sim i} \abs{Q^\tr_{ij}(y^\tr_i) - \frac{y^\tr_i}{2d}} \le \eps r^2.
 \]
-It is integral. For any terminal configuration covered by $\xi$ we have $G_V(\eta-t)=B\uvec+G_V(\eta-\xi)$. Lemma~\ref{le:inverse} with $v=(2d+4)\log(2R)$ gives, with conditional probability tending uniformly to one,
-\[
- \sinf{y^\tr+B\uvec}\le2\eps r^2,\qquad
- \max_{i,\ j\sim i}|Q^\tr_{ij}(y^\tr_i)-y_i^\tr/(2d)|\le\eps r^2 .
-\]
-Indeed its $D$ is $o(r^2)$ since $R$ is polynomial in $r$. In the coupling \eqref{eq:pop}, the popped lists, independent of the tree sample, have $\max_i a_i\le\eps r^2$ with probability tending to one by \eqref{eq:green}. Consequently, for every such $\eta$, with conditional probability at least $1/2$ the raw solution satisfies
+In the coupling of Lemma~\ref{le:pop}, the pop vector $a$ is independent of the tree sample and satisfies $\max_i a_i \le \eps r^2$ with probability tending to $1$ by \eqref{eq:green}. Thus for every $\eta$ satisfying \eqref{eq:cover}, conditional on $\eta$, with probability at least $1/2$ the raw solution satisfies
 \begin{equation}\label{eq:raw}
- \sinf{y^\raw+B\uvec}\le3\eps r^2,\qquad
- |Q^\raw_{ij}(y^\raw_i)+B/(2d)|\le4\eps r^2
- \quad(i\in V,\ j\sim i).
+ \sinf{y^\raw + B\uvec} \le 3\eps r^2, \qquad
+ \abs{Q^\raw_{ij}(y^\raw_i) + \frac{B}{2d}} \le 4\eps r^2
+ \qquad (i \in V,\ j \sim i).
 \end{equation}
 
-On each $A$ solve the raw problem on its own stacks, killing on exit, with input $t_A=\xi|_A-B'p_A$. Denote these departures by $y_A$. On \eqref{eq:raw} we have
+On each cube $A$, let $y_A$ be the raw least departure solution on $A$'s own stacks with input $t_A = \xi|_A - B' p_A$. On \eqref{eq:raw}, we claim that
 \begin{equation}\label{eq:tests}
- y_A\le y^\raw|_A\le(-B+3\eps r^2)\uvec
+ y_A \le y^\raw|_A \le (-B + 3\eps r^2)\uvec
 \end{equation}
-for every $A$. Indeed for each neighbor outside $A$ but in $V$ the omitted delivery is at least $-B/(2d)-4\eps r^2\ge-B'/(2d)$. Each neighbor outside $V$ already gives a term $-B/(2d)$ in $t$. Thus restricting the global departures gives a supersolution for $t_A$, by monotonicity of the local response. This is a deterministic implication.
+for every $A$. Indeed, each neighbor of $A$ inside $V$ sends delivery at least $-B/(2d) - 4\eps r^2 \ge -B'/(2d)$, and each neighbor outside $V$ already contributes $-B/(2d) \ge -B'/(2d)$ to $t$, so restricting $y^\raw$ to $A$ yields a supersolution for $t_A$ on $A$, giving $y_A \le y^\raw|_A$ by Lemma~\ref{le:tree}.
 
-For every $A\in\mathcal A_\xi$ the unconditional raw probability of $y_A\le(-B+3\eps r^2)\uvec$ is at most $p_r$ for a common $p_r\to0$. To verify this, couple the local raw problem with its own tree problem. Outside probability tending to zero, the local pops have maximum at most $\eps r^2$. On the indicated raw event, $y_A+a\le(-B+4\eps r^2)\uvec<0$, so the tree solution is at most this vector. But for that tree solution $\eta_A\sim\pi_A$, and \eqref{eq:high} with $B'$ holds for \emph{every} terminal configuration since $\sinf{G_A(\eta_A-\xi|_A)}\le C_0r^2$. Thus Lemmas~\ref{le:inverse} and~\ref{le:weak} show that, with probability tending uniformly to one,
+For every $A \in \mathcal{A}_\xi$, we claim that the unconditional raw probability of $\{y_A \le (-B + 3\eps r^2)\uvec\}$ is at most $p_r$, where $p_r \to 0$ uniformly in $\xi$ and $A$. Couple the raw sample on $A$ to a local tree sample by Lemma~\ref{le:pop} (pop vector $a^{(A)}$). Outside probability $o(1)$, $\max_{i \in A} a^{(A)}_i \le \eps r^2$. On $\{y_A \le (-B + 3\eps r^2)\uvec\}$ intersected with this event, $y_A + a^{(A)} \le (-B + 4\eps r^2)\uvec < 0$, so Lemma~\ref{le:pop}(2) gives $y_A^\tr \le (-B + 4\eps r^2)\uvec$. On the other hand, the terminal configuration $\eta_A$ of the local tree sample has law $\pi_A$, and \eqref{eq:high} with $B'$ holds for every $\eta_A$ since $\sinf{G_A(\eta_A - \xi|_A)} \le C_0 r^2$. By Lemmas~\ref{le:inverse} (with $v = (2d+4)\log(2r)$) and~\ref{le:weak}, with probability tending uniformly to $1$,
 \[
- \sinf{y_A^\tr+B'\uvec-G_A(\xi|_A-\rho\uvec)}\le2\eps r^2.
+ \sinf{y_A^\tr + B'\uvec - G_A(\xi|_A - \rho\uvec)} \le 2\eps r^2.
 \]
-Here we may take $v=(2d+4)\log(2r)$ in Lemma~\ref{le:inverse}. At a maximizing site from $\mathcal A_\xi$ this implies
-$y_A^\tr\ge-B'-2\eps r^2+\tau r^2/2>-B+4\eps r^2$ for large $r$. This proves the uniform bound.
+At a maximizing site of $G_A(\xi|_A - \rho\uvec)$ for $A \in \mathcal{A}_\xi$, this forces $y_A^\tr \ge -B' - 2\eps r^2 + \tau r^2 / 2 > -B + 4\eps r^2$ for large $r$, proving the uniform bound $p_r \to 0$.
 
-The local raw tests at fixed $\xi$ are independent, including on adjacent cubes. Integrating the conditional probability lower bound for \eqref{eq:raw} and then using \eqref{eq:tests} gives
-\[
- \pi_V\{\eta:\text{\eqref{eq:cover} holds}\}
- \le 2\,p_r^{|\mathcal A_\xi|}.
-\]
-The source $t$ was fixed separately for each $\xi$, with the same law $\pi_V$ of its terminal bits. Summing over the needed representatives costs at most $2\exp(C_\eps K)p_r^{\delta K/2}$, which is at most $e^{-K}$ for large $r$.
+Because the local raw events are independent across disjoint cubes $A$, integrating the conditional bound $1/2$ for \eqref{eq:raw} over $\eta$ and applying \eqref{eq:tests} yields $\pi_V(\{\eta : \text{\eqref{eq:cover} holds}\}) \le 2 p_r^{|\mathcal{A}_\xi|}$. Summing over all $\xi \in \Xi$ with $|\mathcal{A}_\xi| \ge (\delta/2) K$ gives at most $2 \exp(C_\eps K) p_r^{\delta K / 2} \le e^{-K}$ for sufficiently large $r$.
 \end{proof}
 
 
-\section{Removing the ambient boundary}
-Suppose we delete a set $S$ of sites from a finite domain $U$. For any event $E$ on the bits in $U\setminus S$, heredity of $\G_U$ gives
+\section{Removing the ambient boundary and proof of Theorem~\ref{th:main}}
+
+Deleting a set $S \subset U$ of sites from a finite domain $U \subset \Z^d$ gives, for any event $E$ on $\{0,1\}^{U \setminus S}$,
 \begin{equation}\label{eq:delete}
- \pi_U(E)\le\frac{\det(I-P_{U\setminus S})}{\det(I-P_U)}
-      \pi_{U\setminus S}(E)
-   =\Big(\prod_{j=1}^{|S|} G_{U_j}(x_j,x_j)\Big)
-      \pi_{U\setminus S}(E).
+ \pi_U(E) \le \frac{\det(I - P_{U \setminus S})}{\det(I - P_U)} \pi_{U \setminus S}(E)
+ = \bigg(\prod_{j=1}^{|S|} G_{U_j}(x_j, x_j)\bigg) \pi_{U \setminus S}(E),
 \end{equation}
-Here $x_j$ is the $j$th site in any deletion order and $U_j$ the set before deleting it. The last equality is the diagonal cofactor formula. For $x\in D$ we have
+where $x_1, \ldots, x_{|S|}$ is any ordering of $S$ and $U_j = U \setminus \{x_1, \ldots, x_{j-1}\}$. Indeed, the inequality follows from Lemma~\ref{le:tree} ($\P(\G_U) = \det(I - P_U)$ and heredity $\G_U \subseteq \G_{U \setminus S}$), and the equality telescopes the cofactor identity $\det(I - P_{U_j \setminus \{x_j\}}) / \det(I - P_{U_j}) = G_{U_j}(x_j, x_j)$. Moreover, for any finite $D \subset \Z^d$ and $x \in D$,
 \begin{equation}\label{eq:path}
- G_D(x,x)\le 2d\,\dist_1(x,D^c)
+ G_D(x, x) \le 2d\,\dist_1(x, \Z^d \setminus D),
 \end{equation}
-with graph distance. Indeed for $F=G_D(\cdot,x)$ extended by zero, sum its consecutive differences along a shortest path to the exterior and use Cauchy--Schwarz. The sum of squared differences on all unordered edges equals $2d\,G_D(x,x)$, proving the bound.
+where $\dist_1$ is the $\ell^1$ graph distance: extending $F = G_D(\cdot, x)$ by zero off $D$, summing consecutive differences of $F$ along a shortest path from $x$ to $\Z^d \setminus D$ of length $k = \dist_1(x, \Z^d \setminus D)$ and applying Cauchy--Schwarz gives $F(x)^2 \le k \sum_{\{u,v\}} (F(u) - F(v))^2 = k \cdot 2d \langle F, \Lap F \rangle = 2d k F(x)$, hence $F(x) \le 2d k$.
 
 \begin{lemma}\label{le:box}
-For fixed $0<\delta\le1$ there is $b>0$ such that
+For fixed $\delta \in (0, 1]$ there exists $b > 0$ such that for all sufficiently large $L$,
 \[
- \pi_{B_L}\{N_{B_L}\ge(\rho+\delta)L^d\}\le e^{-b L^d}
+ \pi_{B_L}\!\big(N_{B_L} \ge (\rho + \delta) L^d\big) \le e^{-b L^d}.
 \]
-for all sufficiently large $L$.
 \end{lemma}
-\begin{proof}
-Choose $r$ large and $R=r^{d+2}$ as in Proposition~\ref{pr:large} at gap $\delta/2$. Keep $\lfloor L/(R+1)\rfloor^d$ copies of $B_R$ on a grid of spacing $R+1$ starting at the lower corner, and delete all other sites. The number deleted is at most $C(L^d/R+RL^{d-1})$. Delete leftover outer layers first and then the separating coordinate planes, ordering each from the exterior inwards so that every deleted site has a previously removed or exterior neighbor. This is possible since $d\ge2$ and each full separating plane is connected to the exterior. Intersections already deleted only supply more exterior neighbors. The product in \eqref{eq:delete} costs at most $(2d)^{|S|}$.
 
-For $r$ sufficiently large and then $L$ sufficiently large the removed fraction is at most $\delta/4$. Thus at least $(\delta/4)L^d/R^d$ kept blocks must have density at least $\rho+\delta/2$ on the stated event, by bounding all deleted and exceptional sites by one. The retained law is a product. Summing over subsets of blocks and using the proposition and \eqref{eq:delete} bounds the log probability by
+\begin{proof}
+Choose a large $r$ and $R = r^{d+2}$ as in Proposition~\ref{pr:large} at gap $\delta/2$. Keep $\lfloor L/(R+1) \rfloor^d$ disjoint translates of $B_R$ inside $B_L$ on a grid of spacing $R+1$ starting at $(1, \ldots, 1)$, and delete all remaining sites (a set $S$ of size at most $C(L^d/R + R L^{d-1})$). Delete the leftover outer layers first and then each separating coordinate hyperplane from the exterior inward; because $d \ge 2$, every deleted site has a neighbor outside the remaining domain at the moment of deletion, so each factor $G_{U_j}(x_j, x_j)$ in \eqref{eq:delete} is at most $2d$ by \eqref{eq:path}. For $r$ and then $L$ large enough that $|S|/L^d \le \delta/4$, the event $\{N_{B_L} \ge (\rho+\delta)L^d\}$ forces at least $(\delta/4) L^d / R^d$ kept blocks to have density at least $\rho + \delta/2$. Under $\pi_{B_L \setminus S}$ the kept blocks are independent. Applying \eqref{eq:delete} and Proposition~\ref{pr:large} and summing over subsets of blocks bounds the log probability by
 \[
- C(L^d/R+RL^{d-1})+(\log2)L^d/R^d
-       -(\delta/4)L^d/r^d .
+ C(L^d / R + R L^{d-1}) + (\log 2) L^d / R^d - (\delta/4) L^d / r^d.
 \]
-Choose $r$ large enough that the last term dominates the terms proportional to $L^d$, then take $L$ large. This proves the lemma.
+Since $R = r^{d+2} \gg r^d$, fixing $r$ sufficiently large and then taking all large $L$ yields the bound.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{th:main}]
-We take $0<\delta\le1$, since larger gaps are immediate. Fix $L$ large enough for Lemma~\ref{le:box} and embed many translates $A$ of $B_L$ in the middle half of $B_M$, $M\to\infty$, on a grid of spacing $L+3$. There are $m$ such translates with $c_d(M/L)^d\le m\le C_d(M/L)^d$ for large $M$. Each has a disjoint connected shell of sites at maximum distance exactly one from it. Let $Z$ count those translates with density at least $\rho+\delta$.
+Assume $\delta \in (0, 1]$ (larger $\delta$ are vacuous). Fix $L$ large enough for Lemma~\ref{le:box}, and for $M \to \infty$ embed $m$ translates $A$ of $B_L$ in the concentric half of $B_M$ on a grid of spacing $L + 3$, where $c_d (M/L)^d \le m \le C_d (M/L)^d$. Each translate has a disjoint connected shell of sites at $\ell^\infty$-distance $1$ from it. Let $Z$ count the translates with $N_A \ge (\rho + \delta) L^d$.
 
-For any $k$ specified translates delete their shells in turn. The first site of each shell is the same relative corner. Let $a_j$ be the distance in graph metric from the $j$th such corner to the exterior of the current domain, counting earlier deletions. All subsequent sites of that shell can be removed in connected order at cost at most $2d$ each. We claim
+For any $k$ specified translates, delete their shells sequentially: delete the same relative corner of each shell first (at graph distance $a_j$ from the current exterior, counting earlier deletions), and then delete the remaining $O(L^{d-1})$ sites of that shell in connected order at cost at most $2d$ each by \eqref{eq:path}. The corners with $a_j > t$ are pairwise more than distance $t$ apart, so at most $C_d (M/t)^d$ of them exist for $1 \le t \le d M$ (and none above $d M$). Thus the $i$th largest $a_j$ is at most $C'_d M / i^{1/d}$, and Stirling's bound $k! \ge (k/e)^k$ gives $\prod_{j=1}^k a_j \le (C_d M / k^{1/d})^k$.
+
+After deleting the $k$ shells, the $k$ specified cubes are isolated components. Using \eqref{eq:delete}, \eqref{eq:path}, Lemma~\ref{le:box}, and a union bound over $\binom{m}{k} \le (em/k)^k$ choices yields
 \[
- \prod_{j=1}^k a_j\le (C_d M/k^{1/d})^k.
+ \P_{\pi_{B_M}}(Z \ge k) \le \bigg[\frac{em}{k} \frac{C_d M}{k^{1/d}} \exp\!\big(C_d L^{d-1} - b L^d\big)\bigg]^k.
 \]
-Indeed the corners with $a_j>t$ are pairwise more than $t$ apart, so their number is at most $C_d(M/t)^d$ for $1\le t\le d M$, and zero above this range. Thus the $i$th largest distance is at most $C'_d M/i^{1/d}$, giving the product bound by $k!\ge(k/e)^k$.
+Set $q = \exp(-b L^d / 4)$ and $k = \lceil q m \rceil$. The bracket is at most $C_d L q^{-1 - 1/d} \exp(C_d L^{d-1} - b L^d) < 1/2$ for all sufficiently large $L$ (since $1 + 1/d \le 3/2 < 4$). Sending $M \to \infty$ gives $\limsup_{M \to \infty} \E_{\pi_{B_M}}[Z/m] \le q$. By Corollary~\ref{mono:cor}, the probabilities for the translates in the concentric half of $B_M$ converge uniformly to $\P_\pi(N_{B_L} \ge (\rho + \delta) L^d)$, proving $\P_\pi(N_{B_L} \ge (\rho + \delta) L^d) \le e^{-b L^d / 4}$ for all sufficiently large $L$. For the finitely many smaller $L$, Markov's inequality gives $\P_\pi(N_{B_L} \ge (\rho + \delta) L^d) \le \rho / (\rho + \delta) < 1$, so reducing $c$ covers all $L \ge 1$. By Corollary~\ref{mono:cor}, $\pi_U|_{B_L} \st \pi|_{B_L}$ transfers the upper tail to every finite $U \supseteq B_L$.
 
-The specified cubes are isolated components after deletion. Using \eqref{eq:delete}, \eqref{eq:path}, Lemma~\ref{le:box} and a union bound yields
-\[
- \P_{\pi_{B_M}}(Z\ge k)\le
- \left[
-  \frac{em}{k}\frac{C_d M}{k^{1/d}}
-   \exp(C_d L^{d-1}-b L^d)
- \right]^k.
-\]
-Take $q=\exp(-b L^d/4)$ and $k=\lceil qm\rceil$. The bracket is at most $C_d L q^{-1-1/d}\exp(C_d L^{d-1}-bL^d)$, hence less than $1/2$ for sufficiently large $L$. Sending $M$ to infinity gives $\limsup\E[Z/m]\le q$. The individual probabilities converge uniformly in the middle half to the probability under $\pi$, by local convergence and domain comparison between a growing centered box about each translate and the infinite law. This proves the asserted upper bound for large $L$. For each of the finitely many remaining $L$ Markov's inequality gives probability at most $\rho/(\rho+\delta)<1$, so decreasing the constant suffices. Domain comparison transfers the upper bound to every containing finite set.
-
-For the lower bound on density with high probability, pack nonadjacent $k$-cubes at spacing $k+1$ inside $B_L$ as in Lemma~\ref{le:weak}, with $k$ fixed large enough that the independent sum has mean at least $(\rho-\delta/2)L^d$ for all large $L$. The sum is stochastically below the actual count. The exponential bound for independent bounded summands gives probability at most $\exp(-c_{\delta,k}L^d)$ of falling at least $\delta L^d/2$ below its mean, as desired.
+Finally, for the lower tail, pack nonadjacent $k$-cubes at spacing $k + 1$ inside $B_L$ with $k$ fixed large enough that the sum of their independent means is at least $(\rho - \delta/2) L^d$ for all large $L$. By Corollary~\ref{mono:cor}, under both $\pi$ and any $\pi_U$ ($U \supseteq B_L$), $N_{B_L}$ stochastically dominates the sum of these independent bounded cube counts, and Hoeffding's inequality bounds the probability of falling $\delta L^d / 2$ below its mean by $e^{-c_{\delta, k} L^d}$.
 \end{proof}
-\end{document}
 
+\begin{thebibliography}{9}
+\bibitem{Forien}
+N.~Forien,
+\emph{A new proof of superadditivity and of the density conjecture for Activated Random Walks on the line},
+\href{https://arxiv.org/abs/2502.02579}{arXiv:2502.02579}.
+
+\bibitem{LL24}
+L.~Levine and F.~Liang,
+\emph{Exact sampling and fast mixing of activated random walk},
+Electron.\ J.\ Probab.\ 29 (2024), Paper No.~1, 1--20,
+\href{https://arxiv.org/abs/2110.14008}{arXiv:2110.14008}.
+
+\bibitem{LS}
+L.~Levine and V.~Silvestri,
+\emph{Universality conjectures for activated random walk},
+Probab.\ Surv.\ 21 (2024), 1--27,
+\href{https://arxiv.org/abs/2306.01698}{arXiv:2306.01698}.
+\end{thebibliography}
+
+\end{document}

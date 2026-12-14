@@ -2,201 +2,596 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
 \usepackage[bookmarksnumbered,hidelinks]{hyperref}
+
 \newtheorem{theorem}{Theorem}[section]
 \numberwithin{equation}{section}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\N}{\mathbb N}
-\newcommand{\E}{\mathbb E}
-\renewcommand{\P}{\mathbb P}
-\newcommand{\R}{\mathbb R}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
 \newcommand{\id}{\mathrm{Id}}
-\newcommand{\st}{\preceq_{\rm st}}
-\newcommand{\ind}{\mathbf1}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\one}{\mathbf{1}}
 \newcommand{\Var}{\operatorname{Var}}
 \newcommand{\Cov}{\operatorname{Cov}}
-\newcommand{\tv}{\mathrm{TV}}
 \newcommand{\eps}{\varepsilon}
 \newcommand{\dist}{\operatorname{dist}}
 \newcommand{\norm}[1]{\left\Vert #1\right\Vert}
-\newcommand{\abs}[1]{\left| #1\right|}
-
-\newcommand{\ma}{\operatorname{mass}}
-\newcommand{\K}{\mathcal K}
-\newcommand{\one}{\mathbf1}
+\newcommand{\abs}[1]{\left|#1\right|}
 \newcommand{\sinf}[1]{\|#1\|_\infty}
+\newcommand{\ma}{\operatorname{mass}}
+\newcommand{\K}{\mathcal{K}}
+\newcommand{\La}{\mathcal{L}}
+\newcommand{\Tr}{\mathcal{T}}
+\newcommand{\Go}{\mathcal{G}}
+\newcommand{\raw}{\mathrm{raw}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\av}[2]{\langle #1\rangle_{#2}}
+\newcommand{\Hb}{\mathcal{H}}
+\newcommand{\bx}{\mathbf{b}}
+\newcommand{\Del}{\mathcal{C}}
+\newcommand{\Div}{\operatorname{div}}
+
 \title{A subcritical odometer central limit theorem\\for activated random walk}
-\author{Research manuscript for WP2}
-\date{13 December 2026}
+\author{}
+\date{}
+
 \begin{document}
 \maketitle
+
 \begin{abstract}
-A perturbation of subcritical Poisson input in activated random walk has stretched exponentially decaying mean effect on the number of jumps at distance $R$, in boxes of polynomial size in $R$ in every dimension. The proof follows a simple random walk with decreasing measure weights. The loss of weight reflects the increase of occupation caused by adding one particle. Such an increase must be substantial somewhere nearby, by the density gap and concentration for the driven system. We obtain stretched exponential approximation by local fields and the nondegenerate Gaussian limit asked for in the proposal.
+For symmetric nearest-neighbor activated random walk on $\Z^d$ ($d\ge1$) with any fixed positive finite sleep rate and subcritical independent Poisson initial data, we prove that perturbing the input has a stretched exponentially decaying mean effect on the jump count at distance $R$ in boxes of polynomial size in $R$. The proof follows a killed simple random walk carrying decreasing measure weights inside a cone of stable probability distributions; the weight lost at each step reflects the occupation gain caused by adding a single active particle, which must be substantial nearby by the density gap and volume-exponential concentration of the driven-dissipative stationary state. From this we deduce stretched exponential $L^2$ localization of the infinite-volume odometer and a central limit theorem with strictly positive limiting variance.
 \end{abstract}
 
-\section{Result and inputs}
+\section{Introduction and main result}\label{sec:intro}
 
-Consider nearest-neighbor simple symmetric activated random walk (ARW) on $\Z^d$, $d\ge1$, at a fixed sleep rate $\lambda>0$ and jump rate one. Start with independent Poisson numbers of active particles at density $0<p<\rho_c$, the Poisson fixation threshold. Use fixed independent instruction lists, with the jump counts $u_V(x)$ in finite sets killed on exit and $u(x)$ their increasing limit on the lattice. Put $B_R(x)=x+([-R,R]^d\cap\Z^d)$ and $B_R=B_R(0)$. Distances use the maximum norm.
-\begin{theorem}\label{th:main}
-There exist $c,C,\beta>0$ such that
-\begin{equation}\label{eq:local}
- \norm{u(x)-u_{B_R(x)}(x)}_2\le C\exp(-c R^\beta) .
-\end{equation}
-In particular, for $\sigma^2=\sum_{z\in\Z^d}\Cov(u(0),u(z))$, the sum is absolutely convergent, $0<\sigma^2<\infty$ and
+Fix an integer dimension $d\ge1$ and a sleep rate $\lambda\in(0,\infty)$. Consider simple symmetric nearest-neighbor \emph{activated random walk} (ARW) on $\Z^d$: each particle is either active or sleeping; each active particle jumps at rate $1$ to a uniformly chosen nearest neighbor and, when alone at its site, falls asleep at rate $\lambda$; any arrival at a site occupied by a sleeping particle immediately wakes it.
+
+Start with independent $\mathrm{Poisson}(p)$ numbers of initially active particles at every site of $\Z^d$, where $p\in(0,\rho_c)$ is strictly below the Poisson fixation threshold $\rho_c\in(0,1]$. Using site-wise independent stacks of jump directions and sleep instructions common to all finite subsets $V\subset\Z^d$, let $u_V(x)$ denote the total number of jumps emitted from $x\in V$ during stabilization in $V$ with killing on exit (setting $u_V(x)=0$ for $x\notin V$), and let $u(x)=\lim_{R\to\infty} u_{B_R}(x)\in\N_0\cup\{\infty\}$ be the increasing whole-lattice limit, where $\N_0=\{0,1,2,\ldots\}$ and
 \[
- |B_R|^{-1/2}\sum_{x\in B_R}\big(u(x)-\E u(x)\big)
- \ \xrightarrow{\ \mathrm{law}\ }\ \mathcal N(0,\sigma^2).
+ B_R(x)=x+\bigl([-R,R]^d\cap\Z^d\bigr),\qquad B_R=B_R(0).
 \]
-The variances converge to $\sigma^2$ as well.
+Unless otherwise specified, distances $\dist(x,y)=\|x-y\|_\infty$ are measured in the maximum norm on $\Z^d$, while $|x|=(\sum_{k=1}^d x_k^2)^{1/2}$ denotes the Euclidean norm. Write $C_n=\{1,\ldots,n\}^d$, $\partial V=\{y\in\Z^d\setminus V:\exists\,x\in V\text{ with }|x-y|=1\}$, and $\av{f}{V}=|V|^{-1}\sum_{x\in V}f(x)$.
+
+\begin{theorem}\label{th:main}
+Let $d\ge1$, $\lambda\in(0,\infty)$, and $0<p<\rho_c$. There exist constants $c,C,\beta>0$ (depending on $p,\lambda,d$) such that for all $x\in\Z^d$ and $R\ge1$,
+\begin{equation}\label{eq:local}
+ \norm{u(x)-u_{B_R(x)}(x)}_2\le C\exp(-c R^\beta).
+\end{equation}
+Furthermore, the series $\sigma^2=\sum_{z\in\Z^d}\Cov\bigl(u(0),u(z)\bigr)$ converges absolutely with $0<\sigma^2<\infty$, the normalized variances $|B_R|^{-1}\Var\bigl(\sum_{x\in B_R}u(x)\bigr)$ converge to $\sigma^2$, and as $R\to\infty$,
+\[
+ |B_R|^{-1/2}\sum_{x\in B_R}\bigl(u(x)-\E[u(x)]\bigr)\xrightarrow{\ \mathrm{law}\ }\mathcal{N}(0,\sigma^2).
+\]
 \end{theorem}
 
-We use two results of this project. From Theorem 1.1 of \texttt{spread.tex} \cite{spread}, for any fixed $\delta>0$ and cubes $W$ of side $r$,
-\begin{align}
- \P\{u(0)>k\}&\le C e^{-c\sqrt k},\label{eq:tail}\\
- \pi_W\{N_W<(\rho_c-\delta)|W|\}&\le C e^{-c|W|},\label{eq:conc}
-\end{align}
-where $N_W$ counts occupied sites in $W$ and $\pi_W$ is the driven stationary law there. We also use that starting with the same inputs restricted to $B_R$ and empty exterior, the probability of an exit from $B_{2R}$ is at most $C e^{-cR}$. From Section 2 of \texttt{tuning.tex} \cite{tuning} we use the cone identities recalled below. With at least one active input at every site of a finite set the terminal law is $\pi$ for that set. To see the latter assertion hold one particle at each site, send all excess to the sink by compulsory jumps, and stabilize the reserved ones on fresh instructions.
-
-All constants may depend on $p,\lambda,d$. A stretched exponential estimate allows changes of positive constants and of the positive exponent.
-
-\section{A walk for the expected increment}
-
-Use a box $V=B_N$, the transition matrix $P$ killed outside, and $s=\lambda/(1+\lambda)$. Denote by $\ma\nu$ the sum of entries of a column on stable configurations. Let $A_i$ add at $i$ and stabilize. On stable measures let $Q_i\nu$ be supported on configurations vacant at $i$ and there equal to
-\[
-  \nu_i^0-\tfrac{1-s}{s} C_i\nu_i^1 .
-\]
-The two slices are unnormalized and on the complement. The kernel $C_i$ sends one particle from $i$ by a jump, stabilizes on the complement and retains only samples without a return to $i$. Hence $\norm{Q_i}_{1\to1}\le 1/s$. Set $M_i=I-sQ_i$. Write $F_i$ for filling a vacancy at $i$.
-
-Here are the precise facts from \cite[Section 2]{tuning}:
+We rely on two established results from the published literature:
 \begin{enumerate}
-\item In $\K=\{\nu\ge0:Q_i\nu\ge0\ \forall i\}$, one has $0\le M_i\nu\le\nu$. Both $M_i$ and $A_i$ preserve $\K$. Laws of terminal configurations for all-active initial data are in $\K$.
-\item For $B_i^+=\sum_j P_{ij}A_j+(1-\sum_jP_{ij})I$,
-\begin{equation}\label{eq:hd}
- (A_i-B_i^+)\nu=(A_i-B_i^+)Q_i\nu .
-\end{equation}
-\item The addition difference satisfies
-\begin{equation}\label{eq:recursive}
- (A_i-I)\nu=s(F_i-I)Q_i\nu
-       +\sum_j P_{ij}(A_j-I)M_i\nu .
-\end{equation}
+\item By Rolla and Sidoravicius \cite[Lemmas 1--4]{RS}, finite-volume ARW stabilization satisfies the least action principle, the abelian property, and monotonicity of jump counts in both the domain and the initial configuration. For i.i.d.\ Poisson initial configurations of mean $p$, almost sure local fixation is equivalent to $u(0)<\infty$ almost surely (since each infinite instruction stack contains infinitely many jump instructions almost surely), and this event has probability $0$ or $1$.
+\item By Rolla \cite[Theorem 7.1]{Rolla}, $\rho_c\ge\lambda/(1+\lambda)>0$ in every dimension $d\ge1$.
 \end{enumerate}
-These identities are for a single step. We will use only the order $0\le M_i\nu\le\nu$ and preservation of the cone along a walk.
 
-Start a simple walk $X$ at $i$, killed on exiting $V$ at time $\tau$, and start the weights at $\nu_0=\nu\in\K$. For $0\le n<\tau$ put
+Let $P$ denote the simple symmetric nearest-neighbor transition matrix on $\Z^d$, $\La=I-P$, and on any finite $V\subset\Z^d$ put $P_V=P|_{V\times V}$, $\La_V=I-P_V$, $G_V=\La_V^{-1}$, and $p_V=\La_V\one_V$. For the driven-dissipative chain on $V$ (which adds one active particle at a uniformly chosen site of $V$ and stabilizes), write $\pi_V$ for its unique stationary distribution on $\{0,1\}^V$ (verified in Section~\ref{sec:thermo}) and $N_A=\sum_{i\in A}\eta_i$ for $A\subset V$.
+
+To make the paper completely self-contained, Section~\ref{sec:green} records basic random walk, Green function, and harmonic estimates for all $d\ge1$; Section~\ref{sec:thermo} proves volume-exponential concentration of the stationary density on cubes; Section~\ref{sec:spread} identifies this limiting density with $\rho_c$ and establishes the stretched-exponential odometer tail $\P(u(0)\ge k)\le Ce^{-c\sqrt{k}}$ and exponential confinement in empty regions; Section~\ref{sec:cone} develops the positive cone of stable measures and the walk representation of expected increments; Section~\ref{sec:decay} proves the local mass-loss forcing lemma and stretched-exponential localization \eqref{eq:local}; and Section~\ref{sec:clt} proves the central limit theorem with $\sigma^2>0$.
+
+Throughout, constants $c,C,C_0,C_1,\ldots>0$ may depend on $p,\lambda,d$ and may change from line to line.
+
+\section{Green function, harmonic, and walk estimates}\label{sec:green}
+
+\begin{lemma}\label{l:green_basic}
+For every $d\ge1$, there exist constants $C_0,C_d>0$ such that for any finite subset $V$ contained in a lattice cube of side length $m\ge1$,
+\begin{equation}\label{eq:green_basic}
+ \sinf{G_V\one}\le C_0 m^2,\qquad
+ 0\le G_V(i,j)\le G_V(j,j)\le g_m:=C_d\begin{cases}m & d=1,\\ \log(2m) & d\ge2.\end{cases}
+\end{equation}
+In dimension $d=1$, on the interval $I_m=\{1,\ldots,m\}$, we have $G_{I_m}(j,j)=2j(m+1-j)/(m+1)$ for all $1\le j\le m$.
+\end{lemma}
+\begin{proof}
+Let $(X_k)_{k\ge0}$ be discrete-time simple symmetric random walk on $\Z^d$ started at $x\in V$, with exit time $\tau_V=\inf\{k\ge0:X_k\notin V\}$. Because $|X_k-x|^2-k$ is a martingale and $|X_k-x|^2\le d m^2$ for $k<\tau_V$, optional stopping gives $(G_V\one)(x)=\E_x[\tau_V]\le d(m+1)^2\le C_0 m^2$. By the strong Markov property at the first hitting time of $j$, $G_V(i,j)\le G_V(j,j)$.
+
+Let $p_t(x,y)$ and $p_t^V(x,y)$ denote the free and killed continuous-time rate-$1$ transition kernels, so $G_V(i,j)=\int_0^\infty p_t^V(i,j)\,dt$. By Fourier inversion, $p_t(0,0)=(2\pi)^{-d}\int_{[-\pi,\pi]^d}\exp(-t(1-d^{-1}\sum_{r=1}^d\cos\theta_r))\,d\theta\le C(1+t)^{-d/2}$. Iterating Markov's inequality $\sup_{x\in V}\P_x(\tau_V^{\rm cont}>2C_0 m^2)\le 1/2$ yields
+\begin{equation}\label{eq:surv}
+ \sup_{x\in V}\P_x(\tau_V^{\rm cont}>t)\le 2e^{-ct/m^2}\qquad(t\ge0).
+\end{equation}
+By the semigroup property at $t/2$ and symmetry, $p_t^V(j,j)\le (\sup_y p_{t/2}(y,j))\P_j(\tau_V^{\rm cont}>t/2)\le C(1+t)^{-d/2}e^{-ct/m^2}$. Integrating over $t\in[0,\infty)$ gives $G_V(j,j)\le C_d m$ for $d=1$ and $C_d\log(2m)$ for $d\ge2$. In $d=1$ on $I_m=\{1,\ldots,m\}$, the function $h(i)=2\min(i,j)(m+1-\max(i,j))/(m+1)$ vanishes at $0$ and $m+1$ and satisfies $(\La_{I_m}h)(i)=\delta_{ij}$, so $G_{I_m}(i,j)=h(i)$ and $G_{I_m}(j,j)=2j(m+1-j)/(m+1)$.
+\end{proof}
+
+\begin{lemma}\label{l:harm_diff}
+Let $d\ge1$, let $Q\subset\Z^d$ be a lattice cube of side length $s\ge4$, and let $f:Q\cup\partial Q\to\R$ satisfy $\La f=0$ on $Q$ and $|f|\le H$ on $Q\cup\partial Q$. Then every nearest-neighbor difference of $f$ on the concentric half of $Q$ has absolute value at most $CH/s$. More generally, for each fixed integer $j\ge1$, every $j$-th order mixed forward difference of $f$ on the concentric subcube of side $\lfloor s/2^j\rfloor$ has absolute value at most $C_j H/s^j$.
+\end{lemma}
+\begin{proof}
+In $d=1$, a discrete harmonic function on $\{1,\ldots,s\}$ is affine, so its first differences equal $(f(s+1)-f(0))/(s+1)$ (bounded by $2H/s$) and all higher differences vanish. For $d\ge2$, translate to $Q=\{1,\ldots,m-1\}^d$ ($m=s+1$) and decompose $f$ as a sum over the $2d$ faces of $\partial Q$. For the face $x_d=m$, expanding $f(x',m)$ in the sine basis $\prod_{r=1}^{d-1}\sin(\pi k_r x_r/m)$ ($1\le k_r<m$, coefficients bounded by $2^{d-1}H$) gives the explicit harmonic extension
 \[
-  \nu_{n+1}=M_{X_n}\nu_n,\qquad
-  b_n=\ma\nu_n,\quad b_n-b_{n+1}=s\ma Q_{X_n}\nu_n .
+ h(x',x_d)=\sum_{k'}\hat{g}(k')\frac{\sinh(\gamma_{k'} x_d)}{\sinh(\gamma_{k'} m)}\prod_{r=1}^{d-1}\sin\!\left(\frac{\pi k_r x_r}{m}\right),
+ \qquad \cosh\gamma_{k'}=1+\sum_{r=1}^{d-1}\bigl(1-\cos(\pi k_r/m)\bigr).
 \]
-Put the weights equal to zero at all times strictly after $\tau$. Keeping $b_\tau$ for the outgoing step means that this portion of the mass exits.
+Since $\gamma_{k'}\asymp|k'|/m$ and $m-x_d\ge m/4$ on the concentric half, each mode contributes at most $CH(|k'|/m)e^{-c|k'|}$ to any nearest-neighbor difference, summing to at most $C'H/s$. Iterating on nested concentric subcubes yields the $j$-th order bound.
+\end{proof}
+
+\begin{lemma}\label{l:walk}
+Let $Q\subset\Z^d$ be a cube of side length $m\ge1$, and let $h\in\N_0^Q$ be deterministic. Run $h_i$ independent simple symmetric random walks from each $i\in Q$ until exit from $Q$. At any $j\in Q$, the total visit count $Z$ (including starting positions) has mean $w=(G_Q h)_j$, and for every $t>0$,
+\[
+ \P(|Z-w|\ge t)\le 2\exp\!\left(-c\,\frac{t^2}{g_m(w+t)}\right).
+\]
+The same bound (with a modified constant $c$) holds when the starting counts are independent Poisson random variables with means $h_i$.
+\end{lemma}
+\begin{proof}
+For one walk started at $i$, its visit count $Y$ to $j$ is $0$ if $j$ is missed and otherwise geometric on $\{1,2,\ldots\}$ with mean $G_Q(j,j)\le g_m$, so $\E[Y]=G_Q(i,j)$ and $\E[Y^l]\le l!(Cg_m)^{l-1}\E[Y]$ for $l\ge2$. Hence for $|\theta|\le c_0/g_m$, $\log\E[e^{\theta(Y-\E Y)}]\le C\theta^2 g_m\E[Y]$, and summing over independent walks (or computing the compound Poisson log MGF $\sum_i h_i\E[e^{\theta Y_i}-1-\theta Y_i]$) gives $\log\E[e^{\theta(Z-w)}]\le C\theta^2 g_m w$. Optimizing $|\theta|\le c_0/g_m$ in Markov's inequality yields the result.
+\end{proof}
+
+\section{Volume-exponential concentration of the stationary density}\label{sec:thermo}
+
+In this section we prove volume-exponential concentration of the driven-dissipative stationary density of ARW on cubes $C_n=\{1,\ldots,n\}^d$ in every dimension $d\ge1$.
+
+\subsection{Signed stack representation and exact sampling}\label{subsec:signed}
+
+On a finite subset $V\subset\Z^d$, assign to each site $i\in V$ an independent two-sided sequence $e_i=(e_i(k))_{k\in\Z}$ of i.i.d.\ uniform nearest neighbors of $i$ in $\Z^d$, and an independent two-sided sequence $b_i=(b_i(k))_{k\in\Z}$ of i.i.d.\ $\mathrm{Bernoulli}(s)$ bits where $s=\lambda/(1+\lambda)$. Call this product law the \emph{raw law}. Each $b_i$ is shift-invariant, and $k\mapsto k-b_i(k)$ is nondecreasing on $\Z$.
+
+For physical ARW stabilization on $V$ starting from $h\in\N_0^V$ active particles, interpret $b_i(z)=1$ as a sleep attempt occurring in the gap just before the $z$-th cumulative particle at $i$ would be left alone. Then a site receiving $z\ge1$ cumulative inputs (initial plus arrivals) emits $z-b_i(z)$ jumps and retains $b_i(z)$ sleeping particles (and $0$ jumps when $z=0$). Starting from $h\ge\one_V$ (at least one active particle at every site of $V$), we may first hold one active particle at every site and route all excess particles as ordinary walks to $\partial V$ by compulsory jumps (leaving fresh unused directions and fresh sleep bits), and then stabilize the remaining $\one_V$ configuration. Hence $\mathcal{L}_V(h)$ (the terminal law from $h$ active particles) equals $\mathcal{L}_V(\one_V)$ for all $h\ge\one_V$. Adding one active particle to $\one_V$ leaves the terminal law unchanged, so $\mathcal{L}_V(\one_V)$ is invariant under every single-site addition and hence stationary for the driven chain. Under uniform driving, the empty state is reachable from every configuration (add at a sleeper, route both particles along a shortest path to $\partial V$, and have awakened sleepers along the path immediately fall back asleep; repeat), so the stationary distribution $\pi_V=\mathcal{L}_V(\one_V)$ is unique (this applies on disconnected $V$ as well).
+
+For $i\in V$, $j\in\Z^d$, and $l\in\Z$, put $Q_{ij}(l)=\sum_{k=1}^l\one_{\{e_i(k)=j\}}$ for $l\ge0$ and $Q_{ij}(l)=-\sum_{k=l+1}^0\one_{\{e_i(k)=j\}}$ for $l<0$. Note the cocycle identity $Q_{ij}(a+b)-Q_{ij}(a)=Q_{ij}^{(a)}(b)$, where $e^{(a)}_i(k)=e_i(a+k)$. Put $\Del_e(y)_j=\sum_{i\in V}Q_{ij}(y_i)$ ($j\in V$) and $\bx(z)_i=b_i(z_i)$. For deterministic $t\in\Z^V$, consider the signed balance equations
+\begin{equation}\label{eq:signed}
+ z=t+\Del_e(y),\qquad y=z-\bx(z),\qquad \eta=\bx(z),
+\end{equation}
+solved by the coordinatewise least solution $(z(t),y(t))$. Let $\Tr_V$ be the event that the index-$0$ directed graph $(i,e_i(0))$ on $V$ contains no directed cycle (conditioning the raw law on $\Tr_V$ yields the \emph{tree law}), and let
+\[
+ \Go_V=\bigl\{\text{no }w\in\N_0^V\setminus\{0\}\text{ satisfies }-\Del_e\bigl(-w+\bx(0)-\bx(-w)\bigr)\ge w\bigr\}.
+\]
+
+\begin{lemma}\label{l:map}
+Almost surely under the raw law, the least solution $(z(t),y(t))$ of \eqref{eq:signed} exists simultaneously for all $t\in\Z^V$, increases coordinatewise with $t$, and restricts on any $A\subset V$ to the least solution on $A$ with source $t|_A+\sum_{i\in V\setminus A}Q_{i\cdot}(y(t)_i)|_A$. Under the tree law, $\eta=\bx(z(t))$ has law $\pi_V$ for every $t\in\Z^V$, the shifted lists $e'_i(k)=e_i(y_i+k)$ and $b'_i(k)=b_i(z_i+k)$ have the raw law conditioned on $\Go_V$, $q=-y$ is the least signed ordinary (zero-bit) solution of $q=\eta-t+\Del_{e'}(q)$, and $(e'_i(k))_{i\in V,k\ge1}$ are independent of $\eta$ and i.i.d.\ uniform. Moreover, $\P(\Go_V)=\P(\Tr_V)=\det\La_V$ under the raw law, and $\Go_V\subset\Go_A$ for all $A\subset V$.
+\end{lemma}
+\begin{proof}
+The map $T(z)=t+\Del_e(z-\bx(z))$ is nondecreasing and, on the full-probability event where the strong law holds in both directions of every stack $e_i$, satisfies $z-T(z)=\La_V z+o(\sinf{z})$ as $\sinf{z}\to\infty$. Thus $z^{(M)}=\lceil MG_V\one\rceil$ is a supersolution ($z\ge T(z)$) for large $M$. Coordinatewise minima preserve supersolutions, and supersolutions below $z^{(M)}$ are bounded below (otherwise normalizing by $\sinf{z}$ yields a nonzero $v\le0$ with $\La_V v\ge0$, contradicting $G_V\ge0$). Hence the least supersolution exists and is the least fixed point $z(t)$, with $y(t)=z(t)-\bx(z(t))$. Monotonicity in $t$ and restriction to $A\subset V$ follow directly from supersolution comparison.
+
+By the cocycle identity, a solution $(z,y)$ has a strictly smaller supersolution $z-w$ ($w\in\N_0^V\setminus\{0\}$) if and only if $-\Del_{e'}(-w+\bx'(0)-\bx'(-w))\ge w$, so $(z,y)$ is least if and only if $(e',b')\in\Go_V$. For the ordinary (zero-bit) equation, $-\Del_e(-w)\ge w$ forces every vertex in $\operatorname{supp}(w)$ to have its index-$0$ arrow pointing inside $\operatorname{supp}(w)$, which is equivalent to the existence of a directed cycle at index $0$; thus the zero-bit reverse test is $\Tr_V$. Inclusion-exclusion over directed cycles at index $0$ (any compatible collection is vertex-disjoint) matches the Leibniz expansion of $\det(I-P_V)$, giving $\P(\Tr_V)=\det\La_V$.
+
+On $\Tr_V$, shifting $(e,b)$ by $(y,z)$ gives $(e',b')\in\Go_V$, $\eta=\bx'(0)$, and $q=-y$ solving $q=\eta-t+\Del_{e'}(q)$ minimally (since shifting $e'$ by $q$ recovers $e\in\Tr_V$). Conversely, on $\Go_V$, taking $\eta=\bx'(0)$, letting $q$ be the least ordinary solution of $q=\eta-t+\Del_{e'}(q)$, and shifting $e'$ by $q$ and $b'$ by $q-\eta$ recovers $(e,b)\in\Tr_V$ with least solution $y=-q$, $z=\eta-q$. Because this bijection acts as a fixed product translation on each piece of the partition by $(y,z)\in\Z^V\times\Z^V$, it preserves raw measure, proving $\P(\Go_V)=\P(\Tr_V)=\det\La_V$ and the conditional law of $(e',b')$. Since $\Go_V$ and $\eta=\bx'(0)$ depend only on nonpositive indices, the positive arrows of $e'$ are fresh and independent of $\eta$; extending witnesses by $0$ proves $\Go_V\subset\Go_A$.
+
+Because the law of $(e',b')$ does not depend on $t$, neither does the law of $\eta$. At $t=\one_V$ on $\Tr_V$, we have $z\ge\one_V$ (otherwise $w=(\one_V-z)_+\ne0$ satisfies $y\ge -w$ and $-\Del_e(-w)\ge w$, contradicting $\Tr_V$), hence $y\ge0$, so the solution uses only positive directions and positive bit indices and agrees with physical stabilization from $\one_V$, giving $\eta\sim\pi_V$.
+\end{proof}
+
+\begin{lemma}\label{l:mean}
+Under the tree law, $y(t)$ is integrable for every $t\in\Z^V$ and $\E[y(t)]=G_V(t-\E_{\pi_V}[\eta])$.
+\end{lemma}
+\begin{proof}
+At $t=0$, $z=0$ is a supersolution since $\Del_e(-\bx(0))\le0$, so $q=-y(0)\ge0$. Thus $q$ agrees with the least nonnegative solution $r$ of $r=\eta+\Del_{e'}(r)$ (ordinary routing of $\eta$ on the fresh positive arrows of $e'$), giving integrability and $\E[y(0)]=-G_V\E_{\pi_V}[\eta]$. For any $v\in\N_0^V$, the least ordinary solution $a$ of $a=v+\Del_e(a)$ on $\Tr_V$ is nonnegative (since $0$ is least at $v=0$), equals ordinary routing of $v$ on the positive arrows of $e$ (so $\E[a]=G_V v$), and shifting $(e,b)$ by $a$ preserves the tree law while shifting $y(t+v)$ to $y(t+v)-a=y^{(e^{(a)},b^{(a)})}(t)$. Connecting arbitrary $t\in\Z^V$ to $0$ via $t+v_1=v_2$ ($v_1,v_2\in\N_0^V$) completes the proof.
+\end{proof}
+
+\begin{lemma}\label{l:pop}
+There is a coupling of a raw sample $(e^\raw,b^\raw)$ and a tree sample $(e^\tr,b^\tr)$ on $V$, with nonnegative integer counts $(a_i)_{i\in V}$ independent of $(e^\tr,b^\tr)$ satisfying $\P(a_i\ge k)=(1-1/G_V(i,i))^k$ ($k\ge1$), such that whenever $y^\tr(t)\le0$,
+\[
+ y^\raw(t)=y^\tr(t)-a,\qquad \abs{Q^\raw_{ij}(y^\raw_i)-Q^\tr_{ij}(y^\tr_i)}\le a_i\qquad(i\in V,\ j\sim i).
+\]
+\end{lemma}
+\begin{proof}
+Starting from index $0$ in $e^\raw$, repeatedly pop directed cycles backwards in $V$. Every popped vector $a$ satisfies $-\Del_{e^\raw}(-a)=a$, so popping terminates almost surely by the strong law. Simultaneously available cycles are vertex-disjoint and commute, so the final popped vector $a$ and collection of popped arrows are order-independent. Each poppable collection has probability equal to the product of its popped arrow probabilities times $\P(\Tr_V)=\det\La_V$, so the remaining nonpositive arrows shifted by $-a$ have the tree law on nonpositive indices independently of $a$. Shifting $b^\raw$ by $-a$ and resampling fresh positive arrows gives $(e^\tr,b^\tr)$. Tilting row $i$ of $P_V$ by $w\in[0,1]$ multiplies the weight of each poppable collection by $w^{a_i}$ and replaces $\det\La_V$ by $\det(I-P_V(w))=\det\La_V(1+(1-w)(G_V(i,i)-1))$ (by the matrix determinant lemma and $P_V G_V=G_V-I$), giving $\E[w^{a_i}]=(1+(1-w)(G_V(i,i)-1))^{-1}$, the claimed geometric law. Since $-\Del_{e^\raw}(-a)=a$, shifting $(e^\raw,b^\raw)$ by $-a$ shifts all solutions by $+a$; when $y^\tr(t)\le0$, $y^\tr(t)$ uses only the common nonpositive arrows, so $y^\raw(t)+a=y^\tr(t)$, and the arrow difference is bounded by $a_i$.
+\end{proof}
+
+\begin{lemma}\label{le:inverse}
+Let $U\subset\Z^d$ lie in a cube of side $n\ge1$, and fix deterministic $t\in\Z^U$. Under the tree law on $U$, fix $\eta\in\{0,1\}^U$ of positive probability and set $h=G_U(\eta-t)$. Suppose $B/2\le h_i\le 2B$ on $U$. For $v\ge1$, set $\Lambda_v=C_2(\sqrt{B g_n v}+g_n v)$. If $\Lambda_v\le B/4$, then conditional on $\eta$, outside probability at most $C|U|e^{-v}$,
+\[
+ \sinf{y+h}\le \Lambda_v,\qquad \max_{i\in U,\ j\sim i}\abs{Q_{ij}(y_i)-\frac{y_i}{2d}}\le \Lambda_v.
+\]
+\end{lemma}
+\begin{proof}
+Set $w=\eta-t$. Starting from $r=0$, repeatedly pick the first $i\in U$ with $r_i<w_i+\Del_{e'}(r)_i$, increment $r_i$ by $1$, and reveal $e'_i(r_i)$, stopping when no site qualifies or some coordinate reaches $\lceil 4B\rceil$. Put $Z=G_U(\Del_{e'}(r)-P_U r)$. For fixed $x\in U$ and $\psi(i)=G_U(i,x)$, each arrow $e'_i(l)$ adds $\psi(e'_i(l))-(P\psi)(i)$ to $Z_x$ (centered, bounded by $g_n$, with total one-step variance summed over $i\in U$ at most $2\langle\psi,\La\psi\rangle=2G_U(x,x)\le 2g_n$). Since $r_i\le\lceil 4B\rceil$, the martingale's quadratic characteristic is bounded deterministically by $10B g_n$, so Freedman's exponential martingale bound gives $\P(|Z_x|>\Lambda_v\mid\eta)\le 2e^{-v}$ and similarly $\P(|Q'_{ij}(r_i)-r_i/(2d)|>\Lambda_v\mid\eta)\le 2e^{-v}$.
+
+On the good event, $B/4\le h+Z\le 9B/4$. Since $\La_U(r-h-Z)\le0$ on $\{r>0\}$ and $r-h-Z<0$ on $\{r=0\}$, the discrete maximum principle gives $r\le h+Z<\lceil 4B\rceil$, so the cap is never reached. At termination $r\ge w+\Del_{e'}(r)$, so $\La_U(r-h-Z)\ge0$, giving $r=h+Z>0$ and $r=w+\Del_{e'}(r)$. Because the final increment at any $j\in U$ receiving the final arrow $e'_i(r_i)$ must occur strictly after the final increment at $i$, the final arrows $(i,e'_i(r_i))$ are acyclic, so shifting $e'$ by $r$ lies in $\Tr_U$; hence $r=q=-y$ by Lemma~\ref{l:map}, and $Q_{ij}(y_i)=-Q'_{ij}(r_i)$.
+\end{proof}
+
+\subsection{Profile testing, multiscale nets, and exponential concentration}\label{subsec:thermo_main}
+
+For a cube $A$ of side $r\ge1$ and $v:A\to\R$, set $D_A(v)=r^{-2}\av{|G_A v|}{A}$ and $D_A^\pm(v)=r^{-2}\av{(\pm G_A v)_+}{A}$. Inside $V=C_N$, for disjoint translates $A$ of $C_r$, put $A^+=V\cap(A\cup\partial A)$ and note the harmonic restriction identity $G_A(v|_A)=(G_V v)|_A-\Hb_A(G_V v)$, where $\Hb_A$ is harmonic extension from $\partial A$.
+
+\begin{proposition}\label{p:test}
+Fix $\xi\in\{0,1\}^V$ ($V=C_N$), a collection $\mathcal{A}$ of disjoint translates of $C_r$ in $V$, and $\eps\in(0,1)$. Let $E\subset\{0,1\}^V$ be an event such that every $\eta\in E$ satisfies
+\begin{equation}\label{eq:fit}
+ \max_{A\in\mathcal{A}}\max_{x\in A^+}\abs{G_V(\eta-\xi)(x)}\le \eps r^2.
+\end{equation}
+Assume as $r\to\infty$ either (1) $N/r$ is bounded by a fixed constant, or (2) \eqref{eq:fit} holds on all of $V$, $N\le r^{d+2}$, and $g_N\log(2N)=o(r^2)$. Then for all sufficiently large $r$, there exist independent raw events $E_A$ ($A\in\mathcal{A}$) on the lists of $A$ such that $\pi_V(E)\le 2\prod_{A\in\mathcal{A}}\P(E_A)$, and with $\zeta\sim\pi_A$ (for both choices of sign and $0<b\le1$),
+\begin{align}
+ \P(E_A)&\le \P\bigl(D_A^\pm(\xi|_A-\zeta)\le C\eps\bigr)+o(1),\label{eq:one}\\
+ \P(E_A)&\le \P\bigl(D_A(\xi|_A-\zeta)\le b\bigr)+C\eps/b+o(1),\label{eq:two}
+\end{align}
+uniformly in $\xi$, $\mathcal{A}$, and $A\in\mathcal{A}$.
+\end{proposition}
+\begin{proof}
+Take $B$ equal to $10(C_0+1)N^2$ in regime~(1) and $10(C_0+1)r^2$ in regime~(2), rounded up to a multiple of $2d$, and use tree source $t=\xi-Bp_V$. On $E$, $h=B\one+G_V(\eta-\xi)\in[B/2,2B]^V$. Applying Lemma~\ref{le:inverse} with $v=(2d+5)\log(2N)$ (giving $\Lambda_v=o(r^2)$ in both regimes, since $g_N v=O(N\log N)=o(r^2)$ in $d=1$ and $O((\log N)^2)=o(r^2)$ in $d\ge2$ under regime~(2)) and coupling via Lemma~\ref{l:pop} (where $\max a_i=o(r^2)$ in probability), conditional on every $\eta\in E$ we have with probability $\ge1/2$ that $y^\tr\le0$ and $|y^\raw_i+B|\le 3\eps r^2$, $|Q^\raw_{ij}(y^\raw_i)+B/(2d)|\le 4\eps r^2$ for all $i\in\bigcup_{\mathcal{A}}A^+,j\sim i$.
+
+Let $a$ be $10d\eps r^2$ rounded up to a multiple of $2d$ (assuming $a\le B/4$, else take $E_A$ certain and enlarge $C$). On each $A\in\mathcal{A}$, define local raw solutions $y_A^{\raw,\pm}$ at sources $t_A^\pm=\xi|_A-(B\mp a)p_A$, and set $E_A=\{y_A^{\raw,-}\le(-B+3\eps r^2)\one_A\text{ and }y_A^{\raw,+}\ge(-B-3\eps r^2)\one_A\}$. By restriction and monotonicity in Lemma~\ref{l:map}, the global event implies $\bigcap_{A\in\mathcal{A}}E_A$, yielding $\pi_V(E)\le 2\prod_{A\in\mathcal{A}}\P(E_A)$. Coupling $y_A^{\raw,\pm}$ to tree solutions $y_A^{\tr,\pm}$ (with common pops $a_A$ and terminal laws $\zeta^\pm\sim\pi_A$) via Lemma~\ref{l:pop} and Lemma~\ref{le:inverse} gives, with probability $1-o(1)$, $\sinf{a_A}\le\eps r^2$ and $\sinf{y_A^{\tr,\pm}+(B\mp a)\one_A-G_A(\xi|_A-\zeta^\pm)}\le\eps r^2$. On $E_A$ intersected with this good event, the upper bound on $y_A^{\tr,-}$ gives \eqref{eq:one} with $+$ and the lower bound on $y_A^{\tr,+}$ gives \eqref{eq:one} with $-$, while $D_A(\xi|_A-\zeta^-)\le C\eps+r^{-2}\av{y_A^{\tr,+}-y_A^{\tr,-}}{A}$ together with Lemma~\ref{l:mean} ($\E[\av{y_A^{\tr,+}-y_A^{\tr,-}}{A}]=2a$) and Markov's inequality proves \eqref{eq:two}.
+\end{proof}
+
+\begin{lemma}\label{le:net}
+For every $\eps>0$ and all sufficiently large $r\ge1$, there exists for each $R\ge r$ a deterministic collection $\Xi\subset\{0,1\}^{C_R}$ with $\log|\Xi|\le C_\eps(R/r)^d$ such that $\min_{\xi\in\Xi}\sinf{G_{C_R}(\eta-\xi)}\le\eps r^2$ for every $\eta\in\{0,1\}^{C_R}$.
+\end{lemma}
+\begin{proof}
+Extend $f=G_{C_R}\eta$ by odd reflection across $\{x_k=0\}$ and $\{x_k=R+1\}$ periodically with period $2(R+1)$, so $\sinf{f}\le C_0 R^2$ and $\sinf{\La f}\le1$. For any $s\in[1,R]$ and $x\in\Z^d$, taking harmonic approximations $H_j$ on concentric cubes of radii $a_j=2^j A s$ up to $R/2\le a_J<R$ gives $\sinf{H_{j+1}-H_j}\le C a_j^2$, so by Lemma~\ref{l:harm_diff} the third forward differences of $H_0$ on $x+[0,6s]^d$ are bounded by $\sum_j C/a_j+C/R\le C'/s$. Thus the degree-$2$ discrete Taylor polynomial of $H_0$ approximates $f$ on $x+[0,6s]^d$ within $Cs^2$. Hence tensor quadratic interpolation from $x_0+\{0,2s,4s\}^d$ predicts $f$ on $x_0+[0,2s]^d$ within $Cs^2$. Choosing a power of two $l\in(a r/2,a r]$ (with $a$ small depending on $\eps$) and recording $f$ rounded to multiples of $l^2$ on dyadic grids $s=l,2l,\ldots,S$ ($R\le S<2R$) within distance $8s$ of $C_R$ gives total log-count at most $C\sum_{s}(R/s)^d\log(2+s/l)\le C' a^{-d}(R/r)^d$ and predicts $f$ on $C_R$ within $Cl^2$. Selecting one $\xi$ per realized record and choosing $a$ small yields $\Xi$.
+\end{proof}
+
+\begin{lemma}\label{l:good}
+Let $V=C_N$ with $N$ a power of two and fix $\tau>0$. There exists $J=J(d,\tau)\ge1$ such that for all sufficiently large powers of two $N$ and every $\eta\in\{0,1\}^V$, there is a dyadic scale $M=N 2^{-j}$ ($0\le j<J$) for which at least half the cubes $U$ in the regular $M$-partition of $V$ admit a degree-$\le2$ polynomial $p_U$ with $\sup_{\text{concentric half of }U}|G_V\eta-p_U|\le\tau M^2$.
+\end{lemma}
+\begin{proof}
+Extend $f=G_V\eta$ oddly with period $2(N+1)$, and let $p_U$ minimize $\|f-p_U\|_{2,U}^2$ over degree-$\le2$ polynomials. Splitting the Fourier series into $f_{\rm lo}$ ($|\theta|\le1/M$) and $f_{\rm hi}$ ($|\theta|>1/M$), matching mean differences of $f_{\rm lo}$ on $U$ and applying the discrete Poincar\'e inequality three times bounds $\|f_{\rm lo}-q_U\|_{2,U}^2$ by $CM^6$ times the sum of squared third differences. By Parseval, summing $M^{-4}\sum_{U}\|f-p_U\|_{2,U}^2$ over dyadic divisors $M\ge8$ of $N$ weights frequency $\theta$ by at most $C\sum_{M|\theta|\le1}M^2|\theta|^6+C\sum_{M|\theta|>1}M^{-4}\le C'|\theta|^4$, which is bounded by $C''$ times the squared symbol of $\La$, giving $\sum_M M^{-4}\sum_U\|f-p_U\|_{2,U}^2\le CN^d$ since $|\La f|\le1$.
+
+By the proof of Lemma~\ref{le:net}, some quadratic $p_0$ has $\sup_U|f-p_0|\le CM^2$, so by equivalence of $\ell^2$ and $\ell^\infty$ norms on quadratics we get $\sup_U|f-p_U|\le C'M^2$, and comparing harmonic extension errors at the center shows $|\La p_U|\le C$, so $|\La(f-p_U)|\le C$ on the interior of $U$. By Lemma~\ref{l:harm_diff} on small interior subcubes of side $\alpha_1 M$, $w=f-p_U$ has oscillation at most $\tau M^2/2$ across distance $\alpha_2\alpha_1 M$, so $\sup_{\text{concentric half}}|w|>\tau M^2$ forces $M^{-4}\|w\|_{2,U}^2\ge c_\tau M^d$. Taking $J>2C/c_\tau$ gives the desired scale.
+\end{proof}
+
+\begin{theorem}\label{t:thermo}
+For ARW in every dimension $d\ge1$ and fixed $\lambda\in(0,\infty)$, there exists a unique $\rho\in[0,1]$ such that for every $\delta>0$, there exist $c>0$ and $n_0\ge1$ with
+\[
+ \pi_{C_n}\bigl(\abs{N_{C_n}/n^d-\rho}>\delta\bigr)\le e^{-c n^d}\qquad(n\ge n_0).
+\]
+\end{theorem}
+\begin{proof}
+\emph{Step 1: First scales of concentration.} We claim there exist $r_j\to\infty$ and $\rho\in[0,1]$ with $D_{C_{r_j}}(\eta-\rho\one)\to0$ in $\pi_{C_{r_j}}$-probability. Suppose instead that for some $b,p\in(0,1)$, all large $r$, and all $c\in\R$, $\pi_{C_r}(D_{C_r}(\eta-c\one)\le 2b)\le 1-p$. Choose $\eps\in(0,b)$ with $C\eps/b\le p/4$ in \eqref{eq:two}, let $K$ be a large power of two, and apply Lemma~\ref{l:good} with $\tau=\eps/(16K^2)$ to large powers of two $N$. Put $r=M/K$ for each assigned scale $M=N2^{-j}$ ($0\le j<J$). Partition configurations at scale $M$ by recording: (i) a net point $\xi_0$ from Lemma~\ref{le:net} at accuracy $M^2$; (ii) the set of good $M$-cubes $U$; and (iii) on each good $U$, an $\eps r^2/8$-ball index for $p_U-G_{C_N}\xi_0$ on the concentric half (at most $(CK^2/\eps)^{C_d}$ choices per good cube), giving at most $\exp(C_d\log(C_d K/\eps)(N/M)^d)$ classes. For a representative $\xi$ of each class, the at least $c_d K^d(N/M)^d$ interior $r$-cubes $A$ inside the concentric halves of good cubes satisfy \eqref{eq:fit} and $D_A(\xi|_A-c_U\one)\le 2\tau M^2/r^2<b$ (with $c_U=\La p_U$). By Proposition~\ref{p:test} (regime~(1)) and \eqref{eq:two}, each class has probability at most $2\exp(-c'_d p K^d(N/M)^d)$. Choosing $K$ large enough that summing over all classes and $j\ge0$ gives total probability $<1$ yields a contradiction. Taking a diagonal sequence $r_j\to\infty$ and using $D_{C_r}(\one)\ge c_d>0$ (so the constants $c_j$ stay near $[0,1]$) gives a subsequential limit $\rho\in[0,1]$ with $D_{C_{r_j}}(\eta-\rho\one)\to0$ in probability.
+
+\emph{Step 2: Amplification.} For any $v:C_r\to[-1,1]$ and $\gamma>0$, pairing $v$ with a smooth-edge product cutoff $\phi(x)=\prod_{k=1}^d\varphi(x_k)$ (where $\varphi$ rises quadratically over boundary strips of width $\lceil\gamma r/(8d)\rceil$ and equals $1$ in the middle, so $\av{1-\phi}{C_r}\le\gamma/2$ and $0\le\La_{C_r}\phi\le C_\gamma/r^2$) shows that $\av{v}{C_r}\ge\gamma$ implies $D_{C_r}^+(v)\ge c_\gamma>0$ for large $r$ (and similarly for $-v$ with $D_{C_r}^-$). Fix $\delta\in(0,1)$, take $r=r_j$, and set
+\[
+ R=\begin{cases} r\lfloor r^{1/2}\rfloor & d=1,\\ r^{d+2} & d\ge2,\end{cases}
+ \qquad H=(R/r)^d.
+\]
+Note $g_R\log(2R)=o(r^2)$ in every dimension $d\ge1$. Partition $C_R$ into $H$ cubes $A$ of side $r$, take the net $\Xi$ of Lemma~\ref{le:net} at accuracy $\eps r^2$ (small in terms of $\delta,d$), and apply \eqref{eq:one} in regime~(2) of Proposition~\ref{p:test} to the at least $(\delta/2)H$ cubes where $D_A^\pm(\xi|_A-\rho\one)\ge c_{\delta/2}/2$. Summing over $\xi\in\Xi$ gives $\pi_{C_R}(|N_{C_R}/R^d-\rho|>\delta)\le 4\exp(C_\eps H)p_r^{(\delta/2)H}\le e^{-H}$ for large $r=r_j$, since $p_r:=\pi_{C_r}(D_{C_r}(\zeta-\rho\one)\ge c_{\delta/2}/4)+o(1)\to0$.
+
+\emph{Step 3: Removal of boundaries.} If $U\subset V$ is obtained by sequentially deleting $x_1,\ldots,x_k$ (setting $V_i=V\setminus\{x_1,\ldots,x_{i-1}\}$), heredity $\Go_V\subset\Go_U$ in Lemma~\ref{l:map} and the cofactor identity $\det\La_{V_{i+1}}/\det\La_{V_i}=G_{V_i}(x_i,x_i)$ give, for any event $E$ on $U$,
+\[
+ \pi_V(E)\le \frac{\det\La_U}{\det\La_V}\pi_U(E)=\pi_U(E)\prod_{i=1}^k G_{V_i}(x_i,x_i).
+\]
+Fix $r=r_j$ and $R$ with the Step~2 bound at tolerance $\delta/2$. Inside $C_n$ ($n\gg R$), retain $m^d$ disjoint copies of $C_R$ ($m=\lfloor n/(R+1)\rfloor$) on a grid of spacing $R+1$, forming $U$. For $d\ge2$, peel the $O(n^d/R+Rn^{d-1})$ deleted sites from the outside in so each has an exterior neighbor when deleted, giving $G_{V_i}(x_i,x_i)\le 2d$. For $d=1$, delete the excess right strip from the right (cost $\le 2$ per site) and then delete separators from the left: when separator $x_i$ is deleted, it lies at distance $R+1$ from the current left boundary, so by Lemma~\ref{l:green_basic}'s interval formula $G_{V_i}(x_i,x_i)\le 2(R+1)$. In all dimensions $d\ge1$, the log deletion cost is at most $C_d(n^d/R+Rn^{d-1})\log(2R)$. Under $\pi_U$, the $m^d$ kept $R$-cubes are independent; when $|C_n\setminus U|/n^d\le\delta/4$, a deviation exceeding $\delta$ in $C_n$ forces at least $(\delta/4)m^d$ kept cubes to deviate by more than $\delta/2$. Union bounding over subsets of kept cubes gives log-probability at most
+\[
+ C_d\left(\frac{n^d}{R}+R n^{d-1}\right)\log(2R)+(\log 2)\frac{n^d}{R^d}-\frac{\delta}{4}m^d H.
+\]
+Since $m^d H\ge c_d n^d/r^d$ and $R/(r^d\log(2R))\to\infty$ as $r\to\infty$ in every dimension $d\ge1$ (for $d=1$, $R/(r\log R)\asymp r^{1/2}/\log r\to\infty$), fixing $r=r_j$ sufficiently large and then taking $n$ large makes the bound at most $-c n^d$.
+\end{proof}
+
+\section{Identification of the threshold, odometer tail, and confinement}\label{sec:spread}
+
+We now specialize the local rescaling and empty-region confinement analysis to ARW in all dimensions $d\ge1$.
+
+\begin{proposition}\label{p:high}
+There exists $C_1>0$ (depending only on $d$) such that for any cube $Q\subset\Z^d$ of side length $m\ge1$, any deterministic initial active count $h\in\N_0^Q$, any event $E\subset\{0,1\}^Q$, and any $k\ge C_1 m^2$,
+\[
+ \P\bigl\{\min_{j\in Q} u_Q(j)\ge k,\ \eta|_Q\in E\bigr\}\le \pi_Q(E)+C|Q|e^{-ck/g_m}.
+\]
+\end{proposition}
+\begin{proof}
+In the particlewise upper bound by independent walks killed outside $Q$, if $\min_Q G_Q h<k/2$ then Lemma~\ref{l:walk} gives $\P(\min_Q u_Q\ge k)\le 2e^{-ck/g_m}$. Otherwise split $h=h'+h''$ with $h'_i=\lfloor h_i/2\rfloor$; for $C_1\ge 8C_0$, $\min_Q G_Q h'\ge k/8$. First route the $h'$ particles one by one as simple walks until each exits $Q$ or reaches an unoccupied site, where it is held (every departure is compulsory, with $\ge2$ particles at the site). Continuing the held particles to exit shows via Lemma~\ref{l:walk} (since continuation means are at most $C_0 m^2\le k/32$ for $C_1\ge 32C_0$) that every site of $Q$ is filled except on an event of probability at most $4|Q|e^{-ck/g_m}$. Once $Q$ is full, all remaining particles in $Q$ are active and every site holds at least one particle, so finishing stabilization with the $h''$ remaining particles yields exact terminal law $\pi_Q$ by Section~\ref{subsec:signed}.
+\end{proof}
+
+\subsection{Local rescaling and the growth dichotomy}\label{subsec:local}
+
+Fix $R\ge1$, $A>0$, $M\ge1$, and consider an observation box $B_{\lceil AR\rceil}$ (with exterior neighbor layer $B_{\lceil AR\rceil+1}$). Consider admissible pieces $(V,S,u,\eta)$ of a stabilization on a cube $V\subset\Z^d$ (or $V=\Z^d$) with $u=0$ off $V$, $0\le u\le MR^2$ on $B_{\lceil AR\rceil+1}$, initial active input $\nu=\nu_0+q$ ($\nu_0$ i.i.d.\ $\mathrm{Poisson}(p)$ with $p\ge0$, and $q\equiv0$ or $q=2\one_S$ for an axis-parallel cube $S$), satisfying the restriction property on interior subcubes $Q\subset V\cap B_{\lceil AR\rceil-1}$ and the mass balance
+\begin{equation}\label{eq:balance}
+ (\La u)(x)=\nu(x)-\eta(x)+(\Div E)(x)\qquad(x\in V\cap B_{\lceil AR\rceil-1}),
+\end{equation}
+where $E_{y,e}(l)=\sum_{k=1}^l(\one_{\{e_y(k)=y+e\}}-\frac{1}{2d})$ and $(\Div E)(x)=\sum_{y,e:\,y+e=x}E_{y,e}(u(y))$.
+
+\begin{lemma}\label{l:dir_bounds}
+For any cube $Q\subset\Z^d$ of side length $s\ge1$ and $x\in Q$, extending $\psi_x(y)=G_Q(x,y)$ by $0$ off $Q$ and putting $\alpha=2d$, $\alpha'=\alpha/(\alpha-1)$, we have
+\[
+ \left(\sum_{y\in\Z^d}\sum_{|e|=1}\abs{\psi_x(y+e)-\psi_x(y)}^{\alpha'}\right)^{1/\alpha'}\le C s^{1/2}.
+\]
+Setting $\Phi_y=R^{-1}\max_{|e|=1,\,0\le l\le MR^2}|E_{y,e}(l)|$, outside an event of probability at most $Ce^{-cR}$ depending only on the lists in $B_{\lceil AR\rceil+1}$,
+\begin{equation}\label{eq:lp}
+ \sum_{y\in B_{\lceil AR\rceil+1}}\Phi_y^{2d}\le C R^d,
+\end{equation}
+and on \eqref{eq:lp}, for every admissible piece and every subcube $Q$ of side $s$ with $Q\cup\partial Q\subset B_{\lceil AR\rceil+1}$, $\sinf{G_Q\Div E}\le C R^{3/2}s^{1/2}$.
+\end{lemma}
+\begin{proof}
+For the killed continuous-time kernel $p_t^Q(x,\cdot)$ extended by $0$ off $Q$: odd periodic reflection across the faces of $\partial Q$ transfers the free $\ell^1$ gradient bound $C(1+t)^{-1/2}$ (since each coordinate is a difference of two independent $\mathrm{Poisson}(t/(2d))$ variables) to $p_t^Q(x,\cdot)$; spectral calculus gives the $\ell^2$ gradient bound $C(1+t)^{-1/2-d/4}$ from $\langle p_t^Q(x,\cdot),\La_Q p_t^Q(x,\cdot)\rangle\le C(1+t)^{-1}p_t^Q(x,x)$; and the semigroup split at $t/2$ with \eqref{eq:surv} adds the factor $e^{-ct/s^2}$ to both. Interpolating between $\ell^1$ and $\ell^2$ to $\alpha'=\frac{2d}{2d-1}$ (for $d=1$, $\alpha'=2$ uses the $\ell^2$ bound directly) gives $C(1+t)^{-3/4}e^{-ct/s^2}$, whose integral over $t\ge0$ is at most $C's^{1/2}$.
+
+The independent variables $\Phi_y$ satisfy $\P(\Phi_y>t)\le Ce^{-ct^2}$ by Hoeffding's maximal inequality. For $d=1$, $\E[e^{c_0\Phi_y^2}]\le C$, so Cram\'er's bound immediately gives $\P(\sum_y\Phi_y^2>CR)\le Ce^{-cR}$. For $d\ge2$, writing $N_B=|B_{\lceil AR\rceil+1}|$, a union bound over $\binom{N_B}{j}$ subsets bounds the $j$-th largest $\Phi_y^2$ by $C(\log(eN_B/j)+R/j)$ simultaneously for all $j\le N_B$ outside probability $Ce^{-cR}$; raising to the $d$-th power and summing gives \eqref{eq:lp}. Pairing $G_Q\Div E$ with $\psi_x$ by summation by parts and H\"older's inequality yields $\sinf{G_Q\Div E}\le C R^{3/2}s^{1/2}$.
+\end{proof}
+
+We apply the diagonal principle for sequences passing a countable list of exponential tests (each failing with probability at most $Ce^{-cR}$): include \eqref{eq:lp}, the Poisson potential tests $R^{-2}\sinf{G_{B_{\lceil AR\rceil}}(\nu_0-p\one)}\le\delta$ (which fail with probability at most $Ce^{-cR}$ because each row of $G_{B_{\lceil AR\rceil}}$ has maximum at most $CR$ and sum of squares at most $C R^3$), the step-profile direction tests and fluctuation tests for a countable $C^1$-dense family of $\phi\in C_c^\infty((-A,A)^d)$ (giving $R^{-d}\sum_{y,e}E_{y,e}(u(y))(\phi((y+e)/R)-\phi(y/R))\to0$), and the cell density tests: for all positive rationals $b,\gamma$ and a sequence of rationals $\alpha\downarrow0$ (sufficiently small depending on $b,d,M$), for every grid cube $Q\subset V$ of side $m=\lfloor(\alpha R)^{1/d}\rfloor$ with $Q\cup\partial Q\subset B_{\lceil AR\rceil}$,
+\begin{equation}\label{eq:small_cell}
+ \min_Q u\ge b R^2\quad\Longrightarrow\quad \abs{\av{\eta}{Q}-\rho}\le\gamma.
+\end{equation}
+Let us check the failure probability of \eqref{eq:small_cell} in every dimension $d\ge1$: conditioning on $\nu_0$, there are $O(R^d)$ cubes $Q$, at most $(m+2)^{2d}$ choices for $q|_Q$, and at most $(2dMR^2+1)^{2dm^{d-1}}$ incoming count vectors on $\partial Q$ (whose log is $O(R^{1-1/d}\log R)=o(R)$ for $d\ge2$ and $O(\log R)=o(R)$ for $d=1$). Applying Proposition~\ref{p:high} with $k=\lceil bR^2\rceil$ (requiring $k\ge C_1 m^2$, which holds for small $\alpha$ even in $d=1$ where $m\le\alpha R$) and Theorem~\ref{t:thermo} gives $\pi_Q(|\av{\eta}{Q}-\rho|>\gamma)\le e^{-c_\gamma m^d}\le e^{-c'_\gamma\alpha R}$ and second error term $C|Q|e^{-c b R^2/g_m}\le Ce^{-c'R}$ (noting $g_m\le C_d m\le C_d\alpha R$ for $d=1$ and $C_d\log(2R)$ for $d\ge2$). Thus \eqref{eq:small_cell} fails with probability at most $Ce^{-cR}$.
+
+\begin{proposition}[Limiting PDE and local growth dichotomy]\label{p:grow}
+Along any sequence of admissible pieces $(V_R,S_R,u_R,\eta_R)$ on $B_{\lceil AR\rceil}$ passing all local tests above, the multilinear interpolations of $R^{-2}u_R$ are precompact locally uniformly on $(-A,A)^d$; every subsequential limit $U\in C((-A,A)^d)$ satisfies $0\le U\le M$, vanishes outside the interior $\Omega$ of the limiting scaled domain $V_R$, and solves
+\begin{equation}\label{eq:pde}
+ -\frac{\Delta U}{2d}=(p+q_*-\rho)\one_{\{U>0\}}\qquad\text{almost everywhere and distributionally on }\Omega,
+\end{equation}
+where $q_*$ is the almost everywhere limit of $q_R(\lfloor Rx\rfloor)$. Consequently, for any $p\ne\rho$ ($p\ge0$) and $M\ge1$, there exist an integer $A\ge2$ and local events $\mathcal{E}_R$ on the data in $B_{AR+1}$ with $\P(\mathcal{E}_R)\le Ce^{-cR}$ such that outside $\mathcal{E}_R$ no admissible piece on $B_{AR}$ has $u(0)\ge R^2$ and $\max_{B_{AR+1}}u\le MR^2$ in either of the following cases: (1) $p<\rho$, $q\equiv0$, arbitrary $V$; (2) $p>\rho$, $B_{AR}\subset V$, with $q\equiv0$ or $q=2\one_S$.
+\end{proposition}
+\begin{proof}
+Subtracting the noise potential $W_Q=G_Q(\nu_0-p\one+\Div E)$ (norm $\le(C\sqrt{a_0}+o(1))R^2$) on cubes $Q$ of side $s=\lfloor a_0 R\rfloor$ leaves a field with bounded discrete Laplacian on $Q\cap V_R$. Interior oscillation follows from Lemma~\ref{l:harm_diff}, and vanishing at killing faces follows from optional stopping and the one-dimensional reflection principle for the walk coordinate normal to the face, giving precompactness on $(-A,A)^d$ and $U=0$ off $\Omega$. Testing \eqref{eq:balance} against $\phi(x/R)$ gives $-\Delta U/(2d)=p+q_*-\bar\eta$ distributionally on $\Omega$ for a weak-star limit $\bar\eta\in[0,1]$. On $\{U>0\}$, covering compact subsets by grid cells $Q$ of side $m=\lfloor(\alpha R)^{1/d}\rfloor$ and letting $\alpha,\gamma\downarrow0$ in \eqref{eq:small_cell} identifies $\bar\eta=\rho$ a.e.\ on $\{U>0\}$. Boundedness of $U$ and $\Delta U$ implies $U\in W^{2,2}_{\rm loc}(\Omega)$ (via mollification, integration by parts, and Plancherel's identity $\|D^2 v\|_2=\|\Delta v\|_2$), so $\nabla U=0$ and hence $\Delta U=0$ a.e.\ on $\{U=0\}\cap\Omega$, proving \eqref{eq:pde}.
+
+If the exponential bound for $\mathcal{E}_R$ failed, the diagonal principle produces a limit $U$ with $1\le U(0)\le M$ satisfying \eqref{eq:pde}. In Case~(1) ($p<\rho,q_*=0$), $U(x)-(\rho-p)|x|^2$ is harmonic on the component of $\{U>0\}\cap\{|x|<A/2\}$ containing $0$ and is at most $\max(0,M-(\rho-p)A^2/4)$ on its boundary, contradicting the maximum principle for large $A$. In Case~(2) ($p>\rho$, $\Omega=(-A,A)^d$), $U\ge0$ is superharmonic with $U(0)\ge1$, hence $U>0$ everywhere by the strong minimum principle; then $U(x)+(p-\rho)|x|^2$ is superharmonic on $\{|x|<A/2\}$ and $\ge(p-\rho)A^2/4$ on $\{|x|=A/2\}$, contradicting $U(0)\le M$ for large $A$.
+\end{proof}
+
+\subsection{Identification of the threshold, odometer tail, and exit confinement}\label{subsec:spread_proof}
+
+\begin{theorem}\label{t:spread}
+In ARW on $\Z^d$ ($d\ge1$) with fixed $\lambda\in(0,\infty)$, the stationary density $\rho$ of Theorem~\ref{t:thermo} equals the Poisson fixation threshold $\rho_c>0$. Moreover, for every $0\le p<\rho_c$:
+\begin{enumerate}
+\item Under i.i.d.\ $\mathrm{Poisson}(p)$ active inputs on $\Z^d$, $\P(u(0)\ge k)\le Ce^{-c\sqrt{k}}$ for all $k\ge1$.
+\item Under i.i.d.\ $\mathrm{Poisson}(p)$ active inputs on $B_R$ and no particles outside $B_R$,
+\[
+ \P(\text{some particle leaves }B_{2R})\le Ce^{-cR}\qquad(R\ge1).
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{Proof of $\rho\le\rho_c$ and assertion (1).} Fix $0\le p<\rho$ and apply Case~(1) of Proposition~\ref{p:grow} with $M=4$ to obtain $A\ge2$ and local bad events $\mathcal{E}_R(x)$ of probability $\le Ce^{-cR}$. For any finite cube $V$ and integer $R_0\ge1$, if $u_V(0)\ge R_0^2$, iterating $x_{j+1}\in B_{AR_j+1}(x_j)$ with $u_V(x_{j+1})\ge R_{j+1}^2=(2^{j+1}R_0)^2$ must halt at some $j\ge0$ with $\|x_j\|_\infty\le (A+1)R_j$ where $\mathcal{E}_{R_j}(x_j)$ occurs. Summing over $j\ge0$ and $x_j\in B_{(A+1)R_j}$ gives $\P(u_V(0)\ge R_0^2)\le C'e^{-c'R_0}$ uniformly in $V$. Letting $V\uparrow\Z^d$ proves $\P(u(0)\ge k)\le Ce^{-c\sqrt{k}}$ and hence almost sure fixation by \cite[Lemma 4]{RS}, so $\rho\le\rho_c$.
+
+\emph{Proof of $\rho_c\le\rho$.} Suppose $p>\rho$ and assume fixation holds. Apply Case~(2) of Proposition~\ref{p:grow} with $M=4$ to get $A\ge2$. Fix a large integer $s$ and shift the input to $\tilde\nu=\nu_0+2\one_{B_s}$ (absolutely continuous with respect to $\nu_0$). At least $|B_s|$ particles exit $B_s$, forcing some site in $B_s$ to have at least $c_d s$ departures in $B_s$, hence in $B_n$ ($n\ge s$). Setting $R_0=\lfloor\sqrt{c_d s}\rfloor$, for large fixed $s$ the bad events $\mathcal{E}_{2^j R_0}(x)$ fail for all $j\ge0$ and $x\in B_{s+(A+1)2^j R_0}$ with probability at least $3/4$, forcing $\max_{B_n}\tilde u_{B_n}\ge c_* n^2$ for all large $n$. Meanwhile Lemma~\ref{l:walk} bounds $\max_{B_n}\tilde u_{B_n}\le M_* n^2$ with probability $1-o(1)$, and fixation plus absolute continuity imply $|B_n|^{-1}\sum_{x\in B_n}\min(1,\tilde u_{B_n}(x)/n^2)\to0$ in probability. Passing to a continuous limit $U$ on $[-3/2,3/2]^d$ via Proposition~\ref{p:grow} gives $\max U\ge c_*>0$ yet $\int_{[-1,1]^d}\min(1,U)=0$, a contradiction. Thus $\rho=\rho_c$, and $\rho_c>0$ by \cite[Theorem 7.1]{Rolla}.
+
+\emph{Proof of assertion (2).} Fix an integer $K\ge2$ and consider the $K$-capped ARW stabilization on $B_L$ ($L\ge4$) with deterministic input $h$ supported on the inner boundary $\{x\in B_L:\|x\|_\infty=L\}$, where sites freeze after $K$ jumps. Write $m(x)=\E[u^{(K)}(x)]$ and $r(x)$ for the expected number of retained particles at $x$, so $r=h+P_{B_L}m-m$. For any neighboring pair $x\sim y$ in $B_L$, stabilizing $B_L\setminus\{x,y\}$ completely before each instruction on $\{x,y\}$ shows that if $\{x,y\}$ is visited yet finishes empty, there is a first step where $B_L\setminus\{x,y\}$ is stable and $\{x,y\}$ contains a single active particle eligible to act; on that step it sleeps with probability $\lambda/(1+\lambda)$, leaving $\{x,y\}$ nonempty and stable. Hence $r(x)+r(y)\ge c\,\P(\{x,y\}\text{ is visited})\ge (c/K)m(x)$. Averaging over $y\sim x$ for $x\in B_{L-3}$ gives $(P^2 m)(x)\ge (1+c/K)m(x)$. Comparing $m$ with the barrier $C K\sum_{i=1}^d\cosh(b x_i/\sqrt{K})/\cosh(b L/\sqrt{K})$ (for small fixed $b>0$) yields $m(0)\le C K e^{-c' L/\sqrt{K}}$. Taking $L=K^2$, let $\mathcal{D}_K(x)$ be the event that $u^{(K)}(x)\ge1$ with $2dK$ inputs on the inner boundary of $B_L(x)$; then $\P(\mathcal{D}_K(x))\le C K e^{-c' K^{3/2}}$, and $\mathcal{D}_K(x)$ occurs whenever $x$ has a departure in an initially empty $B_L(x)$ with all counts in $B_{L+1}(x)$ below $K$.
+
+Now take $R_0$ a large integer, $K=R_0^2$, $L=K^2=R_0^4$, $A$ from Proposition~\ref{p:grow} (Case~(1) with $p=0,M=4$, valid since $\rho=\rho_c>0$), $\theta=(16A^2)^{-1}$, and $H\ge 4(L+2)$. In any stabilization containing a nearest-neighbor path $\Gamma$ of sites with positive departures from a prescribed start $x_0$ to distance $\ge l$, whose $H$-neighborhood $N_H(\Gamma)$ is initially empty, inside the domain, and has $\max_{N_H(\Gamma)}u\le\theta H^2$, every $x\in\Gamma$ is covered by a ball $B_{b_s}(z)$ of radius $b_s=4(L+2+As)$ ($s=2^j R_0$) where an event $\mathcal{F}_s(z)$ (depending only on lists in $B_{b_s}(z)$, with $\P(\mathcal{F}_s(z))\le C e^{-c s}$) occurs. Selecting a pairwise disjoint subfamily greedily in order of nonincreasing radius gives a chain of disjoint balls $B_{b_{s_1}}(z_1),\ldots,B_{b_{s_r}}(z_r)$ whose threefold enlargements connect $x_0$ to distance $\ge l$, so $l\le 7\sum_{i=1}^r b_{s_i}$. Counting center placements ($\le \prod_i C_d b_{s_i}^{2d}$), choosing $R_0$ large so $\sum_{j\ge0} C_d C b_{2^j R_0}^{2d}e^{-c 2^j R_0/2}<1/2$, and using independence across disjoint balls bounds the probability of any such path from $x_0$ by $Ce^{-c' l}$.
+
+Finally, for i.i.d.\ $\mathrm{Poisson}(p)$ inputs on $B_R$ and empty exterior, kill outside $B_{3R}$ (leaving the first exit from $B_{2R}$ unchanged). By assertion~(1) and monotonicity, $\max_{B_{3R}}u\le\theta\lfloor R/10\rfloor^2$ except with probability $C R^d e^{-cR}$. Any exit from $B_{2R}$ produces a departure path crossing between radii $\lceil 5R/4\rceil$ and $\lfloor 7R/4\rfloor$, whose $\lfloor R/10\rfloor$-neighborhood is initially empty; summing the covering bound over the $O(R^d)$ possible starting sites proves assertion~(2).
+\end{proof}
+
+\section{The positive cone and walk representation of expected increments}\label{sec:cone}
+
+We now work on a finite set $V\subset\Z^d$ (in particular $V=B_N$) with killed transition matrix $P_V$, exit probabilities $P_{i\partial}=1-\sum_{j\in V}P_{ij}$, and $s=\lambda/(1+\lambda)$, $a=(1-s)/s=1/\lambda$. Identify stable configurations $\eta\in\{0,1\}^V$ with subsets $T\subset V$, and view measures $\nu$ on $\{0,1\}^V$ as column vectors indexed by $T\subset V$, writing $\ma\nu=\sum_T\nu(T)$ and $\|\nu\|_1=\sum_T|\nu(T)|$.
+
+For each $i\in V$, let $A_i$ be the stochastic operator on column measures obtained by adding one active particle at $i$ and stabilizing in $V$, and let $B_i^+=\sum_{j\in V}P_{ij}A_j+P_{i\partial}\id$. More generally, for any subset $D\subset V$, let $A_j^D$ ($j\in V\setminus D$) be the substochastic operator on column measures supported on subsets of $V\setminus D$ obtained by adding an active particle at $j$ and stabilizing in $V\setminus D$, discarding (assigning weight $0$ to) every outcome in which a particle jumps into $D$; set $A_j^D=0$ for $j\in D$. Put
+\[
+ B_i^D=\sum_{j\in V}P_{ij}A_j^D+P_{i\partial}\id,\qquad R_i^D=s^{-1}A_i^D-a B_i^D,
+\]
+omitting the superscript when $D=\varnothing$ (so $B_i^\varnothing=B_i^+$). Write $C_i=B_i^{\{i\}}$: acting on a measure on $\{0,1\}^{V\setminus\{i\}}$, $C_i$ sends one particle from $i$ by a single jump (to $j\in V\setminus\{i\}$ or to $\partial$), stabilizes on $V\setminus\{i\}$, and retains only outcomes with no return to $i$.
+
+\begin{lemma}\label{l:cone_alg}
+The operators $(A_i^D)_{i\in V}$ commute and satisfy
+\begin{equation}\label{eq:alg}
+ A_i^D(A_i^D-B_i^D)=0\quad(i\in V),\qquad \prod_{i\in T}R_i^D\,\delta_\varnothing=\delta_T\quad(T\subset V\setminus D).
+\end{equation}
+For each $D\subset V$, there is a unique linear operator $q_D$ from measures on $\{0,1\}^V$ to measures on $\{0,1\}^{V\setminus D}$ satisfying $q_D(\delta_\varnothing)=\delta_\varnothing$ and $q_D A_j=A_j^D q_D$ for all $j\in V$. For $D=\{i\}$, writing $e_i$ for the embedding of measures on $\{0,1\}^{V\setminus\{i\}}$ as measures supported on configurations vacant at $i$, and setting $Q_i=e_i q_{\{i\}}$ and $M_i=\id-s Q_i$, we have:
+\begin{enumerate}
+\item Splitting any measure $\nu$ on $\{0,1\}^V$ into its unnormalized slices $\nu_i^0,\nu_i^1$ on $\{0,1\}^{V\setminus\{i\}}$ where site $i$ is vacant or occupied,
+\begin{equation}\label{eq:proj_formula}
+ q_{\{i\}}\nu=\nu_i^0-a C_i\nu_i^1,\qquad \|Q_i\|_{1\to1}\le 1/s.
+\end{equation}
+\item On the cone $\K=\{\nu\ge0:Q_j\nu\ge0\text{ for all }j\in V\}$ (entrywise inequalities), both $A_i$ and $M_i$ preserve $\K$, $0\le M_i\nu\le\nu$, and every terminal law $\mathcal{L}_V(h)$ from deterministic active inputs $h\in\N_0^V$ belongs to $\K$.
+\item Writing $F_i$ for the operator that fills a vacancy at $i$ (sending $\delta_T$ to $\delta_{T\cup\{i\}}$ for $i\notin T$), for every measure $\nu$ on $\{0,1\}^V$,
+\begin{align}
+ (A_i-B_i^+)\nu&=(A_i-B_i^+)Q_i\nu,\label{eq:hd}\\
+ (A_i-\id)\nu&=s(F_i-\id)Q_i\nu+\sum_{j\in V}P_{ij}(A_j-\id)M_i\nu.\label{eq:recursive}
+\end{align}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Commutativity of $A_i^D$ is the abelian property (with sites in $D$ treated as absorbing sinks whose hits are discarded). Adding two active particles at $i$ forces the first to jump immediately without sleeping, giving $A_i^D(A_i^D-B_i^D)=0$. Acting on any configuration $\delta_T$ vacant at $i\notin D$, adding an active particle at $i$ produces a sleeper at $i$ with probability $s$ and otherwise jumps immediately according to $B_i^D$: $A_i^D\delta_T=s\delta_{T\cup\{i\}}+(1-s)B_i^D\delta_T$. Solving gives $R_i^D\delta_T=\delta_{T\cup\{i\}}$, proving the second identity in \eqref{eq:alg} by induction on $|T|$.
+
+Consider the commutative real algebra generated by symbols $A_i$ subject only to $A_i(A_i-B_i^+)=0$ ($i\in V$). Every monomial can be reduced to a linear combination of squarefree monomials by repeatedly replacing any square $A_i^2$ by $A_i B_i^+$: this reduction corresponds to moving excess particles from multiply occupied sites by killed walks, which terminates in finite expected steps since $P_V$ is transient, so the linear reduction system $I-H$ is invertible and squarefree monomials span the algebra. By the second identity in \eqref{eq:alg} ($D=\varnothing$), the $2^{|V|}$ basis states $\delta_T$ lie in the image of evaluation on $\delta_\varnothing$, so evaluation on $\delta_\varnothing$ is a vector space isomorphism from this algebra onto $\R^{\{0,1\}^V}$. Substituting $A_j\mapsto A_j^D$ respects the relations $A_i^D(A_i^D-B_i^D)=0$ and therefore uniquely defines the linear map $q_D$ satisfying $q_D\delta_\varnothing=\delta_\varnothing$ and $q_D A_j=A_j^D q_D$. Moreover, successive substitutions compose to the union: $q_{D_1\cup D_2}=q_{D_1}^{D_2}\circ q_{D_2}$ (where $q_{D_1}^{D_2}$ is the analogous map on $V\setminus D_2$), and $q_D e_D=\id$ on $\{0,1\}^{V\setminus D}$ by \eqref{eq:alg}.
+
+To prove \eqref{eq:proj_formula}, write $\nu=e_i\nu_i^0+R_i(e_i\nu_i^1)$ (since $R_i$ fills a vacancy at $i$). Applying $q_{\{i\}}$ and noting $q_{\{i\}}R_i=R_i^{\{i\}}q_{\{i\}}=-a B_i^{\{i\}}q_{\{i\}}=-a C_i q_{\{i\}}$ (because $A_i^{\{i\}}=0$) gives $q_{\{i\}}\nu=\nu_i^0-a C_i\nu_i^1$. Since $C_i$ is substochastic ($\|C_i\|_{1\to1}\le1$), $\|Q_i\nu\|_1\le \|\nu_i^0\|_1+a\|\nu_i^1\|_1\le (1+a)\|\nu\|_1=\frac{1}{s}\|\nu\|_1$.
+
+For (2), clearly $\delta_\varnothing\in\K$. If $\nu\in\K$, then for every $j\in V$, $q_{\{j\}}(A_i\nu)=A_i^{\{j\}}(q_{\{j\}}\nu)\ge0$ because $A_i^{\{j\}}$ has nonnegative entries, so $A_i\nu\in\K$. In particular $\mathcal{L}_V(h)=\prod_{i\in V}A_i^{h_i}\delta_\varnothing\in\K$. To show $M_j$ preserves $\K$, we claim $Q_i Q_j\nu\le Q_i\nu$ for all $i,j\in V$ and $\nu\in\K$. For $i=j$ this holds with equality since $Q_i^2=Q_i$. For $i\ne j$, put $\mu=q_{\{j\}}\nu\ge0$ on $V\setminus\{j\}$. Applying \eqref{eq:proj_formula} at $i$ to $e_j\mu$, the subtracted term $a C_i(e_j\mu)_i^1$ includes all trajectories avoiding $i$ that also avoid $j$ (plus trajectories hitting $j$); dropping those that hit $j$ yields an upper bound equal to the projection in $V\setminus\{j\}$, i.e., $Q_i Q_j\nu\le e_{\{i,j\}}q_{\{i,j\}}\nu$. Computing the right-hand side by projecting off $i$ first and then off $j$ in $V\setminus\{i\}$, since $q_{\{i\}}\nu\ge0$, dropping the subtracted term in the second projection gives $e_{\{i,j\}}q_{\{i,j\}}\nu\le Q_i\nu$. Thus $Q_i Q_j\nu\le Q_i\nu$, which implies $Q_i M_j\nu=Q_i\nu-s Q_i Q_j\nu\ge(1-s)Q_i\nu\ge0$, so $M_j\nu\in\K$. Also $0\le Q_j\nu\le e_j\nu_j^0\le\nu$ by \eqref{eq:proj_formula}, so $0\le M_j\nu\le\nu$.
+
+For (3), the kernel of $q_{\{i\}}$ is spanned by squarefree monomials containing $A_i$ (they vanish under $q_{\{i\}}$ since $A_i^{\{i\}}=0$, and the remaining $2^{|V|-1}$ monomials project to a basis of $\R^{\{0,1\}^{V\setminus\{i\}}}$). By \eqref{eq:alg}, $(A_i-B_i^+)A_i=0$, so $(A_i-B_i^+)(\id-Q_i)=0$, proving \eqref{eq:hd}. Finally, using $s R_i=A_i-(1-s)B_i^+$, $R_i Q_i=F_i Q_i$ (as $Q_i\nu$ is supported on configurations vacant at $i$), and $(A_i-B_i^+)M_i=(1-s)(A_i-B_i^+)Q_i$ (from \eqref{eq:hd} and $Q_i^2=Q_i$), we compute
+\begin{align*}
+ (A_i-\id)\nu-(B_i^+-\id)M_i\nu
+ &=(A_i-B_i^+)\nu+(B_i^+-\id)(\nu-M_i\nu)\\
+ &=(A_i-B_i^+)Q_i\nu+s(B_i^+-\id)Q_i\nu\\
+ &=\bigl(A_i-(1-s)B_i^+-s\id\bigr)Q_i\nu=s(R_i-\id)Q_i\nu=s(F_i-\id)Q_i\nu.
+\end{align*}
+Since $(B_i^+-\id)=\sum_{j\in V}P_{ij}(A_j-\id)$, this proves \eqref{eq:recursive}.
+\end{proof}
+
+Now fix $V=B_N$ and an initial measure $\nu\in\K$. Run a discrete-time simple symmetric random walk $(X_n)_{n\ge0}$ on $\Z^d$ started at $i\in V$ and killed at its exit time $\tau=\inf\{n\ge0:X_n\notin V\}$. Define measure weights recursively by $\nu_0=\nu$ and, for $0\le n<\tau$,
+\[
+ \nu_{n+1}=M_{X_n}\nu_n,\qquad b_n=\ma\nu_n,
+\]
+setting $b_n=0$ for all $n>\tau$ (keeping $b_\tau=\ma\nu_\tau$ for the exiting step). Notice that by Lemma~\ref{l:cone_alg}(2), $\nu_n\in\K$ for all $n\le\tau$, $b_n$ is nonincreasing, and $b_n-b_{n+1}=s\ma Q_{X_n}\nu_n\ge0$ for $n<\tau$.
 
 \begin{lemma}\label{le:walk}
-The change in expected occupation at $x$ under one addition at $i$, starting from the unnormalized measure $\nu$, equals
+For every $\nu\in\K$ and $i,x\in V$, the change in expected occupation at $x$ when one active particle is added at $i$ to the unnormalized measure $\nu$ equals
 \begin{equation}\label{eq:loss}
- D_i(x;\nu)=
- \E_i\sum_{n<\tau}\one_{\{X_n=x\}}(b_n-b_{n+1}).
+ D_i(x;\nu):=\langle\eta_x,(A_i-\id)\nu\rangle=\E_i\left[\sum_{n=0}^{\tau-1}\one_{\{X_n=x\}}(b_n-b_{n+1})\right].
 \end{equation}
-The expected number of jumps at $x$ during this addition is
+The expected number of jumps from $x$ during stabilization after this addition equals
 \begin{equation}\label{eq:visits}
- H_i(x;\nu)=
- \E_i\sum_{n<\tau}\one_{\{X_n=x\}} b_{n+1}.
+ H_i(x;\nu)=\E_i\left[\sum_{n=0}^{\tau-1}\one_{\{X_n=x\}} b_{n+1}\right].
 \end{equation}
 \end{lemma}
 \begin{proof}
-Iterate \eqref{eq:recursive} against the indicator of occupation at $x$. Filling at the current site changes the indicator precisely there, on a measure supported on vacancies there. The remainder tends to zero by finite walk lifetime and bounded mass. This gives \eqref{eq:loss}. By mass balance the expected jumps $h$ in row notation solve $h(I-P)=b_0\delta_i-D_i$, since jump directions are fresh. The expectations are finite, for instance by continuing every labelled particle's random walk until exit even after sleep. The right hand side of \eqref{eq:visits} solves the same equation by conditioning on each step. Transience proves equality.
+Pair \eqref{eq:recursive} with the occupation indicator $\eta_x$. Because $Q_i\nu$ is supported on configurations vacant at $i$ and $F_i$ fills only site $i$, we have $\langle\eta_x,s(F_i-\id)Q_i\nu\rangle=\one_{\{i=x\}}s\ma Q_i\nu$. Iterating \eqref{eq:recursive} for $m$ steps along the killed walk $(X_n)$ gives
+\[
+ \langle\eta_x,(A_i-\id)\nu\rangle=\E_i\left[\sum_{n=0}^{(m\wedge\tau)-1}\one_{\{X_n=x\}}(b_n-b_{n+1})\right]
+ +\E_i\bigl[\one_{\{m<\tau\}}\langle\eta_x,(A_{X_m}-\id)\nu_m\rangle\bigr].
+\]
+Since $|\langle\eta_x,(A_{X_m}-\id)\nu_m\rangle|\le 2b_0$ and $\P_i(\tau>m)\to0$, letting $m\to\infty$ proves \eqref{eq:loss}.
+
+For \eqref{eq:visits}, note that $H_i(x;\nu)<\infty$ (continuing all labelled particles as independent walks to exit from $V$ gives finite mean visits). Because all jump directions are fresh and i.i.d.\ uniform, expected mass balance at each $x\in V$ states that the expected number of departures $H_i(x;\nu)$ minus expected arrivals $\sum_{y\in V}H_i(y;\nu)P_{yx}$ equals initial mass $b_0\delta_{ix}$ minus the expected occupation increase $D_i(x;\nu)$; in row-vector notation, $H_i(\cdot;\nu)\La_V=b_0\delta_i-D_i(\cdot;\nu)$. Let $\tilde{H}_i(x)$ denote the right-hand side of \eqref{eq:visits}. Conditioning on each step $n\to n+1$ of $(X_n)$ shows
+\[
+ \sum_{y\in V}\tilde{H}_i(y)P_{yx}=\E_i\left[\sum_{n=0}^{\tau-1}\one_{\{X_{n+1}=x\}}b_{n+1}\right]
+ =\E_i\left[\sum_{m=1}^{\tau}\one_{\{X_m=x\}}b_m\right].
+\]
+Subtracting this from $\tilde{H}_i(x)+D_i(x;\nu)=\E_i\bigl[\sum_{n=0}^{\tau-1}\one_{\{X_n=x\}}b_n\bigr]$ (noting $X_\tau\notin V$, so $\one_{\{X_\tau=x\}}=0$) leaves exactly $\E_i[\one_{\{X_0=x\}}b_0]=b_0\delta_{ix}$. Thus $\tilde{H}_i\La_V=b_0\delta_i-D_i$. Since $\La_V$ is invertible, $H_i(x;\nu)=\tilde{H}_i(x)$.
 \end{proof}
 
-In particular occupation expectations increase at all sites and their sum increases by at most the number of additions times the starting mass, for arbitrary nonnegative drives applied to $\nu\in\K$.
+In particular, \eqref{eq:loss} shows that for any $\nu\in\K$ and any site $i\in V$, adding an active particle at $i$ cannot decrease the expected occupation at any site $x\in V$, and the sum of occupation increases over all $x\in V$ is at most $\ma\nu$.
 
-\section{Forcing a loss near any interior position}
+\section{Forcing a mass loss and stretched-exponential localization}\label{sec:decay}
 
-Allow independent Poisson inputs of possibly different means $p_j\in[0,p]$ in $V$, all active. Let $\mu$ be the resulting terminal law. We will use the argument for any probability measure $\xi$ in $\K$ dominated entrywise by $a^{-1}\mu$, with $a>0$ not too small.
+Fix $p\in(0,\rho_c)$ and $V=B_N$. Allow independent Poisson initial active counts with possibly site-dependent means $p_j\in[0,p]$ ($j\in V$), and let $\mu\in\K$ be the resulting terminal probability law on $\{0,1\}^V$. Let $\xi\in\K$ be any probability measure on $\{0,1\}^V$ satisfying the entrywise domination $\xi\le a^{-1}\mu$ for some $a>0$.
 
-Let $D$ be a cube of side $r\ge2$ in $V$, let $T_D=\prod_{j\in D}A_j$, and fix $\delta=(\rho_c-p)/5$. For a suitable fixed $C_0$ and $r\ge C_0\log(2N)$,
+For any cube $D\subset V$ of side length $r\ge2$, put $T_D=\prod_{j\in D}A_j$ and fix $\delta=(\rho_c-p)/5>0$.
+
+\begin{lemma}\label{l:gain}
+There exist constants $C_0,c_0,c,C>0$ (depending on $p,\lambda,d$) such that whenever $D\subset V=B_N$ is a cube of side $r\ge C_0\log(2N)$,
 \begin{align}
- \mu\{N_D>(p+\delta)|D|\}&\le C e^{-c\sqrt r},\label{eq:before}\\
- (T_D\zeta)\{N_D<(\rho_c-\delta)|D|\}&\le C e^{-c|D|}\label{eq:after}
+ \mu\bigl(N_D>(p+\delta)|D|\bigr)&\le C e^{-c\sqrt{r}},\label{eq:before}\\
+ (T_D\zeta)\bigl(N_D<(\rho_c-\delta)|D|\bigr)&\le C e^{-c|D|}\qquad\text{for every probability law }\zeta\text{ on }\{0,1\}^V.\label{eq:after}
 \end{align}
-for \emph{every} initial stable probability law $\zeta$ in the second line.
-Indeed, the initial count in $D$ has the Poisson upper tail, and arrivals from outside are bounded by the sum of jump counts in the neighboring layer. There are at most $C r^{d-1}$ sites in that layer, and their counts satisfy \eqref{eq:tail} by coupling with full input of mean $p$. This proves \eqref{eq:before}.
-
-For \eqref{eq:after}, condition first on the initial state. Start all additions together, so the initial state in $D$ is entirely active with at least one particle per site. Except on an event of probability $C e^{-c N^{2d}}$, the total number of jumps in $V$ is at most $N^{C_1}$ for a fixed sufficiently large $C_1$. Indeed the total is dominated by the sum of at most $2|V|$ walk lifetimes. Each lifetime has tail at $tN^2$ bounded by $C e^{-ct}$ by a uniform mean bound and iteration. There are then at most
-\[
-   (1+N^{C_1})^{C r^{d-1}}
-\]
-choices for the vector of incoming counts into $D$. With each \emph{fixed} choice as extra inputs the stabilization restricted to $D$ has law $\pi_D$ by saturation. The actual restriction equals the local stabilization with the actual inputs, by delaying their deliveries in the local abelian dynamics. Thus a union bound using \eqref{eq:conc} proves \eqref{eq:after} with $C_0$ large. We never condition the internal lists on those incoming counts.
-
-Consequently if $a\ge e^{-c_0\sqrt r}$ for a small enough $c_0>0$, $r$ is sufficiently large and $\xi\le a^{-1}\mu$ as above, then
+Consequently, if $a\ge e^{-c_0\sqrt{r}}$, $r$ is sufficiently large, and $\xi\in\K$ is a probability measure with $\xi\le a^{-1}\mu$, then
 \begin{equation}\label{eq:gain}
-  \langle N_D,(T_D-I)\xi\rangle\ge 2\delta |D| .
+ \langle N_D,(T_D-\id)\xi\rangle\ge 2\delta|D|.
 \end{equation}
+\end{lemma}
+\begin{proof}
+For \eqref{eq:before}, particle conservation on $D$ yields $N_D\le \sum_{x\in D}Z_x+\sum_{y\in\partial D\cap V}u_V(y)$. The initial Poisson count $\sum_{x\in D}Z_x$ has mean at most $p|D|$, so $\P(\sum_{x\in D}Z_x>(p+\delta/2)|D|)\le e^{-c_\delta|D|}$. Since $|\partial D|\le 2d r^{d-1}$, the event $\sum_{y\in\partial D\cap V}u_V(y)>(\delta/2)|D|$ forces $u_V(y)>\frac{\delta}{4d}r$ for at least one $y\in\partial D\cap V$. By monotonicity in the inputs ($p_j\le p$) and domain ($V\subset\Z^d$), Theorem~\ref{t:spread}(1) and a union bound give probability at most $2d r^{d-1}Ce^{-c\sqrt{r}}\le C'e^{-c'\sqrt{r}}$, proving \eqref{eq:before}.
 
+For \eqref{eq:after}, condition on any deterministic initial stable configuration $\eta_0\in\{0,1\}^V$. Adding one active particle at every site of $D$ gives at most $2|V|$ particles in $V$, with every site of $D$ holding at least one active particle. Dominating the total jumps in $V$ by the exit times of at most $2|V|$ independent simple walks in $B_N$ and using \eqref{eq:surv} (each walk's lifetime exceeding $N^{2d+3}$ has probability $\le 2e^{-c N^{2d+1}}$) shows that the total number of jumps in $V$ is at most $N^{C_1}$ (for $C_1=3d+4$) except with probability at most $Ce^{-c N^{2d}}$. On this event, the vector of incoming jump counts across $\partial D\to D$ takes at most $(1+N^{C_1})^{2d r^{d-1}}$ possible values. For each deterministic incoming count vector $h_{\rm in}\in\N_0^D$, stabilizing on $D$ with active inputs $\eta_0|_D+\one_D+h_{\rm in}\ge\one_D$ produces exact terminal law $\pi_D$ (Section~\ref{subsec:signed}). Because the restriction of stabilization on $V$ to $D$ agrees with local stabilization on $D$ with the actual incoming counts, a union bound using Theorem~\ref{t:thermo} (with $\rho=\rho_c$ by Theorem~\ref{t:spread}) gives
+\[
+ (T_D\zeta)\bigl(N_D<(\rho_c-\delta)|D|\bigr)\le Ce^{-c N^{2d}}+(1+N^{C_1})^{2d r^{d-1}}e^{-c_\delta r^d}.
+\]
+Choosing $C_0$ large enough that $2d C_1 r^{d-1}\log(2N)\le\frac{1}{2}c_\delta r^d$ whenever $r\ge C_0\log(2N)$ (noting also $N^{2d}\ge c r^d$) yields \eqref{eq:after}.
+
+Finally, choose $c_0=c/2$ (for the constant $c$ of \eqref{eq:before}). If $a\ge e^{-c_0\sqrt{r}}$ and $\xi\le a^{-1}\mu$, then $\xi(N_D>(p+\delta)|D|)\le a^{-1}\mu(N_D>(p+\delta)|D|)\le Ce^{-(c/2)\sqrt{r}}\to0$, so $\langle N_D,\xi\rangle\le(p+\delta+o(1))|D|$. Meanwhile \eqref{eq:after} gives $\langle N_D,T_D\xi\rangle\ge(\rho_c-\delta-o(1))|D|$. Subtracting and using $\rho_c-p=5\delta$ yields $\langle N_D,(T_D-\id)\xi\rangle\ge(3\delta-o(1))|D|\ge 2\delta|D|$ for large $r$.
+\end{proof}
 
 \begin{lemma}\label{le:force}
-Put $L=\lceil r^{d+2}\rceil$ and assume the conditions of \eqref{eq:gain}. For $B_L(z)\subset V$ and $r$ sufficiently large,
+Under the hypotheses of Lemma~\ref{l:gain} for \eqref{eq:gain}, set $L=\lceil r^{d+2}\rceil$. If $B_L(z)\subset V$ and $r$ is sufficiently large, then
 \[
- \max_{j\in B_L(z)}\ma Q_j\xi\ \ge L^{-3}.
+ \max_{j\in B_L(z)}\ma Q_j\xi\ge L^{-3}.
 \]
 \end{lemma}
 \begin{proof}
-Suppose the inequality fails. For each function $f$ on the stable states with $\sinf{f}\le1$, put $g(i)=\langle f,A_i\xi\rangle$ with the value $\langle f,\xi\rangle$ outside $V$. By \eqref{eq:hd} its walk mean-value error has absolute value at most $2L^{-3}$ in $B_L(z)$. The harmonic function with its exterior data differs from $g$ by at most $C/L$ there by the exit time bound. In the concentric half box the bounded harmonic function has edge differences at most $C/L$ by the interior gradient estimate. For clarity, this estimate follows by coupling walks from adjacent sites in continuous time, moving other coordinates together, and alternating the choice of moving walk in the differing coordinate by independent fair coins until meeting. In that coordinate the difference is a one-dimensional simple walk from one, independent of the centered sum walk at its jump times. The probability that the difference reaches $L/4$ before zero is $O(1/L)$. The sum or any other coordinate travelling $cL$ before meeting also costs $O(1/L)$: at times $t$ up to $L^2$ in dyadic groups the difference survives with probability $O(t^{-1/2})$ while the independent walk travels that far with probability $O(t/L^2)$, and survival to $L^2$ costs $O(1/L)$. For other coordinates use independent continuous-time clocks and for the sum use the number of differing-coordinate steps. These estimates follow from reflection and the second moment maximal inequality. Choosing the travel thresholds small enough bounds exit before coupling. Thus for $i,j$ in the half box,
+Suppose for contradiction that $\ma Q_j\xi<L^{-3}$ for all $j\in B_L(z)$. For any function $f:\{0,1\}^V\to[-1,1]$, define $g(i)=\langle f,A_i\xi\rangle$ for $i\in V$ and $g(i)=\langle f,\xi\rangle$ for $i\notin V$. By \eqref{eq:hd} and the fact that both $A_i$ and $B_i^+$ are stochastic operators on nonnegative measures, for every $i\in B_L(z)$,
 \[
- \norm{(A_i-A_j)\xi}_1\le C(1+\dist(i,j))/L.
+ \abs{g(i)-(Pg)(i)}=\abs{\langle f,(A_i-B_i^+)Q_i\xi\rangle}\le 2\ma Q_i\xi<2L^{-3}.
+\]
+Let $h$ be the discrete harmonic extension of $g|_{\partial B_L(z)}$ to $B_L(z)$. By Lemma~\ref{l:green_basic}, $|g-h|\le 2C_0(2L+1)^2 L^{-3}\le C/L$ on $B_L(z)$, while $|h|\le1$. By Lemma~\ref{l:harm_diff}, every nearest-neighbor difference of $h$ on the concentric half $B_{\lfloor L/2\rfloor}(z)$ is at most $C/L$. Hence for any $i,j\in B_{\lfloor L/2\rfloor}(z)$, $|g(i)-g(j)|\le C(1+\dist(i,j))/L$. Taking the supremum over all $f$ with $\sinf{f}\le1$ yields
+\[
+ \norm{(A_i-A_j)\xi}_1\le \frac{C(1+\dist(i,j))}{L}\qquad\bigl(i,j\in B_{\lfloor L/2\rfloor}(z)\bigr).
 \]
 
-Place a fixed number $m>1/\delta$ of disjoint side-$r$ cubes $D_1,\ldots,D_m$ within distance $C_m r$ of $z$. The stochastic operators $A_i$ commute and contract the $\ell^1$ norm. By telescoping and moving each difference to act first on $\xi$,
+Fix an integer $m>1/\delta$ and place $m$ disjoint cubes $D_1,\ldots,D_m$ of side $r$ within distance $C_m r$ of $z$ (lying inside $B_{\lfloor L/2\rfloor}(z)$ for large $r$). For each $k\in\{1,\ldots,m\}$, write $D_k=D_1+v_k$ with $\|v_k\|_\infty\le C_m r$. Telescoping $T_{D_1}-T_{D_k}=\prod_{x\in D_1}A_x-\prod_{x\in D_1}A_{x+v_k}$ into $r^d$ single-site differences and commuting the stochastic $\ell^1$-contractions $A_y$ so that each difference $A_x-A_{x+v_k}$ acts directly on $\xi$, we obtain
 \[
- \norm{(T_{D_1}-T_{D_k})\xi}_1\le C_m r^{d+1}/L=o(1).
+ \norm{(T_{D_1}-T_{D_k})\xi}_1\le r^d\cdot\frac{C(1+C_m r)}{L}\le C'_m\frac{r^{d+1}}{r^{d+2}}=\frac{C'_m}{r}\longrightarrow0.
 \]
-By \eqref{eq:gain}, applying $T_{D_1}$ therefore increases the expected count in \emph{each} $D_k$ by at least $\delta r^d$. Occupation expectations outside their union cannot decrease, by Lemma~\ref{le:walk} and cone preservation. This contradicts the bound $r^d$ on the total gain.
+Hence $|\langle N_{D_k},(T_{D_1}-T_{D_k})\xi\rangle|\le r^d\|(T_{D_1}-T_{D_k})\xi\|_1=o(r^d)$. Combining with \eqref{eq:gain} gives $\langle N_{D_k},(T_{D_1}-\id)\xi\rangle\ge\delta r^d$ for every $k=1,\ldots,m$ when $r$ is large. On the other hand, iterating Lemma~\ref{le:walk} across the $r^d$ additions in $T_{D_1}$ (since every $A_j$ preserves $\K$) shows that expected occupation cannot decrease at any site outside $\bigcup_{k=1}^m D_k$, and the total occupation increase across $V$ is at most $|D_1|=r^d$. Thus
+\[
+ r^d\ge \langle N_V,(T_{D_1}-\id)\xi\rangle\ge \sum_{k=1}^m\langle N_{D_k},(T_{D_1}-\id)\xi\rangle\ge m\delta r^d>r^d,
+\]
+a contradiction.
 \end{proof}
 
-\section{Decay and localization}
-
-Use $r=\lfloor N^\gamma\rfloor$ with $\gamma>0$ sufficiently small, depending only on $d$. For a surviving weight $\nu_n$ with $b_n\ge a_*=\exp(-c_0\sqrt r)$, its normalization satisfies the assumptions for $\xi$ since $\nu_n\le\mu$ when $\nu_0=\mu$. If $B_L(X_n)\subset V$ choose $j$ by Lemma~\ref{le:force}. In at most $C L^2$ steps, the unrestricted walk reaches $j$ with probability at least $c L^{-d}$ by the simple walk local central limit bound at a time of correct parity. This elementary lower bound also follows by first choosing the numbers of steps in each coordinate, which with probability bounded below have the required parities and are each comparable to $L^2$, and applying Stirling's formula in each coordinate. If $B_L(X_n)$ meets the exterior choose a point $j$ therein outside $V$ and use the same walk bound.
-
-A walk exiting by this time carries no mass one step later. Otherwise, in the interior case on visiting $j$ at time $h$ the loss by time $h+1$ is at least $c b_n L^{-3}$. Indeed $\norm{\nu_n-\nu_h}_1=b_n-b_h$, so
-\[
- s\ma Q_j\nu_h\ \ge\ s b_n L^{-3}-(b_n-b_h).
-\]
-This is the loss at the step from $j$. We obtain for $T=\lceil C L^2\rceil+2$ and the past through time $n$,
-\[
- \E[b_{n+T}\mid\mathcal F_n]\le
- (1-cL^{-d-3})b_n+cL^{-d-3}a_* .
-\]
-The same inequality holds if $n\ge\tau$ or $b_n<a_*$ by the definitions. Hence
-\[
-  \E_i b_t\le a_*+C\exp(-ct/L^{d+5}).
-\]
-Choose $\gamma$ with $\gamma(d+2)(d+5)<1$. For $\dist(i,x)\ge N/8$, \eqref{eq:visits} now gives
+\begin{proposition}\label{p:decay}
+There exist constants $c,C,\beta>0$ (depending on $p,\lambda,d$) such that on $V=B_N$, for every terminal law $\mu$ arising from independent $\mathrm{Poisson}(p_j)$ inputs with $p_j\in[0,p]$ and all $i,x\in V$ with $\dist(i,x)\ge N/8$,
 \begin{equation}\label{eq:resp}
-  H_i(x;\mu)\le C\exp(-cN^\beta)
+ H_i(x;\mu)\le C\exp(-c N^\beta).
 \end{equation}
-for some $\beta>0$. Indeed one can count nothing until time $\lfloor N/8\rfloor$ and the remaining conditional expected lifetime is at most $C N^2$ when still inside.
+\end{proposition}
+\begin{proof}
+Choose $\gamma>0$ small enough that $\gamma(d+2)(d+5)<1$, and set $r=\lfloor N^\gamma\rfloor$, $L=\lceil r^{d+2}\rceil$, and $a_*=\exp(-c_0\sqrt{r})$. For large $N$, $r\ge C_0\log(2N)$ holds automatically. Run the weighted walk $(X_n,\nu_n,b_n)$ of Lemma~\ref{le:walk} starting from $X_0=i$ and $\nu_0=\mu$ (so $b_0=1$ and $\nu_n\le\mu$ entrywise for all $n$).
 
-Take $N=4R$, $x=0$. Vary the Poisson means on $B_{4R}\setminus B_R$ together from zero to $p$. The derivative of $\E u_{B_{4R}}(0)$ is the sum of the corresponding $H_i(0;\mu)$ by differentiating Poisson probabilities and stabilizing the extra particle last. This differentiation is valid by the linear bound on mean total jumps in terms of initial mass at fixed $N$. By \eqref{eq:resp} and samplewise monotonicity the expected absolute difference under the natural coupling is stretched exponentially small. With input only in $B_R$ one can kill on exit of $B_{2R}$ at an additional stretched exponentially small cost by the exit estimate following \eqref{eq:conc}, Cauchy--Schwarz and \eqref{eq:tail}. Adding back the input on $B_{2R}\setminus B_R$ can only bring the smaller-box count closer to the larger-box one. We have proved a stretched exponential bound for $\E(u_{B_{4R}}(0)-u_{B_{2R}}(0))$. Sum over dyadic scales and use monotonicity, translation invariance and the uniform fourth moment bound, interpolating between $L^1$ and $L^4$, to get \eqref{eq:local}.
+Put $T=2d L^2+2$. We claim that for every $n\ge0$,
+\begin{equation}\label{eq:contraction}
+ \E\bigl[b_{n+T}\mid\mathcal{F}_n\bigr]\le (1-c L^{-d-3})b_n+c L^{-d-3}a_*,
+\end{equation}
+where $\mathcal{F}_n$ is the history of the walk up to time $n$. If $n\ge\tau$ (so $b_{n+T}=0$) or $b_n<a_*$ (so $b_{n+T}\le b_n\le (1-\eta)b_n+\eta a_*$ for any $\eta\in(0,1)$), \eqref{eq:contraction} is trivial. Assume therefore that $n<\tau$ and $b_n\ge a_*$. Then $\xi=\nu_n/b_n\in\K$ is a probability measure with $\xi\le a_*^{-1}\mu$. Choose a target site $j\in B_L(X_n)$ measurably in $\mathcal{F}_n$ as follows: if $B_L(X_n)\subset V$, pick $j\in B_L(X_n)$ with $\ma Q_j\xi\ge L^{-3}$ via Lemma~\ref{le:force}; otherwise pick any $j\in B_L(X_n)\setminus V$.
 
+Let $h\in\{n+2d L^2,\,n+2d L^2+1\}$ be the time matching the bipartite parity of $j-X_n$ (so $h+1\le n+T$). For an unrestricted simple symmetric random walk started at $X_n$, the probability of visiting $j$ at time $h$ is at least $c_1 L^{-d}$: indeed, with probability bounded below by $c_d>0$, the multinomial vector $(K_1,\ldots,K_d)$ of step counts along the $d$ axes in $h-n$ steps satisfies $K_q\in[L^2,3L^2]$ and $K_q\equiv j_q-(X_n)_q\pmod2$ for all $1\le q\le d$, and conditional on $(K_1,\ldots,K_d)$ the independent 1D simple random walks hit each coordinate $j_q-(X_n)_q\in[-L,L]$ with probability $\binom{K_q}{(K_q+j_q-(X_n)_q)/2}2^{-K_q}\ge c L^{-1}$ by Stirling's formula.
 
-\section{The Gaussian limit and strict positivity}
-
-This last step applies identically to the stochastic sandpile with independent paired jumps, provided \eqref{eq:local} holds and the one-site fourth moment is finite. Write $U_x^{(l)}=u_{B_l(x)}(x)$, a field independent across sets at distance greater than $2l$. Approximating each of two counts at distance $m$ by such local versions with $l=\lfloor m/3\rfloor$ proves stretched exponential covariance decay by \eqref{eq:local} and Cauchy--Schwarz. The same bound holds uniformly for the fields $U^{(k)}$, by independence for $k\le l$ and approximation by $U^{(l)}$ otherwise. Consequently $\sigma^2$ exists and is the limit of the normalized variances, by summing over displacements and using the ratio of intersection volumes for any fixed translate. For sums over arbitrary finite sets of the local or infinite fields the variance is at most a constant times the set size.
-
-For $R$ large take $k=\lceil(\log R)^{2/\beta}\rceil$. The centered normalized sums with the local and infinite fields then differ by $o(1)$ in $L^2$ by the triangle inequality. Split the box into cubes of side $b=\lfloor R^{1/4}\rfloor$ separated by corridors of width $2k+1$, dropping the remainder and the corridors, of total size $o(|B_R|)$. Their centered sums are negligible by the variance bound. The retained centered block sums are independent, and by the fourth moment bound the sum of their fourth moments divided by $|B_R|^2$ is at most
+On the event that the unrestricted walk visits $j$ at time $h$:
+\begin{itemize}
+\item If $\tau\le h$ (which necessarily holds when $j\notin V$), then $b_{n+T}=0$, so $b_n-b_{n+T}=b_n\ge s b_n L^{-3}$.
+\item If $\tau>h$ (so $X_h=j\in V$ and $B_L(X_n)\subset V$), since $0\le\nu_h\le\nu_n$ entrywise we have $\|\nu_n-\nu_h\|_1=b_n-b_h$. By $\|Q_j\|_{1\to1}\le 1/s$ from \eqref{eq:proj_formula},
 \[
-  C |B_R| b^{-d} b^{4d}/|B_R|^2=o(1).
+ b_h-b_{h+1}=s\ma Q_j\nu_h\ge s\ma Q_j\nu_n-s\|Q_j(\nu_n-\nu_h)\|_1\ge s b_n L^{-3}-(b_n-b_h).
 \]
-The Lindeberg central limit theorem proves the desired limit if $\sigma^2>0$.
+Rearranging and using $b_{n+T}\le b_{h+1}$ gives $b_n-b_{n+T}\ge b_n-b_{h+1}\ge s b_n L^{-3}$.
+\end{itemize}
+Hence $\E[b_n-b_{n+T}\mid\mathcal{F}_n]\ge c_1 L^{-d}\cdot s b_n L^{-3}=c L^{-d-3}b_n$, proving \eqref{eq:contraction}.
 
-For an input count $Z_i$ and jump count $u(x)$ their covariance is nonnegative by conditional monotonicity. At $x=i$, holding all other variables fixed, denote the count as a function of $Z_i$ by $v$. It has $v(2)\ge v(0)+1$, since a two-unit increase of cumulative input at that site forces at least one further departure. The same conclusion holds in the infinite limit, finite for every fixed value of $Z_i$ almost surely by Poisson full support. By the Poisson identity and monotonicity,
+Iterating \eqref{eq:contraction} from $n=0$ and using monotonicity of $b_t$ yields, for all $t\ge0$,
 \[
- \Cov(Z_i,u(i))=p\,\E[v(Z_i+1)-v(Z_i)]
-  \ge p\min\{\P(Z_i=0),\P(Z_i=1)\}>0.
+ \E_i[b_t]\le a_*+C\exp\!\left(-c\,\frac{t}{L^{d+5}}\right).
 \]
-Pair the sum of jump counts with the sum of inputs on the same box and apply Cauchy--Schwarz, using variance $p|B_R|$ for the latter sum. This gives a positive lower bound for the normalized jump variance, completing Theorem~\ref{th:main}.
+Now suppose $\dist(i,x)\ge N/8$. The walk started at $i$ cannot visit $x$ before time $t_0=\lfloor N/8\rfloor$. By \eqref{eq:visits}, monotonicity of $b_t$, and the Markov property at $t_0$ (using $\sup_{y\in V}\E_y[\tau]\le C_0(2N+1)^2$),
+\[
+ H_i(x;\mu)=\E_i\left[\sum_{t=t_0}^{\tau-1}\one_{\{X_t=x\}}b_{t+1}\right]
+ \le \E_i\bigl[b_{t_0}\,\E_{X_{t_0}}[\tau]\bigr]
+ \le C N^2\,\E_i[b_{t_0}].
+\]
+Because $L^{d+5}=O(N^{\gamma(d+2)(d+5)})$ with $\gamma(d+2)(d+5)<1$ and $a_*=e^{-c_0\sqrt{\lfloor N^\gamma\rfloor}}$, choosing $\beta=\frac{1}{2}\min(\gamma/2,\,1-\gamma(d+2)(d+5))>0$ gives \eqref{eq:resp} (enlarging $C$ to cover small $N$).
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:local}]
+By translation invariance it suffices to take $x=0$. Fix $R\ge1$ and set $N=4R$, $V=B_{4R}$. For $t\in[0,p]$, let $\mu^{(t)}$ be the terminal law on $B_{4R}$ under independent active Poisson inputs of mean $p$ on $B_R$ and mean $t$ on $B_{4R}\setminus B_R$, and put $f(t)=\E^{(t)}[u_{B_{4R}}(0)]$. Because the conditional expected total jumps in $B_{4R}$ given the initial counts $(Z_y)$ is bounded by $C_0(8R+1)^2\sum_{y\in B_{4R}}Z_y$, dominated convergence permits differentiating $f(t)$ under the expectation. By the Poisson derivative identity $\frac{d}{dt}\P(\mathrm{Poisson}(t)=k)=\P(\mathrm{Poisson}(t)=k-1)-\P(\mathrm{Poisson}(t)=k)$ and the abelian property (stabilizing the base input to produce $\mu^{(t)}$ and then adding one active particle at $i$),
+\[
+ f'(t)=\sum_{i\in B_{4R}\setminus B_R} H_i(0;\mu^{(t)}).
+\]
+Every $i\in B_{4R}\setminus B_R$ has $\dist(i,0)>R=N/4>N/8$, so Proposition~\ref{p:decay} gives $f'(t)\le |B_{4R}|Ce^{-cR^\beta}\le C'e^{-c'R^\beta}$ uniformly in $t\in[0,p]$. Integrating over $t\in[0,p]$ yields
+\[
+ \E\bigl[u_{B_{4R}}(0)-\tilde{u}_{B_{4R}}(0)\bigr]=f(p)-f(0)\le p C'e^{-c'R^\beta},
+\]
+where $\tilde{u}_{B_{4R}}$ and $\tilde{u}_{B_{2R}}$ denote the stabilizations (in $B_{4R}$ and $B_{2R}$ respectively) of the restricted inputs $\nu\one_{B_R}$ (zero outside $B_R$). Notice that $\tilde{u}_{B_{4R}}(0)=\tilde{u}_{B_{2R}}(0)$ unless some particle leaves $B_{2R}$. By Theorem~\ref{t:spread}(2), this exit event has probability at most $Ce^{-cR}$; by Cauchy--Schwarz and $\E[u(0)^2]<\infty$ (Theorem~\ref{t:spread}(1)),
+\[
+ \E\bigl[\tilde{u}_{B_{4R}}(0)-\tilde{u}_{B_{2R}}(0)\bigr]\le \bigl(\E[u(0)^2]\bigr)^{1/2}Ce^{-cR/2}\le C'e^{-c'R}.
+\]
+By input and domain monotonicity, $\tilde{u}_{B_{2R}}(0)\le u_{B_{2R}}(0)\le u_{B_{4R}}(0)$, so
+\[
+ \E\bigl[u_{B_{4R}}(0)-u_{B_{2R}}(0)\bigr]\le \E\bigl[u_{B_{4R}}(0)-\tilde{u}_{B_{2R}}(0)\bigr]\le C e^{-c R^\beta}.
+\]
+Summing over dyadic scales $2^j R$ ($j\ge0$) yields $\E[u(0)-u_{B_R}(0)]\le Ce^{-cR^\beta}$ (first for $2R$, then replacing $2R$ by $R$ with modified constants). Finally, since $0\le u(0)-u_{B_R}(0)\le u(0)$ and $\E[u(0)^4]<\infty$ by Theorem~\ref{t:spread}(1), H\"older's inequality gives
+\[
+ \norm{u(0)-u_{B_R}(0)}_2
+ \le \Bigl(\E\bigl[u(0)-u_{B_R}(0)\bigr]\Bigr)^{1/3}\bigl(\E[u(0)^4]\bigr)^{1/6}
+ \le C'e^{-c' R^\beta},
+\]
+proving \eqref{eq:local}.
+\end{proof}
+
+\section{The Gaussian limit and strict positivity of the variance}\label{sec:clt}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:main}]
+For any integer $l\ge1$, define the localized field $U_x^{(l)}=u_{B_l(x)}(x)$ ($x\in\Z^d$). Note that the restrictions of $U^{(l)}$ to two subsets of $\Z^d$ at maximum-norm distance strictly greater than $2l$ are independent, and by \eqref{eq:local}, $\|u(x)-U_x^{(l)}\|_2\le Ce^{-cl^\beta}$. For any $x,y\in\Z^d$ at distance $m=\dist(x,y)\ge3$, put $l=\lfloor m/3\rfloor$. Using independence of $U_x^{(l)}$ and $U_y^{(l)}$ and Cauchy--Schwarz gives
+\[
+ \abs{\Cov(u(x),u(y))}
+ =\abs{\Cov\bigl(u(x)-U_x^{(l)},u(y)\bigr)+\Cov\bigl(U_x^{(l)},u(y)-U_y^{(l)}\bigr)}
+ \le C e^{-c m^\beta}.
+\]
+The exact same uniform stretched-exponential bound holds for $\Cov(U_x^{(k)},U_y^{(k)})$ for every finite cutoff $k\ge1$ (zero when $k\le l$, and using $\|U_x^{(k)}-U_x^{(l)}\|_2\le\|u(x)-U_x^{(l)}\|_2$ when $k>l$). Hence $\sigma^2=\sum_{z\in\Z^d}\Cov(u(0),u(z))$ converges absolutely, $\Var(\sum_{x\in A}U_x^{(k)})\le C_1|A|$ uniformly in finite $A\subset\Z^d$ and $k\in\N\cup\{\infty\}$, and by dominated convergence,
+\[
+ |B_R|^{-1}\Var\left(\sum_{x\in B_R}u(x)\right)
+ =\sum_{z\in\Z^d}\frac{|B_R\cap(B_R-z)|}{|B_R|}\Cov(u(0),u(z))\longrightarrow\sigma^2.
+\]
+
+For large $R$, set $k=\lceil(\log R)^{2/\beta}\rceil$. Writing $S_R=\sum_{x\in B_R}(u(x)-\E[u(x)])$ and $S_R^{(k)}=\sum_{x\in B_R}(U_x^{(k)}-\E[U_x^{(k)}])$, Minkowski's inequality and \eqref{eq:local} give
+\[
+ \norm{|B_R|^{-1/2}\bigl(S_R-S_R^{(k)}\bigr)}_2\le |B_R|^{1/2}Ce^{-c(\log R)^2}\longrightarrow0.
+\]
+Pack $B_R$ with a regular grid of disjoint cubes $Q_1,\ldots,Q_M$ of side length $b=\lfloor R^{1/4}\rfloor$ separated by corridors of width $2k+1$, leaving a remainder $B_R^{\rm rem}=B_R\setminus\bigcup_{j=1}^M Q_j$ of cardinality $o(|B_R|)$. By the uniform variance bound, the centered sum of $U^{(k)}$ over $B_R^{\rm rem}$ divided by $|B_R|^{1/2}$ vanishes in $L^2$. The remaining centered block sums $X_j=\sum_{x\in Q_j}(U_x^{(k)}-\E[U_x^{(k)}])$ ($1\le j\le M$) are mutually independent, and by Minkowski's inequality in $L^4$ and Theorem~\ref{t:spread}(1) ($\E[(U_x^{(k)})^4]\le\E[u(0)^4]<\infty$), we have $\E[X_j^4]\le C|Q_j|^4=C b^{4d}$. Since $M\le|B_R|b^{-d}$,
+\[
+ \sum_{j=1}^M\E\left[\left(\frac{X_j}{|B_R|^{1/2}}\right)^4\right]
+ \le \frac{C |B_R| b^{-d}\cdot b^{4d}}{|B_R|^2}=C\frac{b^{3d}}{|B_R|}\le C' R^{-d/4}\longrightarrow0.
+\]
+By Lyapunov's central limit theorem for independent triangular arrays, $|B_R|^{-1/2}S_R\to\mathcal{N}(0,\sigma^2)$ in distribution provided $\sigma^2>0$.
+
+Finally, we verify $\sigma^2>0$. Let $Z_i\sim\mathrm{Poisson}(p)$ be the initial active count at $i\in\Z^d$. Holding all other initial counts and instruction stacks fixed, write $v(m)$ for the infinite-volume odometer $u(x)$ as a function of $Z_i=m\in\N_0$. Since $Z_i$ puts positive mass on every $m\in\N_0$ and $u(x)<\infty$ almost surely, $v(m)$ is almost surely finite and nondecreasing in $m$. By Stein's Poisson identity $\Cov(Z_i,v(Z_i))=p\,\E[v(Z_i+1)-v(Z_i)]$, we obtain $\Cov(Z_i,u(x))\ge0$ for all $i,x\in\Z^d$. When $x=i$, raising $Z_i$ from $0$ to $2$ adds two active particles at $i$ without decreasing arrivals from outside $i$ (by monotonicity), so the cumulative input at $i$ increases by at least $2$; since at most one particle can remain sleeping at $i$, this forces at least one additional jump from $i$ in every finite box $V\ni i$, and hence $v(2)-v(0)\ge1$ in the limit. Therefore
+\begin{align*}
+ \Cov(Z_i,u(i))&=p\,\E\bigl[v(Z_i+1)-v(Z_i)\bigr]\\
+ &\ge p\min\bigl\{\P(Z_i=0),\,\P(Z_i=1)\bigr\}\,\E[v(2)-v(0)]
+ \ge p\min(e^{-p},p e^{-p})=:c_p>0.
+\end{align*}
+Summing over $i,x\in B_R$ yields $\Cov\bigl(\sum_{i\in B_R}Z_i,\sum_{x\in B_R}u(x)\bigr)\ge c_p|B_R|$. By Cauchy--Schwarz,
+\[
+ |B_R|^{-1}\Var\left(\sum_{x\in B_R}u(x)\right)
+ \ge \frac{\Bigl(\Cov\bigl(\sum_{i\in B_R}Z_i,\sum_{x\in B_R}u(x)\bigr)\Bigr)^2}{|B_R|\Var\bigl(\sum_{i\in B_R}Z_i\bigr)}
+ \ge \frac{c_p^2|B_R|^2}{p|B_R|^2}=\frac{c_p^2}{p}>0.
+\]
+Letting $R\to\infty$ gives $\sigma^2\ge c_p^2/p>0$, completing the proof of Theorem~\ref{th:main}.
+\end{proof}
 
 \begin{thebibliography}{9}
-\bibitem{tuning} This project. \emph{The density conjecture and self-tuning from below for activated random walk}, \texttt{results/tuning.tex}.
-\bibitem{spread} This project. \emph{The Poisson threshold, local odometers and exponential confinement in two stochastic sandpiles}, \texttt{results/spread.tex}.
+
+\bibitem{Rolla}
+L.~T.~Rolla,
+\emph{Activated random walks on $\Z^d$},
+Probab.\ Surv.\ \textbf{17} (2020), 478--544,
+\href{https://arxiv.org/abs/1906.05037}{arXiv:1906.05037}.
+
+\bibitem{RS}
+L.~T.~Rolla and V.~Sidoravicius,
+\emph{Absorbing-state phase transition for driven-dissipative stochastic dynamics on $\Z$},
+Invent.\ Math.\ \textbf{188} (2012), 127--150,
+\href{https://arxiv.org/abs/0908.1152}{arXiv:0908.1152}.
+
 \end{thebibliography}
+
 \end{document}
