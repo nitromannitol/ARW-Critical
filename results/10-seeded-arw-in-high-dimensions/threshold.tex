@@ -1,266 +1,273 @@
-\documentclass[11pt]{article}
+\documentclass[11pt]{amsart}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amsthm,amssymb,mathtools}
-\usepackage[hidelinks]{hyperref}
-\newtheorem{theorem}{Theorem}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage{nicefrac}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[square]{natbib}
+\usepackage[colorlinks=true,linkcolor=PineGreen,citecolor=RoyalBlue,urlcolor=BrickRed,bookmarksnumbered]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\E}{\mathbb E}
-\renewcommand{\P}{\mathbb P}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
 \newcommand{\ind}{\mathbf{1}}
-\newcommand{\N}{\mathbb N}
-\newcommand{\cR}{\mathcal R}
+\newcommand{\nf}{\nicefrac}
+\newcommand{\eps}{\varepsilon}
 \DeclareMathOperator{\KL}{KL}
-\title{Threshold and finite-scale bounds for a single active particle\\among Bernoulli sleepers}
-\author{Research note for WP3, Problem \texttt{p:ucd}}
+
+\title[Threshold and finite-scale bounds for seeded activated random walk]{Threshold and finite-scale bounds for a single active particle among Bernoulli sleepers}
 \date{}
+
 \begin{document}
-\maketitle
+
 \begin{abstract}
-For seeded activated random walk the critical sleeping-particle density exceeds the probability of sleeping before jumping by order $1/d$. We prove bounds on the survival probability and on the critical jump tail with constants uniform in dimension, outside a density window of order $1/d$ and up to time of order $d^2$, respectively. The limiting exponents at fixed dimension remain open in this note.
+We study nearest-neighbor activated random walk on~$\Z^d$ with fixed sleep rate~$\lambda>0$, started from one active particle at the origin and independent~$\mathrm{Bernoulli}(\rho)$ sleepers at all other sites. We prove that for all sufficiently large~$d$, the survival threshold~$\rho_\star$ satisfies~$s+su/(2d)-O_\lambda(\sqrt{\log d}/d^{\nf{3}{2}})\leq\rho_\star\leq s+C/d<1$, where~$s=\lambda/(1+\lambda)$ and~$u=1-s$. Outside a density window of order~$1/d$, the survival probability satisfies~$\theta(\rho)\asymp_\lambda\rho-s$, and across the critical window~$s\leq\rho\leq s+B/d$ both the range~$R$ and the total jump count~$J$ satisfy~$\P_\rho(R\geq n)\asymp n^{-\nf{1}{2}}$ and~$\P_\rho(J\geq n)\asymp n^{-\nf{1}{2}}$ uniformly for~$1\leq n\leq A d^2$.
 \end{abstract}
 
-\section{Statement}
-On $\Z^d$ start with one active particle at $0$ and, independently at the other sites, one sleeping particle with probability $\rho$ and no particle otherwise. Active particles jump at rate $1$ to a uniform nearest neighbor and attempt to sleep at rate $\lambda>0$. A sleep attempt works only for a lone particle. An arrival wakes a sleeper. Write
-\[
- s=\frac{\lambda}{1+\lambda},\qquad u=1-s,\qquad D=2d.
-\]
-Let $J$ be the total number of jumps, $R$ the number of distinct sites ever active, $\theta(\rho)=\P_\rho(R=\infty)$ and $\rho_*=\inf\{\rho:\theta(\rho)>0\}$.
+\maketitle
 
-\begin{theorem}\label{thm:bounds}
-For every fixed $\lambda>0$, for all sufficiently large $d$,
+\section{Introduction}\label{s:intro}
+
+On the integer lattice~$\Z^d$ ($d\geq 1$), consider nearest-neighbor \textbf{activated random walk} (ARW) started from a single active particle at the origin~$0$ (with no sleeper there) and, independently at each site~$x\in\Z^d\setminus\{0\}$, one sleeping particle with probability~$\rho\in[0,1]$ and no particle otherwise. Active particles jump at rate~$1$ to a uniform nearest neighbor and attempt to sleep at rate~$\lambda>0$; a sleep attempt succeeds only when the particle is alone at its site, and every arrival at a sleeping particle reactivates it. Set
+\begin{equation*}
+ s\coloneqq\frac{\lambda}{1+\lambda}\,,\qquad u\coloneqq 1-s=\frac{1}{1+\lambda}\,,\qquad D\coloneqq 2d\,.
+\end{equation*}
+Write~$J$ for the total number of jumps, $R$ for the number of distinct sites ever visited by an active particle, $\theta(\rho)\coloneqq\P_\rho(R=\infty)$ for the survival probability, and~$\rho_\star\coloneqq\inf\{\rho\in[0,1] : \theta(\rho)>0\}$ for the single-seed survival threshold (see~\citet{RS}, \citet{Rolla}, and~\citet{LS} for general background on ARW; the high-dimensional critical density limit~$s$ established by~\citet*{JKM} concerns the initially active setting rather than the single-seed initial condition treated here).
+
+\begin{theorem}\label{t:bounds}
+Fix~$\lambda>0$. Then there exist positive constants~$c_\lambda,C,C_\lambda$ depending only on~$\lambda$ such that, for all sufficiently large~$d$,
 \begin{equation}\label{eq:threshold}
- s+\frac{su}{2d}-O_\lambda\!\left(\frac{\sqrt{\log d}}{d^{3/2}}\right)
- \le \rho_* \le s+\frac{C}{d}<1 .
+ s+\frac{su}{2d}-O_\lambda\left(\frac{\sqrt{\log d}}{d^{\nf{3}{2}}}\right)\leq\rho_\star\leq s+\frac{C}{d}<1\,,
 \end{equation}
-With constants independent of $d$ and $\rho$,
+and for every~$\rho\in[s+C/d,1]$,
 \begin{equation}\label{eq:survival}
- c_\lambda(\rho-s)\le \theta(\rho)\le C_\lambda(\rho-s)
- \quad\text{if }s+C/d\le\rho\le 1.
+ c_\lambda(\rho-s)\leq\theta(\rho)\leq C_\lambda(\rho-s)\,.
 \end{equation}
-In particular $\theta(\rho)\asymp_\lambda \rho-\rho_*$ if $\rho\ge\rho_*+C/d$.
-For any fixed $A,B>0$, uniformly for $s\le \rho\le s+B/d$ and $1\le n\le A d^2$,
+In particular, $\theta(\rho)\asymp_\lambda\rho-\rho_\star$ whenever~$\rho\geq\rho_\star+C/d$. Moreover, for every fixed~$A,B>0$, uniformly for~$s\leq\rho\leq s+B/d$ and~$1\leq n\leq A d^2$,
 \begin{equation}\label{eq:jump}
- \P_\rho(R\ge n)\asymp_{\lambda,A,B} n^{-1/2},
- \qquad \P_\rho(J\ge n)\asymp_{\lambda,A,B} n^{-1/2}.
+ \P_\rho(R\geq n)\asymp_{\lambda,A,B}n^{-\nf{1}{2}}\,,\qquad \P_\rho(J\geq n)\asymp_{\lambda,A,B}n^{-\nf{1}{2}}\,.
 \end{equation}
-Taking $B=C$ gives \eqref{eq:jump} at $\rho_*$ in this range of $n$.
+In particular, taking~$B=C$ yields~\eqref{eq:jump} at~$\rho=\rho_\star$ throughout~$1\leq n\leq A d^2$.
 \end{theorem}
 
-Our upper bound on $\rho_*$ uses a random directed graph obtained by retaining the offspring of first visits. The main estimate bounds intersections of two random paths through slabs. Weak stabilization gives the lower bound, with a concentration argument for the neighbors of a site conditioned on a visit. We use the relative entropy of stopped Bernoulli samples to pass between densities. These arguments concern the one-seed initial condition throughout. The high-dimensional critical density asymptotics for initially active systems \cite{JKM} concern a different threshold.
+The first-visit construction below discards later visits and the elementary upper bound~\eqref{eq:first} stops at~$s$. These estimates leave open the limiting exponents as~$\rho\downarrow\rho_\star$ or~$n\to\infty$ at a fixed dimension~$d$, and allow a survival probability of order~$1/d$ at~$\rho_\star$ itself.
 
-\section{Finite stabilization}
-We record the stack construction used below. Each site has independent instructions, sleep with probability $s$ and otherwise jump to a uniform neighbor. This has the jump law of the stated dynamics by exponential races. In a finite set $K$ containing $0$, discard jumps out of $K$ after counting them. Regard the seed as one arrival at $0$, and set the initial sleeper bit there to zero. We sometimes keep a site \emph{weak}, so it is toppled only with at least two particles present. Sometimes we disable sleep at a site, keeping its sequence of jump directions. In all cases an initial sleeper waits for its first arrival.
+\subsection{Proof strategy and organization}\label{ss:strategy}
 
-For a site with initial bit $a$, let $b_j$ indicate at least one sleep instruction between jumps $j$ and $j+1$, including the initial gap $j=0$. These variables are iid Bernoulli$(s)$ and independent of the jump directions. After $r\ge1$ arrivals and local stabilization the number of departures is
+Section~\ref{s:finite} recalls the gap representation, abelian order independence, monotonicity, and weak stabilization (introduced by~\citet{ST18} and presented in~\citet[Section~7.2]{Rolla}). Section~\ref{s:retention} establishes the lower bound in~\eqref{eq:threshold} by holding each site~$v$ under weak stabilization and proving an upper tail bound on the number of empty neighbors of~$v$ conditioned on a visit to~$v$ via sleep-disabling (Lemma~\ref{l:empty}). Section~\ref{s:firstvisit} proves the upper bound on~$\rho_\star$ and the lower bound in~\eqref{eq:survival} via a second-moment method on random self-avoiding slab paths in the directed graph of first-visit jumps (Lemmas~\ref{l:short} and~\ref{l:segment}). Section~\ref{s:entropy} uses relative entropy at the stopping time~$R\wedge n$ to transfer between densities, establishing the upper bound in~\eqref{eq:survival} and the range tail in~\eqref{eq:jump}. Section~\ref{s:jumps} upgrades the range tail to the jump-count tail in~\eqref{eq:jump} via a martingale-weight confinement estimate on connected sets of size at most~$A d^2$. The logical structure is summarized as follows:
+\begin{align*}
+ &\text{Section~\ref{s:finite}} \longrightarrow \text{Lemma~\ref{l:empty}} \longrightarrow \text{Section~\ref{s:retention}}\ (\text{lower bound on }\rho_\star)\,,\\
+ &\text{Section~\ref{s:finite}} \longrightarrow \text{Lemmas~\ref{l:short}--\ref{l:segment}} \longrightarrow \text{Section~\ref{s:firstvisit}}\ (\text{upper bound on }\rho_\star\ \&\ \text{lower bound on }\theta)\,,\\
+ &\text{Sections~\ref{s:retention}--\ref{s:firstvisit}} \longrightarrow \text{Section~\ref{s:entropy}}\ (\text{upper bound on }\theta\ \&\ R\text{ tail}) \longrightarrow \text{Section~\ref{s:jumps}}\ (J\text{ tail})\,.
+\end{align*}
+
+\section{Finite stabilization and stack comparisons}\label{s:finite}
+
+We record the stack construction used throughout (see~\citet[Section~2]{RS} and~\citet[Section~2]{Rolla}). Assign to each site~$x\in\Z^d$ an independent stack of instructions, each being a sleep instruction with probability~$s$ and a jump to a uniform nearest neighbor with probability~$u$; by exponential races, this realizes the discrete jump law of ARW. In a finite set~$K\subset\Z^d$ containing~$0$, jumps exiting~$K$ are counted and discarded. Regard the seed as one arrival at~$0$ with initial sleeper bit~$0$. Under \textbf{weak stabilization} at a site~$x$ (\citet{ST18},~\citet[Section~7.2]{Rolla}), toppling at~$x$ occurs only when at least~$2$ particles are present; when sleep is \textbf{disabled} at~$x$, sleep instructions at~$x$ are ignored while its sequence of jump directions is retained. In all cases an initial sleeper waits until the first arrival at its site.
+
+For a site~$x$ with initial sleeper bit~$a\in\{0,1\}$, let~$b_j\in\{0,1\}$ indicate whether at least one sleep instruction occurs between the~$j$-th and~$(j+1)$-st jumps at~$x$ (including the initial gap~$j=0$). The variables~$(b_j)_{j\geq 0}$ are i.i.d.\ $\mathrm{Bernoulli}(s)$ and independent of the jump directions. After~$r\geq 1$ cumulative arrivals at~$x$ and local stabilization, the cumulative number of departures from~$x$ is
 \begin{equation}\label{eq:local}
- a+r-b_{a+r-1}.
+ f_x(r)=a+r-b_{a+r-1}\,,
 \end{equation}
-Indeed, all but the last of the $a+r$ particles have to jump, and the last particle tests the next gap. Earlier successful sleep attempts are erased by subsequent arrivals. For a weak site replace $b$ by $1$ and for disabled sleep by $0$. With no arrivals there are no departures. The resulting departure functions are nondecreasing in $r$ and $a$.
+and~$f_x(0)=0$. Indeed, all but the last of the~$a+r$ particles must jump, and the last particle tests the next gap~$b_{a+r-1}$ (earlier sleep attempts having been erased by subsequent arrivals). Holding~$x$ under weak stabilization replaces~$b_j$ by~$1$ in~\eqref{eq:local}, while disabling sleep at~$x$ replaces~$b_j$ by~$0$. In all three variants, $f_x(r)$ is nondecreasing in~$r$ and~$a$.
 
-One may process arrivals one at a time, placing the jumps in a queue. Equivalently, one may topple unstable sites in any order. To see order independence, compare any legal procedure to a stabilizing one. Before the first departure exceeding the latter's count at some site, the number of arrivals there is at most its stabilizing value, since each site's outgoing directions occur in the same order. Formula \eqref{eq:local} bounds the number of departures possible even with intervening delays, a contradiction. This comparison also works with increased initial bits or enlarged domains in the stabilizing system. In finite volume stabilization takes place almost surely. For instance, with positive probability uniformly over configurations, the next bounded number of instructions all direct jumps along fixed shortest paths out of $K$ whenever used. There are at most $|K|$ particles and each such jump reduces their total remaining path length. Repeat the estimate in successive batches. Weak sites may retain a particle at the end. Queued jumps can be implemented with arrivals delayed until processed, or compared directly by the departure bound.
+Comparing a legal partial execution against a complete stabilization on the same stacks shows order independence and monotonicity: before a first step where the partial execution would exceed the complete departure count at some site~$x$, all earlier departures at every site are at most their complete values, so arrivals at~$x$ are at most their complete count, contradicting monotonicity of~\eqref{eq:local}. The same comparison establishes monotonicity in initial sleeper bits and in the finite killing domain~$K$. Stabilization in every finite~$K$ terminates almost surely because, uniformly over configurations (which hold at most~$|K|$ particles), a bounded sequence of instructions directing jumps along shortest paths out of~$K$ has uniformly positive probability and strictly decreases total distance to~$\Z^d\setminus K$.
 
-In increasing boxes these counts converge to the unrestricted counts. Every finite legal history fits in a large box and every finite killed history gives lower bounds for the unrestricted counts by the same comparison, allowing particles at the exterior to wait. A fair infinite execution performs every departure possible in a finite history, by induction on that history and \eqref{eq:local}. The continuous-time execution is nonexplosive since after $j$ jumps there are at most $j+1$ active particles. It is fair by the positive clock rates. Finite range implies finitely many jumps almost surely, since any site making infinitely many jumps sends infinitely many in all directions almost surely. This also proves the equivalence with reaching every distance.
+As finite boxes~$K$ increase to~$\Z^d$, the killed departure counts converge monotonically to the unrestricted counts: every finite legal history fits inside a sufficiently large box, every finite killed history lower-bounds the unrestricted dynamics by delaying boundary exits, and the continuous-time execution is nonexplosive (after~$j$ jumps at most~$j+1$ particles are active) and fair. Finite range implies finitely many jumps almost surely because a site emitting infinitely many jumps sends infinitely many jumps to every neighbor almost surely, so~$\{R=\infty\}=\{J=\infty\}$ almost surely and agrees with reaching arbitrarily large distances.
 
-\section{Retention in a neighborhood}
-Write $V$ for the visited set in $K$, $Z$ for the number of visited sites with a sleeper at the end, $X$ for the number of initial sleepers in $V$, and $L$ for the number of jumps leaving $K$. Then
+\section{Retention in a neighborhood}\label{s:retention}
+
+On a finite set~$K\subset\Z^d$ containing~$0$, let~$V$ be the visited set, let~$Z$ be the number of visited sites ending with a sleeper, let~$X$ be the number of initial sleepers in~$V$, and let~$L$ be the number of jumps exiting~$K$. Since a first visit to a site does not inspect its initial sleeper bit,
 \begin{equation}\label{eq:cons}
- Z+L=1+X,\qquad \E_\rho X=\rho(\E_\rho |V|-1).
+ Z+L=1+X\,,\qquad \E_\rho[X]=\rho\bigl(\E_\rho[|V|]-1\bigr)\,.
 \end{equation}
-A first visit does not depend on the bit at its target. If $v$ is kept weak until all other sites stabilize, it ends with a single active particle precisely on $\{v\in V\}$. At that stage the next single-particle instruction is fresh. Its chance of sleep is $s$, giving $\E Z\ge s\E|V|$. Thus
+Holding a site~$v\in K$ under weak stabilization until all other sites stabilize leaves a single active particle at~$v$ precisely on~$H\coloneqq\{v\in V\}$, at which point its next unused sleep gap is fresh and succeeds with probability~$s$. Summing over~$v\in K$ yields~$\E_\rho[Z]\geq s\E_\rho[|V|]$, and combining with~\eqref{eq:cons} gives
 \begin{equation}\label{eq:first}
- \E_\rho R\le (1-\rho)/(s-\rho)\qquad(\rho<s).
+ \E_\rho[R]\leq\frac{1-\rho}{s-\rho}\qquad(\rho<s)\,.
 \end{equation}
 
-We now take $\rho\ge s$ and use weak stabilization at $v$. Put $H=\{v\in V\}$ and let $U$ be the neighbors of $v$ in $K$ other than the origin. Write $Y$ for the number of empty sites in $U$ at the end of this weak stabilization, including unvisited vacancies.
-\begin{lemma}\label{lem:empty}
-If $\P(H)>0$, then
-\[
- \E[Y\mid H]\le u|U|+C_\lambda\sqrt{D\log D}.
-\]
+Now take~$\rho\geq s$, fix~$v\in K$ with~$\P_\rho(H)>0$, and perform weak stabilization at~$v$. Let~$U$ be the set of neighbors of~$v$ in~$K\setminus\{0\}$, and let~$Y$ be the number of empty sites in~$U$ at the end of this weak stabilization (including unvisited vacancies).
+
+\begin{lemma}\label{l:empty}
+If~$\rho\geq s$ and~$\P_\rho(H)>0$, then
+\begin{equation*}
+ \E_\rho[Y\mid H]\leq u|U|+C_\lambda\sqrt{D\log D}\,.
+\end{equation*}
 \end{lemma}
+
 \begin{proof}
-For $W\subset U$, write $\P^W$ for the same procedure with sleep disabled on $W$. We first prove
+For~$W\subset U$, write~$\P_\rho^W$ for the same weak stabilization at~$v$ with sleep disabled on~$W$. We first verify that
 \begin{equation}\label{eq:disable}
- \P(H,\ W\text{ all empty at the end})\le u^{|W|}\P^W(H).
+ \P_\rho(H\text{ and }W\text{ all empty at the end})\leq u^{|W|}\P_\rho^W(H)\,.
 \end{equation}
-Disable sleep one site $w$ at a time. With the previous sites already disabled, keep $w$ weak in addition to $v$. If $w$ stays unvisited, then its initial bit is independent of the history and the probability of vacancy is $1-\rho\le u$. Otherwise release its lone particle and stabilize again keeping $w$ weak after this release. Repeat until $w$ is empty or the lone particle sleeps there. The run with sleep disabled at $w$ uses no sleep gaps at $w$. Conditionally on its initial bit, directions and all other sites on this visited branch, ending empty in the ordinary run requires a zero gap at every lone-particle release of this disabled run. The tested gaps have distinct indices and there is at least one. A successful sleep at a release ends the entire weak stabilization since all other sites are already stable under their rules. Thus on ending empty the remaining tests (visit at $v$ and vacancies at other required sites) have exactly the disabled run's outcomes. This proves the factor $u$ at each step.
+Disable sleep one site~$w\in W$ at a time. With the previous sites of~$W$ already disabled, hold~$w$ under weak stabilization in addition to~$v$. On the branch where~$w$ stays unvisited, its unread initial bit is~$0$ with probability~$1-\rho\leq u$. On the visited branch, repeatedly release the lone particle at~$w$ and stabilize again holding~$w$ weakly until~$w$ ends empty or sleeps. Because disabling sleep at~$w$ inspects no sleep gaps at~$w$, conditional on its initial bit, jump directions, and all other sites on the visited branch, ending empty in the ordinary run requires a~$0$ sleep gap at every lone-particle release of the disabled run (which uses distinct gap indices and at least one release), while a sleep at a release ends the entire weak stabilization; thus on ending empty, all other outcomes match the disabled run, supplying the factor~$u$ at each site and proving~\eqref{eq:disable}.
 
-Let $F$ be the event of a first visit to $\{v\}\cup U$. Its probability is unchanged by disabling on $W$. Given first entry at $w\in U$, the chance to send a particle immediately to $v$ is at least $u/D$, by choosing $w$ next. Hence $\P^W(H)\le\P(F)\le (D/u)\P(H)$. Expanding $\exp(tY)$ in vacancy indicators gives
-\[
- \E[e^{tY}\mid H]\le (D/u)(1-u+ue^t)^{|U|}\qquad(t>0).
-\]
-Take logs, use Jensen's inequality and $\log(1-u+ue^t)\le ut+t^2/8$, and choose $t=\sqrt{\log(D/u)/D}$.
+Let~$F$ be the event of a visit to~$\{v\}\cup U$; its probability is unchanged by disabling sleep on~$W$. Conditional on first entry into~$\{v\}\cup U$ at a site~$w\in U$, testing the next instruction at~$w$ sends a jump straight to~$v$ with probability at least~$u/D$, so~$\P_\rho^W(H)\leq\P_\rho(F)\leq(D/u)\P_\rho(H)$. Expanding~$\exp(tY)=\prod_{w\in U}(1+(e^t-1)\ind_{\{w\text{ empty}\}})$ for~$t>0$ and applying~\eqref{eq:disable} yields
+\begin{equation*}
+ \E_\rho\bigl[e^{tY}\mid H\bigr]\leq\frac{D}{u}(1-u+u e^t)^{|U|}\,.
+\end{equation*}
+Taking logarithms, applying Jensen's inequality and~$\log(1-u+u e^t)\leq ut+t^2/8$, and optimizing at~$t\coloneqq\sqrt{\log(D/u)/D}$ completes the proof.
 \end{proof}
 
-Write $k$ for the number of neighbors in $K$ and $N$ for the number of those neighbors with a sleeper after weak stabilization at $v$. By Lemma~\ref{lem:empty},
-\[
- \E[N\mid H]\ge sk-C_\lambda\sqrt{D\log D}.
-\]
-After this stabilization, with conditional probability $s$ the particle at $v$ sleeps. With probability $u(D-k)/D$ it leaves $K$. Otherwise it jumps to $w\in K$. Stabilize $w$ locally. With an empty $w$ the chance of sending a particle back to $v$ is $u/D$. With an occupied $w$ it is $(1+u)/D-u/D^2$, from one compulsory jump and one potential jump. Upon any such return, weakly stabilize at $v$ again. Its next single-particle instruction puts it to sleep with probability $s$. Counting only these alternatives, with $L_v$ the number of jumps leaving $K$ from $v$, we have
-\[
- \E[\ind_{\{v\text{ ends occupied}\}}+L_v\mid H]
- \ge s+\frac{u(D-k)}{D}+
- \frac{su}{D^2}\left(uk+(1-u/D)\E[N\mid H]\right).
-\]
-The right side is at least $s+su/D-O_\lambda(\sqrt{\log D}/D^{3/2})$, since $u+s=1$ and the boundary term covers the missing neighbors. Multiply by $\P(H)$, sum over $v$, and apply \eqref{eq:cons}. Whenever $\rho$ is strictly below this last lower bound, $\E_\rho |V|$ is uniformly finite in $K$. Together with \eqref{eq:first} this proves the lower bound in \eqref{eq:threshold}.
+Let~$k\leq D$ be the number of neighbors of~$v$ in~$K$, and let~$N$ be the number of those neighbors holding a sleeper after weak stabilization at~$v$; by Lemma~\ref{l:empty}, $\E_\rho[N\mid H]\geq sk-C_\lambda\sqrt{D\log D}$. Now release the particle held at~$v$. With conditional probability~$s$ it sleeps immediately; with probability~$u(D-k)/D$ it jumps out of~$K$; otherwise it jumps to a neighbor~$w\in K$. Stabilizing~$w$ locally sends at least one jump straight back to~$v$ with probability~$u/D$ when~$w$ was empty and~$(1+u)/D-u/D^2$ when~$w$ held a sleeper (one compulsory jump and one optional jump). Upon such a return, weakly stabilizing at~$v$ again gives a fresh sleep opportunity of probability~$s$. Letting~$L_v$ be the number of jumps exiting~$K$ from~$v$, we obtain
+\begin{align*}
+ \E_\rho\bigl[\ind_{\{v\text{ ends occupied}\}}+L_v\mid H\bigr]
+ &\geq s+\frac{u(D-k)}{D}+\frac{su}{D^2}\Bigl(uk+(1-\nf{u}{D})\E_\rho[N\mid H]\Bigr)\\
+ &\geq s+\frac{su}{D}-O_\lambda\left(\frac{\sqrt{\log D}}{D^{\nf{3}{2}}}\right)\,,
+\end{align*}
+using~$u+s=1$ and the boundary term~$u(D-k)/D$ to cover the~$D-k$ missing neighbors. Multiplying by~$\P_\rho(H)$, summing over~$v\in K$, and substituting into~\eqref{eq:cons} shows that whenever~$\rho$ lies strictly below~$s+su/D-C'_\lambda\sqrt{\log D}/D^{\nf{3}{2}}$, the expectation~$\E_\rho[|V|]$ is bounded uniformly in~$K$. Together with~\eqref{eq:first}, this proves the lower bound in~\eqref{eq:threshold}.
 
+\section{Survival by first visits}\label{s:firstvisit}
 
-\section{Survival by first visits}
-For $\delta=\rho-s>0$ the number $K_x$ of jumps emitted by a first arrival at a nonzero site $x$ has the law
-\[
- K_x=1+\mathrm{Bernoulli}(\rho)-\mathrm{Bernoulli}(s),\qquad
- m=\E K_x=1+\delta ,
-\]
-with independent bits. At $0$ the number is Bernoulli$(u)$. Retain the $K_x$ directed edges with their independent uniform directions, counting multiplicities. All sites reachable from the origin in this graph are visited by the activated random walk, by induction along a directed path using \eqref{eq:local}.
+Set~$\delta\coloneqq\rho-s>0$. Upon a first arrival at a site~$x\neq 0$, the number of jumps emitted is
+\begin{equation*}
+ K_x=1+\mathrm{Bernoulli}(\rho)-\mathrm{Bernoulli}(s)\,,\qquad m\coloneqq\E_\rho[K_x]=1+\delta\,,
+\end{equation*}
+with independent bits, while~$K_0\sim\mathrm{Bernoulli}(u)$. Retain the~$K_x$ directed edges from each site~$x$ with their independent uniform nearest-neighbor directions (counting multiplicities). By induction along a directed path using~\eqref{eq:local}, every site reachable from~$0$ in this random directed multigraph is visited by ARW.
 
-For any deterministic self-avoiding path from $0$, let $W$ be the product over its edges of their multiplicities divided by their expected multiplicities. Its expectation is one. For two such paths $X,Y$, writing $E(X)$ for the directed edge set, independence at distinct sites gives
+For a deterministic self-avoiding path~$X$ from~$0$ with directed edge set~$E(X)$, let~$W(X)$ be the product over~$e\in E(X)$ of the multiplicity of~$e$ divided by its expected multiplicity ($u/D$ at~$0$, and~$m/D$ elsewhere), so~$\E_\rho[W(X)]=1$. For two such paths~$X$ and~$Y$, independence across distinct departure sites gives
 \begin{equation}\label{eq:weights}
- \E[W(X)W(Y)]
- \le \frac{m}{u}\prod_{e\in E(Y)}
- \left(1+\frac{2d}{m}\ind_{\{e\in E(X)\}}\right).
+ \E_\rho\bigl[W(X)W(Y)\bigr]\leq\frac{m}{u}\prod_{e\in E(Y)}\left(1+\frac{2d}{m}\ind_{\{e\in E(X)\}}\right)\,.
 \end{equation}
-Indeed at a shared departure site other than $0$, the contributions using different edge labels have ratio $\E[K_x(K_x-1)]/m^2=2\rho u/(\rho+u)^2\le 1$. Using the same label requires the same direction and gives ratio $2d/m$. The seed gives at most the extra prefactor displayed.
+Indeed, at a shared departure site~$x\neq 0$, distinct edge labels contribute~$\E_\rho[K_x(K_x-1)]/m^2=2\rho u/(\rho+u)^2\leq 1$, whereas sharing the same edge label forces the same direction and contributes~$2d/m$; the origin contributes at most the prefactor~$m/u$.
 
-\subsection{Choice of paths}
-Write $\Z^d=\Z^{d-k}\times\Z^k$, where $k$ will be a large absolute constant. Put $b=d-k$, $l=\lfloor\varepsilon d\rfloor$ for a small absolute $\varepsilon>0$. A path of $M$ blocks is formed as follows, independently for each block.
+\subsection{Random self-avoiding slab paths}\label{ss:paths}
+
+Decompose~$\Z^d=\Z^b\times\Z^k$, where~$k$ is a large absolute integer multiple of~$6$ chosen below and~$b\coloneqq d-k$. Fix a small absolute constant~$\eps>0$ and set~$\ell\coloneqq\lfloor\eps d\rfloor$. Construct a random path of~$M$ independent segments starting from~$0$ as follows: in each segment,
 \begin{enumerate}
-\item In the first $b$ coordinates take a simple random walk of length $n$ uniform in $\{l,\dots,2l-1\}$. Condition this random path (including the length) to have distinct vertices and to satisfy
-\[
- \|x_i-x_j\|_1>2\quad\text{if }|i-j|\ge3.
-\]
-\item Take one positive step in a uniform one of the last $k$ coordinates.
+\item[(1)] run a simple symmetric random walk in~$\Z^b$ of random length~$n$ uniform on~$\{\ell,\ldots,2\ell-1\}$, conditioned (jointly on~$n$ and the walk) to have pairwise distinct vertices and to satisfy~$\|x_i-x_j\|_1>2$ whenever~$|i-j|\geq 3$;
+\item[(2)] take one positive unit step in a uniformly chosen coordinate of~$\Z^k$.
 \end{enumerate}
-The sum of the last $k$ coordinates increases once per block, so the concatenated path is self-avoiding. Denote by $P$ the simple random walk kernel in the first $b$ coordinates.
+Because the sum of the last~$k$ coordinates increases by~$1$ at every segment, the concatenated path is automatically self-avoiding. Write~$P$ for the simple symmetric random walk kernel on~$\Z^b$.
 
-\begin{lemma}\label{lem:short}
-For fixed sufficiently small $\varepsilon$, the conditioning has probability at least $1/2$ for all large $d$ with $b\ge d/2$. If $S$ is the vertex set of any conditioned block before its last step, in $\Z^b$, then
+\begin{lemma}\label{l:short}
+For sufficiently small fixed~$\eps>0$ and all sufficiently large~$d$ (with~$b\geq d/2$), the conditioning event in~(1) has probability at least~$\nf{1}{2}$, and there exists an absolute constant~$C_0<\infty$ such that for the vertex set~$S\subset\Z^b$ of every conditioned segment prior to its~$\Z^k$ step,
 \begin{equation}\label{eq:short}
- \sup_x\sum_{j=1}^{2l}P^j(x,S)\le C_0/d,\qquad
- \sup_{x,\ j\ge l} P^j(x,S)\le C_0 d^{-4}.
+ \sup_{x\in\Z^b}\sum_{j=1}^{2\ell}P^j(x,S)\leq\frac{C_0}{d}\,,\qquad \sup_{x\in\Z^b,\,j\geq\ell}P^j(x,S)\leq\frac{C_0}{d^4}\,.
 \end{equation}
 \end{lemma}
-\begin{proof}
-At any fixed even time $2r$, the maximum transition probability is at the origin by Cauchy--Schwarz and is $O_r(d^{-r})$ by pairing opposite steps. The supremum does not increase with time. For any fixed gap $3\le j\le9$, displacement of norm at most two requires at least one repeated coordinate, of probability $O(1/d)$. A return at gap two has the same bound. At gaps at least ten the probability of landing within distance two is $O(d^2 d^{-5})$. A union bound costs $O(\varepsilon)+O(d^{-1})$, proving the first assertion.
 
-At most three vertices of $S$ are neighbors of any $x$, by the separation condition. The time-one probability in \eqref{eq:short} is therefore $O(1/d)$. At time two, the return probability is $1/(2b)$ and off-diagonal probabilities are $O(d^{-2})$. At time three the maximum is $O(d^{-2})$ by averaging the time-two probabilities over neighbors. Times four and five also have maximum $O(d^{-2})$. From time six until $2l$ use $O(d^{-3})$ and $|S|\le 2l$. The second bound follows from the time-ten estimate.
+\begin{proof}
+At fixed even time~$2r$, by Cauchy--Schwarz and opposite-step pairing, $\sup_x P^{2r}(0,x)=P^{2r}(0,0)=O_r(d^{-r})$, and the supremum is nonincreasing in time. For gaps~$3\leq j\leq 9$, having~$\|x_i-x_{i+j}\|_1\leq 2$ forces a repeated coordinate axis (probability~$O(1/d)$), as does a return at gap~$2$; for~$j\geq 10$, landing within~$\ell^1$ distance~$2$ costs~$O(d^2\cdot d^{-5})=O(d^{-3})$. Summing over~$i,j\leq 2\ell$ gives failure probability~$O(\eps)+O(d^{-1})\leq\nf{1}{2}$ for small~$\eps$ and large~$d$.
+
+By the separation rule~$\|x_i-x_j\|_1>2$ for~$|i-j|\geq 3$, at most~$3$ vertices of~$S$ can be adjacent to a given~$x\in\Z^b$, bounding~$P(x,S)\leq 3/(2b)=O(1/d)$. At~$j=2$, the return probability is~$1/(2b)$ and off-diagonal probabilities are~$O(d^{-2})$; averaging shows~$\sup_x P^j(x,y)=O(d^{-2})$ for~$j\in\{3,4,5\}$, and for~$6\leq j\leq 2\ell$ we have~$\sup_x P^j(x,y)=O(d^{-3})$ with~$|S|\leq 2\ell$. Summing gives the first bound in~\eqref{eq:short}, and the time-$10$ bound~$O(d^{-5})$ times~$|S|\leq 2\ell$ gives the second.
 \end{proof}
 
-\subsection{Two paths in one block}
-Condition on all of $X$ and on the sequence of projected steps of $Y$ in $\Z^k$. At a level where the projected paths agree, write $x_0,\dots,x_q$ for the first-coordinate path of $X$ in the block, $S$ for its vertex set, and $e=x_q$. On $\Z^b$ introduce the nonnegative matrix
-\[
- T=P+aF,\qquad a=\frac d{bm},\qquad F(x_i,x_{i+1})=1\ (i<q)
-\]
-with all other entries of $F$ zero. This is the transition weight of the unconditioned internal walk of $Y$ after multiplication by the factors in \eqref{eq:weights} for its internal steps. Set $h=1/\delta$ and $v_S(y)=1+h\ind_{\{y\in S\}}$. We allow the empty set as a choice of $S$ in this notation.
-Assume
-\begin{equation}\label{eq:large-delta}
- d\delta\ge K,\qquad K\ge 4k+100(1+C_0).
-\end{equation}
-Then $1-a\ge\delta/4$, since $0<\delta<1$.
+\subsection{Two paths in one segment}\label{ss:segment}
 
-\begin{lemma}\label{lem:block}
-For $S'$ any other block vertex set as in Lemma~\ref{lem:short}, or the empty set,
-\begin{equation}\label{eq:block}
- \frac1l\sum_{n=l}^{2l-1}
- \left(T^n\left[(1+(2d/m)\ind_{\{e\}})\,v_{S'}\right]\right)(y)
- \le C_1 v_S(y)
+Condition on the entire path~$X$ and on the~$\Z^k$-projection sequence of~$Y$. At a segment where the~$\Z^k$-projections of~$X$ and~$Y$ coincide, write~$x_0,\ldots,x_q$ for the~$\Z^b$-path of~$X$, set~$S\coloneqq\{x_0,\ldots,x_q\}$ for its vertex set, and let~$e\coloneqq x_q$ be its endpoint. On~$\Z^b$, define the nonnegative operator
+\begin{equation*}
+ T\coloneqq P+aF\,,\qquad a\coloneqq\frac{d}{bm}\,,\qquad F(x_i,x_{i+1})\coloneqq 1\quad(0\leq i<q)\,,
+\end{equation*}
+with all other entries of~$F$ equal to~$0$. Thus~$T$ weights each unconditioned internal step of~$Y$ by the edge factor in~\eqref{eq:weights} (since~$P(x_i,x_{i+1})\cdot(2d/m)=d/(bm)=a$). Set~$h\coloneqq 1/\delta$ and~$v_S(y)\coloneqq 1+h\ind_{\{y\in S\}}$ (allowing~$S=\varnothing$), and assume
+\begin{equation}\label{eq:large_delta}
+ d\delta\geq K\,,\qquad K\geq 4k+100(1+C_0)\,.
 \end{equation}
-with $C_1$ absolute, independent of $k$.
+Then~$1-a=(bm-d)/(bm)=(b\delta-k)/(bm)\geq\delta/4$ for~$0<\delta<1$ and large~$d$.
+
+\begin{lemma}\label{l:segment}
+Under~\eqref{eq:large_delta}, there exists an absolute constant~$C_1<\infty$ (independent of~$k$) such that, for every conditioned segment vertex set~$S'$ as in Lemma~\ref{l:short} (or~$S'=\varnothing$) and every~$y\in\Z^b$,
+\begin{equation}\label{eq:segment}
+ \frac{1}{\ell}\sum_{n=\ell}^{2\ell-1}\Bigl(T^n\bigl[(1+(2d/m)\ind_{\{e\}})\,v_{S'}\bigr]\Bigr)(y)\leq C_1 v_S(y)\,.
+\end{equation}
 \end{lemma}
+
 \begin{proof}
-Expand powers of $T$ into walks with ordinary steps $P$ and distinguished steps $aF$. Restrict to lengths at most $2l$. A string of consecutive distinguished steps from a specified point follows a simple directed path. Summing over all positive lengths gives weight at most $4h$. If it must end at a given point the weight is at most one.
+Expand~$T^n$ into walks of length~$n\leq 2\ell$ composed of ordinary~$P$-steps and distinguished~$aF$-steps. A maximal run of consecutive distinguished steps follows a single directed subpath of~$X$; summing~$a^j$ over all~$j\geq 1$ contributes at most~$a/(1-a)\leq 4h$, and if the run is required to end at a prescribed vertex (such as~$e$), at most one run length qualifies, contributing at most~$1$.
 
-The total weight of walks ending in a distinguished step, summed over lengths, is at most
-\[
- A(y)=4h(\ind_{\{y\in S\}}+C_0/d)
-       \sum_{r\ge0}(4h C_0/d)^r .
-\]
-Indeed the initial ordinary segment has length zero or ends in $S$ after positive time. Between maximal strings of distinguished steps there is a positive length ordinary segment ending in $S$, whose summed weight is at most $C_0/d$ by \eqref{eq:short}. Dropping the total length restriction while keeping each ordinary segment bounded by $2l$ only increases this estimate. The series has ratio below $1/2$. If the last distinguished step is required to end at $e$, the same bound holds with the initial factor $4h$ replaced by one, using the saving on the last string.
-
-For each fixed $n\le2l$, grouping by the last distinguished step gives $T^n1(y)\le 1+A(y)$. Summing over $n$ and allowing a trailing ordinary segment ending in $S'$ gives
-\[
- \sum_{n=0}^{2l} T^n(y,S')\le (1+A(y))(1+C_0/d).
-\]
-For the endpoint $e$, a positive length trailing segment costs $C_0/d$, and a zero length one uses the last-string saving. Hence
-\[
- \sum_{n=0}^{2l} T^n(y,e)\le
- \ind_{\{y=e\}}+A(y)/(4h)+(1+A(y))C_0/d
- \le C(\ind_{\{y\in S\}}+1/d).
-\]
-Now $1+A(y)\le C v_S(y)$, $h/l\le C$, $d/l\le C$ and $h/d\le1$. Applying these estimates to the three terms $1$, $h\ind_{S'}$ and $(2d/m)(1+h)\ind_{\{e\}}$ that bound the integrand proves \eqref{eq:block}.
+Between consecutive maximal distinguished runs lies an ordinary~$P$-segment of length in~$[1,2\ell]$ ending in~$S$, whose summed weight is at most~$C_0/d$ by~\eqref{eq:short}. Dropping the total length cap while keeping each ordinary segment length at most~$2\ell$ bounds the total weight of all walks of length at most~$2\ell$ ending in a distinguished step by
+\begin{equation*}
+ A(y)\coloneqq 4h\left(\ind_{\{y\in S\}}+\frac{C_0}{d}\right)\sum_{r=0}^\infty\left(\frac{4h C_0}{d}\right)^r\,,
+\end{equation*}
+where~$4h C_0/d\leq\nf{1}{2}$ by~\eqref{eq:large_delta}. Requiring the final distinguished step to end at~$e$ replaces the leading~$4h$ by~$1$. Grouping by the last distinguished step yields~$T^n\mathbf{1}(y)\leq 1+A(y)$, and allowing a trailing ordinary segment ending in~$S'$ gives~$\sum_{n=0}^{2\ell}T^n(y,S')\leq(1+A(y))(1+C_0/d)$. For~$e$, a zero-length trailing segment uses the~$A(y)/(4h)$ saving while a positive-length trailing segment costs~$C_0/d$, giving
+\begin{equation*}
+ \sum_{n=0}^{2\ell}T^n(y,e)\leq\ind_{\{y=e\}}+\frac{A(y)}{4h}+(1+A(y))\frac{C_0}{d}\leq C\left(\ind_{\{y\in S\}}+\frac{1}{d}\right)\,.
+\end{equation*}
+Because~$1+A(y)\leq C v_S(y)$ while~$h/\ell\leq C$ and~$d/\ell\leq C$ and~$h/d\leq 1$, applying these bounds to the three terms~$1$ and~$h\ind_{S'}$ and~$(2d/m)(1+h)\ind_{\{e\}}$ proves~\eqref{eq:segment}.
 \end{proof}
 
-\subsection{Putting the blocks together}
-Let $N_M$ count the levels $0,\ldots,M-1$ at which the projected paths agree. For each agreeing level use $S$ from its block of $X$, and for each other level use the empty set. Also assign the empty set at $M$. Starting with terminal weight one, integrate the internal paths of $Y$ backwards. When the projections agree, the last step weight is at most $1+(2d/m)\ind_{\{e\}}$ evaluated at the internal endpoint of $Y$. The conditioning on the internal path costs at most two by positivity. Lemma~\ref{lem:block} thus sends the next weight $v_{S'}$ to at most $2C_1 v_S$. When the projections disagree there is no common departure site, and if $S'$ is empty there is no cost. Otherwise the second estimate in \eqref{eq:short} bounds the conditional expectation of $v_{S'}$ by $1+2hC_0d^{-4}\le2$. Such a cost occurs at most $N_M$ times. The conditional expectation of the product in \eqref{eq:weights} is therefore bounded by
-\[
- (1+h) C_2^{N_M}
-\]
-for an absolute $C_2\ge1$.
+\subsection{Combining segments and concluding the upper threshold bound}\label{ss:combine}
 
-For completeness, two independent oriented projections starting at zero have positive-time return probability to equality at most $C/k$. In fact, by character orthogonality their expected number of positive-time agreements is
-\[
- \sum_{n\ge1}\E Q^n=\E\frac Q{1-Q},\qquad
- Q=\left|k^{-1}\sum_{j=1}^k e^{it_j}\right|^2,
-\]
-with $t_j$ independent uniform angles. Here $\E Q^2\le 2/k^2$ by matching indices. Choose $k$ a multiple of six. Jensen's inequality bounds $\E(1-Q)^{-2}$ by the corresponding expectation for six angles, by first grouping the average into groups of six. That expectation is finite since
-$1-Q=6^{-2}\sum_{i<j}|e^{it_i}-e^{it_j}|^2$
-in this case, which bounds below a constant times the sum of squares of five angle differences from the first angle taken modulo $2\pi$ in $[-\pi,\pi]$. Cauchy--Schwarz gives the stated bound. The strong Markov property now bounds $\E C_2^{N_M}$ uniformly in $M$ by a geometric series upon choosing $k$ sufficiently large. Fix this $k$, then fix $K$ as in \eqref{eq:large-delta}.
+Let~$N_M$ count the segment indices~$0,\ldots,M-1$ at which the~$\Z^k$-projections of~$X$ and~$Y$ agree. Assign~$S$ from the corresponding segment of~$X$ at each agreeing index, and assign~$\varnothing$ at every disagreeing index and at~$M$. Integrating the internal~$\Z^b$-segments of~$Y$ backwards from terminal weight~$1$: at an agreeing index, the final~$\Z^k$-step weight is at most~$1+(2d/m)\ind_{\{e\}}$ evaluated at the internal endpoint of~$Y$ and conditioning the internal walk costs at most a factor~$2$ by Lemma~\ref{l:short}, so Lemma~\ref{l:segment} maps~$v_{S'}$ to at most~$2C_1 v_S$; at a disagreeing index, there is no shared departure site, and if~$S'\neq\varnothing$ the second bound of~\eqref{eq:short} bounds the conditional expectation of~$v_{S'}$ by~$1+2h C_0 d^{-4}\leq 2$ (occurring at most~$N_M$ times). Hence the conditional expectation of the product in~\eqref{eq:weights} is at most~$(1+h)C_2^{N_M}$ for an absolute constant~$C_2\geq 1$.
 
-Average $W$ over the path distribution, keeping the random directed graph fixed. This nonnegative random variable has mean one and second moment at most $C_\lambda/\delta$, by \eqref{eq:weights} and the preceding bound with $X,Y$ independent paths. Cauchy--Schwarz gives probability at least $c_\lambda\delta$ of a directed path of $M$ blocks. Such a path reaches $\ell^1$ distance at least $M$. Letting $M$ tend to infinity gives
+For two independent oriented random walks in~$\Z^k$ started at~$0$, the expected number of positive-time coincidences equals~$\sum_{n=1}^\infty\E[Q^n]=\E[Q/(1-Q)]$, where~$Q\coloneqq|k^{-1}\sum_{j=1}^k e^{\mathrm{i}t_j}|^2$ for i.i.d.\ uniform angles~$t_j\in[-\pi,\pi]$. Index matching gives~$\E[Q^2]\leq 2/k^2$. Grouping into~$k/6$ blocks of~$6$ angles and applying Jensen's inequality bounds~$\E[(1-Q)^{-2}]$ by the six-angle expectation, which is finite because~$1-Q=6^{-2}\sum_{1\leq i<j\leq 6}|e^{\mathrm{i}t_i}-e^{\mathrm{i}t_j}|^2$ dominates a constant times the sum of squares of~$5$ angle differences modulo~$2\pi$. Cauchy--Schwarz therefore bounds the positive-time return probability by~$C/k$. Choosing the multiple of~$6$ integer~$k$ large enough that~$C_2(C/k)\leq\nf{1}{2}$, the strong Markov property bounds~$\E[C_2^{N_M}]$ uniformly in~$M$. Fixing this~$k$ and~$K$ in~\eqref{eq:large_delta}, the path-averaged weight~$\overline{W}_M$ has~$\E_\rho[\overline{W}_M]=1$ and~$\E_\rho[\overline{W}_M^2]\leq C_\lambda/\delta$ by~\eqref{eq:weights}; Cauchy--Schwarz gives probability at least~$c_\lambda\delta$ of a directed path of~$M$ segments (reaching~$\ell^1$ distance at least~$M$). Letting~$M\to\infty$ proves
 \begin{equation}\label{eq:super}
- \theta(s+\delta)\ge c_\lambda\delta \qquad (K/d\le\delta\le u).
+ \theta(s+\delta)\geq c_\lambda\delta\qquad(K/d\leq\delta\leq u)\,,
 \end{equation}
-This proves the upper bound on the threshold and the survival lower bound.
+establishing the upper bound in~\eqref{eq:threshold} and the lower bound in~\eqref{eq:survival}.
 
+\section{Changing density at a stopping time}\label{s:entropy}
 
-\section{Changing density at a stopping time}
-Reveal the initial Bernoulli variables on first visits, stopping when $n$ distinct sites have been visited or at extinction. Let $p_r(n)=\P_r(R\ge n)$. The relative entropy of the stopped law at density $r$ with respect to that at $t\in(0,1)$ is
+Reveal the initial~$\mathrm{Bernoulli}$ sleeper variables sequentially upon first visits, stopping upon reaching~$n$ distinct sites or at extinction. Set~$p_r(n)\coloneqq\P_r(R\geq n)$. Because only newly revealed initial bits enter the likelihood ratio and each reveal decision precedes observation (with no bit at~$0$), Wald's identity for relative entropy yields, for~$r,t\in(0,1)$,
 \begin{equation}\label{eq:entropy}
- \KL(\mathrm{Bern}(r)\Vert\mathrm{Bern}(t))\,\E_r[(R\wedge n)-1]
- \le \frac{(r-t)^2}{t(1-t)}\E_r[R\wedge n].
+ \KL\bigl(\mathrm{Bern}(r)\,\Vert\,\mathrm{Bern}(t)\bigr)\,\E_r\bigl[(R\wedge n)-1\bigr]\leq\frac{(r-t)^2}{t(1-t)}\E_r[R\wedge n]\,.
 \end{equation}
-Indeed only newly revealed initial bits contribute to the likelihood ratio, and each decision to reveal the next bit precedes its observation. The seed requires no bit. The right side bounds the binary relative entropy for $p=p_r(n)$ and $q=p_t(n)$ by data processing. Two useful lower bounds on this binary entropy are
-\[
- (1-e^{-1})q-p,\qquad p\log(p/q)-p .
-\]
-The first uses the entropy variational inequality with test function minus the event indicator. The second follows from $(1-p)\log(1-p)\ge-p$.
+By data processing, the right side upper-bounds the binary relative entropy~$\KL(\mathrm{Bern}(p)\,\Vert\,\mathrm{Bern}(q))$ for~$p\coloneqq p_r(n)$ and~$q\coloneqq p_t(n)$, which in turn dominates both~$(1-e^{-1})q-p$ (by the variational formula with test function minus the event indicator) and~$p\log(p/q)-p$ (since~$(1-p)\log(1-p)\geq -p$).
 
-For $t\ge s$ set $\alpha=t-s+n^{-1/2}$. When $\alpha$ is sufficiently small in terms of $s,u$, take $r=s-\alpha$. By \eqref{eq:first}, $\E_r R\le 1/\alpha$ and $p_r(n)\le 1/(n\alpha)\le\alpha$. Thus \eqref{eq:entropy} and the first lower bound imply
+For~$t\geq s$, set~$\alpha\coloneqq t-s+n^{-\nf{1}{2}}$. When~$\alpha$ is sufficiently small in terms of~$s$ and~$u$, set~$r\coloneqq s-\alpha$; then~\eqref{eq:first} gives~$\E_r[R]\leq 1/\alpha$ and~$p_r(n)\leq 1/(n\alpha)\leq\alpha$, so~\eqref{eq:entropy} with the first lower bound yields
 \begin{equation}\label{eq:upper_range}
- p_t(n)\le C_\lambda(t-s+n^{-1/2})\qquad(s\le t\le1).
+ p_t(n)\leq C_\lambda\bigl(t-s+n^{-\nf{1}{2}}\bigr)\qquad(s\leq t\leq 1)\,,
 \end{equation}
-For large $\alpha$ the bound is trivial. Sending $n$ to infinity proves the remaining upper estimate for survival.
+which holds trivially for larger~$\alpha$. Letting~$n\to\infty$ proves the upper bound in~\eqref{eq:survival}.
 
-Fix $A>0$ and let $n\le A d^2$. Choose $B_0\ge\max\{1,K\sqrt A\}$ and take $r=s+B_0/\sqrt n$ and $t=s$, for $n$ large enough that $r\le1$. Then $p_r(n)\ge c_\lambda B_0/\sqrt n$ by \eqref{eq:super}. Summing \eqref{eq:upper_range} for sizes up to $n$ gives $\E_r[R\wedge n]\le C_{\lambda,A}\sqrt n$ with the specified choice of a fixed $B_0$. Consequently the entropy in \eqref{eq:entropy} is at most $C_{\lambda,A}/\sqrt n$. The second entropy lower bound yields $p_s(n)\ge c_{\lambda,A}/\sqrt n$. For bounded $n$ the same conclusion follows by requiring $n$ successive jumps in distinct coordinate directions along a path, each with a successful jump decision. Indeed one can require the next direction to use any previously unused axis, with probability at least $1/2$ for $d\ge 2n$. Monotonicity and \eqref{eq:upper_range} prove the assertion about $R$ in \eqref{eq:jump}.
+Now fix~$A>0$ and let~$1\leq n\leq A d^2$. Choose~$B_0\geq\max\{1,K\sqrt{A}\}$ and set~$r\coloneqq s+B_0/\sqrt{n}$ and~$t\coloneqq s$ (when~$n$ is large enough that~$r\leq 1$). By~\eqref{eq:super}, $p_r(n)\geq c_\lambda B_0/\sqrt{n}$, while summing~\eqref{eq:upper_range} over~$1\leq m\leq n$ gives~$\E_r[R\wedge n]\leq C_{\lambda,A}\sqrt{n}$. Thus the right side of~\eqref{eq:entropy} is at most~$C_{\lambda,A}/\sqrt{n}$, and the second lower bound~$p\log(p/q)-p$ forces~$p_s(n)\geq c_{\lambda,A}/\sqrt{n}$. For bounded~$n$, requiring~$n$ consecutive jumps using fresh coordinate axes (probability at least~$\nf{1}{2}$ per step for~$d\geq 2n$) and successful jump decisions gives a uniform lower bound. Combining monotonicity in~$\rho$ with~\eqref{eq:upper_range} proves the range estimate in~\eqref{eq:jump}.
 
-\section{Jump count}
-The lower bound follows from $J\ge R-1$ by replacing $n$ with $n+1$ and enlarging $A$. For the converse, fix a connected set $S$ containing $0$ with $r$ sites, $r\le A d^2$. Let $P_S$ be the simple random walk kernel killed off $S$ in dimension $d$. As before, the maximum time-six transition probability is $O(d^{-3})$, so
-$\|P_S^6 1\|_\infty\le C A/d$.
-For $a=d^{-1/8}$ and all sufficiently large $d$, define on $S$
-\[
- f=\sum_{j=0}^5 a^{-j}P_S^j1,\qquad
- 1\le f\le d,\qquad P_S f\le a f .
-\]
-The last inequality follows from $P_S^6 1\le a^6$.
+\section{Jump-count tail via confinement}\label{s:jumps}
 
-At each actual jump $x\to y$ multiply by $f(y)/f(x)$, using $f=0$ off $S$ and stopping with zero weight on an exit. If the process dies before making $n$ jumps give it zero weight as well. The conditional expected factor on any next jump is at most $a$ because its direction is fresh. Thus the expected weight after $n$ jumps is at most $a^n$. If the first $n$ jumps exist and stay in $S$, the factors telescope over particles, including initial sleepers, and the weight is at least $d^{-r}$. There are at most $(2d)^{2(r-1)}$ connected sets of size $r$ through $0$, by the traversal of a spanning tree. Consequently
-\[
- \P_\rho(J\ge n,\ R\le n/64)
- \le \sum_{1\le r\le n/64}(2d)^{2(r-1)}d^r d^{-n/8}
- \le C d^{-n/16}\qquad(n\le A d^2).
-\]
-Together with \eqref{eq:upper_range} this finishes the proof of Theorem~\ref{thm:bounds}.
+\begin{proof}[Proof of Theorem~\ref{t:bounds}]
+The lower bound for~$J$ in~\eqref{eq:jump} follows immediately from~$J\geq R-1$ by replacing~$n$ with~$n+1$ and enlarging~$A$. For the upper bound, fix a connected set~$S\subset\Z^d$ containing~$0$ with~$r\leq A d^2$ sites, and let~$P_S$ denote the simple symmetric random walk kernel killed outside~$S$. Because the time-$6$ transition probability satisfies~$\sup_{x,y}P^6(x,y)=O(d^{-3})$, we have~$\|P_S^6\mathbf{1}\|_\infty\leq C A/d$. Setting~$a\coloneqq d^{-\nf{1}{8}}$ and defining~$f\coloneqq\sum_{j=0}^5 a^{-j}P_S^j\mathbf{1}$ on~$S$ (and~$0$ off~$S$), for all sufficiently large~$d$ we have~$P_S^6\mathbf{1}\leq a^6$ and hence
+\begin{equation*}
+ 1\leq f\leq d\qquad\text{on } S\,,\qquad P_S f\leq a f\,.
+\end{equation*}
 
-\paragraph{Scope.}
-The first-visit construction discards later visits and \eqref{eq:first} stops at $s$. The estimates do not determine the asymptotic behavior as $\rho\downarrow\rho_*$ or $n\to\infty$ at a fixed $d$. In particular they allow a survival probability of order $1/d$ at the threshold itself.
-
-\paragraph{Project sources.}
-The scope is the ARW part of the UK--US \emph{case for support}, WP3 Problem \texttt{p:ucd}, 11 December 2026. The weak stabilization and disabled-sleep arguments build on the archived ARW-Trees \texttt{main.tex}, 13 November 2026, Sections 2, 9 and 10. We supplied the arguments used here, including the conditional neighborhood estimate to handle the absence of tree separation.
+Multiply a running weight (initially~$1$) by~$f(y)/f(x)$ at each actual jump~$x\to y$, resetting the weight to~$0$ if a jump exits~$S$ or if the walk terminates before~$n$ jumps. Because each jump direction is fresh, the conditional expectation of the multiplicative factor at each step is at most~$a$, so the expected weight after~$n$ jumps is at most~$a^n$. Whenever the first~$n$ jumps occur and remain inside~$S$, the factors telescope over all participating particles (at most~$r$ particles, including initial sleepers), leaving weight at least~$d^{-r}$. Spanning-tree traversal bounds the number of connected subsets of~$\Z^d$ of size~$r$ containing~$0$ by~$(2d)^{2(r-1)}$, so for~$1\leq n\leq A d^2$,
+\begin{equation*}
+ \P_\rho\left(J\geq n\text{ and }R\leq\frac{n}{64}\right)\leq\sum_{1\leq r\leq n/64}(2d)^{2(r-1)}d^r d^{-\nf{n}{8}}\leq C d^{-\nf{n}{16}}\,.
+\end{equation*}
+Combining this with~\eqref{eq:upper_range} on~$\{R>n/64\}$ proves the upper bound for~$J$ in~\eqref{eq:jump} and completes the proof of Theorem~\ref{t:bounds}.
+\end{proof}
 
 \begin{thebibliography}{9}
-\bibitem{JKM} M. Junge, H. Kaufman and J. Meisel,
+
+\bibitem[Junge, Kaufman, and Meisel(2026)]{JKM}
+M.~Junge, H.~Kaufman, and J.~Meisel,
 \emph{Mean-field limit for activated random walk on the integer lattice},
+Electron. Commun. Probab. \textbf{31} (2026), Paper No.~40, 1--10,
 \href{https://arxiv.org/abs/2509.10616}{arXiv:2509.10616}.
+
+\bibitem[Levine and Silvestri(2024)]{LS}
+L.~Levine and V.~Silvestri,
+\emph{Universality conjectures for activated random walk},
+Probab. Surv. \textbf{21} (2024), 1--27,
+\href{https://arxiv.org/abs/2306.01698}{arXiv:2306.01698}.
+
+\bibitem[Rolla(2020)]{Rolla}
+L.~T.~Rolla,
+\emph{Activated random walks on~$\Z^d$},
+Probab. Surv. \textbf{17} (2020), 478--544,
+\href{https://arxiv.org/abs/1906.05037}{arXiv:1906.05037}.
+
+\bibitem[Rolla and Sidoravicius(2012)]{RS}
+L.~T.~Rolla and V.~Sidoravicius,
+\emph{Absorbing-state phase transition for driven-dissipative stochastic dynamics on~$\Z$},
+Invent. Math. \textbf{188} (2012), no.~1, 127--150,
+\href{https://arxiv.org/abs/0908.1152}{arXiv:0908.1152}.
+
+\bibitem[Stauffer and Taggi(2018)]{ST18}
+A.~Stauffer and L.~Taggi,
+\emph{Critical density of activated random walks on transitive graphs},
+Ann. Probab. \textbf{46} (2018), 2190--2220.
+
 \end{thebibliography}
+
 \end{document}

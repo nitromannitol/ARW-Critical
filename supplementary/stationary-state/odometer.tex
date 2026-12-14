@@ -1,472 +1,165 @@
-\documentclass[11pt]{amsart}
+\documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
-\usepackage[square]{natbib}
-\usepackage[dvipsnames]{xcolor}
-\usepackage[citecolor=PineGreen,colorlinks=true,linkcolor=RoyalBlue,urlcolor=BrickRed]{hyperref}
-\usepackage{nicefrac}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning}
-
-\newcommand{\nf}{\nicefrac}
-
-\newtheorem{theorem}{Theorem}[section]
-\newtheorem{proposition}[theorem]{Proposition}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\numberwithin{equation}{section}
-
-\newcommand{\Z}{\mathbb{Z}}
-\newcommand{\N}{\mathbb{N}}
-\newcommand{\R}{\mathbb{R}}
-\newcommand{\E}{\mathbb{E}}
-\renewcommand{\P}{\mathbb{P}}
-\newcommand{\ind}{\mathbf{1}}
-\newcommand{\id}{\mathrm{Id}}
-\newcommand{\G}{\mathcal{G}}
-\newcommand{\T}{\mathcal{T}}
-\newcommand{\cl}{\mathcal{C}}
-\newcommand{\K}{\mathcal{K}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\G}{\mathcal G}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Emax}{\mathcal E}
+\newcommand{\Lout}{\mathsf L}
+\newcommand{\Rout}{\mathsf R}
+\newcommand{\rev}{\mathrm{rev}}
+\newcommand{\diam}{\mathrm{diam}}
+\newcommand{\bx}{\mathbf b}
+\newcommand{\ee}{\mathrm e}
 \newcommand{\eps}{\varepsilon}
+\newcommand{\Om}{\Omega}
+\newcommand{\norm}[1]{\left\Vert #1\right\Vert}
+\newcommand{\abs}[1]{\left| #1\right|}
+\newcommand{\inftybox}[1]{\left| #1\right|_\infty}
+\newcommand{\Qm}{Q}
+\newcommand{\Dmax}{\mathcal D}
+\newcommand{\err}{\mathcal E}
+\newcommand{\ov}{\overline}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Cset}{\mathcal C}
+\newcommand{\HH}{\mathcal H}
+
 \newcommand{\Var}{\operatorname{Var}}
 \newcommand{\Cov}{\operatorname{Cov}}
-\newcommand{\mass}{\mathbf{1}^{\mathsf{T}}}
-
-\title[Stationary additions and odometer variances]{Stationary additions, walk paths, and odometer variances}
+\newcommand{\cl}{\mathcal C}
+\newcommand{\pr}{\mathsf P}
+\title{Stationary additions, walk paths and odometer variances}
+\author{Companion note to \texttt{lower.tex}}
 \date{}
-
 \begin{document}
-
-\begin{abstract}
-We study additive jump statistics of the driven-dissipative wired Markov chain of activated random walk on an arbitrary finite transient network with positive finite sleep rates. Using edge-weighted addition operators, a cone defined by site-exclusion projections, and a stationary two-sided stack representation, we derive an exact formula for the variance increment of every nonnegative additive edge observable when one more active particle is stabilized. As a consequence, the marginal variance increment is nonincreasing in every coordinate of the input vector and exceeds the single-walk variance by a nonnegative amount bounded explicitly by a weighted Green function sum. Specializing to departures from a single site yields an explicit upper bound on odometer variances.
-\end{abstract}
-
 \maketitle
+We work on the finite killed networks of Section 2 of \texttt{lower.tex}. This note gives a concavity property for variances of additive observables of the jumps. It also gives bounds for odometer increments, which may be useful in dimensions two and three.
 
-\section{Introduction}\label{sec:intro}
-
-Let $V$ be a nonempty finite vertex set equipped with a nonnegative substochastic transition matrix $P = (P_{ij})_{i,j \in V}$ having zero diagonal and spectral radius strictly less than~$1$. Attach an absorbing sink~$\partial$ with exit probability $P_{i\partial} = 1 - \sum_{j \in V} P_{ij}$ from each $i \in V$, allowing distinct directed edges from~$i$ to~$\partial$ to carry labels. Each site $i \in V$ has a positive finite sleep rate $\lambda_i \in (0, \infty)$. In \textbf{activated random walk} on $(V, P)$, an active particle at~$i$ jumps at rate~$1$ according to the transition probabilities from~$i$ and attempts to sleep at rate~$\lambda_i$; a sleep attempt succeeds only when the particle is alone at~$i$, every arrival wakes a sleeper, and every jump to~$\partial$ removes the particle. Let
-\begin{equation*}
- s_i = \frac{\lambda_i}{1 + \lambda_i} \in (0, 1)\,, \qquad
- u_i = 1 - s_i = \frac{1}{1 + \lambda_i}\,, \qquad
- a_i = \frac{u_i}{s_i} = \frac{1}{\lambda_i}\,.
-\end{equation*}
-Identify stable configurations with subsets of~$V$ (coding a sleeper at~$i$ by~$1$ and a vacancy by~$0$). For $h \in \Z_{\geq 0}^V$, let $\mathcal{L}_V(h)$ denote the terminal law after stabilizing~$h$ initially active particles from the empty state, and write $\pi_V = \mathcal{L}_V(\ind_V)$ for the stationary distribution of the \textbf{wired Markov chain} on~$V$, proved by \citet*[Theorem~1]{LL24} (see also \citet*[Section~4]{LS}). Let $G = (I - P)^{-1}$ denote the Green matrix of the killed random walk on~$V$.
-
-Assign to every directed edge~$e$ of the network (both internal and labeled sink edges) a deterministic nonnegative reward $w(e) \geq 0$. Starting from a configuration drawn from~$\pi_V$ and stabilizing $h \in \Z_{\geq 0}^V$ additional active particles, let~$J_h$ be the sum of $w(e)$ over all jumps executed during stabilization. For an ordinary killed random walk started at $x \in V$ with transition matrix~$P$, let~$B_x$ be the sum of $w(e)$ along its trajectory $e_1, \ldots, e_m$ until absorption at~$\partial$, and let $p_x = \E_x[B_x]$. By stationarity of~$\pi_V$ (verified in Section~\ref{sec:rev}), we have $\E[J_h] = h \cdot p = \sum_{j \in V} h_j p_j$. Write $\delta_x \in \Z_{\geq 0}^V$ for the unit coordinate vector at~$x$.
-
-Our main theorem expresses the exact variance increment $\Var J_{h + \delta_x} - \Var J_h$ in terms of the killed walk $e_1, \ldots, e_m$ from~$x$ and the backward-stack reward $Y_{\gamma, h}$ (defined in Lemma~\ref{le:path}) driven by a finite vertex list~$\gamma$ of reversed projection steps followed by backward addition of~$h$, with excess mean $b_\gamma(h) = \E[Y_{\gamma, h}] - h \cdot p$. For each $1 \leq \ell \leq m$, let $\gamma_\ell = (i_1, \ldots, i_\ell)$ be the list of starting vertices of $e_1, \ldots, e_\ell$, and let $D(\gamma)$ denote the set of distinct vertices appearing in~$\gamma$.
-
-\begin{theorem}\label{th:main}
-For every finite transient network $(V, P, (\lambda_i)_{i \in V})$ as above, every nonnegative edge reward~$w$, every $h \in \Z_{\geq 0}^V$, and every $x \in V$,
-\begin{equation}\label{eq:increment}
- \Var J_{h + \delta_x} - \Var J_h
- = \Var B_x + 2\,\E_x\!\left[\sum_{\ell=1}^m w(e_\ell)\, b_{\gamma_\ell}(h)\right]\,,
-\end{equation}
-where for every finite vertex list~$\gamma$ and every $g \in \Z_{\geq 0}^V$,
-\begin{equation}\label{eq:decr}
- 0 \leq b_\gamma(h + g) \leq b_\gamma(h) \leq b_\gamma(0) \leq 2\sum_{j \in D(\gamma)} p_j\,.
-\end{equation}
-Consequently, $\Var J_{h + \delta_x} - \Var J_h$ is nonincreasing in every coordinate of~$h$, and
-\begin{equation}\label{eq:bound}
- 0 \leq \Var J_{h + \delta_x} - \Var J_h - \Var B_x
- \leq 4 \sum_{j \in V} G_{xj} p_j^2\,.
-\end{equation}
-\end{theorem}
-
-Specializing to the indicator reward of all jumps departing a fixed site $y \in V$ yields an explicit upper bound for single-site odometer variances.
-
-\begin{corollary}\label{cor:odom}
-If $J_h$ counts the total number of departures from a fixed site $y \in V$ during stationary stabilization of $h \in \Z_{\geq 0}^V$, then
-\begin{equation}\label{eq:odom}
- \Var J_h \leq (2 G_{yy} - 1)(G^{\mathsf{T}} h)_y
- + 4 \sum_{j \in V} (G^{\mathsf{T}} h)_j G_{jy}^2\,.
-\end{equation}
-\end{corollary}
-
-For total exits ($w(e) = 1$ on sink edges and~$0$ on internal edges), $B_x \equiv 1$ and $J_h = |h| + N_{\mathrm{before}} - N_{\mathrm{after}}$, where $|h| = \sum_{j \in V} h_j$ and $N_{\mathrm{before}}, N_{\mathrm{after}}$ are the initial and final particle counts. Whenever $h \geq \ind_V$, exact sampling implies that the initial and final configurations are independent, so $\Var J_h = 2\Var_{\pi_V}(N_V)$ and every further increment vanishes; formula~\eqref{eq:increment} tracks how this total variance accumulates along a drive. Note that the upper bounds~\eqref{eq:bound}--\eqref{eq:odom} alone do not yield a subvolume particle-count variance bound on boxes in $\Z^2$ or~$\Z^3$.
-
-\subsection{Strategy of the proof and notation}
-
-In Section~\ref{sec:algebra}, we develop the edge-weighted addition algebra, define the cone~$\K_t$ using site-exclusion projections inspired by \citet*[Lemma~7 and Section~3]{Forien}, and expand $\E[e^{-t J_h}] - \E[e^{-t J_{h + \delta_x}}]$ along a killed random walk (Lemma~\ref{le:iter}). In Section~\ref{sec:rev}, we construct the stationary two-sided stack environment, realize the reversed projection kernel on the past (Lemma~\ref{le:undo}), and prove a pathwise edge comparison with backward addition of $h + 2\ind_{D(\gamma)}$ (Lemma~\ref{le:path}). Section~\ref{sec:closure} introduces a closure operator on backward jump counts and proves its update rules and interchange monotonicity (Lemmas~\ref{le:rules} and~\ref{le:interchange}). Section~\ref{sec:marginal} differentiates the Laplace identity at $t = 0^+$ to prove Theorem~\ref{th:main} and Corollary~\ref{cor:odom}.
-
-Throughout, inequalities between vectors or measures are coordinatewise, $\langle f, \mu \rangle = \sum_\eta f(\eta)\mu(\eta)$, $\mass\mu = \sum_\eta \mu(\eta)$, $\|\mu\|_1 = \sum_\eta |\mu(\eta)|$, and $\vee, \wedge$ denote coordinatewise maximum and minimum.
-
-
-\section{Edge-weighted addition algebra and walk-path iteration}\label{sec:algebra}
-
-\subsection{Abelian property and exact sampling}
-In the sitewise instruction representation, each site $i \in V$ carries an independent sequence of i.i.d.\ instructions, each of which is a sleep attempt with probability $s_i$ and a jump along a directed edge $e$ out of $i$ with probability $u_i P_e$ (where $P_e = P_{ij}$ for an internal edge $e = (i, j)$ and $\sum_{e : i \to \partial} P_e = P_{i\partial}$). Given an initial stable bit $b \in \{0, 1\}$ at $i$ and a positive total of $l \geq 1$ active arrivals at $i$, the cumulative number of jumps from $i$ to reach local stability is $l + b - \beta_{l + b - 1}$, where $\beta_k \in \{0, 1\}$ indicates whether at least one sleep attempt occurs in the instruction stack between the $k$th and $(k + 1)$st jumps; we assign count $0$ at $l = 0$. This local output function is nondecreasing in $l$.
-
-Consequently, no legal partial toppling sequence can be the first to exceed every site's jump count in a complete stabilization, by comparing available inputs at the first site where an excess would occur. This establishes the abelian property: the final stable configuration and the exact count of jumps traversing every directed edge (internal and sink) are independent of the order of legal topplings, and active inputs may be held for later delivery. For every bounded initial number of particles, there is a strictly positive probability within a bounded batch of instructions that every particle makes only jumps reducing its graph distance to $\partial$ (which is finite at every site since the spectral radius of $P$ is strictly less than $1$). Hence stabilization terminates almost surely, and the total number of jumps has finite exponential moments of sufficiently small order—in particular, finite moments of all orders. Successive additions may therefore be performed using fresh unused instructions. The same properties hold on every reduced network where a subset $D \subseteq V$ of vertices is turned into extra sinks.
-
-These observations also verify exact sampling of the stationary law~\citep[Theorem~1]{LL24}; see also~\citet[Section~4]{LS}. Starting from every stable configuration $\eta \in \{0, 1\}^V$ and adding one active particle at every site, hold one active particle at each vertex and route all remaining excess particles by compulsory jumps to $\partial$; this terminates almost surely by transience and exposes no instructions beyond those compulsory jumps, leaving fresh instructions that stabilize one active particle per site. Thus the product of single-site additions maps every probability distribution on $\{0, 1\}^V$ to $\pi_V = \mathcal{L}_V(\ind_V)$, which by commutation is invariant under every individual addition.
-
-\subsection{Edge-weighted operators and site-exclusion projections}
-Fix $t \geq 0$ and associate to every directed edge $e$ the weight $e^{-t w(e)} \in (0, 1]$. Write $\mathcal{M}(V) = \R^{\{0,1\}^V}$ for the space of signed column measures on $\{0,1\}^V$, with standard basis $\delta_T$ ($T \subseteq V$). For each $i \in V$, let $\mathsf{A}_i(t)$ be the linear operator on $\mathcal{M}(V)$ obtained by adding one active particle at $i$ and stabilizing, multiplying each outcome by $\exp(-t \sum_e N_e w(e))$ where $N_e$ is the number of jumps along edge $e$ during that stabilization. (Because every edge weight lies in $(0, 1]$ and stabilization terminates almost surely, the matrix entries of $\mathsf{A}_i(t)$ are convergent nonnegative sums bounded above by the corresponding unweighted transition probabilities at $t = 0$.) For $D \subseteq V$, define $\mathsf{A}_j^D(t)$ on $\mathcal{M}(V \setminus D)$ for $j \in V \setminus D$ by giving weight $0$ to every outcome in which a jump enters $D$, keeping the weights $e^{-t w(e)}$ on all other jumps; set $\mathsf{A}_j^D(t) = 0$ for $j \in D$. Let
-\begin{equation*}
-\mathsf{B}_i^D(t)
- = \sum_{j \in V} P_{ij} e^{-t w(i, j)} \mathsf{A}_j^D(t)
- + \left(\sum_{e : i \to \partial} P_e e^{-t w(e)}\right) \id,
- \qquad
- \mathsf{R}_i^D(t) = s_i^{-1} \mathsf{A}_i^D(t) - a_i \mathsf{B}_i^D(t)
- \qquad (i \in V)\,,
-\end{equation*}
-omitting the superscript when $D = \varnothing$. Note that $\mathsf{B}_i^D(t)$ is well defined also for $i \in D$.
-
-\begin{lemma}\label{le:alg}
-For every $t \geq 0$ and $D \subseteq V$, the operators $(\mathsf{A}_j^D(t))_{j \in V}$ commute and satisfy
-\begin{equation}\label{eq:alg}
- \mathsf{A}_i^D(t)\big(\mathsf{A}_i^D(t) - \mathsf{B}_i^D(t)\big) = 0 \quad (i \in V),
- \qquad
- \prod_{i \in T} \mathsf{R}_i^D(t)\, \delta_\varnothing = \delta_T \quad (T \subseteq V \setminus D)\,.
-\end{equation}
-Moreover, the $2^{|V \setminus D|}$ squarefree monomials $\prod_{i \in T} \mathsf{A}_i^D(t)$ ($T \subseteq V \setminus D$) form a linear basis of the commutative algebra generated by $(\mathsf{A}_j^D(t))_{j \in V}$ modulo the first relations in~\eqref{eq:alg}, and evaluation on $\delta_\varnothing$ is a linear isomorphism onto $\mathcal{M}(V \setminus D)$.
-\end{lemma}
-
-\begin{proof}
-Commutation, including all edge weights, follows from the abelian property for total edge counts. Adding two active particles at $i$ forces one compulsory jump out of $i$ carrying its one-step weight $e^{-t w(e)}$, yielding $\mathsf{A}_i^D(t)^2 = \mathsf{A}_i^D(t)\mathsf{B}_i^D(t)$. On every stable state empty at $i \notin D$, the first instruction at $i$ is a sleep attempt with probability $s_i$ (inserting a sleeper at $i$ with zero jumps) and otherwise a weighted jump implementing $\mathsf{B}_i^D(t)$; solving for sleeper insertion gives $\mathsf{R}_i^D(t)$ and hence the second identity of~\eqref{eq:alg}.
-
-Consider the abstract commutative $\R$-algebra $\mathcal{A}(t)$ with generators $\mathsf{A}_i$ ($i \in V \setminus D$) subject to $\mathsf{A}_i^2 = \mathsf{A}_i \mathsf{B}_i^D(t)$. Fix every degree bound $m \geq 1$. Each non-squarefree monomial of degree at most $m$ contains some $\mathsf{A}_i^2$ and can be rewritten using $\mathsf{A}_i^2 = \mathsf{A}_i \mathsf{B}_i^D(t)$ as a weighted combination of monomials of the same degree (moving one excess particle out of $i$) and lower degree (if it jumps to $\partial$). Grouping the non-squarefree monomials of degree at most $m$ into a vector $v$ and the squarefree ones into $u$ gives a finite linear system $(I - K(t)) v = L(t) u$, where $K(t)$ is entrywise nonnegative and satisfies $0 \leq K(t) \leq K(0)$. At $t = 0$, $K(0)$ is the transition matrix of a finite Markov step that moves an excess particle according to $P$ and absorbs whenever the configuration becomes squarefree or a particle exits to $\partial$; by the distance-to-sink transience argument, $K(0)^k \to 0$ as $k \to \infty$. Hence $K(t)^k \leq K(0)^k \to 0$, so $I - K(t)$ is invertible for every $t \geq 0$, and the $2^{|V \setminus D|}$ squarefree monomials span $\mathcal{A}(t)$. By the second identity in~\eqref{eq:alg}, evaluation at $\delta_\varnothing$ maps $\mathcal{A}(t)$ onto the $2^{|V \setminus D|}$-dimensional space $\mathcal{M}(V \setminus D)$, so it is an isomorphism.
-\end{proof}
-
-Adapting the backward-modification method of~\citet[Lemma~7 and Section~3]{Forien}, define for each $D \subseteq V$ and $t \geq 0$ a linear map $\mathfrak{q}_D(t) : \mathcal{M}(V) \to \mathcal{M}(V \setminus D)$ by substituting $\mathsf{A}_j^D(t)$ for $\mathsf{A}_j(t)$ in the unique squarefree polynomial representing $\mu \in \mathcal{M}(V)$ and evaluating on $\delta_\varnothing \in \mathcal{M}(V \setminus D)$. By Lemma~\ref{le:alg}, $\mathfrak{q}_D(t)$ is well defined, intertwines $\mathsf{A}_j(t)$ with $\mathsf{A}_j^D(t)$, and composes across disjoint subsets to the union in either order. Let $\mathfrak{e}_D : \mathcal{M}(V \setminus D) \to \mathcal{M}(V)$ embed measures with all sites in $D$ empty; then $\mathfrak{q}_D(t)\mathfrak{e}_D = \id$. For singletons write $\mathfrak{q}_i(t) = \mathfrak{q}_{\{i\}}(t)$ and $\mathfrak{Q}_i(t) = \mathfrak{e}_{\{i\}}\mathfrak{q}_i(t)$. Since $\mathsf{R}_i^{\{i\}}(t) = -a_i \mathsf{B}_i^{\{i\}}(t)$, decomposing $\mu$ into its unnormalized slices $\mu_i^0, \mu_i^1 \in \mathcal{M}(V \setminus \{i\})$ at bit $0$ and bit $1$ at $i$ gives
-\begin{equation}\label{eq:projection}
- \mathfrak{q}_i(t)\mu = \mu_i^0 - a_i \mathsf{B}_i^{\{i\}}(t)\mu_i^1\,,
-\end{equation}
-and the identical formula holds within each reduced graph $V \setminus D$. On every active-addition product $\mathsf{A}_h(t)\delta_\varnothing$ (where $\mathsf{A}_h(t) = \prod_{j \in V} \mathsf{A}_j(t)^{h_j}$), $\mathfrak{q}_i(t)$ yields the unnormalized edge-weighted terminal law restricted to outcomes in which $i$ receives no particles.
-
-\subsection{The weighted cone and walk-path expansion}
-Fix $t \geq 0$ and define the cone
-\begin{equation*}
-\K_t = \big\{\mu \in \mathcal{M}(V) : \mu \geq 0 \text{ and } \mathfrak{Q}_i(t)\mu \geq 0 \text{ for all } i \in V\big\}\,,
-\end{equation*}
-together with the operators $\mathcal{M}_i(t) = \id - s_i \mathfrak{Q}_i(t)$ ($i \in V$).
-
-\begin{lemma}\label{le:cone}
-For every $t \geq 0$:
-\begin{enumerate}
-\item $\pi_V \in \K_t$, and for every $i, j \in V$ and $\mu \in \K_t$,
- \begin{equation*}
-  \mathfrak{Q}_i(t)\mathfrak{Q}_j(t)\mu \leq \mathfrak{Q}_i(t)\mu, \qquad
-  \mathsf{A}_j(t)\K_t \subseteq \K_t, \qquad
-  \mathcal{M}_j(t)\K_t \subseteq \K_t\,,
- \end{equation*}
-with $\mass\mathcal{M}_j(t)\mu \leq \mass\mu$.
-\item For every $i \in V$,
- \begin{equation}\label{eq:AM}
-  \mathsf{A}_i(t) = s_i \mathsf{R}_i(t)\mathfrak{Q}_i(t) + \mathsf{B}_i(t)\mathcal{M}_i(t)\,.
- \end{equation}
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-At $t = 0$, the exact-sampling identity $\pi_V = \mathsf{A}_{\ind_V}(0)\delta_\varnothing$ implies that so every site receives a particle and $\mathfrak{q}_i(0)\pi_V = 0$, i.e., $(\pi_V)_i^0 = a_i \mathsf{B}_i^{\{i\}}(0)(\pi_V)_i^1$. Since every edge weight $e^{-t w(e)}$ lies in $(0, 1]$, we have $0 \leq \mathsf{B}_i^{\{i\}}(t) \leq \mathsf{B}_i^{\{i\}}(0)$ entrywise, so $\mathfrak{q}_i(t)\pi_V = (\pi_V)_i^0 - a_i \mathsf{B}_i^{\{i\}}(t)(\pi_V)_i^1 \geq 0$, proving $\pi_V \in \K_t$.
-
-For $\mu \in \K_t$ and $j \in V$, intertwining gives $\mathfrak{q}_i(t)\mathsf{A}_j(t)\mu = \mathsf{A}_j^{\{i\}}(t)\mathfrak{q}_i(t)\mu \geq 0$ because $\mathsf{A}_j^{\{i\}}(t)$ has nonnegative entries; hence $\mathsf{A}_j(t)\K_t \subseteq \K_t$.
-
-Next verify $\mathfrak{Q}_i(t)\mathfrak{Q}_j(t)\mu \leq \mathfrak{Q}_i(t)\mu$ for $\mu \in \K_t$. For $i = j$ this holds by idempotence $\mathfrak{Q}_i(t)^2 = \mathfrak{Q}_i(t)$. Suppose $i \ne j$ and set $\nu = \mathfrak{q}_j(t)\mu \geq 0$ on $V \setminus \{j\}$. Applying~\eqref{eq:projection} at $i$ to $\mathfrak{e}_{\{j\}}\nu$, the subtracted term $a_i \mathsf{B}_i^{\{i\}}(t)(\mathfrak{e}_{\{j\}}\nu)_i^1$ includes all weighted outcomes that also avoid $j$ (since $\nu_i^1 \geq 0$). Discarding outcomes visiting $j$ yields an upper bound equal to the projection at $i$ inside $V \setminus \{j\}$, embedded with $i, j$ empty:
-\begin{equation*}
-\mathfrak{Q}_i(t)\mathfrak{Q}_j(t)\mu \leq \mathfrak{e}_{\{i,j\}}\mathfrak{q}_{\{i,j\}}(t)\mu\,.
-\end{equation*}
-Conversely, computing $\mathfrak{q}_{\{i,j\}}(t)\mu$ by projecting off $i$ first and then $j$ in $V \setminus \{i\}$, and dropping the nonnegative subtracted term at $j$ (using $\mathfrak{q}_i(t)\mu \geq 0$), yields $\mathfrak{e}_{\{i,j\}}\mathfrak{q}_{\{i,j\}}(t)\mu \leq \mathfrak{Q}_i(t)\mu$. Since $0 \leq \mathfrak{Q}_j(t)\mu \leq \mu$ by~\eqref{eq:projection}, we get $\mathcal{M}_j(t)\mu \geq 0$, $\mass\mathcal{M}_j(t)\mu \leq \mass\mu$, and
-\begin{equation*}
-\mathfrak{Q}_i(t)\mathcal{M}_j(t)\mu
- = \mathfrak{Q}_i(t)\mu - s_j \mathfrak{Q}_i(t)\mathfrak{Q}_j(t)\mu
- \geq (1 - s_j)\mathfrak{Q}_i(t)\mu \geq 0\,.
-\end{equation*}
-Thus $\mathcal{M}_j(t)\K_t \subseteq \K_t$.
-
-For~\eqref{eq:AM}, the kernel of $\mathfrak{q}_i(t)$ is spanned by the squarefree monomials containing $\mathsf{A}_i(t)$ evaluated at $\delta_\varnothing$ (since they lie in $\ker\mathfrak{q}_i(t)$ while the remaining $2^{|V|-1}$ squarefree monomials map to a basis of $\mathcal{M}(V \setminus \{i\})$ by Lemma~\ref{le:alg}). Since $\ker\mathfrak{q}_i(t) = \operatorname{im}(\id - \mathfrak{Q}_i(t))$, the first relation in~\eqref{eq:alg} implies $(\mathsf{A}_i(t) - \mathsf{B}_i(t))(\id - \mathfrak{Q}_i(t)) = 0$. Expanding and using $s_i\mathsf{R}_i(t) = \mathsf{A}_i(t) - u_i\mathsf{B}_i(t)$ yields~\eqref{eq:AM}.
-\end{proof}
-
-For every finite vertex list $\gamma = (i_1, \ldots, i_l)$, set $\mathcal{M}_\gamma(t) = \mathcal{M}_{i_l}(t)\cdots\mathcal{M}_{i_1}(t)$. Write an ordinary killed random walk starting at $x \in V$ as its sequence of directed edges $e_1, \ldots, e_m$, where $e_a$ starts at $i_a \in V$, $e_1, \ldots, e_{m-1}$ are internal, and $e_m$ enters $\partial$; set $\gamma_l = (i_1, \ldots, i_l)$ and $B_{<l} = \sum_{a < l} w(e_a)$ (with $B_{<1} = 0$).
-
-\begin{lemma}\label{le:iter}
-For every $t \geq 0$, $h \in \Z_{\geq 0}^V$, and $x \in V$,
-\begin{equation}\label{eq:iter}
- \E[e^{-t J_h}] - \E[e^{-t J_{h + \delta_x}}]
- = \E_x\!\left[\sum_{l=1}^m e^{-t B_{<l}}\big(1 - e^{-t w(e_l)}\big)\,
-   \mass\big(\mathcal{M}_{\gamma_l}(t)\mathsf{A}_h(t)\pi_V\big)\right]\,.
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-Note that $\E[e^{-t J_h}] = \mass(\mathsf{A}_h(t)\pi_V)$. On every $\mu \in \K_t$, the operator $\mathsf{R}_i(t)$ simply places a sleeper at vacant site $i$ with zero jumps on $\mathfrak{Q}_i(t)\mu$, so $\mass(\mathsf{R}_i(t)\mathfrak{Q}_i(t)\mu) = \mass(\mathfrak{Q}_i(t)\mu)$. Taking total mass in~\eqref{eq:AM} gives
-\begin{align*}
- \mass\mu - \mass\mathsf{A}_i(t)\mu
- &= \mass\mathcal{M}_i(t)\mu - \mass\mathsf{B}_i(t)\mathcal{M}_i(t)\mu \\
- &= \sum_{e \text{ from } i} P_e\big(1 - e^{-t w(e)}\big)\mass\mathcal{M}_i(t)\mu \\
- &\quad + \sum_{j \in V} P_{ij} e^{-t w(i,j)}\big(\mass\mathcal{M}_i(t)\mu - \mass\mathsf{A}_j(t)\mathcal{M}_i(t)\mu\big)\,,
-\end{align*}
-where the first sum runs over all directed edges (both internal and sink) exiting $i$, using $\sum_{e \text{ from } i} P_e = 1$. Iterating this identity $L$ times starting from $\mu = \mathsf{A}_h(t)\pi_V \in \K_t$ at $i = x$ keeps every intermediate column in $\K_t$ with mass at most $\mass\mu \leq 1$ by Lemma~\ref{le:cone}(1). The remainder after $L$ steps is bounded in absolute value by $\P_x(m > L) \to 0$ as $L \to \infty$ by transience. Passing to the limit $L \to \infty$ gives~\eqref{eq:iter}.
-\end{proof}
-
-\section{Stationary two-sided stacks and reversing a projection step}\label{sec:rev}
-
-\subsection{Conditioned two-sided stacks and commuting addition lifts}
-Sample independent random variables at all sites $i \in V$:
-\begin{itemize}
-\item two-sided bits $b_i(k) \sim \mathrm{Bernoulli}(s_i)$ for $k \in \Z$,
-\item two-sided jump edges $e_i(k)$ ($k \in \Z$) distributed according to the edge transition law out of $i$ (retaining sink edge labels).
-\end{itemize}
-Write $\omega = ((b_i(k), e_i(k))_{k \in \Z})_{i \in V}$ for the full two-sided environment under this product measure $\P$. For $l \in \Z_{\geq 0}$, put
-\begin{equation*}
-d_i^-(l) = l + b_i(-l) - b_i(0)\,,
-\end{equation*}
-which is nondecreasing in $l$ with $d_i^-(0) = 0$. For $a \in \Z_{\geq 0}^V$, let $C^-(a) \in \Z_{\geq 0}^V$ be the vector of internal arrivals generated by sending $d_i^-(a_i)$ particles out of each $i \in V$ along the reverse edge list $e_i(0), e_i(-1), \ldots, e_i(1 - d_i^-(a_i))$ (ignoring jumps to $\partial$). Define the conditioning event
-\begin{equation}\label{eq:good}
- \G_V = \big\{\text{there is no nonzero } a \in \Z_{\geq 0}^V \text{ with } C^-(a) \geq a\big\}\,.
-\end{equation}
-Notice that $\G_V$ depends only on the past (indices $k \leq 0$) and is hereditary: if $\omega \in \G_V$, then for every nonempty subset $U \subseteq V$ the restricted environment lies in $\G_U$ (by extending a vector on $U$ by $0$ outside $U$).
-
-\begin{theorem}\label{th:rev}
-Under the two-sided product measure $\P$,
-\begin{equation*}
-\P(\G_V) = \det(I - P), \qquad
- \mathcal{L}\big((b_i(0))_{i \in V} \mid \G_V\big) = \pi_V\,.
-\end{equation*}
-Moreover, the conditional law $\P(\,\cdot \mid \G_V)$ is preserved by an invertible commuting $\Z^V$-action $(U_t)_{t \in \Z^V}$ lifting forward single-particle addition and stabilization for $t \in \Z_{\geq 0}^V$.
-\end{theorem}
-
-\begin{proof}
-Define the signed count of jumps from $i$ to $j \in V$ among $m \in \Z$ edges by
-\begin{equation*}
-Q_{ij}(m) =
- \begin{cases}
-  \sum_{k=1}^m \ind_{\{e_i(k) = (i, j)\}}, & m \geq 0, \\
-  -\sum_{k=m+1}^0 \ind_{\{e_i(k) = (i, j)\}}, & m < 0.
- \end{cases}
-\end{equation*}
-For $z \in \Z^V$, define $d_i(z_i) = z_i + b_i(0) - b_i(z_i)$, $C_j(z) = \sum_{i \in V} Q_{ij}(d_i(z_i))$, and $\Phi_\omega(z) = z - C(z)$. Then $C$ is coordinatewise nondecreasing and $C(-a) = -C^-(a)$ for $a \in \Z_{\geq 0}^V$. Let $\T_z$ shift each bit stack so that $b_i(z_i)$ moves to index $0$ and each edge stack so that $e_i(d_i(z_i))$ moves to index $0$. Because bit differences telescope, $(\T_z)_{z \in \Z^V}$ is a $\Z^V$-action preserving $\P$ (conditional on all bits, the edge shifts are deterministic), and it obeys the cocycle identity
-\begin{equation}\label{eq:cocycle}
- \Phi_{\T_z\omega}(y) = \Phi_\omega(z + y) - \Phi_\omega(z)\,.
-\end{equation}
-
-Set $M = I - P^{\mathsf{T}}$; its inverse $M^{-1} = G^{\mathsf{T}}$ is entrywise nonnegative and $v_* = M^{-1}\ind_V$ satisfies $(v_*)_i \geq 1$. By the strong law of large numbers in both directions of every edge stack, almost surely $\Phi_\omega(z) = M z + o(\|z\|_\infty)$ as $\|z\|_\infty \to \infty$ (the bounded bit correction has no effect). For every $t \in \Z^V$, large multiples $\lceil K v_* \rceil$ satisfy $\Phi_\omega(z) \geq t$; coordinatewise minima preserve supersolutions by monotonicity of $C$; and supersolutions below a fixed one are bounded below (otherwise normalizing a diverging sequence yields a unit vector $v \leq 0$ with $M v \geq 0$, contradicting $M^{-1} \geq 0$). Thus almost surely, simultaneously for every $t \in \Z^V$, there exists a coordinatewise least supersolution $z = z_\omega(t)$ of $\Phi_\omega(z) \geq t$. Since $t + C(z) \leq z$ is again a supersolution, it satisfies $\Phi_\omega(z_\omega(t)) = t$. By~\eqref{eq:cocycle}, $\T_z\omega$ fails~\eqref{eq:good} if and only if there is a nonzero $a \in \Z_{\geq 0}^V$ with $\Phi_\omega(z - a) \geq \Phi_\omega(z)$, so
-\begin{equation}\label{eq:select}
- \T_z\omega \in \G_V \quad \Longleftrightarrow \quad z = z_\omega(\Phi_\omega(z))\,.
-\end{equation}
-
-For $B_K = [-K, K]^V \cap \Z^V$, \eqref{eq:select} gives $\sum_{z \in B_K} \ind_{\G_V}(\T_z\omega) = \#\{t \in \Z^V : z_\omega(t) \in B_K\}$. Since $M^{-1}\Phi_\omega(z) = z + o(\|z\|_\infty)$ a.s., for every $\eps \in (0, 1)$ and all large $K$ this set is sandwiched between the lattice points of $M[-(1-\eps)K, (1-\eps)K]^V$ and $M[-(1+\eps)K, (1+\eps)K]^V$. Dividing by $|B_K|$, sending $K \to \infty$ and $\eps \to 0$, and taking expectations yields $\P(\G_V) = \det M = \det(I - P)$ (which is positive by continuity along $I - r P^{\mathsf{T}}$, $r \in [0, 1]$).
-
-On $\G_V$ (restricted to the full-probability invariant event where $z_\omega(t)$ exists for all $t$), define $U_t\omega = \T_{z_\omega(t)}\omega$. By~\eqref{eq:select}, $U_t\omega \in \G_V$ and $z_\omega(0) = 0$; by~\eqref{eq:cocycle} and minimality, $z_\omega(t + h) = z_\omega(t) + z_{U_t\omega}(h)$, so $(U_t)_{t \in \Z^V}$ is an invertible $\Z^V$-action with $U_t^{-1} = U_{-t}$. Partitioning $\G_V$ according to the value of $z_\omega(t)$ writes $U_t$ piecewise by measure-preserving shifts whose images partition $\G_V$, so $U_t$ preserves $\P(\,\cdot \mid \G_V)$.
-
-Given $\G_V$, the forward variables $(b_i(k), e_i(k))_{k \geq 1, i \in V}$ remain i.i.d.\ and independent of the entire past ($k \leq 0$). Starting from sleepers $b(0)$ and adding $t \in \Z_{\geq 0}^V$ active particles, processing arrivals one by one with fresh lone-particle bits $b_i(k)$ and forward edges $e_i(k)$ produces $d_i(z_i)$ departures after $z_i$ arrivals at $i$. Since $z_\omega(t) \geq z_\omega(0) = 0$ by monotonicity and no legal processing order can be the first to exceed $z_\omega(t)$ (as $t_i + C_i(z_\omega(t)) = z_\omega(t)_i$), the final arrival counts equal $z_\omega(t)$ and the updated sleepers are the time-zero bits of $U_t\omega$. By exact sampling (Section~\ref{sec:algebra}), applying $U_{\ind_V}$ maps every time-zero bit law to $\pi_V$; since $U_{\ind_V}$ preserves $\P(\,\cdot \mid \G_V)$, the conditional law of $b(0)$ given $\G_V$ is $\pi_V$.
-\end{proof}
-
-Under $\P(\,\cdot \mid \G_V)$, for $t \in \Z_{\geq 0}^V$ set $A(t) = -z_\omega(-t)$. By the least-supersolution property of $z_\omega(-t)$, $A(t)$ is the greatest nonnegative vector solving $A(t) = t + C^-(A(t))$, and also the greatest vector with $a \leq t + C^-(a)$. Because $U_{-t}$ preserves $\P(\,\cdot \mid \G_V)$ and forward stabilization from $U_{-t}\omega$ back to $\omega$ traverses the exact same edges in reverse index order, the multiset of directed edges used among the first $d_i^-(A_i(t))$ reverse edges at each $i \in V$ has the exact same law as the multiset of edges traversed in stationary forward stabilization of $t$. In particular, for every nonnegative edge reward $w$, the forward reward $J_t$ has the same law as the total reward of those reverse edges. Moreover, by stationarity of $\pi_V$, the expected forward arrival vector and expected forward departure vector coincide: calling this common finite vector $v$, Wald's identity on the independent forward edges gives $v = t + P^{\mathsf{T}} v$, so $v = G^{\mathsf{T}} t$, and hence $\E[J_t] = \sum_{i \in V} v_i \sum_{e \text{ from } i} P_e w(e) = t \cdot p$.
-
-\subsection{Reversing a projection step on the past}
-In slices indexed by the bit at $i \in V$ (row $0$ for bit $0$, row $1$ for bit $1$), the operator $\mathcal{M}_i(t) = \id - s_i \mathfrak{Q}_i(t)$ takes the block form
-\begin{equation}\label{eq:Mmatrix}
- \mathcal{M}_i(t) =
- \begin{pmatrix}
-  u_i \id & u_i \mathsf{B}_i^{\{i\}}(t) \\
-  0 & \id
- \end{pmatrix}\,,
-\end{equation}
-using~\eqref{eq:projection} and $s_i a_i = u_i$. At $t = 0$, $\mathcal{M}_i(0)\pi_V = \pi_V$. View each entry of $\mathcal{M}_i(t)$ as a Laplace transform $\sum_{r \geq 0} e^{-t r} K_{\eta, \xi}(r)$ over the total edge reward $r \geq 0$ accumulated during the transition from $\xi$ to $\eta$. For every such weighted transition kernel $K(t)$ fixing $\pi_V$ at $t = 0$, its reverse kernel from $\eta$ chooses $(\xi, r)$ with probability weight
-\begin{equation}\label{eq:revkernel}
- \frac{\pi_V(\xi)}{\pi_V(\eta)}\, K_{\eta, \xi}(r)
-\end{equation}
-on the support of $\pi_V$ (note $\pi_V$ has full support on $\{0, 1\}^V$ because $s_i \in (0, 1)$ and $P$ is transient, or more simply $\pi_V(\eta) > 0$ whenever $\eta$ is reachable—in fact all configurations have positive probability under $\pi_V$ by choosing sleep or exit paths from $\ind_V$). Here the \textbf{past} of~$\omega$ means $((b_j(k), e_j(k))_{k \leq 0})_{j \in V}$, always under $\P(\,\cdot \mid \G_V)$.
-
-\begin{lemma}\label{le:undo}
-For every $i \in V$, the reverse kernel~\eqref{eq:revkernel} of $\mathcal{M}_i(t)$ is realized by the following operation on a past distributed according to $\P(\,\cdot \mid \G_V, b(0) = \eta)$:
-\begin{itemize}
-\item If $\eta_i = 1$, do nothing (reward $0$).
-\item If $\eta_i = 0$, with probability $u_i$ do nothing (reward $0$). Otherwise (with probability $s_i$), consume the single reverse edge $e_i(0)$ and take the greatest reverse response on $U = V \setminus \{i\}$ to that jump, treating $i$ as an extra sink. There is no return to $i$. Shift the bit and edge origins backwards through this response on $U$; at $i$, shift the edge origin backwards by $1$ and replace the current bit $0$ by $1$ without shifting the bit origin. Record the sum of edge rewards $w(e)$ over $e_i(0)$ and all edges used in the response on $U$.
-\end{itemize}
-In all cases, conditional on the old bits, the new bits, and the full multiset of edges used (hence the total reward), the resulting past has the stationary conditional law $\P(\,\cdot \mid \G_V, b(0) = \xi)$.
-\end{lemma}
-
-\begin{proof}
-If $U = \varnothing$, the response on $U$ is empty. Otherwise the current past lies in $\G_U$ by heredity. When $\eta_i = 0$, we have $d_i^-(1) = 1 + b_i(-1) \geq 1$, so every return to $i$ in the greatest reverse response on $U$ would yield a nonzero vector $a \in \Z_{\geq 0}^V$ with $a_i = 1$ and $C^-(a) \geq a$, contradicting $\G_V$. Hence there is no return to $i$.
-
-To verify the law, consider the forward map starting from a stationary environment $\omega \in \G_V$ with $b_i(0) = 1$: force the sleeper at $i$ to jump along $e_i(1)$ and stabilize the resulting input on $U$ using the fresh positive stacks, restricting to the event of no return to $i$. Shift the stacks on $U$ forward through this stabilization, shift the edge stack at $i$ forward by $1$, and flip the time-zero bit at $i$ from $1$ to $0$ without shifting the bit origin at $i$.
-
-We check that the image $\omega'$ lies in $\G_V$. Both $\omega|_U$ and $\omega'|_U$ lie in $\G_U$ by Theorem~\ref{th:rev} applied on $U$. Let $v \in \Z_{\geq 0}^U$ be the input to $U$ from $e_i(1)$ ($v = 0$ if $e_i(1)$ goes to $\partial$). By the inverse action on $U$, the greatest reverse response in $\omega'|_U$ to $v$ undoes the forward stabilization; more generally, for every $w \in \Z_{\geq 0}^U$, the greatest reverse response in $\omega'|_U$ to $v + w$ first undoes the forward stabilization and then takes the greatest reverse response to $w$ in $\omega|_U$, so all arrival counts and edge multisets add pathwise. If $\omega'$ failed $\G_V$, every nonzero reverse subsolution would require $k \geq 1$ arrivals at $i$ (since $\omega'|_U \in \G_U$). Because only $b_i(0)$ changed from $1$ to $0$, the reverse output length at $i$ in $\omega'$ is $d_{i,\omega'}^-(k) = 1 + d_{i,\omega}^-(k)$, so the reverse edge list at $i$ in $\omega'$ consists of $e_i(1)$ followed by the old reverse list of length $d_{i,\omega}^-(k)$. Since the first part returns nothing to $i$, the old list and the old greatest response on $U$ would already yield at least $k$ returns to $i$ in $\omega$, contradicting $\omega \in \G_V$.
-
-On its image, the reverse operation in the lemma is the exact inverse of this forward map, preserving the multiset of all traversed edges (both internal and sink). On each countable piece determined by the jump and arrival counts, the forward map is a fixed stack translation plus a single bit flip $1 \mapsto 0$, which multiplies the product measure (and hence $\P(\,\cdot \mid \G_V)$) by $u_i / s_i = a_i$. Since $\mathfrak{q}_i(0)\pi_V = 0$ gives $(\pi_V)_i^0 = a_i \mathsf{B}_i^{\{i\}}(0)(\pi_V)_i^1$, the image has total probability $\pi_V(\eta_i = 0)$ and therefore exhausts $\{\omega' \in \G_V : b_i'(0) = 0\}$ modulo null sets.
-
-Running the inverse with probability $s_i$ produces the forward weight $s_i a_i = u_i$ on the $\mathsf{B}_i^{\{i\}}(t)$ block of~\eqref{eq:Mmatrix}, and the do-nothing branches match the diagonal blocks $u_i\id$ and $\id$, verifying~\eqref{eq:revkernel}. Finally, in the forward map the no-return event, output bits, and traversed edges depend only on the initial bits and fresh positive stacks, which are independent of the initial past given the initial bits; this yields the claimed conditional law of the past after reversal.
-\end{proof}
-
-\begin{lemma}\label{le:path}
-For every finite vertex list $\gamma = (i_1, \ldots, i_l)$ and $h \in \Z_{\geq 0}^V$, let $Y_{\gamma, h}$ be the sum of $w(e)$ over all edges traversed when starting from a past distributed as $\P(\,\cdot \mid \G_V)$, applying Lemma~\ref{le:undo} successively at $i_l, i_{l-1}, \ldots, i_1$ (with independent auxiliary coins of probabilities $s_{i_k}$), and then applying the reverse addition $A(h)$ on the resulting past. Then:
-\begin{enumerate}
-\item For every $t \geq 0$,
- \begin{equation}\label{eq:laplace-rev}
-  \mass\big(\mathcal{M}_\gamma(t)\mathsf{A}_h(t)\pi_V\big) = \E[e^{-t Y_{\gamma, h}}]\,.
- \end{equation}
-\item Pathwise on the same initial two-sided stacks, every edge count in this reverse procedure is bounded above by the corresponding edge count in the ordinary reverse addition $A(h + 2\ind_{D(\gamma)})$, where $D(\gamma) = \{i_1, \ldots, i_l\}$. In particular, $Y_{\gamma, h}$ is stochastically dominated by $J_{h + 2\ind_{D(\gamma)}}$, has finite moments of all orders, and satisfies
- \begin{equation}\label{eq:prefix-mean}
-  \E[Y_{\gamma, h}] \leq \E[J_{h + 2\ind_{D(\gamma)}}] = h \cdot p + 2\sum_{j \in D(\gamma)} p_j\,.
- \end{equation}
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-By Lemma~\ref{le:undo}, after each reverse step the past has the stationary conditional law given its current bits, even conditional on all previous bits and edge rewards. The final reverse addition $A(h)$ implements the reverse kernel~\eqref{eq:revkernel} of $\mathsf{A}_h(t)$ by Theorem~\ref{th:rev}. Multiplying the successive reverse transition weights cancels all intermediate $\pi_V$ ratios and leaves $\pi_V(\eta)$ at the initial state, so averaging over $\eta \sim \pi_V$ gives~\eqref{eq:laplace-rev}.
-
-For part~2, let $a_j \geq 0$ be the total backward shift of the bit origin at $j$, $r_j \geq 0$ the total backward shift of the edge origin at $j$, $\eta_j = b_j(0)$ the original bit, and $\xi_j$ the final bit after all steps and $A(h)$. No edge in the original stacks is ever altered, and each step consumes the next unused reverse edge. Both ordinary reverse steps and single-site flips (which shift $r_i$ by $1$, leave $a_i$ fixed, and change the bit at $i$ from $0$ to $1$) preserve the telescoping relation
-\begin{equation*}
-r_j = a_j + \xi_j - \eta_j, \qquad
- a = h + C_{\mathrm{dir}}(r)\,,
-\end{equation*}
-where $C_{\mathrm{dir}}(r)$ denotes the vector of internal deliveries from the first $r_j$ reverse edges $e_j(0), \ldots, e_j(1 - r_j)$ at each $j \in V$. Only sites $j \in D := D(\gamma)$ can have their current bit altered to differ from $b_j(-a_j)$. Hence $r_j = d_j^-(a_j)$ for $j \notin D$, while for $j \in D$,
-\begin{equation*}
-r_j \leq a_j + 1 - \eta_j \leq (a_j + 2) + b_j(-(a_j + 2)) - \eta_j = d_j^-(a_j + 2)\,.
-\end{equation*}
-Setting $a' = a + 2\ind_D$, we obtain $r_j \leq d_j^-(a'_j)$ for every $j \in V$, and therefore
-\begin{equation*}
-a' = a + 2\ind_D = h + 2\ind_D + C_{\mathrm{dir}}(r) \leq h + 2\ind_D + C^-(a')\,.
-\end{equation*}
-Thus $A(h + 2\ind_D) \geq a'$ and $d_j^-(A_j(h + 2\ind_D)) \geq d_j^-(a'_j) \geq r_j$ for every $j \in V$. Consequently $A(h + 2\ind_D)$ consumes every reverse edge consumed by the reverse procedure, proving the pathwise edge comparison and~\eqref{eq:prefix-mean}.
-\end{proof}
-
-\section{A closure on reverse jump counts}\label{sec:closure}
-
-Work on the stationary two-sided stacks $\omega$ conditioned on $\G_V$, with initial bits $\eta_j = b_j(0)$ and reverse output function $d_j(l) := d_j^-(l) = l + b_j(-l) - \eta_j$ ($l \geq 0$). As above, write $C_{\mathrm{dir}}(r)$ for the vector of internal deliveries from the first $r_j$ reverse edges $e_j(0), e_j(-1), \ldots, e_j(1 - r_j)$ at each $j \in V$. For vectors $H, r \in \Z_{\geq 0}^V$, define
+\section{A closure on reverse jump counts}
+Use the stationary reverse stacks of Section 3 of \texttt{lower.tex}, initial bits $\eta_j$, and reverse output at each site
+\[
+ d_j(l)=l+b_j(-l)-\eta_j,\qquad l\ge0.
+\]
+Write $C(r)$ for the internal deliveries from $r_j$ reverse directions at each site, starting at index zero. Thus $C$ in this note acts on jump counts. For vectors of nonnegative integers $H,r$ define
 \begin{equation}\label{eq:closure}
- \cl_H(r) = \text{greatest } q \in \Z_{\geq 0}^V \text{ such that }
- q \leq r \vee d\big(H + C_{\mathrm{dir}}(q)\big)\,,
+ \cl_H(r)=\text{greatest } q\text{ such that }
+ q\le r\vee d(H+C(q)).
 \end{equation}
-where $d$ acts coordinatewise. This greatest vector exists almost surely simultaneously for all $H, r \in \Z_{\geq 0}^V$: every candidate satisfies $q \leq r + \ind_V + H + C_{\mathrm{dir}}(q)$, which implies boundedness by the strong law in the edge stacks and nonnegativity of $(I - P^{\mathsf{T}})^{-1}$ (dividing an unbounded sequence by its maximum coordinate and taking a subsequence); the inequality is preserved by coordinatewise maxima; and applying the nondecreasing right-hand side once more shows that $\cl_H(r)$ attains equality. In particular $\cl_H(r) \geq r$, and $\cl_H(r)$ is nondecreasing in both $H$ and $r$.
-
-Moreover, for every $H' \geq H$ and $r \in \Z_{\geq 0}^V$,
+Here $d$ acts coordinatewise and $\vee$ is the coordinatewise maximum. This greatest vector exists almost surely simultaneously for all arguments. Indeed all such $q$ satisfy $q\le r+\mathbf 1+H+C(q)$. The strong law in the direction stacks and nonnegativity of $(I-P^{\mathsf T})^{-1}$ give boundedness for each $H,r$, by dividing an unbounded sequence by its maximum coordinate and taking a subsequence. The inequalities are preserved by maxima. The greatest vector solves equality by applying the nondecreasing right hand side once more. In particular $\cl_H(r)\ge r$. This operation is nondecreasing in both arguments.
+For $H'\ge H$,
 \begin{equation}\label{eq:assoc}
- \cl_{H'}\big(\cl_H(r)\big) = \cl_{H'}(r)\,.
+ \cl_{H'}(\cl_H(r))=\cl_{H'}(r).
 \end{equation}
-Indeed, setting $q = \cl_{H'}(\cl_H(r))$, monotonicity gives $q \geq \cl_{H'}(r)$; conversely, at this $q$ we have $r \vee d(H' + C_{\mathrm{dir}}(q)) \geq r \vee d(H + C_{\mathrm{dir}}(\cl_H(r))) = \cl_H(r)$, so $q \leq \cl_H(r) \vee d(H' + C_{\mathrm{dir}}(q)) = r \vee d(H' + C_{\mathrm{dir}}(q))$, proving $q \leq \cl_{H'}(r)$.
+Set $q=\cl_{H'}(\cl_H(r))$. At this $q$, $r\vee d(H'+C(q))$ already dominates $\cl_H(r)$ by its equation. Hence $q$ satisfies the inequality for $\cl_{H'}(r)$, giving the upper bound. The lower bound is monotonicity.
 
-Consider every finite sequence of two kinds of operations on the current two-sided stacks, starting from $\omega \in \G_V$:
+Consider any finite combination of two kinds of operations, keeping the current stacks throughout.
 \begin{enumerate}
-\item Ordinary reverse addition of a deterministic input $g \in \Z_{\geq 0}^V$, taken with the greatest response.
-\item At a single site $i \in V$, perform the flip of Lemma~\ref{le:undo} if the current bit at $i$ is $0$: change it to $1$, consume the next reverse edge at $i$, and take the greatest reverse response on $V \setminus \{i\}$. A prescribed coin may disable the step altogether (doing nothing regardless of the bit).
+ \item Ordinary reverse addition of a deterministic nonnegative input, taken with the greatest response.
+ \item At a single site $i$ perform the flip of Lemma 4.2 of \texttt{lower.tex} if the current bit is zero. This means changing it to one, consuming one reverse direction there, and taking the greatest reverse response on the other sites. A prescribed coin may disable the step altogether.
 \end{enumerate}
-Every visited past environment lies in $\G_V$ almost surely, by Theorem~\ref{th:rev} and Lemma~\ref{le:undo}; prescribing finitely many coin outcomes is valid by absolute continuity because each coin is independent with probability $s_i \in (0, 1)$. Let $H$ be the cumulative ordinary input, $r$ the cumulative reverse jump vector, $a = H + C_{\mathrm{dir}}(r)$ the cumulative backward bit-index shift, and $\xi$ the current bits. Then $r = a + \xi - \eta$, only current or already passed bits have ever been modified, and no edge has been modified.
+All visited past environments satisfy the reverse test almost surely. This follows from the inverse action and the change of variables in that lemma. Prescribing the finitely many coin values is allowed by absolute continuity. Let $H$ be the cumulative ordinary input, $r$ the cumulative reverse jumps, and $a=H+C(r)$ the cumulative backward motion of the bit indices. The current bits $\xi$ satisfy
+\[
+ r=a+\xi-\eta.
+\]
+Only current bits or bits already passed have been changed. No direction was changed.
 
 \begin{lemma}\label{le:rules}
-The cumulative reverse jump vector $r$ updates exactly as follows:
+The following updates compute the cumulative counts exactly.
 \begin{enumerate}
-\item An ordinary input $g \in \Z_{\geq 0}^V$ replaces $r$ by $\cl_{H + g}(r)$ and $H$ by $H + g$.
-\item An enabled step at $i \in V$ leaves $H$ unchanged and replaces $r$ by
- \begin{equation*}
-\cl_H\!\big(r \vee ((a_i + 1 - \eta_i)\delta_i)\big)\,.
-\end{equation*}
+ \item An ordinary input $g$ replaces $r$ by $\cl_{H+g}(r)$ and $H$ by $H+g$.
+ \item An enabled step at $i$ leaves $H$ unchanged and replaces $r$ by
+ \[
+ \cl_H\big(r\vee ((a_i+1-\eta_i)\delta_i)\big).
+ \]
 \end{enumerate}
-In particular, inserting enabled steps or increasing ordinary inputs can only increase the final jump count vector in every coordinate.
+In particular inserting enabled steps or increasing ordinary inputs can only increase the final counts in every coordinate.
 \end{lemma}
-
 \begin{proof}
-For every $q \geq r$, let $k_j = g_j + C_{\mathrm{dir}, j}(q) - C_{\mathrm{dir}, j}(r) \geq 0$ be the new arrivals at $j$ in the first case. If $k_j > 0$, then the bit at $-a_j - k_j$ has never been modified, so the cumulative available output at $j$ is
-\begin{equation*}
-r_j + k_j + b_j(-a_j - k_j) - \xi_j = a_j + k_j + b_j(-a_j - k_j) - \eta_j = d_j\big(H_j + g_j + C_{\mathrm{dir}, j}(q)\big)\,,
-\end{equation*}
-which is at least $r_j$ (since $k_j + b_j(-a_j - k_j) - \xi_j \geq 0$). If $k_j = 0$, the cumulative available output remains $r_j$, and since $\xi_j \geq b_j(-a_j)$ (bits are only ever flipped from $0$ to $1$) we have $d_j(H_j + g_j + C_{\mathrm{dir}, j}(q)) = a_j + b_j(-a_j) - \eta_j \leq r_j$. Thus the cumulative available output at every $j$ is precisely $r_j \vee d_j(H_j + g_j + C_{\mathrm{dir}, j}(q))$. Jump subsolutions and arrival subsolutions correspond bijectively via $k = g + C_{\mathrm{dir}}(q) - C_{\mathrm{dir}}(r)$ and the available-output map, so the greatest jump subsolution corresponds to the greatest reverse arrival response. This proves rule~1 (and also $\cl_H(r) = r$ by taking $g = 0$ on the current environment in~$\G_V$).
+For any $q\ge r$ the new arrival count at $j$ in the first case is
+$k_j=g_j+C_j(q)-C_j(r)$. If $k_j>0$, its available cumulative output at $j$ is
+\[
+ r_j+k_j+b_j(-a_j-k_j)-\xi_j
+      =d_j(H_j+g_j+C_j(q)).
+\]
+This is at least $r_j$. If $k_j=0$ the available output stays $r_j$, since $\xi_j\ge b_j(-a_j)$. This proves precisely the maximum formula in \eqref{eq:closure}. In jump counts as in arrival counts, the greatest subsolution is the greatest solution, by monotonicity. More explicitly a jump subsolution gives an arrival subsolution by the input plus its deliveries, and conversely the available output of an arrival subsolution is a jump subsolution. The greatest solutions correspond. This proves the first rule, including $\cl_H(r)=r$ by applying it with zero input on a selected past.
 
-For rule~2, if $\xi_i = 1$, then $r_i = a_i + 1 - \eta_i$, so the argument of $\cl_H$ is just $r$ and the update equals $\cl_H(r) = r$, as required. If $\xi_i = 0$, then $a_i + 1 - \eta_i = r_i + 1$, so the argument is $r^+ := r + \delta_i$. Set $q = \cl_H(r^+)$. We show that $q$ produces no new arrivals at $i$, i.e., $C_{\mathrm{dir}, i}(q) = C_{\mathrm{dir}, i}(r)$. Otherwise $H_i + C_{\mathrm{dir}, i}(q) \geq a_i + 1$, so $d_i(H_i + C_{\mathrm{dir}, i}(q)) \geq a_i + 1 - \eta_i = r_i + 1$ (since $l \geq 1$ arrivals at a zero bit produce at least $1$ reverse departure), which would make $q$ satisfy $q \leq r \vee d(H + C_{\mathrm{dir}}(q))$ and contradict $q \geq r^+ \not\leq r = \cl_H(r)$. Hence $C_{\mathrm{dir}, i}(q) = C_{\mathrm{dir}, i}(r)$ and $q_i = r_i + 1$. On $V \setminus \{i\}$, the argument for rule~1 shows that $q|_{V \setminus \{i\}}$ is the greatest reverse response to the single jump $e_i(-r_i)$ from $i$ with $i$ treated as a sink, because every subsolution on $V \setminus \{i\}$ with $q_i = r_i + 1$ is admissible in~\eqref{eq:closure} for $r^+$. This proves rule~2. Both updates are nondecreasing in $(H, r)$ and dominate $r$, so induction yields the last assertion.
+In the second rule a current one makes the maximum equal $r$, as required. If the bit is zero let $r^+=r+\delta_i$. The vector $q=\cl_H(r^+)$ must give no new delivery at $i$. Otherwise the available cumulative output there without the flip would already be at least $r_i+1$ since $1$ or more arrivals at a zero bit in the reverse rule give at least one departure. Thus $q$ would satisfy the inequality for $\cl_H(r)$, an impossibility. With no new delivery it therefore has $q_i=r_i+1$, and the greatest solution on the other sites is exactly the prescribed greatest response to the one jump. Indeed on those sites the argument for the first rule applies and any subsolution with that fixed direction count at $i$ is allowed in $\cl_H(r^+)$. This proves the rule. Its right hand side is nondecreasing in $H,r$ and dominates $r$. Induction gives the last assertion.
 \end{proof}
 
 \begin{lemma}\label{le:interchange}
-Moving an ordinary input $g \in \Z_{\geq 0}^V$ earlier across one enabled step at $i \in V$ can only increase the final jump count vector, for every subsequent sequence of operations. To keep the exact same counts when moving $g$ earlier, disable the step at $i$ whenever the ordinary reverse response to $g$ performed before the step produces at least one new arrival at $i$.
+Moving an ordinary input $g$ earlier across one enabled step at $i$ can only increase the final count vector, with arbitrary subsequent operations. To keep exactly the same counts when moving the input earlier, disable the step if the ordinary response to $g$ before the step gives any new arrivals at $i$.
 \end{lemma}
-
 \begin{proof}
-Starting from state $(H, r, a)$, performing the enabled step at $i$ followed by the ordinary input $g$ yields, by Lemma~\ref{le:rules} and~\eqref{eq:assoc},
-\begin{equation*}
-\cl_{H + g}\!\big(r \vee ((a_i + 1 - \eta_i)\delta_i)\big)\,.
-\end{equation*}
-Performing $g$ first yields $q = \cl_{H + g}(r)$. If the response to $g$ produces at least one new arrival at $i$, then $H_i + g_i + C_{\mathrm{dir}, i}(q) \geq a_i + 1$, whence $d_i(H_i + g_i + C_{\mathrm{dir}, i}(q)) \geq a_i + 1 - \eta_i$; hence for every candidate $\tilde{q} \geq q$, the extra lower bound $(a_i + 1 - \eta_i)\delta_i$ is redundant, so the displayed vector equals $q$ (which is what disabling the step yields). If instead there is no new arrival at $i$, then $a_i$ is unchanged after $g$, so the enabled step at $i$ after $g$ gives
-\begin{equation*}
-\cl_{H + g}\!\big(q \vee ((a_i + 1 - \eta_i)\delta_i)\big)
- = \cl_{H + g}\!\big(\cl_{H + g}(r) \vee ((a_i + 1 - \eta_i)\delta_i)\big)
- = \cl_{H + g}\!\big(r \vee ((a_i + 1 - \eta_i)\delta_i)\big)
-\end{equation*}
-by~\eqref{eq:assoc} and monotonicity. Thus with the stated disabling rule, the two orders produce the exact same jump vector $r$ (hence the same $a$ and the same $\xi$, since $r = a + \xi - \eta$); all subsequent operations are determined by $(H, r, \xi)$ and the original stacks. Re-enabling the step when it was disabled can only increase the final counts by Lemma~\ref{le:rules}.
+Start with $H,r,a$. For step then input the answer by \eqref{eq:assoc} is
+\[
+ \cl_{H+g}\big(r\vee ((a_i+1-\eta_i)\delta_i)\big).
+\]
+For input first write $q=\cl_{H+g}(r)$. If there is any new arrival at $i$, then $d_i(H_i+g_i+C_i(q))\ge a_i+1-\eta_i$. Hence the display equals $q$, since at every candidate greater than or equal to $q$ the extra maximum term is redundant. If there is no new arrival, the additional lower bound in the update with $q$ is the same as before and including $q$ in the maximum has no effect by \eqref{eq:assoc} and monotonicity. Thus the two procedures give the same cumulative counts with the stated disabling rule. All subsequent counts are determined by these counts, the ordinary inputs and the original stacks. The result follows from Lemma~\ref{le:rules}.
 \end{proof}
 
-\section{Marginal effect on jump statistics}\label{sec:marginal}
-
-We now prove Theorem~\ref{th:main} and Corollary~\ref{cor:odom}. For every finite vertex list $\gamma$ and $h \in \Z_{\geq 0}^V$, recall the random variable $Y_{\gamma, h}$ from Lemma~\ref{le:path} and define
-\begin{equation*}
-b_\gamma(h) = \E[Y_{\gamma, h}] - h \cdot p\,.
-\end{equation*}
-For the empty list $\gamma = \varnothing$, $Y_{\varnothing, h}$ has the same law as $J_h$, so $b_\varnothing(h) = 0$.
-
-\begin{proof}[Proof of Theorem~\ref{th:main}]
-First establish~\eqref{eq:decr}. Since inserting enabled steps can only increase all reverse jump counts (Lemma~\ref{le:rules}), we have $Y_{\gamma, h} \geq Y_{\varnothing, h}$ pathwise, whence $b_\gamma(h) \geq 0$. Next, for every $g \in \Z_{\geq 0}^V$, write $h + g$ as an ordinary input $h$ followed by an ordinary input $g$ (using~\eqref{eq:assoc}). By repeated application of Lemma~\ref{le:interchange} (conditional on the auxiliary coins of $\gamma$), moving the ordinary input $g$ past every step of $\gamma$ to the very beginning can only increase all reverse jump counts and hence increases the total nonnegative reward. After $g$ is performed first on the stationary two-sided stacks, the remaining past is again stationary by Theorem~\ref{th:rev}, so the subsequent steps of $\gamma$ followed by $h$ contribute a reward with law $Y_{\gamma, h}$, while the initial reverse addition of $g$ has mean $g \cdot p$. Therefore
-\begin{equation*}
-\E[Y_{\gamma, h + g}] \leq g \cdot p + \E[Y_{\gamma, h}]\,,
-\end{equation*}
-and subtracting $(h + g) \cdot p$ yields $b_\gamma(h + g) \leq b_\gamma(h) \leq b_\gamma(0)$. The final inequality $b_\gamma(0) \leq 2 \sum_{j \in D(\gamma)} p_j$ is~\eqref{eq:prefix-mean} at $h = 0$. This proves~\eqref{eq:decr}.
-
-Now combine Lemma~\ref{le:iter} and Lemma~\ref{le:path}(1): for every $t \geq 0$,
-\begin{equation}\label{eq:laplace-diff}
- \E[e^{-t J_h}] - \E[e^{-t J_{h + \delta_x}}]
- = \E_x\!\left[\sum_{l=1}^m e^{-t B_{<l}}\big(1 - e^{-t w(e_l)}\big)\,
-   \E[e^{-t Y_{\gamma_l, h}}]\right]\,.
+\section{Marginal effect on jump statistics}
+Give each directed edge $e$, including sink edges, a deterministic nonnegative reward $w(e)$. For stationary forward stabilization of $h$ inputs let $J_h$ be the sum of rewards. For a killed ordinary walk from $x$, let $B_x$ be the sum of rewards and let $p_x=\E B_x$. Thus $\E J_h=h\cdot p$. For a list $\gamma$ of vertices let $Y_{\gamma,h}$ be the sum of rewards of all jumps when the steps of the list are performed in reverse order from stationary stacks, followed by ordinary reverse addition of $h$. Enable each step independently with its site's probability $s_i$. Write
+\[
+ b_\gamma(h)=\E Y_{\gamma,h}-h\cdot p.
+\]
+For the empty list the total has the law of $J_h$. We have
+\begin{equation}\label{eq:decr}
+ 0\le b_\gamma(h+g)\le b_\gamma(h)
+     \le b_\gamma(0)\le 2\sum_{j\in D(\gamma)}p_j,
 \end{equation}
-We justify differentiating~\eqref{eq:laplace-diff} twice at $t = 0^+$ under the expectations. By transience, the walk length $m$ has finite exponential moments of small order, so $B_x = \sum_{l=1}^m w(e_l)$ has finite moments of all orders (since $V$ is finite, $\max_e w(e) < \infty$). For every list $\gamma_l$, Lemma~\ref{le:path}(2) gives the uniform stochastic domination $Y_{\gamma_l, h} \preceq_{\mathrm{st}} J_{h + 2\ind_V}$, where $J_{h + 2\ind_V}$ has finite moments of all orders (Section~\ref{sec:algebra}). Thus dominated convergence applies to the first and second right derivatives at $t = 0$.
+where $D(\gamma)$ denotes the set of distinct sites. Indeed inserting the steps increases all counts. Moving the ordinary input $g$ to the beginning increases them again by Lemma~\ref{le:interchange}, and then the past after $g$ is stationary. Subtract $g\cdot p$ to obtain the decrease. The final bound follows by the direction-prefix argument of Lemma 4.3 of \texttt{lower.tex} which simultaneously compares all edge counts with reverse addition of $2\ind_{D(\gamma)}$.
 
-Expanding to order $t^2$ as $t \downarrow 0$ uses
-\begin{equation*}
-e^{-t B_{<l}}\big(1 - e^{-t w(e_l)}\big)\E[e^{-t Y_{\gamma_l, h}}]
- = t\, w(e_l) - t^2\!\left(\frac{1}{2} w(e_l)^2 + w(e_l) B_{<l} + w(e_l)\E[Y_{\gamma_l, h}]\right) + o(t^2)\,,
-\end{equation*}
-together with $\sum_{l=1}^m (w(e_l)^2 + 2 w(e_l) B_{<l}) = \big(\sum_{l=1}^m w(e_l)\big)^2 = B_x^2$. Comparing the coefficients of $-t^2 / 2$ on both sides of~\eqref{eq:laplace-diff} yields
-\begin{equation*}
-\E[J_{h + \delta_x}^2] - \E[J_h^2]
- = \E_x[B_x^2] + 2\,\E_x\!\left[\sum_{l=1}^m w(e_l)\,\E[Y_{\gamma_l, h}]\right]\,.
-\end{equation*}
-Since $\E[J_{h + \delta_x}] = h \cdot p + p_x$ and $\E_x[\sum_{l=1}^m w(e_l)] = p_x$, subtracting
-\begin{equation*}
-\E[J_{h + \delta_x}]^2 - \E[J_h]^2 = p_x^2 + 2 p_x (h \cdot p)
- = (\E_x[B_x])^2 + 2\,\E_x\!\left[\sum_{l=1}^m w(e_l)\,(h \cdot p)\right]
-\end{equation*}
-yields~\eqref{eq:increment}.
+Write an ordinary killed walk from $x$ as successive edges $e_1,\ldots,e_m$. Denote the list of their starting vertices through $e_l$ by $\gamma_l$. Put $B_{<l}=\sum_{a<l} w(e_a)$.
+\begin{proposition}\label{pr:formula}
+The exact variance increment is
+\begin{equation}\label{eq:increment}
+ \Var J_{h+\delta_x}-\Var J_h
+     =\Var B_x+2\E_x\sum_{l=1}^m w(e_l)b_{\gamma_l}(h).
+\end{equation}
+In particular it is nonincreasing in every coordinate of $h$, and
+\begin{equation}\label{eq:bound}
+ 0\le\Var J_{h+\delta_x}-\Var J_h-\Var B_x
+       \le 4\sum_j G_{xj}p_j^2 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+We detail the extension of (4.5) of \texttt{lower.tex} to internal edges. Use the multiplicative weights $\exp(-t w(e))$ for all jumps, $t\ge0$. In each $B_i$ include the one-step factor on the corresponding edge. The algebra of Section 2 there still applies. Indeed jumps commute in the sense of total edge counts by the abelian property, the relations and deterministic sleeper insertions are unchanged with the new $B_i$, and the transient matrices for excess routing are dominated by those without weights. The matrices of additions now use convergent weighted sums instead of polynomials, which is enough for the finite basis and projection arguments at each fixed $t$. The cone argument of (4.3) holds as all added factors are at most one.
 
-By~\eqref{eq:decr}, $h \mapsto b_{\gamma_l}(h)$ is nonnegative and nonincreasing in every coordinate of $h$, so the same holds for $\Var J_{h + \delta_x} - \Var J_h - \Var B_x$. Finally, bounding $b_{\gamma_l}(h) \leq 2\sum_{a=1}^l p_{i_a}$ via~\eqref{eq:decr} and applying the Markov property of the killed walk at each step $a$ gives
-\begin{align*}
- 2\,\E_x\!\left[\sum_{l=1}^m w(e_l)\, b_{\gamma_l}(h)\right]
- &\leq 4\,\E_x\!\left[\sum_{l=1}^m w(e_l) \sum_{a=1}^l p_{i_a}\right] \\
- &= 4\,\E_x\!\left[\sum_{a=1}^m p_{i_a}\, \E_x\!\left[\sum_{l=a}^m w(e_l) \,\Big|\, e_1, \ldots, e_{a-1}\right]\right] \\
- &= 4\,\E_x\!\left[\sum_{a=1}^m p_{i_a}^2\right]
- = 4 \sum_{j \in V} G_{xj} p_j^2\,,
-\end{align*}
-proving~\eqref{eq:bound}.
+Use (4.4) at each step, subtracting mass after the next addition from mass before it. A next edge $e_l$ contributes the loss $1-\exp(-t w(e_l))$ times the mass just after the corresponding $M$ step, with the prefix factor $\exp(-tB_{<l})$. The remainder iterates if the destination is internal. The reverse kernel representation of (4.7)--(4.9) holds with all the weights because the inverse step also keeps the full list of edges used, up to order. This gives
+\[
+ \E e^{-tJ_h}-\E e^{-tJ_{h+\delta_x}}
+  =\E_x\sum_{l=1}^m e^{-tB_{<l}}(1-e^{-t w(e_l)})
+                        \E e^{-tY_{\gamma_l,h}} .
+\]
+All second derivatives at zero from the right are justified by finite moments of the walk length and the bound by reverse addition of $h+2\ind_V$ on the common stacks. On the fixed graph this latter count has finite moments by the forward bounded-batch estimate.
+
+Taking the second-order coefficient gives
+\[
+ \E J_{h+\delta_x}^2-\E J_h^2
+   =\E B_x^2+2\E_x\sum_{l=1}^m w(e_l)\E Y_{\gamma_l,h}.
+\]
+Subtracting the difference of squared means gives \eqref{eq:increment}. Use \eqref{eq:decr} and the walk Markov property to bound the extra term by
+\[
+ 4\E_x\sum_{l=1}^m w(e_l)\sum_{a=1}^l p_{i_a}
+  =4\E_x\sum_{a=1}^m p_{i_a}^2
+  =4\sum_j G_{xj}p_j^2,
+\]
+where $i_a$ is the starting site of $e_a$. This proves the assertions.
 \end{proof}
 
-\begin{proof}[Proof of Corollary~\ref{cor:odom}]
-Take $w(e) = 1$ for every directed edge $e$ starting at $y$ and $w(e) = 0$ otherwise. Then $B_x$ is the number of visits to $y$ by the killed walk started at $x$, so $p_j = \E_j[B_j] = G_{jy}$. Counting ordered pairs of visits to $y$ (at times $a = b$, $a < b$, and $a > b$) gives $\E_x[B_x^2] = G_{xy} + 2 G_{xy}(G_{yy} - 1) = (2 G_{yy} - 1)G_{xy}$, whence $\Var B_x \leq (2 G_{yy} - 1)G_{xy}$. Starting from $J_0 = 0$ and summing~\eqref{eq:bound} along every sequence of single-site additions building $h$ (with $h_x$ additions at each $x \in V$) yields
-\begin{equation*}
-\Var J_h
- \leq \sum_{x \in V} h_x \left((2 G_{yy} - 1)G_{xy} + 4 \sum_{j \in V} G_{xj} G_{jy}^2\right)
- = (2 G_{yy} - 1)(G^{\mathsf{T}} h)_y + 4 \sum_{j \in V} (G^{\mathsf{T}} h)_j G_{jy}^2\,,
-\end{equation*}
-which is~\eqref{eq:odom}.
-\end{proof}
-
-
-\begin{thebibliography}{9}
-\bibitem[Forien(2025)]{Forien}
-N.~Forien,
-\emph{A new proof of superadditivity and of the density conjecture for Activated Random Walks on the line},
-\href{https://arxiv.org/abs/2502.02579}{arXiv:2502.02579}, 2025.
-
-\bibitem[Levine and Liang(2024)]{LL24}
-L.~Levine and F.~Liang,
-\emph{Exact sampling and fast mixing of activated random walk},
-Electron.\ J.\ Probab.\ 29 (2024), Paper No.~1, 1--20,
-\href{https://arxiv.org/abs/2110.14008}{arXiv:2110.14008}.
-
-\bibitem[Levine and Silvestri(2024)]{LS}
-L.~Levine and V.~Silvestri,
-\emph{Universality conjectures for activated random walk},
-Probab.\ Surv.\ 21 (2024), 1--27,
-\href{https://arxiv.org/abs/2306.01698}{arXiv:2306.01698}.
-\end{thebibliography}
-
+For instance let $J_h$ count departures from a single site $y$. Here $p_j=G_{jy}$ and $\E B_x^2=(2G_{yy}-1)G_{xy}$ by counting ordered pairs of visits. Summing \eqref{eq:bound} gives
+\begin{equation}\label{eq:odom}
+ \Var J_h\le (2G_{yy}-1)(G^{\mathsf T}h)_y
+            +4\sum_j (G^{\mathsf T}h)_j G_{jy}^2 .
+\end{equation}
+For total exits, $B_x=1$ and $J_h=|h|+N_{\rm before}-N_{\rm after}$ with $|h|$ the total input. If $h\ge \mathbf1$ the initial and final configurations are independent by saturation. Hence in this case $\Var J_h=2\Var_{\pi_V}N_V$ and the increment vanishes. Formula \eqref{eq:increment} expresses how that variance builds up along any sequence of drives leading to saturation. The displayed upper estimates alone do not give a subvolume variance bound in dimensions two or three.
 \end{document}

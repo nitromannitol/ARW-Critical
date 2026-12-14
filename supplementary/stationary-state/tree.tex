@@ -1,86 +1,192 @@
-\documentclass[11pt]{article}
+\documentclass[11pt]{amsart}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amsthm,amssymb,mathtools}
-\usepackage[hidelinks]{hyperref}
-\newtheorem{theorem}{Theorem}
-\newtheorem{lemma}[theorem]{Lemma}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[square]{natbib}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[citecolor=PineGreen,colorlinks=true,linkcolor=RoyalBlue,urlcolor=BrickRed]{hyperref}
+\usepackage{nicefrac}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\newcommand{\nf}{\nicefrac}
+
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\N}{\mathbb N}
-\newcommand{\E}{\mathbb E}
-\renewcommand{\P}{\mathbb P}
-\newcommand{\ind}{\mathbf1}
-\newcommand{\G}{\mathcal G}
-\newcommand{\T}{\mathcal T}
-\newcommand{\tree}{\mathcal D}
-\newcommand{\bx}{\boldsymbol b}
-\title{A signed stationary sampler and its tree coordinates}
-\author{Research note on the wired-chain conjectures}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\uvec}{\mathbf{1}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\Tr}{\mathcal{T}}
+\newcommand{\tree}{\mathcal{D}}
+\newcommand{\bx}{\mathbf{b}}
+\newcommand{\eps}{\varepsilon}
+
+\title[Signed stationary sampling via acyclic-origin stacks]{A signed stationary sampler and acyclic-origin stack coordinates for the wired chain}
 \date{}
+
 \begin{document}
-\maketitle
+
 \begin{abstract}
-We give a change of coordinates on two-sided stacks between stationary activated random walk and ordinary killed random walk. On a finite interval, the ordinary walk environment consists of independent stacks with just one index per site prescribed by a uniform integer. In these coordinates a stationary sample can be made with an arbitrary deterministic signed source profile. The construction gives coupled samples with monotone departure counts and exact linear mean response, even around a profile of critical density.
+We construct a measure-preserving change of coordinates on two-sided instruction stacks between the stationary distribution of the driven-dissipative wired Markov chain of activated random walk and an ordinary killed random walk environment on an arbitrary finite transient network with positive finite sleep rates. The ordinary walk environment consists of independent two-sided stacks of sleep bits and jump directions conditioned solely on the absence of a directed cycle among index-zero jump arrows; on a finite one-dimensional interval this reduces to choosing a single uniform split index while keeping all other variables independent. For every deterministic signed integer source $t$, solving the balance system minimally yields coupled stationary samples with monotone arrival and departure counts, exact linear mean response, explicit identifications at $t \leq 0$ and $t \geq \mathbf{1}$, and an intertwining between ordinary walk shifts and activated random walk additions.
 \end{abstract}
 
-\section{The change of coordinates}
-We use the notation and conclusions of \texttt{reverse.tex}. In particular $P$ is a finite substochastic matrix on $V$ with spectral radius less than one, $Q_{ij}(u)$ counts signed departures from $i$ to $j$ up to index $u$ in the direction stacks $e$, and
-\[
- C_e(y)_j=\sum_i Q_{ij}(y_i).
-\]
-We also use this notation for the count at each sink, keeping only the coordinates in $V$ when solving equations. Write $\bx(z)_i=b_i(z_i)$ for the vector of bits read at indices $z_i$. All direction stacks and bit stacks are independent two-sided sequences with the product law in that note before any conditioning.
+\maketitle
 
-Write $\tree$ for the event that the arrows $i\mapsto e_i(0)$ have no cycle inside $V$. This is the selection event for the model with all bits identically zero. Indeed a nonzero reverse subsolution for that model must have no sink exits, since the number sent equals the total input and the number received must be at least as large. All arrows at index zero on the nonempty support then map inside the support. Conversely a cycle gives a subsolution taking value one there and zero elsewhere. The proof of the selection formula of \texttt{reverse.tex} applies unchanged to constant zero bits. In particular $\P(\tree)=\det(I-P)=\P(\G_V)$, where $\G_V$ uses the actual random bits.
+\section{Introduction}
 
-In the experiment below, condition on $\tree$ and keep all random bit stacks. On the simple symmetric interval $[1,n]$ this means choosing $B$ uniformly in $\{0,\ldots,n\}$, setting $e_i(0)$ to the left for $i\le B$ and to the right otherwise, and leaving every other variable independent with its original law. This follows because an adjacent pair pointing towards each other is the only possible cycle on the line.
+Let $V$ be a nonempty finite vertex set equipped with a nonnegative substochastic transition matrix $P = (P_{ij})_{i, j \in V}$ having spectral radius strictly less than~$1$, and an absorbing sink~$\partial$ with exit probability $P_{i\partial} = 1 - \sum_{j \in V} P_{ij}$ from each $i \in V$ (allowing distinct sink edges from~$i$ to carry labels). Assign to each site $i \in V$ a finite positive sleep rate $\lambda_i \in (0, \infty)$, and write $s_i = \lambda_i / (1 + \lambda_i) \in (0, 1)$. In \textbf{activated random walk} on $(V, P)$, an active particle at~$i$ jumps at rate~$1$ according to~$P$ and attempts to sleep at rate~$\lambda_i$; a sleep attempt succeeds only when the particle is alone at~$i$, every arrival wakes a sleeper, and every jump to~$\partial$ removes the particle. Coding a sleeper by~$1$ and a vacancy by~$0$, let $\pi_V$ denote the unique stationary distribution on $\{0, 1\}^V$ of the \textbf{wired Markov chain}, obtained by stabilizing one initially active particle per site from the empty state~\citep[Theorem~1]{LL24}; see also~\citet*[Section~4]{LS}.
+
+Under a product probability measure~$\P$, sample independent two-sided stacks at all sites $i \in V$: sleep bits $b_i(k) \sim \mathrm{Bernoulli}(s_i)$ and jump directions $e_i(k) \in V \cup \{\partial\}$ distributed according to the outgoing jump law from~$i$ ($k \in \Z$, retaining sink edge labels). For $m \in \Z$ and $i, j \in V$ (and similarly for labeled sink exits), define the signed jump count
+\begin{equation*}
+ Q_{ij}(m) =
+ \begin{cases}
+  \sum_{\ell = 1}^m \ind_{\{e_i(\ell) = j\}}, & m \geq 0, \\
+  -\sum_{\ell = m + 1}^0 \ind_{\{e_i(\ell) = j\}}, & m < 0\,,
+ \end{cases}
+\end{equation*}
+and set $C_e(y)_j = \sum_{i \in V} Q_{ij}(y_i)$ for $y \in \Z^V$, and $\bx(z)_i = b_i(z_i)$ for $z \in \Z^V$. Define two conditioning events on the two-sided environment $\omega = (e, b)$:
+\begin{itemize}
+\item Let $\tree$ be the event that the index-zero jump arrows $i \mapsto e_i(0)$ contain no directed cycle inside~$V$.
+\item With $d_i^-(\ell) = \ell + b_i(-\ell) - b_i(0)$ ($\ell \geq 0$) and $C^-(a)_j = \sum_{i \in V} \sum_{k = 1 - d_i^-(a_i)}^0 \ind_{\{e_i(k) = j\}}$ for $a \in \N_0^V$, let
+ \begin{equation*}
+  \G_V = \big\{\text{there is no nonzero } a \in \N_0^V \text{ with } C^-(a) \geq a\big\}\,.
+ \end{equation*}
+\end{itemize}
+Notice that on the simple symmetric nearest-neighbor interval $[1, n] \cap \Z$ with both ends wired to~$\partial$, the only possible internal directed cycle is an adjacent pair pointing toward each other; therefore conditioning on~$\tree$ simply chooses a split index $B$ uniformly from $\{0, 1, \ldots, n\}$, sets $e_i(0) = i - 1$ for $i \leq B$ and $e_i(0) = i + 1$ for $i > B$, and leaves every other direction and every bit completely independent with its original law.
+
+In Section~\ref{sec:rev-env} we show that $\P(\tree) = \P(\G_V) = \det(I - P) > 0$, that $\mathcal{L}(b(0) \mid \G_V) = \pi_V$, and that single-particle additions lift to an invertible measure-preserving $\Z^V$-action $(U_v)_{v \in \Z^V}$ on $\P(\,\cdot \mid \G_V)$ (Proposition~\ref{pr:rev-env}). Our main theorem constructs a family of coordinate bijections $(\Phi_t)_{t \in \Z^V}$ from $\P(\,\cdot \mid \tree)$ onto $\P(\,\cdot \mid \G_V)$ indexed by arbitrary signed integer source profiles~$t$.
 
 \begin{theorem}\label{th:map}
-For any deterministic $t\in\Z^V$ solve
+For every finite transient network $(V, P, (\lambda_i)_{i \in V})$ and every deterministic signed integer source $t \in \Z^V$, almost surely under $\P(\,\cdot \mid \tree)$ the system
 \begin{equation}\label{eq:signed}
- z=t+C_e(y),\qquad y=z-\bx(z)
+ z = t + C_e(y)\,, \qquad y = z - \bx(z)
 \end{equation}
-using the least solution in $z$. The map $\Phi_t$ shifting $e$ by $y$ and $b$ by $z$, so the corresponding entries are now at zero, takes the law conditional on $\tree$ bijectively modulo null sets to the law conditional on $\G_V$. In particular $\bx(z)$ has the wired stationary law $\pi_V$. The counts $z,y$ are nondecreasing in $t$. If $v\ge0$ is another integer vector, then
-\[
- \Phi_{t+v}=U_v\Phi_t,
-\]
-where $U_v$ is the stationary addition action of \texttt{reverse.tex}. The increment of $z$ is the vector of numbers of arrivals in this forward operation and the increment of $y$ counts departures, with the corresponding signed differences for each edge.
+admits a unique coordinatewise least solution $(z, y) \in \Z^V \times \Z^V$. Shifting each direction stack~$e_i$ by~$y_i$ and each bit stack~$b_i$ by~$z_i$ (so $e_i(y_i)$ and $b_i(z_i)$ move to index~$0$) defines a map~$\Phi_t$ taking $\P(\,\cdot \mid \tree)$ bijectively modulo null sets onto $\P(\,\cdot \mid \G_V)$, with inverse given by solving
+\begin{equation}\label{eq:inv}
+ u = \bx'(0) - t + C_{e'}(u)
+\end{equation}
+for the least signed solution~$u$ on $(e', b') \in \G_V$ and shifting $e'$ by~$u$ and $b'$ by $u - \bx'(0)$. In particular:
+\begin{enumerate}
+\item[(i)] The terminal bits $\bx(z)$ have exact distribution~$\pi_V$, and $(z, y)$ are coordinatewise nondecreasing in~$t$.
+\item[(ii)] For every $v \in \N_0^V$, $\Phi_{t + v} = U_v \Phi_t$, and the increments of $z$, $y$, and $Q_{ij}(y_i)$ count the forward arrivals, departures, and directed edge transitions of adding~$v$ to the stationary configuration $\bx(z)$.
+\end{enumerate}
 \end{theorem}
 
+In Section~\ref{sec:mean} we establish the exact linear mean response $\E[y] = M^{-1}(t - m)$ (where $M = I - P^{\mathsf{T}}$ and $m_i = \pi_V(\eta_i = 1)$) and identify the two extremes $t \leq 0$ and $t \geq \uvec_V$ (Proposition~\ref{pr:mean}). In Section~\ref{sec:intertwine} we prove that shifting~$t$ by $v \in \Z^V$ corresponds on $\P(\,\cdot \mid \tree)$ to a measure-preserving ordinary killed random walk shift~$R_v$ satisfying $\Phi_{t + v} = \Phi_t R_v$ (Proposition~\ref{pr:intertwine}). Throughout, $\N_0 = \{0, 1, 2, \ldots\}$ and inequalities between vectors are coordinatewise.
+
+\section{Conditioned two-sided stacks and the stationary action}\label{sec:rev-env}
+
+We first establish the properties of $\P(\,\cdot \mid \G_V)$ and $\P(\,\cdot \mid \tree)$ needed for Theorem~\ref{th:map}.
+
+\begin{proposition}\label{pr:rev-env}
+Set $M = I - P^{\mathsf{T}}$. Under the two-sided product measure~$\P$:
+\begin{enumerate}
+\item[(i)] Both events $\G_V$ and $\tree$ satisfy $\P(\G_V) = \P(\tree) = \det(I - P) > 0$, and $\mathcal{L}(b(0) \mid \G_V) = \pi_V$.
+\item[(ii)] There is an invertible commuting $\Z^V$-action $(U_v)_{v \in \Z^V}$ preserving $\P(\,\cdot \mid \G_V)$ that lifts forward stabilization of $v \in \N_0^V$ on the fresh positive stacks ($k \geq 1$), with expected forward departure vector $M^{-1} v$ and expected directed edge count $P_{ij}(M^{-1} v)_i$ on each edge (internal or labeled sink).
+\end{enumerate}
+\end{proposition}
+
 \begin{proof}
-As in \texttt{reverse.tex}, the incoming count is monotone and the difference between input and received counts has leading term $M z$ with $M=I-P^{\mathsf T}$. Thus there is a least supersolution $z\ge t+C_e(z-\bx(z))$, it solves the equality and is monotone in $t$. More explicitly a large positive multiple of $M^{-1}\mathbf1$ rounded up is a supersolution. Coordinatewise minima preserve the inequality, and supersolutions lying below a fixed one are bounded below by the strong-law estimate and nonnegativity of $M^{-1}$. Taking the minimum and applying the right-hand side once gives equality. The argument remains valid for the corresponding ordinary walk equations. Monotonicity of $z\mapsto z-\bx(z)$ also gives the assertion for $y$.
+Observe first that~$\tree$ coincides with~$\G_V$ when all bits are set identically to~$0$: a nonzero reverse subsolution $a \in \N_0^V$ with $C_e(-a) \leq -a$ has no sink exits (total particles sent out equal total received inside~$V$), so on its nonempty support every index-zero arrow $i \mapsto e_i(0)$ stays inside the support and hence yields a directed cycle; conversely, the indicator of a directed cycle is a nonzero zero-bit reverse subsolution.
 
-Given a solution $(z,y)$ write $(e',b')$ for the shifted stacks. The difference equation for any increment $w$ in $z$ uses the signed departure increment
-\[
- w+\bx'(0)-\bx'(w).
-\]
-Hence $z$ was least if and only if $(e',b')$ passes $\G_V$. In fact a strictly smaller comparable supersolution would give exactly a nonzero reverse subsolution and if not least there is such a supersolution. The same difference calculation gives $\Phi_{t+v}=U_v\Phi_t$ by translating the entire set of supersolutions. The departure increments and edge counts follow directly.
+For $z \in \Z^V$, set $d_i(z_i) = z_i + b_i(0) - b_i(z_i)$, $C(z)_j = \sum_{i \in V} Q_{ij}(d_i(z_i))$, and $H_\omega(z) = z - C(z)$ (so $C(-a) = -C^-(a)$). Let $\Tr_z$ shift $b_i(z_i)$ and $e_i(d_i(z_i))$ to index~$0$; then $(\Tr_z)_{z \in \Z^V}$ is a $\P$-preserving $\Z^V$-action obeying $H_{\Tr_z\omega}(x) = H_\omega(z + x) - H_\omega(z)$. Since $M^{-1} = \sum_{k = 0}^\infty (P^{\mathsf{T}})^k$ is entrywise nonnegative and $w := M^{-1}\uvec_V$ satisfies $w_i \geq 1$, the strong law of large numbers in both directions of every stack yields $H_\omega(z) = M z + o(\|z\|_\infty)$ a.s.\ uniformly as $\|z\|_\infty \to \infty$.
 
-To invert the map on $\G_V$, take the least solution
-\begin{equation}\label{eq:inv}
- u=\bx'(0)-t+C_{e'}(u).
-\end{equation}
-Shift $e'$ by $u$ and $b'$ by $u-\bx'(0)$. The resulting directions pass $\tree$ by selection for ordinary walk. With $y=-u$, $z=\bx'(0)-u$, the signed identity $C_e(-u)=-C_{e'}(u)$ gives \eqref{eq:signed}. This solution is least by the assumed selection of $(e',b')$. Conversely for a forward image from $\tree$ the candidate $-y$ solves \eqref{eq:inv} and is least since the original directions pass $\tree$. This proves the inverse claim. On each piece of the countable partition by $(z,y)$ the forward shift is a fixed translation preserving product measure. The pieces map disjointly onto $\G_V$ up to null sets, proving the conditional law assertion.
+Consequently, for every $t \in \Z^V$, large multiples $\lceil K w \rceil$ satisfy $H_\omega(z) \geq t$, coordinatewise minima preserve supersolutions by monotonicity of~$C$, and supersolutions below a fixed one are bounded below (otherwise normalizing a diverging sequence produces $v \leq 0$ with $\|v\|_\infty = 1$ and $M v \geq 0$, contradicting $M^{-1} \geq 0$). Thus a unique coordinatewise least supersolution $z_\omega(t)$ exists a.s.\ simultaneously for all $t \in \Z^V$, satisfies $H_\omega(z_\omega(t)) = t$, and characterizes~$\G_V$ via $\Tr_z\omega \in \G_V \Longleftrightarrow z = z_\omega(H_\omega(z))$. Counting $z \in [-K, K]^V \cap \Z^V$ with $\Tr_z\omega \in \G_V$ equals counting $t \in \Z^V$ with $z_\omega(t) \in [-K, K]^V$; because $M^{-1} H_\omega(z) = z + o(\|z\|_\infty)$, dividing by $(2 K + 1)^{|V|}$, letting $K \to \infty$, and taking expectations yields $\P(\G_V) = \det M = \det(I - P) > 0$. Repeating with zero bits proves $\P(\tree) = \det(I - P)$.
+
+On~$\G_V$, define $U_v\omega = \Tr_{z_\omega(v)}\omega$. By the cocycle identity and minimality, $U_v\omega \in \G_V$, $z_\omega(0) = 0$, and $z_\omega(v + h) = z_\omega(v) + z_{U_v\omega}(h)$, giving an invertible commuting $\Z^V$-action preserving $\P(\,\cdot \mid \G_V)$ (piecewise by $\P$-preserving shifts on the countable partition indexed by $z_\omega(v)$). Given~$\G_V$, the forward stacks ($k \geq 1$) remain fresh and independent of the past ($k \leq 0$); processing $v \in \N_0^V$ arrivals one by one from initial sleepers $b(0)$ produces cumulative departures $d_i(z_i)$ and terminates at $z_\omega(v)$ by a first-excess comparison, with finite expectations by bounded-batch sink routing. Exact sampling~\citep[Theorem~1]{LL24} implies that adding $\uvec_V$ maps every time-zero bit law to~$\pi_V$, and invariance of $\P(\,\cdot \mid \G_V)$ under $U_{\uvec_V}$ forces $\mathcal{L}(b(0) \mid \G_V) = \pi_V$. Finally, by stationarity of~$\pi_V$, the expected forward arrival vector and expected forward departure vector coincide: calling this common finite vector~$u$, Wald's identity on fresh forward jumps gives $u = v + P^{\mathsf{T}} u$, so $u = M^{-1} v$ and each directed edge from~$i$ has expected count $P_{ij} u_i$.
 \end{proof}
 
-\section{Mean response and two extremes}
-Let $m_i=\pi_V(\eta_i=1)$. With signed exits and expectations taken in the experiment conditioned on $\tree$,
+\section{The coordinate bijection}\label{sec:map}
+
+We now prove Theorem~\ref{th:map}.
+
+\begin{proof}[Proof of Theorem~\ref{th:map}]
+Because $z \mapsto z - \bx(z)$ is coordinatewise nondecreasing and differs from~$z$ by at most~$1$, the strong law gives $z - C_e(z - \bx(z)) = M z + o(\|z\|_\infty)$ a.s.\ uniformly as $\|z\|_\infty \to \infty$, and likewise $u - C_{e'}(u) = M u + o(\|u\|_\infty)$. The exact same supersolution-minimum argument as in Proposition~\ref{pr:rev-env} yields a unique coordinatewise least solution $(z, y)$ of~\eqref{eq:signed} for every $t \in \Z^V$, nondecreasing in~$t$, and a unique coordinatewise least signed solution~$u$ of~\eqref{eq:inv}.
+
+Given a solution $(z, y)$ of~\eqref{eq:signed}, let $(e', b') = \Phi_t(e, b)$ be the shifted stacks with $e_i(y_i)$ and $b_i(z_i)$ at index~$0$. For an arbitrary increment $w \in \Z^V$, replacing $z$ by $z + w$ changes~$y$ by $w + \bx'(0) - \bx'(w)$, so $z + w$ is a supersolution of~\eqref{eq:signed} if and only if $H_{(e', b')}(w) \geq 0$. Consequently, $z$ is the least supersolution of~\eqref{eq:signed} if and only if there is no nonzero $a \in \N_0^V$ with $H_{(e', b')}(-a) \geq 0$, i.e., if and only if $(e', b') \in \G_V$. The exact same shift of the set of supersolutions shows that for $v \in \N_0^V$, the least solution for $t + v$ equals $z + z_{(e', b')}(v)$, proving $\Phi_{t + v} = U_v \Phi_t$ together with the arrival, departure, and edge-count increment assertions of~(ii).
+
+To invert~$\Phi_t$ on~$\G_V$, start from $(e', b') \in \G_V$, solve~\eqref{eq:inv} for its least signed solution~$u$, and shift $e'$ by~$u$ and $b'$ by $u - \bx'(0)$ to obtain $(e, b)$. By the zero-bit selection equivalence in Proposition~\ref{pr:rev-env}, minimality of~$u$ in~\eqref{eq:inv} implies $e \in \tree$. Putting $y = -u$ and $z = \bx'(0) - u$ gives $\bx(z) = \bx'(0)$, $y = z - \bx(z)$, and $C_e(y) = -C_{e'}(u) = \bx'(0) - t - u = z - t$, so $(z, y)$ solves~\eqref{eq:signed}; moreover, $(z, y)$ is least because $(e', b') \in \G_V$. Conversely, starting from $(e, b) \in \tree$ with least solution $(z, y)$ of~\eqref{eq:signed}, $-y$ solves~\eqref{eq:inv} on $(e', b') = \Phi_t(e, b)$ and is least because $e \in \tree$. Thus $\Phi_t$ is a bijection from~$\tree$ onto~$\G_V$ modulo null sets. Partitioning~$\tree$ into the countable disjoint pieces indexed by $(z, y)$, on each piece $\Phi_t$ acts as a deterministic $\P$-preserving shift, and the images disjointly exhaust~$\G_V$ modulo null sets; since $\P(\tree) = \P(\G_V)$, $\Phi_t$ maps $\P(\,\cdot \mid \tree)$ onto $\P(\,\cdot \mid \G_V)$. In particular, $\bx(z) = \bx'(0)$ has law~$\pi_V$ by Proposition~\ref{pr:rev-env}(i).
+\end{proof}
+
+\section{Mean response and the two extremes}\label{sec:mean}
+
+Write $m \in (0, 1)^V$ for the stationary mean occupancy vector $m_i = \pi_V(\eta_i = 1)$, and set $M = I - P^{\mathsf{T}}$.
+
+\begin{proposition}\label{pr:mean}
+Under $\P(\,\cdot \mid \tree)$ in Theorem~\ref{th:map}, for every deterministic $t \in \Z^V$, the signed counts $(z, y)$ are integrable and satisfy
 \begin{equation}\label{eq:mean}
- \E y=M^{-1}(t-m),\qquad \E Q_{ij}(y_i)=P_{ij}\E y_i,
+ \E[y] = M^{-1}(t - m)\,, \qquad
+ \E\big[Q_{ij}(y_i)\big] = P_{ij}\,\E[y_i]
 \end{equation}
-using the corresponding jump probabilities for sink labels. In particular the mean signed exit at a specified sink is the sum of $t_i-m_i$ against the hitting probability of that sink from $i$.
+for all internal and labeled sink edges out of~$i$ (so the mean signed exit through a specified sink equals $\sum_{i \in V} (t_i - m_i) h_i$, where $h_i$ is the probability that a killed random walk from~$i$ exits through that sink). Moreover:
+\begin{enumerate}
+\item[(i)] Whenever $t \leq 0$, we have $z \leq 0$ and $u = -y \geq 0$; conditional on the terminal bits $\eta = \bx(z) \sim \pi_V$, the negatives $-Q_{ij}(y_i)$ of the signed edge counts have the exact joint law of the jump counts of independent killed random walks routing $\eta - t$ particles to~$\partial$.
+\item[(ii)] Whenever $t \geq \uvec_V$, we have $z \geq \uvec_V$ and $y \geq 0$, and $(z, y, \bx(z))$ coincide pathwise with ordinary forward activated random walk stabilization starting from~$t$ initially active particles on the fresh positive stacks ($k \geq 1$).
+\end{enumerate}
+\end{proposition}
 
-Indeed for $t=0$, the inverse formula \eqref{eq:inv} describes routing $\bx'(0)$ to the sinks by ordinary walks. Here a detail is needed because $e'$ need not pass $\tree$. For arbitrary directions, ordinary forward routing produces the least \emph{nonnegative} solution, whereas \eqref{eq:inv} asks for the least signed one. In this case $z\le0$ because zero is a supersolution of \eqref{eq:signed}, so $u=-y\ge0$. This makes the two coincide. The forward directions in $e'$ beyond zero are independent of $\bx'(0)$ and fresh under $\G_V$. Hence conditional on the terminal bits, the negatives of the signed directed counts in \eqref{eq:signed} have the joint law of jump counts of independent walks from those particles to absorption. This proves \eqref{eq:mean} at zero. The same description holds for $t\le0$ with walk input $\bx'(0)-t$. For any increase of $t$ by $v\ge0$, Theorem~\ref{th:map} identifies the increments with ordinary stationary ARW stabilization, of mean departure vector $M^{-1}v$ and with the prescribed mean split between destinations, as shown in \texttt{reverse.tex}. By comparison with a common upper input this proves \eqref{eq:mean} and integrability for all signed $t$.
+\begin{proof}
+Consider first $t \leq 0$. Because $z = 0$ gives $y = -\bx(0) \leq 0$ and hence $t + C_e(y) \leq 0 = z$, the zero vector is a supersolution of~\eqref{eq:signed}; minimality forces $z \leq 0$ and $u = -y = \bx(z) - z \geq 0$. In the inverse equation~\eqref{eq:inv} on $(e', b') = \Phi_t(e, b) \in \G_V$, notice that although $e'$ need not lie in~$\tree$, the fact that $u \geq 0$ implies that~$u$ coincides with the least nonnegative solution of $u = \bx'(0) - t + C_{e'}(u)$—which is precisely ordinary forward routing of $\bx'(0) - t \geq 0$ particles along the forward directions $(e'_i(k))_{k \geq 1}$ to absorption at~$\partial$. Under $\P(\,\cdot \mid \G_V)$, these forward directions are fresh and independent of the past (including $\bx'(0) \sim \pi_V$). Therefore, conditional on $\eta = \bx'(0)$, the jump counts $Q'_{ij}(u_i) = -Q_{ij}(y_i)$ have the exact joint law of independent killed walks from $\eta - t$ to~$\partial$, proving~(i) and establishing~\eqref{eq:mean} for every $t \leq 0$ (including $t = 0$).
 
-At the other extreme, $t\ge\mathbf1$, the counts equal ordinary ARW stabilization starting from $t$ active particles. To see this, $z\ge\mathbf1$ for the signed solution. Otherwise, for $a=(\mathbf1-z)_+$ we have $y\ge -a$, hence $a\le -C_e(-a)$, contradicting $\tree$ for nonzero $a$. Thus $y\ge0$. One can process one input at each site followed by the pending inputs on the fresh forward stacks. Its least nonnegative arrival counts with those initial inputs must equal $z$, by the first-excess argument. 
+For an arbitrary signed $t \in \Z^V$, write $t = t^- + v$ with $t^- = t \wedge 0 \leq 0$ and $v = t_+ \geq 0$. By Theorem~\ref{th:map}(ii) and Proposition~\ref{pr:rev-env}(ii), increasing the source from $t^-$ to $t^- + v$ adds an integrable forward stationary stabilization increment whose departure vector has mean $M^{-1} v$ and whose edge counts have mean $P_{ij}(M^{-1} v)_i$. Adding to~\eqref{eq:mean} at $t^-$ establishes integrability and~\eqref{eq:mean} for all $t \in \Z^V$.
 
-\section{Change of source as an ordinary walk shift}
-For $v\in\Z^V$ let $q$ solve $q=v+C_e(q)$ with the least signed solution on $\tree$. Define $R_v$ to shift \emph{both} the directions and the bits by $q$. These are commuting measure-preserving maps under the law conditional on $\tree$, by the ordinary walk action and independence of the bits. Direct substitution in \eqref{eq:signed} gives
-\[
- \Phi_{t+v}=\Phi_t R_v .
-\]
-Indeed after subtracting $q$ from $z$ and $y$ the equations in the shifted environment have source $t$, and the transformation preserves leastness. Thus $\Phi_t$ intertwines the ordinary walk and ARW actions. For $v\ge0$ the shift $q$ uses only the ordinary walks routing $v$ to the sink, independently of the bits.
+Finally, suppose $t \geq \uvec_V$, and set $a = (\uvec_V - z)_+ \in \N_0^V$. Then $y = z - \bx(z) \geq z - \uvec_V \geq -a$, so monotonicity of $C_e$ yields
+\begin{equation*}
+ a \leq \uvec_V - z = \uvec_V - t - C_e(y) \leq -C_e(-a)\,,
+\end{equation*}
+meaning that~$a$ is a zero-bit reverse subsolution for~$e$. Because $e \in \tree$, this forces $a = 0$, so $z \geq \uvec_V$ and hence $y = z - \bx(z) \geq 0$. Processing the $t$ active inputs one arrival at a time on the fresh positive stacks $(e_i(k), b_i(k))_{k \geq 1}$ produces cumulative departures $z_i - b_i(z_i)$ after $z_i \geq 1$ arrivals and terminates at~$z$ by the first-excess comparison, proving~(ii).
+\end{proof}
 
-\paragraph{Scope.}
-The source $t$ can, for instance, have counts on every interval within one of its length times the critical density. All terminal marginals then still have the exact wired law. The construction does not on its own control the variance of the signed flux or the law of a window as the sinks recede.
+\section{Intertwining ordinary walk shifts and addition}\label{sec:intertwine}
+
+For every $v \in \Z^V$ and $(e, b) \in \tree$, let $q = q_e(v) \in \Z^V$ be the unique coordinatewise least signed solution of the ordinary killed walk equation
+\begin{equation*}
+ q = v + C_e(q)\,,
+\end{equation*}
+which exists almost surely by Proposition~\ref{pr:rev-env} (zero-bit case). Define $R_v(e, b)$ by shifting both the direction stack $e_i$ and the bit stack $b_i$ by $q_i$ at every site $i \in V$.
+
+\begin{proposition}\label{pr:intertwine}
+The maps $(R_v)_{v \in \Z^V}$ form a commuting group action of~$\Z^V$ preserving $\P(\,\cdot \mid \tree)$ and intertwining with the stationary addition action $(U_v)_{v \in \Z^V}$ via
+\begin{equation*}
+ \Phi_{t + v} = \Phi_t \circ R_v \qquad (t, v \in \Z^V)\,.
+\end{equation*}
+Moreover, when $v \in \N_0^V$, the shift $q_e(v) \geq 0$ uses only the ordinary forward random walks routing~$v$ to~$\partial$, independently of all sleep bits.
+\end{proposition}
+
+\begin{proof}
+Because $q_e(v)$ depends only on~$e$, Proposition~\ref{pr:rev-env} applied with zero bits shows that shifting~$e$ by $q_e(v)$ is a commuting measure-preserving $\Z^V$-action on $\P(\,\cdot \mid \tree)$; shifting the independent i.i.d.\ bit stacks~$b$ by the same $e$-measurable vector $q_e(v)$ preserves both the product law of~$b$ and independence from~$e$, so $(R_v)_{v \in \Z^V}$ preserves $\P(\,\cdot \mid \tree)$ and forms a commuting group action.
+
+Write $(\tilde{e}, \tilde{b}) = R_v(e, b)$, so $C_{\tilde{e}}(\tilde{y}) = C_e(q + \tilde{y}) - C_e(q)$ and $\tilde{\bx}(\tilde{z}) = \bx(q + \tilde{z})$. Substituting $z = q + \tilde{z}$ and $y = q + \tilde{y}$ into~\eqref{eq:signed} for source $t + v$ gives
+\begin{equation*}
+ q + \tilde{z} = t + v + C_e(q + \tilde{y})
+ \quad \Longleftrightarrow \quad
+ \tilde{z} = t + C_{\tilde{e}}(\tilde{y})
+\end{equation*}
+(using $q = v + C_e(q)$) and $y = z - \bx(z) \Longleftrightarrow \tilde{y} = \tilde{z} - \tilde{\bx}(\tilde{z})$. Because subtracting the fixed vector~$q$ preserves coordinatewise minimality, the least solution for $t + v$ in $(e, b)$ equals $q$ plus the least solution for~$t$ in $(\tilde{e}, \tilde{b})$. Composing the two stack shifts yields $\Phi_{t + v} = \Phi_t \circ R_v$. Finally, when $v \geq 0$, $q_e(0) = 0$ on~$\tree$ and monotonicity give $q_e(v) \geq 0$, which coincides with routing~$v$ forward to~$\partial$ along the positive direction stacks $(e_i(k))_{k \geq 1}$, independently of~$b$.
+\end{proof}
+
+Notice that Theorem~\ref{th:map} and Proposition~\ref{pr:mean} allow choosing~$t$ so that on every subbox its sum stays within~$1$ of the volume times the critical density while every terminal marginal remains exactly~$\pi_V$; controlling the variance of the signed flux or local window statistics as the boundary recedes requires further multiscale analysis beyond these finite-network identities.
+
+\begin{thebibliography}{9}
+\bibitem[Levine and Liang(2024)]{LL24}
+L.~Levine and F.~Liang,
+\emph{Exact sampling and fast mixing of activated random walk},
+Electron.\ J.\ Probab.\ 29 (2024), Paper No.~1, 1--20,
+\href{https://arxiv.org/abs/2110.14008}{arXiv:2110.14008}.
+
+\bibitem[Levine and Silvestri(2024)]{LS}
+L.~Levine and V.~Silvestri,
+\emph{Universality conjectures for activated random walk},
+Probab.\ Surv.\ 21 (2024), 1--27,
+\href{https://arxiv.org/abs/2306.01698}{arXiv:2306.01698}.
+\end{thebibliography}
+
 \end{document}

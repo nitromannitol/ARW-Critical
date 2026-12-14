@@ -1,223 +1,305 @@
-\documentclass[11pt]{article}
+\documentclass[11pt]{amsart}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
-\usepackage[bookmarksnumbered,hidelinks]{hyperref}
-\newtheorem{theorem}{Theorem}[section]
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{nicefrac}
+\usepackage[square]{natbib}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[citecolor=PineGreen,colorlinks=true,linkcolor=RoyalBlue,urlcolor=BrickRed]{hyperref}
+
 \numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\N}{\mathbb N}
-\newcommand{\E}{\mathbb E}
-\renewcommand{\P}{\mathbb P}
-\newcommand{\R}{\mathbb R}
-\newcommand{\id}{\mathrm{Id}}
-\newcommand{\st}{\preceq_{\rm st}}
-\newcommand{\ind}{\mathbf1}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\nf}{\nicefrac}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\uvec}{\mathbf{1}}
+\newcommand{\bx}{\mathbf{b}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ov}{\overline}
+\newcommand{\wt}{\widetilde}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\T}{\mathcal{T}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\h}{\mathcal{H}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\K}{\mathcal{K}}
+\newcommand{\Inv}{\mathcal{I}}
 \newcommand{\Var}{\operatorname{Var}}
 \newcommand{\Cov}{\operatorname{Cov}}
-\newcommand{\tv}{\mathrm{TV}}
-\newcommand{\eps}{\varepsilon}
-\newcommand{\dist}{\operatorname{dist}}
-\newcommand{\norm}[1]{\left\Vert #1\right\Vert}
-\newcommand{\abs}[1]{\left| #1\right|}
-
-\newcommand{\Q}{\mathbb Q}
-\newcommand{\TF}{\mathcal F}
-\newcommand{\HH}{\mathcal H}
-\newcommand{\Id}{I_{\mathrm{op}}}
 \newcommand{\osc}{\operatorname{osc}}
+\newcommand{\dist}{\operatorname{dist}}
 \newcommand{\supp}{\operatorname{supp}}
-\newcommand{\diam}{\operatorname{diam}}
-\title{Return tests on the actual terminal field\\for seeded activated random walk}
-\author{Research manuscript for WP3}
-\date{13 December 2026}
+\newcommand{\mass}{\operatorname{mass}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\av}{\operatorname{Av}}
+\newcommand{\sinf}[1]{\|#1\|_\infty}
+\newcommand{\mx}[1]{|#1|_\infty}
+\newcommand{\psin}[1]{\|#1\|_{\psi_1}}
+\newcommand{\norm}[1]{\|#1\|}
+\newcommand{\abs}[1]{|#1|}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\st}{\preceq_{\mathrm{st}}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\pr}{\mathsf{P}}
+\newcommand{\ao}{\mathsf{A}}
+\newcommand{\out}{\mathsf{E}}
+\newcommand{\act}{\mathcal{C}}
+\newcommand{\atree}{\mathcal{D}_{\mathrm{tree}}}
+
+\title[Return tests on the terminal field in seeded ARW]{Return tests on the actual terminal field for seeded activated random walk}
+
 \begin{document}
-\maketitle
+
 \begin{abstract}
-We express the excess occupation in seeded activated random walk by tests starting at the terminal bits. A finite expansion separates a polynomial of the visited sites, a local function of uniformly small oscillation, and a nonnegative contribution from later returns. The last term has increasing finite-radius lower approximations with an error bounded by the probability of a still later return in one test. The coefficients and the error comparison hold simultaneously at arbitrary test depths beyond a fixed cutoff. Only the initial exploration is tilted. We also explain a separate exact linear change of basis between mean occupations and visited sets on finite networks.
+For seeded activated random walk on a finite transient network weighted by an arbitrary bounded nonnegative increasing functional $F$ of visits and departures, we express the tilted expected excess occupation through independent return tests started directly from the realized terminal sleeper field. On high-dimensional even tori with jump retention $p\in[1/2,1)$ and sleeper density within $O(d^{-1})$ of $s=\lambda/(1+\lambda)$, a finite-order expansion separates a linear range term, a leading adjacent-pair visit term, bounded-diameter higher visit-indicator terms controlled by walk kernels, a local function of single-site oscillation $O(d^{-q})$, a relative-entropy error $O_\lambda(\sqrt{T\mathcal{H}})$, and a nonnegative late-return remainder admitting simultaneous finite-radius lower approximations at every depth beyond a fixed cutoff without sparsity or independence assumptions on the terminal field. We also record a separate exact finite-network internal-DLA change of basis.
 \end{abstract}
 
-\section{The terminal identity}
+\maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
 
-Let $s=\lambda/(1+\lambda)$ and $u=1-s$, for sleep rate $\lambda>0$ and jump rate one. Use a finite transient network with a sink and site-independent $s$. Start with iid Bernoulli$(r)$ sleepers and any finite deterministic list of extra active inputs. Here and below we count visits including those inputs. Use $I_j$ for the indicator of a visit, $\xi_j$ for the terminal bit, $\eta_j=\xi_j-r$ and $J_A=\prod_{a\in A}(1-I_a)$.
+\section{Introduction}\label{trm:sec:intro}
 
-Optionally take a bounded nonnegative increasing function $F$ of the visit indicators and the site departure counts, with $\E F>0$. Write $\Q$ for the law weighted by $F/\E F$ and $\HH$ for its relative entropy. Put $d_i=\E(F-F_i)/\E F$ where $F_i$ denotes this observation in the process keeping $i$ weak, always retaining the last active on a visit and sending compulsory jumps. Write $T=\sum_j\E_\Q I_j$. Section 3 of \texttt{tilt.tex}, using Section 2 of \texttt{response.tex}, gives
-\begin{equation}\label{eq:cost}
- \sum_i d_i\le C_\lambda\sqrt{T\HH}
+In activated random walk on a finite transient network with sleep rate $\lambda\in(0,\infty)$ (sleep probability $s=\lambda/(1+\lambda)$ and jump probability $u=1-s$ at each lone sleep test), active particles jump according to a substochastic transition kernel $P$ (remaining mass sent to an absorbing sink) and attempt to sleep when alone, while sleeping particles awaken on contact with an active particle. By the site-instruction representation and Abelian property proved by~\citet*[Section~2 and Lemmas~2.1 and~2.4]{Rolla20}, finite stabilizations do not depend on the legal toppling order and are monotone in both initial sleepers and active inputs.
+
+Start with independent $\mathrm{Bernoulli}(r)$ sleepers and an arbitrary finite deterministic list of extra active inputs, writing $I_j$ for the visit indicator at site $j$ (including initial active inputs), $\xi_j$ for the terminal sleeper bit, and $\eta_j=\xi_j-r$. Optionally weight the law by $F/\E F$ for any bounded nonnegative increasing function $F$ of the visit indicators and site departure counts ($\E F>0$), denoting the tilted measure by $\mathbb{Q}$, its relative entropy by $\mathcal{H}=\E_{\mathbb{Q}}\log(F/\E F)$, and the tilted mean range by $T=\sum_j\E_{\mathbb{Q}}I_j$.
+
+For our main expansion, work on an even torus of sufficiently large side with uniform nearest-neighbor transition kernel $P$, degree $D=2d$, $\tau=1/D$, independent jump-retention probability $p\in[1/2,1)$ (remaining mass $1-p$ sent to the sink), and sleeper density $r=s+z\tau$ with $|z|\leq 2$. Given the realized terminal field $\xi$, define the independent return test from $i$ by sending one active particle by a jump from $i$ and stabilizing normally on $\xi$ off $i$ in breadth-first order (with the first destination at depth~$1$), stopping upon any return to $i$; write $t_i^{>h}$ for the conditional probability (given $\xi$) that this test makes its first return to $i$ strictly after depth~$h$.
+
+\subsection{Main results}
+
+Roughly speaking, we prove that for every fixed order $q\geq 4$ and cutoff $b\geq 2q$, the total tilted excess occupation $\sum_i\E_{\mathbb{Q}}\eta_i$ decomposes cleanly into a linear range term $aT$, a leading adjacent-pair visit term $\beta\tau^3\sum_i\sum_{j\sim i}\E_{\mathbb{Q}}[I_i I_j]$, bounded-diameter higher visit-indicator terms controlled by $P^l$, a local function $L(I,\xi)$ of single-site oscillation $O_*(\tau^q)$, an entropy error $O_\lambda(\sqrt{T\mathcal{H}})$, and a nonnegative late-return remainder $\sum_i\E_{\mathbb{Q}}[I_i\xi_i R_i(I,\xi)]$ whose finite-radius approximations $R_{i,h}$ match $R_i$ up to $(u\pm C_*\tau)t_i^{>h}$ simultaneously for all depths $h\geq b$ without any independence or sparsity assumption on the terminal field $(I,\xi)$. In addition, Section~\ref{trm:sec:main} records a separate exact finite-network linear change of basis relating mean occupations and visited-set laws via internal DLA kernels.
+
+Fix integers $q\geq 4$ and $b\geq 2q$, let $C_*$ denote constants depending only on $\lambda,q,b$, and take $D$ and the torus side sufficiently large.
+
+\begin{theorem}\label{trm:th:main}
+There exist a scalar $a$, coefficients $c_S$ for sets of size at least two, a local sum $L(I,\xi)$, and functions $R_i(I,\xi)$ with the following properties. For every input and weight,
+\begin{align}
+ \sum_i\E_{\mathbb{Q}}\eta_i={}&aT+
+ \beta\tau^3\sum_i\sum_{j\sim i}\E_{\mathbb{Q}}[I_iI_j]
+ +\sum_{|S|\geq 2}c_S \E_{\mathbb{Q}}\prod_{j\in S} I_j \notag\\
+ &+\E_{\mathbb{Q}} L(I,\xi)+\sum_i \E_{\mathbb{Q}}[I_i\xi_i R_i(I,\xi)]
+     +O_\lambda(\sqrt{T\mathcal{H}}),\label{trm:eq:main}\\
+ &\beta=su p^2(-z+su p+su p^2).\notag
+\end{align}
+The coefficients and the local sum are translation invariant, and for distinct $v,w$,
+\begin{equation}\label{trm:eq:kern}
+ \sum_{S\supseteq\{v,w\}}|c_S|
+ \leq C_*\tau^3 \sum_{l=1}^{l_*} P^l(v,w)
+\end{equation}
+for a fixed $l_*$. Nonzero coefficients have bounded support diameter. The local sum is a sum of polynomials of bounded support diameter in the bits and indicators. It vanishes on $I=0$ and changing $(I_j,\xi_j)$ at a single site, with all arguments treated as arbitrary binary fields, changes $L$ by at most $C_*\tau^q$.
+
+For every pair of fields there are simultaneous approximations $R_{i,h}$ for all integers $h\geq b$, depending only on the fields within distance $h+C_*$ of $i$, with $R_{i,b}=0$ and
+\begin{equation}\label{trm:eq:err}
+ (u-C_*\tau)t_i^{>h}\ \leq\ R_i-R_{i,h}\ \leq\
+ (u+C_*\tau)t_i^{>h}\,.
+\end{equation}
+In particular $R_i$ is nonnegative. Taking $\max_{b\leq l\leq h} R_{i,l}$ gives increasing nonnegative lower approximations with error at most the same upper bound.
+\end{theorem}
+
+Theorem~\ref{trm:th:main} isolates all late-return contributions directly in terms of independent return tests started from the actual terminal sleeper field $\xi$, keeping the original tilt $F$ confined strictly to the initial exploration while guaranteeing pointwise nonnegative lower approximations~\eqref{trm:eq:err} at every depth $h\geq b$.
+
+\subsection{Proof overview and organization of the paper}
+
+Because the paper is completely self-contained from the published literature, Section~\ref{rcst:sec:main} first establishes the Russo-type weak-site derivative bound and Pinsker relative-entropy inequality $\sum_i d_i\leq C_\lambda\sqrt{T\mathcal{H}}$ (Lemma~\ref{rcst:le:cost}). In Section~\ref{trm:sec:main}, we first prove the exact terminal identity (Lemma~\ref{trm:le:id}) by holding site $i$ weak and pairing each sleep test with its no-return jump branch. Iterating this identity $q$ times, splitting each return operator $C_{i,A}$ at depth $b$, controlling the resulting multi-slot coefficients by finite proposal trees and late-hit shell bounds, and evaluating the second-order adjacent-pair coefficient proves Theorem~\ref{trm:th:main}. Section~\ref{trm:sec:main} concludes with the exact finite-network internal-DLA change of basis for comparison.
+
+\section{Weak-site derivatives and relative-entropy cost}\label{rcst:sec:main}
+
+We work on a finite transient network $(V,P)$ with absorbing sink and site-independent sleep probability $s=\lambda/(1+\lambda)\in(0,1)$ ($u=1-s$). Starting with i.i.d.\ $\mathrm{Bernoulli}(r)$ sleepers and a deterministic finite vector $\alpha$ of extra active particles, let $I_j$ indicate a visit to $j$ (including an initial active input), let $R=\sum_j I_j$, and let $F$ be a bounded nonnegative increasing function of the visit indicators and site departure counts with $\E F>0$ and no direct dependence on $r$. Write $\mathbb{Q}$ for the tilted law $d\mathbb{Q}=(F/\E F)\,d\P$, $\mathcal{H}=\E_{\mathbb{Q}}\log(F/\E F)$ for its relative entropy, $T=\E_{\mathbb{Q}} R$, and $d_i=\E(F-F_i)/\E F$, where $F_i$ denotes the observation when site $i$ is held \textbf{weak} (retaining its last active particle upon a visit and performing compulsory jumps whenever at least two particles are present).
+
+\begin{lemma}\label{rcst:le:cost}
+For $r$ ranging over a fixed compact subinterval of $(0,1)$,
+\begin{equation}\label{rcst:eq:cost}
+ \sum_{i\in V} d_i\leq C_\lambda\sqrt{T\mathcal{H}}\,.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We first prove the Russo-type bound
+\begin{equation*}
+ \sum_{i\in V}\E(F-F_i)\leq \bigl((1-r)u/s+r\bigr)\,\partial_r\E F\,.
+\end{equation*}
+Fix $i\in V$ and condition on everything except the initial sleeper bit $a_i$ and the sleep gaps at $i$. Let $f(a)$ and $f_i(a)$ denote the ordinary and weak observations when $a_i=a\in\{0,1\}$. By the site-instruction gap representation (see~\citet[Section~2]{Rolla20}), cumulative departures from $i$ on $l\geq 1$ arrivals equal $l+a-\beta_{l+a-1}$ ordinarily and $l+a-1$ when $i$ is weak, so $f_i(0)\leq f(0)\leq f_i(1)\leq f(1)$ pointwise. When $a_i=0$ and $i$ is reached in the weak stabilization, a first sleep upon releasing the held particle has conditional probability~$s$ and leaves the weak observation unchanged (while if $i$ is unvisited, $f(0)=f_i(0)$). Denoting conditional expectation by $E'$, we obtain $E'f(0)\leq s f_i(0)+u f_i(1)$ and $E'(f(1)-f(0))\geq s(f_i(1)-f_i(0))$, whence $E'(f(0)-f_i(0))\leq(u/s)E'(f(1)-f(0))$, while $f(1)-f_i(1)\leq f(1)-f(0)$. Averaging over $a_i\sim\mathrm{Bernoulli}(r)$ and summing over $i\in V$ yields the bound by differentiating the finite product law.
+
+Next, reveal the random variables chronologically in a legal schedule, reading each initial bit $a_i$ only upon the first visit to $i$. At each predictable bit reveal under $\mathbb{Q}$, maximally couple the observed bit to a fresh reference $\mathrm{Bernoulli}(r)$ bit given the past. By the chain rule for relative entropy, the sum of expected conditional relative entropies over all revealed initial bits is at most $\mathcal{H}$. By Pinsker's inequality, the conditional mismatch probability at each step is at most $\sqrt{h_k/2}$ where $h_k$ is the conditional relative entropy. Because the number of revealed bits has $\mathbb{Q}$-mean $T$, Cauchy--Schwarz yields an expected discrepancy count of at most $\sqrt{T\mathcal{H}/2}$. Since unvisited bits have unchanged marginal law $\mathrm{Bernoulli}(r)$ under $\mathbb{Q}$, differentiating the finite product law gives
+\begin{equation*}
+ 0\leq r(1-r)\,\partial_r\log\E F=\E_{\mathbb{Q}}\sum_{i\in V}(a_i-r)\leq \sqrt{T\mathcal{H}/2}\,.
+\end{equation*}
+Dividing the first inequality by $\E F$ and combining with the second proves~\eqref{rcst:eq:cost}.
+\end{proof}
+
+\section{Terminal return tests and the local-plus-positive expansion}\label{trm:sec:main}
+
+\subsection{The terminal identity}
+
+Let $s=\lambda/(1+\lambda)$ and $u=1-s$, for sleep rate $\lambda>0$ and jump rate one. Use a finite transient network with a sink and site-independent $s$. Start with i.i.d. Bernoulli$(r)$ sleepers and any finite deterministic list of extra active inputs. Here and below we count visits including those inputs. Use $I_j$ for the indicator of a visit, $\xi_j$ for the terminal bit, $\eta_j=\xi_j-r$ and $J_A=\prod_{a\in A}(1-I_a)$.
+
+Optionally take a bounded nonnegative increasing function $F$ of the visit indicators and the site departure counts, with $\E F>0$. Write $\mathbb{Q}$ for the law weighted by $F/\E F$ and $\mathcal{H}$ for its relative entropy. Set $d_i=\E(F-F_i)/\E F$ where $F_i$ denotes this observation in the process keeping $i$ weak, always retaining the last active on a visit and sending compulsory jumps. Write $T=\sum_j\E_\mathbb{Q} I_j$. Lemma~\ref{rcst:le:cost} gives
+\begin{equation}
+ \sum_i d_i\leq C_\lambda\sqrt{T\mathcal{H}}
 \end{equation}
 when $r$ ranges over a sufficiently small fixed neighborhood of $s$. Indeed the one-site comparison controls the sum by the derivative of the log normalizer in $r$ with the observation fixed. The score bound uses only the $T$ expected initial-bit draws at visited sites. For $F=1$ all these costs are zero.
 
 For $i\notin A$, let $f$ be any bounded function of bits off $A\cup\{i\}$. Define $C_{i,A}f$ on the terminal field by the following independent test. Send one particle by a jump from $i$, then stabilize normally, using $\xi$ on the remaining sites. Give value zero on any delivery to $A\cup\{i\}$ and otherwise give the final value of $f$. A jump to the ordinary sink is allowed. The operator is the mean of this test conditional on $\xi$. In particular, writing $t_i=1-C_{i,\varnothing}1$, $t_i$ is a return probability.
 
-\begin{lemma}\label{l:id}
+\begin{lemma}\label{trm:le:id}
 One has
 \begin{align}
- \E_\Q[J_A \eta_i f]={}&(s-r)\E_\Q[J_A I_i f]
- +u\,\E_\Q[J_A I_i\xi_i(f-C_{i,A}f)] + e,\label{eq:id}\\
- &\hspace{25mm}|e|\le s\|f\|_\infty d_i.\notag
+ \E_\mathbb{Q}[J_A \eta_i f]={}&(s-r)\E_\mathbb{Q}[J_A I_i f]
+ +u\,\E_\mathbb{Q}[J_A I_i\xi_i(f-C_{i,A}f)] + e,\label{trm:eq:id}\\
+ &\hspace{25mm}|e|\leq s\|f\|_\infty d_i.\notag
 \end{align}
 In particular
-\begin{equation}\label{eq:basic}
- \E_\Q\eta_i=(s-r)\E_\Q I_i+u\,\E_\Q[I_i\xi_i t_i]+e,\qquad -s d_i\le e\le0 .
+\begin{equation}
+ \E_\mathbb{Q}\eta_i=(s-r)\E_\mathbb{Q} I_i+u\,\E_\mathbb{Q}[I_i\xi_i t_i]+e,\qquad -s d_i\leq e\leq0 .
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-On a miss at $i$ its original bit is unused, independently of the observation and the other factors. Hold $i$ weak until all other activity has ceased. Each time there is one active left there, test it alone. A sleep ends the procedure. After a jump, again hold $i$ weak until all other activity ceases, obtaining another test if there was a return. Each stage before a test has fresh future directions and sleep gaps. These are the legal orders and fresh-instruction rules of Section 2 of \texttt{threshold.tex}.
+On a miss at $i$ its original bit is unused, independently of the observation and the other factors. Hold $i$ weak until all other activity has ceased. Each time there is one active left there, test it alone. A sleep ends the procedure. After a jump, again hold $i$ weak until all other activity ceases, obtaining another test if there was a return. Each stage before a test has fresh future directions and sleep gaps. These are the legal toppling orders and fresh-instruction rules of the site-instruction representation~\citep[Section~2]{Rolla20}.
 
-Restrict to stages where $A$ has been missed. If the test sleeps, the terminal observation at that point is $F^{\rm stop}$. It is known just before the test since sleep does not change the departures. The other branch ends vacant at $i$ without any further test exactly when the jump has no return. Requiring continued avoidance of $A$ and evaluating $f$ on this latter branch gives $C_{i,A} f$ before the final weight. Pair the two branches at each stage and sum. This proves that
-\[
- \E_\Q[J_A I_i(1-\xi_i)f]-
- \tfrac{u}{s}\E_\Q[J_A I_i\xi_i C_{i,A}f]
-\]
-is the expectation under the original law, divided by $\E F$, on the terminal jump branches missing $A$, of $f$ times $F-F^{\rm stop}$. Each such branch is counted just once. Since $F_i\le F^{\rm stop}\le F$ on it, the absolute error is at most $\|f\|_\infty d_i$, nonnegative before taking absolute values for $f\ge0$. Rearranging gives the claims.
+Restrict to stages where $A$ has been missed. If the test sleeps, the terminal observation at that point is $F^\mathrm{stop}$. It is known just before the test since sleep does not change the departures. The other branch ends vacant at $i$ without any further test exactly when the jump has no return. Requiring continued avoidance of $A$ and evaluating $f$ on this latter branch gives $C_{i,A} f$ before the final weight. Pair the two branches at each stage and sum. This proves that
+\begin{equation*}
+ \E_\mathbb{Q}[J_A I_i(1-\xi_i)f]-
+ \tfrac{u}{s}\E_\mathbb{Q}[J_A I_i\xi_i C_{i,A}f]
+\end{equation*}
+is the expectation under the original law, divided by $\E F$, on the terminal jump branches missing $A$, of $f$ times $F-F^\mathrm{stop}$. Each such branch is counted just once. Since $F_i\leq F^\mathrm{stop}\leq F$ on it, the absolute error is at most $\|f\|_\infty d_i$, nonnegative before taking absolute values for $f\geq0$. Rearranging gives the claims.
 \end{proof}
 
-\section{Finite local terms and a positive remainder}
+\subsection{Finite local terms and a positive remainder}
 
-Take now an even torus of sufficiently large side, uniform nearest-neighbor kernel $P$ on it, and independent retention of each jump with probability $p$, sending the rest to the sink. Assume $1/2\le p<1$. Put $D=2d$, $\tau=1/D$, $r=s+z\tau$, $|z|\le2$. Distances are graph distances. Use the terminal test in breadth-first order by generations, the first destination at depth one. Stop on a forbidden delivery, including a return to $i$. Let $C_{i,A}^{h}f$ denote evaluation at the end of depth $h$, ignoring further pending jumps, still giving zero on forbidden deliveries through that depth. Define
-\[
+Take now an even torus of sufficiently large side, uniform nearest-neighbor kernel $P$ on it, and independent retention of each jump with probability $p$, sending the rest to the sink. Assume $1/2\leq p<1$. Set $D=2d$, $\tau=1/D$, $r=s+z\tau$, $|z|\leq2$. Distances are graph distances. Use the terminal test in breadth-first order by generations, the first destination at depth one. Stop on a forbidden delivery, including a return to $i$. Let $C_{i,A}^{h}f$ denote evaluation at the end of depth $h$, ignoring further pending jumps, still giving zero on forbidden deliveries through that depth. Define
+\begin{equation*}
  t_i^{>h}=C_{i,\varnothing}^{h}1-C_{i,\varnothing}1.
-\]
+\end{equation*}
 This is a conditional probability of a first return after depth $h$.
 
-Fix integers $q\ge4$ and $b\ge 2q$. Bounds $C_*$ below may depend on $\lambda,q,b$ only. Let $D$ and the torus side be sufficiently large. All coefficient estimates below are for fixed $q,b$, uniform in $p,z$. The size of the torus need only accommodate the initial expansion of bounded depth and the bounded displacements in its coefficients. Tests at later depths are ordinary tests on this same torus.
+Fix integers $q\geq4$ and $b\geq 2q$. Bounds $C_*$ below may depend on $\lambda,q,b$ only. Let $D$ and the torus side be sufficiently large. All coefficient estimates below are for fixed $q,b$, uniform in $p,z$. The size of the torus need only accommodate the initial expansion of bounded depth and the bounded displacements in its coefficients. Tests at later depths are ordinary tests on this same torus.
 
-\begin{theorem}\label{t:main}
-There exist a scalar $a$, coefficients $c_S$ for sets of size at least two, a local sum $L(I,\xi)$, and functions $R_i(I,\xi)$ with the following properties. For every input and weight,
-\begin{align}
- \sum_i\E_\Q\eta_i={}&aT+
- \beta\tau^3\sum_i\sum_{j\sim i}\E_\Q[I_iI_j]
- +\sum_{|S|\ge2}c_S \E_\Q\prod_{j\in S} I_j \notag\\
- &+\E_\Q L(I,\xi)+\sum_i \E_\Q[I_i\xi_i R_i(I,\xi)]
-     +O_\lambda(\sqrt{T\HH}),\label{eq:main}\\
- &\beta=su p^2(-z+su p+su p^2).\notag
-\end{align}
-The coefficients and the local sum are translation invariant, and for distinct $v,w$,
-\begin{equation}\label{eq:kern}
- \sum_{S\supseteq\{v,w\}}|c_S|
- \le C_*\tau^3 \sum_{l=1}^{l_*} P^l(v,w)
-\end{equation}
-for a fixed $l_*$. Nonzero coefficients have bounded support diameter. The local sum is a sum of polynomials of bounded support diameter in the bits and indicators. It vanishes on $I=0$ and changing $(I_j,\xi_j)$ at a single site, with all arguments treated as arbitrary binary fields, changes $L$ by at most $C_*\tau^q$.
+We now prove Theorem~\ref{trm:th:main}.
 
-For every pair of fields there are simultaneous approximations $R_{i,h}$ for all integers $h\ge b$, depending only on the fields within distance $h+C_*$ of $i$, with $R_{i,b}=0$ and
-\begin{equation}\label{eq:err}
- (u-C_*\tau)t_i^{>h}\ \le\ R_i-R_{i,h}\ \le\
- (u+C_*\tau)t_i^{>h}.
-\end{equation}
-In particular $R_i$ is nonnegative. Taking $\max_{b\le l\le h} R_{i,l}$ gives increasing nonnegative lower approximations with error at most the same upper bound.
-\end{theorem}
-
-No independence or sparsity assumption on the observed terminal fields is used in \eqref{eq:err}. The last functions in \eqref{eq:main} use conditional test probabilities and are independent of the original input list and weight.
+No independence or sparsity assumption on the observed terminal fields is used in~\eqref{trm:eq:err}. The last functions in~\eqref{trm:eq:main} use conditional test probabilities and are independent of the original input list and weight.
 
 
-\section{Construction of the expansion}
+\subsection{Construction of the expansion}
 
 Begin at each root $v$ with $\eta_v$. Expand products into binary monomials in the visit flags and squarefree centered bits $\eta_j$, using $\xi_j=\eta_j+r$ and the two-point relation for repeated factors. At each step use the following rules.
 \begin{enumerate}
-\item If there are no centered bits, retain the visit monomial as a terminal term. Otherwise select one of the centered bits at $i$. A visit factor $I_i$ at this bit can be removed inside the expectation, since on a miss its centered bit is unused and integrates to zero. For any other visit factors use $I_j=1-(1-I_j)$ to obtain terms with a single $J_A$. If $A$ meets the centered bit list, the expectation is zero, again by an unused bit. Thus Lemma~\ref{l:id} applies, with $f$ a product of centered bits.
-\item Use \eqref{eq:id}. In the second term write
-\[
+\item If there are no centered bits, retain the visit monomial as a terminal term. Otherwise select one of the centered bits at $i$. A visit factor $I_i$ at this bit can be removed inside the expectation, since on a miss its centered bit is unused and integrates to zero. For any other visit factors use $I_j=1-(1-I_j)$ to obtain terms with a single $J_A$. If $A$ meets the centered bit list, the expectation is zero, again by an unused bit. Thus Lemma~\ref{trm:le:id} applies, with $f$ a product of centered bits.
+\item Use~\eqref{trm:eq:id}. In the second term write
+\begin{equation*}
  f-C_{i,A} f=(f-C_{i,A}^{b} f)+(C_{i,A}^{b} f-C_{i,A} f).
-\]
+\end{equation*}
 Set the last difference aside with its factor $uJ_A I_i\xi_i$ and its coefficient. It will contribute to $R_i$. Expand all other terms back into visit monomials and centered bits. This counts as one correction.
-\item Stop after $q$ corrections, putting the entire short part generated at the $q$th correction into $L$, whether or not it has centered bits. Earlier terminal terms have at least one visit factor, since each application of \eqref{eq:id} supplies one. Use symmetry-preserving choices throughout. In particular at the second correction select $v$ if it is present as a centered bit, and otherwise select uniformly among the available centered bits. At any other tie average uniformly.
+\item Stop after $q$ corrections, putting the entire short part generated at the $q$th correction into $L$, whether or not it has centered bits. Earlier terminal terms have at least one visit factor, since each application of~\eqref{trm:eq:id} supplies one. Use symmetry-preserving choices throughout. In particular at the second correction select $v$ if it is present as a centered bit, and otherwise select uniformly among the available centered bits. At any other tie average uniformly.
 \end{enumerate}
 The expansions are linear operations on expectations. In particular discarding monomials at the first step of these rules is justified only there.
 
-\subsection{Coefficient bounds}
+\textbf{Coefficient bounds.}
 
-We give the bounds accounting for the number of placements. At each application of the second rule the first term of \eqref{eq:id} costs $O(\tau)$. In the remaining short difference a positive-depth proposal must reach some member of the old list, consisting of $i,A$ and the sites of $f$. Prepare the full bounded binary tree from the test, with independent potential directions, new bits and retentions. Once it is fixed, the difference is a function of the old data and of the bits at the proposed sites, zero if there is no such potential hit. Expanding on this bounded set has bounded absolute sum of coefficients. One can start from the value table by multiplying the binary point indicators, then center the bits. The bound is independent of $D$. Mark a proposed edge for the required hit, sum over the bounded choices, and bound its probability by $\tau$ conditional on its parent position. Forget feasibility of the edge and put its endpoint at the specified old site. Subsequent proposals then grow from that old site with independent directions. The free steps of the diagram hence form a bounded tree attached to the previous tree, with labels allowed to coincide. This argument is the finite proposal estimate of \texttt{releases.tex}, Lemma 3.1, used here with no auxiliary held sites.
+We give the bounds accounting for the number of placements. At each application of the second rule the first term of~\eqref{trm:eq:id} costs $O(\tau)$. In the remaining short difference a positive-depth proposal must reach some member of the old list, consisting of $i,A$ and the sites of $f$. Prepare the full bounded binary tree from the test, with independent potential directions, new bits and retentions. Once it is fixed, the difference is a function of the old data and of the bits at the proposed sites, zero if there is no such potential hit. Expanding on this bounded set has bounded absolute sum of coefficients. One can start from the value table by multiplying the binary point indicators, then center the bits. The bound is independent of $D$. Mark a proposed edge for the required hit, sum over the bounded choices, and bound its probability by $\tau$ conditional on its parent position. Forget feasibility of the edge and put its endpoint at the specified old site. Subsequent proposals then grow from that old site with independent directions. The free steps of the diagram hence form a bounded tree attached to the previous tree, with labels allowed to coincide. This finite-tree proposal estimate uses no auxiliary held sites.
 
 Consequently after $m$ short corrections the absolute coefficient measures are bounded by $C_*\tau^m$ times a finite sum of distributions of lists of labeled vertices on bounded trees of independent simple walk proposals rooted at the original site. Upon summing original roots, the coefficient mass at any one specified site in a specified slot is at most $C_*\tau^m$. For two slots $i,x$ it is at most
-\begin{equation}\label{eq:slots}
+\begin{equation}\label{trm:eq:slots}
  C_*\tau^m\sum_{l=0}^{l_*}P^l(i,x)
- \le C'_*\tau^{m+\dist(i,x)} .
+ \leq C'_*\tau^{m+\dist(i,x)} .
 \end{equation}
 Indeed counting measure is invariant along each path, and the steps between the two labels have the indicated walk distribution. The torus side is large enough for these bounded paths to have the usual lattice bound by specifying at least $\dist(i,x)$ directions. All dimensions and diameters of the lists are bounded in terms of the cutoffs. These estimates apply also just after the first rule, which uses only boundedly many terms.
 
-The errors $e$ of \eqref{eq:id} therefore sum in absolute value to at most $(s+C_*\tau)\sum_i d_i$ by the one-slot bound at the selected site, giving the entropy term in \eqref{eq:main}. The same one-slot bound at $m=q$, summed over slots, proves the required oscillation of $L$. Its terms all contain a visit factor from the last operation. The terminal singletons have a common coefficient $a$ by translation invariance.
+The errors $e$ of~\eqref{trm:eq:id} therefore sum in absolute value to at most $(s+C_*\tau)\sum_i d_i$ by the one-slot bound at the selected site, giving the entropy term in~\eqref{trm:eq:main}. The same one-slot bound at $m=q$, summed over slots, proves the required oscillation of $L$. Its terms all contain a visit factor from the last operation. The terminal singletons have a common coefficient $a$ by translation invariance.
 
-\subsection{The later returns}
+\textbf{The later returns.}
 
 In all terms set aside at the site $i$ factor out $I_i\xi_i$. The remaining sum, including the coefficients, is $R_i$. Define $R_{i,h}$ by replacing the full test in each of these differences by the test through depth $h$. This clearly gives the radius assertion. The term with no previous short correction contributes exactly $u t_i^{>h}$ to $R_i-R_{i,h}$. We bound the sum of the other terms pointwise.
 
 For fixed terminal data run the unrestricted test with only $i$ forbidden, stopping at the first return there. Let $Z_{ix}^{h}$ be the probability of a delivery to $x$ after depth $h$ up to and including that return, with the test continued to exhaustion if it does not return. To compare cut and full tests one can continue the same test ignoring $A$ for the bound. Thus
-\[
+\begin{equation*}
  |C_{i,A}^{h} f-C_{i,A} f|
-   \le 2\sum_{x\in \{i\}\cup A\cup\supp f} Z_{ix}^h,
- \qquad \|f\|_\infty\le1.
-\]
+   \leq 2\sum_{x\in \{i\}\cup A\cup\supp f} Z_{ix}^h,
+ \qquad \|f\|_\infty\leq1.
+\end{equation*}
 For a bounded integer $l$,
-\begin{equation}\label{eq:shell}
- \sum_{\dist(i,x)=l} Z_{ix}^h\le C_l D^l\, t_i^{>h}.
+\begin{equation}\label{trm:eq:shell}
+ \sum_{\dist(i,x)=l} Z_{ix}^h\leq C_l D^l\, t_i^{>h}.
 \end{equation}
-Here probabilities on the left concern individual hits. After depth $h$, condition on no return so far and the remaining queue. The event of a hit on a given site before termination can depend on the order if one stops at the first return. To justify the upper bound, first enlarge each event by allowing the procedure with $i$ a sink to finish even after a return. The set of resulting hits, including whether $i$ is hit, is order independent by abelianness. Now give priority at each first late hit on the shell to a shortest route to $i$. Conditional on reaching this test before a return, the chance of sending a particle along the route is at least $(up/D)^l$. Intermediate sites on the route are strictly inside the shell. The successes up to the first return are disjoint, and after that return there can be at most $D^l$ more distinct sites of the shell. This proves \eqref{eq:shell}, including $l=0$ directly.
+Here probabilities on the left concern individual hits. After depth $h$, condition on no return so far and the remaining queue. The event of a hit on a given site before termination can depend on the order if one stops at the first return. To justify the upper bound, first enlarge each event by allowing the procedure with $i$ a sink to finish even after a return. The set of resulting hits, including whether $i$ is hit, is order independent by abelianness. Now give priority at each first late hit on the shell to a shortest route to $i$. Conditional on reaching this test before a return, the chance of sending a particle along the route is at least $(up/D)^l$. Intermediate sites on the route are strictly inside the shell. The successes up to the first return are disjoint, and after that return there can be at most $D^l$ more distinct sites of the shell. This proves~\eqref{trm:eq:shell}, including $l=0$ directly.
 
-Apply \eqref{eq:slots} to the tested site $i$ and each relevant $x$, using also $x=i$ if necessary. The terms with $m\ge1$ previous corrections cost at most
-\[
- C_*\tau^m\sum_{l\le l_*}D^{-l}\sum_{\dist(i,x)=l} Z_{ix}^h
- \le C'_*\tau^m t_i^{>h}.
-\]
-The $J_A$ factors have absolute value at most one. Summing proves \eqref{eq:err} at every $h$ with the same constants.
+Apply~\eqref{trm:eq:slots} to the tested site $i$ and each relevant $x$, using also $x=i$ if necessary. The terms with $m\geq1$ previous corrections cost at most
+\begin{equation*}
+ C_*\tau^m\sum_{l\leq l_*}D^{-l}\sum_{\dist(i,x)=l} Z_{ix}^h
+ \leq C'_*\tau^m t_i^{>h}.
+\end{equation*}
+The $J_A$ factors have absolute value at most one. Summing proves~\eqref{trm:eq:err} at every $h$ with the same constants.
 
 
-\section{The leading pair coefficient}
+\subsection{The leading pair coefficient}
 
-By \eqref{eq:slots}, all terminal terms with at least three corrections satisfy the residual estimate \eqref{eq:kern}. The first correction has only the visit factor $I_v$ at its original root. In the second, if $\eta_v$ is still present in the short monomial it is selected first, so $I_v$ is dropped and then restored, with no other visit factors. Thus a two-site term at the second correction must come from the factor
-\begin{equation}\label{eq:first}
+By~\eqref{trm:eq:slots}, all terminal terms with at least three corrections satisfy the residual estimate~\eqref{trm:eq:kern}. The first correction has only the visit factor $I_v$ at its original root. In the second, if $\eta_v$ is still present in the short monomial it is selected first, so $I_v$ is dropped and then restored, with no other visit factors. Thus a two-site term at the second correction must come from the factor
+\begin{equation}\label{trm:eq:first}
  u r I_v(1-C^b_{v,\varnothing}1).
 \end{equation}
 The additional visit site $i$ is selected from the centered bits of the parenthesis.
 
-For clarity, the total absolute mass of short coefficients of that parenthesis involving a centered bit at $i\ne v$ is at most
-\begin{equation}\label{eq:loop}
+For clarity, the total absolute mass of short coefficients of that parenthesis involving a centered bit at $i\neq v$ is at most
+\begin{equation}\label{trm:eq:loop}
  C_*\sum_{l,m=1}^{l_*}P^l(v,i)P^m(i,v).
 \end{equation}
-Fix the proposal arrays. For dependence on that bit, a path of proposals must first reach $i$. There must then be a sequence of edges transmitting a difference back to $v$. Indeed use common addresses for the two old-bit choices. If the return indicators differ, continue the test with $v$ as a sink up to the cutoff, recording whether it was reached. Changed deliveries can result only from a changed arrival or a changed stored bit at their source. A stored difference can be carried forward at the same site or can arise from a changed arrival. Following this dependence backwards from the first different hit gives an ordered chain of edges from $i$ to $v$, allowing waits. Its directions and those of the initial path use disjoint addresses. There are boundedly many choices of both lists, and dropping every condition except the two displacements gives \eqref{eq:loop} by independence. The bounded change of basis preserves this estimate. If $\dist(v,i)\ge2$, each return kernel is at most $C_*\tau^2$. Multiplying by the second correction cost $C_*\tau$ gives \eqref{eq:kern}.
+Fix the proposal arrays. For dependence on that bit, a path of proposals must first reach $i$. There must then be a sequence of edges transmitting a difference back to $v$. Indeed use common addresses for the two old-bit choices. If the return indicators differ, continue the test with $v$ as a sink up to the cutoff, recording whether it was reached. Changed deliveries can result only from a changed arrival or a changed stored bit at their source. A stored difference can be carried forward at the same site or can arise from a changed arrival. Following this dependence backwards from the first different hit gives an ordered chain of edges from $i$ to $v$, allowing waits. Its directions and those of the initial path use disjoint addresses. There are boundedly many choices of both lists, and dropping every condition except the two displacements gives~\eqref{trm:eq:loop} by independence. The bounded change of basis preserves this estimate. If $\dist(v,i)\geq2$, each return kernel is at most $C_*\tau^2$. Multiplying by the second correction cost $C_*\tau$ gives~\eqref{trm:eq:kern}.
 
 For $i\sim v$, the return through the first destination in exactly two steps contributes
-\[
+\begin{equation*}
  p^2\tau^2\sum_{i\sim v}\big(u+(1-up\tau)\xi_i\big)
-\]
-to the parenthesis in \eqref{eq:first}. Indeed an arrival at old bit $c$ sends $1+c-b'$ jumps, with $\P(b'=1)=s$. The probability at least one goes back, including retention, is $p\tau[u+(1-up\tau)c]$. Longer first returns require a walk of length at least four back to the root, at bounded depth, hence have absolute coefficient mass at most $C_*\tau^2$ by the proposal bound. By symmetry and the bounded number of slots the part involving a specified neighbor is at most $C_*\tau^3$. Such terms contribute only $O_*(\tau^4)$ per oriented pair after the second correction. It remains to compute the two-site term from
-\[
+\end{equation*}
+to the parenthesis in~\eqref{trm:eq:first}. Indeed an arrival at old bit $c$ sends $1+c-b'$ jumps, with $\P(b'=1)=s$. The probability at least one goes back, including retention, is $p\tau[u+(1-up\tau)c]$. Longer first returns require a walk of length at least four back to the root, at bounded depth, hence have absolute coefficient mass at most $C_*\tau^2$ by the proposal bound. By symmetry and the bounded number of slots the part involving a specified neighbor is at most $C_*\tau^3$. Such terms contribute only $O_*(\tau^4)$ per oriented pair after the second correction. It remains to compute the two-site term from
+\begin{equation*}
  u r p^2\tau^2\,I_v\eta_i.
-\]
+\end{equation*}
 
-Apply \eqref{eq:id} after writing $I_v=1-J_{\{v\}}$. At the second correction its short part inside the expectation is
-\begin{equation}\label{eq:second}
+Apply~\eqref{trm:eq:id} after writing $I_v=1-J_{\{v\}}$. At the second correction its short part inside the expectation is
+\begin{equation}\label{trm:eq:second}
  (s-r)I_i I_v
  + u I_i \xi_i
  \left[ I_v (1-C^b_{i,\varnothing}1)
        -(1-I_v)(C^b_{i,\varnothing}1-C^b_{i,\{v\}}1)\right].
 \end{equation}
-The constant in the centered-bit expansion of each test is its expectation on iid Bernoulli$(r)$ bits. Neither test uses $\xi_i$. The first parenthesis has constant $p^2\tau(u+r)+O_*(\tau^2)=p^2\tau+O_*(\tau^2)$. The second has constant $p\tau+O_*(\tau^2)$, since a first jump to $v$ accounts for $p\tau$, the chance of this followed by a return through bounded depth is $O_*(\tau^2)$, and reaching $v$ by a path of length at least three costs $O_*(\tau^2)$ on the bipartite lattice. Thus the pair coefficient of \eqref{eq:second} after eliminating centered bits at this step is
-\[
+The constant in the centered-bit expansion of each test is its expectation on i.i.d. Bernoulli$(r)$ bits. Neither test uses $\xi_i$. The first parenthesis has constant $p^2\tau(u+r)+O_*(\tau^2)=p^2\tau+O_*(\tau^2)$. The second has constant $p\tau+O_*(\tau^2)$, since a first jump to $v$ accounts for $p\tau$, the chance of this followed by a return through bounded depth is $O_*(\tau^2)$, and reaching $v$ by a path of length at least three costs $O_*(\tau^2)$ on the bipartite lattice. Thus the pair coefficient of~\eqref{trm:eq:second} after eliminating centered bits at this step is
+\begin{equation*}
  \tau(-z+su p^2+su p)+O_*(\tau^2).
-\]
-Multiplication gives the asserted $\beta\tau^3+O_*(\tau^4)$ per oriented adjacent pair. The remainder is allowed by \eqref{eq:kern} since $P(v,i)=\tau$. This proves Theorem~\ref{t:main}.
+\end{equation*}
+Multiplication gives the asserted $\beta\tau^3+O_*(\tau^4)$ per oriented adjacent pair. The remainder is allowed by~\eqref{trm:eq:kern} since $P(v,i)=\tau$. This proves Theorem~\ref{trm:th:main}.
 
 
-\section{A separate exact finite transform}
+\subsection{A separate exact finite transform}
 
-For comparison we give a finite change of basis requiring no truncation. Use the original, untilted finite network, $0\le r<1$, and row kernels. Let $K(E,S)$ denote the probability of exact visited set $S$ starting from one extra active on each site of $E$ with the usual iid sleepers. Then $K$ is supported on $S\supseteq E$ and invertible. Indeed $K(E,E)\ge ((1-r)s)^{|E|}$ by absence of sleepers there and immediate sleeps.
+For comparison we give a finite change of basis requiring no truncation. Use the original, untilted finite network, $0\leq r<1$, and row kernels. Let $K(E,S)$ denote the probability of exact visited set $S$ starting from one extra active on each site of $E$ with the usual i.i.d. sleepers. Then $K$ is supported on $S\supseteq E$ and invertible. Indeed $K(E,E)\geq ((1-r)s)^{|E|}$ by absence of sleepers there and immediate sleeps.
 
 Let $A_i$ be the internal DLA kernel on sets, adding a walk at $i$, adjoining the first site outside the current set if reached before exit. Use $A_\alpha=\prod_i A_i^{\alpha_i}$ in any fixed order. For any function $f$ of terminal bits let $Y_f(E)$ be its mean from one extra active per member of $E$. For general deterministic $\alpha$ one has
-\[
+\begin{equation*}
  \P_\alpha\{\text{visited set}=S\}=(\delta_\varnothing A_\alpha K)(S),
  \qquad
  \E_\alpha f(\xi)=\E_\alpha[(K^{-1}Y_f)(\{i:I_i=1\})].
-\]
+\end{equation*}
 In fact first route just the extra inputs by internal DLA, keeping one active at every occupied site of this preliminary procedure. When a new extra visits such a site, a compulsory jump can route the surplus, leaving the reserved active and any original sleeper particle. The latter has been awakened but is still present. One may couple the routing with independent directions without looking at any original bits. After this stage the fresh instructions give the law for one extra input per preliminary occupied site, since its original bit is activated on that input. The preliminary set includes all sites visited so far. This proves both equalities, with uniqueness of the representing function from invertibility.
 
 There is an exact diagonal formula. Let $z_i(E)$ be the probability for the walk to reach the sink without visiting a vertex outside $E$, and $a(E)$ the probability that one active per site in $E$, without sleepers, makes no visit outside $E$. Then
-\[
+\begin{equation*}
  K(E,E)=a(E)\prod_{i\in E}(1-r+r z_i(E)).
-\]
+\end{equation*}
 To see this, hold one particle everywhere in $E$ and first route every surplus particle to the sink, requiring avoidance of the other sites. If all succeed the held particles are on fresh stacks. In particular when no site of $E$ has an edge to the sink, $z_i(E)=0$ and $a(E)$ is the full-state probability of the wired sampler on $E$, by conservation.
 
-Adding one further particle acts on the range distribution by $K^{-1}A_iK$, supported from $S$ to supersets of $S\cup\{i\}$. For $i\notin S$ the coefficient at $S\cup\{i\}$ is $K(S\cup\{i\},S\cup\{i\})/K(S,S)$ by triangularity. These are linear identities. As documented by the finite examples in \texttt{FAILED.md}, entries of the transformed kernels and mixed coefficients of the representing function need not all be nonnegative. The positive remainder comparison of Theorem~\ref{t:main} uses the actual bits and does not require any sign for the inverse matrix.
+Adding one further particle acts on the range distribution by $K^{-1}A_iK$, supported from $S$ to supersets of $S\cup\{i\}$. For $i\notin S$ the coefficient at $S\cup\{i\}$ is $K(S\cup\{i\},S\cup\{i\})/K(S,S)$ by triangularity. These are linear identities. In general, entries of the transformed kernels and mixed coefficients of the representing function need not all be nonnegative. The positive remainder comparison of Theorem~\ref{trm:th:main} uses the actual bits and does not require any sign for the inverse matrix.
+
+\begin{thebibliography}{99}
+\bibitem[Rolla(2020)]{Rolla20} L.~T.~Rolla, \emph{Activated random walks on $\mathbb{Z}^d$}, Probab.\ Surv.\ \textbf{17} (2020), 478--544, DOI~\href{https://doi.org/10.1214/19-PS339}{10.1214/19-PS339} (\href{https://arxiv.org/abs/1906.05037}{arXiv:1906.05037}).
+\end{thebibliography}
+
 \end{document}

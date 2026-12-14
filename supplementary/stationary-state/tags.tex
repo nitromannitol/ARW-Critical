@@ -1,244 +1,224 @@
-\documentclass[11pt]{article}
+\documentclass[11pt]{amsart}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amsthm,amssymb,mathtools}
-\usepackage[hidelinks]{hyperref}
-\newtheorem{theorem}{Theorem}
-\newtheorem{lemma}[theorem]{Lemma}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[square]{natbib}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[citecolor=PineGreen,colorlinks=true,linkcolor=RoyalBlue,urlcolor=BrickRed]{hyperref}
+\usepackage{nicefrac}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\newcommand{\nf}{\nicefrac}
+
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\N}{\mathbb N}
-\newcommand{\E}{\mathbb E}
-\renewcommand{\P}{\mathbb P}
-\newcommand{\ind}{\mathbf1}
-\newcommand{\G}{\mathcal G}
-\newcommand{\T}{\mathcal T}
-\newcommand{\Emax}{\mathcal E}
-\newcommand{\Lout}{\mathsf L}
-\newcommand{\Rout}{\mathsf R}
-\newcommand{\rev}{\mathrm{rev}}
-\newcommand{\diam}{\mathrm{diam}}
-\newcommand{\bx}{\mathbf b}
-\newcommand{\ee}{\mathrm e}
-\newcommand{\eps}{\varepsilon}
-\newcommand{\Om}{\Omega}
-\newcommand{\norm}[1]{\left\Vert #1\right\Vert}
-\newcommand{\abs}[1]{\left| #1\right|}
-\newcommand{\inftybox}[1]{\left| #1\right|_\infty}
-\newcommand{\Qm}{Q}
-\newcommand{\Dmax}{\mathcal D}
-\newcommand{\err}{\mathcal E}
-\newcommand{\ov}{\overline}
-\newcommand{\R}{\mathbb R}
-\newcommand{\Cset}{\mathcal C}
-\newcommand{\HH}{\mathcal H}
+\numberwithin{equation}{section}
 
-
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\uvec}{\mathbf{1}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\st}{\preceq_{\mathrm{st}}}
+\newcommand{\K}{\mathcal{K}}
 \newcommand{\Var}{\operatorname{Var}}
-\newcommand{\D}{\mathcal D}
-\newcommand{\h}{\mathcal H}
-\newcommand{\sinf}[1]{\|#1\|_\infty}
-\newcommand{\mx}[1]{|#1|_\infty}
-\newcommand{\dist}{\operatorname{dist}}
-\newcommand{\psin}[1]{\left\|#1\right\|_{\psi_1}}
-\newcommand{\SBox}{\mathsf S}
-\newcommand{\uvec}{\mathbf1}
-
-\newcommand{\F}{\mathcal F}
-\newcommand{\V}{\mathcal V}
-\newcommand{\J}{\mathcal J}
 \newcommand{\Cov}{\operatorname{Cov}}
-\newcommand{\osc}{\operatorname{osc}}
-\newcommand{\act}{\mathcal C}
-\newcommand{\st}{\operatorname{st}}
-\newcommand{\marg}{\mathfrak m}
-\newcommand{\col}{\mathcal I}
-\newcommand{\tests}{\mathcal T}
-\newcommand{\jum}{\mathcal J}
-\title{A variance identity for tagged particles in the wired chain}
-\author{Finite-network calculation}
-\date{13 December 2026}
+\newcommand{\col}{\mathcal{I}}
+\newcommand{\tests}{\mathcal{T}}
+\newcommand{\jum}{\mathcal{J}}
+
+\title[A variance identity for tagged particles in the wired chain]{A tagged-particle queue and variance identity for the wired Markov chain}
+\date{}
+
 \begin{document}
+
+\begin{abstract}
+We study the stationary distribution $\pi$ of the driven-dissipative wired Markov chain of activated random walk on an arbitrary finite transient network with positive finite sleep rates by tracking individual tagged particles through a queue with separated jump-destination draws, lone-particle sleep tests, and deterministic waking collisions. Using the martingale of conditional expectations of an arbitrary test function $f$, we decompose $\operatorname{Var}_\pi f$ into jump-direction and sleep-test contributions, bound the $q$th moments of sleep-test increments by marking each terminal sleeper's final successful sleep test, and derive exact first-moment and quadratic variance identities expressing the sum of squared single-tag marginals in terms of initial and terminal marginals plus an explicit collision correction. For future-averaged nonnegative walk potentials we prove uniform bounds on the collision sum and sleep-test variance.
+\end{abstract}
+
 \maketitle
-Use a finite substochastic matrix $P$ with spectral radius below one
-and no diagonal entries. Missing mass goes to a sink $\partial$.
-At site $i$ write $s_i=\lambda_i/(1+\lambda_i)$ and $u_i=1-s_i$.
-We start from one active particle per vertex, with terminal law $\pi$.
-We allow an arbitrary terminal test $f$ on stable configurations.
-Particular cases of interest are
-\[
- f=A_h^* f_p,\qquad f_p(\eta)=\sum_i p_i\eta_i,\qquad
- w=(I-P)p\ge0,
-\]
-where $A_h$ is the transition on column laws for adding a deterministic
-vector $h$ of nonnegative integer inputs. Thus $f$ in this display
-averages over a fresh stabilization with the additional input. We
-include $h=0$.
 
-\section{A queue with separate direction draws}
-Let $S_i$ stand for a dormant tag at $i$, $A_i$ for a pending arrival
-at $i$, and $B_i$ for a pending departure from $i$, whose destination
-is yet to be drawn. Tags are distinct, with at most one dormant tag at
-each site. In any state $\xi$ define $F(\xi)$ as the mean of $f$ after
-completing stabilization. Append tags by writing, for example,
-$\xi B_i$. Set $\xi A_\partial=\xi$. These expressions can also be
-interpreted in the addition algebra of Section 2 of \texttt{lower.tex}
-with $S_i=R_i$ there and $B_i=\sum_j P_{ij}A_j$, summing also over
-the sink. In particular each of these rules preserves $F$ in conditional
-expectation.
+\section{Introduction}
+
+Let $V$ be a nonempty finite vertex set equipped with a nonnegative substochastic transition matrix $P = (P_{ij})_{i, j \in V}$ having zero diagonal and spectral radius strictly less than~$1$, and an absorbing sink~$\partial$ with exit probability $P_{i\partial} = 1 - \sum_{j \in V} P_{ij}$ from each $i \in V$. Equip each site $i \in V$ with a finite positive sleep rate $\lambda_i \in (0, \infty)$, and set
+\begin{equation*}
+ s_i = \frac{\lambda_i}{1 + \lambda_i} \in (0, 1)\,, \qquad
+ u_i = 1 - s_i = \frac{1}{1 + \lambda_i}\,, \qquad
+ a_i = \frac{u_i}{s_i} = \frac{1}{\lambda_i}\,.
+\end{equation*}
+In \textbf{activated random walk} on $(V, P)$, an active particle at~$i$ jumps at rate~$1$ according to~$P$ and attempts to sleep at rate~$\lambda_i$; a sleep attempt succeeds only when the particle is alone at~$i$, every arrival wakes a sleeping particle, and jumps to~$\partial$ remove the particle. Identify stable configurations $\eta \in \{0, 1\}^V$ with subsets of~$V$, and write $\pi$ for the unique stationary distribution on $\{0, 1\}^V$ of the \textbf{wired Markov chain}, obtained by stabilizing one initially active particle at every site of~$V$ from the empty state~\citep[Theorem~1]{LL24}; see also~\citet*[Section~4]{LS}. For $h \in \N_0^V$, write $\mathsf{A}_h$ for the Markov kernel on column distributions that adds $h$ active particles and stabilizes.
+
+Fix an arbitrary test function $f \colon \{0, 1\}^V \to \R$. Of particular interest are the future-averaged nonnegative walk potentials
+\begin{equation}\label{eq:potential-test}
+ f = \mathsf{A}_h^* f_p\,, \qquad f_p(\eta) = \sum_{i \in V} p_i \eta_i\,, \qquad w = (I - P)p \geq 0\,,
+\end{equation}
+where $h \in \N_0^V$ (including $h = 0$), so $f(\eta)$ is the expected terminal value of~$f_p$ after stabilizing~$h$ additional active particles from~$\eta$.
+
+To analyze $\Var_\pi f$, we track distinct labeled tags representing individual particles during exact-sampling stabilization from the initial state~$\chi_0$ containing one pending arrival at every vertex of~$V$. Each tag is one of three types: a dormant tag~$S_i$ (a sleeper at~$i$, with at most one per site), a pending arrival~$A_i$ at~$i$, or a pending departure~$B_i$ from~$i$ whose destination has not yet been sampled. For a tagged state~$\chi$, let $F(\chi)$ denote the expected value of~$f$ after completing stabilization from~$\chi$, and define the single-tag marginals and quadratic energy
+\begin{equation*}
+ m_v(\chi) = F(\chi) - F(\chi \setminus \{v\}) \quad (v \in \chi)\,, \qquad
+ E_\varphi(\chi) = \sum_{v \in \chi} \varphi\big(m_v(\chi)\big)\,.
+\end{equation*}
+Stabilization executes three rules in a predictable order (specified in Section~\ref{sec:queue}): direction draws~$\jum$ (rule~1), lone sleep tests~$\tests$ (rule~2), and deterministic waking collisions~$\col$ (rule~3, where a pending arrival~$A_i$ meeting a dormant tag~$S_i$ replaces the pair by $A_i, B_i$, immediately followed by rule~2 on~$A_i$). Write $\xi$ for the residual state with the selected tag(s) removed, and set
+\begin{equation*}
+ a_j(\xi) = F(\xi A_j) - F(\xi)\,, \qquad
+ d_i(\xi) = F(\xi S_i) - F(\xi B_i)\,, \qquad
+ b_i(\xi) = F(\xi A_i B_i) - F(\xi A_i)\,,
+\end{equation*}
+using $d_i(\xi)$ only when $\xi$ contains no~$S_i$. At every random step (rules~1 and~2), let~$R \geq 0$ be the sum over all tags other than the selected tag of the conditional variances of their next marginals (assigning next marginal~$0$ to a tag absorbed at~$\partial$). Write $\eta - i$ for deleting the sleeper at~$i$ from~$\eta$ if present.
+
+Our main results establish a martingale variance splitting (Section~\ref{sec:queue}), a last-sleep moment bound (Lemma~\ref{le:mark} in Section~\ref{sec:mark}), and the following first-moment and tagged-particle variance identities (proved in Section~\ref{sec:collision}).
+
+\begin{proposition}\label{pr:tags}
+On every finite transient network $(V, P, (\lambda_i)_{i \in V})$ with zero diagonal, for every real function $f \colon \{0, 1\}^V \to \R$:
 \begin{enumerate}
-\item At a $B_i$ draw $j$ with probabilities $P_{ij}$ and replace
-$B_i$ by $A_j$, removing the tag if $j=\partial$.
-\item At an $A_i$ without an $S_i$ replace it by $S_i$ with
-probability $s_i$ or by $B_i$ otherwise.
-\item At an $A_i$ with an $S_i$ replace the pair by $A_i,B_i$.
+\item[(i)] \underline{\emph{First-moment collision identity}}:
+ \begin{equation}\label{eq:first}
+  \E\!\left[\sum_{\col} d_i(\xi)\right]
+  = \E_\pi\!\left[\sum_{i :\, \eta_i = 1} \big(f(\eta) - f(\eta - i)\big)\right]
+  - \sum_{v \in \chi_0} m_v(\chi_0)\,.
+ \end{equation}
+\item[(ii)] \underline{\emph{Tagged variance identity}}: With $\varphi(x) = x^2$,
+ \begin{equation}\label{eq:tag}
+  \Var_\pi f + \E\!\left[\sum_{\jum, \tests} R\right]
+  = \E_\pi\big[E_\varphi(\eta)\big] - E_\varphi(\chi_0)
+  - \E\!\left[\sum_{\col} \Big(2 b_i(\xi) d_i(\xi) + (s_i - u_i) d_i(\xi)^2\Big)\right]\,.
+ \end{equation}
+\item[(iii)] \underline{\emph{Nonnegative walk-potential bound}}: When $f = \mathsf{A}_h^* f_p$ as in~\eqref{eq:potential-test},
+ \begin{equation}\label{eq:total}
+  0 \leq \E\!\left[\sum_{\col} d_i(\xi)\right] \leq \sum_{i \in V} p_i\,\E_\pi[\eta_i]\,.
+ \end{equation}
 \end{enumerate}
-In rule 3 immediately apply rule 2 to the $A_i$ of this pair. These
-rules implement the usual arrival experiment with compulsory jumps
-and fresh lone tests. Indeed $A_iS_i=A_i^2=A_iB_i$, and
-$A_i=s_i S_i+u_i B_i$ where the dormant insertion is at a site
-without another dormant tag. The instructions at all sites are fresh.
-One may queue other arrivals even at the same site. All expected
-numbers of operations are finite by the bounded batch argument
-using jumps toward the sink. We use only orders chosen before seeing
-the next random choice.
-
-At rule 1 let $\xi$ be the state with the selected tag removed. At
-rules 2 and 3 let it be the state with the selected one or two tags
-removed respectively. Put
-\[
- a_j(\xi)=F(\xi A_j)-F(\xi),\qquad
- d_i(\xi)=F(\xi S_i)-F(\xi B_i),\qquad
- b_i(\xi)=F(\xi A_i B_i)-F(\xi A_i).
-\]
-Use $d_i$ only when $\xi$ has no $S_i$. In rule 2 following rule 3,
-$\xi$ includes the $B_i$ just created. Write $\jum,\tests,\col$
-for occurrences of the three rules, in order. The martingale of $F$
-during the queue gives
-\begin{equation}\label{eq:split}
- \Var_\pi f=\E\sum_{\jum}\Var_{j\sim P_i}a_j(\xi)
-    +\E\sum_{\tests}s_i u_i d_i(\xi)^2 .
-\end{equation}
-In fact $F$ starts deterministic and ends at $f$. These are exactly
-the conditional variances. Stopping first at a bounded number of
-operations and using boundedness of $F$ justifies the identity.
-
-\section{Marking the last sleep}
-Write $\eta-i$ for deletion of the sleeper at $i$ if present.
-For every $q\ge1$,
-\begin{equation}\label{eq:mark}
- \E\sum_{\tests\ {\rm at}\ i}s_i |d_i(\xi)|^q
-      \le \E_\pi\, \eta_i |d_i(\eta-i)|^q.
-\end{equation}
-For the first power without absolute values there is equality.
-Indeed in the residual state $\xi$, hold every arrival at $i$ and
-finish off $i$. If a particle reaches $i$, $A_iS_i=A_iB_i$
-identifies the two conditional continuations. If none does, write
-$\zeta$ for the residual stable state. Thus
-\[
- d_i(\xi)=\E_\xi[\ind_{\{\text{no arrival at }i\}}d_i(\zeta)].
-\]
-Take the absolute power by Jensen. Multiplication by $s_i$ incorporates
-an actual successful test. A success with no subsequent arrival at
-$i$ is exactly the unique test creating its terminal sleeper.
-Summing the conditional charges proves \eqref{eq:mark}. One can run
-the no-arrival test in the actual queue after success, since on
-that event the success is untouched throughout. This also proves
-the signed equality.
-
-For $f=A_h^*f_p$ as above, $d_i\ge0$ whenever defined. Include $h$
-in the residual queue in the preceding comparison. In the no-arrival
-case the mean difference for the final $f_p$ is exactly the expected
-sum of rewards $w_j$ on departures from $j$ under the $B_i$
-alternative, including the initial departure. This follows by
-conservation since $w_j$ is the mean decrease of potential per jump.
-Also $a_i(\xi)\le p_i$ for every $\xi$. Stabilize $\xi$ and $h$
-first and then add at $i$, using nonnegativity of the rewards. Write
-$g_i=p_i-a_i$. On occupied stable states
-\begin{equation}\label{eq:g}
- 0\le d_i(\eta-i)\le g_i(\eta).
-\end{equation}
-Indeed, with $\xi=\eta-i$, $p_i-d_i(\xi)
-=p_i-F(\xi S_i)+F(\xi B_i)$ is at least
-$F(\xi A_i B_i)-F(\xi S_i)=a_i(\eta)$ by the bound on
-$a_i(\xi B_i)$. Hence the test term in \eqref{eq:split} is at
-most $\sum_i u_i \E_\pi\eta_i g_i(\eta)^2$.
-The same argument for nonnegative $d_i$ applies to a nondecreasing
-function of total count after the extra input, by pathwise comparison
-to the no-jump choice on the no-arrival event.
-
-\section{The correction at a collision}
-For each tag $v$ in a state $\chi$ put
-\[
- m_v(\chi)=F(\chi)-F(\chi\setminus v),\qquad
- E_\varphi(\chi)=\sum_{v\in\chi}\varphi(m_v(\chi)).
-\]
-Let $\chi_0$ denote the saturated initial state. At each random
-operation (rules 1 and 2) denote by $R$ the sum, over all tags
-\emph{other} than the one being processed, of the conditional
-variances of their next marginals. A tag sent to the sink has next
-marginal zero.
-\begin{proposition}
-For arbitrary real $f$ one has the first moment identity
-\begin{equation}\label{eq:first}
- \E\sum_{\col}d_i(\xi)=
-  \E_\pi\sum_{i:\eta_i=1}(f(\eta)-f(\eta-i))-
-       \sum_{v\in\chi_0}m_v(\chi_0).
-\end{equation}
-For $\varphi(x)=x^2$ one has
-\begin{align}
- \Var_\pi f+\E\sum_{\jum,\tests} R
-  ={}&\E_\pi E_\varphi(\eta)-E_\varphi(\chi_0)\label{eq:tag}\\
-    &-\E\sum_{\col}
-      \big[2b_i(\xi)d_i(\xi)+(s_i-u_i)d_i(\xi)^2\big].\nonumber
-\end{align}
-For $f=A_h^* f_p$ in particular,
-\begin{equation}\label{eq:total}
- 0\le\E\sum_{\col}d_i(\xi)\le \sum_i p_i \E_\pi\eta_i .
-\end{equation}
 \end{proposition}
+
+Section~\ref{sec:mono} proves input stochastic monotonicity on $(V, P)$ via the site-exclusion cone (adapting~\citet*[Lemma~7 and Section~3]{Forien}), needed for~\eqref{eq:total}. Section~\ref{sec:queue} formalizes the tagged queue and proves the variance decomposition~\eqref{eq:split}. Section~\ref{sec:mark} proves the last-sleep moment bound (Lemma~\ref{le:mark}) and sleep-test variance bound for~\eqref{eq:potential-test}. Section~\ref{sec:collision} proves Proposition~\ref{pr:tags}. Throughout, $\N_0 = \{0, 1, 2, \ldots\}$ and inequalities between vectors or measures are coordinatewise.
+
+\section{Addition algebra and input stochastic monotonicity}\label{sec:mono}
+
+In the sitewise instruction representation, each site $i \in V$ carries an independent stack of i.i.d.\ instructions (a sleep attempt with probability~$s_i$, a jump to $j \in V \cup \{\partial\}$ with probability $u_i P_{ij}$). After $\ell \geq 1$ arrivals at~$i$ starting from bit $b \in \{0, 1\}$, the cumulative jump count to local stability is $\ell + b - \beta_{\ell + b - 1}$ (where $\beta_k$ indicates a sleep attempt between the $k$th and $(k + 1)$st jumps), which is nondecreasing in~$\ell$ and~$0$ at $\ell = 0$. A first-excess comparison gives the Abelian property, almost sure termination with finite expectations (a bounded batch of instructions routes every particle along shortest paths to~$\partial$ with uniformly positive probability), freshness of unused instructions, and exact sampling $\pi = \mathcal{L}_V(\uvec_V)$~\citep[Theorem~1]{LL24}.
+
+Write $\mathcal{M}(V) = \R^{\{0, 1\}^V}$ for signed column measures on $\{0, 1\}^V$ (standard basis $\delta_T$, $T \subseteq V$), and let $\mathsf{A}_i$ add one active particle at~$i$ and stabilize, $\mathsf{B}_i = \sum_{j \in V} P_{ij}\mathsf{A}_j + P_{i\partial}\id$, and $\mathsf{R}_i = s_i^{-1}\mathsf{A}_i - a_i \mathsf{B}_i$. For $D \subseteq V$, define $\mathsf{A}_j^D$ ($j \in V \setminus D$) on $\mathcal{M}(V \setminus D)$ by discarding outcomes with a jump entering~$D$, and set $\mathsf{A}_j^D = 0$ for $j \in D$, with $\mathsf{B}_i^D, \mathsf{R}_i^D$ defined analogously. Adding two active particles at~$i$ forces one jump out of~$i$, while conditioning on the first action at vacant $i \notin D$ gives $\mathsf{A}_i^D \delta_S = s_i \delta_{S \cup \{i\}} + u_i \mathsf{B}_i^D \delta_S$, so $\mathsf{A}_i^D(\mathsf{A}_i^D - \mathsf{B}_i^D) = 0$ and $\prod_{i \in T} \mathsf{R}_i^D \delta_\varnothing = \delta_T$ ($T \subseteq V \setminus D$). Reducing non-squarefree monomials of bounded degree modulo $\mathsf{A}_i^2 = \mathsf{A}_i \mathsf{B}_i^D$ yields a transient linear system, so the $2^{|V \setminus D|}$ squarefree monomials span and evaluate isomorphically onto $\mathcal{M}(V \setminus D)$.
+
+Substitution $\mathsf{A}_j \mapsto \mathsf{A}_j^D$ therefore defines $\mathfrak{q}_D \colon \mathcal{M}(V) \to \mathcal{M}(V \setminus D)$ intertwining $\mathsf{A}_j$ with $\mathsf{A}_j^D$ and composing across disjoint subsets. With $\mathfrak{e}_D$ embedding measures with~$D$ empty, write $\mathfrak{q}_i = \mathfrak{q}_{\{i\}}$ and $\mathfrak{Q}_i = \mathfrak{e}_{\{i\}}\mathfrak{q}_i$, so $\mathfrak{q}_i \mu = \mu_i^0 - a_i \mathsf{B}_i^{\{i\}}\mu_i^1$ in bit slices at~$i$. Define the cone $\K = \{\mu \in \mathcal{M}(V) : \mu \geq 0 \text{ and } \mathfrak{q}_i\mu \geq 0 \text{ for all } i \in V\}$ and $\mathcal{M}_i = \id - s_i \mathfrak{Q}_i$.
+
+\begin{lemma}\label{le:input-mono}
+For all $h \leq h'$ in~$\N_0^V$ and every coordinatewise nondecreasing $f \colon \{0, 1\}^V \to \R$, we have $\langle f, \mathsf{A}_h \delta_\varnothing \rangle \leq \langle f, \mathsf{A}_{h'}\delta_\varnothing \rangle$.
+\end{lemma}
+
 \begin{proof}
-In a random operation each marginal has its present value as
-conditional mean of the next. For the selected tag the removed state
-is unchanged, and for any other tag the same operation remains valid
-with that other tag removed. In particular removing an unselected
-tag cannot create a sleeper at the site of rule 2. Thus the
-conditional square gain for the selected tag is the conditional
-variance of the change of $F$, and the other gains sum to $R$.
-When summing over tags the removal at the sink costs zero for both
-functions $\varphi(x)=x,x^2$.
-
-In the deterministic operation all uninvolved tags keep their
-marginals. Write $C=F(\xi A_i B_i)=F(\xi A_i S_i)$, $A=F(\xi A_i)$,
-$B=F(\xi B_i)$ and $S=F(\xi S_i)$. Before the operation the two
-marginals are $C-A,C-S$, and after it they are $C-A,C-B$.
-Since $A=s_iS+u_i B$, the change replaces $b_i-u_i d_i$ by
-$b_i+s_i d_i$. This gives the linear gain $d_i$ and the quadratic
-gain in the last sum of \eqref{eq:tag}. Telescoping, using
-\eqref{eq:split}, proves both identities.
-
-For \eqref{eq:total}, the initial marginals are nonnegative. In
-fact deleting any initial arrival leaves a deterministic active
-input, with $h$ included. Its terminal law increases in stochastic
-order on restoring the arrival by Section 2 of \texttt{lower.tex}.
-At the terminal state, $f(\eta)-f(\eta-i)\le p_i$ by conservation,
-since adding a sleeper to the initial stable configuration cannot
-reduce any departure count for the drive $h$. The latter comparison
-uses common arrival bits and directions. At each site the cumulative
-output on $l>0$ arrivals equals $l$ plus the old bit minus the new
-bit at $l$, and at $l=0$ it vanishes. These functions are ordered
-and nondecreasing in $l$, so least action gives the claim. Now apply
-\eqref{eq:first} and $d_i\ge0$.
+Clearly $\delta_\varnothing \in \K$ since $(\delta_\varnothing)_i^1 = 0$. Intertwining gives $\mathsf{A}_j \K \subseteq \K$. For $\mu \in \K$ and $i \ne j$, discarding visits to~$j$ in $\mathfrak{q}_i(\mathfrak{Q}_j\mu)$ gives $\mathfrak{Q}_i\mathfrak{Q}_j\mu \leq \mathfrak{e}_{\{i, j\}}\mathfrak{q}_{\{i, j\}}\mu \leq \mathfrak{Q}_i\mu$ (dropping the subtracted term at~$j$), and idempotence handles $i = j$; hence $\mathcal{M}_j \K \subseteq \K$ and $\|\mathcal{M}_j\mu\|_1 \leq \|\mu\|_1$. Because $\ker\mathfrak{q}_i = \operatorname{im}(\id - \mathfrak{Q}_i)$ is spanned by squarefree monomials containing $\mathsf{A}_i$, we have $(\mathsf{A}_i - \mathsf{B}_i)(\id - \mathfrak{Q}_i) = 0$, and expanding with $s_i \mathsf{R}_i = \mathsf{A}_i - u_i \mathsf{B}_i$ gives
+\begin{equation*}
+ (\mathsf{A}_i - \id)\mu = s_i(\mathsf{R}_i - \id)\mathfrak{Q}_i\mu + \sum_{j \in V} P_{ij}(\mathsf{A}_j - \id)\mathcal{M}_i\mu\,.
+\end{equation*}
+For nondecreasing~$f$ and $\mu \in \K$, the first term pairs nonnegatively with~$f$ because $\mathsf{R}_i$ fills vacant~$i$ on $\mathfrak{Q}_i\mu \geq 0$. Iterating along~$P$ keeps every column in~$\K$ with remainder at most $2\|f\|_\infty \|\mu\|_1 \sum_j (P^\ell)_{ij} \to 0$, giving $\langle f, (\mathsf{A}_i - \id)\mu \rangle \geq 0$. Adding one particle at a time from $\mu = \mathsf{A}_h \delta_\varnothing \in \K$ proves the lemma.
 \end{proof}
 
-For $h=0$ the first term on the right of \eqref{eq:tag} is just
-$\sum_i p_i^2\E_\pi\eta_i$. The last term cannot simply be discarded.
-In terms of the nonnegative function $g_i$ above,
-$b_i(\xi)=p_i-g_i(\xi A_i)$ by $A_i^2=A_i B_i$, and the
-correction includes the product $g_i(\xi A_i)d_i(\xi)$.
-Here $d_i$ excludes the extra pending departure created by rule 3,
-whereas \eqref{eq:mark} for the ensuing lone test includes it.
-We have no bound of the required size for these products or the
-net correction. These finite identities give no resolution of
-the remaining variance question in dimensions two and three.
+\section{A queue with separated direction draws}\label{sec:queue}
+
+Represent a partial stabilization state~$\chi$ as a finite set of distinct tags, each of type $S_i$ (dormant at~$i$, at most one per site), $A_i$ (pending arrival at~$i$), or $B_i$ (pending departure from~$i$ whose destination has not yet been drawn), writing concatenation such as $\chi B_i$ to adjoin a new tag and adopting the convention $\chi A_\partial = \chi$. In the addition algebra of Section~\ref{sec:mono}, each state corresponds to a product of $\mathsf{R}_i$ (for $S_i$), $\mathsf{A}_i$ (for $A_i$), and $\mathsf{B}_i = P_{i\partial}\id + \sum_{j \in V} P_{ij}\mathsf{A}_j$ (for $B_i$) acting on~$\delta_\varnothing$, with $F(\chi) = \langle f, \text{distribution of } \chi \rangle$.
+
+Starting from $\chi_0 = \{A_i : i \in V\}$, execute the following three rules in a predictable order chosen before observing the next random outcome, until only dormant tags remain:
+\begin{enumerate}
+\item[(1)] \underline{\emph{Direction draw ($\jum$)}}: Pick a $B_i$ tag, draw $j \in V \cup \{\partial\}$ independently with probability $P_{ij}$, and replace $B_i$ by~$A_j$ (removing the tag if $j = \partial$).
+\item[(2)] \underline{\emph{Lone sleep test ($\tests$)}}: Pick an $A_i$ tag at a site~$i$ currently having no $S_i$ tag, and replace it independently by $S_i$ with probability~$s_i$ or by $B_i$ with probability~$u_i$.
+\item[(3)] \underline{\emph{Waking collision ($\col$)}}: Pick a pair $(A_i, S_i)$ at the same site~$i$ and replace it deterministically by $(A_i, B_i)$, immediately followed by applying rule~(2) to the $A_i$ tag of this pair.
+\end{enumerate}
+Because $\mathsf{A}_i \mathsf{R}_i = \mathsf{A}_i^2 = \mathsf{A}_i \mathsf{B}_i$ (on a configuration vacant at~$i$ before inserting~$S_i$) and $\mathsf{A}_i = s_i \mathsf{R}_i + u_i \mathsf{B}_i$ at a site without~$S_i$, each rule preserves $F(\chi)$ in conditional expectation, and executing them with fresh independent draws realizes the exact arrival stabilization of $\chi_0$ with terminal configuration $\eta \sim \pi$. By the bounded-batch sink-routing argument, the total expected number of operations is finite.
+
+At an occurrence of rule~(1), let $\xi$ be the state with the selected~$B_i$ removed; at rule~(2), let $\xi$ be the state with the selected~$A_i$ removed (note that when rule~(2) follows rule~(3), $\xi$ includes the newly created~$B_i$); at rule~(3), let $\xi$ be the state with both $A_i$ and~$S_i$ removed. Recall $a_j(\xi) = F(\xi A_j) - F(\xi)$ (with $a_\partial(\xi) = 0$), $d_i(\xi) = F(\xi S_i) - F(\xi B_i)$ (when $\xi$ has no $S_i$), and $b_i(\xi) = F(\xi A_i B_i) - F(\xi A_i)$. Tracking the bounded martingale $F(\chi)$ from deterministic $F(\chi_0) = \pi f$ to terminal $F(\eta) = f(\eta)$ (truncating at~$n$ operations and letting $n \to \infty$ by boundedness of~$F$) sums the conditional variances of rules~(1) and~(2) (rule~(3) is deterministic and leaves~$F$ unchanged):
+\begin{equation}\label{eq:split}
+ \Var_\pi f = \E\!\left[\sum_{\jum} \Var_{j \sim P_{i\cdot}}\big(a_j(\xi)\big)\right]
+ + \E\!\left[\sum_{\tests} s_i u_i\, d_i(\xi)^2\right]\,.
+\end{equation}
+
+\section{Marking the final successful sleep test}\label{sec:mark}
+
+We next bound the sleep-test moments in~\eqref{eq:split} by comparing each test to the unique final successful sleep test creating a terminal sleeper at~$i$.
+
+\begin{lemma}\label{le:mark}
+For every real test $f \colon \{0, 1\}^V \to \R$, every $i \in V$, and every $q \geq 1$,
+\begin{equation}\label{eq:mark}
+ \E\!\left[\sum_{\tests \text{ at } i} s_i\, |d_i(\xi)|^q\right]
+ \leq \E_\pi\Big[\eta_i\, |d_i(\eta - i)|^q\Big]\,,
+\end{equation}
+with equality for $q = 1$ without absolute values: $\E[\sum_{\tests \text{ at } i} s_i\, d_i(\xi)] = \E_\pi[\eta_i\, d_i(\eta - i)]$. Moreover, when $f = \mathsf{A}_h^* f_p$ as in~\eqref{eq:potential-test}, we have $d_i(\xi) \geq 0$ wherever defined, $a_i(\xi) \leq p_i$ for every~$\xi$, and setting $g_i(\xi) = p_i - a_i(\xi) \geq 0$ yields on every stable state~$\eta$ with $\eta_i = 1$,
+\begin{equation}\label{eq:g}
+ 0 \leq d_i(\eta - i) \leq g_i(\eta)\,.
+\end{equation}
+Consequently, for $f = \mathsf{A}_h^* f_p$, the sleep-test term in~\eqref{eq:split} is at most $\sum_{i \in V} u_i\,\E_\pi[\eta_i\, g_i(\eta)^2]$.
+\end{lemma}
+
+\begin{proof}
+Fix a residual state~$\xi$ at a rule~(2) test at~$i$ (so $\xi$ has no $S_i$). Evaluate both $F(\xi S_i)$ and $F(\xi B_i)$ by holding every arrival at~$i$ and stabilizing all other tags completely outside~$i$ first. If at least one particle arrives at~$i$ during this stabilization, the algebra identity $\mathsf{A}_i \mathsf{R}_i = \mathsf{A}_i \mathsf{B}_i$ shows that the two alternatives produce identically distributed continuations and cancel identically. On the event of no arrival at~$i$, letting $\zeta$ be the resulting stable configuration on $V \setminus \{i\}$, the difference of conditional expectations is $d_i(\zeta)$. Therefore
+\begin{equation*}
+ d_i(\xi) = \E_\xi\big[\ind_{\{\text{no arrival at } i\}}\,d_i(\zeta)\big]\,.
+\end{equation*}
+Raising to the $q$th power and applying Jensen's inequality gives $|d_i(\xi)|^q \leq \E_\xi[\ind_{\{\text{no arrival at } i\}}|d_i(\zeta)|^q]$. In the actual queue, after a successful sleep test at~$i$ (which occurs with conditional probability~$s_i$), the sleeper~$S_i$ stays untouched through termination if and only if no subsequent arrival ever reaches~$i$, in which case that test is the unique final sleep test producing $\eta_i = 1$ with $\zeta = \eta - i$. Summing over all rule~(2) tests at~$i$ yields~\eqref{eq:mark} and the signed equality at $q = 1$.
+
+Now take $f = \mathsf{A}_h^* f_p$ with $w = (I - P)p \geq 0$. Include the extra input~$h$ in the stabilization outside~$i$ above: on the no-arrival event (including no arrival from~$h$), $d_i(\zeta)$ equals the expected loss of $f_p$-potential when~$B_i$ jumps out of~$i$ and stabilizes rather than sleeping at~$i$. Since each jump from~$j$ loses expected $f_p$-potential equal to $p_j - (P p)_j = w_j \geq 0$, conservation of potential expresses $d_i(\zeta)$ as the expected nonnegative $w$-reward accumulated during stabilization of~$B_i$ (counting the initial jump from~$i$), whence $d_i(\xi) \geq 0$. (The exact same comparison on the no-arrival event also gives $d_i \geq 0$ whenever~$f$ is a nondecreasing function of the total particle count after adding~$h$, since the $B_i$ branch can only exit more particles than sleeping.) Similarly, stabilizing $\xi$ and~$h$ first and then adding~$A_i$ shows $a_i(\xi) = p_i - (\text{expected } w\text{-reward of adding } A_i) \leq p_i$, so $g_i = p_i - a_i \geq 0$. For $\eta$ with $\eta_i = 1$ and $\xi = \eta - i$, applying $a_i(\xi B_i) \leq p_i$ gives
+\begin{equation*}
+ p_i - d_i(\xi) = p_i - F(\xi S_i) + F(\xi B_i)
+ \geq F(\xi A_i B_i) - F(\xi S_i) = F(\xi S_i A_i) - F(\xi S_i) = a_i(\eta)\,,
+\end{equation*}
+since $\xi A_i B_i$ and $\xi S_i A_i$ have identical distributions; rearranging gives $d_i(\eta - i) \leq p_i - a_i(\eta) = g_i(\eta)$, proving~\eqref{eq:g}. Substituting~\eqref{eq:g} into~\eqref{eq:mark} at $q = 2$ yields the stated bound on the sleep-test term in~\eqref{eq:split}.
+\end{proof}
+
+\section{Collision corrections and proof of the variance identity}\label{sec:collision}
+
+We now telescope $E_\varphi(\chi) = \sum_{v \in \chi} \varphi(m_v(\chi))$ across all three rules to prove Proposition~\ref{pr:tags}.
+
+\begin{proof}[Proof of Proposition~\ref{pr:tags}]
+Track the change in $E_\varphi(\chi)$ for $\varphi(x) = x$ and $\varphi(x) = x^2$ across each operation.
+
+\emph{Step 1.} Consider a random operation (rule~(1) or rule~(2)) acting on a selected tag~$v_*$ in state~$\chi$, producing next state~$\chi'$. For the selected tag~$v_*$ itself, $\chi \setminus \{v_*\} = \chi' \setminus \{v'_*\}$ is unchanged (where $v'_*$ denotes the replacement tag, or the empty set if $v_*$ exits to~$\partial$ with $m_{v'_*} = 0$), so $m_{v'_*}(\chi') - m_{v_*}(\chi) = F(\chi') - F(\chi)$. Because $F(\chi')$ has conditional mean $F(\chi)$, the conditional expectation of $m_{v'_*}(\chi') - m_{v_*}(\chi)$ is~$0$ and the conditional expectation of $m_{v'_*}(\chi')^2 - m_{v_*}(\chi)^2$ equals $\Var(F(\chi') \mid \chi)$. For every unselected tag $v \ne v_*$, removing~$v$ cannot create a sleeper at the site of rule~(2), so the exact same random rule remains valid in $\chi \setminus \{v\}$ and produces $\chi' \setminus \{v\}$; hence $m_v(\chi')$ has conditional mean $m_v(\chi)$ (zero linear change), and its conditional quadratic gain equals the conditional variance $\Var(m_v(\chi') \mid \chi)$. Summing over all unselected tags gives~$R$ (with zero contribution from a tag removed at~$\partial$).
+
+\emph{Step 2.} Consider a deterministic waking collision (rule~(3)) replacing $(A_i, S_i)$ by $(A_i, B_i)$ in $\chi = \xi A_i S_i$. Every uninvolved tag $v \in \xi$ retains its exact marginal because $\mathsf{A}_i \mathsf{R}_i = \mathsf{A}_i \mathsf{B}_i$ in both $\chi$ and $\chi \setminus \{v\}$. Write
+\begin{equation*}
+ C = F(\xi A_i B_i) = F(\xi A_i S_i)\,, \qquad
+ A = F(\xi A_i)\,, \qquad
+ B = F(\xi B_i)\,, \qquad
+ S = F(\xi S_i)\,.
+\end{equation*}
+Before the collision, the two involved tags $S_i, A_i$ have marginals $C - A$ and $C - S$; after the collision, the two tags $B_i, A_i$ have marginals $C - A$ and $C - B$. Note that $A = s_i S + u_i B$ (since $\xi$ has no $S_i$), $b_i(\xi) = C - A$, and $d_i(\xi) = S - B$, so
+\begin{equation*}
+ C - S = b_i(\xi) - u_i d_i(\xi) \qquad \text{and} \qquad
+ C - B = b_i(\xi) + s_i d_i(\xi)\,.
+\end{equation*}
+Thus the linear change in $E_x$ across the collision equals $(b_i + s_i d_i) - (b_i - u_i d_i) = d_i(\xi)$, and the quadratic change in $E_{x^2}$ equals
+\begin{equation*}
+ \big(b_i(\xi) + s_i d_i(\xi)\big)^2 - \big(b_i(\xi) - u_i d_i(\xi)\big)^2
+ = 2 b_i(\xi) d_i(\xi) + (s_i - u_i) d_i(\xi)^2\,.
+\end{equation*}
+
+\emph{Step 3.} Telescoping $E_x(\eta) - E_x(\chi_0)$ and $E_{x^2}(\eta) - E_{x^2}(\chi_0)$ over the queue (using the finite expected number of operations and boundedness of~$F$) and substituting~\eqref{eq:split} for the sum of conditional variances of~$F$ establishes~\eqref{eq:first} and~\eqref{eq:tag}.
+
+\emph{Step 4.} Finally, suppose $f = \mathsf{A}_h^* f_p$ as in~\eqref{eq:potential-test}. Deleting one initial arrival $v \in \chi_0$ leaves a deterministic active input below $\uvec_V$ (with $h$ added afterward); because $f_p$ is coordinatewise nondecreasing, Lemma~\ref{le:input-mono} yields $m_v(\chi_0) \geq 0$ for every $v \in \chi_0$. On every terminal configuration~$\eta$ with $\eta_i = 1$, comparing stabilization of~$h$ from~$\eta$ versus $\eta - i$ on common arrival bit and direction stacks shows that every site's cumulative departure count $\ell + b_{\mathrm{init}} - b(\ell)$ (for $\ell > 0$, and~$0$ at $\ell = 0$) is nondecreasing in both $\ell$ and $b_{\mathrm{init}}$, so least action guarantees that adding the sleeper at~$i$ cannot reduce a departure count during~$h$. Conservation of $f_p$-potential with $w \geq 0$ therefore gives $f(\eta) - f(\eta - i) \leq p_i$. Substituting $m_v(\chi_0) \geq 0$, $f(\eta) - f(\eta - i) \leq p_i$, and $d_i(\xi) \geq 0$ (Lemma~\ref{le:mark}) into~\eqref{eq:first} establishes~\eqref{eq:total}.
+\end{proof}
+
+When $h = 0$, the terminal term $\E_\pi[E_\varphi(\eta)]$ in~\eqref{eq:tag} equals $\sum_{i \in V} p_i^2\,\E_\pi[\eta_i]$. Using $\mathsf{A}_i^2 = \mathsf{A}_i \mathsf{B}_i$, the collision coefficient satisfies $b_i(\xi) = F(\xi A_i^2) - F(\xi A_i) = a_i(\xi A_i) = p_i - g_i(\xi A_i)$, so the collision sum in~\eqref{eq:tag} contains the product $g_i(\xi A_i) d_i(\xi)$ (where $d_i(\xi)$ omits the extra pending departure~$B_i$ created by rule~(3), whereas the bound~\eqref{eq:mark} for the immediately ensuing rule~(2) test includes~$B_i$). Thus the collision term in~\eqref{eq:tag} cannot simply be dropped, and these finite-network identities do not by themselves settle the variance exponent on cubes in $\Z^2$ or~$\Z^3$.
+
+\begin{thebibliography}{9}
+\bibitem[Forien(2025)]{Forien}
+N.~Forien,
+\emph{A new proof of superadditivity and of the density conjecture for Activated Random Walks on the line},
+\href{https://arxiv.org/abs/2502.02579}{arXiv:2502.02579}, 2025.
+
+\bibitem[Levine and Liang(2024)]{LL24}
+L.~Levine and F.~Liang,
+\emph{Exact sampling and fast mixing of activated random walk},
+Electron.\ J.\ Probab.\ 29 (2024), Paper No.~1, 1--20,
+\href{https://arxiv.org/abs/2110.14008}{arXiv:2110.14008}.
+
+\bibitem[Levine and Silvestri(2024)]{LS}
+L.~Levine and V.~Silvestri,
+\emph{Universality conjectures for activated random walk},
+Probab.\ Surv.\ 21 (2024), 1--27,
+\href{https://arxiv.org/abs/2306.01698}{arXiv:2306.01698}.
+\end{thebibliography}
+
 \end{document}

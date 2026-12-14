@@ -1,140 +1,191 @@
-\documentclass[11pt]{article}
+\documentclass[11pt]{amsart}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
-\usepackage[bookmarksnumbered,hidelinks]{hyperref}
-\newtheorem{theorem}{Theorem}[section]
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{nicefrac}
+\usepackage[square]{natbib}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[citecolor=PineGreen,colorlinks=true,linkcolor=RoyalBlue,urlcolor=BrickRed]{hyperref}
+
 \numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\N}{\mathbb N}
-\newcommand{\E}{\mathbb E}
-\renewcommand{\P}{\mathbb P}
-\newcommand{\R}{\mathbb R}
-\newcommand{\id}{\mathrm{Id}}
-\newcommand{\st}{\preceq_{\rm st}}
-\newcommand{\ind}{\mathbf1}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\nf}{\nicefrac}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\uvec}{\mathbf{1}}
+\newcommand{\bx}{\mathbf{b}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ov}{\overline}
+\newcommand{\wt}{\widetilde}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\T}{\mathcal{T}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\h}{\mathcal{H}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\K}{\mathcal{K}}
+\newcommand{\Inv}{\mathcal{I}}
 \newcommand{\Var}{\operatorname{Var}}
 \newcommand{\Cov}{\operatorname{Cov}}
-\newcommand{\tv}{\mathrm{TV}}
-\newcommand{\eps}{\varepsilon}
+\newcommand{\osc}{\operatorname{osc}}
 \newcommand{\dist}{\operatorname{dist}}
-\newcommand{\norm}[1]{\left\Vert #1\right\Vert}
-\newcommand{\abs}[1]{\left| #1\right|}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\mass}{\operatorname{mass}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\av}{\operatorname{Av}}
+\newcommand{\sinf}[1]{\|#1\|_\infty}
+\newcommand{\mx}[1]{|#1|_\infty}
+\newcommand{\psin}[1]{\|#1\|_{\psi_1}}
+\newcommand{\norm}[1]{\|#1\|}
+\newcommand{\abs}[1]{|#1|}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\st}{\preceq_{\mathrm{st}}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\pr}{\mathsf{P}}
+\newcommand{\ao}{\mathsf{A}}
+\newcommand{\out}{\mathsf{E}}
+\newcommand{\act}{\mathcal{C}}
+\newcommand{\atree}{\mathcal{D}_{\mathrm{tree}}}
 
-\newcommand{\cR}{\mathcal R}
-\newcommand{\cM}{\mathcal M}
-\newcommand{\cH}{\mathcal H}
-\newcommand{\av}[2]{\langle #1,#2\rangle}
-\title{Routing an additional particle through a visited set in activated random walk}
-\author{Research manuscript for WP3}
-\date{14 December 2026}
+\title[Routing an additional particle through a visited set in ARW]{Routing an additional particle through a visited set in activated random walk}
+
 \begin{document}
-\maketitle
 
 \begin{abstract}
-We compare two nested activated random walk histories. Under any increasing weight on the smaller jump graph requiring a visit at a given vertex, putting one more particle there gives a stochastically smaller total graph than forcing that particle to jump first. This holds also when there are other extra inputs. We use it to route one additional particle by an independent walk up to the first site not visited in the smaller experiment. The comparison holds under the increasing weight and hence permits some adaptive uses of the smaller graph. No lower bound on the dimension or hypothesis on the seed block is needed.
+On an arbitrary finite killed network with site-dependent sleep probabilities and deterministic initial stable bits, we compare two nested activated random walk histories ordered by directed edge counts and visited sites. Under any bounded nonnegative increasing weight on the smaller jump graph supported on visiting a given vertex $i$, adding an ordinary extra particle at $i$ yields a stochastically smaller total jump graph than forcing that extra particle to jump from $i$ first, even in the presence of further fixed inputs. Iterating this comparison routes an additional particle along an independent killed walk up to its first site outside the smaller visited set. We deduce an explicit harmonic-measure upper bound for the density derivative of the mean range among i.i.d.\ Bernoulli sleepers and present an exact six-site path calculation showing that diminishing returns fails on general finite networks.
 \end{abstract}
 
-\section{One forced step}
+\maketitle
 
-Work on a finite network with substochastic nearest-edge kernel $P$ of spectral radius less than one, remaining mass sent to the sink. The kernel may have several distinguishable edges including losses. Use activated random walk with sleep probability $s_i\in(0,1)$ in a lone test at $i$. The initial stable bits can be arbitrary and fixed before sampling the instructions. Write $\alpha$ for a finite vector of active inputs. We use the record $M$ consisting of the directed edge counts including losses and the visited set $W$ in stabilization of $\alpha$. Record a visit whenever there is an input or a delivery, including one which immediately sleeps. Use coordinatewise order, with inclusion for the visited set.
+\section{Introduction}\label{rou:sec:intro}
 
-For clarity, a record can be added to another by adding the counts and taking the union of the sets. A forced step $B_i$ of an \emph{extra} particle from $i$ contributes its edge and both visited endpoints (only the source for a loss), and puts one active input at its destination if retained. It makes no change to the bit at $i$. Let $M^{+\gamma}$ be the record of $M$ followed on fresh instructions from the terminal state by extra inputs $\gamma$, including any specified forced steps in the total. In particular the record of an ordinary new input at $i$ is denoted by the superscript $+\delta_i$. This coupling has the law of the nested stabilizations on common site stacks, with the extra inputs delayed. We use order-independence including edge counts. The local output at $z>0$ arrivals from initial bit $a$ is $z+a-b_{z+a-1}$, with $b$ the independent Bernoulli sleep-gap sequence. It is nondecreasing in $z$ and zero at zero arrivals. The first-excess argument gives the same counts in any legal order using the same stacks, and monotonicity in additional inputs. At a visited site where the last input immediately went to sleep, the remaining instructions are fresh. These statements also follow directly by keeping individual sleep instructions rather than the gap sequence. Stabilizations terminate almost surely by the finite total number of particles and transience of the walk.
+In activated random walk on a finite network $(V,P)$ with substochastic transition kernel $P$ of spectral radius strictly less than~$1$ (remaining row mass directed to an absorbing sink $\partial$, allowing multiple distinguishable edges including sink losses) and site-dependent sleep probabilities $s_i\in(0,1)$ at lone sleep tests, active particles jump according to $P$ and attempt to sleep when alone, while sleeping particles awaken on contact with an active particle. Fix arbitrary deterministic initial stable bits on $V$ and a finite vector $\alpha$ of active inputs, and let $M$ denote the record consisting of all directed edge traversal counts (including losses) and the visited set $W$ (counting any input or delivery, even one that immediately sleeps), ordered coordinatewise on counts and by inclusion on visited sets. By the site-instruction representation and Abelian property proved by~\citet*[Section~2 and Lemmas~2.1 and~2.4]{Rolla20}, the record $M$ is independent of the legal stabilization order and nondecreasing in additional inputs.
 
-\begin{theorem}\label{one}
+Write $B_i$ for a forced step of an extra particle from $i$ (contributing its directed edge and endpoints without altering the sleeper bit at $i$, and delivering one active particle to its destination if retained), and let $M^{+\gamma}$ denote the record obtained by running $M$ and then stabilizing extra inputs $\gamma$ (including any specified forced steps) from the terminal state of $M$ on fresh instructions, writing $+\delta_i$ for an ordinary extra active input at $i$. Let $X=(X_k)_{k\geq 0}$ be an independent killed walk started at $z\in V$ with transition kernel $P$, let $\sigma=\inf\{k\geq 0:X_k\notin W\}$ be its first exit from $W$ (with $\delta_\partial=0$), and let $C_\sigma$ be the record of its steps through reaching $X_\sigma$ (empty if $\sigma=0$).
+
+\subsection{Main results}
+
+Roughly speaking, we prove two unconditional finite-network stochastic comparisons valid in every dimension with no geometric hypotheses: under any bounded nonnegative increasing weight $F(M)$ supported on $\{i\in W\}$, adding an ordinary active particle at $i$ produces a stochastically smaller total record than forcing that extra particle to jump from $i$ first (even with further fixed inputs $\beta$); iterating this comparison routes an additional particle from any starting site $z$ along an independent killed walk up to its first exit from the smaller visited set $W$. As an immediate consequence, Section~\ref{rou:sec:main} derives an explicit harmonic-measure upper bound~\eqref{rou:eq:rus} on the density derivative of the mean range $\chi_\alpha$ for i.i.d.\ $\mathrm{Bernoulli}(r)$ sleepers, together with an exact six-site path example demonstrating that diminishing returns fails on general finite networks.
+
+\begin{theorem}\label{rou:th:one}
 Let $F$ be bounded nonnegative and increasing on the smaller record, with $F(M)=0$ unless $i\in W$. For any bounded increasing $\Phi$ of the total record and any further fixed input $\beta$,
-\begin{equation}\label{compare}
+\begin{equation}\label{rou:eq:compare}
  \E[F(M)\Phi(M^{+\beta+\delta_i})]
- \le \E[F(M)\Phi(M^{+\beta+B_i})].
+ \leq \E[F(M)\Phi(M^{+\beta+B_i})]\,.
 \end{equation}
 If $F=\ind_{\{i\in W\}}$ there is equality. One may put any fixed additional record into both arguments of $\Phi$.
 \end{theorem}
+
+Theorem~\ref{rou:th:one} compares the two enlarged laws under weighting by an increasing functional $F(M)$ of the smaller history (such as the size of a seed component after deleting bridges), rather than conditionally on the full smaller record. Iterating Theorem~\ref{rou:th:one} along an independent killed walk yields our second main theorem.
+
+\begin{theorem}\label{rou:th:route}
+For every bounded nonnegative increasing $F$ of $M$, any further fixed input $\beta$ and bounded increasing $\Phi$ of the total record,
+\begin{equation}\label{rou:eq:stop}
+ \E[F(M)\Phi(M^{+\beta+\delta_z})]
+ \leq \E\left[F(M)\Phi\big(C_\sigma+M^{+\beta+\delta_{X_\sigma}}\big)\right]\,.
+\end{equation}
+The final inputs in this expression are stabilized from the terminal state of the smaller experiment, on fresh instructions. The walk does not change any bits. One may stop the walk earlier by a rule using just its own path and additional independent randomness.
+\end{theorem}
+
+\subsection{Strategy of the proof}
+
+In Section~\ref{rou:sec:main}, we prove Theorem~\ref{rou:th:one} by executing the smaller experiment with site $i$ held weak (holding back the last active particle at $i$ while any other activity remains, testing it alone whenever all other sites are stable) and pairing each sleep branch with its no-return jump branch using the exact cancellation identity~\eqref{rou:eq:cancel} together with monotonicity of $F$. Theorem~\ref{rou:th:route} then follows by splitting each step of the independent walk according as $X_k\in W$ or $X_k\notin W$ and applying Theorem~\ref{rou:th:one} with the increasing weight $F(M)\prod_{j=0}^k\ind_{\{X_j\in W\}}$. Finally, differentiating the finite $\mathrm{Bernoulli}(r)$ product measure and applying Theorem~\ref{rou:th:route} yields the Russo-type harmonic-measure inequality~\eqref{rou:eq:rus}, and an exact rational computation on the killed six-site path illustrates why the continuation on the terminal configuration cannot in general be replaced by a fresh independent trial.
+
+\section{Proofs of the routing comparisons and density derivative bound}\label{rou:sec:main}
+
+\subsection{One forced step}
+
+Work on a finite network with substochastic nearest-edge kernel $P$ of spectral radius less than one, remaining mass sent to the sink. The kernel may have several distinguishable edges including losses. Use activated random walk with sleep probability $s_i\in(0,1)$ in a lone test at $i$. The initial stable bits can be arbitrary and fixed before sampling the instructions. Write $\alpha$ for a finite vector of active inputs. We use the record $M$ consisting of the directed edge counts including losses and the visited set $W$ in stabilization of $\alpha$. Record a visit whenever there is an input or a delivery, including one which immediately sleeps. Use coordinatewise order, with inclusion for the visited set.
+
+For clarity, a record can be added to another by adding the counts and taking the union of the sets. A forced step $B_i$ of an extra particle from $i$ contributes its edge and both visited endpoints (only the source for a loss), and puts one active input at its destination if retained. It makes no change to the bit at $i$. Let $M^{+\gamma}$ be the record of $M$ followed on fresh instructions from the terminal state by extra inputs $\gamma$, including any specified forced steps in the total. In particular the record of an ordinary new input at $i$ is denoted by the superscript $+\delta_i$. This coupling has the law of the nested stabilizations on common site stacks, with the extra inputs delayed. We use order-independence including edge counts. The local output at $z>0$ arrivals from initial bit $a$ is $z+a-b_{z+a-1}$, with $b$ the independent Bernoulli sleep-gap sequence. It is nondecreasing in $z$ and zero at zero arrivals. The first-excess argument gives the same counts in any legal order using the same stacks, and monotonicity in additional inputs. At a visited site where the last input immediately went to sleep, the remaining instructions are fresh. These statements also follow directly by keeping individual sleep instructions rather than the gap sequence. Stabilizations terminate almost surely by the finite total number of particles and transience of the walk.
+
+We now prove Theorem~\ref{rou:th:one}.
 
 The inequality is a comparison of the two laws of the enlarged record under the weighting by $F$. It does not assert the inequality conditionally on the entire smaller record. As one application, the size of the component of a specified seed after deleting bridges is an increasing statistic of the retained edge counts, since any edge lying in a cycle remains in a cycle after additions. Thus bounded increasing functions of this size can be used in either test.
 
 \begin{proof}
 We describe the cancellation for an experiment starting from any prescribed stable state outside $i$ with $i$ vacant. Write $s=s_i$ and $u=1-s$. Fix also an accumulated record $m$ with $i$ already visited. For $b=0,1$ let $D_b$ denote the difference of the expectations of $\Phi$ on adding $\beta+\delta_i$ versus $\beta+B_i$, with $m$ included and the initial stable bit at $i$ set to $b$. The difference depends on $m$ and all the other bits.
 
-First, $D_0\le0$. Stabilize $\beta$ first. On the event of reaching $i$ during this stabilization the difference is zero after averaging. More precisely the two extensions agree in law on this branch, including the total graph. Postpone the extra input or forced step to the first arrival at $i$, before processing that arrival. In the ordinary extension the extra particle can now make a compulsory jump, leaving the original arrival there still to be processed. All instructions used for that first jump can be taken fresh. This gives the forced extension. The branch of reaching $i$ is determined before the new particle is used. On the other branch $i$ is still vacant when $\beta$ has stabilized. An ordinary new input may sleep with no change in $m$ or the already recorded visits and edges, and otherwise has the forced law. The latter adds only visits and edges. This proves the sign.
+First, $D_0\leq0$. Stabilize $\beta$ first. On the event of reaching $i$ during this stabilization the difference is zero after averaging. More precisely the two extensions agree in law on this branch, including the total graph. Postpone the extra input or forced step to the first arrival at $i$, before processing that arrival. In the ordinary extension the extra particle can now make a compulsory jump, leaving the original arrival there still to be processed. All instructions used for that first jump can be taken fresh. This gives the forced extension. The branch of reaching $i$ is determined before the new particle is used. On the other branch $i$ is still vacant when $\beta$ has stabilized. An ordinary new input may sleep with no change in $m$ or the already recorded visits and edges, and otherwise has the forced law. The latter adds only visits and edges. This proves the sign.
 
 Now start from vacancy and add one preliminary input at $i$. The difference between the same two extensions, with the preliminary record also included in $\Phi$, is zero. Indeed use the compulsory jump in the presence of the preliminary input, as above. On processing the preliminary input first it sleeps with probability $s$, and with probability $u$ it makes a forced jump. In the latter case a return to $i$ again gives zero difference by delaying the further input to the first return. In this comparison keep the two options for the further input delayed throughout the preliminary step, so the branch of making a jump is fixed before either option is applied. On no return let $m'$ and $\xi'$ be the accumulated record and resulting state, vacant at $i$. Consequently
-\begin{equation}\label{cancel}
+\begin{equation}\label{rou:eq:cancel}
  sD_1+u\E_{B_i}\big[\ind_{\{\text{no return}\}}D_0(m',\xi')\big]=0 .
 \end{equation}
 Here the expectation uses the preliminary forced jump and its continuation from vacancy. Equivalently the identity uses $(A_i-B_i)A_i=0$ for ordinary addition $A_i$, with all jump records retained. The mark of $i$ in $m$ ensures that in the sleep term the record is unchanged.
 
 
-To finish, run the smaller experiment with $i$ held weak as in \cite{terminal}. Hold back the last active at $i$ while there is other activity, making any compulsory moves as needed. Whenever only this active remains, test it alone. On a jump stabilize away from $i$, again holding $i$ weak until the next test, if any. Every visited outcome ends either at a sleep test or on a test jump with no return. At a test the record $m$ so far includes the visit at $i$. All further instructions are fresh. Pair the contribution of sleep with that of the no-return jump from this test. With the smaller weight included, their combined contribution to the left side minus the right side of \eqref{compare} is, conditionally on reaching the test and on its past,
+To finish, run the smaller experiment with $i$ held \textbf{weak}. Hold back the last active at $i$ while there is other activity, making any compulsory moves as needed. Whenever only this active remains, test it alone. On a jump stabilize away from $i$, again holding $i$ weak until the next test, if any. Every visited outcome ends either at a sleep test or on a test jump with no return. At a test the record $m$ so far includes the visit at $i$. All further instructions are fresh. Pair the contribution of sleep with that of the no-return jump from this test. With the smaller weight included, their combined contribution to the left side minus the right side of~\eqref{rou:eq:compare} is, conditionally on reaching the test and on its past,
 \begin{align*}
  &s F(m)D_1
   +u\E_{B_i}\big[\ind_{\{\text{no return}\}} F(m')D_0(m',\xi')\big]\\
  &\qquad =
  u\E_{B_i}\big[\ind_{\{\text{no return}\}}
-       (F(m')-F(m))D_0(m',\xi')\big]\le0
+       (F(m')-F(m))D_0(m',\xi')\big]\leq0
 \end{align*}
-by \eqref{cancel}. Since $F$ vanishes on misses, these pairs account for every contribution. Summation is valid, for instance because the number of tests has a geometric upper tail from their sleep probability. For the indicated equality case the two weights in the difference are identical.
+by~\eqref{rou:eq:cancel}. Since $F$ vanishes on misses, these pairs account for every contribution. Summation is valid, for instance because the number of tests has a geometric upper tail from their sleep probability. For the indicated equality case the two weights in the difference are identical.
 \end{proof}
 
-\section{Stopping at the first fresh site}
+\subsection{Stopping at the first fresh site}
 
 Use an independent killed walk $X$ starting at $z$, write $\partial$ for its absorbing state, and let
-\[
- \sigma=\inf\{k\ge0:X_k\notin W\},
+\begin{equation*}
+ \sigma=\inf\{k\geq0:X_k\notin W\},
  \qquad \delta_\partial=0 .
-\]
+\end{equation*}
 Let $C_\sigma$ be the record of its steps through the one reaching $X_\sigma$, with no record for zero steps. In particular at a loss it records the lost edge and no visit to $\partial$.
 
-\begin{theorem}\label{route}
-For every bounded nonnegative increasing $F$ of $M$, any further fixed input $\beta$ and bounded increasing $\Phi$ of the total record,
-\begin{equation}\label{stop}
- \E[F(M)\Phi(M^{+\beta+\delta_z})]
- \le \E\left[F(M)\Phi\big(C_\sigma+M^{+\beta+\delta_{X_\sigma}}\big)\right].
-\end{equation}
-The final inputs in this expression are stabilized from the terminal state of the smaller experiment, on fresh instructions. The walk does not change any bits. One may stop the walk earlier by a rule using just its own path and additional independent randomness.
-\end{theorem}
+We now prove Theorem~\ref{rou:th:route}.
 \begin{proof}
 For every fixed path prefix $X_0,\ldots,X_k$ still alive, split the unresolved contribution according as $X_k$ is unvisited or visited in $M$. Stop on the first case. For the second, the smaller weight is
-\[
+\begin{equation*}
  F(M)\prod_{j=0}^k\ind_{\{X_j\in W\}} .
-\]
-It is increasing and requires the current visit. Apply Theorem~\ref{one} with the steps through $k$ already inserted in the test. Integrate over the new edge, stopping after a loss. A rule to stop earlier can be checked before each split. This proves the inequality with any deterministic time cutoff. Send the cutoff to infinity by bounded convergence, using transience. In particular, no restriction that a site be unvisited has been imposed at a stage where Theorem~\ref{one} is used.
+\end{equation*}
+It is increasing and requires the current visit. Apply Theorem~\ref{rou:th:one} with the steps through $k$ already inserted in the test. Integrate over the new edge, stopping after a loss. A rule to stop earlier can be checked before each split. This proves the inequality with any deterministic time cutoff. Send the cutoff to infinity by bounded convergence, using transience. In particular, no restriction that a site be unvisited has been imposed at a stage where Theorem~\ref{rou:th:one} is used.
 \end{proof}
 
-For a fixed set $S$ with $F$ supported on $S\subset W$, one may route an entire deterministic extra input vector from $S$ by independent walks until leaving $S$. Indeed for fixed $S$ the path restrictions for routing a particle depend only on its own walk. Conditional on the other walk paths used so far, the extra records and other remaining inputs are deterministic in the comparison. Iterate \eqref{stop} stopping at exit from $S$, which comes no later than exit from $W$ on the support of $F$. No assertion of simultaneous routing up to exit from the random $W$ is needed here.
+For a fixed set $S$ with $F$ supported on $S\subset W$, one may route an entire deterministic extra input vector from $S$ by independent walks until leaving $S$. Indeed for fixed $S$ the path restrictions for routing a particle depend only on its own walk. Conditional on the other walk paths used so far, the extra records and other remaining inputs are deterministic in the comparison. Iterate~\eqref{rou:eq:stop} stopping at exit from $S$, which comes no later than exit from $W$ on the support of $F$. No assertion of simultaneous routing up to exit from the random $W$ is needed here.
 
-There are two useful variants of \eqref{stop}.
+There are two useful variants of~\eqref{rou:eq:stop}.
 \begin{enumerate}
 \item One can multiply the two sides by the respective indicators of an increasing event of $M$, or use an unbounded nonnegative increasing $\Phi$ by truncation.
-\item For fixed $H$ of interest take $\Phi$ to be the indicator that the total record visits $H$. Subtract $\E[F(M)\ind_{\{W\cap H\ne\varnothing\}}]$ from both sides. The resulting gain is a probability weighted on misses of $H$ in the smaller record. For a sum of such hit tests no disjointness of their target sets is needed.
+\item For fixed $H$ of interest take $\Phi$ to be the indicator that the total record visits $H$. Subtract $\E[F(M)\ind_{\{W\cap H\neq\varnothing\}}]$ from both sides. The resulting gain is a probability weighted on misses of $H$ in the smaller record. For a sum of such hit tests no disjointness of their target sets is needed.
 \end{enumerate}
 
 
-\section{An upper bound for the density derivative}
+\subsection{An upper bound for the density derivative}
 
-Suppose initially there are iid Bernoulli$(r)$ sleepers, $0<r<1$, independent of the active inputs, which remain deterministic. Write $a_i$ for their indicators. For every bounded increasing test $\Phi$,
-\begin{equation}\label{der}
+Suppose initially there are i.i.d. Bernoulli$(r)$ sleepers, $0<r<1$, independent of the active inputs, which remain deterministic. Write $a_i$ for their indicators. For every bounded increasing test $\Phi$,
+\begin{equation}\label{rou:eq:der}
  (1-r)\frac{d}{dr}\E\Phi(M)
  =
  \sum_i\E[(1-a_i)\ind_{\{i\in W\}}
                    (\Phi(M^{+\delta_i})-\Phi(M))] .
 \end{equation}
-In fact differentiate the finite product measure. With $a_i=0$, changing it to one has no effect until the first visit to $i$. The event of a visit is determined without using that bit. On a visit the added sleeper supplies one extra active at the site, so it can be regarded as an additional input. The abelian rule allows delaying this input to the very end. The restriction to a visit is valid in this change of order since the first visit can be checked before applying either choice. This proves \eqref{der}. The identity also follows with $B_i$ in place of $\delta_i$ by the equality case of Theorem~\ref{one} conditional on the initial bits. For an estimate from above one may drop the factor $1-a_i$ by monotonicity of the continuation.
+In fact differentiate the finite product measure. With $a_i=0$, changing it to one has no effect until the first visit to $i$. The event of a visit is determined without using that bit. On a visit the added sleeper supplies one extra active at the site, so it can be regarded as an additional input. The abelian rule allows delaying this input to the very end. The restriction to a visit is valid in this change of order since the first visit can be checked before applying either choice. This proves~\eqref{rou:eq:der}. The identity also follows with $B_i$ in place of $\delta_i$ by the equality case of Theorem~\ref{rou:th:one} conditional on the initial bits. For an estimate from above one may drop the factor $1-a_i$ by monotonicity of the continuation.
 
 For a fixed terminal state $\xi$ and set of previous visits $W$, let $h_z(\xi,W)$ be the expected number of sites outside $W$ visited by a new input at $z$ in an ordinary stabilization on $\xi$, with fresh instructions. Define $H_W(i,z)$ to be the probability of first leaving $W$ at $z$ for a walk started at $i\in W$, omitting the sink. With $\chi_\alpha=\E |W|$ this gives
-\begin{equation}\label{rus}
+\begin{equation}\label{rou:eq:rus}
  (1-r)\frac{d}{dr}\chi_\alpha
- \ \le\ \E\sum_{i\in W}\ \sum_{z\notin W} H_W(i,z) h_z(\xi,W).
+ \ \leq\ \E\sum_{i\in W}\ \sum_{z\notin W} H_W(i,z) h_z(\xi,W).
 \end{equation}
-Indeed apply \eqref{stop} with $F=\ind_{\{i\in W\}}$, $z$ there equal to $i$, and use the range size for $\Phi$. On subtracting the old size, the walk up to exit adds no fresh site except its last vertex if retained, which is already counted by the added input. A loss contributes zero. One can keep $1-a_i$ inside the expectation on the right of \eqref{rus}, by conditioning on the initial bits for the comparison. For the probability of a first visit to a target set $H$ the same inequality holds with $h_z$ replaced by the probability of visiting $H$ from $\xi$ at the new input, times $\ind_{\{W\cap H=\varnothing\}}$.
+Indeed apply~\eqref{rou:eq:stop} with $F=\ind_{\{i\in W\}}$, $z$ there equal to $i$, and use the range size for $\Phi$. On subtracting the old size, the walk up to exit adds no fresh site except its last vertex if retained, which is already counted by the added input. A loss contributes zero. One can keep $1-a_i$ inside the expectation on the right of~\eqref{rou:eq:rus}, by conditioning on the initial bits for the comparison. For the probability of a first visit to a target set $H$ the same inequality holds with $h_z$ replaced by the probability of visiting $H$ from $\xi$ at the new input, times $\ind_{\{W\cap H=\varnothing\}}$.
 
-One should distinguish the conditional continuation on $\xi$ from a new independent trial on iid sleepers. This distinction matters even on a path. For instance at sleep rate one on the killed six-site path with density $.55$ the sum of the separate hit probabilities of one end from inputs at the opposite end and its neighbor is smaller than the hit probability with both inputs present (the difference is between $.00603$ and $.00604$). Thus one cannot use a general diminishing-returns principle on arbitrary such networks to eliminate the continuation. In the seed problem \eqref{rus} still needs a bound on the interaction after reaching the fresh site.
+One should distinguish the conditional continuation on $\xi$ from a new independent trial on i.i.d. sleepers. This distinction matters even on a path. For instance at sleep rate one on the killed six-site path with density $.55$ the sum of the separate hit probabilities of one end from inputs at the opposite end and its neighbor is smaller than the hit probability with both inputs present (the difference is between $.00603$ and $.00604$). Thus one cannot use a general diminishing-returns principle on arbitrary such networks to eliminate the continuation. In the seed problem~\eqref{rou:eq:rus} still needs a bound on the interaction after reaching the fresh site.
 
-Here are exact calculation details for that observation, implemented in \texttt{notes/routing\_path.py}. Use sites $1,\ldots,5$, assigning weight zero to a jump into the target 0 and one to the exit at 6. In the squarefree active basis indexed by subsets $S$, the row of $A_i$ at $S$ adds a walk from $i$ up to first leaving $S$, adjoining its last site if retained and applying the stated weights for exits. This rule follows by compulsory moves until first leaving $S$. Set $B_i=(A_{i-1}+A_{i+1})/2$ with $A_0=0,A_6=\id$, and $D_i=2A_i-B_i$. On a vacancy at $i$ this last operator inserts a sleeper by the ordinary lone test. Thus for the matrix $Y$ with rows $e_\varnothing\prod_{i\in S}D_i$, the vector of no-hit masses of the active basis is $Y^{-1}\ind$. Indeed every stable initial state alone has no hit, and these states span the stable space, proving invertibility. Set $v=e_\varnothing\prod_i(.45\id+.55D_i)$. The three hit probabilities are $1-v A Y^{-1}\ind$ for $A=A_4,A_5,A_4A_5$. Evaluating over the rationals gives the stated interval for the third minus the first two.
+To verify this calculation explicitly, Use sites $1,\ldots,5$, assigning weight zero to a jump into the target 0 and one to the exit at 6. In the squarefree active basis indexed by subsets $S$, the row of $A_i$ at $S$ adds a walk from $i$ up to first leaving $S$, adjoining its last site if retained and applying the stated weights for exits. This rule follows by compulsory moves until first leaving $S$. Set $B_i=(A_{i-1}+A_{i+1})/2$ with $A_0=0,A_6=\Id$, and $D_i=2A_i-B_i$. On a vacancy at $i$ this last operator inserts a sleeper by the ordinary lone test. Thus for the matrix $Y$ with rows $e_\varnothing\prod_{i\in S}D_i$, the vector of no-hit masses of the active basis is $Y^{-1}\ind$. Indeed every stable initial state alone has no hit, and these states span the stable space, proving invertibility. Set $v=e_\varnothing\prod_i(.45\Id+.55D_i)$. The three hit probabilities are $1-v A Y^{-1}\ind$ for $A=A_4,A_5,A_4A_5$. Evaluating over the rationals gives the stated interval for the third minus the first two.
 
-\begin{thebibliography}{9}
-\bibitem{terminal} This project, \texttt{results/terminal.tex}, Section 1.
+\begin{thebibliography}{99}
+\bibitem[Rolla(2020)]{Rolla20} L.~T.~Rolla, \emph{Activated random walks on $\mathbb{Z}^d$}, Probab.\ Surv.\ \textbf{17} (2020), 478--544, DOI~\href{https://doi.org/10.1214/19-PS339}{10.1214/19-PS339} (\href{https://arxiv.org/abs/1906.05037}{arXiv:1906.05037}).
 \end{thebibliography}
-\end{document}
 
+\end{document}
