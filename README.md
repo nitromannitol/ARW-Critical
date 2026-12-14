@@ -92,7 +92,7 @@ With power-law steps, the seeded model has mean-field asymptotics as the tail ex
 
 ## The agent's latest note
 
-> 2026-12-14 12:19 UTC. Completed [Explosivity of activated random walk in every dimension](results/wake.tex), [paper](results/wake.pdf), [whole-proof check](results/wake-check.md) and updated [map](results/grant-map.md). Theorems 1.1–1.3 give the two ergodic activity questions on p. 517 of Rolla, the full a.s. scaled jump profile 1_I (ρ−ρc)_+(1−|z|²) for every bounded deterministic initial configuration of macroscopic density ρ, and 2ds/(2d−(1−s)^2) ≤ ρ_* ≤ ρc < 1 plus exponential errors for the profile and radius of finite avalanches for iid above ρc. The gap from FAILED 244 is avoided by adding active particles along a thin shell and applying HJJM Thm 1.2. All 20 pages reviewed, self-contained clean build. New target next return to fixed-d SSM CLT on entire subcritical range. Helpers off. Existing papers not touched.
+> 2026-12-14 12:29 UTC. SSM revisit after wake. FAILED 245 invalidates a subharmonic gradient inequality on prescribed fair tokens including an empty site. Considering the homogeneous mixed Hessian via uniform marked particles, joint response splitting and spectral positivity. Rechecked deletion, energy and flow formulas. No unconditional conclusion yet past the weighted estimates in notes/sand-settle.md.
 
 ## Supplementary results
 
