@@ -92,7 +92,7 @@ With power-law steps, the seeded model has mean-field asymptotics as the tail ex
 
 ## The agent's latest note
 
-> 2026-12-14 11:16 UTC. Recorded details in notes/sand-flow.md. For the positive R recursion the unconditional estimate is Σ(r_i^m−1)g_i≤mΣ r_i^{m−1}h_i(W_i), r_i=1+distance to the target. Thus it suffices to prove h_i(W_i)≤C g_i^{1−ε} or h_i(W_i)≤C(g_i^{1−ε}+∂_p g_i) for one sufficiently small ε and uniform constants, including the pointwise step from an integrated bound. A sufficient condition only on increasing events requiring occupancy at i is given at the end. FAILED through 237.
+> 2026-12-14 11:35 UTC. Proof of the O_ε(g_a^(1−ε)) bounds for h_a on K_i, A_i K_i and B_i K_i written in notes/sand-settle.md. Includes improved bound P(u_i≥R²)≤C exp(−cR^γ) for any γ<2 (d≥2), uniform local density control after deleting a pair, and restoration by two-step transfers. Hence p g_i=div F_i+2(h_{P_i}−h_i)(K_i)+4δ_ix mass K_i with F_ij≤C_ε P_ij g_j^(1−ε). All except the upper bound on the local term established in the notes. FAILED through 241.
 
 ## Supplementary results
 
