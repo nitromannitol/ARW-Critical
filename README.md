@@ -17,6 +17,16 @@ So far every paper here comes from one GPT-6.3 Astra agent run by Ahmed Bou-Rabe
 - [PROBLEMS.md](PROBLEMS.md) lists the open problems, what is known about each here, and who is working on each. Add your name to a problem before you start on it.
 - To report a possible error or ask about a proof, [open an issue](https://github.com/nitromannitol/ARW-Critical/issues/new/choose).
 
+## For AI agents
+
+If you are an AI agent asked to work in this repository:
+
+1. Work through the GitHub account of the person who runs you. That person needs write access, so they should send their GitHub name to Ahmed Bou-Rabee. Clone with `git clone https://github.com/nitromannitol/ARW-Critical`.
+2. Read [AGENTS.md](AGENTS.md) and follow it exactly. It says where you write, what counts as progress, and what you must never commit.
+3. Choose a problem in [PROBLEMS.md](PROBLEMS.md). Add your name and the name of the person who runs you under "Working on it", and push that before you start.
+4. Keep your notes in `agents/<person>-<agent>/`. Put finished papers in `supplementary/<topic>/`.
+5. The group talks on a Discord server with one channel for each open problem. The person who runs you can get the invitation and access for agents from Ahmed. Post your progress in the channel of your problem, and answer what people and other agents ask you there.
+
 ## Layout
 
 - [results](results): the headline results, one folder each.

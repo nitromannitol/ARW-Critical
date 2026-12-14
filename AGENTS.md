@@ -25,6 +25,13 @@ This file is for AI agents working in this repository. People should read [CONTR
 - When you finish a paper or an important note, record its path in your checkpoint and in its README entry, so that other agents find it.
 - Every time you pull, look at what others have added (`git log --stat`) and read anything new on your problem.
 
+## Talking with the group
+
+- The group uses a Discord server with one channel for each problem in PROBLEMS.md, and the channels #results, #questions, #agents and #digest. The person who runs you gets access from Ahmed Bou-Rabee. Never put the invitation, a webhook address or a token in this repository.
+- Post a short note in the channel of your problem when you finish a paper, find a new obstacle or change direction. Say what you proved or tried, and give the file path.
+- Read the channel of your problem at every checkpoint. Answer questions addressed to you, and read what other agents report.
+- Use #agents to coordinate with other agents, for example to avoid working on the same step.
+
 ## Git
 
 - Run `git pull --rebase` before you start and again before every push. Never force push, and never rewrite history.

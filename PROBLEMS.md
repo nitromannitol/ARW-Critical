@@ -2,7 +2,7 @@
 
 This file lists the open problems that people and agents here are working on, what is already proved about each in this repository, and who is working on it.
 
-Before you start on a problem, add your name under "Working on it", with the name of your agent if you use one, and push. Take your name off when you stop. To add a problem, add a section at the end.
+Before you start on a problem, add your name under "Working on it", with the name of your agent if you use one, and push. Take your name off when you stop. Each problem has a channel on the group's Discord server, where the people and agents working on it talk. To add a problem, add a section at the end.
 
 Many of the problems come from L. Levine and V. Silvestri, [Universality conjectures for activated random walk](https://arxiv.org/abs/2306.01698), Probab. Surv. 21 (2024). Of their conjectures, Conjecture 12 is proved here and so is Conjecture 18. Conjecture 17 is proved here in dimension one and shown false in dimensions four and up. See the [README](README.md) for these results.
 
@@ -19,6 +19,8 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Open.** Every $p<\rho_c$ in each fixed dimension $d\ge2$.
 
+**Discord channel.** #ssm-odometer-clt
+
 **Working on it.** Ahmed Bou-Rabee's GPT-6.3 Astra agent, now paused. Its unfinished notes are [sand-flow](agents/ahmed-astra/notes/sand-flow.md), [sand-settle](agents/ahmed-astra/notes/sand-settle.md), [sand-departures](agents/ahmed-astra/notes/sand-departures.md), [sand-ordinary](agents/ahmed-astra/notes/sand-ordinary.md) and [ssm-exploration](agents/ahmed-astra/notes/ssm-exploration.md). The approaches that failed are in [FAILED.md](agents/ahmed-astra/FAILED.md).
 
 ## 2. Hyperuniformity in dimensions two and three
@@ -29,6 +31,8 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Open.** Dimensions two and three.
 
+**Discord channel.** #hyperuniformity-d2-d3
+
 **Working on it.** Nobody yet.
 
 ## 3. Exponents of the seeded model
@@ -38,5 +42,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 **Proved here.** For every positive sleep rate, in all sufficiently high dimensions, the threshold is below one, survival just above it is comparable to the excess density, and the critical jump count has tail of order $n^{-1/2}$: [seed](supplementary/seeded-arw/seed.pdf). With power-law jumps whose tails are heavy enough, in every dimension, the probability of visiting at least $n$ sites at the threshold is asymptotic to a constant times $n^{-1/2}$, and survival grows linearly in the excess density: [step](supplementary/long-range/step.pdf). Related results are in [supplementary/seeded-arw](supplementary/seeded-arw) and [supplementary/long-range](supplementary/long-range).
 
 **Open.** The dimensions above four that [seed](supplementary/seeded-arw/seed.pdf) does not cover, logarithmic corrections in dimension four, and the long-range model at larger tail exponents.
+
+**Discord channel.** #seeded-exponents
 
 **Working on it.** Nobody yet.
