@@ -1,0 +1,68 @@
+
+\section{Jump counts in a partition}\label{sec:jumps}
+
+In this section we show how to bound an upward fluctuation of the stationary count on a large cube in terms of the probabilities~\eqref{eq:qualitative} on smaller cubes. We must control the particles sent into each smaller cube by its neighbors. Under fixed incoming counts the experiments on disjoint cubes are independent. The actual counts are random and depend on the experiments themselves.
+
+\begin{proposition}\label{pr:recursive}
+Let $d\geq2$ and $0<\delta<1$. There exist $\gamma,c>0$ and $C<\infty$, all functions of $d,\lambda,\delta$, such that for every sufficiently large $R$ and $r=\lfloor R^{\nf45}\rfloor$,
+\begin{multline}\label{eq:recursive}
+ \pi_{C_R}\left(N_{C_R}>(\rc+\delta)R^d\right)\\
+ \leq C e^{-cR^{\nf{11}{10}}}
+ +\exp\left(C(R/r)^d\right)
+ \left(q_r(\gamma)+C e^{-cR^{\nf{11}{10}}}\right)^{c(R/r)^d}\,.
+\end{multline}
+\end{proposition}
+
+The last factor is the probability cost of simultaneous deviations on a positive fraction of the smaller cubes. Even the qualitative limit~\eqref{eq:qualitative} lets us absorb the preceding exponential. To keep this cost small we approximate the entire odometer by one function on the large cube, and use it to prescribe a lower bound on all incoming counts at once.
+
+\subsection{Fluctuations of jump directions}\label{sub:directions}
+
+For a legal history in finite~$V$ let $u(y)$ be the number of jumps so far from~$y$, and $J(y,v)$ the number of these jumps to~$v$, including exits. For a subdomain $A\subset V$ and $x\in A$ let $F_x(v)\coloneqq G_A(x,v)$ on~$A$ and zero outside. Define
+\begin{equation}\label{eq:noise}
+ Z_A(x)\coloneqq\sum_{y\in A}\sum_{v\sim y}J(y,v)\left(F_x(v)-P F_x(y)\right)\,.
+\end{equation}
+For input counts~$h$ let $\xi$ denote the current particle counts and $b_A(v)\coloneqq\sum_{y\in V\setminus A:y\sim v}J(y,v)$ the arrivals from outside~$A$ at $v\in A$. The identity
+\begin{equation}\label{eq:balance}
+ u|_A=G_A(h|_A+b_A-\xi|_A)+Z_A
+\end{equation}
+follows by separating the incoming jumps from within~$A$ into $P_A u|_A$ and the centered counts, and using symmetry. We will use this identity both at stabilization and before it.
+
+\begin{lemma}\label{le:noise}
+Fix a deterministic initial state on~$V$ and let $A\subset V$ be a ball of radius~$r$ or cube of side~$r$. Use an order chosen without knowledge of future instructions. For $B\geq1$ and $t>0$, the probability that at some time $\max_{y\in A}u(y)\leq B$ and $\norm{Z_A}_\infty>t$ is at most
+\begin{equation}\label{eq:noisetail}
+ 2\abs A\exp\left(-\frac{c(d)t^2}{(B+t)g_r}\right)\,.
+\end{equation}
+For each directed edge $(y,v)$ the probability that $\abs{J(y,v)-u(y)/(2d)}>t$ at some time with $u(y)\leq B$ is at most $2\exp(-c(d)t^2/(B+t))$.
+\end{lemma}
+
+\begin{proof}
+Reveal each jump direction only after deciding that the instruction is a jump. For fixed~$x$ the sum~\eqref{eq:noise} is a martingale with increments bounded by $Cg_r$ by~\eqref{eq:walk}. Until the first time a jump from~$A$ would exceed the bound~$B$ at its site, the predictable quadratic variation is bounded by
+\begin{align*}
+ B\sum_{y\in A}\sum_{v\sim y}P_{yv}(F_x(v)-F_x(y))^2
+ &\leq 2B\langle F_x,(\Id-P_A)F_x\rangle\\
+ &=2B G_A(x,x)\leq CB g_r\,,
+\end{align*}
+since subtracting the conditional mean minimizes the mean square and the full energy includes both directions at the boundary. Apply the maximal martingale inequality~\citep[Corollary~1(b)]{HRMS} to both signs and sum over~$x$. For the edge count the increments are bounded by one and the variance sum by~$B$.
+\end{proof}
+
+Consequently for $V$ a ball or cube of size~$R$ and initial counts $h\leq H$, there is an integer $K(d,H)$ such that for each $\epsilon>0$ we have
+\begin{equation}\label{eq:cap}
+ \P\left(\norm{u_V}_\infty\geq K R^2\text{ or }\norm{Z_V}_\infty>\epsilon R^2\right)
+ \leq C(d,H,\epsilon)e^{-c(d,H,\epsilon)R^2/g_R}
+\end{equation}
+at stabilization. Indeed, at the first time the maximum equals $KR^2$, the bound $u\leq G_V h+Z_V$ from~\eqref{eq:balance} forces $\norm{Z_V}_\infty\geq KR^2/2$ if $K$ exceeds twice the constant in the lifetime bound~\eqref{eq:walk} times~$H$. Use Lemma~\ref{le:noise} with $B=KR^2$ for both events, absorbing the polynomial factor.
+
+\subsection{Approximating the odometer}\label{sub:net}
+
+By~\eqref{eq:balance}, up to the direction fluctuations, the stationary experiment on~$C_R$ has odometer $G_{C_R}(1-\eta)$. We need to approximate these potentials to precision $\epsilon r^2$. Sampling on a grid of spacing proportional to~$r$ with values of order~$R^2$ would cost a logarithmic factor in the exponent. Instead we sample differences from approximations at successively finer scales.
+
+\begin{lemma}\label{le:net}
+For $0<\epsilon<1$ and integers $1\leq r\leq R$ there exists a family $\mathcal V$ of functions from $C_R$ to~$\R$ with $\abs{\mathcal V}\leq\exp(C(d,\epsilon)(R/r)^d)$ such that whenever $f\colon C_R\to[-1,1]$, some $v\in\mathcal V$ satisfies
+\begin{equation*}
+ \norm{G_{C_R}f-v}_\infty\leq\epsilon r^2\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Start with all potentials in one class of diameter at most~$T^2$ in supremum norm, for $T=C(d)R$ by~\eqref{eq:walk}. At each scale subtract one representative from each member of its class. The differences have norm at most $T^2$ and Laplacian $(\Id-P_{C_R})$ bounded by~$2$. By Lemma~\ref{le:regular}(i) split $C_R$ into at most $C(d)(1+R/T)^d$ pieces on which all differences have oscillation at most~$T^2/16$. For $T$ below the fixed cutoff in that lemma use singleton pieces. Classify by the values at one site per piece rounded down to multiples of~$T^2/16$. There are at most $33$ choices per site, and each new class has diameter at most $3T^2/16\leq(T/2)^2$. Halve~$T$ and repeat until $T^2\leq\epsilon r^2$. Taking one representative per final class gives the stated bound by summing the geometric series of logarithms of the numbers of choices.
+\end{proof}
