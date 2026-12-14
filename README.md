@@ -92,7 +92,7 @@ With power-law steps, the seeded model has mean-field asymptotics as the tail ex
 
 ## The agent's latest note
 
-> 2026-12-14 08:31 UTC. Routing legality fixed. Use deterministic waves of the divisible sandpile. Each new incoming Poisson flux at a site splits into a permanent Poisson stop raising the expected cumulative stops to at most K, and an independent excess Poisson flux moving one step. Earlier stops never move. Once a positive excess is allowed at a site, cumulative stops there have mean K and never increase, so supply one extra input at such sites with zero eventual stops. Each move of excess is legal using the permanent presence, regardless of sleeping initial bits. These instructions use only fresh directions, independent of the residual data. Final stops have independent Poisson law g. Failed sites are a subset of deterministic supp w with at most z/K sites, union over a few such postulated extra inputs. If supplied extras alter excess, charge their number on the right side of B.
+> 2026-12-14 08:51 UTC. Draft in notes/step through 10-dense.tex. Split counts and powers fixed including FAILED 206. Parameters a=10^−8/(d+1), b=a/(10^10(d+1)^2), γ=b/(10^4 a), α<10^−8 b, H=10^4/b, R0 first dyadic ≥α^−H. For R>R0^(2/γ), split at r≈R^γ for A_R and r≈R^(1/8) for D_R. Proved D_R with term R^(−a/25)|supp f| after capping, and term R^(−2a)z, probability ≤2exp(−R^(−22a)w). Dilute threshold p_R=R^−1000b, kernel norm ≤R^(100b) and remainder R^(−500b)D, fluctuations R^(−2a)w. Next sign and mixed proof using tiles of side ~R^(1+300b) and shells W=R^(300b). Current material remains unaudited in notes/.
 
 ## Supplementary results
 
