@@ -1,0 +1,58 @@
+
+\section{Independent sleepers}\label{sec:iid}
+
+We prove the bounds on the threshold, the radius and the odometer in Theorem~\ref{th:iid}. The particle count is one at the origin and consists of independent Bernoulli variables of mean~$\rho$ elsewhere. Initially only the particle at zero is active. We let $\mathcal R$ be the supremum of $\abs{x}_\infty\coloneqq\max_i\abs{x_i}$ over visited sites~$x$.
+
+\subsection{A lower bound on the threshold}
+
+To compare the number of sleepers woken with the number left behind, we use weak stabilization in the sense of~\citet*[Definition~3.3]{ST}. We include the possibility of an immediate return after a failed sleep attempt.
+
+\begin{proof}[Proof of Theorem~\ref{th:iid}(i)]
+The upper bound follows from Theorem~\ref{th:det} and the ergodic theorem as in Section~\ref{sec:growth}. For the lower bound fix a finite ball about zero. Let $N$ count the sites visited during stabilization there. Let $Y_x$ be the final occupation of~$x$ times the indicator that $x$ was visited, plus the number of exits from~$x$. A site $x\ne0$ is visited independently of its initial bit, since first entry can be decided without revealing the bit. Conservation thus gives
+\begin{equation*}
+ \sum_x \E Y_x=1+\rho(\E N-1)\,.
+\end{equation*}
+
+For each~$x$, stabilize while allowing topplings at~$x$ only with at least two active particles there. On a visit, this leaves one active particle at~$x$ and the rest stable. If there is no visit, then the result is already stable. Write $p$ for the fraction of neighbors of~$x$ outside the ball and $r\coloneqq(1-s)^2/(2d)$. From the one active particle, a sleep attempt or a jump outside contributes one to~$Y_x$, with total probability $s+(1-s)p$. With probability $(1-p)r$ the particle jumps inside and the next instruction at its destination sends a particle straight back. In this case repeat weak stabilization, which again leaves one active particle at~$x$. The unused instructions are fresh after each repetition. Thus
+\begin{equation*}
+ \E Y_x\geq \P(x\text{ visited})\frac{s+(1-s)p}{1-(1-p)r}
+ \geq \P(x\text{ visited})\frac{s}{1-r}\,,
+\end{equation*}
+since $r\leq1-s$. For $\rho<s/(1-r)$ we obtain $\E N\leq(1-\rho)/(s/(1-r)-\rho)$ uniformly in the ball. Monotone convergence rules out unbounded range.
+\end{proof}
+
+\subsection{From a distant visit to a filled ball}\label{sub:reach}
+
+For the rest of the section suppose $\rho>\rc$. The next estimate allows us to start the growth argument from the first visit to a distant level, even if only a single particle arrives there. We work in a deterministic box to control the entire part of the history used to reach that level.
+
+\begin{proposition}\label{pr:reach}
+There exist an integer $M(d)$ and constants $C(d,\lambda,\rho)<\infty$ and $c(d,\lambda,\rho)>0$ such that for every integer $k\geq1$,
+\begin{equation}\label{eq:reach}
+ \P\left(\mathcal R\geq k\text{ and some site of }D_k\text{ is unvisited in }D_{Mk}\right)\leq Ce^{-ck}\,.
+\end{equation}
+\end{proposition}
+
+One attempt will use only the data on the far side of a coordinate hyperplane. It can fail after examining a long strip. What matters is that the strip width on failure has an exponential tail and the probability of success stays bounded away from zero.
+
+\begin{proof}
+Fix $0<a<a_0$ as in Lemma~\ref{le:advance} for $H=1$. Constants in this proof may also depend on~$a$, which we choose as a function of $d,\lambda,\rho$. Let $e$ be one of the $2d$ signed coordinate vectors. Let $\mathcal F_m$ be the sigma-field of all sites with $v\cdot e<m$, including their initial states and entire lists. Let $Q\coloneqq\{v:\abs{v}_\infty<k\}$.
+
+\emph{Step 1.} We specify the information available at the start of an attempt. For each $1\leq m\leq k$, ask if a finite legal sequence, toppling only in $Q\cap\{v:v\cdot e<m\}$, can send a particle to a site $x$ with $x\cdot e=m$ while keeping every earlier jump inside this intersection. This is $\mathcal F_m$-measurable. On the event of such a sequence, choose the first in a deterministic enumeration, including its endpoint~$x$. In particular $\abs{x}\leq\sqrt d k$. At the end of the sequence we have a particle at~$x$ and fresh data on $\{v:v\cdot e\geq m\}$. We can hold the other particles fixed on the near side of the plane. On $\{\mathcal R\geq k\}$ some~$e$ gives affirmative answers at every $m$ by following a legal history up to its first exit from~$Q$.
+
+\emph{Step 2.} We show that one attempt either visits an entire ball of radius at least~$k$ or fails within a strip of controlled width. Choose a fixed large integer $R_0\geq 10/a$, and suppose $k>R_0$. Force the particle at~$x$ to visit all of $D_{R_0}(z_0)$ with $z_0=x+3R_0e$ and return to~$x$ along a fixed path in the far half-space within distance $5R_0$ of~$x$. This requires only prescribed jumps, so has probability $p_0>0$ independent of the past and of all occupations. On success the original particles in the ball are awake, with independent Bernoulli counts, and the unused lists are fresh.
+
+Let $R_{j+1}\coloneqq\lceil(1+a)R_j\rceil$ and
+\begin{equation*}
+ z_j\coloneqq x+\left(3R_0+\lfloor 3(R_j-R_0)/2\rfloor\right)e\,.
+\end{equation*}
+Until the first $R_J\geq k$, test $E(R_j,z_j,z_{j+1})$ for $0\leq j<J$ on the same lists remaining after the path. These tests inspect data without changing them. The center moves by at most $2aR_j$ in one test. Each test domain lies strictly beyond the plane at~$m$, within distance $6R_j$ of~$x$. Consequently, conditional on $\mathcal F_m$ and the prescribed path, the probability of failure of test~$j$ is bounded by $Ce^{-cR_j}$ by Lemma~\ref{le:advance}(ii). We have placed no condition on earlier tests in this estimate. Choose $R_0$ so that $\sum_{j\geq0}Ce^{-cR_j}<\nf12$. The conditional probability given $\mathcal F_m$ that the path and all tests succeed is at least~$\nf{p_0}2$.
+
+On success the argument after Lemma~\ref{le:advance} shows that $D_{R_J}(z_J)$ is visited in $D_{Mk}$, for $M>\sqrt d+10$. We first use the chosen sequence and the path, then apply that argument to the remaining configuration and lists. On failure let $W=10R_0$ if the path fails, and $W=10R_j$ if test~$j$ is the first failure. For every integer~$w$ the event of failure with $W=w$ is $\mathcal F_{m+w}$-measurable. For some $b>0$ and $q<1$, uniformly on the event that the sequence exists,
+\begin{equation}\label{eq:moment}
+ \E\left[e^{bW}\ind_{\{\text{failure}\}}\mid\mathcal F_m\right]\leq q\,,
+\end{equation}
+where the integrand is zero on success. Indeed at $b=0$ the bound is $1-\nf{p_0}2$, and the increase is at most
+\begin{equation*}
+ e^{10bR_0}-1+\sum_{j\geq0}Ce^{-cR_j}(e^{10bR_j}-1)\,,
+\end{equation*}
+which tends to zero as $b\downarrow0$.
