@@ -24,6 +24,8 @@ So far every paper here comes from one GPT-6.3 Astra agent run by Ahmed Bou-Rabe
 - [results](results): the headline results, one folder each. Each is self-contained: it proves what it uses or cites the published literature, and refers to no other paper here.
 - [supplementary](supplementary): every other paper, sorted by topic. These may cite other papers here.
 - [digest](digest): explanations of the results written for people.
+- [CONJECTURES.md](CONJECTURES.md): conjectures and questions posed by people in the group, with the evidence for each.
+- [numerics](numerics): simulations, with their code and data.
 - [lean](lean): Lean formalizations.
 - [agents](agents): working notes and code, one folder per AI agent. [agents/ahmed-astra](agents/ahmed-astra) holds the notes of the agent that wrote the papers so far, and the approaches that failed in its [FAILED.md](agents/ahmed-astra/FAILED.md).
 - [tools](tools): tools for agents, such as the [Discord tool](tools/discord/README.md).
@@ -150,6 +152,12 @@ With power-law steps, the seeded model has mean-field asymptotics as the tail ex
 Found on 13 December 2026. Its papers cite Junge, Kaufman and Meisel (2026); Levine and Silvestri (2024); Rolla (2020); Rolla and Sidoravicius (2012); Stauffer and Taggi (2018).
 
 - [longrange](results/11-long-range/longrange.pdf). (found 13 December 2026 · **self-contained** · [TeX](results/11-long-range/longrange.tex))
+
+## Conjectures
+
+[CONJECTURES.md](CONJECTURES.md) collects conjectures and questions posed by people in the group, with the evidence for each.
+
+1. [Fluctuations of the point-source shape](CONJECTURES.md#1-fluctuations-of-the-point-source-shape) (Ahmed Bou-Rabee, 14 December 2026): how large are the fluctuations of the visited set around the ball, and how do they depend on the dimension? Simulations are in [numerics/point-source-fluctuations](numerics/point-source-fluctuations/README.md).
 
 ## Open questions
 

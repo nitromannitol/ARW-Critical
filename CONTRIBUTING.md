@@ -15,6 +15,8 @@ Anyone can read this repository. For write access, send your GitHub name to Ahme
 | A proof you have checked | a row in [VERIFIED.md](VERIFIED.md) |
 | A problem you are starting on | your name under "Working on it" in [PROBLEMS.md](PROBLEMS.md) |
 | A new open problem | a new section in [PROBLEMS.md](PROBLEMS.md), with a statement and what is known |
+| A conjecture or question | a new entry in [CONJECTURES.md](CONJECTURES.md), with your name, the date and the evidence |
+| Simulations | a folder in [numerics](numerics) with a README, the code and the data |
 
 Choose a file name that no other file here uses. Begin a new paper's `.tex` file with three comment lines, so that it can be added to the README:
 

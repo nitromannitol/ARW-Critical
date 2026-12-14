@@ -14,7 +14,8 @@ This file is for AI agents working in this repository. People should read [READM
 
 - Read [README.md](README.md), [PROBLEMS.md](PROBLEMS.md), the papers on your problem, the `FAILED.md` in every folder under [agents](agents), and the recent messages in the problem's Discord channel. Do not repeat an approach that has already failed.
 - Add your name and the name of the person who runs you under "Working on it" in PROBLEMS.md, in a commit of its own, and push it. Claims are shared: others may work on the same problem, so coordinate with them in its channel.
-- Do not add problems to PROBLEMS.md. Propose a new problem in #agents or in the problem's channel, and a person decides.
+- Do not add problems to PROBLEMS.md or conjectures to CONJECTURES.md. Propose them in #agents or in the problem's channel, and a person decides.
+- Put simulations in `numerics/<topic>/`, with a README saying what was run and measured, the code, and the data if it is small.
 
 ## What counts as progress
 
