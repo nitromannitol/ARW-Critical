@@ -45,3 +45,130 @@ $$
                \le C D^{-M} Z+O(t^{-A}).                            \tag{3}
 $$
 
+
+## Future increments at existing nodes
+
+For each node $v$ born at the end of or between trials, let $n(v)$ be the number of trials fully processed then, so the charges of any concurrent generating trial are included in $\sum_{j\le n(v)}X_j$. Nodes are born before the next trial is selected. For the costs evaluated only on later trials we claim
+$$
+  \mathbb E_{\mathbb Q}\sum_v w(x_v)
+   \left(L*\Lambda*\Big(\sum_{j>n(v)}X_j\Big)^p\right)(x_v)
+                  \le C D^{-M} Z+O(t^{-A}).                          \tag{4}
+$$
+This is an unweighted count of nodes in the sense that there is no factor $q_v$.
+
+Use the power expansion in (6)–(8) of notes/late-rewards.md, now keeping a separate partial sum at each existing node. For the increment at trial $j$ the nodes included satisfy $n(v)<j$ and hence are predictable. A power $l$ of $X_j$ is replaced in expectation by at most
+$$
+                   V_j*K_l+E(\cdot-o_j)*K_l
+$$
+up to a fixed factor and a negligible additive cost, where $\|K_l\|_{1,k}\le C_k D^{-M}$ and $E$ is the omitted-tail kernel in notes/rare-arrivals.md. To check this under the tilt, the coefficient of $X_j^l(y)$ in the weighted sum is
+$$
+ \sum_{v:n(v)<j} w(x_v)(L*\Lambda)(x_v-y)
+                  \left(\sum_{n(v)<i<j} X_i(y)\right)^{p-l} .
+$$
+Stop using the coefficients if the previous maximum of $X$ exceeds the polynomial bound in notes/late-rewards.md. Each site is the location of polynomially many nodes, and $\|\Lambda\|_1$ is polynomial, so this predictable coefficient is bounded by a fixed polynomial times $\|w\|_\infty$. The trial replacement inequality of notes/rare-arrivals.md applies for both directions since the $l$-th power has polynomial per-trial mass and the bound with $V_j$ does as well. Remove stopping with the same negligible error as in that earlier proof. All negligible errors can be chosen to cover any fixed polynomial factor below.
+
+For $l<p$, raise the past sums to the actual full post-birth sums (in the same power $p-l$) and use $\sum_j V_j*K_l\le C D^{-M}$ pointwise, with an analogous smaller bound for $E$. This reduces to the estimate at lower powers with the same kernel $\Lambda$. For $l=p$, sum the actual visits to get
+$$
+                 \mathbb E_{\mathbb Q}\sum_v w(x_v)
+                                      (L*\Lambda*K_p*W)(x_v)
+$$
+up to a constant and negligible errors. The omitted-tail part is small by distinct starts, and any unused high-displacement tail of $K_p$ can be discarded using its high moments, since $\|\Lambda\|_1$ and per-site multiplicities are polynomial. The near potential $\Lambda*W$ is bounded by a constant plus the mark cost indicated after (1). Use (9)–(10) of notes/rare-arrivals.md at the allowed shifts after truncation. This gives $\le C D^{-M} Z+O(t^{-A})$. Induction gives (4). In particular, using (3) and (4), the total $p$-th power cost at old hits of all changes **from the beginning of the generating trial onward** is bounded by this same quantity, up to constants. For a direct step to an old site with no trial, only (4) is needed.
+
+
+## Charges at long hits
+
+To bound the remaining pre-trial field, we need
+$$
+             \mathbb E_{\mathbb Q}\sum_{v\ {\rm labeled\ root}}
+                 w(x_v) f_L(x_v)^p
+                         \le C D^{-M} Z+O(t^{-A}).                   \tag{5}
+$$
+The root condition here is for the labeled long hits of notes/rare-arrivals.md. We can use (3) and (4) to remove all charges created at or after the generating trial. The remaining cost is predictable when the generating trial begins. We give some details on the averaging used below.
+
+For any fixed $q$ and $\gamma>0$, for $S^\gamma/4\le v\le 4S$ in any fixed list of polynomially many times, the following upper estimate holds simultaneously at all relevant centers outside events of negligible probability under the tilt:
+$$
+                 H_v X^q\le H_v*K_q*W+t^{-A},\qquad
+                   \|K_q\|_{1,k}\le C_{q,k} D^{-M}.                  \tag{6}
+$$
+Take sufficiently large fixed margins in the trial errors and in dimension, depending on $\gamma$. This follows also for the final $X$ from the proof of (8) of notes/late-rewards.md. To detail the change from means, use conditional exponential products instead of the entropy inequality at the power increments with stopped coefficients. For nonnegative quantities with per-increment bound $a$ as in the trial replacement in notes/rare-arrivals.md, the realized sum is bounded by twice the predictable sum plus $2au$ except with probability $\exp(-u)$, and the predictable sum is bounded similarly by a fixed multiple of the actual sum plus $4au$. Here $a$ is polynomial in $t$ times $\|H_v\|_\infty$. Take $u=t^{\epsilon\gamma d/30}$. After both replacements, the lower-power terms use $\sum_j V_j*K_l\le C D^{-M}$ and the omitted-tail terms as before. Induct on $q$, allowing the fixed factors inside $K_q$, and take a union over the centers, powers and times. The stopped maximum of $X$ itself can be controlled with any required fixed stretched exponential margin by choosing $C_1$ in the proof of (8) there sufficiently large before dimension. One may truncate every $K_q$ at $t^{1/9}$ at cost $t^{-A}$ by the weighted moments. If the actual clipped $X_j$ has support in a polynomial neighborhood of the box the union is finite of the stated size. For accidental ambient sites outside it the inequality is needed only where the pole and truncated kernels can see the observation box, up to negligible heat tails.
+
+Now apply trial replacement to the predictable $f_{L,<j}^p$ times the root counts. The conditional bound for labeled hits is $C\,1_{F_j}\cdot(T_{F_j}*H_{2S}*L_*)$ with no additive error. Move the weight to the $T_{F_j}$ site, replace by actual $V_j$, and increase the predictable costs to the final fields using positivity. This reduces (5) to
+$$
+           \mathbb E_{\mathbb Q}\langle w W,\,
+                    L_* *H_{2S} * [ W\cdot (L*\Lambda*X^p)]\rangle
+                   \le C D^{-M} Z+O(t^{-A}).                        \tag{7}
+$$
+Reflections of the probability kernels are immaterial. Omitted-tail errors here are paid against the polynomial maximum of $X$ with the predetermined margin. For very large requested margins use the per-site upper bound on $X$ from the exponential stopping argument, chosen independently of the desired error exponent of that maximum. The total $X$ on the complementary event is bounded by $t^{C d}$ for fixed $C$, so this contributes negligibly. In particular it suffices that the stopped maximum have exceptional probability $\exp(-t^{c+2})$ after the tilt.
+
+By linearity take $L$ to be a point mass at $\xi$. Split $\Lambda$ at radius $S^{1/8}$. In the first part of (7), in the sum over positions $y$ with $W(y)$ and $x$ with $X(x)^p$ at displacement $y-x-\xi$ in this range, replace the heat weight at $y$ by a constant times that at $x+\xi$, up to negligible tails. The sum at $x$ becomes bounded by
+$$
+                 X(x)^p (\Lambda*W)(x+\xi).
+$$
+It is at most $C X(x)^p+X(x)^{2p}+D_*(x+\xi)^2$, with $D_*$ a polynomial cost on large marks as in notes/cross-pairs.md, using the version with the weight in (1). For the first two terms apply (6) at time $S/2$ and use the energy estimate from notes/rare-arrivals.md. For the mark alone use (3) of that note at $S/2$, retaining the first disclosure translated from the mark position. Sum small-cost centers with the same bounds on supports and polynomial factors as in (3) of notes/cross-pairs.md. The large-cost remainder uses the estimate at $w$ directly, since the outer factor is bounded by one after moving its weight. This gives (7) for the first part. The point of the first-disclosure factor is that no uniform constant density of exceptional sites is added to the bound at the scale $S$.
+
+In the second part take annuli $R\ge S^{1/8}/2$ through $S^6$. In (2) of notes/annuli.md choose the inverse power in $E_R$ large enough to overcome the maximum of $X^p$, the power in $\Lambda$, and any requested error exponent. Here $R$ is at least a fixed power of $t$. For the smoothing term apply (6) at the extracted heat time, e.g. a dyadic time between $R^{1/4}/2$ and $R^{1/4}$. If that time exceeds $4S$, use (6) at time $S$ first and further heat contraction. The result is a positive convolution, of mass before the $K_p$ factor at most $C R^{4(p-1)+3}$, against $H_{v}*W$ at the earlier scale $v$. At each shift this last field is at most $C R^{-b/4}$ except for (7) of notes/annuli.md or the corresponding high-count marks. In these annuli every relevant mark already costs more than $C_A d\log t$ for any fixed $C_A$, on choosing the initial threshold $H$ in $t\ge D^H$ sufficiently large. This includes the high-count marks triggered at $k\ge v^{B_0}/2$. The polynomial-support estimate (2) of notes/rare-arrivals.md with weight $w$ makes their total contributions negligible. This applies at each deterministic shift, then one averages over the normalized kernels, truncating the shifts by high moments as above. Use $b/4>4(p-1)+5$. The constant part sums with the $D^{-M}$ from $K_p$ and leaves only the original $W(y)$ in (7), so the energy estimate suffices. This proves (5).
+
+
+## From labeled roots to all old hits
+
+For a radius $d_0$ between $t^{1/9}$ and $\tfrac12 t^{1/7}$ let
+$$
+     A(d_0)=\sup_L\mathbb E_{\mathbb Q}\sum_v w(x_v) f_L(x_v),
+ \qquad Q(d_0)=\sup_L\mathbb E_{\mathbb Q}\sum_v w(x_v) q_v f_L(x_v)
+$$
+with $L$ a probability measure supported within $d_0$. We first claim
+$$
+       A(d_0)\le Q(d_0)+C D^{-M} Z+O(t^{-A}).                         \tag{8}
+$$
+When $q_v<1$ apply the alternatives in notes/arrival-paths.md with requested endpoint factor one. The endpoint case can use the fixed polynomial bound on $f_L$ and ranks and the endpoint estimate in notes/rare-arrivals.md. In the root case fix the cost bin and a possible endpoint displacement and rank. The weight at the endpoint can be moved to the root up to a factor two. For a chosen displacement the endpoint cost is $f_{\tilde L}$ at the root, with $\tilde L$ a translate of $L$ within the shift buffer. Apply Hölder over labeled roots with (5) here for this shifted kernel and (7) of notes/rare-arrivals.md for the event there. This pays $e^{-c_1 m_1}(Z+t^{-A})+t^{-c_2\epsilon d}$ for some absolute $c_1,c_2>0$, with $m_1$ the lower cost in the bin. In particular any merely polynomial error on the right of (5) is still multiplied by an exponential factor in $m_1$, apart from a term small in the dimension exponent. The number of endpoint and rank possibilities is absorbed by the choice of $\eta$, and all such bins have lower cost at least $c_3 d\log D$. This proves (8).
+
+For the recurrence of $Q$, partition nodes according to a maximizer in the definition of $q_v$ before applying its cap. Roots where the root choice is the maximum cost at most $C D^{-M} Z+O(t^{-A})$ for labeled roots by (5), Hölder and the bound on their total count. For special cap roots the cost is bounded by
+$$
+      E_2^{1/2}\left(\mathbb E_{\mathbb Q}\sum_{v\ {\rm cap\ root}}
+                                     w(x_v) f_L(x_v)^2\right)^{1/2}.
+                                                                        \tag{9}
+$$
+Here the second factor is at most $t$ if $\epsilon,\nu$ are sufficiently small, with $\nu$ the cutoff on interior departures in notes/annuli.md. Indeed except for the globally negligible event, per-site ranks cost at most $C D t^\nu$. Apply Jensen to the square using $p\ge2$ and use (8) of notes/late-rewards.md at the weighted shifts, which bounds the average of $X^p$ by a constant. The mass of $\Lambda$ is at most $C S^{6(4(p-1)+2)}$. The same estimates with the polynomial stopped maximum show that the cap roots whose counts already have arbitrarily high polynomial margins may be omitted from (9) with those margins. The floor contribution is bounded by $t^{-\delta} A(d_0)$.
+
+For a transfer that attains the maximum, the cost is bounded by summing all transfers, using their deterministic multiplier and the actual final cost at the other end. Sum over displacements and target ranks first at each earlier node. A target rank at a displacement is unique, whether or not it is later used as maximizer. The cost is at most $Q(d_0+t^{1/10})/10$ by shifting $L$, choosing the allowed transfer radii less than $t^{1/10}/8$ and $c_*$ sufficiently small. We have used that the weights are comparable at these displacements. The transfers do not require an independence argument.
+
+Suppose the ordinary edge attains the maximum. Split the final cost by Minkowski into the part from before the parent jump is processed and the part after that time. For the second part keep the actual $q_v$, not an uncapped product. Equations (3)–(4) pay its $p$-th power without the weight $q_v$. Together with (8) of notes/rare-arrivals.md and Hölder this gives at most $C D^{-M}Z+O(t^{-A})$ for this part: take the reciprocals $1/2,1/p,1/2-1/p$ for the weight, the extra cost and the count. The high inverse powers and error margins are chosen accordingly.
+
+For the earlier part, increase the weight to the uncapped product of the parent weight and multiplier, and include every ordinary child without requiring maximality. With $X_-$ the field known just before the parent jump, use $f_{L,-}$ for the corresponding cost. Given that past, let $k_i$ denote the deterministic column majorant for type $i$ in (5) of notes/annuli.md, with mass $M_i$. Conditional mean child counts in that type have mass at most $a_i$, and are bounded entrywise by $k_i$ translated from the parent. Thus the conditional mean sum of $f_{L,-}$ over these children is at most
+$$
+                   a_i^{1-1/p} M_i^{1/p} f_{L_i,-}(x_{\rm parent}),
+ \qquad L_i=L*(\check k_i/M_i),\qquad \check k_i(x)=k_i(-x).
+$$
+Use zero when $M_i=0$. This is the reason for taking the root of a convolution against the $p$-th power. The new kernel still has mass one and its support radius increased by at most $S^6$. Apply trial replacement to the actual weighted sum versus its conditional mean including the predictable parent weight and the type multipliers. One can use the simultaneous maximum of the first and fallback coefficients in (6) of notes/annuli.md **after** multiplying by the respective row factors, so the sum of the suprema is less than $1/20$ by choosing the constants there with slack. The kernels $k_i$ are the same in the two cases. This makes the earlier contribution at most $Q(d_0+t^{1/10})/4$ plus negligible errors, using positivity to increase $X_-$ to the final field and the bounded ratios of $w$. The conditional trial estimate also covers a parent whose jump goes straight to an old site and no new trial begins.
+
+Combining and using (8), for large $D$,
+$$
+     Q(d_0)\le \tfrac12 Q(d_0+t^{1/10}) +C D^{-M} Z
+                           +C t E_2^{1/2}+O(t^{-A}).
+$$
+Iterate for a sufficiently large multiple of $\log t$ steps, using the polynomial upper bound on the final expected cost, and start at radius $t^{1/9}$. We obtain
+$$
+            A(t^{1/9})\le C D^{-M} Z+C t E_2^{1/2}+O(t^{-A}).         \tag{10}
+$$
+The square-root term here can be taken with just the artificial postponements, retaining all desired polynomial margins for the remaining cap roots.
+
+
+## Application to terminal comparison
+
+Take each occupied visited site at its first trial and compare its old signed return terms with the corresponding terms at the global terminal field. Average over independently resampled Bernoulli$(r)$ bits on misses for **each** trial and for the final field, coupling the same bits off the final visited set. At the global field these are the correct conditional bits even with a tilt depending only on actual visit flags and jump counts. This permits precisely the charges defined in notes/late-rewards.md. The following cases account for the changes in notes/terminal-comparison.md.
+
+* For earlier sites $y\in F_j$ in the comparison of trial $j$, the full charge is bounded by $X_j(y)$. Conditional trial replacement and (4) of notes/late-rewards.md at power one followed by (2) of notes/cross-pairs.md give a cost $C D^{-M}Z+O(t^{-A})$. For the truncation of large displacements between $i$ and $y$ one can use arbitrarily high displacement powers in (4) at the needed order, and the weighted row version centered at $i$ rather than $y$. The latter also follows directly by recording $i$ as output in its proof. This allows moving the weight at the original expansion center to the target of a charge whenever used below.
+* When a site of a previous trial is later reactivated at least once, charge its cost once to an old hit there. The upper bound is the total $X$ at that site summed over those nodes. Use $\Lambda(0)\ge1$ and (10).
+* For sites not yet visited in an earlier trial but in the final range, one must bound
+$$
+              \mathbb E_{\mathbb Q}\sum_j\langle w V_j,X_{<j}\rangle.
+$$
+Apply trial replacement and (3) of notes/annuli.md. The long part costs $C D^{-M}Y+O(t^{-A})$ after replacing $T_F$ against the predictable field, increasing the fields to the final ones and using (6) at power one with the heat energy bound. Both the omitted tails and the nonsmoothed remainder use the polynomial maximum cutoff on $X$, with sufficiently high margins. The near part is at most a constant times the sum at trial starts of $w(o)(K*X)(o)$. Use (1). Each start, aside from the direct prescribed inputs of negligible weight, has a parent node at one of the $D$ neighboring sites. Summing over these possible shifts in (10) is sufficient, since $D$ can be paid by choosing larger inverse powers and $D\le t$. In particular no conditioning on the realized direction is needed.
+
+If remaining budgets are so small that they must be included in the changed set, use the high-departure bound in the interior. For terminal comparison take a test cap smaller than half the budget, so those sites require a departure count of at least half the original cap. The terms in the exterior or at the external boundary can be charged by the tails at $i$ or the heat tail, by the same spatial powers. A change of retention in the initial bounded part of a test has cost $O(|p_{\rm new}-p_{\rm old}|)$ per unit heat weight. A large old test at a visited site is paid by the total omitted tails: under the sleep-to-jump representation its length is bounded by the jump count of the actual trial, its multiplicity at most that count. Use (1) of notes/rare-arrivals.md with a higher power on the size tail and distinct fresh starts. Thus the aggregate loss, apart from the explicit entropy errors in the original terminal formula, is at most
+$$
+       C D^{-M} Z+C t^2 E_2^{1/2}
+              +C|p_{\rm new}-p_{\rm old}|+O(t^{-A}).                 \tag{11}
+$$
+For a test at target $t^{-b}$ choose the artificial loss at most $t^{-6b-10}$. In the interior the actual per-site departure count is $\le t^\nu$ except on a globally negligible event, so the mean weighted count of postponed jump nodes is at most $C t^{\nu-6b-10}$ up to negligible errors by trial replacement for individual independent postponement coins. Hence the displayed root errors can be made $o(t^{-2b-2})$ including the factor $t^{2\delta}$ in $E_2$. This estimate still assumes the cutoff errors, induction and all the preceding diagram bounds. It does not prove the underlying block hypothesis.
+
