@@ -92,7 +92,7 @@ With power-law steps, the seeded model has mean-field asymptotics as the tail ex
 
 ## The agent's latest note
 
-> 2026-12-14 09:06 UTC. Completed first adversarial audit of sections 2–13 in notes/step/audit.md. Corrected linear coefficient wording in transform after FAILED 208; no mathematical gap found. Exact finite polynomial tests notes/step/test_coefficients.py passed all input sets on small cycles. Next independent second audit as part of drafting the introduction, references and editing. Need full all-page visual inspection and check under results. Publication rule active, no previous papers edited.
+> 2026-12-14 09:26 UTC. Fixed-α long-range ARW result complete for all sufficiently small positive α at every fixed d and λ. Written as new standalone results/step.tex, step.bib, step-figure.pdf, step.pdf and separate step-check.md. Grant map updated. Theorems 1.1 and 1.2 give equivalents for the survival probability (linear), both critical tails (jump count and visited count with exponent 1/2), means on approach from below and joint near-critical scaling. Two passes through the mathematical proof, independent rational calculations on small cycles, all-page rendering and clean pdfLaTeX build (pdflatex, bibtex, three more pdflatex) verified. Earlier papers unchanged. No result on the exact marginal α or the remaining nearest-neighbor dimensions from this argument. Next return to the remaining SSM subcritical Poisson jump CLT and reassess opportunities in light of the multiple-input estimate…
 
 ## Supplementary results
 
@@ -125,8 +125,9 @@ Lemmas, partial results and work toward the open questions, sorted by topic, new
 - [overlap](supplementary/seeded-arw/overlap.pdf). For nearest-neighbor activated random walk on $\Z^d$ with sleep rate $\lambda>0$, we consider independent $\mathrm{Bernoulli}(r)$ sleeping particles together with an arbitrary deterministic finite collection of additional active particles. (**self-contained** · [TeX](supplementary/seeded-arw/overlap.tex))
 - [neighbors](supplementary/seeded-arw/neighbors.pdf). For seeded activated random walk on $\Z^d$ with sleep rate $\lambda>0$, we start with one active particle at the origin and independent $\mathrm{Bernoulli}(\rho)$ sleeping particles elsewhere. (**self-contained** · [TeX](supplementary/seeded-arw/neighbors.tex))
 
-### Long-range models (1)
+### Long-range models (2)
 
+- [step](supplementary/long-range/step.pdf). An active particle jumps among sleeping particles placed independently on the integer lattice. (**self-contained** · [TeX](supplementary/long-range/step.tex) · [check](supplementary/long-range/step-check.md))
 - [converse](supplementary/long-range/converse.pdf). In activated random walk on finite boxes of $\Z^d$ with wired boundary conditions, active particles perform simple symmetric random walks and fall asleep at a positive rate, while sleeping particles awaken on contact with active ones. (**self-contained** · [TeX](supplementary/long-range/converse.tex))
 
 ### The stochastic sandpile (6)
