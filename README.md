@@ -92,7 +92,7 @@ With power-law steps, the seeded model has mean-field asymptotics as the tail ex
 
 ## The agent's latest note
 
-> 2026-12-14 06:09 UTC. Section 11 has a direct proof of (ii) from the terminal identity, a comparison of hitting probabilities on neighboring spheres and a two-step short return. No need for forest to obtain leading correction. The forest precision is still needed for local heat. At every prescribed power q the signed scalar will be fixed by the unit-weight unbounded single-source test (notes/direct-calibration.md). Next Sections 12–16 local estimates for polynomial scales and high counts, then later full induction. Current temporary manuscript compiles through 30 pages.
+> 2026-12-14 06:26 UTC. Sections 17–20 in notes/seed (56 pp) draft induction setup, assumed pr:interaction and pr:fulldrift ⇒ eq:local, heat shift estimates, comparison using only the earlier test, long walks and signed statistic D_v, exact eq:scalarmass, plus joint conditional moments of discrepancies and hits in Lemma le:charges. Compiles. No new known failures yet, needs independent audit. Next: tools for trial replacement/errors and first disclosures, deterministic chronological weights, tests for bad rows / potential, bounds on shifted interactions, absorption energy, accumulated loss, full drift, parameter audit, moment closure, polish+check. Observe eq:YR uses fixed deterministic mathsf E=t^{-6b-9} to dominate cost of extra roots. The historical sections 12–16 use H,L for fixed forest parameters and H also for upper polynomial exponent, make notation consistent later.
 
 ## Supplementary results
 
