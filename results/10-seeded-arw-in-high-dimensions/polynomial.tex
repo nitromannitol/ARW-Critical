@@ -1,0 +1,240 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[bookmarksnumbered,hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\numberwithin{equation}{section}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\st}{\preceq_{\rm st}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\norm}[1]{\left\Vert #1\right\Vert}
+\newcommand{\abs}[1]{\left| #1\right|}
+
+\newcommand{\rh}{r_h}
+\newcommand{\ideal}{\mathrm{I}}
+\newcommand{\Gam}{\Gamma}
+\title{Seeded activated random walk on polynomial scales\\in the dimension}
+\author{Research note for WP3, Problem \texttt{p:ucd}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A finite history of the branching tree predicts both the leading constant of survival and a near-critical jump-count law on any prescribed polynomial scale in the degree. The history length is fixed once the power is chosen. In particular the probability of survival at the actual threshold is smaller than every fixed inverse power of the degree. The lower localization of the threshold is less precise. This leaves open the limiting exponents at fixed dimension.
+\end{abstract}
+
+\section{Results}
+Use nearest-neighbor activated random walk with jump rate one and fixed sleep rate $\lambda>0$ in $\Z^d$. One active starts at zero, with no sleeper there. Elsewhere there are independent Bernoulli$(r)$ sleepers. Write $R$ for the number of distinct sites ever active, $J$ for the number of jumps, $\theta(r)=\P_r(R=\infty)$ and $\rho_*=\inf\{r:\theta(r)>0\}$. Put
+\[
+ D=2d,\qquad s=\lambda/(1+\lambda),\qquad u=1-s,\qquad
+ r_2^{\rm app}=s+su/D+su(2+u-2su)/D^2 .
+\]
+Here and below $d$ tends to infinity. We use the arrival representation of \texttt{threshold.tex}, Section 2, and the finite history of \texttt{memory.tex}, Section 2. For integer $h\ge4$, $\rh=\rh(D)$ denotes the root near $s$ of the equation that the mean matrix with memory $h$ has spectral radius one.
+
+\begin{theorem}\label{main}
+Fix an integer $k\ge3$. Take $h$ divisible by four with $h\ge 1000(k+3)$, fixed as $d$ increases.
+\begin{enumerate}
+\item The expansion of $\rh$ through degree $k$ in $1/D$ is independent of this choice of $h$ and starts with $r_2^{\rm app}$. If $\eps\to0$ and $\eps\ge D^{-k}$, then
+\begin{equation}\label{surv}
+ \theta(\rh+\eps)\sim \eps/s .
+\end{equation}
+\item Suppose $n\to\infty$, $n\le D^{2k}$, and $\sqrt n(r-\rh)\to a\in\R$. For either $X=J$ or $X=R$, at each $x>0$,
+\begin{equation}\label{tail}
+ \sqrt n\,\P_r(X\ge xn)
+ \longrightarrow
+ \frac{\max(a,0)}{s}+
+ \frac{\sqrt{u/s}}{2\sqrt{\pi}}
+ \int_x^\infty y^{-3/2}\exp\left(-\frac{a^2 y}{4su}\right)\,dy .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{critical}
+For every fixed $j>0$, $\theta(\rho_*)=o(D^{-j})$. For either $X$, if $n\to\infty$ at most polynomially in $D$, then
+\[
+ \limsup\sqrt n\,\P_{\rho_*}(X\ge n)\le 1/\sqrt{\pi\lambda}.
+\]
+There is convergence to this constant when $n=o(D^6)$. For true excess $\delta\to0$ with $D^3\delta\to\infty$, $\theta(\rho_*+\delta)\sim\delta/s$.
+\end{corollary}
+
+\begin{proof}[Proof of Corollary~\ref{critical} from the theorem]
+Choose $k>j$ also large enough that $n=o(D^{2k})$. By \eqref{surv}, $\rho_*\le\rh+D^{-k}$. Monotonicity of jumps and range in $r$ gives the first assertion and the upper bound, by using $r=\rh+D^{-k}$ in \eqref{surv} and \eqref{tail}. By Theorem 1 of \texttt{memory.tex}, $|\rho_*-\rh|=O(D^{-3})$. This gives the last two assertions directly.
+\end{proof}
+
+\section{State process and center}\label{states}
+In order by generation, process one arrival at a time, keeping the left-to-right order within a generation. At old occupation $a\in\{0,1\}$ use a fresh Bernoulli$(s)$ bit $b$, store $b$, and send $1+a-b$ particles. Each sent particle is pending until we sample its independent uniform step and process it. The initial vertex is the arrival of the seed with $a=0$. The number of vertices is $1+J$. Infinite size and infinite range agree almost surely, by almost sure stabilization in every finite volume with killing. Omitting deliveries and reducing the initial occupancies give lower comparisons by the cumulative emission rule in \texttt{threshold.tex}.
+
+In the ideal process at depth $i$ consult only earlier visits below the ancestor at depth $(i-h)_+$, including that ancestor. In this history take the last stored bit at the position if present, and otherwise take a fresh Bernoulli$(r)$ old bit, with the seed exception just given. A second initial law uses a fresh Bernoulli$(r)$ bit also at the seed. In an auxiliary killed version retain each emitted child with probability $p$, independently.
+
+Use the state consisting of the ordered processed descendant tree through relative depth $h-1$, including positions relative to its root, stored bits and pending children. Write $W$ for the number of pending children at depth $h$. Keep only states with $W>0$. Process the frontier, then produce one state at each child of the root with nonempty new frontier. These states have independent futures given their list since all further histories stay in their respective subtrees. For the number $N_i$ of pending arrivals at depth $i$, this gives
+\begin{equation}\label{front}
+ N_{j+h}=\sum_{v\text{ in state generation }j} W(t_v),
+\end{equation}
+where $t_v$ is the type of $v$ up to signed permutations of coordinates. For any fixed $h$ and all large $D$, there is a common finite set of types since at most a bounded number of axes are used. We may include all ordered trees consistent with some old bits. Let $M$ be the state mean matrix, $\nu$ the initial state subprobability for a fresh root, and $\nu_0$ the one for the seed. These are polynomial in $r,p,\tau=1/D$ by allocating steps to specified old directions with probability $\tau$ each and to a new axis with remaining probability. At $\tau=0$ all new steps use distinct new axes. With $m=u+r$ this gives
+\begin{equation}\label{rank}
+ M^h=W\nu,\qquad MW=pmW,\qquad
+ \nu W=(pm)^h,\qquad \nu_0W=pu(pm)^{h-1}.
+\end{equation}
+Indeed each pending arrival then starts a fresh ordinary branching tree. These constructions are exactly those of Section 2 of \texttt{memory.tex}, with the indicated length change.
+
+Near $(r,p,\tau)=(s,1,0)$ the simple eigenvalue $\gamma$ near one is analytic, with analytic right and left vectors $V,\ell$ normalized by fixing one entry of $V$ to the corresponding entry of $W$ and $\ell V=1$. Thus $V\to W$, $\ell\to\nu|_{(s,1,0)}$ and $\partial_r\gamma\to1$. In the physical neighborhood $V$ is positive and $\gamma$ the spectral radius, with $\ell$ nonnegative. In particular $\rh$ at $p=1$ exists uniquely near $s$ and is analytic in $\tau$.
+
+Here is the coefficient compatibility for different fixed memories. Let $T_h$ be the expected total number of visits with no earlier occurrence in the permitted history, from a fresh root. For sufficiently small $p>0$ this consists of the expected count in the first $h$ levels and $\nu(I-M)^{-1}$ times a polynomial column of rewards for processing one frontier. Hence $\det(I-M)T_h$ is polynomial and is identically one at $\tau=0$ by \eqref{rank}. The rational extension of $1/T_h$ is analytic near $(s,1,0)$ with zeros given by $\gamma=1$. Fix $q\ge1$ and compare any two lengths at least $2q$. At $0<p<1/8$ both populations fit in the same binary proposal tree with independent retentions, whose size $l$ has exponential tail uniformly in $D$. This follows by testing for at least $l-1$ retentions among $2(l-1)$ proposals for size at least $l$. Conditional on its shape the directions are independent. The probability of at least $q+1$ edges repeating an earlier axis is at most $C_q l^{2q+2}D^{-q-1}$. A coincident pair outside either history requires a connecting path longer than $2q$, thus at least $q+1$ opposite pairs. Until such a coincidence the two procedures can agree exactly. Even weighting by $l$, the error is $O(D^{-q-1})$. Therefore the coefficients of $1/T_h$ through order $q$ agree for these lengths, first for small $p$, then identically in $p,r$ by rationality. The implicit zeros at $p=1$ have matching coefficients since $\partial_r(1/T_h)=-1$ at the base point. The calculation in Section 3 of \texttt{memory.tex} for length four now gives the stated first two orders.
+
+
+\section{Coupling and transforms}\label{coupling}
+From here on $p=1$. Choose the exponents
+\[
+ a_0=3k+3,\qquad m_0=10(k+3),\qquad B=20(k+3).
+\]
+Constants in the proofs may depend on $h,k,\lambda$ and subsequently fixed trial parameters. All estimates in this section use $r\to s$.
+
+\begin{lemma}\label{couple}
+The first $M_0=\lfloor D^B\rfloor$ processed vertices, or the entire tree up to its earlier extinction, can be coupled between the real and ideal processes with failure probability $o(D^{-2k})$.
+\end{lemma}
+\begin{proof}
+Use the same fresh and stored bits until a visit coincides with an earlier visit outside its permitted history. For a later member of such a pair at depth $i$, we may take $i>h$ and cut after processing depth $i-h/2$. For the pair to occur among the indicated vertices this past must have size at most $M_0$. Conditional on such a past propose all possible steps in full binary trees of the next $h/2$ levels from the cut. Existence of actual descendants can depend on the steps, so we test all proposed pairs. An earlier visit after the cut outside the history has a distinct cut ancestor. Its proposals are independent of those along the later path. For an earlier visit at or before the cut its position is given. In either case the probability of equality for a tested pair is at most $C_h D^{-h/4}$. Indeed the maximum point probability of an ordinary walk of length $2l$ is bounded by its return probability by Cauchy--Schwarz, and the latter is at most $C_l D^{-l}$ by pairing opposite steps. There are at most $C_h M_0^2$ pairs per depth and at most $M_0$ depths. The bound $C_h D^{3B-h/4}$ suffices.
+\end{proof}
+
+Write $\mathcal B(f,f)(t)$ for the expectation of $f(t_1)f(t_2)$ when there are two offspring types from $t$, zero contribution for fewer children. At the base point,
+\begin{equation}\label{quad}
+ \ell\mathcal B(V,V)=su .
+\end{equation}
+Indeed start under $\nu$, process the next frontier and sum the product of the two child frontiers when the root has two children. Empty frontiers contribute zero, including when the initial state was dropped. In the ordinary critical tree the split probability is $su$, and conditionally the two depth-$h$ counts from these children are independent with means one.
+
+Let $q$ be the column of one minus the Laplace transform of the total weight \eqref{front} in the state tree, at parameter $z>0$. For $z=0$ instead let it be the column of survival probabilities. In either case
+\begin{equation}\label{trans}
+ q=1-e^{-zW}+e^{-zW}(Mq-\mathcal B(q,q)),
+\end{equation}
+with componentwise multiplication. As $z\downarrow0$, $D\to\infty$ and $r\to s$, $q\to0$ also allowing $z=0$. Any subsequential limit satisfies the critical survival equation at the base point. Its maximal $[0,1]$ solution is zero by iteration from one, since from every pending vertex the critical nonconstant binary branching tree dies almost surely. This extinction follows immediately from the scalar generating function.
+
+Put $v=\ell q$. On the complementary subspace of the eigenprojection $V\ell$, $I-M$ has uniformly bounded inverse by \eqref{rank} and continuity. Hence
+\[
+ q=vV+O(z+\|q\|^2),\qquad \|q\|=O(v+z).
+\]
+Projecting \eqref{trans} with \eqref{quad} gives
+\begin{equation}\label{project}
+ su\,v^2=z+(\gamma-1)v+o(z+v^2).
+\end{equation}
+For $z=0$ and $\eps=r-\rh>0$ tending to zero, $\gamma-1\sim\eps$. The solution is nonzero, since for small enough $c_h>0$ the map $q\mapsto Mq-\mathcal B(q,q)$ sends $c_h\eps V$ above itself and is monotone on the unit cube. Thus the state survival probabilities and the seed survival probability in the ideal process satisfy
+\begin{equation}\label{idealsurv}
+ q\sim \eps V/(su),\qquad \theta_{\ideal}=\nu_0 q\sim \eps/s .
+\end{equation}
+
+For $z=t/n$, $t>0$, under the hypotheses of part 2 of Theorem~\ref{main}, $\sqrt n(\gamma-1)\to a$. Equation \eqref{project} gives $v=O(n^{-1/2})$ and the unique positive root in the limit. Reinstating the bounded number of visits at depths below $h$ and removing the root affect the transform by $O_h(z)$. Lemma~\ref{couple} changes it by at most $o(D^{-2k})+\exp(-t(M_0-1)/n)$, since on matching through the cap both sizes are then at least the cap. Using $\nu_0 V\to u$ yields
+\begin{equation}\label{lap}
+ \sqrt n\,\E_r[1-e^{-tJ/n}]\longrightarrow
+ F(t)=\frac{a+\sqrt{a^2+4su t}}{2s}.
+\end{equation}
+
+For clarity define a measure $\mu$ on $(0,\infty]$ with an atom $\max(a,0)/s$ at infinity and density on $(0,\infty)$ given by the integrand with prefactor in \eqref{tail}. Then $\int(1-e^{-ty})\,d\mu=F(t)$ by differentiation and the limit as $t\downarrow0$. On $[0,\infty]$, multiply the law of $J/n$ by $\sqrt n(1-e^{-y})$. These finite measures converge weakly to $(1-e^{-y})\mu$, extended by zero at zero. Indeed the zeroth moment is given by \eqref{lap} at one and the moments of $e^{-y}$ of integer order $j\ge1$ by differences at $j+1$ and $j$. Polynomials in $e^{-y}$ are uniformly dense. Division by $1-e^{-y}$ above each $x>0$ proves \eqref{tail} for jumps.
+
+Always $R\le 1+J$. Conversely fix $\delta>0$ and inspect the first $\lceil(x+\delta)n\rceil$ vertices if present. Except for the distant coincidences in Lemma~\ref{couple}, each repeat is a hit within the history, which contains at most $C_h$ candidates already processed. Given the past just before the step, this hit has probability at most $C_h/D$. Count zero after extinction. An exponential Markov bound thus gives probability at most $\exp(-c_\delta n)$ for at least $\delta n/2$ such hits for large $D$. This proves the reverse bound using $x+\delta$ in place of $x$. Continuity at $x$ finishes part 2.
+
+
+\section{Stopping at a large frontier}\label{stop}
+Let $r=\rh+\eps$ as in part 1. In the ideal state process started by the seed, let $Y_j$ be the sum of $V$ in generation $j$. Stop at
+\[
+ T=\inf\{j:N_{j+h}=0\ \text{or}\ N_{j+h}\ge D^{m_0}\}.
+\]
+In particular the last directions to these pending vertices are unread. Conditional on the current state generation,
+\[
+ \E_j Y_{j+1}=\gamma Y_j,\qquad
+ \Var_j(Y_{j+1})\le C_h Y_j .
+\]
+Here offspring lists from different states are independent and bounded. We claim
+\begin{equation}\label{time}
+ \E T\le C_h\eps^{-2}\log D .
+\end{equation}
+For $A=C'_h/\eps$ use $\log b\ge\log a+(b-a)/a-(b-a)^2/(ab)$ for $a,b>0$. This follows from $\log(b/a)\ge 1-a/b$. With $a=A+\gamma Y_j$, $b=A+Y_{j+1}$ we obtain
+\[
+ \E_j\log(A+Y_{j+1})-\log(A+Y_j)
+ \ge\frac{Y_j}{A+\gamma Y_j}\left(\gamma-1-\frac{C_h}A\right).
+\]
+Choose $C'_h$ large so this is at least $c_h\eps^2$ before stopping, using $Y_j\ge c_h$ there. Since $N_{j+h}$ can at most double at a step and $V\asymp W$, the stopped logarithm exceeds $\log A$ by at most $C_h\log D$. Summing first to a bounded time proves \eqref{time}.
+
+On hitting the upper boundary the conditional extinction probability in the ideal tree is at most $\exp(-c_h\eps D^{m_0})$ by \eqref{idealsurv}, \eqref{front} and independence. Survival requires hitting that boundary since $T<\infty$ almost surely. Thus the probability of the upper exit is asymptotic to $\eps/s$. By \eqref{time} we may also require $T\le D^{a_0}$ with error $o(\eps)$. Up to this stop the number of visits is at most $C_h+2(D^{a_0}+1)D^{m_0}<D^B$. Decide the same test from the real tree, stopping in either case at the time limit. Lemma~\ref{couple} gives
+\begin{equation}\label{hit}
+ \P_r(\text{upper exit by the time limit})\sim\eps/s,
+ \qquad
+ \theta(r)\le(1+o(1))\eps/s.
+\end{equation}
+The upper bound allows the time-limit exception and uses extinction on lower exit.
+
+Fix
+\[
+ H=100h,\qquad S=10H,\qquad Q>2\sum_{j=0}^{8S}3^j
+\]
+with $Q$ an integer. Distances without projection are graph distances. On the upper exit, expose all terminal positions without using their site variables. With probability $1-o(1)$ conditional on this exit by the time limit, at least $D^{m_0}/(2Q)$ distinct pending arrivals can be kept satisfying
+\begin{enumerate}
+\item their sites are unused, at pairwise distances greater than $S$,
+\item at most $Q$ previously used sites lie within $H$ of each.
+\end{enumerate}
+To see this, for each possible terminal depth $i\le D^{a_0}+h$ test if a terminal vertex lies within $S$ of any vertex at genealogical distance greater than $8S$, out of those up to depth $i$. An upper exit requires $i>8S$ for large $D$ by the binary bound. Cut after depth $i-4S$ with past size at most $D^B$, as in Lemma~\ref{couple}. Each candidate pair costs at most $C_S D^{-2S}D^S$, by the walk estimate and the volume bound for a ball of radius $S$. The resulting union costs $o(\eps)$ unconditionally. For nearer relatives, conditional on the history just before the terminal steps, at most $Q$ processed relatives per vertex need checking for equality. Each independent terminal direction hits these sites with probability at most $Q/D$. Markov's inequality loses at most half the frontier except with conditional probability $2Q/D$. This conditioning uses only information available at the upper exit and imposes no avoidance event. Now each remaining vertex has fewer than $Q$ other vertices within $S$ and at most that many old sites within $H$. Greedy selection proves both properties. Duplicate pending arrivals may be dropped.
+
+The projection $\Pi$ onto the first two coordinates takes at most $C_h D^{2a_0}$ distinct values at this depth. Therefore the retained set supplies at least $c_h D^{m_0-2a_0}$ such arrivals at a common projection $w_0$. All unused site variables are still independent with their original laws. In particular this conclusion uses only the observed real tree. No test involving its continuation has been imposed.
+
+\section{Continuation from a group}\label{continuation}
+We detail the changes to the trials in Sections 4--6 of \texttt{memory.tex} needed for a conditional survival probability tending to one. Use
+\[
+ e=\min(\eps,D^{-1}),\qquad r'=\rh+e.
+\]
+Thin sleepers at unused sites independently to density $r'$, permissible in the lower comparison. We will never need to use the sites exposed before the trials. In this section $\gamma$ and the state law refer to $r'$.
+
+For a trial choose constants $R_0,K$ and set
+\[
+ n=\lfloor K/e\rfloor,\quad L=\sqrt{n/d},\quad b=\lceil R_0 n\rceil,\quad
+ \Gam=\gamma^n.
+\]
+Thus $n\le K D^k$, $\exp(K/3)\le \Gam\le\exp(2K)$, and $L$ can be made larger than any fixed constant by taking $K$ large. In particular $b\le c_h D^{m_0-2a_0}$ eventually for every fixed choice of the constants. Use the maximum norm in projection, and call the square of radius $L$ at $w$ its entry square. Fix $L_0\ge10S$ sufficiently large and $B_0>20$ as in the projection estimate below.
+
+Take $b$ starts with pending arrivals in the entry square at $w$, satisfying the two properties in Section~\ref{stop} and farther than $S$ from all other reservations. Let $F$ be the previously used sites and $U$ the sites reserved for other trials, still unused. Suppose at most $D^{B+2}$ sites of $F\cup U$ project within $B_0L+2S$ of $w$. Run $b$ independent ideal trees from the starts with fresh root bits. Target the four entry squares at centers $w'$ adjacent to $w$ in $w_0+10L\Z^2$. For each target let $Y$ count the depth-$n$ endpoints there whose projected paths stay within $(B_0-1)L$ of $w$. Let $N$ count all depth-$n$ endpoints. For $L\ge L_0$,
+\begin{equation}\label{trial}
+ \E Y\ge c_0 b\Gam,\qquad
+ \Var(Y)\le C b n\Gam^2,\qquad
+ \E N^2\le C b(n+b)\Gam^2.
+\end{equation}
+The constants are independent of $R_0,K$.
+
+For these bounds apply Section 4 of \texttt{memory.tex} with $H_0=h$. We spell out why the hypotheses there extend. The conditional mean number of descendants at depth $n$ of a visit at depth $j$, given processing through $j$, is at most $C_h\gamma^{n-j}$ by taking its entire containing state at depth $j-h+1$ or completing the initial state if $j<h-1$. Use $V\asymp W$ and \eqref{front}. Counting pairs by the last common ancestor in the state tree then gives the second moment $C_h(n+1)\gamma^{2n}$ for one tree. For the projection lemma, the state chain tilted by $V$ with orientations kept has its $h$-step laws within $O_h(1/D)$ of a common law, uniformly in the starting type. Indeed with that error all new axes of the bounded proposal trees are distinct and avoid old axes. Terminal states have the common fresh tree law tilted by $V$, since each initial pending vertex starts such a tree and $(\gamma^h V)^{-1}$ normalizes the expected sum. This gives the uniform exponential mixing used there. The same bounded-window argument gives vanishing fixed-lag displacement correlations, and signed permutation symmetry is unchanged. The martingale normal approximation and maximal inequality of that lemma apply with these constants since they require only $d,L$ large, bounded steps, the mixing bound and the limiting sum of correlations. The last $h$ steps fit the spare margin by increasing $L_0$. This gives $c_0,B_0,L_0$ in \eqref{trial} for the present fixed $h$. In particular the estimate does not use a bound on $n/D^3$.
+
+
+We need a real trial confined to the square of projected radius $B_0 L$ at $w$, avoiding $F$ and all radius-$H$ balls about $U$, using at most $D^B$ visits. Here are precise loss estimates. As in Section 5 of \texttt{memory.tex} at depth $1\le j<n$ group the pending visits in each tree by ancestor at depth $(j-h)_+$. Process groups in order. For a group still present sample all its placements first. Suppress it if it violates a restriction or if a placement coincides with a site already used in the trial outside its permitted history. Otherwise process the visits in order, allowing coincidences within the history. Discard descendants of a suppressed group. This procedure is consistent because the allowed histories only move down the tree. More explicitly, descendants at any later depth of a suppressed group can belong only to histories within that group's ancestor subtree, whose entire level $j$ has been dropped. At depth $n$ keep only allowed unused sites, leaving their bits unread, with at most one delivery per site. Abort before exceeding the visit cap. The starts themselves are processed as fresh arrivals.
+
+This construction can be coupled to the ideal forest by assigning site variables only as needed in the accepted groups and using private randomness on the unused portions of the forest. Each fresh placement there uses an unread site and each repeat has exactly the stored bit prescribed by the history. Restrictions and group decisions are made before inspecting any new site bits, and pending directions are sampled on placement. Thus the ideal estimates hold conditionally on the incoming history. The analytical comparisons with the ideal forest need not be observed for the actual decisions.
+
+We claim that in each target a set of real endpoints as in Section~\ref{stop}, with the same separation also from $U$, can be selected of size at least $(Y-Z)/Q$ with
+\begin{equation}\label{loss}
+ Z\ge0,\qquad \E Z=o(b\Gam).
+\end{equation}
+The error is uniform in the specified histories for fixed trial constants. The following estimates prove the claim.
+
+\begin{itemize}
+\item All groups along a counted path are within $2h$ of its corresponding ancestor at that depth and satisfy the projection restriction. The ideal forest has expected total size at most $C_h b(n+1)\Gam$, by \eqref{front}. The probability of exceeding the cap is $o(1)$, since $2k<B$. We may charge $N$ on this event and on any event of probability $o(1)$ by \eqref{trial} and $n\le b$.
+
+\item For a forbidden coincidence between vertices of one tree at genealogical distance at most $H$, the distance must exceed $h$. Reveal through $\max(0,j-H)$ and test all pairs in the bounded binary proposal tree below each ancestor at that cut. They cost at most $C_H D^{-h/2-1}$ per ancestor by the even return bound and parity. Each such pair can affect only a bounded number of group members at depth $j$. The mean number charged at that depth is at most $C_H b\gamma^j D^{-h/2-1}$. Apply the conditional mean bound following \eqref{trial} through level $j$ to their descendants. This costs $O_H(b\Gam nD^{-h/2-1})=o(b\Gam)$ overall. At the final level include all coincidences at distance between one and $H$, for cost $O_H(b\Gam/D)$. For hits on $F$ in the first $H$ levels, there are at most $Q$ possible sites per start, and each proposed positive-length path hits a specified site with probability at most $1/D$. The same descendant bound gives cost $O_H(b\Gam/D)$, allowing dependence on $Q$.
+
+\item At $j>H$ cut after $j-H/2$ and test distant pairs (genealogical distance greater than $H$), cross-tree pairs and hits on $F$ in the relevant projection. With cut past size at most $D^B$ the proposal count per depth for the tests is at most $C_H D^{2B+2}$, including the possible old sites. The pair cost is at most $C_H D^{-H/4}$ as in Lemma~\ref{couple}, and the union over $n\le KD^k$ depths is $o(1)$. Cross-tree hits at earlier levels are impossible by initial separation. Hits on protected radius-$H$ balls need at least $S-H$ steps. Cut $4H$ steps back and use cost $C_H D^{-2H}D^H$ per candidate against a protected center. Finally exclude endpoints within $S$ of $F\cup U$, another tree, or any vertex of their own tree at genealogical distance greater than $8S$. Cut $4S$ levels back and use cost $C_S D^{-2S}D^S$ as in Section~\ref{stop}. Both union bounds are $o(1)$ with the same cap. All tests of old sites require only the stated enlarged projection.
+\end{itemize}
+
+Thus, outside the charged losses, every exposed site within $H$ of a counted endpoint is represented among its relatives at genealogical distance at most $8S$. Greedy separation loses at most the factor $Q$. The target squares are already mutually separated. One can select a largest eligible separated subset using only actual placements and exposures, so \eqref{loss} is an implementable lower bound.
+
+Fix any sufficiently small $\eta>0$. Choose $R_0$ large enough that Chebyshev's inequality in \eqref{trial} gives total probability at most $\eta/2$ of any $Y<c_0 b\Gam/2$. Then choose $K$ large to have $L\ge L_0$ and $c_0\Gam/(4Q)>1$. By \eqref{loss} all four targets receive at least $b$ admissible arrivals each except with conditional probability at most $\eta$ for large $D$.
+
+Start the trials at $w_0$ using Section~\ref{stop}. Test each center at most once in queue order and reserve groups for untested neighbors still needing them. Discard unneeded arrivals. Protected sites retain the local exposure bound and distinct entry squares ensure separation. The initial history uses fewer than $D^B$ sites. The enlarged projection of a trial intersects only boundedly many other trial regions or entry squares by the spacing $10L$. Since each trial uses at most $D^B$ visits and $b=O(D^k)$, the bound $D^{B+2}$ follows at every step. Exploration dominates independent site percolation of parameter $1-\eta$ from the initial center by a fresh uniform variable per test. The probability of an infinite open cluster there tends to one as $\eta\downarrow0$, by the closed surrounding circuit estimate of Section 5 of \texttt{returns.tex}. Every finite prefix gives a legal lower comparison and infinitely many tested centers force unbounded activity. Consequently, from the histories of Section~\ref{stop}, survival has conditional probability at least $1-o(1)$, by first taking $D\to\infty$ for fixed $\eta$ and then sending $\eta$ to zero. Together with \eqref{hit} this proves \eqref{surv} and concludes Theorem~\ref{main}.
+
+\paragraph{Remaining gap.}
+An exponentially rare way to initiate survival below the predicted center would not be detected by the bounded exploration in Lemma~\ref{couple}. In particular the proof gives only a one-sided localization to arbitrary order. Even a two-sided localization to all orders in $1/D$ would still require additional control for the fixed-dimension exponents.
+\end{document}

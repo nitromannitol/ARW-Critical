@@ -1,0 +1,247 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[bookmarksnumbered,hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\numberwithin{equation}{section}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\st}{\preceq_{\rm st}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\norm}[1]{\left\Vert #1\right\Vert}
+\newcommand{\abs}[1]{\left| #1\right|}
+
+\newcommand{\FF}{\mathcal F}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\U}{\mathcal U}
+\title{A dimension-independent interval for Gaussian fluctuations\\in the stochastic sandpile}
+\author{Research manuscript for WP2}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the stochastic sandpile with Poisson input, we prove the subcritical odometer CLT throughout a positive interval of means independent of dimension. In high dimensions we prove an exponential size bound on components of sites that topple, using adjacency along actual jumps. The proof uses the two last jumps of each site, read after a measure-preserving shift, and a description of the set of toppled sites by a small sample and a tree. This result covers part of the density range in p:scaling.
+\end{abstract}
+
+\section{Statements}
+Initially put independent Poisson variables of mean $p$ on $\Z^d$. A toppling removes two particles at a site containing at least two and sends them to two independent uniform nearest neighbors. Use independent site stacks, with $D=2d$ possible destinations per arrow. Write $u_U(x)$ for the number of individual departures at $x$ in the stabilization on the finite set $U$, killing on exit, and $u(x)$ for the increasing limit on boxes. In a stabilization call a site firing if it topples. Connect two firing sites if at least one jump between them occurs, in either direction. Use $\CC(x)$ for the component of $x$ in this graph, empty at a site that does not fire. The graph ignores unused lattice edges.
+
+\begin{theorem}\label{th:comp}
+There exist absolute constants $d_0,p_1,c,C$ with $p_1,c>0$ such that for every $d\ge d_0$, every finite $U$ and $x\in U$,
+\[
+  \P_p\{|\CC(x)|\ge m\}\le C e^{-c m},\qquad 0\le p\le p_1 .
+\]
+\end{theorem}
+
+\begin{theorem}\label{th:clt}
+There exists $p_0>0$ such that for every $d\ge1$ and $0<p\le p_0$, with $B_R=[-R,R]^d\cap\Z^d$,
+\begin{align*}
+ \P_p\{u(0)\ne u_{B_R}(0)\}&\le C_{d,p}e^{-c_{d,p}R},\\
+ |B_R|^{-1/2}\sum_{x\in B_R}\big(u(x)-\E_p u(x)\big)
+   &\ \Longrightarrow\ \mathcal N(0,\sigma_{d,p}^2),\\
+ 0<\sigma_{d,p}^2&=\sum_x\Cov_p(u(0),u(x))<\infty .
+\end{align*}
+The covariance series is absolutely convergent and the normalized variances converge.
+\end{theorem}
+
+Here is the deduction of Theorem~\ref{th:clt}. Take $p_1<1/2$, below the fixation threshold in all dimensions \cite{density}. In a larger box first stabilize $B_R$ alone, holding back the exterior data and all particles that leave $B_R$. Now continue. If there are additional departures at zero, tracing extra arrivals back to the boundary gives a path of firing sites joined by actual jumps. Indeed each first additional toppling in $B_R$ needs an additional input. All these pairs of jumps belong to the full stacks used by the larger stabilization, by abelianness. The first bound follows for $d\ge d_0$ by Theorem~\ref{th:comp} and increasing limits. In the finitely many lower dimensions use the small-density exponential estimate in \cite{crit}, taking a common smaller $p_0>0$. The uniform fourth moment for fixed $(d,p)$ from \cite{spread} gives exponential $L^2$ approximation by Cauchy--Schwarz. The CLT, variance convergence and strict positivity now follow from the last section of \cite{loc}, which applies also to paired jumps. In particular the lower bound on the variance there pairs the sum with the sum of the independent initial counts.
+
+
+\section{The two last arrows in a finite set}
+
+Write $P_i(A)$ for the probability of one step from $i$ into $A$. Fix a finite set $B$, not necessarily connected, and deterministic input counts $h_i\ge0$ on it. Stabilize with killing on exit. Set $b_i=P_i(B)$ and fix numbers $b_i\le t'_i\le1$ with $t'_i\ge a>0$. At a site that fires we distinguish the two slots of its last toppling. Test every such arrow as follows. Internal arrows pass. An exit from $i$ passes, independently, with probability
+\[
+ \frac{t'_i-b_i}{1-b_i}
+\]
+when $b_i<1$. Allow any prescribed set $F$ of the two-slot labels to be exempt. Fix also a terminal bit vector $\eta$ on $B$. Put $v=10/3$,
+\[
+ I(t)=\int_0^t 2z e^{-vz}\,dz,\qquad f(t)=e^{vt/2}I(t).
+\]
+\begin{lemma}\label{l:reverse}
+The probability that every site fires, the terminal vector is $\eta$, and the nonexempt arrows pass is at most
+\begin{equation}\label{eq:estimate}
+ e^{(\log2)|B|/d+(v/2)\sum_{i\in B}(t'_i-b_i)}
+   e^{v(|\eta|+|F|)}a^{-|F|}
+   \prod_{i\in B} f(t'_i),
+\end{equation}
+where $|\eta|$ counts occupied sites.
+\end{lemma}
+\begin{proof}
+Use two-sided iid direction lists with independent uniform auxiliary marks for the tests. Keep index zero and the negative indices unused initially. Condition the zero-index arrows to have no directed cycle inside $B$. This leaves the physical experiment unchanged and costs a factor at most $\exp((\log2)|B|/d)$ since the conditioning event has probability $\det(I-P_B)$, with $P_B$ the restriction of simple walk. The determinant formula is inclusion-exclusion on cycles, and the bound follows from the return series as in \cite[Section 3]{density}.
+
+Shift the origin of each stack by the number of departures there, so the two last arrows are at indices $-1,0$. For fixed $h,\eta$ this map is injective on the conditioned histories. To see this, let $e'$ denote the shifted arrows. Let $C_{e'}(q)$ count deliveries on $B$ from stack prefixes of signed lengths $q_i$, a negative prefix meaning minus the count on $q_i+1,\ldots,0$. The negative departure vector $q$ satisfies
+\[
+ q=\eta-h+C_{e'}(q).
+\]
+Two possible solutions from the indicated histories must agree. If one, $q$, exceeds another, $\tilde q$, on a nonempty set $A$, summing the difference over $A$ shows that all the arrows in the positive differences at $i\in A$ must go into $A$. In particular the arrows at indices $q_i$ there would give a cycle, contradicting the pre-shift conditioning. Interchange the two solutions. This is the ordinary inverse argument of \cite{therm}. Each fixed shift preserves raw product measure, including the marks, so an upper bound can use raw independent last arrows after payment of the determinant factor. There is no sum over departure vectors.
+
+Let $S$ consist of the occupied terminal sites and the sites with an exempt slot. An internal last arrow cannot point to a site that ended empty and had already finished all its topplings. Consequently, starting with $S$ admitted, we can admit all other sites by repeatedly admitting a site if both last arrows go to admitted sites or are passing exits. Reverse chronological order of the last topplings works. For $i\in S$ only require the nonexempt arrows to pass, at cost $(t'_i)^{2-|F_i|}$, where $F_i$ denotes its exemptions.
+
+On $B\setminus S$ the admission algorithm under the raw law has the same success probability if each site is given an independent $X_i$ with density $2z$ on $[0,1]$, and tested at admitted set $A$ by
+\[
+ X_i\le t'_i-b_i+P_i(A).
+\]
+Indeed the original test has probability equal to the square of this right side. The tests of a given site are nested, and a deterministic scanning procedure reveals only failure up to the first success. Conditional probabilities given previous failures agree at each test. On success everywhere,
+\[
+ X_i\le t'_i,\qquad
+ \sum_{i\notin S,\ i\in B}X_i
+ \le \sum_{i\in B}(t'_i-b_i)+\tfrac12\sum_{i\in B} b_i .
+\]
+Each undirected internal edge can count at most once in the admission order. Exponential Markov with parameter $-v$ gives the corresponding factor $\exp(v\sum_i(t'_i-b_i/2))$ times $\prod_{i\notin S} I(t'_i)$. Finally $I(t)\ge e^{-v}t^2$, so replacing the missing integrals by the costs on $S$ gives \eqref{eq:estimate}.
+\end{proof}
+
+We use a strict numerical inequality:
+\begin{equation}\label{eq:f}
+ f(t)\le 0.96\,(1-e^{-2t})e^{-2(1-t)},\qquad 0\le t\le1 .
+\end{equation}
+For $0<t\le1/10$ the ratio excluding $0.96$ is at most $e^2 t^2/(2t-2t^2)<1/2$. For reproducibility here is an integer-range rational verification on the rest. Write $T_j(x)=\sum_{k=0}^j x^k/k!$. On $[l,r]$ use the right endpoint for $I$, the left for $e^{2-t/3}$ and $1-e^{-2t}$. Alternating bounds for negative arguments and the positive Taylor tail on $[0,2]$ give the following loop in exact arithmetic.
+\begin{quote}\ttfamily\small
+for i = 100,...,999\\
+\hspace*{1em} l = i/1000, r = (i+1)/1000\\
+\hspace*{1em} A = (2/v\^{}2)*(1-(1+v*r)*T21(-v*r))\\
+\hspace*{1em} assert A*(T20(2-l/3)+10\^{}(-10)) < (953/1000)*(1-T20(-2*l))
+\end{quote}
+The largest quotient of the left side by $1-T_{20}(-2l)$ lies between $0.952$ and $0.953$.
+
+
+\section{Encoding sites with many neighbors}
+
+Fix $0<a<1$ for now. In the rest of the proof $o(m)$ means a quantity bounded in absolute value by $\delta_a(D)m$ with $\delta_a(D)\to0$ as $D\to\infty$ for fixed $a$, uniformly in all positive sizes $m$. All constants denoted $C$ without subscripts are absolute, even as $a$ decreases.
+
+Consider a set $V$ of $m$ sites. Write $t_i=P_i(V)$. Make each site with $t_i\le a$ a singleton piece, called sparse. Partition the other sites into pieces $B$ by connectivity using steps of lattice distance at most two, called dense pieces. Lattice distance here is $\ell^1$. Let $s$ be the sparse count, $M=m-s$ and $g$ the number of dense pieces. Dense pieces may have size one. For $i\in B$ write $b_i=P_i(B)$ as before. By symmetry
+\begin{equation}\label{eq:sparse}
+ \sum_{B}\sum_{i\in B}(t_i-b_i)\le a s.
+\end{equation}
+We will list the pieces in some specified order, each dense piece translated to have one designated site at zero. This site can be chosen arbitrarily or by a fixed rule such as lexicographic minimum. In this section all sums over $B$ concern the dense pieces.
+
+\begin{lemma}\label{l:shape}
+For each $V$, $g\le o(m)$ and the ordered translated dense shapes admit descriptions with associated upper estimates $t'_i\in[t_i,1]$ satisfying
+\begin{equation}\label{eq:tprime}
+ \sum_B\sum_{i\in B}(t'_i-b_i)\le a s+o(m).
+\end{equation}
+For fixed $m,s,g$ and specified ordered piece sizes, the sum over possible descriptions, including the shapes, of the weights
+\[
+ \prod_B\prod_{i\in B} f(t'_i)
+\]
+is at most
+\[
+ (0.96)^M e^{2s+o(m)} .
+\]
+The estimates and weights are determined in the individual translated coordinate systems. This sum imposes no additional factor for the locations in the full set.
+\end{lemma}
+
+\begin{proof}
+If there are dense sites then $m\ge a D$. Sample $V$ independently at rate $r=D^{-1/2}$, obtaining $T$. For a dense site put $\hat t_i=P_i(T)/r$. Since the variance is at most $1/(rD)$, there exists a sample such that
+\[
+ |T|\le (1+D^{-1/8})rm,\qquad
+ \sum_{\rm dense}|\hat t_i-t_i|\le D^{-1/8}m .
+\]
+Indeed the first bound holds with high probability by Chebyshev and the second by Markov, for $D$ large. Discard sampled sites without a dense neighbor. Each remaining sample site serves a unique piece, since all its dense neighbors belong to the same piece. Let $T_B$ be its portion serving $B$.
+
+Mark as exceptional the dense sites with error greater than $D^{-1/16}$, at most $D^{-1/16}m$ sites overall. At nonexceptional sites in $B$ use $t'_i=\min(1,\hat t_i+D^{-1/16})$, where $\hat t_i=P_i(T_B)/r$. At exceptional sites use $t'_i=1$. This proves \eqref{eq:tprime}. Let $W_B$ be $T_B$ together with any dense sites of $B$ lacking a neighbor in $T_B$, and the designated site of $B$. Those lacking a neighbor are exceptional for large $D$. Even before adding the designated sites every piece is served, so
+\[
+ g\le \sum_B |T_B|+D^{-1/16}m,\qquad \sum_B |W_B|=O(D^{-1/16}m).
+\]
+Each $W_B$ is connected by steps of distance at most four. Every site of $B$ is within one step of it, every point of $W_B$ lies within one step of $B$, and $B$ is connected by steps of length at most two.
+
+Describe $W_B$ rooted at zero and the subset $T_B$ for each piece. This costs at most $e^{o(m)}$ choices over all pieces. In fact the sizes with total at most $w=O(D^{-1/16}m)$ have at most $2^{O(w)}$ choices. A walk from zero traversing a spanning tree twice takes at most $2|W_B|$ steps with at most $C D^4$ choices each. Subset labels cost at most $2^w$. Specify the exceptional sites by their ranks in the ordered shapes, at cost $e^{o(m)}$ by the binomial bound. This rank information will be used once the shapes are given.
+
+It remains to sum over shapes for fixed descriptions so far. On the closed one-neighborhood of $W_B$ form independent Bernoulli variables with probabilities
+\[
+ q_j=1-\exp\big(-2(P_j(T_B)/r+D^{-2})\big),
+\]
+and use zero probabilities outside. Let $Q_B(B)$ be the probability that the selected set is exactly $B$. This is a probability code, so the product of these probabilities sums to at most one over the ordered shapes, with no disjointness requirement across the separate coordinate systems.
+
+On nonexceptional sites $q_i$ approximates $1-e^{-2t'_i}$ to error $O(D^{-1/16})$, and their logarithms differ by $O_a(D^{-1/16})$. Exceptional sites have $q_i\ge D^{-2}$, costing $o(m)$ in the log in total. The sum of the intensities $-\log(1-q_j)$ over all pieces and all sites in their separate systems is at most
+\[
+ 2|T|/r+2D^{-2}(D+1)\sum_B |W_B|\le2m+o(m).
+\]
+The portion on the shapes is at least $2\sum_{B,i\in B}t'_i-o(m)$. Thus \eqref{eq:f} gives
+\[
+ \prod_{B,i\in B} f(t'_i)
+ \le (0.96)^M e^{2(m-M)+o(m)}\prod_B Q_B(B).
+\]
+Sum over shapes, then over the earlier descriptions. When there are no dense sites use the empty description.
+\end{proof}
+
+
+\section{Joining the pieces by actual jumps}
+
+Fix $x=0$ by translation. Consider the event that $\CC(0)=V$ has size $m\ge1$. Write $k$ for its initial mass and $n$ for the number of individual departures from sparse sites. In particular $n\ge2s$. No jump arrives at $V$ from outside $V$, since such a jump would join the firing sites. Thus at most $k$ arrows from $V$ go outside $V$. The input at each piece consists of its own initial data and a vector of incoming counts from the other pieces. By delaying those inputs its local killed stabilization with that vector gives exactly the departures, terminal bits and exits seen in the full stabilization. We may enumerate prospective input vectors and run the piece experiments independently, verifying necessary conditions only. There is no assertion of independence given actual incoming counts.
+
+Let $e_B$ denote the number of tree edges below directed from a dense piece, and $e_S$ the number directed from a sparse site. We claim the following probability upper bound for fixed $m,s,g,n,k$, uniformly in the killing set, where $\epsilon>0$ is arbitrary and $C_\epsilon$ independent of $a$:
+\begin{equation}\label{eq:total}
+ p^k e^{\epsilon m+o(m)}
+   C_\epsilon^{n+k} (0.96)^M
+   a^{\,n-s-g+1-2k} .
+\end{equation}
+Here and below one may allow a fixed absolute prefactor. We detail the summation because counting all nearest-neighbor positions separately would give an unwanted dependence on $D$.
+
+\subsection{Local data and the tree}
+
+Take a spanning tree of the pieces using actual interpiece jumps, rooting at the piece containing zero. Orient each tree edge as the underlying jump, independently of the rooting convention. Each piece has an ordered list of incoming slots grouped by site, with multiplicities given by its proposed incoming counts. It also has an ordered list of exiting arrows from its local killed experiment, ordered by origin and stack index. These lists include all exits, even those going outside $V$. Use fixed translation-invariant orders. Assign the actual incoming jumps bijectively to the incoming slots at their sites. Each tree edge is now labeled at its source by an exit index and at its target by an incoming slot. Treat the two lists as concatenated and order the children of each piece by the indices at that piece. This gives a rooted plane tree. The root piece has the site at zero designated, and every other piece uses its lexicographically first site for the local origin.
+
+Given the ordered shapes and input counts, the local experiments and the selected tree arrows determine the translations of all pieces. In fact for an edge the relative displacement is fixed by its source site, the destination of the selected exit, and the target site named by the incoming slot. This works in either orientation, starting at the root. In summing probabilities one can first sum over all possible translations with disjoint pieces in $U$. For each such placement the laws of the site stacks and counts are independent products on the pieces. In these translated coordinates every outcome of the local experiments satisfies the tree equations for at most one placement. Thus we can draw the experiments once, keep that placement if eligible, and discard outcomes giving no admissible placement. This argument also justifies working with shapes described using points outside the piece. All sample positions and labels in Section 3 are merely descriptions, with no randomness from exterior stacks.
+
+Here are bounds on the amounts of data. Total incoming counts on sparse pieces are at most $n+s$, by their terminal bits. Those on dense pieces are at most $n$, since different dense pieces cannot send directly to one another. Total dense exits are at most $n+k$ by conservation on these pieces, and sparse exits number $n$. The total number of occupied dense terminal bits is at most $n+k$. The initial counts at the sites have probability bounded by $p^k$ for each fixed list.
+
+Besides the weighted shape sum in Lemma~\ref{l:shape}, the following choices together cost at most $e^{\epsilon m+o(m)} C_\epsilon^{n+k}$, allowing adjustments of $\epsilon$ and $C_\epsilon$.
+\begin{itemize}
+\item The plane tree with its orientations and piece types takes at most $C^{s+g}$ choices. Its size is $s+g$ with $g=o(m)$. Ordered dense sizes summing to $M$ have $e^{o(m)}$ choices by the binomial estimate.
+\item Enumerate the initial and incoming counts, exit list lengths at each piece, and terminal bit labels on dense sites. Use ranks in the shapes. Integer vectors on at most $2m$ coordinates with sum $\le j$ have at most $e^{\epsilon' m} C_{\epsilon'}^j$ choices, by evaluating their generating function at a small positive argument. Here all totals are bounded by $C(n+k)$, and one may take $\epsilon'$ arbitrarily small.
+\item The parent index at each nonroot piece and the subset of child indices have at most $C^{n+k}$ choices in total, since the combined lengths of the lists are at most $C(n+k)$. The order convention already specifies the matching to children. Repeated indices are disallowed.
+\item Mark up to $k$ sparse exit indices as losses, and specify subsets $F$ of the two last slots at dense sites, with total size at most $e_B+k$. These exemptions will include selected tree arrows that occur in last pairs, as well as actual losses from last pairs. The cost fits the same binomial estimate, since $e_B\le n+k$.
+\end{itemize}
+These bounds can all be used before summing over shapes. All site-dependent choices may be indexed by ranks, and list indices by their declared lengths.
+
+\subsection{Independent exit destinations}
+
+In each dense experiment disclose internal jumps and which directions are exits, keeping the actual destinations of exits hidden. The killed experiment is determined by these data. Conditional on them its exit destinations are independent, uniform among neighbors exterior to that piece at each respective origin. For a sparse singleton the departure count is determined by the input and every direction is still independent and uniform. Reveal the destinations selected for the tree and determine the placement as above. Discard inconsistent outcomes, in particular any that violate the degree conditions or the upper estimates $t'_i$ in the proposed placement.
+
+At least $n-e_S-k$ remaining sparse jumps must stay in $V$ at unmarked indices, at cost at most
+\[
+ a^{n-e_S-k}.
+\]
+A negative exponent gives a harmless upper bound. In a dense piece require all selected tree exits in last pairs to be exempt. Each remaining nonexempt last-pair exit at $i$ must land in $V$, which has conditional probability
+\[
+ \frac{t_i-b_i}{1-b_i}\ \le\ \frac{t'_i-b_i}{1-b_i}.
+\]
+These tests on hidden destinations are independent given the disclosed data and tree destinations. Other constraints on exits may be dropped. Once these upper bounds are inserted, no placement or selected direction is needed. Integrating the tree destinations costs at most one. The remaining factors from dense exits are precisely the independent passing probabilities used in Lemma~\ref{l:reverse}. Dropping fixed length and tree consistency restrictions can only increase the resulting expectation.
+
+Consequently by \eqref{eq:estimate}, \eqref{eq:tprime}, and the bounds on the terminal and exemption counts, the cost after integration, apart from $p^k$, is at most
+\[
+ a^{n-e_S-k} a^{-e_B-k} C^{n+k}
+ e^{o(m)}\prod_{B,i\in B} f(t'_i).
+\]
+In this estimate $\exp(va s/2)$ is absorbed using $s\le n/2$. Now
+$e_S+e_B=s+g-1$. Lemma~\ref{l:shape} and the preceding enumeration prove \eqref{eq:total}, absorbing $e^{2s}$ as well. The case of a single piece uses the tree with no edges and the same bounds.
+
+\subsection{Parameter choices}
+
+Take $\epsilon=0.005$ in \eqref{eq:total}. Since $s\le n/2$, choose $a>0$ fixed so small that $C_\epsilon\sqrt a<1/4$, then take $p_1<1/2$ so small that $C_\epsilon p_1/a^2<1/4$. The factor $a^{-g}$ is $e^{o(m)}$ for this fixed $a$. Increase $d_0$ so $e^{\epsilon m+o(m)}\le e^{0.01m}$ including that factor. Summing over $n\ge2s$ and $k\ge0$ leaves a constant times
+\[
+  e^{0.01m} (0.96)^{m-s} 4^{-2s}.
+\]
+Summing over $s,g\le m$ and then over sizes at least the requested one proves Theorem~\ref{th:comp}.
+
+\begin{thebibliography}{9}
+\bibitem{therm} This project, \texttt{results/thermodynamic.tex}, Section 2.
+\bibitem{density} This project, \texttt{results/driven.tex}, Theorem 1.2 and Section 3.
+\bibitem{spread} This project, \texttt{results/spread.tex}, Theorem 1.1.
+\bibitem{crit} This project, \texttt{results/criterion.tex}, the finite-box criterion.
+\bibitem{loc} This project, \texttt{results/localization.tex}, the CLT and strict positivity.
+\end{thebibliography}
+\end{document}

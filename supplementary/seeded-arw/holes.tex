@@ -1,0 +1,275 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[bookmarksnumbered,hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\numberwithin{equation}{section}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\st}{\preceq_{\rm st}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\norm}[1]{\left\Vert #1\right\Vert}
+\newcommand{\abs}[1]{\left| #1\right|}
+
+\newcommand{\T}{\mathbb T}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\wt}{\mathrm w}
+\title{A comparison for a single avalanche with arbitrary absorbing sets}
+\author{Research note for WP3, Problem \texttt{p:ucd}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose a sufficiently high fixed moment of the seed block is bounded in the finite tests of \texttt{cycles.tex}. We show that putting an arbitrary set of extra sinks into such a test preserves the mean terminal occupation and mean departures per visit up to an error $o(1)$ in the \emph{total} centered rewards. In particular the mean number of deliveries to the extra sinks equals one minus the ratio of the susceptibilities up to $o(1)$. We prove an $\ell^1$ Laplacian bound for the visit kernel and a variant for joint local rewards. The proof controls perturbations of the bridge expansion by marking a sink on a path of blocks. The block moment is still a hypothesis.
+\end{abstract}
+
+\section{Statement}
+Use the odd torus $\T=(\Z/N\Z)^d$, $N\ge5$, nearest-neighbor kernel $P$, degree $D=2d$ and fixed sleep rate $\lambda>0$. Write
+\[
+ s=\frac{\lambda}{1+\lambda},\quad u=1-s,\quad \kappa=1/N,\quad
+ r_+=s+su/D+[su(2+u-2su)+s^2u^2/4]/D^2.
+\]
+Start one extra active at $o$ on iid Bernoulli$(r)$ sleepers including a possible one at $o$. Each jump goes to the sink independently with probability $\kappa$, otherwise it takes one step by $P$. Denote the range by $W$, its size by $R$, the mean by $\chi$, and the number of jumps, including losses, by $J$. Delete all bridges of the undirected multigraph of retained jumps on $W$. The remaining components are the blocks, with $\cB_o$ the block of the seed.
+
+For a set $H$ not containing $o$ kill also on arrival at $H$. Use subscript $H$ for this test, keeping $\kappa$ unchanged, so $W_H$ excludes $H$. Write $O_H$ for the number of deliveries absorbed at $H$ after surviving independent killing. Denote the visit indicator by $I_x$ and the terminal bit by $\xi_x$, with the same convention of subscripts. For instance $T_H(x)=\E I_{H,x}$ and $\chi_H=\sum_x T_H(x)$. Extend $T_H$ to be zero on $H$. Put
+\[
+ Y_H=\sum_{x\in W_H}(\xi_{H,x}-r),\qquad Y=\sum_{x\in W}(\xi_x-r).
+\]
+All $\ell^1$ norms use counting measure. Distances $|x|$ to zero are graph distances, and invariant means invariant under all signed coordinate permutations. We use row vectors for spatial measures. In particular $vP=v*P$.
+
+\begin{theorem}\label{main}
+Fix an integer $l\ge1$ and $A<\infty$. There is a finite exponent $a=a(l)$ such that for all sufficiently large $D$ depending only on $l,A,\lambda$ the following assertions hold. Assume, in the test \emph{without} the additional sinks,
+\begin{equation}\label{hyp}
+ s/2\le r\le r_+,\qquad \chi\le N^{1/10},\qquad \E|\cB_o|^a\le A .
+\end{equation}
+Uniformly in $o,H$,
+\begin{align}
+ \norm{T_H(I-P)}_1&\le C,\label{lap}\\
+ \left|\E Y_H-\frac{\chi_H}{\chi}\E Y\right|+
+ \left|\E J_H-\frac{\chi_H}{\chi}\E J\right|&=o(1),\label{center}\\
+ \E O_H&=1-\frac{\chi_H}{\chi}+o(1).\label{exit}
+\end{align}
+Here $C$ depends at most on $l,A,\lambda$ and $o(1)$ tends to zero with $1/D$ at fixed $l,A,\lambda$. In particular,
+\[
+ \sum_x T_H(x)(P^j\ind_H)(x)\le C j,\quad j\ge1 .
+\]
+\end{theorem}
+
+
+Here is a more general reward comparison used in the proof. A record at a visited site consists of its initial bit, its terminal bit, its number of jumps, and the directions including the original losses on those jumps. A step into $H$ records just its direction, as in the test without $H$. A statistic $\psi$ uses the records at $j\le l$ sites at offsets $0=z_1,z_2,\ldots,z_j$, where repetitions are allowed. It may use their relative positions but must be translation invariant. Average the offsets and the test of the records together over signed coordinate permutations, using the uniform probability measure. In other words for each rotation or reflection by a group element $g$, use offsets $gz_i$ and apply $g^{-1}$ to observed directions. Write $Z_H$ for the average over $g$ of the sum over all $x$ with $x+gz_i\in W_H$ for every $i$, of $\psi$ at that list. Define $Z$ in the original test. The case $j=1$ includes any invariant single-site reward.
+
+\begin{proposition}\label{reward}
+Under the assumptions of Theorem~\ref{main}, for $|\psi|\le1$,
+\begin{equation}\label{zt}
+ \left|\E Z_H-\frac{\chi_H}{\chi}\E Z\right|
+ \le o(D)(1+\max_i|z_i|)^6 .
+\end{equation}
+For $j=1$ the bound is $o(1)$, even when $|\psi|$ is allowed to be at most one plus the number of jumps at the site.
+\end{proposition}
+The estimates are linear in a bound on the size of the reward. The last statement of the theorem follows by telescoping \eqref{lap}, since $T_H\ind_H=0$. The proof will use $a=100(l+1)$, with considerable slack.
+
+\section{Preliminaries}
+Write $\delta$ for the point mass at zero and put
+\[
+ \norm{k}_{1,b}=\sum_x (1+|x|)^b |k(x)|.
+\]
+For $T(x)=\P_o(o+x\in W)$ and any \emph{fixed} integer $m\ge48$, in sufficiently large dimension depending also on $m$,
+\begin{equation}\label{spread}
+ \norm{T-\delta}_p\le C_m D^{-1/m},\qquad p=m/(m-1).
+\end{equation}
+This is Theorem 1.1 of \texttt{lace.tex} with a change to the exponents. We spell out the changes. Monotonicity on the same stacks makes \eqref{hyp} hold from $s/2$ through the density in question, since additional edges cannot remove sites of the seed block. In the positive heat bound there use $6m$ coordinate groups and the power $3m$ in place of $144$, giving the summable power $3/2$ after the geometric mean and interpolation. The coloring bound on free variables uses at most 24 colors, hence only the norms in \eqref{spread} and above. For all $q\ge p$ the off-origin norm is bounded by $C_m D^{-1+1/q}$ using the orbit of size at least $D$. The improvement in the inversion step is by $D^{-2/m}$ in place of $D^{-2/48}$. The same continuity argument applies. We can take $m$ arbitrarily large but fixed before choosing $D$.
+
+Use $B=|\cB_o|$ and $e$ the number of retained internal edges of this block. By \texttt{cycles.tex}, for each fixed $b<a$,
+\begin{equation}\label{rare}
+ \E[B^b\ind_{\{B>1\}}]\le C_b/D .
+\end{equation}
+We need the same bound with a factor $1+e$ for $b\le a-6$. For completeness, given a connected set $S$ of size $n$ containing the seed, on $\{\cB_o=S\}$ the data on $S$ coincide with a stabilization killed outside $S$, including the proposed outgoing jumps. No jump can come back across an outgoing bridge. There are at most $D^{2n}$ such sets by a tree traversal. Write $J_S^*$ for the number of jumps in the test confined to a fixed $S$.
+
+For $2\le n\le\sqrt D$ each jump has conditional probability at most $D^{-1/2}$ of staying, and at most $n+1$ can leave. For $v\ge100n$, a union bound gives
+\[
+ \P(B=n,\ e\ge v)\le D^{2n} 2^v D^{-(v-n-1)/2}\le D^{-v/4}.
+\]
+For $n>\sqrt D$ the bound $\P(J_S^*\ge v)\le C\exp(-c v/n^2)$ holds for $v\ge 100 n^3$. Indeed for $N\le4n$ use the independent loss trials, since at most $n+1$ can succeed. For $N>4n$ disregard killing by domination. In lift coordinates up to exit from $S$, count the actual exiting positions and freeze each absorbed particle there. The total increase in squared radii is at most $(n+1)n^2$, the drift per jump one and centered increments bounded by $2n$. The stopped bounded-difference martingale inequality gives the claim. For $v\ge100 n^5$ the enumeration cost is absorbed into the exponential when $D$ is large. Summing tails gives, for $0\le b\le a-6$,
+\begin{equation}\label{jed}
+ \E[B^b(1+e)\ind_{\{B>1\}}]\le C_b/D,
+\end{equation}
+by \eqref{rare} below the cutoffs. A singleton has no internal edges. By conservation the total number of jumps from the root block is at most $e+1+B$. Both $B$ and $e$ can only decrease under extra absorption, using the common gap stacks.
+
+
+\section{Kernels of chains with absorption}
+
+We use the bridge chain of Sections 2--4 of \texttt{lace.tex}, allowing absorption at $H$. All test roots are now restricted to $H^c$. Set the rows starting in $H$ to zero for piece measures. For a nonterminal piece use an ordinary test with this absorption, mark a bridge out of the seed block ending at a leaf with initial vacancy and immediate sleep, divide by $(1-r)s$, and remove that endpoint from the support. Retain its position as the next root. Call the step kernel $M_H$. Terminal pieces can use the following measures:
+\begin{enumerate}
+\item For $T_H$, mark a site in the seed block with unit weight. This gives a matrix from roots to sites, denoted $b_H$.
+\item For the reward, mark the ordered list with its offsets and weight, requiring that the last common ancestor of the blocks containing the marks be the seed block. This gives a column $c_H$, since we sum the location of the list. Use the group average as in Proposition~\ref{reward}.
+\end{enumerate}
+These are exact rules. For the reward each marked list has one block at which to end the chain. The records at and below that block come from the detached test there. Incoming bridges give exactly one arrival, including the extra input when the chain is empty. The cutting identity follows by delaying each such bridge delivery, with the leaf division canceling its two dummy bit probabilities. Conversely the recordings concatenate whenever supports of distinct pieces are disjoint. This uses the local cumulative output $n+c-\beta_{n+c-1}$ for $n>0$ inputs, old bit $c$, and indicators $\beta$ of sleep attempts in the gaps preceding successive jumps, as in \texttt{bridges.tex}. The function is nondecreasing, allowing censoring and the common-stack comparison. Individual jumps into $H$ are simply lost.
+
+Let $U_H(o,\cdot)$ be the sum of open chains of zero or more nonterminal pieces, with disjoint supports, from $o$ to the next root. This last root is excluded from $H$ but may lie in a previous support. Use the expansion of the disjointness indicators in \texttt{lace.tex}. A prime on $M_H,b_H,c_H$ denotes the sum over chains connected across all cuts, including singleton chains, with the corresponding last piece. Matrices without the subscript use no extra absorption and are convolution kernels when they have a spatial endpoint. Write $v=U_H(o,\cdot)$. Then, with $\delta_o$ a unit row at $o$,
+\begin{equation}\label{oz}
+ v(I-M'_H)=\delta_o,\qquad T_H=v b'_H,\qquad \E Z_H=v c'_H .
+\end{equation}
+For the first equation decompose the open chain at its last interval connected across all cuts. For the terminal formulas take the last such interval ending in the terminal piece. The preceding sequence is the expansion of the open chain. The equalities initially hold by number of pieces. The unexpanded open chain has length at most the number of sites for disjoint supports. Absolute summability after grouping the connected terms is justified below.
+
+\begin{lemma}\label{stability}
+There are invariant nonnegative kernels $k_M,k_b,k_c$ independent of $H$, with
+\[
+ \norm{k_M}_{1,6}+\norm{k_b}_{1,6}\le C/D,\qquad
+ \norm{k_c}_{1,6}\le
+ \begin{cases}
+ C/D & j=1,\\
+ C(1+\max_i|z_i|)^6 & j>1 .
+ \end{cases}
+\]
+With $h=\ind_H$, for each $x\notin H$,
+\begin{align}
+ \sum_y |M'_H(x,y)-M'(x,y)+M(x,y)h(y)|&\le(k_M*h)(x),\label{mh}\\
+ \sum_y |b'_H(x,y)-b'(x,y)|&\le(k_b*h)(x),\label{bh}\\
+ |c'_H(x)-c'|&\le(k_c*h)(x).\label{ch}
+\end{align}
+The last full column has constant value $c'$ of absolute value at most $C$. Also
+\begin{equation}\label{near}
+ \norm{b'-\delta}_{1,6}+\norm{M'-M}_{1,6}+
+ \norm{M-(\sum M)P}_{1,6}\le C/D,\qquad M\ge c P .
+\end{equation}
+Here $M(x,y)=M(y-x)$, and similarly for other translation-invariant kernels.
+\end{lemma}
+
+
+\section{Proof of Lemma~\ref{stability}}
+\subsection{A coupling and the locations of possible changes}
+Couple a single piece with and without absorption by keeping all initial bits and site stacks fixed. The smaller test uses a subgraph of the larger. Every nonbridge previously present remains a nonbridge. If a marked site in the larger test has all the blocks on the path from the root to its block disjoint from $H$, its record remains present and unchanged. Indeed that path of blocks, including all their sites, has no incoming edges from the rest of the jump graph. It can be run first delaying all side deliveries and uses exactly the same internal data in both tests. The analogous assertion holds for a union of such paths. This argument preserves these blocks themselves, since the smaller graph cannot enlarge them. In particular when the full seed block misses $H$ its outgoing jumps are unchanged.
+
+For a terminal list, presence with last common ancestor the seed block in the smaller test implies the same in the full test. Otherwise the full graph has a bridge separating all marked sites from the seed. This same bridge would have to be present and separate them in the smaller connected graph. Thus a change to the terminal mark or its weight requires a hit of $H$ on one of the full block paths to its sites. For $j=1$ this requires a hit in the seed block itself. The same is true of the marks in $b_H$.
+
+For a nonterminal piece index marks by endpoint $y$, with at most one such leaf per endpoint. If $y\in H$, the mark is lost. Otherwise, when the full seed block misses $H$, marks are identical in the two recordings. Indeed the outgoing edge is unchanged and points to a separate subtree with no other input. The leaf condition there is determined by the bit and first gap at its root. A retained mark in the smaller record always belongs to the following full list: sites of the full seed block and far endpoints of its outgoing bridges. Its source belongs to the full seed block. Its endpoint either belongs there too or is the far endpoint of an outgoing bridge. This costs no multiplicity at a specified $y$. A required site of the smaller support lies in the full range. If it is outside the full seed block, its first outgoing bridge from that block cannot end at $y$. In fact when $y$ is outside the full seed block the original jump to it is a bridge in both graphs, and the same two unaltered bits at $y$ make it a leaf in both. When the required site is in the full seed block it cannot be $y$, by the exclusion from support. These observations give the distinctness used in the lace count below.
+
+For a common mark whose supports differ, a site of the difference lies in the full support, with $H$ met on the block path to that site. In all pieces this follows from the block path observation. For the nonterminal piece $y$ itself is excluded in both tests.
+
+Consequently the singleton contribution to \eqref{mh} after the indicated removal is bounded by a kernel charging a site of the full seed block in $H$, summed over the full list for the nonterminal mark. Its sixth weighted mass is at most $C\E[B^8\ind_{\{B>1\}}]$ since $x\notin H$. The same estimate with $C(1+e+B)$ as an additional factor suffices for $b_H$ and for a single-site reward. Equations \eqref{rare}--\eqref{jed} apply. For the full unabsorbed singleton $b-\delta$ the nonzero displacements all have $B>1$. In $M$ the contribution when $B=1$ is a multiple of $P$ by symmetry. The rest has sixth weighted mass $O(1/D)$, and a single jump to a fresh immediate sleep gives the lower bound by $cP$.
+
+\subsection{Laces and the mark for a change}
+For clarity we give the summability details, including the effect of changes inside long side trees. Index a chain by $0,\ldots,n$. Expand the pairwise disjointness factors in graphs on these indices, an edge requiring an intersection and contributing a minus sign. On a connected-across-cuts interval with $n\ge1$, select the edge from zero with farthest end $t_1$. Then at $t_i<n$ select an edge crossing the cut after $t_i$ with farthest end $t_{i+1}$, using the smallest possible start $s_{i+1}$ among ties. Write $s_1=0$, and stop when $t_k=n$. As in \texttt{lace.tex} the selected edges form a lace, with
+\[
+ s_{i+1}\le t_i<t_{i+1},\qquad s_2>0,\qquad s_{i+2}>t_i
+\]
+where applicable. The other edges either would change a selection, in which case they are absent, or are optional independently. Summing optional edges retains their disjointness factors and gives the sign $(-1)^k$. In particular pieces inside a common open gap between consecutive distinct selected indices are required to be disjoint. An optional edge starting strictly between $t_{i-1}$ and $t_i$ cannot end beyond $t_{i+1}$, by the maximal-end test at $t_i$ (use $t_0=0$, and stop at $n$). The same upper bound holds when it starts at $t_i$. Those from zero end at most at $t_1$. Hence such an edge contains at most a bounded number of lace endpoints in its interval.
+
+Compare the grouped terms with and without $H$ by switching pieces one at a time from left to right. The root of the piece being switched is outside $H$. For that piece couple as above, summing marks by the same position $y$ for a nonterminal piece and by the same marked sites for a terminal piece. If a mark or weight changes, bound by the relevant present term or terms, requiring a hit of $H$ as above. Thus the location of the hit can be the distinguished endpoint of a lost mark, a seed block site, or a site on a block path to a terminal mark. If just the support changes and this changes the grouped indicators, some incident pair changes intersection status. Choose such a pair. For a selected edge, mark a common site lost at the change. For an optional edge mark a common site on the side where the disjointness fails and retain the selected intersections on the side where the full product of indicators is one. The common site uses the larger recording of the switched piece. All sites required at that piece belong to the full recording, and the lost site has a block path meeting $H$. Optional disjointness between pieces other than the switched one can still be imposed. This accounts also for cases when several intersection indicators change together. The case of a terminal singleton with several marked sites needs only the block path to a terminal mark.
+
+
+Mark the pieces at the selected endpoints, the piece switched, and when needed both ends of the extra optional edge. There are at most $2k+2$ distinct marked indices, and at most $C^k$ choices of order, identifications, type and incidence pattern. This count uses that each successive start is in $(t_{i-1},t_i]$ for the edge ending at $t_{i+1}$. The actual gap lengths will be summed, including when the switched piece or the extra endpoint lies inside a previous gap. All remaining open gaps consist of one type of piece, with or without $H$, and must have disjoint supports within each gap. Drop the other disjointness restrictions. For each required intersection sum over a site witnessing it. Each gap lies under a selected edge, since every cut is covered. The two ends of each gap are now positions in the chain with no further prescribed chain length between them.
+
+\subsection{Positive bounds by diagrams}
+We give some details on the form of the bounds before imposing the spatial equalities. A bounded factor below is a nonnegative measure, of mass at most $C$, on one or several displacements with simultaneous signed-permutation symmetry. Distinct such factors and the free factors $T$ are multiplied independently. Use displacements relative to the current root, accumulating the earlier distinguished steps and gap displacements to find absolute positions. The bounds can all be made independent of $H$ except for a single indicator $h$ on the position of the hit. This position is also used when weighting the kernel for the estimates in the lemma.
+
+\begin{enumerate}
+\item A nonterminal marked piece gives a bounded factor with its distinguished displacement $y$ and a list of positions for any required contact sites lying in its seed block or, for the others, of first bridge endpoints $v$ toward them. All these positions are distinct from $y$. A terminal piece uses a similar list including its prescribed sites, without the distinctness requirement. For a terminal list with at least two distinct sites, either a list site belongs to the seed block or at least two of the required outgoing bridges to list sites are different. Equality of some list sites can also be handled by using one site for them. This rule enforces the last common ancestor condition. For a single distinct terminal site it is in the seed block.
+\item After cutting distinct required outgoing bridges and forcing the corresponding leaves as in Proposition 2.1 of \texttt{bridges.tex}, each group beyond one bridge is bounded by an independent full trial. For one site in the group its additional displacement has weight $T$. For more, cut at the entrance to the block of their last common ancestor, costing a displacement of weight $T$ to that entrance, and repeat the preceding rule there. This represents each required position as a sum along a finite tree. At the first branching after a cut at least one site is in the new block or two groups separate, so the number of such cuts in any one marked piece is bounded solely by $l$ and the number of contacts there (at most three). Each entrance costs at most $((1-r)s)^{-1}$ besides the indicated factors. Cuts use the \emph{full} recording, including when bounding marks from smaller pieces by the full list. Summing list slots in shortened records is legitimate because the cut removes no site or outgoing jump of the parent block. A bound on a single-site weight by $1+e+1+B$ at the seed block is preserved there as well.
+\item To charge a hit on a path to a site, select the part of this finite tree that contains the block in question. At an already displayed block use one extra site slot. Within one of the factors $T$ cut at the entrance to the selected block, allow a site there for the hit, and cut at the outgoing bridge toward the original destination if the latter is farther along. This replaces that displacement by a sum using at most two factors $T$ and a bounded factor. The hit position is the partial sum to the block plus its site slot. The same rule works if the original destination is a branching block, taking the selected block strictly before it when different. These cuts only count paths within the full recording and can overcount after dropping avoidance. Every new free displacement is still used in the displacement of a required site.
+\item An open gap of either type costs at most $\delta+C T*L$ in displacement, for a bounded factor $L$. Indeed isolate its last piece if present. Its root is outside all preceding supports, so we can stop with a dummy leaf there. The preceding list is unique in this shortened test by the block path to the leaf. The resulting visit probability is at most $T$ by monotonicity. The last piece is bounded by the full list, as above. The empty list contributes $\delta$.
+\end{enumerate}
+
+For sixth moments, it suffices to weight one of the indicated displacements to the sixth power, with a factor polynomial in $k+1$ absorbed into $C^{k+1}$. This holds also for the position of the hit relative to the chain root. A block slot has distance at most the block size. List lengths are at most three times that size, and \eqref{hyp}, \eqref{jed} and $a=100(l+1)$ cover all products here. A gap with sixth power can be expanded by choosing up to six pieces bearing positive powers, dropping restrictions between the remaining subgaps and these pieces. Each selected piece has a bounded weighted measure and there are at most seven new gaps. A weighted free factor $T$ can likewise be split using the actual block path to its site. For detail, the sixth power of the path sum of block sizes majorizes the sixth power of the displacement. Choose up to six ordered blocks from the expansion of that power sum. At each chosen block cut the entrance and, unless terminal, the outgoing bridge toward the destination as above. Between chosen blocks use displacement $T$, with $T(0)=1$ when the next block is already the root. At a chosen block use the weighted slot bounds. In this way a weighted $T$ costs at most seven free factors $T$ and bounded factors, all in series. Unweighted bounds follow by the same rules omitting the extra marks.
+
+
+\subsection{Imposing the equalities}
+The remaining equations are the $k$ selected intersections, possibly one additional intersection, and the specified relative differences within the terminal list. Each free variable occurs with coefficient $1$ or $-1$ in at least one equation after canceling common translations. For a gap use any covering selected edge. In a side tree a variable leading to a contact has that contact equation. A variable leading only to terminal sites cannot be common to all terminal sites by the last common ancestor requirement at the seed block. Hence it has an equation for a list difference. For a single-site terminal mark there is no such free variable. The same observations apply after splitting weighted displacements and marking the hit.
+
+Each equation involves at most a fixed number of free variables, depending only on $l$. For intersections use the bounded number of marked indices in the corresponding interval and the finite site trees just described. Each variable occurs in only a bounded number of equations, since a gap lies under at most two selected edges, and only the equations at its own piece can involve a side-tree displacement. These facts also hold for a terminal singleton with several prescribed sites. Choose $m$ in \eqref{spread} larger than the maximum number of neighbors of a variable in the graph joining variables in a common equation, plus two, and at least $48$.
+
+Write $T=\delta+f$. In a term with $h_0$ factors $f$, hold all bounded factors fixed. Color the $f$ variables with $b_0\le\min(m,h_0)$ colors so no equation uses two of one color. With the other colors given, the values in a color class are uniquely determined whenever the equations have a solution. Thus for $b_0\ge2$, H\"older with $b_0$ factors, each omitting one color, bounds the entire sum by
+\[
+ \norm{f}_{b_0/(b_0-1)}^{h_0}
+ \le C^{h_0} D^{-h_0/b_0}.
+\]
+Indeed after taking the $b_0$th power of one factor, each included variable has exponent $b_0/(b_0-1)$, and one can drop the restrictions on the included variables after summing the omitted ones. For one color use the supremum norm, and for no variables take cost one.
+
+If $k_0$ of the selected equations have no $f$ variables left, keep a disjoint subcollection of at least $k_0/3$ of their intervals, by taking the most frequent index modulo three. After the preceding uniform bound each remaining such equation fixes the difference of the distinguished position of the left piece and its own slot toward the contact. This difference is nonzero and has invariant measure of bounded mass, so costs at most $C/D$. Indeed each nonzero vector has orbit size at least $D$ on an odd torus. The factors at these left pieces are separate, and the other equations need no further enforcement. In particular the unknown location of the hit has not been fixed in this mass bound. One first defines its majorizing kernel by recording that displacement in the positive sum, then sums over it with the sixth weight. This also shows the invariance of the kernels, with the indicated group average in the reward case.
+
+Since $k\le k_0+C_l h_0$, for $k\ge1$ the total bound at length $k$ of the lace is
+\[
+ C^{k+1}D^{-\max(1,c_l k)}
+\]
+for some $c_l>0$, including all patterns, sites of cuts and the expansion choices. This is summable with total $O(1/D)$. When $k=0$ it gives a constant bound, as needed for terminal singletons with several sites. For terminal offsets one can include the factor $(1+\max_i|z_i|)^6$ in the weight bounds. The single-site singleton estimates were proved separately. The same estimates without switching pieces or tracking a hole give absolute bounds after grouping, including the full column $c'$ and the remaining claims of \eqref{near}. This proves Lemma~\ref{stability}.
+
+
+\section{Smoothing in total variation}
+We give a slightly stronger $\ell^1$ estimate than the one needed for \texttt{lace.tex}. Put $t=\sum M'$ and $Q=M/\sum M$. The integrated full equation for $T$ gives
+\[
+ 1-t=(\sum b')/\chi>0 .
+\]
+By \eqref{near}, $t$ is bounded below by a positive constant, $Q\ge cP$, $Q(0)=0$, $\norm{Q}_{1,6}\le C$, and
+\begin{equation}\label{rest}
+ \norm{M'-tQ}_{1,6}+\norm{Q-P}_{1,6}\le C/D.
+\end{equation}
+In the second norm use that $\sum Q=1$.
+
+\begin{lemma}\label{smooth}
+For every invariant real kernel $K$ of total mass zero,
+\begin{equation}\label{inv}
+ \norm{(I-M')^{-1} K}_1\le o(D)\norm{K}_{1,6}.
+\end{equation}
+The inverse here is a convolution kernel. Also $\norm{(I-M')^{-1}(I-P)}_1\le C$.
+\end{lemma}
+\begin{proof}
+First take $G=(I-tQ)^{-1}$. As in Lemma 5.2 of \texttt{lace.tex}, subtract a multiple of $Q-\delta$ to give $K_0$ of zero mass and vanishing second moments. The coefficient is the ratio of the sums against squared Euclidean distance, of absolute value at most $\norm K_{1,6}$. The subtracted part after convolution with $G$ has norm bounded by $C\norm K_{1,6}$, by telescoping. Write $p_v=\exp(v(P-I))$. The fourth-difference bound there gives
+\[
+ \norm{p_v*K_0}_1\le C\min(1,(D/v)^2)\norm K_{1,6}.
+\]
+For each fixed $b>0$ we additionally have
+\begin{equation}\label{mix}
+ \norm{p_{bD}*K_0}_1\le o_b(1)\norm K_{1,6}.
+\end{equation}
+To verify it normalize $\norm K_{1,6}=1$ and compare the heat kernel with its translate averaged over the orbit of a vector $z$. We can restrict to $|z|\le L$ at a cost $C/L^6$ by the sixth moment and zero mass. Realize the heat kernel by independent Poisson counts, one of mean $b$ for each signed axis, taking the displacement modulo the torus. A translation by $z$ can be performed by adding at most $L$ deterministic units to these counts. The density relative to the product law has mean one and second moment bounded by a constant depending on $b,L$ only. Indeed a shift by $k$ on one Poisson variable has density the falling factorial of order $k$ divided by $b^k$. The densities for two independent choices of the orbit representative have inner product one for disjoint coordinate sets, and bounded inner product otherwise. The latter choices have probability at most $L^2/d$. Thus the orbit average density differs from one by $o_{b,L}(1)$ in $\ell^1$ of the product law. Taking the displacement is a contraction. First increasing $D$, then $L$, proves \eqref{mix}.
+
+The integral formula for $G$ uses the heat kernel $\exp(tv(Q-I))$ with damping $\exp(-(1-t)v)$. The heat kernel is $p_{ctv}$ convolved with a probability measure. Apply \eqref{mix} on times $v$ proportional to $D$, and use the preceding integrable bound after the substitution $v=Dw$. This is uniform in $t$ bounded below, by heat contraction. We obtain $\norm{GK}_1\le o(D)\norm K_{1,6}$. By \eqref{rest} the convolution $G(M'-tQ)$ has norm $o(1)$, so its geometric series gives \eqref{inv}. Finally $G(I-Q)$ is bounded in norm by telescoping and $G(Q-P)$ has norm $o(1)$ by \eqref{rest}. The same geometric series proves the second statement.
+\end{proof}
+
+
+\section{Uniform defect and centered rewards}
+Put $L=\norm{v(I-M')}_1$. For any nonnegative invariant kernel $k$, since $v$ vanishes on $H$, Lemma~\ref{smooth} gives
+\begin{equation}\label{pay}
+ \sum_x v(x)(k*h)(x)
+ \le \norm{v*(k-(\sum k)\delta)}_1
+ \le L\,o(D)\norm{k}_{1,6}.
+\end{equation}
+Use the row identity \eqref{oz} in the form
+\[
+ v(I-M')=\delta_o+v(M'_H-M').
+\]
+Its left side has nonnegative total mass, $(1-t)\sum v$, so the norm is at most twice the positive mass. In \eqref{mh} the direct removal of steps to $H$ is nonpositive. Therefore \eqref{pay} gives
+\[
+ L\le 2+2\sum_x v(x)(k_M*h)(x)\le2+o(1)L .
+\]
+This proves $L\le C$ and hence $\norm{v(I-P)}_1\le C$ by Lemma~\ref{smooth}. By \eqref{bh}, \eqref{ch} and \eqref{pay},
+\begin{align}
+ \norm{T_H-v b'}_1&=o(1),\label{small}\\
+ |\E Z_H-c'\sum v|&\le o(D)\norm{k_c}_{1,6} .
+\end{align}
+The first formula and \eqref{near} imply \eqref{lap}. They also give $\chi_H=(\sum b')\sum v+o(1)$. The full equations have $\chi=(\sum b')/(1-t)$ and $\E Z=c'/(1-t)$. Since $|c'|\le C$ and $\sum b'\ge1/2$, Proposition~\ref{reward} follows. Applying it to the centered bit and to the count of jumps gives \eqref{center}.
+
+In both tests the expectation of the initial bit summed on the visited set is $r$ times the mean range, since the bit is unused until the first arrival. The independent loss trials have expected successes $\kappa$ times the mean jump count. Thus conservation gives
+\[
+ \E O_H=1-\E Y_H-\kappa\E J_H,\qquad
+ 1=\E Y+\kappa\E J .
+\]
+This gives \eqref{exit} and proves the theorem.
+
+\paragraph{Limitation.}
+The theorem controls one new test with absorbing sites fixed before it starts. If several such tests are used in a legal schedule by deferring arrivals to earlier sites, the subsequent processing of those deferred arrivals changes the earlier terminal records. Formula \eqref{center} omits those changes. We also still need a proof of the block moment in \eqref{hyp}.
+\end{document}

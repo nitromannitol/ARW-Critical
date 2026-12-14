@@ -1,0 +1,107 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[bookmarksnumbered,hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\numberwithin{equation}{section}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\st}{\preceq_{\rm st}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\norm}[1]{\left\Vert #1\right\Vert}
+\newcommand{\abs}[1]{\left| #1\right|}
+
+\title{Bridges lost in a single jump of a seeded avalanche}
+\author{Research note on WP3}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+Consider the finite tests of \texttt{bridges.tex} \cite{bridge}. Take an odd torus of side $N\ge5$ in dimension $d$, $D=2d$, sleep rate $\lambda>0$, and iid Bernoulli$(r)$ sleeping particles. Add one extra active at zero, retaining the possibility of a sleeper there. Give each jump independent probability $1/N$ to leave the system, otherwise its direction is uniform nearest neighbor. Let $W$ be the visited set including zero, $R=|W|$, $T(x)=\P(x\in W)$, $\chi=\E R$. A block is a component of the undirected multigraph of retained jumps after deleting all bridges. Write $B_0$ for the final block of the origin.
+
+Generate the history in breadth-first order. At each arrival with old bit $b$ leave a fresh Bernoulli$(s)$ bit $b'$, $s=\lambda/(1+\lambda)$, and queue $1+b-b'$ outgoing jumps. Resolve the loss and direction of a jump upon taking it from the queue. Use a fixed order between siblings. Consider the graph formed just before each jump. A jump to a new vertex adds a bridge. A jump joining two visited vertices destroys exactly the bridges on the unique path between their blocks in the current tree of blocks, merging the blocks on that path. This follows since an old bridge is destroyed precisely when the new edge joins its two sides. Count parallel edges separately throughout. Let $M$ be the maximum number of bridges destroyed in a single step, with value zero when there is no such step.
+
+\begin{theorem}\label{main}
+Put $u=1-s$ and $r_+=s+su/D+[su(2+u-2su)+s^2u^2/4]/D^2$. Given any $A<\infty$ and $q>0$, in sufficiently high dimensions depending only on $A,q,\lambda$, if at the tested density
+\begin{equation}\label{assume}
+ s/2\le r\le r_+,\qquad \chi\le N^{1/10},\qquad \E |B_0|^7\le A ,
+\end{equation}
+then $\E M^q\le C_{A,q,\lambda}$.
+\end{theorem}
+Thus the power in the conclusion can be taken higher than that in the hypothesis. The result concerns one jump anywhere in the avalanche. It leaves open the accumulation of mergers.
+
+\section{A cut in the partial graph}
+
+The following bound has no moment hypothesis. In convolution we use counting measure on the torus. Put $a=(1-r)s>0$. With the breadth-first rule define $W^{[h]}$ to be the set of the first $h$ distinct vertices discovered, or the whole range if there are fewer.
+
+\begin{proposition}\label{cut}
+For integers $m\ge k\ge1$ and $h\ge1$,
+\begin{equation}\label{max}
+ \binom m k \P(M\ge2m,\ R\le h)
+ \le a^{-1} h^2 \norm{T^{*k}}_\infty .
+\end{equation}
+One may replace the event by occurrence of such a jump when at most $h$ distinct vertices have so far been visited.
+\end{proposition}
+
+\begin{proof}
+Orient each bridge away from the seed. This agrees with the direction of its jump, since every vertex is reached by a directed path from the seed. Its far endpoint was new when reached, since an edge that joined two visited sites would already have closed a cycle. The bridge is the \emph{only entry from the seed side}. The far endpoint can receive additional deliveries from its own side.
+
+
+Suppose a jump destroys at least $2m$ bridges. The path of destroyed bridges splits into two chains directed away from the last common ancestor of its endpoint blocks. One chain has length at least $m$. Select any $k$ of its bridges, listed in outward order, and record their far endpoints $z_1,\ldots,z_k$. These vertices are distinct. Also record the destination $y$ of the closing jump. Just before this jump, deleting just the selected edges separates the graph into $k+1$ parts numbered $0,\ldots,k$ in order from the seed. The closing jump joins parts $0$ and $k$ in either direction. The record $(z_1,\ldots,z_k,y)$ will be called possible if a prefix with at most $h$ visited sites witnesses this selection. A single such merger produces at least $\binom m k$ different possible records.
+
+We claim that for a fixed record, with $z_{k+1}=y$,
+\begin{equation}\label{piece}
+ \P(\text{record possible})\le
+ a^{-1}\P(z_1,y\in W^{[h]})
+ \prod_{i=1}^k T(z_{i+1}-z_i).
+\end{equation}
+Here and below a singleton site set inside a membership test is allowed when the two labels agree.
+
+To prove the claim, prepare $k+1$ independent copies of the site data. Assign a site its copy on its first arrival, before reading any data there. Assign zero copy $0$, and for each $z_i$ always assign copy $i$ at discovery. For every other site inherit the copy of the source of its discovering jump. Already discovered sites retain their assignment. This is an online realization of the original law because on a new site the unused data in its assigned copy are independent with the correct law. The $z_i$ are distinct and nonzero for any possible record.
+
+If a witnessing step occurs, these assignments agree with the parts just described up to that step. Indeed all paths of discovery up to that moment enter each new part along the given bridge. Within each part every other edge before the closing step has both endpoints in the same part. Consider now the separate tests, using copy $0$ from zero and copy $i$ from $z_i$ for $1\le i\le k$. Use those same data. In each copy numbered $i<k$ replace the data at $z_{i+1}$ by a vacancy and an immediate sleep on the first arrival, so that the jump making that discovery has no children in this copy. In the separate test for part 0 the first $h$ distinct vertices include $z_1$ and $y$. In each other test the range includes $z_{i+1}$.
+
+Here are details of the prefix comparison. In each part erase from the original queue the jumps originating in all other parts. Start the restricted history upon its incoming arrival, or at the initial seed for part 0. The incoming queue at that start has no earlier pending jump of this part. Until the closing step, only the selected outward jump to the next part, if any, can leave a part for another part. Replacing that jump's destination by the leaf thus gives exactly the restricted breadth-first processing, including the order of pending jumps. In particular we are comparing actual prefixes of the separate tests. At the closing step we only require that its source's test makes this jump to $y$, with no constraint on the ensuing data there. The other endpoint part has already visited $y$. The number of distinct vertices in the part 0 prefix, including its leaf and any arrival at $y$ at the closing step, is at most $h$ since they are among the original visited sites. If $y=z_k$, the last test already starts there. No choice of the witnessing time is needed in the comparison.
+
+
+The separate tests are independent. In the test from zero the two-site event under the leaf replacement costs at most $a^{-1}$ times its ordinary probability, by conditioning the original data at $z_1$ on the leaf event. At each intermediate copy the sole requirement of reaching its designated leaf is unaffected by the replacement there, since the decision to enter a site for the first time precedes the reading of its data. This proves \eqref{piece}. Sum over all records, dropping distinctness in the upper bound. Given $z_1,y$, summation of the product gives $T^{*k}(y-z_1)$, and the sum of the two-site probabilities is at most $h^2$. The count of selections proves \eqref{max}.
+\end{proof}
+
+\section{Moment estimate}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+We use two consequences of \eqref{assume}, for each fixed integer $k\ge48$, in sufficiently high dimensions:
+\begin{equation}\label{inputs}
+ \norm T_{k/(k-1)}\le C_k,\qquad \P(R\ge h)\le C h^{-1/2}.
+\end{equation}
+For the first use the bridge expansion \cite[Theorem 1.1]{lace} with exponent $k/(k-1)$, as detailed in Section 2 of \cite{holes}. The change of spatial exponent uses the seventh block moment alone. All earlier densities in the interval starting at $s/2$ satisfy the same hypotheses, because the full jump graph increases when initial sleepers are added using the same sleep-gap stacks and outgoing directions. In particular the seed block, supported by paths of nonbridges, can only grow. Thus the continuity argument for the expansion applies through the density under consideration.
+
+For clarity we justify the range estimate at the given $r$, without extending the block hypothesis to higher densities. As in Section 3 of \cite{bridge}, the two-site diagram there and the first estimate of \eqref{inputs} imply $\chi'(t)\ge c\chi(t)^2$ throughout $[s/2,r]$. More explicitly, the diagram uses only $\E|B_0|^2$ and $\norm T_{48/47}$, the latter also available. It bounds the expected loss in the extra jump comparison, divided by $\chi$, by $C D^{-1+4/48}\chi$ in the inequality for $(1-t)\chi'$. The positive contribution before the loss is $(1-1/N)(1-t)\chi^2$. Equivalently the loss in this last comparison is at most $C D^{-1+4/48}\chi^2$, giving the stated differential inequality. If $r\le3s/4$, the weak-site bound $\chi\le1/(s-r)$ suffices by Markov. Otherwise set $t=r-h^{-1/2}\ge s/2$ for large $h$ and integrate to obtain $\chi(t)\le C\sqrt h$. Read initial bits only at discoveries, through $h$ distinct sites or termination. The relative entropy of this test at $t$ with respect to the test at $r$ is at most $C\chi(t)/h$, by the chain rule for the independent Bernoulli trials. For the event of reaching $h$ sites with probabilities $p_t,p_r$, this entropy is at least $(1-e^{-1})p_r-p_t$, by testing minus the event indicator. As $p_t\le C/\sqrt h$, this proves \eqref{inputs}.
+
+Take $h=\lceil m^{2q+4}\rceil$ and an integer $k\ge48$ with $k>5q+10$. Young's inequality gives $\norm{T^{*k}}_\infty\le C_k^k$. For $m\ge 2k$ the proposition and \eqref{inputs} give
+\[
+ \P(M\ge2m)\le C h^{-1/2}+C_k h^2 m^{-k}\le C_q m^{-q-2}.
+\]
+Summation proves the assertion.
+\end{proof}
+
+The argument charges the number of bridges present \emph{just before} the closing jump. It does not count bridges already removed inside a part. For example, a chain can be traversed outwards, and then retraced one step at a time through the same sites. In such a history each return step destroys one bridge, but the final seed block can include the entire chain. This can occur in the model on any fixed simple path with positive probability, by using vacancies and a prescribed succession of single jumps until a final sleep. The theorem does not yet bound the seventh moment that would close the argument in \cite{lace}.
+
+\begin{thebibliography}{9}
+\bibitem{bridge} This project, \texttt{results/bridges.tex}.
+\bibitem{lace} This project, \texttt{results/lace.tex}.
+\bibitem{holes} This project, \texttt{results/holes.tex}.
+\end{thebibliography}
+\end{document}

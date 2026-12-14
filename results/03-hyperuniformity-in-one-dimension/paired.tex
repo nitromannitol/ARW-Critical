@@ -1,0 +1,398 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[bookmarksnumbered,hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\numberwithin{equation}{section}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\st}{\preceq_{\rm st}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\norm}[1]{\left\Vert #1\right\Vert}
+\newcommand{\abs}[1]{\left| #1\right|}
+
+\newcommand{\one}{\mathbf1}
+\title{Power savings for stationary counts in the\\one-dimensional stochastic sandpile}
+\author{Research manuscript for WP2}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the response estimates of the wired ARW manuscript to the stochastic sandpile with paired independent nearest-neighbor jumps. Its marks at each site alternate exactly. For separated portions of a list indexed by left jumps, a geometric gap randomizes the phase. This replaces the independence of the marked gaps in the original argument. For the uniform estimate over subintervals, we prove a power upper bound on endpoint avalanches. We compare the parities of the local times of many excursions with those from just one or two excursions, at polynomial cost. Theorem~\ref{th:unif} gives the power saving for the variance in every window, uniformly in the ambient interval.
+\end{abstract}
+
+\section{Full intervals}
+
+Sites on $[1,n]\cap\Z$ send pairs of particles to independently chosen uniform nearest neighbors when at least two particles are present. Particles leaving the interval are removed. In the driven chain one adds a particle at a uniform site and stabilizes. Write $\pi_n$ for its stationary law, $\eta_i$ for the final occupation at site $i$, $N_I=\sum_{i\in I}\eta_i$, and $\rho$ for the Poisson critical density. In all formulas intervals of sites include the indicated integer endpoints.
+
+\begin{theorem}\label{th:full}
+There are $\beta\in(0,1/2)$ and $C,c>0$ such that for $n\ge1,\ t\ge1$,
+\begin{equation}\label{eq:full}
+ \pi_n\{\abs{N_{[1,n]}-\rho n}> t n^\beta\}\le C e^{-ct}.
+\end{equation}
+\end{theorem}
+
+We use the estimates for signed response functions proved in Sections 4--9 of \texttt{wired.tex} \cite{wired}, denoted by W. We give the precise transfer, including the places where that proof uses independence of bits. We do not use domain order or the infinite-volume ARW law.
+
+\subsection{The signed input construction}
+Use the signed sampler of \texttt{thermodynamic.tex} \cite[Section 2]{therm}, which treats both models. In the unconditioned law take independent two-sided lists of fair directions $e_i(k)$, and
+\[
+ b_i(k)=(k+\epsilon_i)\bmod 2
+\]
+with independent fair bits $\epsilon_i$ independent of the directions. Call $L_i(y),R_i(y)$ the signed numbers of left and right departures up to index $y$, zero at zero, with increments from $y-1$ to $y$ given by the direction $e_i(y)$. For integer source $h$ and endpoint inputs $a,c$, use the least solution
+\[
+ z_i=h_i+R_{i-1}(y_{i-1})+L_{i+1}(y_{i+1}),\qquad
+ y_i=z_i-b_i(z_i),\qquad R_0=a,\quad L_{n+1}=c .
+\]
+The departure rule is nondecreasing. Least solutions exist, are monotone in the inputs, restrict to least solutions at the actual cut inputs and are below every supersolution. Define
+\[
+ F_n(a,c)=a-L_1(y_1),\qquad G_n(a,c)=c-R_n(y_n).
+\]
+Their sum is the total of the terminal bits $b_i(z_i)$ minus $\sum h_i$.
+
+The tree law conditions the arrows at zero to point left up to a uniform index in $\{0,\ldots,n\}$ and right thereafter. The left law further conditions this index to be $n$. The tree cost in the unconditioned law is $(n+1)2^{-n}$. Under the tree law for any deterministic sources and endpoint inputs the terminal bits have law $\pi_n$. By the inverse sampler they are also the bits at zero conditioned on the reverse test. For a reverse input $k\ge0$ the number of reverse directions used at site $i$ is
+\[
+  k+b_i(-k)-b_i(0)
+   = k + (1-2\epsilon_i)\one_{\{k\text{ odd}\}} .
+\]
+The reverse test excludes any nonzero vector of nonnegative inputs for which the corresponding reverse departures supply at least those inputs. The test is increasing in $(\epsilon_i)$ for fixed directions, so $\pi_n$ dominates independent fair bits by Harris's inequality. Since the test implies every restricted test,
+\begin{equation}\label{eq:prod}
+ \pi_n\le\frac{\prod_i(n_i+1)}{n+1}\bigotimes_i\pi_{n_i}
+\end{equation}
+for every partition into consecutive intervals of lengths $n_i$.
+
+The two ordinary walk identities of W Section 3 hold. At $h=0$ and zero inputs the negatives of the signed departures, given the terminal bits in the tree law, count independent walks from those bits, by the inverse sampler on fresh positive-index directions. For a deterministic integer $v$, shift both lists by the departure counts of the least signed ordinary walk solution with source $v$. This preserves the tree law by the ordinary selection test and shift invariance, also for the alternating marks. Adding $v$ to the source translates the solution by those counts from the shifted environment and adds the ordinary exits to the original outputs. For $v\ge0$ these are exits of independent walks, and for $-v$ the inverse shift gives their negatives in law.
+
+\subsection{Preliminary bounds and centering}
+As in W Section 4, first take $h=0$ in the left law and center the responses at the expectations $f_n,g_n$ for inputs zero and the affine terms $\pm(a-c)/(n+1)$. Lemmas 4.2--4.8 of W apply, giving W (4.15). Here are the dependencies.
+\begin{itemize}
+\item For the change of origin in Lemma 4.2 the numbers of right jumps after successive left jumps are iid geometric with mean one. The new origin at a site is a left jump chosen by index from preceding sites. Recentring the directions there preserves their law. Conditional on all the directions a translation of the mark indices by the same number of steps preserves a fair alternating sequence. The geometric martingale and the shift of the solutions are unchanged.
+\item Lemma 4.3 uses ordinary walks and the bound $0\le F_n(0,0),G_n(0,0)\le n$, which follows from the zero supersolution and conservation. Lemmas 4.4 and 4.5 use these estimates, leastness, restriction and ordered comparisons. In particular W (4.9) follows from monotone outputs, with no assumption on monotonicity of the final occupations.
+\item Lemmas 4.6--4.8 use the box estimates, independent environments on disjoint spatial pieces, and a change of origin of the fresh piece. Each coupling of the future in Lemma 4.8 uses a single shifted copy. No independent samples from different input ranges of the same piece are needed here. Thus the record contradiction for exponents $b>1/2$ holds as in W.
+\end{itemize}
+Writing $k_n=f_n+g_n$, this yields
+\begin{equation}\label{eq:first}
+ \pi_n\{\abs{N_{[1,n]}-k_n}>t n^b\}\le C_b e^{-c_b t}
+ \qquad(b>1/2,\ t\ge1).
+\end{equation}
+For the comparison from the left law to the tree law in W Section 4.7, route an occupied site in the right half last in the inverse ordinary walks. Conditionally on the bits it has probability at least $1/(2(n+1))$ of visiting $n$ and then leaving at zero. This forces the all-left tree by its last departures, while absence of any such site has probability at most $C2^{-n/2}$ by domination of fair bits. This proves the comparison used in W (4.16).
+
+Here we give a different centering argument. By Theorem 1.1 of \cite{spread}, $k_n/n\to\rho$ using \eqref{eq:first} for $1/2<b<1$. By \eqref{eq:prod} applied to two halves, both halves of a $\pi_{2n}$ sample have counts within $C n^b \log(2n)$ of $k_n$ with probability at least $3/4$. The full count differs from $k_{2n}$ by at most $C n^b$ with probability at least $3/4$. Thus
+\[
+  |k_{2n}-2k_n|\le C n^b\log(2n).
+\]
+Dyadic summation after division by $2n$ gives $|k_n-\rho n|\le C n^b\log(2n)$. Furthermore any prefix of length $j\le n$ has its probability bound in \eqref{eq:first} multiplied by at most $j+1$ by \eqref{eq:prod}, and likewise for a suffix. It follows that for every $b'>1/2$,
+\begin{equation}\label{eq:prefix}
+ \pi_n\left\{\max_{I\text{ prefix or suffix}}\abs{N_I-\rho|I|}>t n^{b'}\right\}
+ \le C_{b'}e^{-c_{b'}t}
+\end{equation}
+by taking $b<b'$ and absorbing the polynomial factors.
+
+
+\subsection{Independent copies on separated lists}
+
+We give the extra coupling needed in W Theorem 6.3 and Lemma 9.1. In the left law at one site let $T_j$ be the position of the $j$th left jump relative to the one at zero, $j\in\Z$, so $T_0=0$. Write
+\[
+ D_j=T_{j+1}-T_j,\qquad E_j=b(T_j).
+\]
+The $D_j$ are iid with $\P(D_j=k)=2^{-k}$, $k\ge1$. Conditional on the gaps, the initial bit at any deterministic index is fair, and $E_{j+1}=E_j+D_j\bmod 2$. An entry of the marked gap list is determined by $(D_j,E_j)$, including the left direction and all subsequent right directions and marks up to the next left jump, exclusive.
+
+\begin{lemma}\label{le:marked}
+Suppose there are $h$ disjoint finite integer intervals of gap indices with at least $b$ unused indices between consecutive intervals. Their marked lists can be coupled to the corresponding restrictions of $h$ independent full left environments at that site with disagreement probability at most $h3^{-b}$.
+\end{lemma}
+\begin{proof}
+Read from left to right starting at the first interval with a fair bit independent of all gaps. Bridge an unused run of length $k$ by averaging its parity. Since $\E(-1)^{D_j}=-1/3$, the next starting bit, conditional on the marked lists up to the preceding interval, is within $3^{-k}/2$ in total variation of fair. The gaps within the new interval are still independent and fresh. Couple the starting bit to an independent fair bit and use matching gaps. Each new copy segment has its prescribed law independently of previous segments. Extend each by conditional sampling to a full left environment, shifting by its designated center left jump. Summation proves the bound.
+\end{proof}
+
+In the two couplings of W, put $D=NQ$ as there and let the discrete length $n$ have $n/N$ tending to a fixed positive number. There are finitely many copies with fixed parameters in each discrete limit. At site $i$ the lists to be shared are centered at left-jump indices $\delta_i^j$ determined by the preceding sites. In Theorem 6.3 the radii are $\lceil w_jD/2\rceil$ and the center differences divided by $D$ are within $o_{\P}(1)$ uniformly in $i$ of affine differences greater in absolute value than $w_j+w_k$. In Lemma 9.1 the radii are rounded out from $Db_j+C_1uD_n+3$, with $b_j$ the half-length of the $j$th interval on the input axis, $D_n/D\to m^{3/2}$ for spatial length $m$. The assumed separation and $C_0>4C_1+10$ again give unused gaps of at least a fixed positive multiple of $D$ with probability tending to one, simultaneously at all sites.
+
+At each site use Lemma~\ref{le:marked} conditional on all the past sites, using fresh independent copies there if the required margin fails. The base site has its original law and the copies have product law at the new site given this past. The total additional failure probability is $o(1)+nh3^{-\lfloor cD\rfloor}=o(1)$. This is sufficient because both couplings are asserted for limiting fields. Local agreement of solutions in W requires just the marked gaps in the indicated lists. Each candidate least solution can be checked in the other set of stacks on the event where both solutions are localized, so comparison in both directions gives equality. Passing to the limit as in W therefore gives the same coupling conclusions.
+
+\subsection{Balanced source and the strict improvement}
+For $h_i=\lfloor i\rho+\theta\rfloor-\lfloor(i-1)\rho+\theta\rfloor$, $0\le\theta<1$, define $d_n$ as in W Section 5.1. It is the maximum over $\theta$ of the infimum of $q>0$ with
+\[
+ \E_{\rm left}\exp\big(\max(|F_n(0,0)|,|G_n(0,0)|)/q\big)\le2 .
+\]
+We specify the use of the remaining results of W.
+\begin{enumerate}
+\item The first part of W Theorem 5.1 gives $d_n\le C_b n^b$ for every $b>1/2$. Indeed its only count input is the prefix and suffix bound \eqref{eq:prefix}, used by summation by parts against the two harmonic exit probabilities. The two ordinary walk identities and conditioning on the all-left tree were verified above.
+\item W Lemmas 5.2--5.4 and Proposition 5.5 apply. The box and shooting estimates use the same left-jump shifts as Lemma 4.2, allowing prescribed changes of source, and a geometric gap recursion. This recursion uses directions alone. The local bound and uniform integrability on records use the same spatial independence and ordered comparisons as before. The limiting construction uses the affine shifts, the resulting oscillation estimates, independence on disjoint intervals and the first crossing rule for the least solution at a cut. That rule is unchanged because outputs are nondecreasing integer functions and the two solutions at a cut concatenate by matching their inputs. The proof of Proposition 5.5 does not use a finite-volume transfer from the second part of Theorem 5.1.
+\item Under the hypothesis that $d_n$ has no power bound strictly below $1/2$, the record limits of Proposition 5.5 therefore exist. W Proposition 6.1 and Lemma 6.2 apply to them by restriction and supersolution comparison. The locality estimate in W Theorem 6.3 uses the deterministic bound $|y_i-z_i|\le1$, monotonicity, the geometric directions and the box estimates. Its coupling follows by Lemma~\ref{le:marked} above. This gives W Theorem 6.4.
+\item W Section 7 concerns those same response estimates at further sequences of lengths. Its subsequence constructions use the preceding coupling for each fixed list of intervals with lengths rescaled by the new record length. The additional failure probability still tends to zero in each such limit. Theorem 7.1 thus gives the same positive fraction of favorable logarithmic scales. W Section 8 uses these limiting fields and estimates, without further information on site lists. We obtain Theorem 8.1 controlling the locations of records conditional on one side of a cut.
+\item In W Section 9 the extra coupling of Lemma 9.1 has just been established. Its proof of localization at corners uses only changes of origin and monotonicity. Lemmas 9.2--9.4 and the final martingale variance contradiction there apply to the limiting fields without additional discrete input. This contradicts nondegeneracy at the record length, as in W.
+\end{enumerate}
+Thus $d_n\le C n^{b_0}$ for some $0<b_0<1/2$. Use W Lemma 5.3 with balanced source and target source zero. For $1\le t\le n$ one of the $8n+1$ shots has final displacement at most $C(n+1)t$ except with probability $C(n+1)e^{-ct}$. Use the simultaneous bound of W Lemma 5.2 for the balanced responses in each shifted environment at all such inputs, with scales $Q_n=A n^{b_0}$. By the shooting identity the zero-source count at zero in the left law then differs from $\rho n$ by at most $1+CtQ_n$, with the same form of exception probability. The affine terms cancel in the sum, and the shots are treated by a union bound. Passing to $\pi_n$ by the comparison used for \eqref{eq:first}, then increasing $b_0$ to any $\beta\in(b_0,1/2)$ to absorb the polynomial factor, proves Theorem~\ref{th:full}. In this last step the relevant $t$ in the shooting argument need never exceed $n$ since the count lies between zero and $n$.
+
+\begin{corollary}\label{co:poly}
+For each fixed $K<\infty$ there exist $\beta<1/2$ and $c,C>0$ such that if $I\subset[1,n]$ has length $m$ and distance from the nearer sink at most $m^K$, then
+\[
+ \pi_n(\abs{N_I-\rho m}>t m^\beta)\le C e^{-ct}\quad(t\ge1).
+\]
+\end{corollary}
+\begin{proof}
+Use \eqref{eq:prod} on the two sides and $I$. The factor is at most $(m+1)m^K$, absorbed by increasing the exponent from Theorem~\ref{th:full} strictly within $(0,1/2)$.
+\end{proof}
+
+\section{Parity of excursions}
+
+We next prove an estimate permitting us to move the endpoints of the ambient interval. The additional difficulty for the paired model is that moving a particle early can alter the phase at many sites. In this section we show how to reproduce the resulting parities with just one or two walks.
+
+For $a<v$ start $t\ge1$ independent simple walks at $v-1$, stopping each at $v$ or $a-1$. Retain only outcomes where all end at $v$. Let $\Lambda_t$ be the resulting \emph{subprobability} law of the vector of departure parities in $[a,v-1]$.
+
+\begin{lemma}\label{le:parity}
+For $k=1$ if $t$ is odd and $k=2$ if $t$ is even, and $r=v-a$,
+\[
+  \Lambda_t\le C r^C\Lambda_k
+\]
+entrywise, uniformly in $a,v,t$.
+\end{lemma}
+\begin{proof}
+First allow the walks to run to $v$ on the entire half-line. Write $X_0=t$ and $X_j$ for the number of crossings from $v-j$ to $v-j-1$ for $j\ge1$. These are also the return counts across the same edges. At $v-j$ there are $X_{j-1}$ jumps right. The numbers of jumps left before successive jumps right are independent geometric counts with mean one, since every excursion returns almost surely and the lists at different sites are independent. Thus $X$ is a branching process with zero absorbing and transitions
+\[
+ p(x,y)=\binom{x+y-1}{y}2^{-x-y},\qquad x\ge1,\ y\ge0.
+\]
+Retaining all walks is the event $\tau=\min\{j:X_j=0\}\le r$. The parities in question are those of $X_{j-1}+X_j$ for $1\le j\le r$. For $x>0$ the probability of each parity \emph{with a positive next state} is at most $1/2$, since the even probability is $(1+3^{-x})/2$ and includes mass $2^{-x}$ at zero. Hence any prescribed parities of $X_1,\ldots,X_{s-1}$ together with $\tau=s$ have probability at most $2^{1-s}$ from $t$.
+
+We claim a lower bound $c\,s^{-C}2^{1-s}$ for every such prescription starting from $k\in\{1,2\}$. For $s=1$ this is immediate. For $s\ge2$, condition on $\tau=s$ under $\P_k$. Round each of $X_1,\ldots,X_{s-1}$ upwards by zero or one to the desired parity. The map has at most $2^{s-1}$ preimages. Let $W$ be the probability of the rounded path divided by the probability of the original path, computed under the unconditioned law. The target probability is at least
+\begin{equation}\label{eq:round}
+  2^{1-s}\P_k(\tau=s)\exp(\E_k[\log W\mid\tau=s])
+\end{equation}
+by summation and Jensen's inequality.
+
+The ratios for raising the first and second arguments of $p(x,y)$ individually are $(x+y)/(2x)$ and $(x+y)/(2(y+1))$. Raising both has ratio at least their product. Thus $\log W$ is at least the sum, at indices $1\le j<s$ rounded up, of
+\begin{equation}\label{eq:rat}
+ \log\frac{X_j+X_{j-1}}{2(X_j+1)}
+ +\log\frac{X_j+X_{j+1}}{2X_j}.
+\end{equation}
+We check that this sum has conditional mean at least $-C\log(2s)$.
+
+Write $a_l=l/(l+1)$. Iterating the offspring generating function $z\mapsto1/(2-z)$ gives
+\[
+ p^l(1,0)=a_l,\qquad p^l(1,x)=(l+1)^{-2}a_l^{x-1}\quad(x\ge1,\ l\ge1).
+\]
+Consequently $\P_k(\tau=s)=a_s^k-a_{s-1}^k\ge c/s^2$. Given $X_j=x$ and $\tau=s$, with $q=s-j$, the conditional distribution of $X_{j+1}$ stochastically dominates $p(x,y)$ tilted by the factor $a_{q-1}^y$ and normalized. For $q=1$ this tilted variable is zero. For $q\ge2$ the actual multiplier is $a_{q-1}^y-a_{q-2}^y$, whose ratio to the tilt is nondecreasing in $y$ (take zero at $y=0$). For the previous state the analogous lower bound holds with $a_{j-1}$. Indeed for $j\ge2$ reversibility on positive states with weights $1/x$ makes the conditional probability at $y$ proportional to $p(x,y)p^{j-1}(y,k)$. For $l\ge1$ both
+\[
+ \frac{p^l(y,1)}{a_l^y}=\frac{y}{a_l(l+1)^2},
+\qquad
+ \frac{p^l(y,2)}{a_l^y}=\frac{y}{(l+1)^2}
+                   +\frac{\binom y2}{a_l^2(l+1)^4}
+\]
+are nondecreasing by branching. For $j=1$ the zero lower bound suffices.
+
+A variable $Y$ with the normalized tilt by $a_{h-1}^y$ has mean $x(h-1)/(h+1)$ and variance at most $2x$, being a sum of $x$ geometric counts. Using $\log(1+z)\ge z-Cz^2$ on $z\ge-1/2$ gives
+\[
+  \E\log\frac{x+Y}{2x}\ge -C(1/h+1/x).
+\]
+The rounding decision is fixed given $x$. Thus the conditional contribution from \eqref{eq:rat}, including the option of no change, is bounded below by $-C(1/j+1/q+1/x)$.
+
+Finally,
+\[
+ \E_k[X_j^{-1}\mid\tau=s]\le C(1/j+1/q).
+\]
+Indeed $a_q^x-a_{q-1}^x\le Cx a_q^{x-1}/q^2$ and by the one-ancestor formula and convolution,
+\[
+ p^j(k,x)\le C j^{-2}a_j^{x-1}(1+x/j^2)\qquad(x\ge1).
+\]
+The series of $(a_j a_q)^{x-1}(1+x/j^2)$ over $x\ge1$ is at most $C j q/s$ by geometric summation. Multiplying and dividing by the lower bound for $\P_k(\tau=s)$ proves the estimate. This gives the required logarithmic cost in \eqref{eq:round}. Summing the comparison over $\tau=s\le r$ proves the lemma, since the starting parity is the same and the parity of each $X_j$ is determined successively by the departure parities.
+\end{proof}
+
+
+\section{An avalanche from an endpoint}
+
+From now on add one particle at 1 to a sample from $\pi_n$ and stabilize on fresh independent direction lists. Let $q_x$ be the probability of an arrival at $x$, counting the initial addition. This probability is nonincreasing in $x$. By stationarity under the individual addition and mean balance the expected number of jumps from $x$ is
+\begin{equation}\label{eq:green}
+   2(n+1-x)/(n+1).
+\end{equation}
+Indeed the expectations solve the ordinary walk Green equation. Jump directions are fresh given the preceding history, and fixed finite inputs have finite expected jump counts by walk continuation.
+
+\begin{theorem}\label{th:q}
+Uniformly in $n\ge R\ge2$ one has $q_R\le C R^{-\gamma}$ for some $\gamma>0$.
+\end{theorem}
+
+Use a block $B=[a,b]$ of length $m$ with $2\le a<b\le n$. Let $\mathcal F_a$ include the entire initial $\eta$ and all fresh direction lists strictly to the left of $a$. Set
+\[
+ p=\P(\text{arrival at } b\mid\mathcal F_a).
+\]
+The event of an arrival at $a$ is in $\mathcal F_a$ by stabilizing $[1,a-1]$ first. Write $g=\lceil C_0\log(2m)\rceil$ for a large fixed $C_0$. Call the block good if the sites with $m/2\le x-a\le 3m/4$ contain at least $m/20$ particles and every run of $g$ consecutive sites in $B$ contains a vacancy. We work at sufficiently large $m$ so that $g<m/8$.
+
+\begin{lemma}\label{le:early}
+For some finite $A$ and $c>0$, if $J_B$ counts jumps from $B$, then
+\[
+ \E[J_B\mid\mathcal F_a]\ge c m^2
+ \quad\text{on a good block with }p\ge 1-m^{-A}.
+\]
+\end{lemma}
+\begin{proof}
+We adapt the descending order of \texttt{boundary.tex} \cite{boundary}. Label the particles in the middle range used to define goodness. In decreasing order of their starting sites $x$, move each by the fresh lists until it reaches $x+1$ or $a-1$. This is an artificial procedure, ignoring the requirement of pairs and leaving every other particle in place at each move. It uses the same directions as the actual avalanche, read from the beginning of each list. Conditional on $\mathcal F_a$ the paths are independent simple walks. We will use the event that none reaches $a-1$.
+
+Let $u$ be the vector of true departures, with every entry even. Suppose that before an artificial step at $v$ the vector $d$ of artificial departures so far is at most $u$. Assume no exit at $a-1$ so far. All previous artificial motion strictly to the left of $v$ consists of some number $t$ of complete excursions from $v$ to $v-1$ and back to $v$, staying in $[a,v-1]$ between entrance and return. Indeed the current walker started at $x\ge v$ and the others started farther right and ended to the right. In particular the artificial net change in particle numbers on the prefix $[1,v-1]$ is zero.
+
+If the true jumps from $v-1$ to $v$ number at least $t+1$, the artificial step preserves $d\le u$. At $v$ there is at least one artificial particle. Compared with its artificial incoming counts, the true counts include at least one extra from the left and no fewer from the right, by the prefix property of the direction lists and $d\le u$. Since the true final number is at most one, $u_v\ge d_v+1$.
+
+We bound the exception for each fixed $v,t$ with $a\le v\le a+3m/4$ and $t\le m^2$. The case $t=0$ costs at most $1-p$, since failure then means that $v$ is never reached. If $v=a$ only $t=0$ is possible. For $v>a,\ t\ge1$, route $t$ walks from $v-1$ to $\{a-1,v\}$ using the original fresh lists in that prefix. Ignore the sample if any exits left. Otherwise let $d'_i$ count these departures and let $\sigma_i=d'_i\bmod2$ on $[a,v-1]$, extended by zeros on $[1,a-1]$. In the artificial situation described above, these routings coincide exactly with the previous motion in the prefix, irrespective of which walks made the excursions.
+
+On the remaining lists of $[1,v-1]$ consider the event $E(\sigma)$ that there is a nonnegative integer vector $w$, with $w_i\bmod2=\sigma_i$, whose departures send nothing to $v$ and satisfy
+\begin{equation}\label{eq:upper}
+   \eta_i+\one_{\{i=1\}}+C_i(w)-w_i\le1,\qquad 1\le i<v .
+\end{equation}
+Here $C_i$ counts deliveries from the prefix alone. On the true exception this event holds with $w_i=u_i-d'_i$. Subtract the artificial balance, including the $t$ left steps from $v$. The remaining true inflow from $v$ is nonnegative and may be discarded in \eqref{eq:upper}. The remaining right exits from the prefix are zero. This argument uses no legality for the artificial moves.
+
+Write $e(\sigma)$ for the probability of $E(\sigma)$ on fresh lists in $[a,v-1]$ with the data in $\mathcal F_a$ fixed. Routing the prescribed $t$ walks leaves the unused lists there fresh by successive exposure. Thus the conditional probability of the exception for this $v,t$ is at most
+\[
+  \int e(\sigma)\,d\Lambda_t(\sigma)
+  \le C m^C\int e(\sigma)\,d\Lambda_k(\sigma)
+\]
+by Lemma~\ref{le:parity}. We do not condition the walks on being chosen by the artificial procedure.
+
+To bound the last integral, instead prepend just $k$ excursions, using the same construction in the original random lists. When they return and $E(\sigma)$ holds, their departures plus $w$ are even and obey the upper bound \eqref{eq:upper} with $k$ extra deliveries at $v-1$. They send exactly $k$ particles to $v$. If $k=2$, prescribe two jumps left at $v$ and no departures farther right. If $k=1$, take the first vacancy strictly right of $v$ (within distance $g$) and prescribe one pair split left and right at every site from $v$ up to but excluding this vacancy, with no further departures. The site $v$ then sends $k$ left as required. Every prescribed pair has enough capacity to leave at most one particle since the incoming count is at most two at those sites. The vacancy receives one. We have constructed a vector of even departures leaving at most one particle per site and sending nothing to $b$. Such a vector bounds the legal stabilization by first excess, even if the prescribed balance has some negative entries. Indeed a site cannot legally send a further pair when it has used its prescribed departures and all its incoming counts are at most the prescribed ones. The prescribed directions at and to the right of $v$ are independent of the prefix and have probability at least $2^{-g-2}$. We conclude that
+\[
+ \int e\,d\Lambda_k\le 2^{g+2}(1-p).
+\]
+A union bound over $v,t$ now costs at most $C m^{C'}(1-p)$, for fixed $C_0$. Outside these exceptions, induction counts every artificial jump through the first $m^2$ against the true departures as long as there is no exit at $a-1$.
+
+It remains to check that enough artificial jumps occur. For a walker starting at $x$, translate its interval to $[0,h]$ with $h=x-a+2$, so it starts at $h-1$. The probability of exiting at $h$ is $1-1/h$. The probability all walkers exit to the right is bounded below by a constant since $h\ge m/2$ and there are at most $m$ walkers. Conditional on this event they remain independent. The conditional mean length is at least $c m$, since the unconditional length multiplied by the right-exit indicator has expectation
+\[
+  \sum_{j=1}^{h-1}(2j/h)(j/h)
+\]
+by the Green function and the probability of a right exit from $j$. The conditional second moment is at most $C m^3$ by the unconditional mean $h-1$ and the maximal mean remaining lifetime at most $h^2$, dividing by the right-exit probability. Hence on a good block the sum of lengths under this conditioning has mean at least $c m^2$ and second moment at most $C m^4$. With conditional probability bounded below given $\mathcal F_a$ there are no left exits and at least $c' m^2$ steps, for $0<c'<1$. Subtract the unconditional-on-paths error $C m^{C'}(1-p)$ and take $A>C'+1$ to prove the lemma.
+\end{proof}
+
+
+\begin{lemma}\label{le:frequency}
+For $T$ consecutive disjoint intervals of length $m$ in $[1,n]$, with their union within the first $R$ sites, let $Y$ be the number exhibiting a fixed event of probability $p_*$ in $\pi_m$. Then
+\[
+   \E_{\pi_n}(Y/T)\le C m\sqrt{p_*}+C\log(2R)/T.
+\]
+\end{lemma}
+\begin{proof}
+Use \eqref{eq:prod} to cut out just a specified set of $k$ of the intervals. The outer gap factors divided by $n+1$ cost at most $R+1$. The product of the $k-1$ inner gap factors is at most $(C m T/k)^{k-1}$ by the arithmetic-geometric mean, also with the empty product for $k=1$. Thus
+\[
+ \pi_n\{Y\ge k\}\le (R+1)\big(C m^2 p_*(T/k)^2\big)^k.
+\]
+For $k\ge C' m\sqrt{p_*}T$ with $C'$ large use the smaller of one and $(R+1)2^{-k}$. Summing gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:q}]
+The bad-block probability under $\pi_m$ is at most $C m^{-6}$ with $C_0$ sufficiently large. For the lower count use fair-bit domination. For the vacancy condition use $\rho<1$ from \cite[Theorem 1.2]{CFT} and the full interval volume bound \cite[Theorem 1.1]{spread} to see that $\pi_g$ assigns probability at most $C e^{-cg}$ to full occupation. The factor for any length-$g$ window of the $m$ sites in \eqref{eq:prod} is at most $(m+1)^2$, so summing over these windows suffices.
+
+By \eqref{eq:green} we have $\E J_B\le 2m$. The event in Lemma~\ref{le:early} thus has probability at most $C/m$. Since $p=0$ if $a$ is not reached, the probability $q_a$ satisfies
+\[
+ q_a\le C/m+\P(B\text{ bad})+m^A(q_a-q_b).
+\]
+Use $T$ consecutive disjoint blocks of size $m$ in the last half of $[1,R]$, with $T\ge c R/m$. The sum of the differences is at most one. Applying Lemma~\ref{le:frequency} to the bad event yields
+\[
+ q_R\le C/m+C m^{-2}+C m\log(2R)/R+C m^{A+1}/R .
+\]
+Taking $m=\lfloor R^{1/(A+2)}\rfloor$ proves the theorem for large $R$, and enlarging the constant covers all $R$.
+\end{proof}
+
+\section{Uniform comparison and number fluctuations}
+
+We include the extension and averaging argument of \texttt{boundary.tex} and \texttt{blocks.tex} \cite{boundary,blocks} in the phase convention used here.
+
+\begin{lemma}\label{le:tv}
+For $2\le R\le n$,
+\[
+ \left\|\pi_{[0,n]}|_{[R,n]}-\pi_{[1,n]}|_{[R,n]}\right\|_{\tv}
+ \le C R^{-\gamma/3}.
+\]
+\end{lemma}
+\begin{proof}
+Use the reverse law in Section 1. For an input $k$ at 1, let $F(k)$ denote the number of left exits from the greatest reverse solution on $[1,n]$. We recall why these counts exist and have stationary increments. In the reverse-test environment give a signed number $z_i$ of \emph{additional} arrivals at site $i$ the signed output $d_i(z_i)=z_i+b_i(0)-b_i(z_i)$. Let $z(t)$ be the least solution at signed external input $t$ of
+\[
+ z=t+C(d(z)),
+\]
+where $C$ counts signed internal deliveries from the indicated departures. The same least-solution argument as in Section 1 applies since $d_i$ is nondecreasing with bounded error from the identity. On the reverse test $z(0)=0$, exactly by the exclusion of a smaller supersolution. Shifting the marks by $z(t)$ and the directions by $d(z(t))$ defines $U_t$. The new environment passes the test since a reverse witness would reduce the solution. By translating solutions and using leastness,
+\[
+ z(t+t')=z(t)+z_{U_t}(t'),
+\]
+with the second term evaluated in the shifted environment. These shifts are inverse for opposite inputs and preserve the reverse law by partitioning on their integer displacements. Fixed displacements of both lists preserve the raw product law. The departure and exit counts add in the same manner. See also the signed action in \texttt{reverse.tex} \cite{reverse}.
+
+For $t\ge0$ the counts are nonnegative and give physical stabilization from $b(0)$ since $d_i(z_i)=2\lfloor(z_i+b_i(0))/2\rfloor$ and the positive directions are fresh. The greatest reverse input vector at external input $t$ is $-z(-t)$, by reversing the supersolution inequality. Hence $F(k)$ has the law of the corresponding forward exit count in stationarity, since the inverse shift traverses the same entries in reverse. In particular $F$ is nondecreasing with $F(0)=0$ and $\E F(k)=h k$ for $h=n/(n+1)$, by \eqref{eq:green}.
+
+We use
+\begin{equation}\label{eq:disp}
+ \E |F(k)-h k|\le C\sqrt k\qquad(k\ge1).
+\end{equation}
+For the forward stabilization from $k$ extra particles at site 1, give each particle at $x$ weight $(1-x/B)_+$, including after reaching a sink, with $B=\min(n+1,\lceil\sqrt k\rceil)$. Each jump has nonnegative expected weight increment conditionally, by convexity. Subtracting the conditional expectations gives a martingale whose terminal value $Z$ has $\E Z^2\le 2k/B$ by \eqref{eq:green}, since only sites through $B$ contribute and each conditional variance is at most $B^{-2}$. This follows first at bounded stopping times then by finite mean total jumps. Left exits are at least $k(1-1/B)+Z-B$. The difference $hk-k(1-1/B)$ is zero if $B=n+1$ and at most $k/B$ otherwise. This bounds the expected negative part of the centered count by $C\sqrt k$, proving \eqref{eq:disp}.
+
+Put an independent raw site at 0, with its other neighbor a sink, and let $L(i)$ count reverse outputs from this site to 1 at input $i$. Write
+\[
+ H_i=i-F(L(i)),\quad p_0=1-h/2,\qquad
+ A_i=\{H_j>H_i\text{ for all }j>i\}.
+\]
+The additional condition needed to sample the extended domain is precisely $A_0$. Indeed a nonzero reverse subsolution must have positive input at 0 since the old interval passes its own test. Given input $i>0$ there, the maximal return is $F(L(i))$, which can feed this input if and only if $F(L(i))\ge i$. Thus $\P(A_0)=(n+2)/(2(n+1))=p_0$ by the ratio of test probabilities. Given its phase, $L(i)$ is binomial with parameter $1/2$ and number of trials $i+b_0(-i)-b_0(0)$. By independence and \eqref{eq:disp},
+\[
+   \E |H_i-p_0 i|\le C\sqrt i .
+\]
+
+Shift the site at zero past its first $i$ reverse inputs with their corresponding directions, and apply $U_{-L(i)\delta_1}$ to the old interval. Denote the combined operation by $T_i$. The raw-site shift preserves its law by the fair phase and conditional shift invariance of the directions. Conditional on that site's original data, the shift of the old interval preserves its law as well. The additive identity for exits gives $H_j\circ T_i=H_{i+j}-H_i$, so $A_i=T_i^{-1}A_0$ and all have probability $p_0$.
+
+For $u\ge1$,
+\[
+ \P(\inf_{j\ge0} H_j\le-u)\le C u^{-1/2}.
+\]
+In fact $H$ goes up by at most one per step. A hit by integer time $u$ gives $H_u\le0$. On $[t,\lceil4t/3\rceil]$ for $t\ge u$ a hit gives $H_{\lceil4t/3\rceil}\le -u+\lceil4t/3\rceil-t$, below its mean by at least $t/3$ for integer $u\ge1$. Apply the deviation bound and sum over these successive intervals, rounding $u$ up as needed. Thus the infima $I_i=\inf_{j\ge i}H_j$ are finite. By integrality $I_{i+1}-I_i=\one_{A_i}$. The sum $S$ of these indicators from $i=0$ to $M-1$ is at most both $M$ and $H_M-I_0$. Since $\E S=p_0M$, the bound
+\[
+ (S-p_0M)_+\le (H_M-p_0M)_++\min(-I_0,M)
+\]
+gives $\E|S-p_0M|\le C\sqrt M$.
+
+Let $f$ be the indicator of an event on the old bits in $[R,n]$. Given the data at site 0, the inverse shift on the old interval can be read backwards as $L(i)\le i+1$ forward stationary additions. For $f$ to change at least one must reach $R$. Hence
+\[
+ \left|p_0\pi_{[0,n]} f-\E[\one_{A_i} f]\right|
+ =\left|\E[\one_{A_i}(f\circ T_i-f)]\right|\le(i+1)q_R.
+\]
+Average over $0\le i<M$ and use the estimate on $S$ to obtain a bound $C(Mq_R+M^{-1/2})$ on the difference of probabilities. Choosing $M=\lceil R^{2\gamma/3}\rceil$ proves the lemma.
+\end{proof}
+
+
+\begin{theorem}\label{th:unif}
+There exist $\alpha>0$ and $C<\infty$ such that for every length-$m$ interval $I\subset[1,n]$ and every event $E$ on its bits,
+\[
+  \pi_n(E\text{ on }I)\le C m\,\pi_m(E)^\alpha.
+\]
+In particular there are $0<\beta'<1/2$ and $c,C>0$ with
+\[
+ \pi_n\{\abs{N_I-\rho m}>t m^{\beta'}\}\le C e^{-ct}
+ \qquad(t\ge1),\qquad
+ \Var_{\pi_n} N_I\le C m^{2\beta'} .
+\]
+\end{theorem}
+\begin{proof}
+Write $D$ for the distance to the nearer sink. By reflection suppose it is the left sink, reflecting $E$ as well when needed. The law of the window changes by at most $C D^{-\gamma/3}$ in total variation when shifted one place provided both windows are at least distance $D$ from the sinks. Translate the ambient interval in the opposite direction and compare the two domains to their union by Lemma~\ref{le:tv} and reflection.
+
+Take $T=\lceil D^\theta\rceil$ with $0<\theta<\min(\gamma/6,1/2)$. For $mT\le D/2$ consider $T$ disjoint consecutive copies starting at $I$, proceeding to the right. Their distances are at least $D/2$ and they lie within the first $2D$ sites. With $p_*=\pi_m(E)$, the translation estimate and Lemma~\ref{le:frequency} give
+\[
+ \pi_n(E\text{ on }I)
+ \le C m T D^{-\gamma/3} + C m\sqrt{p_*}+C\log(2D)/T
+ \le C m\big(\sqrt{p_*}+ D^{-\theta/2}\big).
+\]
+If $mT>D/2$ the last bound holds trivially with a larger constant. On the other hand \eqref{eq:prod} gives $D(m+1)p_*$. For $p_*>0$ use this last estimate for $D\le p_*^{-1/2}$ and the preceding one otherwise. This proves the claim with $\alpha=\theta/4$, including $p_*=0$ directly from \eqref{eq:prod}.
+
+Apply this comparison to Theorem~\ref{th:full}, absorbing $m$ into a slight increase of the exponent to $\beta'<1/2$. Integrating the tails bounds the second moment about $\rho m$ and hence the variance. This proves the two requested bounds in WP2, including every bulk interval.
+\end{proof}
+
+
+\begin{thebibliography}{9}
+\bibitem{wired} This project, \texttt{results/wired.tex}, especially Sections 3--9.
+\bibitem{therm} This project, \texttt{results/thermodynamic.tex}, Section 2.
+\bibitem{spread} This project, \texttt{results/spread.tex}, Theorem 1.1.
+\bibitem{CFT} C. Campailla, N. Forien and L. Taggi, \emph{The critical density of the Stochastic Sandpile Model}, \href{https://arxiv.org/abs/2410.18905}{arXiv:2410.18905}.
+\bibitem{boundary} This project, \texttt{results/boundary.tex}.
+\bibitem{blocks} This project, \texttt{results/blocks.tex}.
+\bibitem{reverse} This project, \texttt{results/reverse.tex}.
+\end{thebibliography}
+\end{document}

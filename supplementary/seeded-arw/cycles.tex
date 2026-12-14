@@ -1,0 +1,124 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[bookmarksnumbered,hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\numberwithin{equation}{section}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\st}{\preceq_{\rm st}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\norm}[1]{\left\Vert #1\right\Vert}
+\newcommand{\abs}[1]{\left| #1\right|}
+
+\newcommand{\rc}{\rho_*}
+\newcommand{\Ezero}{E_0}
+\title{Fixed thresholds for the seed block of activated random walk}
+\author{Research note for WP3, Problem \texttt{p:ucd}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the finite tests for the seed problem we bound the probability that at least $k$ edges remain in the seed block by $O_k((2d)^{-\lceil k/2\rceil})$. This order holds also as a lower bound. The result allows every fixed $k$ with a dimension threshold depending on $k$. We use the density comparison on polynomial scales to truncate the jump count and then select a connected family of short paths in a binary tree. In a bootstrap assuming a high block moment, the result makes every smaller moment on blocks above a fixed threshold as small in inverse dimension as needed.
+\end{abstract}
+
+\section{Statement}
+Fix a sleep rate $\lambda>0$. Use the torus tests of \texttt{lace.tex}, with $N\ge5$ odd, $D=2d$, $s=\lambda/(1+\lambda)$, $u=1-s$ and
+\[
+ r_+=s+su/D+[su(2+u-2su)+s^2u^2/4]/D^2.
+\]
+Place iid Bernoulli$(r)$ sleepers at the sites of $(\Z/N\Z)^d$ and one extra active at zero. Each jump has uniform nearest-neighbor direction and independently goes to the sink instead with probability $1/N$. Let $R$ be the number of distinct sites visited including zero, $J$ the number of jumps including losses, and $\chi=\E R$. In the undirected multigraph of all retained jumps (with parallel edges), delete all bridges. Write $B_0$ for the seed component and $\Ezero$ for the number of its edges, counting multiplicities. In particular $|B_0|\le1+\Ezero$.
+
+\begin{theorem}\label{th}
+For each fixed positive integer $k$, in all sufficiently large dimensions depending only on $\lambda,k$, if
+\begin{equation}\label{window}
+ s/2\le r\le r_+,\qquad \chi\le N^{1/10},
+\end{equation}
+then
+\[
+ c_{\lambda,k}D^{-\lceil k/2\rceil}\le \P(\Ezero\ge k)\le C_{\lambda,k}D^{-\lceil k/2\rceil}.
+\]
+\end{theorem}
+
+The upper estimate puts no upper bound on $N$ and uses no moment hypothesis on $B_0$. The proof uses the survival estimate of Corollary 1.2 of \texttt{orders.tex} and the subcritical moment estimate of Theorem 1.1 of \texttt{tilt.tex}.
+
+\begin{corollary}\label{boot}
+If additionally $\E|B_0|^a\le A$ for some $a>1$, then for $0\le b<a$,
+\[
+ \E[|B_0|^b\ind_{\{\Ezero\ge k\}}]\le
+ C_{\lambda,k} A^{b/a}D^{-(1-b/a)\lceil k/2\rceil}.
+\]
+In particular $\E[|B_0|^b\ind_{\{|B_0|>1\}}]=O_{\lambda,a,b,A}(D^{-1})$.
+\end{corollary}
+
+Indeed apply H\"older to the first assertion. For the second choose $k$ with $(1-b/a)\lceil k/2\rceil\ge1$ and for smaller positive edge counts use $|B_0|\le k$ and the theorem with threshold one.
+
+
+\section{A polynomial cutoff in the killed tests}
+Write $\rc$ for the threshold on $\Z^d$ from one active particle with sleepers off the origin, as in the proposal.
+
+\begin{lemma}\label{cap}
+For each fixed integer $p\ge1$ there is an integer $a$ such that
+\[
+ \P(J>D^a)\le C_{\lambda,p}D^{-p}
+\]
+throughout \eqref{window}, for all sufficiently large $D$ depending only on $\lambda,p$.
+\end{lemma}
+\begin{proof}
+Here are details of a confinement estimate. Process arrivals in a fixed queue order, leaving a new Bernoulli$(s)$ bit at each delivery and putting $1+c-b$ pending jumps into the queue for old bit $c$ and new bit $b$. Regard pending jumps as particles at their sources, drawing direction and loss on processing each jump. This has the law in Section 2 of \texttt{threshold.tex}. The sink can be omitted on the lattice. Stop on termination, on reaching $m$ different sites or after $n$ jumps, whichever comes first. Take $2\le m<N/4$ on the torus. Use the ordinary lifted coordinates around zero and the potential $f(v)=|v|_2^2-m^2$, with $f=0$ at the sink. Until stopping every visited site and every proposed neighbor lies at distance at most $m$ in these coordinates.
+
+The conditional mean potential change of a jump, including a possible loss, is at least $1-1/N$ on the torus and one on the lattice. Indeed the unkilled step has mean increase one and $f$ is nonpositive at the source. The total potential increase up to any such stopping time is at most $(m+1)m^2$ by conservation, since only the particles initially at visited sites and the extra input are involved. In particular for $n\ge 8m^3$ the probability of taking $n$ jumps before reaching $m$ sites is at most
+\begin{equation}\label{trap}
+ C m^4/n .
+\end{equation}
+To see this, the stopped martingale of centered increments has second moment at most $C n m^4$, and must be at most $-n/2$ on this event. Without losses its second moment is at most $C n m^2$ instead, by $|f(v+e)-f(v)|\le2m+1$ for a unit step. Thus on the lattice the bound in \eqref{trap} improves to $C m^2/n$. This argument also applies without a sleeper at zero.
+
+Choose $q=4p+4$. For $N\ge D^{40q}$ we claim that
+\begin{equation}\label{r}
+ r\le \rc+D^{-q}.
+\end{equation}
+Otherwise survival on the lattice without a sleeper at zero has probability at least $c_\lambda D^{-q}$ by \texttt{orders.tex} and monotonicity. Take $m=\lfloor N^{3/20}\rfloor$ and $n=\lfloor N^{3/4}\rfloor$. The lattice procedure reaches $m$ sites within $n$ jumps with probability at least $c_\lambda D^{-q}-C m^2/n$. Coupling up to that time with no killing, an event of probability at least $1-n/N$ for the first $n$ loss coins, and then allowing the extra sleeper by monotonicity, gives $\chi\ge c'_\lambda mD^{-q}>N^{1/10}$. The range fits within the injective coordinate neighborhood during this coupling. This proves \eqref{r}.
+
+Still for these large $N$, set $m=D^{2q}$. Up to reaching $m$ sites the test is bounded in range by the lattice process with the iid bit also at zero, at density $\rc+D^{-q}$. Indeed removing killing increases the outputs under the common gap stacks, and the test stopped on $m$ sites has a legal witness using only lifted coordinates near the origin. At density $\rc-D^{-q}$, the probability of reaching $m$ sites is $O_\lambda(D^{-q})$ by \texttt{tilt.tex}, applying the moment bound to $\exp(cD^{-2q}R)-1$. The two densities stay in a compact subinterval of $(0,1)$ since $\rc\to s$. Expose initial bits just when needed, padding to $m$ draws with independent unused bits if necessary. The likelihood ratio of the higher law to the lower on these draws has second moment at most
+\[
+ (1+C_\lambda D^{-2q})^m\le C'_\lambda.
+\]
+Cauchy--Schwarz now gives $\P(R\ge m)\le C_\lambda D^{-q/2}$ in the test. Applying \eqref{trap} with $n=D^{10q}$ suffices.
+
+For $N<D^{40q}$ conservation and independent killing give $\E J/N\le 1+\chi$, since the total number of losses is bounded by one plus the range. The expectation identity also follows by summing over the predictable trials of the independent loss coins. Thus $a=46q$ suffices in both cases.
+\end{proof}
+
+
+\section{Edges covered by equalities}
+Run the same queue in breadth-first order with fixed sibling order. The root represents the initial delivery. Each retained jump gives a child of the delivery that emitted it, labeled by its destination. Erase losses. This is a subtree of a binary tree with independent potential directions on all edges, including those not used. It has at most $1+J$ vertices.
+
+Fix $p,a$ as in Lemma~\ref{cap}. We claim that except on probability $O_{\lambda,p}(D^{-p})$ there are no two vertices with the same label at tree distance greater than $2H$, for a fixed even integer $H$ depending on $p,a$. For use in the proof, the supremum of the $H$-step transition probability on these tori is at most $C_H D^{-H/2}$. By symmetry and Cauchy--Schwarz it is attained at zero. A walk returning to zero must use every coordinate axis it takes at least twice, even modulo $N$. Counting the choices of axes, assignments and signs gives the bound.
+
+Consider a later vertex at depth $j$ and an earlier one at depth at most $j$, with $j\ge H$. Stop the construction just after all deliveries at depth $j-H$ have been processed, with children's directions still unread. There are at most $1+D^a$ choices for each earlier vertex through this level and for each ancestor on this level on the cutoff event. If the earlier vertex is deeper, it must descend from a different ancestor on this level than the later vertex for the distance to exceed $2H$. In either case a union bound over binary descendants of depth at most $H$ costs only $C_H$ per choice. The last $H$ potential steps to the later vertex are independent of the exposed labels and of the other ancestor's potential steps. Ignoring the requirements for the descendants to exist therefore costs at most $C_H D^{-H/2}$ in the coincidence bound. There are at most $1+D^a$ values of $j$ on the cutoff event. We can restrict the count at the exposed level to histories of size at most $1+D^a$ without conditioning on the future cutoff. Taking $H/2>3a+p+1$ proves the claim. If $j<H$ the tree distance is already less than $2H$.
+
+The jump graph is the quotient of this tree identifying equal labels, with every retained edge counted separately. A tree edge is a nonbridge of the quotient exactly when it belongs to a tree path between vertices of the same label. Indeed deleting it separates two subtrees whose images remain connected to each other precisely when they share a label. Moreover the edges mapping into the seed block are the edges of the connected component at the root in the union of these paths. To see this, equal-label vertices are joined in that union, so identifying the labels cannot join different components.
+
+Suppose this component has at least $k$ edges and all the equal-label paths have length at most $2H$. Starting with the root, adjoin such paths touching the current subtree and adding at least one new edge, until the first time the size reaches $k$. The resulting connected subtree has $e$ edges for $k\le e<k+2H$. Each axis in this subtree is used at least twice, since every one of its edges belongs to one of the selected paths. There are only boundedly many rooted binary subtree shapes of such sizes, including the choices of child slots. Dropping all conditions on which of the potential nodes exist, the probability of the required repetitions in any one shape is at most
+\[
+ C_{k,H} D^{\lfloor e/2\rfloor-e}
+ \le C_{k,H} D^{-\lceil k/2\rceil}.
+\]
+Taking $p=\lceil k/2\rceil$ proves the upper bound.
+
+For the lower bound put $l=\lceil k/2\rceil$. Make the first $2l$ jumps in successive pairs from zero to distinct neighbors and immediately back, leaving a vacancy at the source of each step. Require initial vacancies at zero and these neighbors and a sleep when the last jump is delivered. All required bit outcomes have probabilities bounded below in terms of $\lambda$, and the jumps survive with probability at least $4/5$ each. For fixed $l$ and large $D$, each new neighbor choice succeeds with probability at least $1/2$ and the immediate reverse direction has probability $1/D$. This gives $2l$ nonbridges at cost at least $c_{\lambda,k}D^{-l}$.
+
+\paragraph{Extent of the bound.}
+For a fixed $m$ the result controls $\E[(|B_0|\wedge D^m)^b]$ for every fixed $b>0$ by choosing $k$ large enough and using the theorem again at threshold one. Removing the truncation at a fixed dimension requires a tail estimate beyond all these polynomial scales.
+\end{document}

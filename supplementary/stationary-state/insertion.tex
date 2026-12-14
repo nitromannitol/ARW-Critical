@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\G}{\mathcal G}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Emax}{\mathcal E}
+\newcommand{\Lout}{\mathsf L}
+\newcommand{\Rout}{\mathsf R}
+\newcommand{\rev}{\mathrm{rev}}
+\newcommand{\diam}{\mathrm{diam}}
+\newcommand{\bx}{\mathbf b}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Om}{\Omega}
+\newcommand{\norm}[1]{\left\Vert #1\right\Vert}
+\newcommand{\abs}[1]{\left| #1\right|}
+\newcommand{\inftybox}[1]{\left| #1\right|_\infty}
+\newcommand{\Qm}{Q}
+\newcommand{\Dmax}{\mathcal D}
+\newcommand{\err}{\mathcal E}
+\newcommand{\ov}{\overline}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Cset}{\mathcal C}
+\newcommand{\HH}{\mathcal H}
+
+
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\st}{\preceq_{\rm st}}
+\title{Inserting one vertex into the trace of a wired network}
+\author{Note on a possible count recursion}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+Use a finite killed network as in Section 2 of \texttt{lower.tex}, allowing self-loops. These can be erased by ignoring jumps to the same site, renormalizing the jump law and replacing $\lambda_j$ by $\lambda_j/(1-P_{jj})$. Indeed a loop is an ineffective instruction even at a lone active site, and the starting states and observations here are stable configurations only. We can therefore use the finite stationary law and saturation results from that section. Write $\pi$ for the law on $V$.
+
+Choose $i\in V$, $U=V\setminus\{i\}$, and trace the walk onto $U$, using its first visit back to $U$ after at least one step or absorption, whichever comes first. The resulting matrix is
+\[
+ \widetilde P_{jk}= P_{jk} +P_{ji}P_{ik}/(1-P_{ii}),\qquad j,k\in U.
+\]
+It is transient since the original walk is killed almost surely. Keep the original rates on $U$ before any erasure of the resulting self-loops. Denote the trace stationary law by $\nu$ and the two unnormalized slices of $\pi$ on $U$ by $\pi_i^0,\pi_i^1$. Write $s=\lambda_i/(\lambda_i+1-P_{ii})$. The probability law $b$ on $U\cup\{\partial\}$ is $P_{ij}/(1-P_{ii})$ for $j\ne i$, including the sink.
+
+\begin{lemma}\label{le:id}
+In the trace network use the transition $A$ of adding one active according to $b$, doing nothing if the sink is drawn. Then
+\[
+ \nu=\pi_i^0+A\pi_i^1,\qquad s\nu\le\pi_i^1
+\]
+where the inequality is entrywise.
+\end{lemma}
+\begin{proof}
+Start one active at each site and hold the last particle at $i$ while there is work on $U$. Every arrival to $i$ in this stage can immediately be routed until leaving $i$ since the held particle is active. This is exactly the trace stabilization on $U$ with one active per site. Its outcome, when $i$ can first be tested alone and $U$ is stable, has law $\nu$. The sleep probability then is $s$ after disregarding loops. If the test fails, send the particle according to $b$ and route all returns to $i$ through it until only one is left there, if any, when $U$ is stable. Equivalently hold the first return and route all later returns immediately. For the trace step use independent samples from $b$ whenever a routing decision at $i$ is needed. Define $C$ as the transition with no returns, and $D$ the transition when there is a return, with the first returning particle still held at the end. These are unnormalized kernels on $U$, keeping the marks of encounters at $i$ before any loop erasure on $U$. Thus with column laws
+\[
+ A=C+AD .
+\]
+Indeed run a transparent site at $i$, with sleep rate zero there, starting with a single active there and the chosen stable state on $U$. Routing all encounters immediately gives $A$. Holding one active on the first return until the rest is stable and routing it then is another legal order on that network. The stabilization has the same law, and by freshness of the remaining instructions its last part is $A$ applied to the state after $D$. Abelianness and finite termination apply to a transparent vertex as well. The local instructions at that vertex simply send out every arrival. Alternatively both orders are obtained as limits of the respective legal orders at positive sleep rate tending to zero, with termination uniform by the sink-directed bounded batch argument. If there is no return, the choice at $i$ has finished. With a return the original procedure restarts with the held particle and another lone test.
+
+Writing $u=1-s$, we get
+\[
+ p:=\pi_i^1=s(I-uD)^{-1}\nu,\qquad
+ \pi_i^0=uC(I-uD)^{-1}\nu .
+\]
+Indeed $D$ has column sums at most one and the Neumann series sums over the possible numbers of failed tests with returns. The first term gives the lower bound. For the equality, $uC+sA=A(I-uD)$ and $A\nu=\nu$.
+\end{proof}
+
+\begin{theorem}\label{th:count}
+Write $N$ for the count under $\pi$ and $M$ for the count under $\nu$. There is a coupling in which $N=M+I$, with $I\in\{0,1\}$. Given $M=k$ the success probability $d_k$ of $I$ is a function of $s$, with $d_k\in[s,1]$. It has the form
+\begin{equation}\label{eq:d}
+ d_k=1-\E[(1-s)^{R_k}]
+\end{equation}
+for a positive integer variable $R_k$ whose distribution depends on the trace and the markings at $i$ and is independent of $s$.
+\end{theorem}
+\begin{proof}
+Sample from $\nu$ and write $M_0$ for that count. Perform one full $A$ operation by the successive alternatives $C,D$, always continuing a $D$ by a fresh such operation, until $C$. Use independent instructions conditional on each current state, with $C,D$ together giving total probability one. This is a legal stabilization of the transparent-site network described above. It terminates almost surely, so only finitely many stages are used.
+
+Enumerate the stages $1,2,\ldots,\tau$ of this procedure. Take the level before stage one to be $M_0+1$, counting the pending particle. The level can only decrease, by the number of actual sink exits. At the end it is $M'$ distributed as $M$, by $A\nu=\nu$. Write $b_k=\P(M=k)$. A downward crossing of $k$ means the level goes from $>k$ to $\le k$ within some stage. It occurs at most once and has probability
+\[
+ \P(M_0+1>k)-\P(M'>k)=b_k.
+\]
+For $b_k>0$ define $R_k$ to have the conditional law of the stage of that crossing.
+
+Now insert independent coins of success probability $s$ at the start of each stage, stopping immediately at the first success with the pending particle asleep. By the construction of Lemma~\ref{le:id} the level at stopping, or after all stages on no success, has law $N$. Thus
+\[
+ \P(N>k)-\P(M>k)=b_k d_k
+\]
+with \eqref{eq:d}, since on a crossing the excess event requires a success at or before that stage. This proves the coupling by sampling $M$ then $I$ with the given probabilities, assigning any $d_k$ in $[s,1]$ off the support.
+\end{proof}
+
+For an alternative expression write $m(\xi)$ for the number of particles in a trace state $\xi$. Let $\xi'$ be the output of $A$ on $\xi$. Then
+\begin{equation}\label{eq:dalt}
+ b_k d_k=\sum_\xi p(\xi)\ind_{\{m(\xi)\ge k\}}
+                  \P_\xi(m(\xi')\le k).
+\end{equation}
+This follows from the first identity of Lemma~\ref{le:id}, by comparing counts before and after routing a remaining sleeper. The right hand side with $\nu$ in place of $p$ equals $b_k$.
+
+In particular, with $\delta=\E d_M$,
+\begin{equation}\label{eq:var}
+ \Var N-\Var M=\delta(1-\delta)+2\Cov(M,d_M).
+\end{equation}
+The function $\E N$ is increasing and concave in $s$ by \eqref{eq:d}. If the covariance in \eqref{eq:var} were nonpositive on all networks, tracing one site at a time would give $\Var N\le|V|/4$. The stronger property that $d_k$ is nonincreasing in $k$ on the support would imply the covariance sign. Neither property is proved here. An entrywise comparison $\pi_i^1\le\nu$ is false even for two sites (probability $9/10$ across in each direction and rates one) and would not by itself suffice for monotonicity of the ratios.
+
+\end{document}

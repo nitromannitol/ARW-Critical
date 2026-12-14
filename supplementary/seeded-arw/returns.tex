@@ -1,0 +1,203 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\e}{\varepsilon}
+\title{A survival bound using immediate returns in seeded activated random walk}
+\author{Research note for WP3, Problem \texttt{p:ucd}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a lower bound on survival from one active particle among iid Bernoulli sleepers, keeping one return from a child and merging simultaneous arrivals. Combined with the retention argument in the companion note, this yields first-order asymptotics for the threshold. The survival bound reaches excess densities of order $d^{-2}$ above the first-order prediction. It leaves open the limiting exponents at fixed dimension.
+\end{abstract}
+
+\section{Result}
+The walk on $\Z^d$ jumps to uniform nearest neighbors at rate one with sleep rate $\lambda>0$. Only a lone particle can sleep, and an arrival wakes a sleeper. Initially there is one active particle at the origin, with no sleeper there, and each other site independently holds a sleeper with probability $\rho$. Put $s=\lambda/(1+\lambda)$, $u=1-s$, $D=2d$. Let $\theta$ be the probability of visiting sites at unbounded distances and $\rho_*$ its positivity threshold.
+\begin{theorem}\label{th:main}
+For each $\lambda>0$ there are $C_\lambda,c_\lambda>0$ such that, in all sufficiently large dimensions,
+\[
+ \theta(\rho)\ge c_\lambda \e
+ \quad\text{if}\quad
+ \e=\rho-s-\frac{su}{D}\ge \frac{C_\lambda}{D^2},\quad \rho\le1 .
+\]
+In particular $\rho_*\le s+su/D+C_\lambda/D^2$. Using Theorem 1 of \texttt{threshold.tex} gives
+\[
+ \lim_{d\to\infty} 2d\,(\rho_*-s)=su.
+\]
+\end{theorem}
+
+We prove the lower bound for $\e\le C_{\rm hi}/D$ for any fixed $C_{\rm hi}$. Take $C_{\rm hi}$ large enough that the first-visit result in Section 4 of \texttt{threshold.tex} applies beyond that interval. Constants below can depend on $\lambda,C_{\rm hi}$.
+
+A local trial begins with one or two arrivals at a fresh site. The number of initial departures for $r$ such arrivals is $r+a-b$, where $a$ is the Bernoulli$(\rho)$ occupancy and $b$ a fresh independent Bernoulli$(s)$ bit. A subsequent single arrival produces $1+b-b'$ departures with a fresh bit $b'$ of the same sleep law. This follows by reading the successive sleep gaps between jumps, as in Section 2 of \texttt{threshold.tex}. The gap used for the first trial has index $r+a-1$, and the next trial uses index $r+a$. Directions are iid and independent of the gaps. We can delay arrivals or throw them away for a lower comparison. In particular all sites reached in any finite procedure of this kind are also reached in the full process by the comparison there.
+
+\section{An ideal branching process}
+The ideal process lives on an abstract tree embedded into the lattice and assigns fresh independent randomness at each vertex even if its location has occurred. We will couple a pruned version to the actual process. A root has a location, one incoming particle and a designated direction back to a parent. At other vertices the back direction points toward the parent. The other $D-1$ directions are called forward.
+
+The type $t=(r,a,b,h)$ of a vertex records the number $r\in\{1,2\}$ of arrivals, the two bits above, and the number $h$ of its $k=r+a-b$ initial departures that go back. Write $\pi_r$ for this distribution, including $h\sim{\rm Bin}(k,1/D)$ given $a,b$. The root has type law $\pi_1$ and its back departures are discarded. The children of a vertex are sampled by the following rule.
+\begin{enumerate}
+\item Give the $k-h$ forward departures independent uniform forward directions. Each distinct direction produces one direct child, with $r'$ equal to its multiplicity capped at two. Sample each direct child's type from $\pi_{r'}$, independently given the multiplicities.
+\item If any direct child has a back departure, deliver just one such return at the parent. Generate the $1+b-b'$ additional departures there with independent uniform directions among all $D$. Discard back departures and jumps to direct children. For each remaining distinct direction generate one extra child with a single arrival and type law $\pi_1$. Ignore all back departures from these extra children toward this parent.
+\end{enumerate}
+Both kinds of children are in the next generation. Their back counts are already part of their types. All reproduction variables below different children are independent given their types. The fact that a direct child's type helps determine how many extra siblings it has is part of the joint offspring law.
+
+There are at most five children per parent. Order the direct children by first occurrence, and likewise the extra children. Conditional on the ordered abstract family, including types and the direct or extra designation, the directions to the children form a uniform ordered sample without replacement from the forward directions. This remains true given the whole abstract tree. Indeed all choices at a vertex are symmetric under permutations of the forward directions. Type laws are direction-independent and the rules below a vertex use its incoming edge only to specify which direction is back. Thus conditional on the abstract tree, directions can be sampled recursively using independent samples at distinct vertices given their back directions.
+
+Let $n_j(t)$ be the expected number of children with multiplicity $j$ at type $t$, and set
+\[
+ M_{rj}=\E_{\pi_r} n_j(t).
+\]
+The expected offspring measure at type $t$ is $n_1(t)\pi_1+n_2(t)\pi_2$. Indeed direct children are retained independently of their own back counts, while each extra child's own type is sampled after its inclusion is decided. This observation permits the use of $M$ for means without assuming independence of whole sibling lists.
+
+
+\begin{lemma}\label{le:mean}
+The Perron root $\gamma$ of $M$ is $1+\e+O(D^{-2})$. If $N_j$ is the size of generation $j$ from one $\pi_1$ root, then
+\[
+ c\gamma^j\le \E N_j\le C\gamma^j .
+\]
+The upper bound holds from any specified type. From a $\pi_1$ root the expected number of direct children in generation $j\ge1$ is also at least $c\gamma^j$.
+\end{lemma}
+\begin{proof}
+Write $\delta=\rho-s$. Counting arrivals instead of vertices, the mean direct contribution at type law $\pi_r$ is $(r+\delta)(1-1/D)+O(D^{-2})$. The only discarded forward multiplicity costs the probability of a triple coincidence. For $j=1,2$ a child of multiplicity $j$ has a back departure with probability
+\[
+ \E_{\pi_j}[1-(1-1/D)^{j+a-b}]=(j+\delta)/D+O(D^{-2}).
+\]
+These expansions are uniform since $|\delta|=O(1/D)$ and the family size is bounded. Given the parent's initial $k,b$ and averaged over its directions and the child trials, the probability of receiving a return is $k/D+O(D^{-2})$. Indeed, except for probability $O(1/D)$ there are $k$ distinct forward children each of multiplicity one. In every case the conditional chance of a return is $O(1/D)$. The mean number of extra children given a return and the initial family is $u+b+O(1/D)$ by the direction exclusions. Since
+\[
+ \E_{\pi_r}[k(u+b)]=r+\delta-su ,
+\]
+the two contributions give
+\[
+ M\binom{1}{2}=\binom{1}{2}+\e\binom{1}{1}+O(D^{-2}).
+\]
+Moreover $M_{r2}=O(1/D)$ and $M_{r1}=r+O(1/D)$. The simple eigenvalue near one has a positive right eigenvector tending, on normalization, to $(1,2)^{\mathsf T}$ and a left eigenvector $(1,O(1/D))$ with nonnegative entries, directly by the two-by-two eigenvalue equations. Multiplying the displayed equality by the latter proves the claim about $\gamma$. The mean bounds follow by comparing the all-ones vector to the right eigenvector and iterating $M$. For a fixed type, take one reproduction step first. For direct children use that their expected number under either $\pi_r$ is bounded below away from zero, and apply the mean measure formula through generation $j-1$.
+\end{proof}
+
+\begin{lemma}\label{le:second}
+When $\gamma\ge1$,
+\[
+ \E N_j^2\le C(j+1)\gamma^{2j},\qquad
+ \P(N_j>0)\le C\left(\gamma-1+\frac1{j+1}\right).
+\]
+\end{lemma}
+\begin{proof}
+For the first inequality group distinct ordered pairs by the generation $l<j$ of their last common ancestor. Given its offspring list, there are at most 25 ordered pairs of distinct children and the expected product of their descendant counts is at most $C\gamma^{2(j-l-1)}$ by conditional independence and Lemma~\ref{le:mean}. Sum over ancestors using $\E N_l\le C\gamma^l$ and add the diagonal.
+
+Let $q_j(r)$ denote the survival probability to generation $j$ from type law $\pi_r$. There is a constant $c>0$ such that
+\[
+ q_{j+1}(1)\ge c q_j(1),\qquad
+ q_{j+1}\le M q_j-c q_j(1)^2\binom{1}{1}.
+\]
+Indeed for both $r$ there is a probability bounded below to produce two distinct direct children of multiplicity one, before reading their back counts. On this event those two direct subtrees have independent survival events of probability $q_j(1)$ each, since they use their own independent types and descendants. In the union bound on all surviving children one may therefore subtract the probability of this pair surviving, regardless of any extra children. The first inequality follows by just using one direct child. Also $q_j(2)\le C q_j(1)$ uniformly, by induction from $q_0=(1,1)^{\mathsf T}$ using the first inequality and $M_{22}=O(1/D)$. Multiplying by the left eigenvector gives $v_{j+1}\le\gamma v_j-c'v_j^2$ for a quantity $v_j$ comparable to $q_j(1)$. Taking reciprocals gives $1/v_{j+1}\ge \gamma^{-1}/v_j+c'/\gamma^2$. Summing the geometric series proves the bound.
+\end{proof}
+
+\section{Embedding estimates}
+We use $\ell^1$ distance on the full lattice. For the projection onto the first two coordinates, denoted by $\Pi$, use the maximum norm. We give the needed walk estimates to include their uniformity as $d$ varies.
+\begin{lemma}\label{le:embed}
+Condition on the abstract forest in a system of independent ideal trees with specified root locations and back directions.
+\begin{enumerate}
+\item The displacement on any specified descending path of length $j\ge 2a$, with $a$ a fixed positive integer, has maximum point probability at most $C_a D^{-a}$, uniformly in the starting position and back direction. For a positive length less than two the maximum is at most $1/(D-1)$.
+\item For two vertices in the same tree with genealogical distance $j\ge 2a$, the probability of any specified displacement is at most $C_a D^{-a}$. Coincidence at distances one, two and three is impossible.
+\item There are absolute constants $p>0$, $B>20$, $L_0$ as large as desired, such that for $L=\sqrt{n/d}\ge L_0$ and $n\le D^2$ the following holds. Start within projected distance $L$ of a center $w\in\mathbb R^2$. A specified root-to-generation-$n$ path has probability at least $p$ to remain within projected distance $(B-1)L$ of $w$ and end within distance $L$ of any one specified center $w'$ with $\|w'-w\|_\infty\le10L$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Each descending path has the law of a nonbacktracking walk from the designated incoming direction. Its last $2a$ steps have probabilities bounded above, given the past, by $[D/(D-1)]^{2a}$ times the simple random walk probabilities. The simple walk has maximum at the origin at this even time, by Cauchy--Schwarz. A return pairs the steps into opposite pairs, giving the asserted bound. For a path through a branching vertex the two descending arms have jointly uniform distinct first directions excluding one possible back direction. Traverse the first arm in reverse and then the second. Every possible nonbacktracking word of length $j$ in this traversal has probability at most $(D-1)^{-(j-1)}(D-2)^{-1}$, by the ordered sampling rule. This is at most $D/(D-2)$ times the probability from uniform first direction. Parity and absence of immediate reversals exclude the three short distances.
+
+For the projection, couple to independent uniform increments by replacing the increment whenever it is forbidden by the current back direction, then sampling uniformly among the others. The expected total projected discrepancy in path maximum is at most $C(1/D+n/D^2)$. Indeed after the first step the chance that the forbidden direction is projected nontrivially is at most $4/(D-1)$, and a replacement is needed with conditional probability $1/D$. The replacement itself is projected nontrivially with probability at most $4/(D-1)$. Dividing by $L$ gives $o(1)$ uniformly for $n\le D^2$, $L\ge1$. For the ordinary walk the projected endpoint divided by $L$ converges to a standard two-dimensional Gaussian along any sequence with $L\to\infty$, by the triangular array central limit theorem (increments bounded by $1/L$, total covariance the identity). Thus the probability of a square of radius $1/2$ about any point in $[-11,11]^2$ is bounded below uniformly for large enough $L_0$, by compactness. The expected squared projected maximum divided by $L^2$ is bounded by Doob's inequality. First enlarge $B$ and then use the coupling with margin to obtain the assertion for all sufficiently large $d$.
+\end{proof}
+
+
+\section{A finite trial in a partially explored lattice}
+Fix $H=100$, $S=10H$, and choose $L_0\ge 10S$ in Lemma~\ref{le:embed}. Let $Q$ be a fixed integer larger than $2\sum_{j=0}^{4S}6^j$. All these constants are absolute. In particular a ball of genealogical radius $4S$ in a tree above has fewer than $Q/2$ vertices. The next constants $K$ and $R_0$ will be large and fixed, followed by a large $C_\lambda$. Use
+\[
+ n=\lfloor K/\e\rfloor,\qquad L=\sqrt{n/d},\qquad m=\lceil R_0 n\rceil .
+\]
+Assume $C_\lambda/D^2\le \e\le C_{\rm hi}/D$. With the indicated choices we have, by Lemma~\ref{le:mean},
+\begin{equation}\label{eq:range}
+ L\ge L_0,\qquad n/D^2\le K/C_\lambda\le1,\qquad
+ 1+\e/2\le\gamma\le 1+2\e,\qquad e^{K/3}\le\gamma^n\le e^{2K}.
+\end{equation}
+
+The previous exploration has exposed a set $F$ of sites. All unused sites outside $F$ have independent original variables conditionally on the history. There may also be a set $T$ of reserved locations of pending arrivals for other trials, with their site variables unread. A new trial has projected center $w$ and $b$ starting locations, where $b=1$ or $b=m$. Each has one pending arrival with a specified back direction. Impose the following conditions.
+\begin{enumerate}
+\item The starts project within $L$ of $w$, are outside $F$, are pairwise farther than $S$ apart, and are farther than $S$ from $T$. Each has at most $Q$ sites of $F$ in its radius-$H$ ball.
+\item In the region of projected distance at most $BL+2S$ from $w$, there are at most $D^{12}$ sites of $F\cup T$.
+\end{enumerate}
+Restrict new exposure to the region within projected distance $BL$ of $w$ and outside the closed radius-$H$ balls about $T$. Limit the number of new exposures to $D^8$.
+
+The trial uses the following pruning procedure. Construct a comparison forest of $b$ independent ideal trees to generation $n$. The roots are placed at the starts. Work in generation order, registering a location once used. At a real vertex the initial departure directions can be sampled by reading the back count first, leaving the forward directions random until needed. This has the same joint law by the binomial rule. Delay delivery of forward jumps until processing the family.
+\begin{enumerate}
+\item Check the distinct direct destinations together. If one lies outside the allowed region, in $F$ or at an already registered location, discard the forward family of this vertex. Otherwise register all distinct direct destinations and process the indicated initial arrivals at each one, reading their types.
+\item If there is a return from a direct child, use one at the parent as in the ideal rule. Register extra children only where allowed, discarding any blocked ones. Their own initial departures use the same rule as those of direct children. Types already used to deliver a return to a parent remain valid even if the child's forward family is later discarded.
+\item At generation $n$ keep only direct destinations. Register them, retain a single pending arrival at each, and leave their site variables entirely unread. Do not use returns from that generation. Abort the trial on exceeding the exposure limit, stopping before the excess.
+\end{enumerate}
+Here the restrictions on exposure and reuse apply to placement of new vertices. The single permitted return is delivered to its own parent. All discarded arrivals may simply be removed. The registration of last-generation destinations prevents new placements there during this trial.
+
+For the coupling, use the independent lattice variables upon first permitted registration requiring them. Use private independent variables for purely ideal vertices, including all final-generation types and any continuations of discarded families. A blocked location requires no site variables. Thus even conditional on the incoming history the comparison forest has the stated ideal law. This can equivalently be done by sampling fresh variables online, assigning them to actual sites only when used. Which site to read next is decided before those variables are examined. An abort can be followed by completing the ideal forest privately. No decision in the exploration reads variables at a reserved destination. Newly exposed real vertices are placed in $F$ at the end of the trial.
+
+For any specified target square of projected radius $L$ centered at $w'$ with $\|w'-w\|_\infty\le10L$, let $Y$ be the number of ideal direct vertices at depth $n$ landing in the square with ancestral projection staying within $(B-1)L$ of $w$. Write $\Gamma=\gamma^n$. For $N$ the total population at depth $n$, Lemmas~\ref{le:mean}--\ref{le:embed} and independence across roots give the uniform estimates
+\begin{equation}\label{eq:ideal}
+ \E Y\ge c_0 b\Gamma,\qquad
+ {\rm Var}(Y)\le C b n\Gamma^2,\qquad
+ \E N^2\le C(bn+b^2)\Gamma^2 .
+\end{equation}
+The constant $c_0>0$ is independent of $K,R_0,C_\lambda$ in \eqref{eq:range}.
+
+\begin{lemma}\label{le:loss}
+One can select a collection of pending arrivals in the prescribed square with locations farther than $S$ from $T$, pairwise farther than $S$ apart, and each with at most $Q$ exposed sites in its radius-$H$ ball after the trial. Its cardinality is at least $(Y-W)/Q$ where $W$ is nonnegative with
+\begin{equation}\label{eq:loss}
+ \E W\le b\Gamma\left(C\,n/D^2+o(1)\right).
+\end{equation}
+The constant $C$ is independent of $K,R_0,C_\lambda$. The $o(1)$ is uniform over the indicated $\e$ and histories for fixed choices of those constants. The same bound applies when keeping several target squares simultaneously provided they are mutually separated by more than $S$.
+\end{lemma}
+\begin{proof}
+For the purpose of the estimate, count every ideal endpoint lost if the abstract forest through depth $n$ has more than $D^8$ vertices. Its expected total size is at most $C b(n+1)\Gamma$ by \eqref{eq:range}. By Markov and Cauchy--Schwarz, the expected loss divided by $b\Gamma$ is at most
+\[
+ C \sqrt{\frac{(b+n)(n+1)\Gamma}{D^8}}=o(1).
+\]
+With this size bound there is no abort.
+
+Condition on the entire abstract forest, with its types and ordered offspring lists, of size at most $D^8$, before its random embedding. Consider a specified direct endpoint. For each step of its ancestral path we check \emph{all} the children of the parent at this step. There are at most five such positions per step. If the ancestral path has the projection restriction in $Y$, these positions are in the projected trial region because each is one step from its parent. The following bounds are unconditional on the projection event, so they also bound losses on it.
+
+\emph{Self-intersections and intersections within the forest.}
+For each checked position consider coincidences with any other vertex of the same tree. There are only a bounded number within genealogical distance $H$, and coincidence at each has probability at most $C D^{-2}$ by Lemma~\ref{le:embed}. For all other vertices in that tree use the bound $C_H D^{-50}$ per vertex. A vertex in another tree cannot coincide if both depths are below $H$, by the start separation. Otherwise one path has at least $H$ steps and is independent of the other tree, giving the same $C_H D^{-50}$ bound. The total per endpoint is at most $Cn D^{-2}+ C_H n D^8 D^{-50}$. These tests include coincidences with subsequently discarded ideal vertices. They suffice for the pruning rules, since if the checks succeed at each step then every direct family needed on the path is accepted and each required extra child is placed.
+
+\emph{Intersections with the history.}
+For depths at most $H$, only the at most $Q$ exposed sites near the start can interfere. The total cost is $O_{H,Q}(D^{-1})$ by the positive-length walk estimates. At depth greater than $H$ the probability per checked position of hitting the relevant part of $F$ is at most $C_H D^{12}D^{-50}$. Reaching the protected radius-$H$ balls about $T$ requires at least $S-H$ steps. Their relevant union has size at most $C_H D^{12+H}$ by counting lattice walks. Use the last $4H$ steps to give a bound $C_H D^{-2H}$ per location. All these errors summed over the checks are $o(1)$, using $n\le D^2$. Only the history within the specified projected enlargement is needed.
+
+\emph{Preparation of the endpoints.}
+For this estimate $F$ denotes the old set before the trial. Discard an endpoint if within distance $S$ of $F\cup T$, or within $S$ of any vertex in a different tree, or within $S$ of any vertex of its tree at genealogical distance greater than $4S$. For the old sets, and for a different tree, use $n\ge4S$ for large $d$ and the bound $C_S D^{-2S}$ per position. Use the displacement bound at genealogical distance at least $4S$ in the remaining case. A radius-$S$ lattice ball has at most $C_S D^S$ sites, so the loss probability per endpoint is at most $C_S(D^{12}+D^8)D^{-S}=o(1)$. All new exposed sites within $H$ of a retained endpoint must consequently be vertices in its own genealogical ball of radius $4S$, giving the bound $Q$. A greedy selection of endpoints farther than $S$ apart loses a factor at most $Q$ by the same ball bound.
+
+These estimates bound losses in expectation even if the trial does not explicitly examine the discarded ideal forest. In practice take the real direct endpoints far enough from $T$ with the required local bound on exposed sites, and select a largest separated subset. The analysis provides a feasible subset among them. Summing the conditional losses over the ideal endpoints and using $\E N\le C b\Gamma$ proves \eqref{eq:loss}. Disjoint separated squares allow these selections independently of each other.
+\end{proof}
+
+
+\section{From trials to survival}
+Use the square lattice of projected centers $w_0+10L\Z^2$, with entry squares of radius $L$. Each site of this square lattice is tested at most once, starting with a reserved group of $m$ pending arrivals in its entry square. A successful trial supplies such a group to each of its four neighbors still needing one. A failed trial supplies none. Remove unneeded pending arrivals. While testing a site, all other reserved groups are protected by the radius-$H$ exclusion in the trial. The distance of their locations from the starts is greater than $S$ by the spacing of entry squares. No local exposure count about a reserved start increases while it waits. Each newly reserved group satisfies the local and mutual conditions of the next trial by Lemma~\ref{le:loss}. The enlarged projection region meets the exposure regions of a bounded number of centers, since the latter regions have radius $BL$ and $L\ge10S$. It also meets a bounded number of entry squares. Thus its previous history size is at most $D^{12}$ for large $d$ by the cap of $D^8$ per trial and $m=O(D^2)$. We allow one extra initial trial at $w_0$ to produce the first reserved group.
+
+We detail the choice of constants. Fix $\eta>0$ small enough that independent site percolation on the square lattice with open probability $1-\eta$ percolates with positive probability from the origin. To see this by the elementary Peierls argument, suppose the origin is open and its open cluster is finite. Then its exterior boundary contains a surrounding circuit of closed sites with diagonal steps allowed. This follows by tracing the outside perimeter of the union of unit squares around the cluster and taking the outside neighbors along it, erasing loops to retain a circuit with nonzero winding number. There are at most $C(j+1)^2 8^j$ candidate simple circuits of length $j$, so the union bound tends to zero with $\eta$, including the case of a closed origin.
+
+For $b=m$, Chebyshev's inequality in \eqref{eq:ideal} bounds the probability that $Y<c_0 m\Gamma/2$ by $C/R_0$ per neighbor. Choose $R_0$ large enough that the sum of these four probabilities is at most $\eta/2$. For $K$ sufficiently large, $c_0\Gamma/(4Q)>1$ throughout \eqref{eq:range}. By Markov's inequality and \eqref{eq:loss} the probability that $W>c_0 m\Gamma/4$ in any of the four squares is at most $\eta/2$ by choosing $C_\lambda$ sufficiently large after $K$, and then $d$ large. We can thus make the conditional success probability at least $1-\eta$ uniformly over all allowed histories.
+
+For $b=1$ start at the center $w_0$ and target its own entry square. Use Lemma~\ref{le:loss} to obtain a count $V$ of usable separated arrivals with $\E V\ge c_0\Gamma/(2Q)$. We may and do use only direct endpoints of the real trial, so $V\le N$. By Lemma~\ref{le:second} and \eqref{eq:range},
+\[
+ \E[V\,\ind_{\{V<m\}}]\le m\P(N>0)\le C(R_0+1)(K+1).
+\]
+Choose $K$ large after $R_0$ to satisfy the earlier requirements and make this last bound at most $c_0 e^{K/3}/(4Q)$. This choice is possible since the constants in the two moment lemmas and $c_0$ are independent of $K$. Choose $C_\lambda$ and $d$ after this choice. Cauchy--Schwarz and $\E V^2\le C(n+1)\Gamma^2$ now give
+\[
+ \P(V\ge m)\ge c/n .
+\]
+
+Finally the original particle makes its first jump with probability $u$. Given its landing site take $w_0$ to be the projection of that site, the back direction toward the origin and $F=\{0\}$. This gives the single start just used. Conditional on a first reserved group, explore the square lattice in queue order. The conditional lower bound for each new test couples the tested process from below by the independent open cluster of the initial center. For example one may attach independent uniforms to the centers, use the uniform of the center being tested to decide success with its conditional probability and sample the rest of the trial according to the conditional outcome. The event that this uniform is at most $1-\eta$ then implies success. Unread sites retain the product law since only previously supplied trial data enter this construction. Infinite exploration implies unbounded projected distance by the distinct centers, and each reached group corresponds to real arrivals in the lower procedure. Thus $\theta(\rho)\ge c u/n\ge c_\lambda\e$, completing the proof.
+
+\paragraph{Remaining issue.}
+The tree comparison charges all contacts at genealogical distance at least four as potential losses. The factor $n/D^2$ in \eqref{eq:loss} limits the length of one trial. The theorem therefore does not provide a lower bound proportional to $\rho-\rho_*$ throughout a right neighborhood of $\rho_*$ at fixed dimension.
+\end{document}

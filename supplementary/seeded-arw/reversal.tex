@@ -1,0 +1,190 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[bookmarksnumbered,hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\numberwithin{equation}{section}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\st}{\preceq_{\rm st}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\norm}[1]{\left\Vert #1\right\Vert}
+\newcommand{\abs}[1]{\left| #1\right|}
+
+\newcommand{\cG}{\mathcal G}
+\newcommand{\de}{\delta}
+\title{Two local inputs by reversal of an occupied walk}
+\author{Research manuscript for WP3}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An extra particle in a test with two active inputs at one site can be routed up to a first vacancy. By reversing this path one gets the exact joint law of its undirected jump multigraph and visited sites from a single input at a new root. We transfer estimates for the total range, local block sizes and the visit kernel. This also treats two inputs at neighboring sites, with the neighbor sampled uniformly. The bounds use no assumption of subadditivity in the sources.
+\end{abstract}
+
+\section{Reversal}
+
+Take a symmetric substochastic transition matrix $P$ on a finite set $V$, spectral radius less than one, with remaining row mass $\kappa_x$ sent to a sink. Use activated random walk with independent sleep instructions and iid Bernoulli$(r)$ sleepers, $0<r<1$, at \emph{all} sites. A test with input vector $\gamma$ starts with $\gamma_x$ extra active particles at each site $x$. Write $\cG$ for its record consisting of all visited sites including the inputs and the undirected multigraph of retained jumps. Keep multiplicities. In particular the record does not depend on which legal schedule is used. This follows as in \cite{routing} from monotonicity of the cumulative site functions. A particle can be held active while others move. With two active particles at a site, one can make a compulsory jump in a fresh direction leaving the other active.
+
+In a test with input $\alpha+\de_j$ hold the whole deterministic input $\alpha$ back. Start the distinguished particle at $X_0=j$. Follow it through the set of sites with an initial sleeper, leaving one active particle behind on every first visit to such a site. If the walk returns to a previously traversed site, one active is still held there and the walker can again take a compulsory step. Stop on first reaching a site initially vacant or on loss. Finish stabilization, including $\alpha$. Denote the resulting record by $\cG^{(j)}_\alpha$. Let $L$ be the number of visits, counting repetitions, in the occupied part of the initial walk, and let
+\[
+ d_n=\ind_{\{X_t\ne X_0\text{ for }1\le t\le n\}}\qquad(0\le n<L).
+\]
+Thus $L=0$ on initial vacancy at $j$, and $d_0=1$ if defined.
+
+\begin{theorem}\label{eq}
+For every nonnegative functional $f$ of the record and fixed $i\in V$,
+\begin{equation}\label{rev}
+ \E_{\alpha+2\de_i} f(\cG)=
+ \sum_{j\in V}\E_{\alpha+\de_j}\left[
+ f(\cG^{(j)}_\alpha)
+ \sum_{0\le n<L}\ind_{\{X_n=i\}}
+ \left(\kappa_j+\frac{1-r}{r}d_n\right)\right].
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Delay $\alpha$. In the test on the left follow one of the two particles from $i$ through the initially occupied sites until first vacancy or loss, holding the other extra at $i$. At first vacancy include the last arrival and keep that particle active. At loss omit the last jump from the graph. In either case we have one active at each distinct path site and one more active at $i$, and all other sleepers off the path are unchanged. This applies also if $i$ was initially vacant, with just the length-zero path. Remaining instructions are fresh.
+
+If stopping at a vacancy $j$, change just this bit to one, start at $j$ with one extra and follow the reverse path to $i$. All along it the initial bits are now occupied, and the same final active list is obtained. The reverse path has no visit to $j$ after its first vertex, and this restriction is sufficient for reversing the change. Its step probability is the same by symmetry. The ratio of the two initial bit probabilities is $(1-r)/r$. If the last step was instead a loss at $j$, start at that site on the unchanged bits and reverse all retained edges. There is no restriction on repeated sites and the extra probability factor is $\kappa_j$. Both procedures give the same undirected multiset of edges. After the reversed prefix we can use any legal order to finish, in particular continuing the distinguished walk as in the experiment on the right. The prefix and bit restrictions have used no data of this continuation. Summing over the lengths, paths and bits gives \eqref{rev} by nonnegative summation.
+\end{proof}
+
+Now take the torus of odd side $N\ge5$, uniform nearest-neighbor step with independent loss probability $\kappa=1/N$, and fixed sleep rate $\lambda>0$. Use $D=2d$, $s=\lambda/(1+\lambda)$, $u=1-s$. All unnamed constants below can depend on $\lambda$ and on fixed bounds keeping $r$ in a compact subset of $(0,1)$. Use $\cG^{(0)}_0$ for the single-input test rooted at zero, and $\E_1,\E_2$ for one and two inputs at zero. By translation, writing $\Theta_x$ for translation of the entire record by $-x$,
+\begin{equation}\label{mass}
+ \E_2 f(\cG)=
+ \E_1 \sum_{0\le n<L}
+ \left(\kappa+\frac{1-r}{r}d_n\right)
+ f(\Theta_{X_n}\cG^{(0)}_0).
+\end{equation}
+Indeed for any walk from zero and $n<L$ there is exactly one translate bringing $X_n$ to zero. In particular the weights in \eqref{mass} sum to one in expectation.
+
+
+\section{Length bounds}
+
+\begin{lemma}\label{length}
+In the single-input test on the torus,
+\begin{equation}\label{tail}
+ \P_1(L>n)\le C e^{-c n^{1/4}} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For large $n$ set $m=\lfloor n^{1/4}\rfloor$. If $N\le4m$, the first $n$ loss coins alone give a bound $e^{-n/N}$. Otherwise consider a simple walk up to $n$ steps, ignoring losses. On visiting $m$ distinct sites the probability of occupation at all of them is $r^m$. To visit fewer than $m$ sites, every block of $4m^2$ consecutive steps must have lifted Euclidean displacement less than $m$. Indeed the portion through first reaching this displacement lies within the injective neighborhood of the block's start, and requires at least $m$ distinct vertices. The expected squared displacement after $t$ steps is $t$ and its second moment is at most $3t^2$, by expanding in independent centered unit steps (pair the repeated indices). Hence the chance of squared displacement at least $t/4$ is bounded below by a positive constant. Using disjoint time blocks proves \eqref{tail}.
+\end{proof}
+
+Use now the moment hypothesis of \cite{intrinsic}. Write $W$ for the visited set, $R=|W|$, $T(x)=\P_1(x\in W)$, $\chi=\E_1 R$. Delete bridges of the jump multigraph, calling the resulting components blocks. Use $B$ for the size of the block of zero. Let
+\[
+ r_+=s+su/D+[su(2+u-2su)+s^2u^2/4]/D^2.
+\]
+For integer $p\ge7$ and $A<\infty$, assume in the one-input test
+\begin{equation}\label{hyp}
+ s/2\le r\le r_+,\qquad \chi\le N^{1/10},\qquad \E_1 B^p\le A .
+\end{equation}
+Take $D$ sufficiently large depending on $\lambda,p,A$. Constants may also depend on $p,A$. Depth is the number of bridges on the path of blocks from the seed in the single-input test. Write $W_n$ for the set through depth $n$ and $R_n=|W_n|$. By Theorem 1 of \cite{intrinsic},
+\begin{equation}\label{intrinsic}
+ \E_1 R_n\le C(n+1),\qquad
+ \E_1 R_n^2\le C(n+1)^3.
+\end{equation}
+
+\begin{lemma}\label{bias}
+Under \eqref{hyp},
+\begin{equation}\label{lengthchi}
+ \E_1[R\ind_{\{L>n\}}]\le C\chi e^{-c n^{1/4}} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The part inside depth $n$ is bounded by Cauchy--Schwarz with \eqref{tail} and \eqref{intrinsic}. For the rest, count the outgoing bridges from depth $n$ to depth $n+1$. At one such bridge with far endpoint $z$, cut off its subtree and give $z$ a vacant initial state and immediate sleep in the shortened recording, as in Proposition 2.1 of \cite{bridges}. The descendants contribute at most $\chi$ in expectation using an independent ordinary test, and forcing the leaf in the comparison costs a factor $a^{-1}$, $a=(1-r)s$.
+
+The event $L>n$ persists in this shortening. Indeed every vertex of the initial distinguished walk through step $n$ has depth at most $n$, and no direction of the walk through then crosses the cut. The occurrence depends on just these initial steps and the encountered bits. For the cut comparison one can record site stacks with the compulsory jumps of the initial walk taken first. The shortened experiment uses the same initial steps, and the exterior site stacks in the same per-site order. Replacing the whole part ahead of the bridge by the leaf cannot change these steps. Conversely the shortened recording with the specified leaf and the independently detached recording determine the original used per-site data if compatible. Thus no choices of a distinguished path in an already completed graph are charged.
+
+The number of such leaf slots in the shortened graph is at most $2R_n$ by particle conservation per block. The far contribution is bounded by
+\[
+ 2a^{-1}\chi\,\E_1[R_n\ind_{\{L>n\}}].
+\]
+Use Cauchy--Schwarz again. The polynomial factor in $n$ is absorbed by reducing $c$.
+\end{proof}
+
+
+\section{Consequences}
+
+\begin{theorem}\label{transfer}
+Assume \eqref{hyp}. Write $T_2(x)=\P_2(x\in W)$. Then
+\begin{align}
+ \E_2 R &\le C\chi,\qquad
+ \P_2(R\ge m)\le C m^{-1/2}, \label{rr}\\
+ \P_2(B\ge b)&\le C b^{-p}\log^8(2+b), \label{bb}\\
+ \norm{T_2-\de_0}_{12/11}&\le C D^{-1/48}. \label{sp}
+\end{align}
+Here $m,b\ge1$. In particular $\E_2 B^{p-\eps}\le C_\eps$ for every fixed $0<\eps<p$.
+
+The same conclusions hold for one input at zero and one at a uniformly random neighbor, including the edge between the two in the record defining $B$.
+\end{theorem}
+
+\begin{proof}
+Sum \eqref{lengthchi} in \eqref{mass} with $f=R$. This gives the first bound of \eqref{rr}. All the hypotheses persist when $r$ is decreased down to $s/2$, since the record is increasing in the initial occupations by using common jump and sleep-gap stacks. In particular Theorem 1.1 of \cite{lace} yields $\norm{T-\de_0}_{48/47}\le C D^{-1/48}$ throughout that interval. By the differential inequality in Section 3 of \cite{bridges}, $\chi'\ge c\chi^2$ there. If $r\le3s/4$ we already have $\chi\le1/(s-r)$ by the weak stabilization bound of that same section. Otherwise, for $m$ sufficiently large, let $r'=r-m^{-1/2}\ge s/2$. Integrating the differential inequality gives $\chi(r')\le C\sqrt m$.
+
+In the two-input test explore through $m$ discoveries or exhaustion. Under $r'$ the mean number of bits read is at most $C\sqrt m$ by the first part. The relative entropy compared to $r$ is at most $C/\sqrt m$, since each new bit contributes at most $C(r'-r)^2$ in conditional mean log likelihood and all other factors agree. This follows directly by summing the log likelihood over at most $m$ bits. For $E=\{R\ge m\}$, putting $p_v=\P_{2,v}(E)$ at density $v$, Jensen's inequality on the likelihood ratio times $\exp(-\ind_E)$ gives
+\[
+ (1-e^{-1})p_r\le -\log[1-(1-e^{-1})p_r]
+ \le \text{relative entropy}+p_{r'} .
+\]
+The last probability is $O(m^{-1/2})$ by Markov's inequality. This proves \eqref{rr}.
+
+In a single-input recording, the chance of any block of size at least $b$ at depth at most $n$ is bounded by
+\[
+ \P_1(B\ge b)(1+a^{-1}\E_1 R_n)\le C(n+1)b^{-p}.
+\]
+Indeed, apart from the root, cut the bridge into this block and count the possible forced leaves at depth at most $n$ in the shortened recording. The depth of $X_n$ on $L>n$ is at most $n$. Thus \eqref{mass} bounds $\P_2(B\ge b)$ by
+\[
+ C\sum_{n\ge0}\min\big\{(n+1)b^{-p},e^{-c n^{1/4}}\big\}.
+\]
+Split at $C'\log^4(2+b)$ for sufficiently large $C'$ to obtain \eqref{bb}.
+
+Finally write
+\[
+ A_n(x)=\P_1(n<L,\ X_n+x\in W).
+\]
+It is bounded by $\P_1(L>n)$, and also by $\sum_y\P_1(y\in W_n,\ y+x\in W)$. In the second estimate use the joint visit diagram of Proposition 2.1 of \cite{bridges}. The common ancestral block has depth at most $n$. Its entrance $z$ in the cut recording has this same depth. Thus with the pair kernel $K(v,w)$ in that proposition and $T_n(z)=\P_1(z\in W_n)$ we have
+\begin{align*}
+ A_n(x)&\le\sum_{z,v,w,y}T_n(z)K(v,w) T(y-z-v)T(y+x-z-w)\\
+ &=\E_1 R_n \sum_{v,w} K(v,w) (T*T)(x+v-w).
+\end{align*}
+This includes the root case by $T_n(0)=1$. The mass of $K$ is bounded. By Young's inequality and the single-input spatial estimate,
+$\norm{A_n}_{48/46}\le C(n+1)$.
+The function $A_n$ is invariant under signed permutations. Each nonzero orbit has size at least $D$ since the torus is odd. Off zero its supremum is at most the geometric mean of $C(n+1)D^{-46/48}$ and the bound in \eqref{tail}. Interpolate between $48/46$ and infinity, giving the latter weight $1/23$. We get
+\[
+ \norm{A_n\ind_{\{x\ne0\}}}_{12/11}\le
+ C (n+1)e^{-c' n^{1/4}}D^{-1/48}.
+\]
+Summing with \eqref{mass} proves \eqref{sp}.
+
+For the neighboring inputs note that in the two-input experiment one compulsory step can always be taken first. The resulting cases give the exact mixture
+\begin{equation}\label{mix}
+ \E_2 f=(1-\kappa)\E_{\rm adj}f+\kappa\E_1 f
+\end{equation}
+for any functional of the record, with the edge included for the neighboring inputs. After that first step one extra particle and the original site content remain at zero, active, and all remaining directions and sleep instructions are fresh. The estimates transfer by positivity and $1-\kappa\ge4/5$.
+\end{proof}
+
+For quantities invariant under signed permutations, such as $R,B$, the last comparison applies to any fixed choice of the neighbor. There is no unrestricted uniform-in-root bound on $\E_2 B^p$ in \eqref{bb}, and the high moment in the one-input test is still a hypothesis.
+
+\begin{thebibliography}{9}
+\bibitem{bridges} \texttt{bridges.tex}, bridge criterion for the seeded exponents.
+\bibitem{lace} \texttt{lace.tex}, spatial estimate from the root block moment.
+\bibitem{intrinsic} \texttt{intrinsic.tex}, moments through bounded bridge depth.
+\bibitem{routing} \texttt{routing.tex}, site functions and the recorded jump graph.
+\end{thebibliography}
+\end{document}
+

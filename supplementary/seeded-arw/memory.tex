@@ -1,0 +1,290 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\e}{\varepsilon}
+\newcommand{\rsecond}{r_2}
+\newcommand{\T}{\mathcal T}
+\newcommand{\J}{\mathcal J}
+\title{A branching comparison with memory\\for seeded activated random walk}
+\author{Research note for WP3, Problem \texttt{p:ucd}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Tracking four generations of an ordered visit tree yields a survival bound above the second-order threshold prediction. For the growth calculation we compare the tree with a strongly killed process first and then use rationality. Combined with the retention estimate for neighboring pairs, this localizes the threshold to an interval of order $d^{-3}$ and gives critical jump tail estimates through any fixed multiple of $d^6$. This leaves the limiting exponents at fixed dimension open.
+\end{abstract}
+
+\section{Result}
+Use simple nearest-neighbor activated random walk on $\Z^d$ with jump rate one and sleep rate $\lambda>0$ for a lone active particle. The initial law has one active particle at the origin with no sleeper there, and iid Bernoulli$(r)$ sleepers elsewhere. An arrival wakes a sleeper. Write $R$ for the number of sites ever active, $J$ for the total number of jumps, $\theta(r)=\P_r(R=\infty)$ and $\rho_*=\inf\{r:\theta(r)>0\}$. Put
+\[
+ D=2d,\quad s=\lambda/(1+\lambda),\quad u=1-s,\quad
+ \mu=s+su/D,\quad \rsecond=\mu+su(2+u-2su)/D^2.
+\]
+Constants can depend on $\lambda$.
+\begin{theorem}\label{th:bounds}
+For each fixed $\lambda>0$ and all sufficiently large $d$,
+\begin{align}
+ |\rho_*-\rsecond|&\le C D^{-3},\label{eq:threshold}\\
+ \theta(r)&\asymp_\lambda r-\rho_* \qquad (r-\rho_*\ge K_0 D^{-3}),\label{eq:survival}\\
+ \theta(\rho_*)&\le C D^{-3}.
+\end{align}
+For any fixed $A,B>0$, for sufficiently large $d$ and uniformly in $|r-\rho_*|\le BD^{-3}$ and $1\le n\le A D^6$,
+\[
+ \P_r(R\ge n)\asymp_{\lambda,A,B} n^{-1/2},\qquad
+ \P_r(J\ge n)\asymp_{\lambda,A,B} n^{-1/2}.
+\]
+\end{theorem}
+
+The main new assertion to prove is
+\begin{equation}\label{eq:goal}
+ \theta(r)\ge c_\lambda\e,\qquad
+ \e=r-\rsecond,\qquad C_\lambda D^{-3}\le \e\le C_{\rm hi}/D
+\end{equation}
+for any fixed $C_{\rm hi}$. Above this interval take $C_{\rm hi}$ sufficiently large to use the first-visit estimate of \texttt{threshold.tex}. We use the stack comparison in Section 2 of that note. At a site with stable bit $a$, processing one arrival emits $1+a-b$ jumps, leaving a fresh Bernoulli$(s)$ bit $b$. Jump directions are independent uniform neighbors. The emitted jumps may wait in a queue and we may discard deliveries for a lower bound. The cumulative number emitted on $l\ge1$ arrivals is $l+a-b_{l+a-1}$ in the gap representation, with the subscript giving the number of preceding jumps. These cumulative counts are nondecreasing in $l$.
+
+\section{A sliding history in the visit tree}
+Use a fixed integer $H_0=4$. Temporarily retain each jump independently with probability $p$, killing it otherwise. Count killed jumps as departures. The ideal ordered tree starts from one arrival, with an iid Bernoulli$(r)$ bit also available at its site. Process visits in order by generation and from left to right, with each visit producing the ordered list of its retained departures as pending children. Draw the direction for a pending child on processing it. At depth $k$, use only the earlier visits in the subtree rooted at the ancestor of depth $\max(0,k-H_0)$. Take $a$ from the last new bit $b$ of an earlier visit to this position in that history, or use an independent Bernoulli$(r)$ bit if there was none. Call the latter visit fresh. Take an independent new $b$ and process the visit as above. Use independent trees for different starts. This procedure keeps spatial coincidences within each permitted history. It can forget earlier occurrences at the same position.
+
+A state at a vertex records its processed subtree to relative depth $H_0-1$, including positions relative to the vertex, new bits, order and counts of pending children. Write $W(t)$ for the size of its pending frontier at depth $H_0$. Keep just the states with $W(t)>0$. To reproduce, process the entire frontier in order using this state, and give each child of the state root its shifted subtree state, dropping those with empty frontier. The future evolutions of different child states are independent given the list. Indeed, after processing that frontier their histories can only move further down their own subtrees. If a frontier is empty there are no later descendants needing it. This is a branching process on states. In particular, writing $N_j$ for the number of visits of depth $j$ in the original tree,
+\begin{equation}\label{eq:frontier}
+ N_{j+H_0}=\sum_{\text{states at depth }j}W(t).
+\end{equation}
+In this equality $N_{j+H_0}$ counts pending visits before their directions are read.
+
+Identify states up to signed coordinate permutations for the moment. For large $d$ there is a single finite list of such types. It suffices to use every possible ordered binary subtree with its edge labels and bits consistent with an assignment of old bits, even if a particular past cannot produce it. There are a bounded number of edges, and the used axes and relative signs determine all position coincidences. The law $\pi$ of the initial state (a subprobability after dropping empty frontiers) and the mean offspring matrix $M$ are polynomial in $r,p$ and $\tau=1/D$. In fact each new edge either uses a specified old direction with probability $\tau$, or a previously unused axis with probability $1-2l\tau$ when $l$ axes have been used. One enumerates the choices only in the bounded tree for a transition. The count laws and the new bits use just Bernoulli probabilities.
+
+Put $m=u+r$. At $\tau=0$ each new direction uses a new axis. In particular each newly processed frontier vertex starts a fresh tree for the next $H_0$ levels. For $W$ regarded as a column and $\pi$ as a row this gives
+\begin{equation}\label{eq:rank}
+ M^{H_0}=W\pi,\qquad MW=pm\,W,\qquad \pi W=(pm)^{H_0}\qquad(\tau=0).
+\end{equation}
+At $(r,p,\tau)=(s,1,0)$ the eigenvalue one is simple and all others vanish. Near this point the positive eigenvalue $\gamma$ near $pm$ is simple, with an analytic right eigenvector $V$ chosen to equal $W$ at $\tau=0$. These assertions follow, for instance, from the implicit function theorem on the characteristic polynomial and a normalization of one entry of the eigenvector. For physical parameters in this neighborhood, $c W\le V\le C W$ and $\gamma$ is the spectral radius by this positive vector. Thus at $p=1$,
+\begin{equation}\label{eq:mean}
+ c\gamma^j\le\E N_j\le C\gamma^j
+\end{equation}
+from a fresh root. For $j<H_0$ use continuity and the fresh tree at $\tau=0$. Upper bounds with a uniform constant also hold from a given state by \eqref{eq:frontier}. In particular, after processing generation $k$, the expected number of depth-$n$ descendants of \emph{any} given vertex of depth $k$, conditional on all data so far, is at most $C\gamma^{n-k}$ for $n\ge k$. For $k\ge H_0-1$ take the entire state rooted at depth $k-H_0+1$ that contains the vertex. For smaller $k$ complete the bounded initial state first.
+
+\section{Locating the growth transition}
+Let $\T$ denote expected total fresh visits and $\J$ expected total departures in the ideal tree from a fresh root. They are rational functions for subcritical parameters, with denominators dividing $\det(I-M)$. Indeed the initial $H_0$ levels contribute polynomial expectations. Subsequently, summing a reward over a transition that processes one frontier gives a polynomial expected reward for each type. Apply $\pi (I-M)^{-1}$ to this reward column. At $\tau=0$ the entire tree is fresh and
+\[
+ \T=\frac{1}{1-pm},\qquad \J=m\T .
+\]
+Hence $\det(I-M)\T$ is one when $\tau=0$, by \eqref{eq:rank} and polynomial continuation. In particular $1/\T$ and $\J/\T$ extend analytically near $(s,1,0)$, and there $1/\T$ vanishes exactly when $\gamma=1$.
+
+\begin{lemma}\label{le:expansion}
+At $p=1$ the density for which $\gamma=1$ near $s$ equals $\rsecond+O(D^{-3})$. For $\e$ in \eqref{eq:goal}, choosing $C_\lambda$ large enough,
+\[
+ 1+\e/2\le\gamma\le 1+2\e.
+\]
+\end{lemma}
+\begin{proof}
+We compute two Taylor coefficients by taking fixed $0<p<1/8$ and $r$ in a neighborhood of $s$. In this step the real walk starts from the additional arrival at an iid site. Denote its expected range and departures by $T,J_0$, and put
+\[
+ X=\sum_v\left(\E[\ind_{H_v}\xi_v]-s\P(H_v)\right)
+\]
+using the visit events $H_v$ and final bits $\xi_v$. Both the real and ideal trees are bounded in size by the total progeny of a binary branching process with offspring $\mathrm{Bin}(2,p)$, by preparing two potential edge retentions per visit. This variable has an exponential tail, since having at least $l+1$ visits requires at least $l$ successes among the first $2l$ retention tests in queue order. All direction proposals in this dominating tree are independent given its shape.
+
+Call a use of an axis a repetition if some earlier edge has used the axis, irrespective of sign. Conditional on a dominating tree with $l$ vertices, the probability of at least $a$ repetitions is at most $C_a l^{2a}D^{-a}$ by exposing the edge directions successively. In particular this event costs $O(D^{-a})$ even weighted by any fixed power of $l$. A pair of visits to the same position outside the permitted history must have genealogical distance at least five, hence at least six by parity. The opposite pairs on the connecting path require at least three repetitions. Until the first such pair the real and ideal procedures agree, including the fresh labels. Therefore
+\begin{equation}\label{eq:compare}
+ T=\T+O(D^{-3}),\qquad J_0=\J+O(D^{-3}),\qquad
+ \frac1T=s-r+(1-p)\frac{J_0}{T}+\frac{X}{T}.
+\end{equation}
+The last identity is conservation with one extra particle, using first-visit independence.
+
+Use weak stabilization at $v$, holding one active particle there after a visit. Write $\eta^v_i$ for the occupations at the end of this procedure. On $H_v$ release the particle. Whenever a return occurs, weakly stabilize again at $v$ and make another release. Each final retention has a unique successful sleep at a release. Thus $X$ is $s$ times the sum over $v$ and $j\ge1$ of the probabilities that release $j$ occurs and gives a return. We give the coefficients in detail.
+
+The sum of neighbor occupations satisfies
+\begin{equation}\label{eq:nbr}
+ \sum_v\E\!\left[\ind_{H_v}\sum_{i\sim v}\eta^v_i\right]
+ =rDT+pC(r)T+O(D^{-1}),\qquad C(r)=rs-rm+r(s-r).
+\end{equation}
+In the centered expression with $\eta^v_i-r$, unvisited neighbors give zero in expectation by deferred decisions. Couple each weak run with the ordinary one by the same stacks and perform ordinary arrivals in breadth-first order until the first arrival to $v$. In the absence of repetitions of axes in the ordinary run, the same holds in every weak run by the stack comparison. The only visited neighbors in a weak run on $H_v$ are then the parent, if any, and the child produced by the one possible compulsory departure from $v$. Indeed distances in a tree with distinct axes equal genealogical distances. Parent contributions in the sum are the centered new bits of all parents counted once for each retained departure. On each ordinary first visit the mean of this contribution is
+\[
+ p\,\E[(b-r)(1+a-b)]=p(rs-rm).
+\]
+For the weak child, a first arrival at $v$ has mean $pr$ retained compulsory departures, and a child has a fresh bit of mean $s$. One may process it immediately after its parent in this weak run. The estimates of these means use unconditioned first visits, before imposing the absence of axis repetitions. To justify the error, use the parent count on ordinary first visits and the centered new bit on processing that possible weak child as proxies on every outcome. The proxies have the indicated means by freshness even if the child is a repeat. They agree in sum with the visited-neighbor contributions off the exceptional event. Their total absolute size and the actual number of visited-neighbor terms are bounded by $C(R+1)^2$ since every weak visited set is contained in the ordinary one. The repetition estimate with $a=1$ proves \eqref{eq:nbr}.
+
+After a release jump to $i$, the conditional direct return probability upon local stabilization of $i$ is $(p/D)(u+(1-up/D)\eta_i^v)$. Therefore the first direct returns, summed over $v$ and divided by $T$, contribute
+\begin{equation}\label{eq:one}
+ u p^2\,m/D+u p^3(C(r)-ur)/D^2+O(D^{-3}).
+\end{equation}
+For non-direct first returns, use the paths $v,i,y,k,v$ with $y\ne v$. Their contribution before averaging over $\eta^v$, conditional on $H_v$ and that state, is up to an additive $O(D^{-3})$
+\begin{equation}\label{eq:paths}
+ \frac{u p^4}{D^4}
+ \left[\sum_{i\sim v}\sum_{\substack{y\sim i\\y\ne v}}(u^2+\eta_i^v)(u+\eta_y^v)
+ +\sum_{\substack{v\sim i\sim y\sim k\sim v\\ y\ne v,\ k\ne i}}
+ (u+\eta_i^v)(u+\eta_y^v)(u+\eta_k^v)\right].
+\end{equation}
+As in the four-step calculation of \texttt{overlap.tex}, the factor for a repeated $i$ is $\E[(1+\eta_i^v-b_i)(u+b_i)]=u^2+\eta_i^v$. For a square the sites are distinct. For completeness, propose a full binary tree of potential descendants up to step four after the release. For each path test the child indices against their departure counts along that path alone. Summing gives \eqref{eq:paths}. A side edge reaching any path site has conditional probability $O(D^{-1})$ given the direction data of the path. The probability that there is a proposed geometric return path of length four with such interference is $O(D^{-3})$ even before imposing the child count tests, since there are boundedly many candidates and each geometric return has probability $O(D^{-2})$. Off that event the path tests are exact, with no direct or simultaneous return along with a successful test. Paths of length $j\ge6$ have total expected count of returns bounded by $C(2p)^jD^{-3}$ by considering the last six steps. The time-six walk maximum is at the origin by Cauchy--Schwarz and a return needs three opposite pairs. This proves the claimed error.
+
+Unvisited bits in \eqref{eq:paths} are independent with mean $r$. Replacing all bits by $r$ in the averaged products incurs only $O(D^{-3})$ after summing and normalizing. Each visited site affects at most $C D$ summands and $\sum_v \E[\ind_{H_v}|V^v|]\le\E R^2\le C$, where $V^v$ is the weak visited set. There are $D(D-1)$ terms in the first sum and $D(D-2)$ in the second. The resulting non-direct contribution per unit $T$ is
+\[
+ u p^4\big((u^2+r)m+m^3\big)/D^2+O(D^{-3}).
+\]
+
+After any weak stabilization the chance of a return in the next wave is $O(D^{-1})$, uniformly in the stable bits, by the same binary domination from the release jump. Hence the third and later return terms per unit $T$ cost $O(D^{-3})$. For the second, either wave being non-direct costs $O(D^{-3})$ jointly with a return in the other. Given a first direct return, the rest of the first wave after deciding the local departures of $i$ has bounded expected size even conditional on that list, by binary domination. Thus the expected number of changed neighbors times the indicator of a first direct return costs $O(D^{-1})$ conditional on $H_v$ and $\eta^v$. Replacing the second starting bits by the first in the direct probability formula costs $O(D^{-3})$ after multiplication by the first return indicator and averaging. The square of the direct probability at $\eta^v$, averaged on $H_v$ and summed, divided by $T$, is
+\[
+ u^2 p^4 m^2/D^2+O(D^{-3}).
+\]
+Here all distinct unvisited pairs have product mean $r^2$, and the diagonal and visited pairs cost $O(D^{-3})$ as for \eqref{eq:paths}.
+
+Combining these estimates with \eqref{eq:compare} gives
+\begin{align*}
+ \frac{1}{\T}-(1-p)\frac{\J}{\T}
+ &=s-r+su\big[p^2 m\tau\\
+ &\quad +\big\{p^3(C(r)-ur)+p^4((u^2+r)m+m^3+u m^2)\big\}\tau^2\big]+O(\tau^3).
+\end{align*}
+The coefficients through degree two on the left are rational in $r,p$ and regular near $(s,1)$. Equality for every fixed $p$ in the preceding open interval identifies these coefficients identically. This argument does not use a uniform error estimate as the killing vanishes. At $p=1$ the left side is $1/\T$. Its $r$ derivative at $(s,1,0)$ is $-1$. At $r=s$ we have $C(s)=-su$ and the coefficient in braces is $2+u-3su$. In solving for the zero, substituting $r=s+su\tau+O(\tau^2)$ into $m$ adds $su$ to this coefficient. The zero is therefore $\rsecond+O(D^{-3})$. The derivative $\partial_r\gamma$ tends to one by \eqref{eq:rank}. This proves the lemma.
+\end{proof}
+
+\section{Moments and the projection of a line of descent}
+From now on take $p=1$ and $\e$ as in \eqref{eq:goal}. In this section all constants are independent of the eventual choice of the trial length.
+\begin{lemma}\label{le:moments}
+For the ideal tree,
+\[
+ \E N_j^2\le C(j+1)\gamma^{2j},\qquad
+ \P(N_j>0)\le C\left(\gamma-1+\frac1{j+1}\right).
+\]
+\end{lemma}
+\begin{proof}
+By \eqref{eq:frontier} it suffices to count state vertices, which have bounded offspring and bounded frontier. For the second moment, group distinct ordered pairs by the depth $l<j$ of their last common ancestor in that process. Given the child list, the descendant counts from distinct children are independent with means at most $C\gamma^{j-l-1}$ by the eigenvector bound. There are at most two ordered pairs of distinct children. Use the upper bound $C\gamma^l$ for the number of ancestors in expectation and sum. The diagonal is bounded by the mean.
+
+For the survival bound sample the state process every $b=2H_0$ generations. Call a type typical if its probability under $\pi$ at $(r,p,\tau)=(s,1,0)$ is positive. Every type has a probability bounded below of producing each given typical type in one sampled step by \eqref{eq:rank} and bounded reproduction. Fix as $t_0$ a typical type consisting of a single line with a prescribed possible bit pattern. Every type has a probability bounded below of producing at least two individuals of type $t_0$ in a sampled step. Indeed, from one pending frontier edge we may force a split upon its arrival and then two single lines with the specified terminal types, and use new axes for the bounded number of new directions. At $r=s$ both a split and a single child have positive probability. The expected number of atypical types in a sampled step is $O(1/D)$, since it vanishes at $\tau=0$ for every $r$ near $s$.
+
+Let $q_j(t)$ be the probability of nonextinction at sampled time $j$ from type $t$. We have
+\[
+ q_{j+1}(t)\ge c\max_{a\text{ typical}} q_j(a),\qquad
+ q_{j+1}\le M^b q_j-c q_j(t_0)^2\mathbf 1 .
+\]
+For the second inequality subtract the probability that a designated pair of type $t_0$ both survive, conditional on the offspring list. Since $q_{j+1}(t_0)\le q_j(t_0)$, all typical entries of $q_j$ are bounded by $C q_j(t_0)$. The bound holds for all entries by induction from $q_0=\mathbf 1$, using
+\[
+ \max_t q_{j+1}(t)\le C q_j(t_0)+(C/D)\max_t q_j(t),
+ \qquad q_{j+1}(t_0)\ge c q_j(t_0).
+\]
+Multiply the upper recurrence by a nonnegative left eigenvector of $M$ at $\gamma$, normalized to sum one. Its entry at $t_0$ is bounded below by the sampled mean matrix bound. The product $v_j$ is comparable to $q_j(t_0)$ and satisfies $v_{j+1}\le\gamma^b v_j-c'v_j^2$. Taking reciprocals and summing the geometric series gives $v_j\le C(\gamma^b-1+1/(j+1))$. Monotonicity in the number of state generations fills in the intervening times. The shift $H_0$ in \eqref{eq:frontier} and boundedly many small indices change only the constant.
+\end{proof}
+
+Write $\Pi$ for projection onto the first two coordinates, with maximum norm there. For a projected center $w$ use the square of radius $L$ about $w$ in this norm.
+\begin{lemma}\label{le:projection}
+There are constants $c_0>0$, $B_0>20$ and $L_0$ as large as needed such that the following holds for all sufficiently large $d$. Take $L=\sqrt{n/d}\ge L_0$ and start a fresh tree at a point projecting within $L$ of $w$. For any fixed $w'$ within $10L$ of $w$, the expected number of visits at depth $n$ projecting within $L$ of $w'$ whose ancestral projection stays within $(B_0-1)L$ of $w$ is at least $c_0\gamma^n$.
+\end{lemma}
+\begin{proof}
+Retain the actual orientations in the state descriptions and use the same $V$, constant under signed permutations. Consider a Markov chain of states $S_l$ which starts from the initial law tilted by $V$, normalized by $\pi V$. At each step sample a child list together with a distinguished child by weighting each possible list and choice of child $t'$ by $V(t')/(\gamma V(t))$ times the original list probability given $t$. This is a probability transition by the eigenvector identity. Record the displacement $U_{l+1}$ to that child. Multiplication along a path shows that the probability of any event on a chain of length $j$, multiplied by $(\pi V)\gamma^j$, equals the expected sum of $V$ at depth $j$ over state vertices with this ancestral event.
+
+Let $K$ be the state transition, without the displacement record. Uniformly in the starting state, $K^{H_0}$ differs in total variation by $O(1/D)$ from a common probability law. To see this, unfold the ordinary process for $H_0$ transitions and weight the terminal individuals by $V/(\gamma^{H_0}V(t))$. Apart from probability $O(1/D)$ every new direction uses an axis outside the old state and distinct from all other new axes. This follows by preparing all independent directions of a bounded binary tree, and the weight and the number of individuals are bounded. On this event the new vertices process fresh bits and the $W(t)$ frontier visits initiate ordinary fresh trees. Each terminal state rooted at such a visit uses positions relative to that visit. Consequently, up to $O(1/D)$ in total variation of finite measures, the expected terminal type counts before weighting are $W(t)$ times a common law of a fresh tree with independent uniform directions and fresh bits at all visits, restricted to nonempty frontier. The restriction on its directions can be dropped at cost $O(1/D)$ by the same coupling. Weight by $V$ and normalize to obtain the assertion. In particular $K$ has a unique invariant law and converges to it in total variation at rate $C e^{-c l}$ after $l$ steps, by iterating the contraction over $H_0$ steps.
+
+The invariant law and the initial tilted law have signed permutation symmetry. In stationarity $\E U_i=0$ and $\|U_i\|_2=1$. The correlations $\E[U_1\cdot U_{1+l}]$ are bounded in absolute value by $C e^{-c l}$ by mixing applied to the conditional mean vector. For fixed $l\ge1$ they tend to zero as $d\to\infty$. Indeed the invariant starting state is within $O(1/D)$ of the common law just described. From this law unfold $l+1$ more steps using the terminal weight formula. The probability that any two different edges of the finite tree use the same axis is $O_l(1/D)$, also after bounded weighting. Thus
+\begin{equation}\label{eq:variance}
+ \sigma_D^2=1+2\sum_{l\ge1}\E_{\rm stat}[U_1\cdot U_{1+l}]\longrightarrow 1.
+\end{equation}
+
+Here are details of the normal approximation with the dimension varying. Let $f(t)=\E[U_{l+1}\mid S_l=t]$ and $g=\sum_{j\ge0}K^j f$. Its Euclidean norm is bounded uniformly by mixing. Then
+\[
+ Y_i=U_i+g(S_i)-g(S_{i-1})
+\]
+are bounded martingale differences. In stationarity $\E\|Y_i\|_2^2=\sigma_D^2$, by taking the expected squared norm of sums divided by their length and using the bounded telescoping term and \eqref{eq:variance}. By symmetry the covariance matrix is $\sigma_D^2 I/d$. For fixed $a\in\mathbb R^2$ the conditional second moment $b(S_{i-1})$ of $a\cdot\Pi Y_i$ is nonnegative, bounded, and has stationary mean $\|a\|_2^2\sigma_D^2/d$. For any starting law the expectation of its sum through time $j$ differs from $j$ times this mean by $O_a(1)$. Its variance is $O_a(1+j/d)$, since for $k\ge i$ the covariance of the two values at $i-1,k-1$ is bounded in absolute value by $C_a e^{-c(k-i)}\E b(S_{i-1})$ by conditioning and mixing.
+
+For $j=n-H_0$, along any sequence $d,L\to\infty$, the projected displacement divided by $L$ therefore converges to a standard two-dimensional Gaussian. For an elementary characteristic function verification, take the scalar differences $Z_i=a\cdot\Pi Y_i/L$. Their conditional variances $v_i$ sum to $\|a\|_2^2+o_{\P}(1)$ and $|Z_i|=O_a(1/L)$. Stop before the conditional variance sum would exceed $2\|a\|_2^2+1$, an event of probability tending to zero. The conditional expectation of $\exp(\mathrm i Z_i+v_i/2)$ differs from one by at most $C_a v_i/L$ by Taylor expansion. Telescoping the expectations of the products, whose moduli are bounded by the stopping rule, proves convergence of the characteristic function to $\exp(-\|a\|_2^2/2)$. The telescoping state correction divided by $L$ vanishes. Also Doob's inequality bounds the expected squared maximum of the projected displacements by $C(L^2+1)$.
+
+By compactness the Gaussian bound gives a uniform positive probability to land within $L/2$ of $w'$ for sufficiently large $L_0,d$, since the rescaled target offsets are in $[-11,11]^2$. Enlarge $B_0$ using the maximum bound to require the projection through depth $j$ to stay within $(B_0-2)L$ of $w$ with still a positive probability of both events. Apply the terminal weight formula and $W\asymp V$. Every counted state has $W$ endpoints at depth $n$, and the last $H_0$ displacements fit the spare margins for large $L_0$. This proves the lemma.
+\end{proof}
+
+\section{A finite trial and the size of its losses}
+The trial geometry follows \texttt{returns.tex}. The dependence of the ordered visit tree on spatial coincidences requires different estimates for pruning.
+
+Take $H=200$, $S=10H$, $L_0\ge10S$, and fix an integer $Q>2\sum_{l=0}^{8S}3^l$, so that a genealogical ball of radius $8S$ in a binary tree has fewer than $Q/2$ vertices. Choose large constants $R_0,K_1$, then $C_\lambda$, and use
+\[
+ n=\lfloor K_1/\e\rfloor,\qquad L=\sqrt{n/d},\qquad m_0=\lceil R_0 n\rceil,\qquad \Gamma=\gamma^n .
+\]
+By Lemma~\ref{le:expansion}, for $K_1$ large enough in terms of $C_{\rm hi},L_0$ and $C_\lambda$ then sufficiently large,
+\begin{equation}\label{eq:range}
+ L\ge L_0,\qquad n/D^3\le K_1/C_\lambda\le1,\qquad e^{K_1/3}\le\Gamma\le e^{2K_1}.
+\end{equation}
+The trial has projected center $w$. Let $F$ be the set of previously exposed sites, with iid site variables still unused outside $F$, and let $T_0$ be the set of reserved sites for other trials, with variables unread. There are $b=1$ or $b=m_0$ starts, each having one pending arrival at an unused site projecting within $L$ of $w$. Assume they are pairwise farther than $S$ apart in lattice distance, each farther than $S$ from $T_0$, and each has at most $Q$ sites of $F$ in its radius-$H$ ball. Assume also that at most $D^{16}$ sites of $F\cup T_0$ project within $B_0 L+2S$ of $w$.
+
+Run independent ideal trees from the starts to depth $n$. Real placements are restricted to the projected square of radius $B_0 L$ at $w$, avoiding $F$ and the closed radius-$H$ balls about $T_0$. The initial visits are real. For each $1\le k<n$ group the pending visits at depth $k$ by their ancestor of depth $\max(0,k-H_0)$ in the same tree. For a group that is still real draw all its positions before processing the site bits. Discard the entire group if a placement is forbidden or agrees with a registered site used by a visit outside the group's permitted history. Otherwise process the group in its order, registering all sites used, allowing repeats inside that history. Groups are processed in order. The cross-group check thus includes real placements made earlier at the same depth. At the terminal depth $n$ retain only allowed, previously unused locations, with a single pending arrival at each and the site bits unread. Abort on exceeding a cap of $D^{12}$ real visits, stopping before the excess.
+
+This is a lower comparison. A discarded group has no future descendants used in the real procedure. No surviving group ever needs the missing visits because the cutoff depth only increases. In particular, if some of the earlier uses of a site have passed outside its permitted history, the group can be discarded even when a later use remains inside. Each newly assigned site variable in an accepted group is fresh conditional on the choices so far, and a repeat inside has the correct old bit and fresh new instructions. The next bits, numbers of departures and directions have exactly the ideal distribution there. Draw private independent randomness for unused parts of the ideal forest, completing it privately after any abort. Equivalently, assign the new variables online to actual sites only when needed. Decisions to inspect sites are made before reading their variables. A pending departure direction need only be revealed when its target is to be placed, so the forest has its ideal law even conditional on the incoming trial history. Mark all sites exposed by the trial for inclusion in $F$ afterward.
+
+For a target square as in Lemma~\ref{le:projection} let $Y$ count the indicated ideal endpoints, and let $N$ be the total ideal size at depth $n$. The two preceding lemmas and independence across trees give
+\begin{equation}\label{eq:ideal}
+ \E Y\ge c_0 b\Gamma,\qquad {\rm Var}(Y)\le C b n\Gamma^2,\qquad
+ \E N^2\le C(bn+b^2)\Gamma^2 .
+\end{equation}
+
+\begin{lemma}\label{le:loss}
+One can select real pending arrivals in the target square, pairwise farther than $S$ apart and farther than $S$ from $T_0$, each with at most $Q$ exposed sites in its radius-$H$ ball after the trial. Their number is at least $(Y-Z)/Q$ for some nonnegative $Z$ satisfying
+\begin{equation}\label{eq:loss}
+ \E Z\le b\Gamma\big(C n/D^3+o(1)\big).
+\end{equation}
+The constant $C$ is independent of $R_0,K_1,C_\lambda$. The little-oh is uniform over the histories and $\e$ in the stated range for fixed choices of those constants. The assertion holds for several target squares at mutual distance greater than $S$.
+\end{lemma}
+\begin{proof}
+We count possible losses in the full ideal forest, without conditioning on its abstract shape. Every arrival in the group checked for an ancestor of an endpoint counted in $Y$ lies within lattice distance $2H_0$ of that ancestor. Thus these groups satisfy the projection restriction. The total ideal size through depth $n$ has expectation at most $C b(n+1)\Gamma$ by \eqref{eq:mean}. By Markov and \eqref{eq:ideal} the cost of losing all endpoints on size greater than $D^{12}$, divided by $b\Gamma$, is at most
+\[
+ C\sqrt{(b+n)(n+1)\Gamma/D^{12}}=o(1).
+\]
+
+\emph{Nearby relatives.} Fix depth $1\le k<n$. A lost group due to an earlier position of the same tree outside its permitted history at genealogical distance at most $H$ requires a coincidence at distance between $H_0+1$ and $H$. Both visits lie below a common ancestor of depth $l=\max(0,k-H)$, allowing the ancestor itself. Conditional on processing through depth $l$, bound all possible placements from each such ancestor by an entire binary tree of independent uniform direction proposals to depth $k-l$. Conditional on earlier processing the next directions are fresh, so this domination works even though child counts depend on the proposed locations. For each pair the displacement in this full tree is an ordinary walk of the corresponding genealogical length, by symmetry of the increments. A coincidence costs at most $C_H D^{-3}$ since an even length at least six is required. There are boundedly many candidate pairs and candidate members of lost groups per ancestor. Consequently the expected number of depth-$k$ visits so charged is at most $C b\gamma^k D^{-3}$. Whether to charge a group is determined through depth $k$ of the ideal forest. The conditional mean bound after \eqref{eq:mean} charges at most $C\gamma^{n-k}$ per member for its future descendants. Summing gives $C b\Gamma n/D^3$. At the terminal depth count all coincidences with genealogical distance between one and $H$, including duplicates and sites already used even inside the permitted history. The same argument with minimum even length two costs $C b\Gamma/D$. For $k\le H$ hits on $F$ use the at most $Q$ sites near each start. Each positive-length candidate path has point probabilities at most $1/D$ by the last direction, so the entire cost at these early depths is also $O(b\Gamma/D)$.
+
+\emph{Distant relatives and other trees.} We give details of the probability bounds on events intersected with total size at most $D^{12}$. At a cut of the forest after some depth one may restrict to the past having size at most $D^{12}$, and then ignore the bound on all later generations in a fixed-length window. Expand the last layers from the cut as full binary trees, at most a constant times $D^{12}$ candidate positions for a fixed window length. In such a tree the maximum probability for any displacement after $2a$ steps is at most $C_a D^{-a}$ by Cauchy--Schwarz and opposite-pair counting.
+
+For $k>H$ cut at $k-H/2$. A coincidence with a position at or before the cut costs at most $C_H D^{-H/4}$ per pair. If the other point is after the cut and the two are in different trees or at genealogical distance greater than $H$, their cut ancestors are distinct and the full proposal trees are independent, giving the same bound. For $k\le H$ cross-tree coincidences are impossible by the start separation. The calculation with the $D^{16}$ relevant old sites gives the same bound per point for a hit on $F$ after depth $H$. The union bound over at most $D^3$ depths and $C D^{12}(D^{12}+D^{16})$ pairs per depth costs $O(D^{-19})$. A forbidden hit on a protected radius-$H$ ball about $T_0$ needs at least $S-H$ steps. Use the last $4H$ steps there for a bound $C_H D^{-2H}$ and include the ball volume at most $C_H D^H$ per old site. This is smaller still. In all these tests the old sites need be considered only in the stated projected enlargement.
+
+\emph{Separation of endpoints.} Disallow any endpoint counted in $Y$ within $S$ of $F\cup T_0$, another tree, or a vertex of its own tree at genealogical distance greater than $8S$. Cut at $n-4S$ and use the same argument with maximum point probability $C_S D^{-2S}$ and volume at most $C_S D^S$ for a ball of radius $S$. Its union bound is $O(D^{-19})$ or smaller. All the rare events just bounded can cost at most $o(b\Gamma)$ endpoints in expectation by Cauchy--Schwarz and \eqref{eq:ideal}.
+
+After these exclusions, every new exposed site within $H$ of a remaining endpoint must be represented in its genealogical ball of radius $8S$. This gives the required local bound, and selecting endpoints greedily at mutual distances greater than $S$ loses a factor at most $Q$. No check of unrealized ideal information is needed to implement the selection. Take a largest admissible separated subset of the real candidates, for which the analysis just supplied a feasible lower bound. Different separated squares permit the selections simultaneously.
+\end{proof}
+
+\section{Survival}
+Use the square lattice of centers $w_0+10L\Z^2$, with radius-$L$ entry squares, as in Section 5 of \texttt{returns.tex}. A tested site starts with $m_0$ reserved arrivals. Test each site at most once, in queue order. A success supplies such a group for each neighbor still needing one. Any unused pending arrivals may be discarded. During a trial all other reserved groups are protected by the radius-$H$ exclusions. Hence the exposure counts around them do not increase. Projected separation between entry squares exceeds $S$. Each new group has the required local conditions by Lemma~\ref{le:loss}. The enlarged projected region of a trial intersects the exposure regions and entry squares of only boundedly many centers, by the spacing $10L$ and $L\ge10S$. Even allowing an initial extra trial at $w_0$, the cap $D^{12}$ per trial and $m_0=O(D^3)$ ensure the history bound $D^{16}$.
+
+Take $\eta>0$ so small that independent square-lattice site percolation at parameter $1-\eta$ has positive probability of an infinite open cluster from its origin. For example, as detailed in \texttt{returns.tex}, an open origin in a finite cluster gives a surrounding circuit of closed sites using diagonal steps as well. Summing $C(j+1)^2 8^j\eta^j$ bounds its probability by a quantity tending to zero with $\eta$.
+
+For $b=m_0$, Chebyshev's inequality in \eqref{eq:ideal} bounds the probability that $Y<c_0 m_0\Gamma/2$ by $C/R_0$ per target. Choose $R_0$ large enough that the sum for the four targets is at most $\eta/2$. Take $K_1$ sufficiently large that $c_0\Gamma/(4Q)>1$ by \eqref{eq:range}. Finally, by \eqref{eq:loss} we can make the probability of $Z>c_0 m_0\Gamma/4$ in any of the four targets at most $\eta/2$ by first taking $C_\lambda$ sufficiently large and then $d$ large. Thus the conditional success probability is at least $1-\eta$.
+
+To supply the first group use $b=1$ at $w_0$ targeting its own square. If $U$ is the number of selected real endpoints there, \eqref{eq:ideal} and \eqref{eq:loss} give $\E U\ge c_0\Gamma/(2Q)$ and $U\le N$. By Lemma~\ref{le:moments} and \eqref{eq:range},
+\[
+ \E[U\ind_{\{U<m_0\}}]\le m_0\P(N>0)\le C(R_0+1)(K_1+1).
+\]
+In choosing $K_1$ after $R_0$ make this last bound at most $c_0 e^{K_1/3}/(4Q)$. The second moment bound for $N$ and Cauchy--Schwarz now imply $\P(U\ge m_0)\ge c/n$.
+
+The particle of the problem first jumps with probability $u$. Start the single trial at its landing site, taking $w_0$ its projection and $F=\{0\}$. Given the first group, the queue of site tests dominates exploration of the independent open cluster just described. Indeed each new test can use a fresh uniform variable at its center to decide success at the conditional probability, followed by sampling remaining trial data given this outcome. The event of that uniform being at most $1-\eta$ implies success. All site variables needed in later trials at unread sites remain independent with their original laws. Visiting infinitely many centers forces unbounded projected distance, and all finite prefixes are permitted lower comparisons to the real process. Hence $\theta(r)\ge c u/n$, proving \eqref{eq:goal}.
+
+\section{Threshold and tails}
+By Theorem 1 of \texttt{overlap.tex}, $r_b=\rsecond-C_0/D^3\le\rho_*$ and
+\[
+ \E_r R\le 1/(r_b-r)\qquad(\mu\le r<r_b)
+\]
+also with the possible sleeper removed at the seed. This and \eqref{eq:goal} give \eqref{eq:threshold}.
+
+Write $p_r(n)=\P_r(R\ge n)$. With $a=p_r(n)$ and $b=p_t(n)$, Section 5 of \texttt{threshold.tex} gives
+\begin{equation}\label{eq:entropy}
+ \max\{(1-e^{-1})b-a,\ a\log(a/b)-a\}
+ \le\frac{(r-t)^2}{t(1-t)}\E_r[R\wedge n].
+\end{equation}
+Indeed one can stop on reaching $n$ sites or stabilizing and apply the relative entropy bound for the event after at most $R\wedge n$ Bernoulli observations. We obtain
+\begin{equation}\label{eq:tail}
+ p_t(n)\le C((t-r_b)_++n^{-1/2}).
+\end{equation}
+By monotonicity take $t\ge r_b$ and set $z=t-r_b+n^{-1/2}$. If $z\le(r_b-\mu)/2$ take $r=r_b-z$ in \eqref{eq:entropy}. Then $a\le1/(zn)\le z$, and the right side is $O(z)$ by the expectation bound. Otherwise $z\ge c_\lambda/D^2$ for large $D$, and the upper range tail bound of \texttt{neighbors.tex} at its lower threshold $\mu-C'/D^2$ gives \eqref{eq:tail}, since its right side there differs only by $O(D^{-2})$ inside the constant factor. Sending $n$ to infinity proves the upper survival bounds. For $r-\rho_*\ge K_0 D^{-3}$ the lower bound follows from \eqref{eq:goal} and the earlier first-visit result, taking $K_0$ large.
+
+If $|t-\rho_*|\le B D^{-3}$ and $n\le A D^6$ then \eqref{eq:tail} gives $p_t(n)\le C_{\lambda,A,B}/\sqrt n$. For the lower bound put $r=\rsecond+b_0/\sqrt n$ with $b_0$ a sufficiently large fixed constant depending on $\lambda,A,B$. For $n$ larger than a fixed constant, $r\le1$, and the lower survival bound gives $p_r(n)\ge c/\sqrt n$. Summing \eqref{eq:tail} gives $\E_r[R\wedge n]\le C\sqrt n$. Since $|r-t|\le C/\sqrt n$, the logarithmic bound in \eqref{eq:entropy} gives $p_t(n)\ge c'/\sqrt n$. Smaller $n$ follow by monotonicity in $n$.
+
+For jumps the lower bound follows from $J\ge R-1$ with a larger $A$. For the upper bound we include the confinement argument with the longer time needed here. For any connected set $S'$ of $l\le A D^6$ sites containing the seed, let $P_{S'}$ be the walk killed on leaving $S'$. The ordinary time-sixteen maximum is $O(D^{-8})$ by opposite pairs and Cauchy--Schwarz, so $\|P_{S'}^{16}\mathbf1\|_\infty\le C_A D^{-2}$. Set $a=D^{-1/10}$ and $f=\sum_{j=0}^{15}a^{-j}P_{S'}^j\mathbf1$. Then $1\le f\le D^2$ and $P_{S'}f\le af$ for large $d$. The product of $f(y)/f(x)$ over the first $n$ jumps $x\to y$, set to zero if those jumps do not exist or leave $S'$, has expectation at most $a^n$ by freshness of jump directions. On staying inside, it is at least $D^{-2l}$ by telescoping over at most $l$ particles. Traversing spanning trees bounds the number of such sets by $D^{2(l-1)}$. Thus
+\[
+ \P_t(J\ge n,\ R\le n/100)\le
+ \sum_{1\le l\le n/100}D^{4l-2-n/10}\le C D^{-n/20}.
+\]
+Use the upper range tail for $R>n/100$ to finish the proof of Theorem~\ref{th:bounds}.
+
+\paragraph{Limitation.}
+The collision term in \eqref{eq:loss} grows with $n/D^3$ for the number $n$ of generations in a trial. All constants in the proof of the branching estimates use the fixed memory $H_0$. The estimates do not extend the limiting claims about survival or the jump count to all scales at a fixed $d$.
+\end{document}

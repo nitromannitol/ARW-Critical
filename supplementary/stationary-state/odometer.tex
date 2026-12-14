@@ -1,0 +1,165 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\G}{\mathcal G}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Emax}{\mathcal E}
+\newcommand{\Lout}{\mathsf L}
+\newcommand{\Rout}{\mathsf R}
+\newcommand{\rev}{\mathrm{rev}}
+\newcommand{\diam}{\mathrm{diam}}
+\newcommand{\bx}{\mathbf b}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Om}{\Omega}
+\newcommand{\norm}[1]{\left\Vert #1\right\Vert}
+\newcommand{\abs}[1]{\left| #1\right|}
+\newcommand{\inftybox}[1]{\left| #1\right|_\infty}
+\newcommand{\Qm}{Q}
+\newcommand{\Dmax}{\mathcal D}
+\newcommand{\err}{\mathcal E}
+\newcommand{\ov}{\overline}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Cset}{\mathcal C}
+\newcommand{\HH}{\mathcal H}
+
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\cl}{\mathcal C}
+\newcommand{\pr}{\mathsf P}
+\title{Stationary additions, walk paths and odometer variances}
+\author{Companion note to \texttt{lower.tex}}
+\date{}
+\begin{document}
+\maketitle
+We work on the finite killed networks of Section 2 of \texttt{lower.tex}. This note gives a concavity property for variances of additive observables of the jumps. It also gives bounds for odometer increments, which may be useful in dimensions two and three.
+
+\section{A closure on reverse jump counts}
+Use the stationary reverse stacks of Section 3 of \texttt{lower.tex}, initial bits $\eta_j$, and reverse output at each site
+\[
+ d_j(l)=l+b_j(-l)-\eta_j,\qquad l\ge0.
+\]
+Write $C(r)$ for the internal deliveries from $r_j$ reverse directions at each site, starting at index zero. Thus $C$ in this note acts on jump counts. For vectors of nonnegative integers $H,r$ define
+\begin{equation}\label{eq:closure}
+ \cl_H(r)=\text{greatest } q\text{ such that }
+ q\le r\vee d(H+C(q)).
+\end{equation}
+Here $d$ acts coordinatewise and $\vee$ is the coordinatewise maximum. This greatest vector exists almost surely simultaneously for all arguments. Indeed all such $q$ satisfy $q\le r+\mathbf 1+H+C(q)$. The strong law in the direction stacks and nonnegativity of $(I-P^{\mathsf T})^{-1}$ give boundedness for each $H,r$, by dividing an unbounded sequence by its maximum coordinate and taking a subsequence. The inequalities are preserved by maxima. The greatest vector solves equality by applying the nondecreasing right hand side once more. In particular $\cl_H(r)\ge r$. This operation is nondecreasing in both arguments.
+For $H'\ge H$,
+\begin{equation}\label{eq:assoc}
+ \cl_{H'}(\cl_H(r))=\cl_{H'}(r).
+\end{equation}
+Set $q=\cl_{H'}(\cl_H(r))$. At this $q$, $r\vee d(H'+C(q))$ already dominates $\cl_H(r)$ by its equation. Hence $q$ satisfies the inequality for $\cl_{H'}(r)$, giving the upper bound. The lower bound is monotonicity.
+
+Consider any finite combination of two kinds of operations, keeping the current stacks throughout.
+\begin{enumerate}
+ \item Ordinary reverse addition of a deterministic nonnegative input, taken with the greatest response.
+ \item At a single site $i$ perform the flip of Lemma 4.2 of \texttt{lower.tex} if the current bit is zero. This means changing it to one, consuming one reverse direction there, and taking the greatest reverse response on the other sites. A prescribed coin may disable the step altogether.
+\end{enumerate}
+All visited past environments satisfy the reverse test almost surely. This follows from the inverse action and the change of variables in that lemma. Prescribing the finitely many coin values is allowed by absolute continuity. Let $H$ be the cumulative ordinary input, $r$ the cumulative reverse jumps, and $a=H+C(r)$ the cumulative backward motion of the bit indices. The current bits $\xi$ satisfy
+\[
+ r=a+\xi-\eta.
+\]
+Only current bits or bits already passed have been changed. No direction was changed.
+
+\begin{lemma}\label{le:rules}
+The following updates compute the cumulative counts exactly.
+\begin{enumerate}
+ \item An ordinary input $g$ replaces $r$ by $\cl_{H+g}(r)$ and $H$ by $H+g$.
+ \item An enabled step at $i$ leaves $H$ unchanged and replaces $r$ by
+ \[
+ \cl_H\big(r\vee ((a_i+1-\eta_i)\delta_i)\big).
+ \]
+\end{enumerate}
+In particular inserting enabled steps or increasing ordinary inputs can only increase the final counts in every coordinate.
+\end{lemma}
+\begin{proof}
+For any $q\ge r$ the new arrival count at $j$ in the first case is
+$k_j=g_j+C_j(q)-C_j(r)$. If $k_j>0$, its available cumulative output at $j$ is
+\[
+ r_j+k_j+b_j(-a_j-k_j)-\xi_j
+      =d_j(H_j+g_j+C_j(q)).
+\]
+This is at least $r_j$. If $k_j=0$ the available output stays $r_j$, since $\xi_j\ge b_j(-a_j)$. This proves precisely the maximum formula in \eqref{eq:closure}. In jump counts as in arrival counts, the greatest subsolution is the greatest solution, by monotonicity. More explicitly a jump subsolution gives an arrival subsolution by the input plus its deliveries, and conversely the available output of an arrival subsolution is a jump subsolution. The greatest solutions correspond. This proves the first rule, including $\cl_H(r)=r$ by applying it with zero input on a selected past.
+
+In the second rule a current one makes the maximum equal $r$, as required. If the bit is zero let $r^+=r+\delta_i$. The vector $q=\cl_H(r^+)$ must give no new delivery at $i$. Otherwise the available cumulative output there without the flip would already be at least $r_i+1$ since $1$ or more arrivals at a zero bit in the reverse rule give at least one departure. Thus $q$ would satisfy the inequality for $\cl_H(r)$, an impossibility. With no new delivery it therefore has $q_i=r_i+1$, and the greatest solution on the other sites is exactly the prescribed greatest response to the one jump. Indeed on those sites the argument for the first rule applies and any subsolution with that fixed direction count at $i$ is allowed in $\cl_H(r^+)$. This proves the rule. Its right hand side is nondecreasing in $H,r$ and dominates $r$. Induction gives the last assertion.
+\end{proof}
+
+\begin{lemma}\label{le:interchange}
+Moving an ordinary input $g$ earlier across one enabled step at $i$ can only increase the final count vector, with arbitrary subsequent operations. To keep exactly the same counts when moving the input earlier, disable the step if the ordinary response to $g$ before the step gives any new arrivals at $i$.
+\end{lemma}
+\begin{proof}
+Start with $H,r,a$. For step then input the answer by \eqref{eq:assoc} is
+\[
+ \cl_{H+g}\big(r\vee ((a_i+1-\eta_i)\delta_i)\big).
+\]
+For input first write $q=\cl_{H+g}(r)$. If there is any new arrival at $i$, then $d_i(H_i+g_i+C_i(q))\ge a_i+1-\eta_i$. Hence the display equals $q$, since at every candidate greater than or equal to $q$ the extra maximum term is redundant. If there is no new arrival, the additional lower bound in the update with $q$ is the same as before and including $q$ in the maximum has no effect by \eqref{eq:assoc} and monotonicity. Thus the two procedures give the same cumulative counts with the stated disabling rule. All subsequent counts are determined by these counts, the ordinary inputs and the original stacks. The result follows from Lemma~\ref{le:rules}.
+\end{proof}
+
+\section{Marginal effect on jump statistics}
+Give each directed edge $e$, including sink edges, a deterministic nonnegative reward $w(e)$. For stationary forward stabilization of $h$ inputs let $J_h$ be the sum of rewards. For a killed ordinary walk from $x$, let $B_x$ be the sum of rewards and let $p_x=\E B_x$. Thus $\E J_h=h\cdot p$. For a list $\gamma$ of vertices let $Y_{\gamma,h}$ be the sum of rewards of all jumps when the steps of the list are performed in reverse order from stationary stacks, followed by ordinary reverse addition of $h$. Enable each step independently with its site's probability $s_i$. Write
+\[
+ b_\gamma(h)=\E Y_{\gamma,h}-h\cdot p.
+\]
+For the empty list the total has the law of $J_h$. We have
+\begin{equation}\label{eq:decr}
+ 0\le b_\gamma(h+g)\le b_\gamma(h)
+     \le b_\gamma(0)\le 2\sum_{j\in D(\gamma)}p_j,
+\end{equation}
+where $D(\gamma)$ denotes the set of distinct sites. Indeed inserting the steps increases all counts. Moving the ordinary input $g$ to the beginning increases them again by Lemma~\ref{le:interchange}, and then the past after $g$ is stationary. Subtract $g\cdot p$ to obtain the decrease. The final bound follows by the direction-prefix argument of Lemma 4.3 of \texttt{lower.tex} which simultaneously compares all edge counts with reverse addition of $2\ind_{D(\gamma)}$.
+
+Write an ordinary killed walk from $x$ as successive edges $e_1,\ldots,e_m$. Denote the list of their starting vertices through $e_l$ by $\gamma_l$. Put $B_{<l}=\sum_{a<l} w(e_a)$.
+\begin{proposition}\label{pr:formula}
+The exact variance increment is
+\begin{equation}\label{eq:increment}
+ \Var J_{h+\delta_x}-\Var J_h
+     =\Var B_x+2\E_x\sum_{l=1}^m w(e_l)b_{\gamma_l}(h).
+\end{equation}
+In particular it is nonincreasing in every coordinate of $h$, and
+\begin{equation}\label{eq:bound}
+ 0\le\Var J_{h+\delta_x}-\Var J_h-\Var B_x
+       \le 4\sum_j G_{xj}p_j^2 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+We detail the extension of (4.5) of \texttt{lower.tex} to internal edges. Use the multiplicative weights $\exp(-t w(e))$ for all jumps, $t\ge0$. In each $B_i$ include the one-step factor on the corresponding edge. The algebra of Section 2 there still applies. Indeed jumps commute in the sense of total edge counts by the abelian property, the relations and deterministic sleeper insertions are unchanged with the new $B_i$, and the transient matrices for excess routing are dominated by those without weights. The matrices of additions now use convergent weighted sums instead of polynomials, which is enough for the finite basis and projection arguments at each fixed $t$. The cone argument of (4.3) holds as all added factors are at most one.
+
+Use (4.4) at each step, subtracting mass after the next addition from mass before it. A next edge $e_l$ contributes the loss $1-\exp(-t w(e_l))$ times the mass just after the corresponding $M$ step, with the prefix factor $\exp(-tB_{<l})$. The remainder iterates if the destination is internal. The reverse kernel representation of (4.7)--(4.9) holds with all the weights because the inverse step also keeps the full list of edges used, up to order. This gives
+\[
+ \E e^{-tJ_h}-\E e^{-tJ_{h+\delta_x}}
+  =\E_x\sum_{l=1}^m e^{-tB_{<l}}(1-e^{-t w(e_l)})
+                        \E e^{-tY_{\gamma_l,h}} .
+\]
+All second derivatives at zero from the right are justified by finite moments of the walk length and the bound by reverse addition of $h+2\ind_V$ on the common stacks. On the fixed graph this latter count has finite moments by the forward bounded-batch estimate.
+
+Taking the second-order coefficient gives
+\[
+ \E J_{h+\delta_x}^2-\E J_h^2
+   =\E B_x^2+2\E_x\sum_{l=1}^m w(e_l)\E Y_{\gamma_l,h}.
+\]
+Subtracting the difference of squared means gives \eqref{eq:increment}. Use \eqref{eq:decr} and the walk Markov property to bound the extra term by
+\[
+ 4\E_x\sum_{l=1}^m w(e_l)\sum_{a=1}^l p_{i_a}
+  =4\E_x\sum_{a=1}^m p_{i_a}^2
+  =4\sum_j G_{xj}p_j^2,
+\]
+where $i_a$ is the starting site of $e_a$. This proves the assertions.
+\end{proof}
+
+For instance let $J_h$ count departures from a single site $y$. Here $p_j=G_{jy}$ and $\E B_x^2=(2G_{yy}-1)G_{xy}$ by counting ordered pairs of visits. Summing \eqref{eq:bound} gives
+\begin{equation}\label{eq:odom}
+ \Var J_h\le (2G_{yy}-1)(G^{\mathsf T}h)_y
+            +4\sum_j (G^{\mathsf T}h)_j G_{jy}^2 .
+\end{equation}
+For total exits, $B_x=1$ and $J_h=|h|+N_{\rm before}-N_{\rm after}$ with $|h|$ the total input. If $h\ge \mathbf1$ the initial and final configurations are independent by saturation. Hence in this case $\Var J_h=2\Var_{\pi_V}N_V$ and the increment vanishes. Formula \eqref{eq:increment} expresses how that variance builds up along any sequence of drives leading to saturation. The displayed upper estimates alone do not give a subvolume variance bound in dimensions two or three.
+\end{document}

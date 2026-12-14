@@ -1,0 +1,451 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[bookmarksnumbered,hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\numberwithin{equation}{section}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\st}{\preceq_{\rm st}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\norm}[1]{\left\Vert #1\right\Vert}
+\newcommand{\abs}[1]{\left| #1\right|}
+
+\newcommand{\rc}{\rho_\star(\alpha)}
+\newcommand{\rh}{r_h(\alpha)}
+\newcommand{\B}{\mathcal B}
+\newcommand{\zetaL}{\mathcal Z}
+\newcommand{\fr}{\mathcal F}
+\newcommand{\ttt}{\mathcal T}
+\newcommand{\dd}{\mathrm d_{\rm tree}}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\ol}{\overline}
+\title{Seeded activated random walk with power-law steps\\as the exponent tends to zero}
+\author{Research manuscript for WP3}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the long-range variant of the seed question we prove mean-field asymptotics in every fixed dimension on every polynomial scale in the reciprocal of the tail exponent. We locate the actual transition to arbitrary power accuracy, using a finite genealogical memory that depends only on the requested power. The first shift is proportional to the two-step return probability. For survival, sparse very long jumps connect colonies even in dimension one. The extinction bound uses a positive term involving the cube of the step probability between two reached sites.
+\end{abstract}
+
+\section{Statements}
+
+Fix $d\ge1$ and $\lambda>0$. Set $s=\lambda/(1+\lambda)$, $u=1-s$. Use jump rate one, sleep rate $\lambda$ and step probabilities
+\[
+ P(x)=\eps |x|^{-d-\alpha}\quad(x\ne0),\qquad P(0)=0,\qquad
+ \eps=\left(\sum_{x\in\Z^d\setminus\{0\}}|x|^{-d-\alpha}\right)^{-1}
+\]
+with the Euclidean norm. We consider $0<\alpha\le 1/4$, with asymptotics as $\alpha\downarrow0$. By integral comparison $\eps\asymp_d\alpha$. A single active seed starts at zero, with independent Bernoulli$(r)$ sleepers at the other sites. Let $J$ count all jumps, $R$ all sites reached including zero, $\theta_\alpha(r)=\P_r(R=\infty)$ and $\rc=\inf\{r:\theta_\alpha(r)>0\}$. Write $P^{*n}$ for convolution powers. Plain powers like $P(x)^3$ mean pointwise powers.
+
+\begin{theorem}\label{main}
+For any integer $q\ge4$ and any fixed integer $h\ge q$, the memory center $\rh$ defined in Section~\ref{sec:tree} satisfies
+\begin{equation}\label{eq:loc}
+ \abs{\rc-\rh}\le C_{q,h}\eps^q,\qquad
+ \rc=s+su P^{*2}(0)+O(\eps^3).
+\end{equation}
+Moreover $\rc$ has an asymptotic expansion in integer powers of $\alpha$ to every finite order. In particular $\rc<1$ for all sufficiently small $\alpha$. If instead we add a deterministic finite nonzero multiset $\beta$ of active particles to iid Bernoulli$(r)$ sleepers \emph{everywhere}, then
+\begin{equation}\label{eq:sus}
+ (\rh-C_{q,h}\eps^q-r)\E_r R\le(1+C_{q,h}\eps)|\beta|
+ \quad\text{for } |r-s|\le 2\eps,\quad r<\rh-C_{q,h}\eps^q .
+\end{equation}
+\end{theorem}
+Constants throughout may also depend on $d,\lambda$. A sufficiently small upper bound on $\alpha$ may depend on every fixed parameter.
+
+\begin{theorem}\label{scale}
+For each fixed $k>0$, if $\delta\downarrow0$ and $\delta\ge\eps^k$, then
+\[
+ \theta_\alpha(\rc+\delta)\sim\delta/s.
+\]
+For $X=J$ or $R$, suppose $n\to\infty$ with $n\le\eps^{-2k}$ and $\sqrt n(r-\rc)\to a\in\R$. Then at every $x>0$,
+\begin{equation}\label{eq:tail}
+ \sqrt n\,\P_r(X\ge xn)\ \longrightarrow\
+ \frac{\max(a,0)}s+
+ \frac{\sqrt{u/s}}{2\sqrt\pi}
+ \int_x^\infty t^{-3/2}\exp\left(-\frac{a^2t}{4su}\right)\,dt .
+\end{equation}
+Consequently $\sqrt n\,\P_{\rc}(J\ge n)\to1/\sqrt{\pi\lambda}$ on all growing polynomial scales, and $\theta_\alpha(\rc)=o(\alpha^j)$ for each fixed $j$.
+\end{theorem}
+
+These conclusions concern a varying step law. The question of limiting exponents at fixed $\alpha$ and the location of marginality remain open in this manuscript. We use ideas from the nearest-neighbor manuscripts \cite{pol,rel,ord}. Details of the changes are given below. In particular an arbitrary displacement is possible in one step and the number of states for fixed memory can be infinite.
+
+\section{Preliminaries}
+
+As in \cite[Section 2]{th}, store a stable occupation bit at each site and process arrivals one by one. At old bit $a$ leave a fresh Bernoulli$(s)$ bit $b$ and emit $1+a-b$ pending jumps. The seed is an arrival with $a=0$. For a weak site leave one, held for possible later release. Allow independent retention with probability $p$ on emission, counting also killed jumps. Conditional on retention the step has law $P$. Delaying an arrival is allowed. In a fixed-stack construction the number emitted given $l\ge1$ arrivals is $l+a-b_{l+a-1}$, with independent sleep-gap bits $b_j$ of mean $s$ or identically one under the weak rule. Zero arrivals give zero emissions. These nondecreasing functions and independent ordered jump lists prove order independence and monotonicity by comparison at a first excess. The result also applies to partial legal procedures, omission of particles and increasing killed boxes. Any finite legal history uses finitely many sites, and every finite killed history is a lower test in the unrestricted dynamics by deferring the exits. The physical execution is fair and nonexplosive since the number active after $j$ jumps is at most $1+j$ for the seed experiment. Infinite jumps force infinite range almost surely since every fixed finite region can be stabilized with killing. These facts need no bound on step lengths.
+
+For estimates on finite graphs take odd tori of side $N$ with the same power law using the shortest Euclidean displacement and renormalize to total probability one. We keep the notation $P$, taking $N$ sufficiently large for the normalizer to lie in $[\eps,2\eps]$. Later $N\to\infty$ at fixed $\alpha$. For every fixed $l\ge1$ on either graph,
+\begin{equation}\label{eq:walk}
+ \sup_x P^{*l}(x)\le C_l\eps^l,\qquad
+ P^{*l}(x)\le C_l P(x)\quad(x\ne0).
+\end{equation}
+For $l\ge2$ the first follows by Young's inequality and the $\ell^{l/(l-1)}$ bound $C_l\eps$. The case $l=1$ is direct. For the second, one of the $l$ steps has length at least $|x|/l$. Sum first over all other steps and determine that step by the displacement. We also use that $P(y-w)\ge c_A P(y-x)$ if $|w-x|\le A$ and $w\ne y$, for fixed $A$.
+
+
+\section{The memory center and uniform linear estimates}\label{sec:tree}
+
+Process an ordered tree in breadth-first order. Reveal a retained step direction only at delivery. At depth $i$, consult only the earlier records in the subtree rooted at the ancestor of depth $(i-h)_+$. Use the most recent stored bit there at the position in question, if any. Otherwise mark a fresh visit and use an independent Bernoulli$(r)$ old bit, with the seed exception when specified. In particular visits to the same physical site can be marked fresh several times in this ideal model.
+
+A state at a vertex records its processed descendant tree through relative generation $h-1$, with relative positions, stored bits, fresh flags and ordered retained frontier at depth $h$ whose directions have not yet been drawn. Include all such state shapes and labels, even when some records would be impossible from a fresh start. Keep the bound of two children per vertex. Write $W$ for the frontier size and $F$ for the fresh flag of the state root. Process the frontier in order by the memory rule and form the states of the children by shifting the subtree. All further processing in different child subtrees is then independent given these states. This gives a branching process of countably many types. Its mean operator $M$ acts on bounded functions of states by expected sums over the children. The number at depth $j+h$ of the underlying tree equals the sum of $W$ at state generation $j$. Let $\nu$ be the initial state law from one fresh arrival, and $\nu_0$ the law with no sleeper there.
+
+Put $m=u+r$, $b=pm$. Work first with $p\in[1/16,1]$ and $r$ in a sufficiently small fixed neighborhood of $s$. The following estimates use the supremum norm on functions, its operator norm on matrices and total variation norm on signed rows. For fixed $h$,
+\begin{equation}\label{eq:rank}
+ M^h=W\nu+O_h(\eps),\quad MW=bW+O_h(\eps),\quad
+ \nu M=b\nu+O_h(\eps),\quad
+ \nu W=b^h+O_h(\eps),\quad \nu F=1 .
+\end{equation}
+Indeed in any bounded number of new levels, at most a bounded number of positions can be proposed or consulted. Each new step has probability at most $2\eps$ of hitting any one specified earlier position. Until such a coincidence the new trials use fresh bits and the ordinary branching rule with mean $b$. The pending list from an arbitrary initial state then gives fresh states at depth $h$, up to this same error. For the row assertion compare the states of the children under a fresh root with independent fresh trees there, inspecting also the root for possible repeats. All estimates hold also for the first derivative in $r$, by the same finite proposals or polynomial interpolation. They hold in a fixed small complex neighborhood of the real parameters with constants depending on $h$, by sampling all possible directions and using bounded absolute sums for the boundedly many other choices. In particular the operators and rows are polynomial in $p,r$ with bounded degrees.
+
+\begin{lemma}\label{lem:linear}
+For a bounded reward $f$ and scalar $c$, the equations
+\begin{equation}\label{eq:aug}
+ (I-M)V+a F=f,\qquad \nu V=c
+\end{equation}
+have a unique bounded solution, with $\|V\|+|a|\le C_h(\|f\|+|c|)$. If $f,c$ are bounded polynomials in $p$ of fixed degrees, then for every fixed $j$ the solution is approximated to $O_{h,j}(\eps^j)$ by Laurent polynomials in $p$ of bounded degrees, uniformly on the stated interval. The coefficients can depend on the graph, $\alpha$ and $r$.
+\end{lemma}
+\begin{proof}
+Use the projection $Q=I-W\nu/(\nu W)$ onto $\ker\nu$. By \eqref{eq:rank},
+\[
+ (Q M Q)^h=O_h(\eps).
+\]
+Indeed $M$ commutes with $Q$ up to $O_h(\eps)$ and $QW=0$. Write $V=cW/(\nu W)+v$. Project \eqref{eq:aug} by $Q$ to solve for $v$ in terms of $a$ using the bounded inverse of $I-QMQ$. Apply $\nu$ to the first equation. Since $\nu(I-M)v=O_h(\eps)\|v\|$ and $\nu F=1$, the remaining scalar coefficient of $a$ is $1+O_h(\eps)$, proving the first claim. In these operations approximate $1/(\nu W)$ by the geometric expansion around $b^h$, the inverse of $I-QMQ$ by the sum through power $hj-1$, and the final scalar inverse by the geometric expansion around one. Truncating at the indicated precision gives the Laurent assertion since $b^{-h}=m^{-h}p^{-h}$. The same bounds on the inverse hold in fixed small complex neighborhoods for a given $h$.
+\end{proof}
+
+Use $f=0,c=1$ in \eqref{eq:aug} and write $A_h=-a$. At $p<1/8$ this is the reciprocal of the expected total number of fresh visits $\ttt_h=\nu(I-M)^{-1}F$, since the whole retained binary tree has finite mean and the series converges uniformly on states. Equations \eqref{eq:rank}--\eqref{eq:aug} give
+\begin{equation}\label{eq:A}
+ A_h=1-b+O_h(\eps),\qquad \partial_r A_h=-p+O_h(\eps),
+ \qquad V=W/(\nu W)+O_h(\eps+|1-b|).
+\end{equation}
+The derivative follows by the complex estimates or differentiation. Define $\rh$ by $A_h=0$ at $p=1$ on the infinite lattice, using the unique root near $s$. This prescription is well defined. For fixed small $\alpha$, $A_h$ on the tori converges to its lattice value. In fact the truncated geometric operations of Lemma~\ref{lem:linear} converge uniformly as their orders increase, with bounds geometric at fixed small $\eps$. Each scalar expression at finite order involves finitely many bounded-depth trees and equality tests. Their distributions converge by coupling a fixed finite list of proposals, since eventually every fixed position and step is unwrapped.
+
+We record also the branching interpretation when $p$ tends to one, $r\to s$. In this paragraph work at real parameters. Let
+\[
+ \Pi=W\nu/(\nu W),\qquad M_0=b\Pi+Q M Q .
+\]
+Then $M-M_0=O_h(\eps)$ and $(Q M Q)^h=O_h(\eps)$. On the circles $|z|=1/2$ and $|z-1|=1/4$ the resolvent of $M_0$ is bounded uniformly by the finite geometric formula for the complementary part. The same is true outside the two enclosed disks for $M$ by the resolvent identity. Thus $M$ has a simple eigenvalue $\gamma$ near one, with projection $V_*\ell$ within $O_h(\eps)$ of $\Pi$. For detail integrate the resolvent on the second circle, so the two projections differ in norm by less than one and have equal rank. The remaining powers have norm at most $C_h2^{-n}$ at power $n$ by integration on the first circle. Choose $\ell V_*=1$ with $V_*=W+O_h(\eps)$ and $\ell=\nu/(\nu W)+O_h(\eps)$. These are nonnegative by positivity of $\lim_n\gamma^{-n}M^n$ and normalization. The left functional is a summable row, since the projection is an operator-norm limit of matrices with countably additive rows. At states with $W=0$ the tree has no vertices after $h$ further shifts, so $V_*=0$ there. Multiplying \eqref{eq:aug} for $A_h$ by $\ell$ gives
+\[
+ (1-\gamma)\ell V=A_h\,\ell F,\qquad
+ \ell V,\ell F\longrightarrow1.
+\]
+In particular $\gamma=1$ at $\rh$ and $\gamma-1=(1+o(1))(r-\rh)$ for $p=1$, including the zero case. All the branching comparisons remain valid if the retained step law is perturbed in total variation by $e=o(1)$, with $O_h(e)$ additional error in the operators and the simple eigenvalue, by bounded-depth coupling and the same resolvent identity.
+
+
+\section{One seed on polynomial scales}\label{sec:seed}
+
+For any fixed $k>0$ and all sufficiently large \emph{fixed} $h=h(k)$ we prove Theorem~\ref{scale} with $\rh$ in place of $\rc$ in both hypotheses. We will also show $\rc\le\rh+\eps^k$ for these choices. Round $k$ up to an integer at least two if needed. Choose for definiteness
+\[
+ b_0=4k+10,\quad B=100(d+1)(b_0+k+10),\quad
+ L=\lceil\eps^{-B}\rceil,\qquad h>10(B+k+1).
+\]
+
+\subsection{Coupling and small transforms}
+The true $p=1$ process can be coupled with the ideal one through processing $L$ vertices or earlier extinction, with failure probability $o(\eps^{2k})$. To see this, a mismatch requires some later vertex at depth $i>h$ to coincide with a vertex outside its permitted history. Cut after processing generation $i-\lfloor h/2\rfloor$ and disregard pasts with more than $L$ processed vertices. Prepare full independent binary step trees of the next $\lfloor h/2\rfloor$ levels at the cut. The earlier position is either fixed or comes from a different cut ancestor, so the probability for each proposed pair is at most $C_h\eps^{\lfloor h/2\rfloor}$ by \eqref{eq:walk}. There are at most $C_h L^2$ pairs per depth and at most $L$ depths. This proof does not condition on the shape of the future tree. It applies also to retained steps conditioned to have length at most a cutoff, when the conditioning probability is at least $1/2$, by the same convolution estimate.
+
+For the state process let $q_z$ be one minus the transform of its total weight $W$ summed over all vertices at parameter $z>0$. Write $q_0$ for survival. Let $\B(a,a)$ be the expected product of $a$ on the two child states, zero with fewer than two. The branching equation is
+\begin{equation}\label{eq:q}
+ q_z=1-e^{-zW}+e^{-zW}\{M q_z-\B(q_z,q_z)\}.
+\end{equation}
+Here and below $r\to s$, $p\to1$, $z\to0$. The supremum norm of $q_z$ tends to zero. Indeed, for a fixed further depth $t$, the initial $W\le2^h$ pending arrivals can be coupled for $t$ levels with ordinary branching to within $O_{h,t}(\eps)$ by the bounded-history test. The transform cost for a fixed number of levels vanishes, and the probability to continue can be made arbitrarily small by taking $t$ large, since the limiting ordinary process is critical with split and death probabilities $su>0$. This also applies to the indicated small perturbations of the step distribution with vanishing maximal atom.
+
+Put $v=\ell q_z$. Inverting $I-M$ on the complementary space and projecting \eqref{eq:q} gives
+\[
+ q_z=vV_*+O_h(z+\|q_z\|^2),\qquad
+ \|q_z\|\le C_h(v+z),\qquad
+ su\,v^2=z+(\gamma-1)v+o(z+v^2).
+\]
+Indeed $\ell W\to1$ and $\ell\B(V_*,V_*)\to su$ by the bounded-level coupling, since after a split at a fresh root the two limiting depth-$h$ populations have independent mean one. For $\gamma>1$, $q_0$ is nonzero. The monotone map at $z=0$ sends a sufficiently small positive multiple of $(\gamma-1)V_*$ above itself by the uniform positive lower bound for $V_*$ on $W>0$, with both sides zero for $W=0$. Iteration from one gives survival. Thus if $\gamma-1\sim\delta>0$ the ideal survival from the seed is
+\begin{equation}\label{eq:seed}
+ \nu_0 q_0\sim \delta/s
+\end{equation}
+since $\nu_0 W\to u$.
+
+For $z=t/n$, $t>0$, $p=1$ and $\sqrt n(r-\rh)\to a$, the positive solution gives
+\[
+ \sqrt n\,\E_r[1-e^{-t J/n}]
+ \longrightarrow \frac{a+\sqrt{a^2+4su\,t}}{2s}.
+\]
+Indeed the first $h$ levels cost $O_h(z)$ and coupling changes the expectation by at most $o(\eps^{2k})+e^{-t(L-1)/n}$. This proves \eqref{eq:tail} at $\rh$ by the following transform argument. The right side is the integral of $1-e^{-ty}$ against the measure on $(0,\infty]$ with tails displayed in \eqref{eq:tail}, as follows by differentiation and sending $t$ to zero. Multiply the scaled laws by $1-e^{-y}$. The finite measures on $[0,\infty]$ now converge weakly since the total masses converge and all moments of $e^{-y}$ converge by successive differences of transforms. Divide out this weight above $x>0$ using continuity at $x$. For range use $R\le 1+J$, and conversely among the first $\lceil(x+\eta)n\rceil$ vertices, when present, the repeats within history have conditional probabilities at most $C_h\eps$ before revealing their steps. At least $\eta n/2$ such repeats have probability exponentially small in $n$ by the exponential Markov inequality, counting zero after extinction. Other repeats cost the coupling error. Let $\eta\downarrow0$. Finally with $n=\delta^{-2}$, $r=\rh+\delta$, the jump tail upper bounds survival. Sending $x\to\infty$ yields the upper asymptotic bound $\limsup\theta_\alpha(r)/\delta\le 1/s$.
+
+
+\subsection{Continuing a trial indefinitely}\label{sec:colony}
+
+Take $r=\rh+\delta$ with $\delta\ge\eps^k$, $\delta\to0$. Use a partition into boxes of odd side $M$ nearest to $\eps^{-b_0/\alpha}$, indexed by $\Z^d$ with centers $M i$. The central part of box $i$ consists of sites within maximum distance $M/8$ of its center. A box experiment starts at any one site in its central part, deleting a possible sleeper there. Stop at $L$ processed vertices, declaring success if that many are processed. Ignore all steps of length greater than $M/(100L)$. The retained process stays within maximum distance $M/4$ of the center until stopping. By shell summation the probability of omission per jump is
+\[
+ O_d\big((M/(100L))^{-\alpha}\big)=O_d(\eps^{b_0})=o(\delta).
+\]
+The equality uses $\alpha\log L\to0$. Thus the ideal process with this retention and conditional step law has $\gamma-1\sim\delta$ by Section~\ref{sec:tree}. By \eqref{eq:seed} and the coupling, the probability of success is at least $(1-o(1))\delta/s$, uniformly in the entrance point. Neither the success test nor the histories used in other boxes require any data outside the box for these retained steps.
+
+At each processed vertex that emits a jump, an omitted step can supply a new entrance. More precisely, at every jump proposal use a component of probability $\omega=c_d M^{-\alpha}$ in the step law. This component sends the particle from box $i$ to a uniformly chosen central point of box $i+j$ with probability $P(j)$, $j\ne0$, conditional on using the component. Indeed a specified such destination has probability at least $c\eps (M|j|)^{-d-\alpha}$ from every possible starting point, and there are at least $c M^d$ central sites per target box. These steps are omitted in the local experiment. The residual law completes the correct step distribution. Draw the component indicators at emission but leave their destinations unread. Any dependence of the residual law on the starting point leaves the retained step probabilities and the joint law of retention and component indicators independent of position.
+
+Require in addition to success that at least $m_*=\lceil\eps^{-B/2}\rceil$ component jumps have been emitted by the stop. On success there were at least $L-1$ emissions, and the first $L-1$ component indicators in a preassigned sequence are iid of mean $\omega\asymp\eps^{b_0}$. By a binomial bound the extra failure probability is $o(\delta)$, without conditioning on success. Call the box open on the resulting event, of probability $a_*\ge(1-o(1))\delta/s$. Use the first $m_*$ component destinations, ignoring any others.
+
+For precision, prepare independently in every box the trial choices in coordinates relative to its as yet unspecified entrance, and separately an independent list of $m_*$ destinations. The relative positions fit for every allowed entrance. This gives iid openness indicators and independent lists with index steps of law $P$. Only edges from open boxes will be used. When reaching a box for the first time choose one indicated entrance and run its trial, leaving all other arrivals pending. No site variables in a newly entered box have been used. Thus breadth-first search through open boxes gives a lower comparison for the true range. In particular if box zero reaches infinitely many open boxes through open boxes, the original dynamics has infinite range. It suffices throughout to realize arbitrary finite prefixes with the unneeded emissions deferred.
+
+We prove that this graph event has probability at least $a_*-o(\delta)$. Set $l=\lceil\eps^{-(k+3)}\rceil$, $D_0=8^d$, and use nested blocks of side $8^n l$, $n\ge0$, in the index lattice. At level zero a block is good if it has at least $a_* l^d/2$ open vertices and the first $\lfloor m_*/2\rfloor$ destinations at each vertex include every other vertex of the block. Select all the open vertices and mark them all available. The failure probability $b'_0$ is smaller than any power of $\eps$, by the binomial bound and
+\[
+ l^{2d}\exp(-c_d m_*\eps\, l^{-d-\alpha})
+\]
+for missing edges.
+
+At level $n\ge1$ require all but at most one of the $D_0$ children to be good. In each good child split the available vertices with independent fair coins, requiring each part to have at least a third of the available vertices. Use the second half of the lists at the vertices in the first part, requiring at least one edge from this part to the selected set of every other good child. If all tests succeed the block is good. Select the union of the selected sets of its good children, and keep available exactly the second parts of the splits. A good block has a strongly connected open selected set with at least $A(D_0-1)^n$ vertices and at least $A((D_0-1)/3)^n$ available, where $A=a_*l^d/2$. This procedure never tests a second half-list of an available vertex in advance.
+
+At any level disjoint blocks use independent variables. For the failure probabilities we therefore have
+\[
+ b'_n\le D_0^2 (b'_{n-1})^2
+ +C_d\exp\{-c_d A((D_0-1)/3)^{n-1}\}
+ +C_d\exp\left\{-c_d m_*\eps A^2
+ \frac{((D_0-1)^2/3)^{n-1}}{(8^n l)^{d+\alpha}}\right\}.
+\]
+Indeed the coins use fresh randomness, and the edge test uses independent fresh index steps each with probability at least $c_d\eps(8^nl)^{-d-\alpha}$ of each possible distinct target in that block. Since $(8^d-1)^2>3\cdot 8^{d+1/4}$, the two exponential errors are summable with sum smaller than any power of $\eps$. This holds also for $\sum_n b'_n$, by bounding the quadratic term by $b'_{n-1}/2$ inductively. If zero is open and every block containing it is good it belongs to all the nested selected sets, of unbounded sizes. A union bound proves the claim, hence the lower survival asymptotic at $\rh$.
+
+
+\section{A finite expansion for retention}\label{sec:release}
+
+For the rest of the proof work on the large odd torus, with $1/16\le p<1$. Give the extra arrivals $\beta$ and iid background as in Theorem~\ref{main}. Independent killing gives almost sure termination with finite moments by the bounded total particle count and the chance to kill all jumps in a bounded batch. Put $I_v=\ind_{\{v\ {\rm reached}\}}$, $T_v=\E I_v$, $T=\sum_v T_v$, $Q(A)=\E\prod_{v\in A}I_v$ for sets of sites, and $\xi$ for the terminal bits. (Here $Q(A)$ is unrelated to the operator of Section~\ref{sec:tree}.) Then
+\begin{equation}\label{eq:mass}
+ U:=\sum_v\E(\xi_v-r)=|\beta|-(1-p)\E J .
+\end{equation}
+Fix $q\ge4$. All constants below may depend on $q$ and other chosen fixed cutoffs. We use $|r-s|\le 2\eps$ unless specified otherwise.
+
+Keep a single site $j$ weak through stabilization and, on a hit there, release its held particle. Inspect the breadth-first tree of this continuation through depth $b_1=2q$, the release itself having depth zero. Set $Z_{jx}$ equal to the probability, including the hit at $j$, of a delivery to $x$ in this continuation after the cutoff. Write $\zetaL=\sum_j Z_{jj}$.
+
+\begin{proposition}\label{prop:exp}
+There is a scalar $A_0$ and there are translation-invariant coefficients $c_A$ for sets of bounded size $|A|\ge2$, polynomial in $p,r$ of bounded degrees, with
+\begin{align}
+ c\zetaL-C\eps^q T
+ \ \le\ U-A_0 T-\sum_{|A|\ge2}c_A Q(A)
+ \ \le\ C\zetaL+C\eps^q T. \label{eq:exp}
+\end{align}
+Uniformly the coefficient norm per site is bounded, and
+\begin{equation}\label{eq:A0}
+ A_0=s-r+su p^2 (u+r)P^{*2}(0)+O(\eps^3)
+ \qquad (|r-s|\le 2\eps).
+\end{equation}
+For $|r-s|\le C_0\eps^2$, with fixed $C_0$, put $b_*=sru^2 p^3$. Then the joint terms are
+\begin{equation}\label{eq:pair}
+ \sum_{v\ne w} b_* P(v-w)^3 Q(\{v,w\})
+ +\sum_{|A|\ge2}c'_A Q(A),
+\end{equation}
+where the first sum is ordered. For distinct $v,w$, with $x=v-w$,
+\begin{equation}\label{eq:pairerr}
+ \sum_{A\supseteq\{v,w\}}|c'_A|
+ \le C\eps^3P(x)(1+|x|)^{-d/2}+C\eps^4P(x).
+\end{equation}
+\end{proposition}
+
+\subsection{Truncation}
+We give the release argument to track the spatial weights. At the first release at $j$ let $\widehat\eta_j$ be its stored bit at truncation. On a late hit at $j$, conditional on the truncated history and the occurrence of the hit, its final probability of occupation is at least $s$ by holding it weak again from that hit and using its next lone test. No change is possible without a late hit. Also
+\begin{equation}\label{eq:reroute}
+ \P(\widehat\eta_j=1,\ \text{late hit at }j)
+ \le C\eps\,\P(\widehat\eta_j=0,\ \text{late hit at }j).
+\end{equation}
+In fact the initial release jumped. Mark the delivery at $j$ starting its last run of stored ones up to truncation. This delivery was a leaf since the old bit was zero. Keep the retention and redirect its edge away from $j$, then continue one line avoiding $j$ through the cutoff, preserving the old bit at every visited position and keeping one pending jump at the end. This costs a uniformly positive probability since the length is bounded and the mass of a specified step is at most $2\eps$. Set subsequent new bits at $j$ to zero instead of one. The old and new bits there both changed so these later emissions are unchanged. At truncation the only changes are the bit at $j$ and an extra pending jump. This gives at least the old late-hit probability by monotonicity and independence of a first hit from the bit at its target. For each possible marked address the old record is recovered by deleting the inserted line, restoring the step to $j$ and the run of ones. The latter bit changes cost bounded ratios. Summing over the lines, the old direction cost at most $2\eps$ and the new choices have total probability bounded below. This proves \eqref{eq:reroute}, as in \cite[Section 2]{rel}. Thus using the true terminal bit in place of the first truncated bit adds between $(s/2) Z_{jj}$ and $Z_{jj}$ in expectation including the initial hit.
+
+With a bounded number of additional weak sites the analogous probability of a late hit at $x$ is at most $C Z_{jx}$. Require a first sleep at each reached extra weak site at the end of the initial stabilization, and require bit one there on all deliveries during the bounded release. The costs are bounded by fresh tests. After the truncation the ordinary rule dominates the rule keeping those sites weak. Furthermore
+\begin{equation}\label{eq:late}
+ \sum_{x\ne j} P(x-j)Z_{jx}\le C Z_{jj}.
+\end{equation}
+Before the first late hit at $j$, on the first late delivery to each $x\ne j$ give priority to the first instruction there and immediate delivery in case of a step to $j$. The success probability is at least $upP(x-j)$. Successes are disjoint and after the first late hit at $j$ all remaining weights sum to at most one. For $p\le 1/8$, \eqref{eq:walk} applied to the last $q$ steps on paths in the full retained binary tree gives $\zetaL\le C\eps^q T$, by summing the geometric bound $(2p)^n$ for the expected number of addresses at depth $n>b_1$.
+
+\subsection{Algebra of the expansion}
+For weak set $S$, $F_1\subseteq S$ and $C_1\cap S=\varnothing$, write
+\[
+ D(S,F_1,C_1)=\E\prod_{i\in F_1} I_i^S
+                      \prod_{x\in C_1}(\eta_x^S-r)
+\]
+with the visits and final stable bits of this weak procedure. Start from the term with $S=F_1=\varnothing$, $C_1=\{v\}$ at each root $v$.
+\begin{enumerate}
+\item For $j\in C_1$, hold $j$ weak too. A miss gives zero in expectation since its bit was unseen. For a hit, release $j$ keeping $S$ weak, evaluating the indicated expression after this release.
+\item When $C_1$ is empty, remove any $j\in S\setminus F_1$ for free but subtract the gain in the required joint hit upon releasing $j$.
+\item For $F_1=S$ and $C_1$ empty, convert to ordinary joint hits. The union hit of $S$ is unchanged by keeping $S$ weak. Write its inclusion-exclusion formula with the two rules, ordinary and weak. Solve for $D(S,S,\varnothing)$, using step 2 and then this conversion on proper nonempty subsets. With no further releases the proper subset terms cancel, leaving just $Q(S)$.
+\end{enumerate}
+Choose sites uniformly when choices arise. Every release in steps 1 and 2 is called a correction. Use its truncated value and expand in the weak hit flags and centered bits off the new weak set. Indeed prepare all proposed edges of a full binary tree through the cutoff. For fixed directions, integrate the remaining choices, including all missed weak sites' original independent bits. The resulting function on the flags and the old bits at finitely many positions has a unique multilinear expansion, of bounded norm for bounded sizes. Include the flag for the released site, which must have been hit. This gives new expressions of the displayed form. The truncation error for each release is bounded by $C\sum_{x\in F_1\cup C_1} Z_{jx}$ since a changed factor requires a late hit. Stop before the $q$th correction, still accounting for its possible truncation error and dropping its truncated expression. The free operations are bounded in number between corrections because they reduce the sizes, with bounded branching.
+
+
+\subsection{Summing the coefficients}
+The absolute coefficients after $a\ge1$ corrections are bounded by $C\eps^a$ times a bounded sum of laws of vertices on bounded trees of independent $P$ steps from the original root. For step 1 in the absence of later deliveries, the centered factor gives $s-r=O(\eps)$ and other factors remain. For the difference a positive-depth proposal must hit an old tested site, as also in step 2. Mark an edge making such a hit and its old target, costing at most $2\eps$ given the parent. Attach the subtree below that edge to the old target instead, leaving the other edges independent. Discard consistency restrictions in this upper bound, summing over boundedly many addresses assigned to the new slots. This proves the assertion inductively, since multilinear interpolation costs a bounded factor. In particular after summing over roots a specified slot at $j$ costs $C\eps^a$, and two slots at $j,x$ cost at most
+\[
+ C\eps^a(\ind_{\{j=x\}}+P(x-j))
+\]
+by translation, symmetry and \eqref{eq:walk}. Thus errors after at least one previous correction sum to at most $C\eps\zetaL$ by \eqref{eq:late}. This is absorbed by the positive error at the very first truncation. Dropping the $q$th truncated terms costs $C\eps^q T$ by the required hit and the one-slot bound. This proves \eqref{eq:exp} with polynomial coefficients, summing over roots for each terminal set. The same absolute estimates apply to the individual polynomial coefficients in $p$ by bounded degree, or by keeping all finite retention choices separately.
+
+We sharpen the two-slot bound when the final set has at least two members. The first correction had to use a positive-depth return to its own root, since its free-standing $s-r$ term gives a terminal singleton. The marked edge back to this root has cost $P(Y)$, where $Y$ is the displacement from the root to its parent along a nonempty path of independent steps. An immediate self-step has zero probability. Retain this factor in the tree bound above instead of using $2\eps$. Each later correction still costs $C\eps$. For two specified distinct slots with displacement $x$, sum out one edge on their tree path of length at least $|x|/C$, allowing all choices of this edge. The displacement determines that step with cost at most $CP(x)$. If this edge is outside the path defining $Y$, the remaining average of $P(Y)$ is $O(\eps^2)$. Otherwise substitution gives $Y=\pm x$ plus a sum of independent steps with signs. Indeed the intersection of the two tree paths is connected, and the common steps cancel after substitution. With at least one remaining step use \eqref{eq:walk} to get $O(\eps^2)$, and with none the cost is $P(x)$. This proves for $a\ge3$ an absolute bound
+\begin{equation}\label{eq:many}
+ C\eps^{a-1} P(x)(P(x)+\eps^2)
+\end{equation}
+which fits \eqref{eq:pairerr}. The same first-return observation with just one slot costs $C\eps^{a+1}$ after at least two corrections.
+
+\subsection{Two corrections}
+At a reached root $v$ the first truncated centered bit has expansion starting with
+\begin{equation}\label{eq:first}
+ s-r+su p^2\sum_i P(i-v)^2 (u+\eta_i^{\{v\}}).
+\end{equation}
+In fact the first jump to $i$ costs $up P(i-v)$, the mean number of direct returns is then $(u+\eta_i^{\{v\}})pP(i-v)$, and the new bit at each such return has mean $s$. The error from counting all their new bits in place of the actual bit after a jump occurs only on two direct returns or some return of length at least three. The absolute coefficient norm of the error is $O(\eps^3)$ by bounded interpolation, $\sum_i P(i-v)^3\le C\eps^3$ and \eqref{eq:walk}. Together with the one-slot bound this proves \eqref{eq:A0}.
+
+For clarity we need also the first correction's coefficient on the single centered bit at $i\ne v$ to accuracy $O(\eps^2P(i-v)(1+|i-v|)^{-d/2})$. The same error bound will apply to the entire coefficient norm involving this bit after subtracting \eqref{eq:first}. For bounded $l\ge2$ we have
+\[
+ P^{*l}(x)\le C_l\eps^2(1+|x|)^{-d/2} .
+\]
+Indeed one step has length at least $|x|/l$. Its restricted $\ell^2$ norm is at most $C_l\eps(1+|x|)^{-d/2}$ by shell summation and that of the other steps convolved together is at most $C\eps$. Apply Cauchy--Schwarz. For a fixed full proposal record, a change of that old bit can affect the truncated bit at $v$ only along a proposed path from $v$ to $i$ followed by a chain of later edges from $i$ to $v$, allowing waits at intermediate positions. This follows by following the first differing delivery or stored bit at each step, with identical tests by address. The incoming path to the first changed bit precedes all edges of the return chain. The lists use distinct edges. There are boundedly many choices, so unless both lengths equal one their cost is $O(\eps^2P(i-v)(1+|i-v|)^{-d/2})$ by this improvement and \eqref{eq:walk}. If both lengths equal one the relevant proposed steps are the first jump and a step from $i$ to $v$, possibly at a later visit to $i$. For a later visit the extra arrival at $i$ costs another $O(\eps)$ since its incoming edge is distinct from these two, with the two marked steps prescribed. In the direct case the error after subtraction in \eqref{eq:first} requires another proposed return, again costing $O(\eps)$ via a distinct last edge. To detail the conditioning, prescribe the two direction values on fixed addresses. In the later-visit case the incoming edge of that visit is earlier than the prescribed return edge, and different from the first edge. In the direct case an additional return uses a final edge distinct from the first two, with its parent determined by preceding proposals. Thus the independent remaining directions give the claimed costs. These last costs are $O(\eps P(i-v)^2)$, also sufficient. Apply bounded multilinear interpolation to the difference as the bit at $i$ varies, obtaining the stated bound on all error terms involving that bit.
+
+With exactly two corrections a joint term can only require the first root $v$ and a released centered bit site $i\ne v$ from the first correction. The second correction costs $C\eps$. Thus all the first correction's error terms just bounded give an admissible error in \eqref{eq:pairerr}. This includes first terms with multiple centered bits, even when all remaining centered factors disappear on the next release.
+
+It remains to release $i$ starting from the term $su p^2 P(i-v)^2$ on its centered bit. With $v$ kept weak throughout and $i$ hit, let $a$ be the prior hit flag at $v$. The truncated expectation of the new hit flag at $v$ times the centered bit at $i$ equals
+\[
+ a(s-r)-(1-a)rup P(i-v)+O(\eps^2)
+\]
+in coefficient norm. If $a=1$ a return to $i$ costs $O(\eps^2)$ by \eqref{eq:walk}. If $a=0$ the first jump to $v$ leaves zero at $i$. Subsequent return to $i$ or a hit on $v$ by a path of length at least two also costs $O(\eps^2)$. Under $|s-r|\le C_0\eps^2$ the coefficient of $a$ is therefore $rup P(i-v)+O(\eps^2)$. Free conversion to ordinary flags preserves this joint coefficient. Combining with \eqref{eq:many} proves \eqref{eq:pair} and \eqref{eq:pairerr} and finishes Proposition~\ref{prop:exp}.
+
+
+\section{Distant first visits and blocking}\label{sec:forest}
+
+Use the forest schedule of \cite[Section 3]{ord}. We specify it here. Fix an integer $L_1>2q+4$ and a memory $H>2L_1+2$. Start an epoch with a list of arrivals at unused sites. Take one root per distinct destination, deferring duplicates. Process breadth first, in fixed tree and sibling order. At an unused site accept the delivery, making a first vertex $v_x$ at its position $x$. At a used site accept only when \emph{every} earlier accepted occurrence there lies within the permitted memory of this proposal in its own tree. Otherwise block this delivery, deferring it and producing no descendants from it yet. After this accepted forest for the epoch ends, stabilize all deferred particles on the used sites, stopping jumps to unused sites just before delivery and collecting those as the next epoch's list. The procedure is legal, and every visited site has a unique first vertex. Previously used sites are blocked in later epochs. Each accepted occurrence is within tree distance $2H$ of its first vertex, so each site has boundedly many accepted occurrences. No analogous estimate is needed on the intermediate stabilizations. Each new root has its bit unread. We may sample directions at delivery, or at emission in the tree phases since the queue order is specified. In the second convention the earliest pending target at an undiscovered site determines its first vertex.
+
+Write $\dd$ for distance in this forest, infinite between trees. For any symmetric kernel $K(x)$ use
+\[
+ B(K)=\E\sum_{x\ne y} I_x I_y K(x-y)
+                     \ind_{\{\dd(v_x,v_y)>L_1\}}.
+\]
+Call such first vertices distant. Put $B_3=B(P^3)$, with the pointwise cube, and $B_A=B(\ind_{\{0<|\cdot|\le A\}})$ when using a radius $A$ as subscript in $B_A$ below, reserving $B_3$ exclusively for the cube. Let $K_0$ count blocked proposals, excluding duplicate starts.
+
+\begin{lemma}\label{lem:far}
+For a fixed sufficiently large $A>3$,
+\begin{equation}\label{eq:far}
+ B(P)\le C B_A,\qquad B_A\le C\eps^{-3}B_3,\qquad
+ \E K_0\le C B(P)+C\eps^q T .
+\end{equation}
+For a single fresh root and $p\le1/8$, $B(P)+\E K_0\le C\eps^q T$.
+\end{lemma}
+\begin{proof}
+The second inequality is immediate. To prove the first, order distant pairs with $x$ processed before $y$ and use directions drawn on emission. At the first processing of $y$ the earlier $x$ and the two genealogies are known. Choose $A$ so the ball about $x$ of radius $A$ has more sites than the maximum number of first vertices in a tree ball of radius $L_1$, plus two. If there is a discovered site $w$ in this ball whose first vertex is distant from $v_x$, including possibly $w=y$, charge this oriented weight to $x$. The total charge at $x$ is at most one since $\sum_yP(x-y)=1$, and there is a pair counted by $B_A$ at $x$. Otherwise choose an undiscovered $w$ in the ball, deterministically using current data. A first jump from $y$ on its first test creates a first child there with probability at least $up P(y-w)\ge c_A P(y-x)$. This new first vertex is distant from $v_x$ since $v_y$ is. Count all such successes, also when a jump serves several $x$. Each ordered pair $(x,w)$ scores at most once by first discovery. This gives the first bound.
+
+We will use repeatedly that pairs of distinct occurrences in one tree at distance greater than $H$ and at most a fixed $C_H$ coincide with expected count at most $C\eps^q T$, also allowing the last step to be a proposal. Indeed from any accepted common ancestor cover the bounded forward proposal by a full binary tree of independent steps. For two addresses splitting there the displacement along the connecting path has law $P^{*l}$ for $l$ the tree distance, including the ancestor case. Use \eqref{eq:walk} on $q$ of the steps and the bounded number of possible addresses. There are at most $C T$ accepted ancestors in expectation. This argument always samples directions at delivery before imposing acceptance restrictions.
+
+If the proposing parent is at $y$ and a block is at $x$, whenever $\dd(v_x,v_y)\le L_1$, including equality of the first vertices, the blocking witness is at distance greater than $H$ but at most $4H+L_1+1$ from the proposal. Here one uses that the witness is an earlier occurrence at $x$ and the parent is within $2H$ of $v_y$. Charge this case by the preceding bound. Otherwise the conditional expected number of such blocks is bounded, on summing the proposals, by $C B(P)$, since each direction is fresh and each parent site has only boundedly many accepted occurrences. This proves the third inequality.
+
+For strong killing the entire list of true arrivals with actual parent links, including deferred deliveries and their descendants, fits inside a binary proposal tree with independent retention of probability $p$. Its size has bounded moments of every order by the subcritical binary branching law, and its shape is independent of the proposed steps. With one initial arrival, a first block requires coincident addresses in this tree at distance greater than $H$. Thus the cost of even the squared tree size on this event is $O(\eps^q)$ by \eqref{eq:walk} and summing over all possible pairs conditional on the proposal shape. Without a block there is only the initial tree. For addresses at distance $l>L_1$ their expected $P$ weight, dropping all restrictions on actual occurrence, is $P^{*(l+1)}(0)\le C\eps^q$ by using just the last $q$ steps. This proves the last assertion.
+\end{proof}
+
+From now on use $|r-s|\le C_0\eps^2$. Call a set of visited sites close if its first vertices have diameter at most $L_1$. The nonclose part of the leading sum in \eqref{eq:pair} is $b_* B_3$. By \eqref{eq:pairerr} the nonclose residual is bounded in absolute value by
+\[
+ C\eps^3 B\big(P(\cdot)(1+|\cdot|)^{-d/2}\big)+C\eps^4 B(P)=o(B_3)
+\]
+in the uniform inequality sense. Indeed for displacements above a fixed $A'>A$ the first term is at most $C (A')^{-d/2}B_3$ by \eqref{eq:far}. For lengths at most $A'$ use $\eps^3 P(x)\le C_{A'}\eps P(x)^3$ there. Take $A'$ large before decreasing $\eps$.
+
+Assign each close joint term to the last common ancestor of the first vertices in its set. This gives a bounded reward $f$ per accepted vertex depending only on its processed subtree through depth $L_1$, using its fresh flags. In a hypothetical state use sets of distinct positions only, summing over all choices of the corresponding fresh vertices with the prescribed ancestor and diameter. In the actual forest this counts each close term once. By \eqref{eq:pair}--\eqref{eq:pairerr},
+\begin{equation}\label{eq:reward}
+ \|f\|\le C\eps^3 .
+\end{equation}
+Apply \eqref{eq:aug} for length $H$ with $c=0$ and this $f$, writing its solution as $V_f,a_f$.
+
+
+\begin{lemma}\label{lem:local}
+One has
+\begin{equation}\label{eq:local}
+ \left|\E\sum_{v\ {\rm accepted}} f(t_v)-a_f T\right|
+ \le C\eps B_3+C\eps^q T,
+\end{equation}
+where $t_v$ is the actual length-$H$ state. Also $a_f=O(\eps^4)$.
+\end{lemma}
+\begin{proof}
+Let $D_f(t)$ be the sum of all the rewards already specified in the processed part of the state, counting only tuples all of whose vertices are there. Then
+\begin{equation}\label{eq:already}
+ V_f(t)=D_f(t)+O(\eps^4)
+\end{equation}
+uniformly, including on atypical states. In fact $\|V_f\|+|a_f|\le C\eps^3$ by Lemma~\ref{lem:linear}. Apply $\nu$ to the equation, using $\nu V_f=0$ and $\nu M=b\nu+O(\eps)$. This gives $a_f=\nu f+O(\eps^4)=O(\eps^4)$. For the last equality a pair of fresh-tree addresses has expected pointwise cube weight $O(\eps^4)$ since the final direction into the later address is independent before testing its acceptance and $\sum_x P(x)^3\le C\eps^3$. The error coefficients in \eqref{eq:pairerr} cost at most $C\eps^4$ per pair even deterministically. Iterating the equation $H$ times, the remainder $M^H V_f$ is $O(\eps^4)$ by \eqref{eq:rank}. In $\sum_{j<H} M^j f$ every tuple involving a future vertex costs $O(\eps^4)$ by the same new-direction argument, conditional on the given state. There are boundedly many addresses, proving \eqref{eq:already}.
+
+Compare the actual children of a vertex with the ideal transition. Given its state formed through the level immediately above the frontier, the pending deliveries in the frontier form a consecutive group, with unread directions. The comparison is exact up to the first block in the group since any accepted repeat has its entire previous history at that site available. Complete the ideal transition with private randomness from that point. For a root compare its initial state to $\nu$ in the same fashion until the first block in its first $H$ levels, completing privately if needed. Here several trees may be interleaved, but all sites of a new tree have fresh proposals until a block or an internal repeat. These comparisons allow the actual continuation with the fresh proposals at its remaining addresses. Conditional on the past through the first block, each later new direction in a comparison is fresh before testing acceptance. The comparison costs below are for the sum of $V_f$ on the children, or for the initial $V_f$ in the root case.
+
+By \eqref{eq:already} the error on a group with a block costs $C\eps^4$ plus the change in the determined rewards. Tuples confined to vertices processed before that first block have unchanged contributions. Tuples involving a later new vertex cost $C\eps^4$ in conditional expectation, again testing the last new direction and using finitely many addresses. This also covers tuples with both a later vertex and the blocked proposal. The only remaining discrepancy larger than this error is the leading term of an ideal pair containing the blocked proposal itself at $x$ and a previous fresh vertex at $z\ne x$ in the same bounded group history. Its weight is at most $C P(x-z)^3$. The earlier fresh vertex is the actual $v_z$.
+
+If $\dd(v_x,v_z)\le L_1$, the proposing parent is at bounded tree distance from $v_z$, and the blocking witness at $x$ is at distance greater than $H$ but bounded from the proposal. This costs $C\eps^q T$ in sum by the common-ancestor estimate in Lemma~\ref{lem:far}. Otherwise use that, before revealing the blocked step, the possible old targets $x$ and earlier $v_z$ are known. For each prescribed $x$ the conditional probability of the step is at most $2\eps$. Each $v_z$ is within bounded tree distance of only a bounded number of proposing parents. Thus the aggregate expected charge is at most $C\eps B_3$. The other errors cost $C\eps^4\E K_0$ since each block belongs to one initial comparison or one frontier group. Apply \eqref{eq:far} to obtain the claimed error.
+
+Finally sum the linear equation over all accepted vertices in expectation. The child sums cancel the nonroot values and the ideal root value has mean zero. The fresh flags sum to the number of distinct sites, proving \eqref{eq:local}. Integrability follows from the bound on accepted vertices per site.
+\end{proof}
+
+Define $A_*=A_0+a_f$. Combining the preceding estimates gives
+\begin{equation}\label{eq:combined}
+ c\zetaL+cB_3-C\eps^q T\le U-A_*T
+ \le C\zetaL+C B_3+C\eps^q T .
+\end{equation}
+Here $b_*$ is bounded below by a strictly positive constant since $p\ge1/16$ and $r\to s>0$. All estimates are uniform in the torus size once it is sufficiently large.
+
+
+\section{Identification and passage to the threshold}
+
+For comparison with the memory tree let $L_h$ denote its expected total number of emitted jumps from one fresh root for $1/16\le p\le1/8$. In this paragraph use the torus version of $A_h$. In this strong killing interval
+\begin{equation}\label{eq:cmp}
+ A_*(p)= A_h(p)-(1-p)L_h/\ttt_h+O(\eps^q).
+\end{equation}
+Indeed for one additional particle on iid bits, $\zetaL+B_3\le C\eps^q T$ by \eqref{eq:late} and its strong killing estimate and Lemma~\ref{lem:far}. The true and length-$h$ ideal process can be matched in the ordinary, nondeferred breadth-first order until a coincidence outside the latter's history. Such a pair has tree distance greater than $h\ge q$. In the common full retained binary proposal tree, conditional on its shape, even weighting a possible discrepancy by its total size costs $O(\eps^q)$ by \eqref{eq:walk} and the bounded third moment of size. Thus $T=\ttt_h+O(\eps^q)$, $\E J=L_h+O(\eps^q)$, with both fresh counts at least one. Use \eqref{eq:mass} and \eqref{eq:combined}.
+
+To extend the comparison to $p=1$ use an emission reward $f_J$ at the root of a memory state, counting also jumps killed at emission. Record this number in the state, including the number killed, as can be done in all of Section~\ref{sec:tree} with no change to the estimates. Solve \eqref{eq:aug} with length $h$, $f=f_J$, $c=0$, and call its scalar $a_J$. For strong killing, multiplying by $\nu(I-M)^{-1}$ gives $a_J=L_h/\ttt_h$. By Lemma~\ref{lem:linear} the combination
+\[
+ A_*-A_h+(1-p)a_J
+\]
+has a Laurent polynomial approximation to $O(\eps^q)$ on $[1/16,1]$ of degrees bounded solely in terms of the fixed cutoffs. The release coefficients and state rewards used here are polynomials of bounded degree in $p$ with uniformly bounded norm, including when summed over placements as in Proposition~\ref{prop:exp}. On the strong killing interval the approximating polynomial is $O(\eps^q)$ by \eqref{eq:cmp}. Interpolate after clearing the bounded negative powers at sufficiently many fixed distinct points of this interval. Its value at one is still $O(\eps^q)$. This argument identifies the scalar at one without asserting uniform approximation of the actual avalanche by the memory tree for weak killing. In particular
+\begin{equation}\label{eq:ident}
+ A_*(1)=A_h(1)+O(\eps^q)
+\end{equation}
+for every fixed $h\ge q$ and $|r-s|\le C_0\eps^2$. All quantities in \eqref{eq:ident} are continuous at $p=1$ by the finite expansion and Lemma~\ref{lem:linear}.
+
+For the infinite lattice, \eqref{eq:A0}, Lemma~\ref{lem:local} and \eqref{eq:ident} at $r=s$, with the torus limit of Section~\ref{sec:tree}, show that
+\[
+ A_h(1)\big|_{r=s}=su P^{*2}(0)+O(\eps^3),\qquad
+ \rh=s+su P^{*2}(0)+O(\eps^3)
+\]
+by \eqref{eq:A}. Further, all fixed lengths $h,h'\ge q$ have centers within $O_{h,h',q}(\eps^q)$ of one another by \eqref{eq:ident} on a fixed sufficiently wide $C_0\eps^2$ window and the derivative bound. Choose $h'$ large enough to apply Section~\ref{sec:seed} with $k=q$. Its positive survival at $\rh+\eps^q$ with the length there taken to be $h'$ yields $\rc\le r_h(\alpha)+C\eps^q$ for every stated $h$.
+
+For the reverse bound combine \eqref{eq:mass}, \eqref{eq:combined} and \eqref{eq:ident}. This first gives
+\[
+ (A_h(1)-C\eps^q)\E_r R\le|\beta|
+\]
+on the lattice when the coefficient is positive and $|r-s|\le C_0\eps^2$. To detail the limits, the torus coefficient is $A_*(p)-C\eps^q$. For fixed $\alpha$ and $p$ near one, we may also compare to the process killed on leaving any given finite lattice box, ignoring torus reentries. The restricted step probabilities for displacements inside this box are at least their lattice values once $N$ is large. Thus the torus process dominates the lattice box process with retention $p$ by deferring all extra steps. At each fixed large $N$ send $p\uparrow1$ and use continuity of the coefficient and monotone convergence of the finite-box count, then let $N\to\infty$ using \eqref{eq:ident}. Finally exhaust the lattice. Formula \eqref{eq:A} gives \eqref{eq:sus} in the window.
+
+For the remaining portion $s-2\eps\le r<s-C_0\eps^2$, a simpler lower bound for $U$ suffices. By the rerouting sign above, keep just the first truncated bit at each reached root. In \eqref{eq:first} replace the neighbor bit at $i$ by a lower bound in expectation. With $v$ held weak,
+\[
+ \E[I_v\eta_i^{\{v\}}]\ge
+ \min(s,r)T_v-\P(I_v=1,\ I_v^{\{i\}}=0).
+\]
+Indeed also hold $i$ weak, then count its first sleep if hit, and its original independent bit if missed, on the possibly smaller hit event at $v$. Releasing $i$ with $v$ ordinary, a new visit to $v$ requires a short delivery at $v$, of probability at most $C P(i-v)T_i$ by \eqref{eq:walk}, or a late hit of probability $Z_{iv}$. Consequently when weighted by $P(i-v)^2$ and summed, this loss is at most $C\eps^3 T+C\eps\zetaL$ by \eqref{eq:late}. Absorb the latter term by the first positive error. Equations \eqref{eq:first} and \eqref{eq:mass} yield after the same limits
+\[
+ (s-r+su P^{*2}(0)-C\eps^3)\E_r R\le|\beta|.
+\]
+Here $u+\min(s,r)\ge1-2\eps$. The $O(\eps^3)$ error is at most $C\eps(\rh-r)$ in this portion. This finishes \eqref{eq:sus}. The true seed is dominated, proving the lower localization and hence Theorem~\ref{main}.
+
+For Theorem~\ref{scale} choose $q>k+1$ and $h$ sufficiently large for Section~\ref{sec:seed} and $h\ge q$. The shift in the center is $o(\delta)$ and $o(n^{-1/2})$ in the respective statements. Use the seed result with a slightly larger exponent to allow the shifted lower cutoff on $\delta$. The assertion on critical survival follows also by monotonicity and the survival result with arbitrarily large fixed $k$. This proves the probability statements.
+
+\section{Taylor coefficients at zero}
+
+We finish by checking the expansion assertion in Theorem~\ref{main}. At fixed $h,q$, approximate the lattice $A_h(1)$ to $O(\eps^q)$ by the finite algebraic operations in Lemma~\ref{lem:linear}. Here the argument one means $p=1$. The resulting function of $r,\alpha$ extends analytically to a neighborhood of $(s,0)$. To see this, the scalar products of rows, matrices and columns used in the approximation are finite combinations of bounded-depth sampling probabilities, with factors polynomial in $r$ and possible powers of $(u+r)^{-1}$. One samples all directions before testing any of the finitely many equality conditions on vertex positions. Thus it suffices to check analyticity for any equality pattern on independent step trees. A new initial state in an occurrence of $\nu$ can use its own tree. Changes of subtree origin do not affect equality tests.
+
+First the normalizing sum has a simple pole at zero with residue $\sigma_{d-1}$, the surface area of the unit sphere. Subtract the integral outside the unit ball, equal to $\sigma_{d-1}/\alpha$, comparing each lattice summand with the integral on its unit cube outside a fixed neighborhood of zero. The differences converge normally for $|\alpha|<1/2$ by the gradient bound. Hence $\eps$ itself extends analytically and $\eps=\alpha/\sigma_{d-1}+O(\alpha^2)$.
+
+Remove inequalities by inclusion-exclusion. Identify the vertices required equal in each tree, keeping the root anchored, and sum products of step probabilities on the quotient graph over all other positions. A loop gives zero. A bridge contributes one by translating the component on its far side, for real positive $\alpha$. Remove all such bridges, anchoring one vertex of each remaining component. In a nontrivial component without bridges, take uniformly a spanning tree of the finite multigraph, and let $w_e$ be the inclusion probability of edge $e$. Then $0<w_e<1$. For $|\alpha|$ small enough, the absolute value of the unnormalized product is bounded by the geometric mean over these trees of
+\[
+ \prod_{e\ {\rm in\ tree}}
+   \ind_{\{x_e\ne0\}} |x_e|^{-(d-|\alpha|)/w_e},
+\]
+where $x_e$ is the displacement. Each tree sum is finite uniformly on a small closed disk since its edge exponents exceed $d$. H\"older's inequality gives a summable majorant by using the disk radius in place of $|\alpha|$. This proves analyticity after restoring the normalizers. Isolated anchored vertices contribute one.
+
+At $\alpha=0$ the finite approximation equals $s-r$ by \eqref{eq:A}. Its simple analytic zero near $s$ is within $O(\eps^q)$ of $\rh$ by the uniform approximation and derivative bound. Now use \eqref{eq:loc} and uniqueness of coefficients through degree $q-1$. For example the coefficient at degree two is $su\sum_{x\ne0}|x|^{-2d}/\sigma_{d-1}^2$. No common disk of convergence in $q$ is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{th} This project, \texttt{results/threshold.tex}.
+\bibitem{pol} This project, \texttt{results/polynomial.tex}.
+\bibitem{rel} This project, \texttt{results/releases.tex}.
+\bibitem{ord} This project, \texttt{results/orders.tex}.
+\end{thebibliography}
+\end{document}
+

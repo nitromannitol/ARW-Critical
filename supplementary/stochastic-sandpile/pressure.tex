@@ -1,0 +1,274 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[bookmarksnumbered,hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\numberwithin{equation}{section}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\st}{\preceq_{\rm st}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\norm}[1]{\left\Vert #1\right\Vert}
+\newcommand{\abs}[1]{\left| #1\right|}
+
+\newcommand{\Poi}{\operatorname{Pois}}
+\newcommand{\hh}{\mathfrak h}
+\newcommand{\J}{\mathcal J}
+\newcommand{\A}{\mathcal A}
+\title{Regions of high incoming intensity in the\\high-dimensional stochastic sandpile}
+\author{Research manuscript for WP2}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix a Poisson density below one half. We prove that in all sufficiently high dimensions, even along a path chosen after stabilization, the regions of high incoming intensity can be covered by very few balls of radius two. We compare each candidate covering set with an independent reservoir, paying for excess arrows at its boundary. To count candidates we successively shorten descriptions of the sets, using estimates for the actual jump flux each time.
+\end{abstract}
+
+\section{Statement}
+
+Fix $0<p<1/2$, write $D=2d$, let $P$ be the uniform nearest-neighbor kernel on $\Z^d$ and measure distances in the lattice graph. In any finite $V$, start the paired stochastic sandpile with iid $\Poi(p)$ counts $Z_i$. Stabilize, killing on exit, with independent uniform destinations for the two jumps in each toppling. Write $u_i$ for individual jumps, zero off $V$, and $\lambda_i=(P u)_i$ for the mean incoming count (the compensator). Put
+\[
+ r(t)=(1-e^{-2(p+t)})/2,\quad m(t)=p+t-r(t),\quad
+ k_*=-\tfrac12\log(1-2p)-p.
+\]
+Fix $K>k_*$ and an integer $b\ge4$. Join distinct sites within distance $b$. A high site is a site in $V$ with $\lambda_i>K$. Let $B$ be any union of entire components of high sites for this graph. Call $(B,U)$ admissible at $o$ if $U\subset\Z^d$ is finite and $B\cup U\cup\{o\}$ is connected for the same graph. Write $M=|B|$, $t=|U|$. Let $h(B)$ be the minimum number of radius-two balls centered in $B$ that cover $B$.
+
+\begin{theorem}\label{t:main}
+For all sufficiently large $D=D(p,K,b)$ and every $n\ge1$, with probability at least $1-C(D)e^{-n}$, simultaneously for all pairs admissible at a given $o$,
+\begin{align}
+ M&\le D^{1/40}(t+n),\label{eq:size}\\
+ h(B)&\le D^{-1/10}(M+t+n),\label{eq:short}\\
+ \#\{\text{jumps from } B\text{ to } B^c\}
+ &\le C_b (1+\log D)(M+t+n).\label{eq:out}
+\end{align}
+Here and below constants may also depend on $p,K$. The estimates are uniform in $V$.
+\end{theorem}
+
+The powers are chosen for convenience. In particular the covering cost per connecting site tends to zero even with a factor $\log D$.
+We use Theorem 1.1 of the companion manuscript \texttt{prescribed.tex}. We give the comparison needed to apply it, then construct deterministic lists for the comparison.
+
+Use any legal order ignoring unexposed randomness. Equivalently keep a bit and a queue of pending single jumps, creating two pending jumps whenever two particles pair. All the final counts are the same with the same initial inputs and direction stacks, by monotonicity of the total emissions $2\lfloor z/2\rfloor$ in the cumulative input $z$ and the first-excess argument. When counting marked jumps with predictable marking and conditional success probabilities, we will repeatedly use
+\begin{equation}\label{eq:mart}
+ \E\exp(sJ-(e^s-1)W)\le1,\qquad s\in\R,
+\end{equation}
+where $J$ counts successes and $W$ sums their conditional probabilities. Predictable weights in $[0,1]$ may also be used in both sums. This follows by conditional expectation and convexity, stopping first at bounded times and then using Fatou. Termination holds almost surely by the finite sink paths or the first moment bound from a walk's expected exit time.
+
+Choose $\eps,\delta>0$ small enough that
+\[
+ a=m(K+\eps)<K-4\delta,\qquad K-\delta>k_*.
+\]
+This is possible since $r(K)>p$.
+
+\section{Comparing a fixed set with a reservoir}
+
+For a finite nonempty $S$ write $N=|S|$, $S^+$ for its exterior neighbor layer, and $Y=S^+\cap V$. Define the event
+\[
+ \A(S,M)=\{\lambda_i\le K\ \forall i\in Y,\quad
+ \#\{i\in S\cap V:\lambda_i>K\}\ge M\}.
+\]
+\begin{proposition}\label{p:fixed}
+There is a $c_0>0$ independent of $A$ such that for each fixed $A\ge1$, all sufficiently large $D$ depending also on $A$, and $N/A\le M\le N$,
+\begin{equation}\label{eq:fixed}
+ \P(\A(S,M))\le C(D,A)\exp\{-c_0 M/(1+\log A)\}.
+\end{equation}
+\end{proposition}
+
+\subsection{Construction of the comparison}
+For a jump from $y$ let $q_y=P_y(S^c)$. Use unit rate independent Poisson processes $N_i$ on exterior targets $i\notin S$, independent of the input. Each has a running time $T_i$ initially zero. In the following races run the exterior neighbors' processes at rate $1/D$ each (advance each time by $1/D$ times the race duration). Freeze all other exterior processes.
+\begin{itemize}
+\item For $q_y\ge D^{-1/3}$, preassign an independent mark of probability $q_y$. If marked, run the exterior race until the first ring and send the jump there. Otherwise send it to a preassigned uniform $S$-neighbor with no change to the exterior clocks.
+\item For $q_y<D^{-1/3}$, race with an additional independent dummy clock of rate $1-q_y$. If the dummy wins, send to a preassigned uniform $S$-neighbor. If an exterior clock wins, send there.
+\end{itemize}
+All preassignments are independent, indexed by source and departure number. Choices with probability zero need not be made. Examine marks and preassignments only as needed, including for a jump killed on exit from $V$. The actual law is unchanged by the exponential race rule and memorylessness. In particular the unseen Poisson processes after their current times have independent fresh increments. An exterior site $i$ receives $N_i(T_i)$ arrivals when arrivals to the sink are counted at their targets as well.
+
+For the synthetic experiment of \texttt{prescribed.tex} use the same inside inputs, extending the iid inputs beyond $V$. Where $q_y\ge D^{-1/3}$ keep the same marks for loss and the preassigned inside choices. At smaller $q_y$ use the inside choice on \emph{every} jump. These stacks have the required reflected law, independent of the iid reservoir counts
+\begin{equation}\label{eq:quota}
+ a_i=2\lfloor(Z_i+N_i(K+\eps))/2\rfloor,\qquad i\in S^+,
+\end{equation}
+of mean $a$ and with all exponential moments. This independence concerns the presampled variables, with no conditioning on the actual stabilization.
+
+We will bound the actual excess beyond the quotas in two ways. Put $w_i=P_i(S)$ for $i\in Y$, so $\sum w_i\le N$. We claim that for fixed $\zeta>0$ small and sufficiently large $D$ depending also on $A,\zeta$, on $\{\lambda_i\le K,\ i\in Y\}$ except for probability at most $C e^{-c\zeta M}$,
+\begin{align}
+ \sum_{i\in Y} w_i(u_i-a_i)_+ &\le \zeta M,\label{eq:exmean}\\
+ \#\{\text{actual jumps into }S\text{ from }i\in Y
+       \text{ with departure number }>a_i\}&\le \zeta M.\label{eq:excount}
+\end{align}
+The exponent constant here is independent of $A,\zeta$.
+
+
+\subsection{Errors of the running times}
+
+At a jump from $y$ each neighboring exterior time increases by $\xi/D$. Given the past, $\xi$ has law $\operatorname{Exp}(1)$ on the small-$q_y$ rows, and otherwise is zero with probability $1-q_y$ and has exponential law of rate $q_y$ with probability $q_y$. Thus $\E[\xi\mid\text{past}]=1$. Put $Q=1$ in the former case and $Q=q_y$ otherwise. Always $Q\ge D^{-1/3}$. Write $t_i$ for the running value of $\lambda_i$, increasing by $1/D$ at the neighboring jumps. For this estimate freeze the pair $(T_i,t_i)$ as soon as $t_i>K$, without changing the actual construction.
+
+Consider the function
+\[
+ \psi(z,t)=\max_{0\le v\le1}\{vz-(1+t)v^2\},\qquad t\ge0,
+\]
+and $\Phi=\sum_{i\in Y}w_i\psi(T_i-t_i,t_i)$. If $v_i$ is the maximizing argument just before the step, put
+\[
+ W=\sum_{i}'w_i,\quad L=D^{-1}\sum_i'w_iv_i,\quad
+ H=D^{-1}\sum_i'w_iv_i^2
+\]
+with primes restricting to unfrozen exterior neighbors in $Y$. Then $W\le D q_y\le D Q$, $L\le Q$ and $L^2\le QH$. We have
+\begin{equation}\label{eq:inc}
+ -H+L(\xi-1)\le\Delta\Phi\le -H+L(\xi-1)
+  +C W\min\{(\xi+1)^2/D^2,(\xi+1)/D\}.
+\end{equation}
+Indeed evaluation at the old maximizer gives the lower bound. For the upper bound, changing the maximizer by $h$ costs at least $h^2$ in the old objective and gains at most $C |h|(\xi+1)/D$ from the increment, with $|h|\le1$.
+
+For a sufficiently small absolute $\theta>0$,
+\[
+ \E[e^{\theta\Delta\Phi}\mid\text{past}]
+ \le \exp\{C\theta W/(D^2Q)\}.
+\]
+To see this, $\E[(\xi+1)^2 e^{cQ(\xi+1)}\mid\text{past}]\le C/Q$ for small $c$. The linear centered term has exponential moment at most $1+C\theta^2 L^2/Q$ by Taylor's formula. In inserting the remainder of \eqref{eq:inc}, use the quadratic bound outside the exponential and the linear one inside it via $e^v-1\le v e^v$ for $v\ge0$. This costs at most $C\theta W/(D^2Q)$ additively. The factor $e^{-\theta H}$ absorbs the centered term's cost.
+
+The sum of $W/D$ over the full run is at most $(K+1)N$, by freezing. The same stopping argument as in \eqref{eq:mart} gives
+\[
+ \P(\Phi>z)\le\exp\{-\theta z+C\theta (K+1)N D^{-2/3}\}.
+\]
+On the low-exterior event no freezing is needed. If $T_i>K+\eps$ at the end then $\psi(T_i-t_i,t_i)\ge c(K,\eps)>0$. Thus, for each fixed $v>0$, except with probability $e^{-cvM}$ for sufficiently large $D$, the total weight of crossed sites, those with $T_i>K+\eps$, is at most $v M$ on this event.
+
+After a site has crossed, mark all subsequent arrivals to it. Their weighted compensator is at most $K vM$ on the events just obtained. By \eqref{eq:mart} their total weight is at most $C vM$ except with probability $e^{-c vM}$. The crossing step itself accounts for at most one further arrival per crossed site. The excess $(u_i-a_i)_+$ is at most twice the number of arrivals from the crossing step onward, and is zero without a crossing. This proves the corresponding bound on the weighted sum. Each departure beyond quota can be recognized before revealing its direction. Before crossing there can be no such departure, and after crossing the quota is known from the exposed clock. Apply \eqref{eq:mart} once more to obtain the same order of bound for their actual jumps into $S$. Taking $v$ a suitably small constant multiple of $\zeta$ proves \eqref{eq:exmean}--\eqref{eq:excount}.
+
+\subsection{Postulating the omitted inputs}
+
+Put one additional input at the target of each arrow counted in \eqref{eq:excount}, giving a vector $b'$ on $S$. For the comparison with this extra vector, the synthetic odometers dominate the actual odometers on $S$. Indeed each prefix of each actual internal stack makes at most the corresponding synthetic deliveries into $S$ at each target. Every actual external delivery is available from the reservoir or $b'$. Induct along the actual topplings in $S$, or apply the first-excess argument to the synthetic terminal counts. Missing compensator from the exterior has total at most \eqref{eq:exmean}, since reflection only increases inside probabilities. Therefore on $\A(S,M)$ at least $M/2$ sites have synthetic compensator at least $K-\delta$, provided $\zeta\le\delta/2$.
+
+For each \emph{fixed} $b'$ of total at most $\zeta M$, the probability of this last event is at most $C(D,A)e^{-c_1 M}$ by Theorem 1.1 of \texttt{prescribed.tex}, at threshold $K-\delta$ and ratio $2A$, taking $\zeta$ below half its allowance. The constant $c_1>0$ is independent of $A$. There are at most $\binom{N+\lfloor \zeta M\rfloor}{\lfloor\zeta M\rfloor}$ possible vectors, with log at most $C\zeta M\log(eA/\zeta)$ for $0<\zeta<1$. Take $\zeta=c_2/(1+\log A)$ with $c_2$ small. The union bound and the two error estimates prove Proposition~\ref{p:fixed}.
+
+
+\section{Estimates for many possible subsets}
+
+Here we use a second clock construction for the original process. Run independent unit rate clocks on \emph{all} target sites, racing all $D$ neighbors at rate $1/D$ each at every departure. Write $T_i$ for the elapsed target time. Conditional on the entire discrete history (inputs and directions), the race durations are independent rate-one exponentials, since each duration is independent of the winning direction and the order ignores durations. The terminal $T_i$ is $1/D$ times the sum of $D\lambda_i$ such durations, hence
+\begin{equation}\label{eq:transfer}
+ \P(T_i>K+\eps\mid\text{discrete history})\le e^{-cD}
+ \quad\text{if }\lambda_i\le K.
+\end{equation}
+With $a_i$ defined as in \eqref{eq:quota}, now using these full clocks, the $a_i$ are iid of mean $a$, and $u_i\le a_i$ for $T_i\le K+\eps$. This last comparison also holds off $V$.
+
+For any fixed nonnegative finite weights $v_i$ and $0<\nu<1$ fixed, we thus have
+\begin{equation}\label{eq:weight}
+ \P\{\textstyle\sum v_i u_i\ge z,\ \lambda_i\le K\text{ on }\{v_i>0\}\cap V\}
+ \le 2\P\{\textstyle\sum v_i a_i\ge(1-\nu)z\}.
+\end{equation}
+Indeed on each qualifying history the conditional expected fraction of the weighted sum on failed comparisons is at most $e^{-cD}$, so the good fraction is at least $1-\nu$ with conditional probability at least $1/2$ for $D$ large. No independence between the $a_i$ and the history is asserted.
+
+For fixed $B\subset V$ of size $M\ge1$ put
+\[
+ f_j=P_j(B),\qquad
+ F=\sum_{j\in B}u_j(1-f_j),\qquad
+ I_\alpha=\{j\notin B:0<f_j\le\alpha\}.
+\]
+Suppose all exterior neighbors of $B$ in $V$ are low ($\lambda_j\le K$). The following exceptional probability bounds include this requirement. For $z\ge M$ we have, except with probability at most $C e^{-3z}$,
+\begin{equation}\label{eq:flux}
+ F+\#\{\text{arrows leaving }B\}\le C z,\qquad
+ \sum_{j\notin B:\ f_j>\alpha}u_j\le C(M/\alpha+z)
+\end{equation}
+for each fixed $0<\alpha\le1/2$. In fact $\sum f_j=M$. Apply \eqref{eq:weight} with weights $f_j$ on the exterior and then with unit weights on the indicated subset of size at most $M/\alpha$. Use an exponential moment for both. The compensator of incoming arrows from outside is now bounded by $Cz$, so the actual count is at most $C' z$ by \eqref{eq:mart} with the same type of exception. Total initial mass in $B$ is bounded the same way. Conservation then bounds actual exits, and \eqref{eq:mart} at negative $s$ bounds their compensator $F$. Constants can be enlarged for the displayed exponent.
+
+Let $E_\alpha$ consist of $i\in B$ where $P_i(u\ind_{I_\alpha})\ge K-\delta$, using $P_i v$ for $(Pv)_i$. For every $h>0$,
+\begin{equation}\label{eq:sparse}
+ \P\{|E_\alpha|\ge h,\ \lambda_j\le K\text{ on } B^+\cap V\}
+ \le 2^{M+1}e^{-c h/\alpha}.
+\end{equation}
+Indeed for each $X\subset B$ of $\lceil h\rceil$ such sites use weights $v_j=\ind_{I_\alpha}(j)P_j(X)$ with maximum at most $\alpha$ and sum at most $|X|$. Apply \eqref{eq:weight} with $(1-\nu)(K-\delta)>a$. A Chernoff bound at tilt $c'/\alpha$ follows by convexity of the log moment generating function on $[0,c']$ and its derivative $a$ at zero.
+
+\section{Short descriptions}
+
+The number of candidate pairs with $M\ge1,t\ge0$ (ignoring all random conditions) is at most $\exp(C_b(M+t)\log D)$. To see this traverse a rooted spanning tree, record each step within distance $b$, and record membership of each vertex in the sets. The same bound holds for any fixed larger connection distance with its own constant.
+
+\subsection{An initial description}
+
+For fixed $M,t,n$ put $L=M+t+n$. Apply \eqref{eq:flux} at $z=C_b L\log D$ and \eqref{eq:sparse} at $\alpha=D^{-1/4}$ and $h=D^{-1/8}L$. After summing over the candidate pairs, the exceptions have probability at most $C e^{-3L}$, increasing $C_b$ and taking $D$ sufficiently large. Exterior neighbors are low for the required unions. This proves \eqref{eq:out} after summation. Also
+\[
+ \sum_{i\in B}P_i(u\ind_{B\cap\{f\le\alpha\}})\le 2\alpha F.
+\]
+Consequently, apart from at most $D^{-1/8}L+2\alpha F/\delta$ sites, each site of $B$ neighbors some $j$ with $f_j>\alpha$. Select sites of $B$ at independent rate $D^{-1/2}$. There are at most $DM$ such $j$ and each fails to neighbor a selected site with probability at most $\exp(-D^{1/4})$. Include each site of $B$ not yet within distance two of a selected site. By expectation some choice results in a covering list $T\subset B$ of size at most $D^{-1/10} L$. This proves \eqref{eq:short}.
+
+For the remainder take $M>D^{1/40}(t+n)$, so $L\le 2M$ for large $D$. The set $T\cup U\cup\{o\}$ is connected at distance $b+4$ by mapping each vertex of $B$ to a covering center. Encoding this connected set and memberships gives a deterministic family of initial pools $S_0$ consisting of the radius-two neighborhoods of the lists. We obtain
+\begin{equation}\label{eq:start}
+ B\subset S_0\subset\{i:\dist(i,B)\le2\},\qquad
+ |S_0|\le D^3 M,\qquad
+ \log\#\{\text{pools}\}\le C_b(D^{-1/10}M+t)\log D .
+\end{equation}
+Only the pool witnessing the actual $B$ must satisfy the distance condition. The bound includes summation over smaller list sizes, by the same tree count (the list is nonempty).
+
+
+\subsection{Refinement of a pool}
+
+Suppose a deterministic family has log size at most $E M$, $E\le1$, and pool sizes at most $e^{k/2}M$, where
+\[
+ k_0\le k\le 10\log D
+\]
+and $k_0$ is a sufficiently large fixed constant. A witness pool $S_0$ contains $B$ and is within distance two of $B$. There are at most $\exp(k M)$ candidate sets $B$ by the binomial bound. Take now
+\[
+ \alpha=k^{-5},\qquad z=kM,\qquad h=M/k^3.
+\]
+By \eqref{eq:flux}--\eqref{eq:sparse}, except for probability $C e^{-kM}$ after this union, all qualifying candidates satisfy
+\begin{equation}\label{eq:ref}
+ F\le C kM,\quad \sum_{j\notin B:\ f_j>\alpha}u_j\le C k^5 M,\quad
+ |E_\alpha|\le M/k^3 .
+\end{equation}
+For the last estimate the gain in the exponent is $c k^2 M$ before combinatorial costs. All constants below are independent of $k_0,k,D$ in the given range.
+
+We construct a new family of pools with
+\begin{equation}\label{eq:improve}
+ \text{sizes at most } C_* k^{10} M,\qquad
+ \text{log number at most }(E+C/k^2+D^{-1/8})M,
+\end{equation}
+preserving the witness condition. Descriptions are relative to the old pool. Any site within distance one of the old pool can be specified in a universe of size at most $D^7 M$ for $D$ large. Subsets of size at most $D^{-1/4}M$ in this universe have log count $O(D^{-1/4}\log D)M$ by the binomial bound. We freely discard descriptions violating size limits. We use the following steps.
+
+\paragraph{First set.}
+Estimate $f=P\ind_B$ by sampling $\ind_B$ with probability $D^{-1/2}$, assigning weight $\sqrt D$ at selected sites and applying $P$. The expected squared $\ell^2$ error is at most $M/\sqrt D$, since each column has squared norm $1/D$. By expectation or Markov's inequality one can have both sample size $\le 4M/\sqrt D$ and error at most $4M/\sqrt D$. Include in $S_1$ all sites of estimated value above $\alpha/2$, then include missed sites with $f>\alpha$ by explicit rank. There are at most $16k^{10} M/\sqrt D$ misses, and the estimated $\ell^1$ norm is at most $4M$. Thus $S_1$ lies within distance one of $B$, contains $\{f>\alpha\}$, and $|S_1|\le C k^5 M$.
+
+\paragraph{Large contributions from the first set.}
+For $j\in S_1$ put $q'_j=P_j(S_1^c)$ and
+\[
+ c_j=\ind_B(j)\lceil u_j q'_j\rceil .
+\]
+Because $S_1$ might omit some sites of $B$, we must bound the flow into $B\setminus S_1$ as well as $F$.
+
+For $X=B\cap\{f\le\alpha\}$ we have $\sum_{i\in X} u_i\le 2F$. Actual arrivals at $X$ are at most $2F+M$ since the terminal bit is at most one. Apply \eqref{eq:mart} at negative tilt to arrivals at this fixed $X$ for each candidate $B$. Outside a further event of probability $C e^{-kM}$ after the union we have $\sum_{j}u_j P_j(X)\le C k M$ under \eqref{eq:ref}. Since $B\setminus S_1\subset X$, this gives
+\[
+ \sum_{j\in S_1}c_j\le M+F+\sum_j u_j P_j(X)\le C kM.
+\]
+Replace each $c_j$ by $\widehat c_j=\max(c_j,\lceil k^5\rceil)$. We need specify only the larger entries, at most $C M/k^4$ of them. Choosing this subset in $S_1$ and specifying positive integers of sum at most $C kM$ by compositions costs at most $(C\log k/k^4)M$ in log count (also when fewer than one are allowed). On $S_1^c$ compute the field
+\[
+ H_i=\sum_{j\in S_1:\ q'_j>0}P_{ij}\widehat c_j/q'_j.
+\]
+It dominates $P_i(u\ind_{B\cap S_1})$ there. Its sum there is at most $C k^{10} M$.
+
+\paragraph{Remaining contributions.}
+Set $v=u\ind_{(B\setminus S_1)\cup(B^c\cap\{f>\alpha\})}$. Its sum is at most $C k^5 M$ by \eqref{eq:ref} and $\sum_X u_i\le2F$. List exactly all values $v_j>D^{1/3}$, of which there are at most $C k^5 M D^{-1/3}$. Their positive integer values cost at most $O(k^5 D^{-1/3}\log D)M$ by compositions, in addition to the subset. For the rest select independently with probability $v_j/\sqrt D$, using value $\sqrt D$ when selected and zero otherwise. As for $S_1$, there exists a choice of size at most $C k^5 M/\sqrt D$ such that the resulting estimate $\widehat v$ satisfies
+\[
+ \norm{P\widehat v-Pv}_2^2\le C k^5 M/\sqrt D,\qquad
+ \sum_j\widehat v_j\le C k^5 M .
+\]
+All listed origins are at distance at most one from $B$.
+
+\paragraph{Completing the description.}
+Add to $S_1$ all sites $i$ outside it satisfying $H_i+P_i\widehat v\ge\delta/2$. There are at most $C k^{10} M$ by the sum bounds, all within distance two of $B$. A missed site of $B$ belongs to $E_\alpha$ or has $|P_i\widehat v-P_i v|\ge\delta/2$, since its true mean incoming count exceeds $K$. The latter exceptions number at most $C k^5 M/\sqrt D$ and can be given by rank in the old pool. Give the former by ranks there as well. The log number of choices for the former is at most
+\[
+ (M/k^3)\log(e^{1+k/2} k^3)\le C M/k^2 .
+\]
+The sum of all sample, sparse error and large-value costs with a negative power of $D$ is at most $D^{-1/8}M$, since $k\le10\log D$. Every operation used a finite list with a deterministic decoding, regardless of how an encoder uses the realization to choose an entry. This proves \eqref{eq:improve}.
+
+\subsection{Conclusion}
+
+Start with \eqref{eq:start} and $k=8\log D$. Halve successively, using the last $k$ in $[k_0,2k_0)$. For $k_0$ large, $C_* k^{10}\le e^{k/4}$ for all these $k$, so the next step is allowed. The cumulative log count per $M$ is at most $C/k_0^2+o_D(1)$, including \eqref{eq:start} since $t/M\le D^{-1/40}$. In particular it remains below one. The final pool size is at most $A M$ with $A=C_*(2k_0)^{10}$.
+
+A final witness $S$ for $B$ has low exterior neighbors in $V$, since $S^+$ lies within distance three of $B$ and $b\ge4$. Thus $\A(S,M)$ holds. Take $k_0$ so large that $C/k_0^2<c_0/(4(1+\log A))$, then $D$ sufficiently large. Summing Proposition~\ref{p:fixed} over the final list and adding the refinement errors shows that, apart from the initial exceptional event, the probability of such a pair of sizes $M,t$ is at most $C(D)e^{-c' M}$, with $c'>0$ fixed. Summing for $M>D^{1/40}(t+n)$ gives at most $C(D)e^{-n}$ on increasing the lower bound on $D$. The initial errors were summable over all $M,t$. The empty case is immediate. This proves Theorem~\ref{t:main}.
+\end{document}

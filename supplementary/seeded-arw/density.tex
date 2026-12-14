@@ -1,0 +1,308 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\rsecond}{r_2}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\dd}{\mathfrak d}
+\title{Retention under full coverage and an all-scale comparison\\of jumps with range in seeded activated random walk}
+\author{Research note for WP3, Problem \texttt{p:ucd}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a box that is fully visited we give an exponential lower-tail estimate for the final particle count, uniform over deterministic inputs. Its density bound exceeds the upper bound on the seeding threshold in \texttt{memory.tex}. A test of the jump balance on several spatial scales then gives a comparison of the jump count with the range at every size, allowing a stretched exponential error. As another consequence, in an interval of densities with positive survival probability from a single seed, even the process with all particles activated initially has finite local jump counts with stretched exponential tails.
+\end{abstract}
+\section{Statements}
+Use the simple nearest-neighbor model on $\Z^d$ with jump rate one, sleep rate $\lambda>0$ for a lone active particle, and reactivation of sleeping particles upon arrival. Put
+\begin{align*}
+ D&=2d,\qquad s=\lambda/(1+\lambda),\qquad u=1-s,\qquad \mu=s+su/D,\\
+ \rsecond&=\mu+su(2+u-2su)/D^2,\quad \Delta=s^2 u^2/D^2,\quad r_+=\rsecond+\Delta/4.
+\end{align*}
+In the seeded law start one active particle at $0$ with no sleeper there and independent Bernoulli$(r)$ sleepers elsewhere. Let $R$ be the number of sites ever active, $J$ the number of jumps, $\theta(r)=\P_r(R=\infty)$, and $\rho_*$ the threshold for positivity of $\theta$.
+
+\begin{theorem}\label{th:main}
+Fix $\lambda>0$ and take $d$ sufficiently large. For some $a,c,C>0$ depending on $d,\lambda$, uniformly over $0\le r\le r_+$ and $n\ge1$,
+\begin{equation}\label{eq:compare}
+ \P_r(J\ge n,\ R\le c n)\le C\exp(-c n^a).
+\end{equation}
+In particular, at the actual critical point,
+\[
+ \P_{\rho_*}(J\ge n)\asymp n^{-1/2}
+ \quad\Longleftrightarrow\quad
+ \P_{\rho_*}(R\ge n)\asymp n^{-1/2}.
+\]
+Also, starting with iid Bernoulli$(r)$ particles \emph{all active}, for $0\le r\le r_+$ the total departures $m(x)$ at any given site satisfy
+\begin{equation}\label{eq:site}
+ \P_r(m(x)\ge k)\le C\exp(-c k^a).
+\end{equation}
+The same estimate holds if an additional active particle is placed at the origin.
+\end{theorem}
+By Theorem 1 of \texttt{memory.tex}, $\rho_*=\rsecond+O_\lambda(D^{-3})$ and $\theta(r_+)>0$. Thus the last assertion allows unbounded spatial propagation in the seeded system. The comparison \eqref{eq:compare} will use the upper bound on $\rho_*$ only for its application at criticality. It does not determine the range exponent.
+
+We use the instruction and comparison rules in Section 2 of \texttt{threshold.tex}. An active particle at a site reads an instruction to sleep with probability $s$, effective only if alone, or to jump in an independent uniform direction otherwise. Each site has its own independent stack. When processing one arrival at a stable site with bit $b$, local stabilization emits $1+b-b'$ jumps with a fresh Bernoulli$(s)$ bit $b'$. We may postpone arrivals or hold one active particle at a visited site while processing all other activity. This last operation is called weak stabilization at the site. Independent jump directions in their order of use will be particularly useful. We always kill at exit from a finite domain unless otherwise stated. A fixed finite set of particles started inside stabilizes there almost surely. For instance a finite block of favorable directions sends all moving particles out along shortest paths. Counts of departures and visits are monotone under additional particles, and a weak or delayed procedure can be continued to ordinary stabilization.
+
+\section{Density in a fully visited cube}
+Consider a finite cube $\Lambda$ and any deterministic nonnegative integer input vector $\alpha$ of active particles there. Denote its stabilization by $\xi$, the final particle count by $N$, and the event that every site is visited by $H$. Visits include any starting particles. Here the constants in order bounds are uniform in $d$ for fixed $\lambda$, unless a dependence on $\Lambda$ or $d$ is indicated.
+\begin{proposition}\label{pr:density}
+For sufficiently large $d$ there exist $c_d>0$ and $L_d<\infty$, also depending on $\lambda$, such that for cubes of side at least $L_d$,
+\begin{equation}\label{eq:dense}
+ \sup_\alpha \P_\alpha\left(H,\ N\le(\rsecond+\Delta/2)|\Lambda|\right)
+ \le \exp(-c_d|\Lambda|).
+\end{equation}
+\end{proposition}
+For $t\ge0$ let
+\[
+ f=\ind_H e^{-tN},\qquad M(t)=\sup_\alpha \E_\alpha f.
+\]
+For a set $A$ of weak sites use subscripts $A$ on $f,H,N$, counting the held particles as part of $N_A$. We have $f_A\le f$ on the same stacks. Indeed $f_A$ is the full-visit indicator times $\exp(t(L_A-|\alpha|))$ where $L_A$ is the number of exits, and both the indicator and the exits can only increase upon continuation. We use a similar convention for lists of sites as subscripts or superscripts.
+
+\begin{lemma}\label{le:tilt}
+For every finite input and every $A\subset\Lambda$,
+\[
+ s^{|A|}\E_\alpha(f-f_A)\le e^{t|A|}M(t)-\E_\alpha f .
+\]
+\end{lemma}
+\begin{proof}
+Add one extra active at every site in $A$ and delay the extras through the original weak stabilization. For the enlarged system write $f'$ for the ordinary outcome. Then $e^{t|A|} f'\ge f$ pointwise by monotonicity of coverage and exits.
+
+Condition on the original weak history. With probability at least $s^{|A|}$ all visited weak sites have sleep as their next instruction. On this event the original run has $f=f_A$. In the enlarged system at every visited weak site bring in the extra particle and use that sleep ineffectively among two active particles. The stacks remaining after these instructions have the unconditioned fresh law of stacks at the end of the weak history. At unvisited weak sites keep the extras delayed. For a coupling with an ordinary continuation of the original weak history from fresh instructions, the enlarged system now dominates that continuation for visits and exits. Thus on the specified sleep event the conditional expectation of $e^{t|A|} f'-f$ is at least the expectation of $f-f_A$ given the weak history before the sleep tests. Use nonnegativity on the complement and take expectations.
+\end{proof}
+
+Fix $0\le t\le1$ and an input with $\E f\ge (1-\epsilon)M(t)$ for $\epsilon>0$. For any set of bounded cardinality, in particular for at most five sites, Lemma~\ref{le:tilt} gives
+\begin{equation}\label{eq:full}
+ M(t)\ge \E f_A\ge(1-C(t+\epsilon))M(t).
+\end{equation}
+If $\eta^A$ denotes the occupation after weak stabilization there, and $I$ is disjoint from $A$ with $|A\cup I|\le5$, then
+\begin{equation}\label{eq:product}
+ \E\left[f_A\prod_{i\in I}\eta_i^A\right]\ge s^{|I|}\E f_{A\cup I}.
+\end{equation}
+Keep $A\cup I$ weak first, require full coverage and let every site of $I$ sleep on its next instruction. This gives the stated contribution.
+
+\begin{lemma}\label{le:mainret}
+For each $v$ at distance at least four from $\Lambda^c$,
+\begin{equation}\label{eq:retention}
+ \frac{\E[f\xi_v]}{M(t)}\ge
+ \rsecond+\Delta-C(D^{-3}+t+\epsilon).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We give the calculations to distinguish the effect of imposing full coverage from the unconditional estimate in \texttt{overlap.tex}. Write $\delta=t+\epsilon$. Consider the neighboring occupation after weak stabilization at $v$. Keep $v,i$ weak first where $i\sim v$. Release $i$ and retain a first sleep, or a jump through $y\sim i$, $y\ne v$, followed by an immediate return and then a sleep on the next release of $i$. The latter event only needs at least one return in the local departures at $y$. Since $f_v\ge f_{v,i}$ this gives
+\[
+ \E[f_v\eta_i^v]\ge s\E f_{v,i}
+ +\frac{su}{D^2}\sum_{\substack{y\sim i\\ y\ne v}}
+ \E\left[f_{v,i}(u+(1-u/D)\eta_y^{v,i})\right].
+\]
+In fact if an arrival has old bit $a$ the chance of at least one specified return in the local departures is $(u+(1-u/D)a)/D$. By \eqref{eq:full}--\eqref{eq:product},
+\begin{equation}\label{eq:nbr}
+ \E[f_v\eta_i^v]/M(t)\ge \mu-C(D^{-2}+\delta).
+\end{equation}
+
+On full coverage at weak stabilization at $v$ release the particle there, stabilizing weakly again at $v$ after a jump. Repeat while there is a return in the preceding wave. Let $\mathcal D$ be a direct first return, $\mathcal E$ a non-direct first return, and $\mathcal B$ a second-wave return after a direct first return. Direct means a return by a local departure at the immediate destination of the release jump. For these events let $p_0,e,q$ denote expectations of their indicators multiplied by $f_v$ and divided by $M(t)$. They include no tilt in the continuation following this initial weak history. Since $f\ge f_v$ and the first three opportunities for a successful sleep give disjoint contributions,
+\[
+ \E[f\xi_v]/M(t)\ge s(\E f_v/M(t)+p_0+e+q).
+\]
+By \eqref{eq:nbr},
+\[
+ p_0=\frac{u}{D^2 M(t)}\E\!\left[f_v\left(uD+(1-u/D)\sum_{i\sim v}\eta_i^v\right)\right]
+ \ge \frac uD-C(D^{-3}+\delta).
+\]
+Here $(1-u/D)\mu=s+O(D^{-2})$.
+
+Use the length-four paths $v,i,y,k,v$ with $y\ne v$ from the proof of Lemma~\ref{le:otherlocal} below. For $k=i$ the factor is $(u^2+\eta_i^v)(u+\eta_y^v)$, for $k\ne i$ it is $(u+\eta_i^v)(u+\eta_y^v)(u+\eta_k^v)$. The respective path counts are $D(D-1)$ and $D(D-2)$. Expand these nonnegative products and use \eqref{eq:product} with \eqref{eq:full} to get
+\[
+ e\ge u(2-su)/D^2-C(D^{-3}+\delta),
+\]
+since $u^2+s=1-su$ and $u+s=1$.
+
+Write $\widetilde\eta^v$ for the state just before the second release on $\mathcal D$. Again by the direct formula and \eqref{eq:product}, counting distinct neighbors $i,j$,
+\begin{align*}
+ \frac{\E[f_v\ind_{\mathcal D}\sum_{j\sim v}\eta_j^v]}{M(t)}
+ &\ge \frac{u}{D^2 M(t)}
+ \sum_{i\sim v}\sum_{\substack{j\sim v\\j\ne i}}\E[f_v(u+(1-u/D)\eta_i^v)\eta_j^v]\\
+ &\ge us-C(D^{-1}+\delta).
+\end{align*}
+Changing $\eta^v$ to $\widetilde\eta^v$ on the left costs at most $C(D^{-1}+e)$ by Lemma~\ref{le:otherlocal}. Counting direct second returns therefore gives
+\[
+ q\ge \frac{u}{D^2}\left(u D p_0+(1-u/D)[us-C(D^{-1}+\delta+e)]\right)
+ \ge \frac{u^2}{D^2}-C(D^{-3}+\delta+e/D^2).
+\]
+Combining the bounds, applying the lower bound on $e$ with positive coefficient $1-C/D^2$, gives
+\[
+ \E[f\xi_v]/M(t)\ge s+\frac{su}{D}+
+ \frac{su(2+u-su)}{D^2}-C(D^{-3}+\delta).
+\]
+The main part equals $\rsecond+\Delta$.
+\end{proof}
+
+\begin{lemma}\label{le:otherlocal}
+Given the state $\eta^v$ after the first weak stabilization with a particle held at $v$, at distance at least four from the exterior, we have
+\begin{align*}
+ \P(\mathcal E\mid\eta^v)&\ge \frac{u(1-C/D)}{D^4}
+ \left[\sum_{i\sim v}\sum_{\substack{y\sim i\\y\ne v}}(u^2+\eta_i^v)(u+\eta_y^v)\right.\\
+ &\hspace{40mm}\left.+
+ \sum_{\substack{v\sim i\sim y\sim k\sim v\\y\ne v,\ k\ne i}}
+ (u+\eta_i^v)(u+\eta_y^v)(u+\eta_k^v)\right],\\
+ \E\!\left[\ind_{\mathcal D}\sum_{i\sim v}|\widetilde\eta_i^v-\eta_i^v|\ \middle|\ \eta^v\right]
+ &\le C(1/D+\P(\mathcal E\mid\eta^v)).
+\end{align*}
+These bounds hold conditional on the entire initial weak history as well.
+\end{lemma}
+\begin{proof}
+These are the local tests from \texttt{overlap.tex}. For the first, propose an independent full binary tree of directions and new bits through step four after the single release. For each candidate path test its child indices against the emission counts determined on the path alone. Summing these expectations gives the displayed path factors, including $\E[(1+\eta_i^v-b_i)(u+b_i)]=u^2+\eta_i^v$ for the new bit $b_i$ used at the first visit to $i$. Forbid any off-path edge from landing at any path site. Given the path data, this loses at most a fraction $C/D$ since there are boundedly many other edges, each with a fresh uniform direction. It makes the successes disjoint and guarantees a non-direct return under breadth-first processing.
+
+For the second, a direct return costs at most $2/D$ for counting its immediate neighbor, and a double direct return costs at most $D/D^2$ even for counting every neighbor. When the immediate neighbor emits two jumps, designate one to be held pending before drawing their directions. Let $a$ be the probability, given the data so far, that the other is non-direct and its continuation reaches $v$. On this other jump being non-direct, the expectation of the number of distinct neighbors met in its continuation times the indicator of this case is at most $C D a$. Indeed, use the first instruction at each newly met neighbor as a test of probability $u/D$ of reaching $v$, which can be scheduled at once. Successes before or producing the first hit are disjoint. Count all $D$ neighbors after a hit. If the held jump is direct and no such hit occurs, delivering it leaves a single active particle at $v$ with no further changes before the second release. If the held jump is non-direct then the event counted by $a$ suffices for a non-direct first return, since that jump can be held until the hit. The held jump is independent with odds $1/(D-1)$ of being direct. Thus integrating the preceding bound for the case of a held direct jump, and summing over the two designations, costs at most $C\P(\mathcal E\mid\eta^v)$. The proof needs only the stated local paths and allows killing at exit elsewhere.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{pr:density}]
+The supremum defining $M(t)$ can equivalently be taken over the compact closure of the vectors $(\P_\alpha(H,N=j))_{0\le j\le|\Lambda|}$. Every maximizing vector at $t$ then satisfies the summed version of \eqref{eq:retention} with $\epsilon=0$, by approximation. In summing we give the boundary strip zero as a lower bound. Choose $d$ sufficiently large, then the minimum side $L_d$ sufficiently large and $t_d\in(0,1]$ sufficiently small so that the total loss from the error and boundary is at most $\Delta/4$ per site for $0\le t\le t_d$. The function $M$ is Lipschitz on this interval since all the functions being maximized are, with a common Lipschitz bound $|\Lambda|$. At every differentiability point in its interior, its derivative agrees with that of any maximizing function there, by tangency. Thus
+\[
+ M'(t)\le -|\Lambda|(\rsecond+3\Delta/4)M(t)
+\]
+almost everywhere. Since $M(0)=1$, integration and Markov's inequality at $t_d$ prove \eqref{eq:dense}.
+\end{proof}
+
+\section{Local balance of jumps}
+We work at fixed sufficiently large $d$ for the remainder. All constants may depend on $d$ and $\lambda$. We consider either a finite seeded history that has stabilized on the whole lattice, or stabilization of all initially active iid Bernoulli$(r)$ particles, with or without one extra at the origin, in a finite cube with killing on exit. In the seeded case regard the initial bit at the origin as replaced by a single active there. We may sample an iid field on the whole lattice in every case and ignore the variables not needed.
+
+Let $m(x)$ count jumps from $x$, zero outside a finite domain in the killed case. Write $\nu$ for initial particle counts and $\xi$ for final counts, putting the killed particles at their exterior landing sites for accounting. For each $y$ and nearest-neighbor vector $e$, let
+\[
+ E(y,e)=\#\{\text{jumps from }y\text{ to }y+e\}-m(y)/D .
+\]
+Write $Q=(I+P)/2$ for the lazy simple walk and $K_j^x(y)=\sum_{i=0}^{j-1}Q^i(x,y)$. The jump balance tested on $K_j^x$ is
+\begin{align}
+ \sum_y K_j^x(y)(\xi_y-\nu_y)
+ &=2((Q^j m)(x)-m(x))+\mathcal R(K_j^x),\label{eq:balance}\\
+ \mathcal R(\phi)&=\sum_{y,e} E(y,e)(\phi(y+e)-\phi(y)).\nonumber
+\end{align}
+Indeed the mean part of the divergence is $(P-I)m$, and outgoing errors sum to zero at each site. We use cubes $B(x,L)$ of maximum-norm radius $L$.
+
+We record simple estimates on the lazy kernel used below. For $j\ge1$,
+\begin{align}
+ \max_y Q^j(0,y)&\le C j^{-d/2},&
+ \sum_y |Q^j(0,y+e)-Q^j(0,y)| &\le Cj^{-1/2},\label{eq:heat}\\
+ \sum_{\|y\|_\infty\ge L}Q^j(0,y)&\le 2d\exp(-L^2/(2j)).\nonumber
+\end{align}
+The Fourier multiplier is $1/2+(2d)^{-1}\sum_i\cos t_i$, nonnegative and bounded by $\exp(-c\|t\|_2^2)$ on the frequency cube. This proves the first estimate by integration. For the second, choose a random axis each step and then an independent lazy step along it, with probabilities $1/4,1/2,1/4$. Conditional on the axis choices, the coordinate laws are independent and the one with $l$ choices has law $\mathrm{Bin}(2l,1/2)-l$. Its summed first differences are twice its maximum, of order at most $(l+1)^{-1/2}$ by the central binomial estimate. Binomial concentration for the number of choices proves the bound. The last estimate is Hoeffding's inequality in each coordinate. In particular,
+\begin{equation}\label{eq:gradient}
+ \sum_{y,e}|K_j^x(y+e)-K_j^x(y)|\le C\sqrt j .
+\end{equation}
+
+We will also restrict a terminal history to a subcube $U$ inside the domain. Prescribe for each site on its inner boundary the count of jumps into it from outside $U$. The restriction has the same departure counts and final occupations as stabilization in $U$, with these extra incoming particles and killing at exit. In fact one can delay their deliveries as in the original history. On the event all sites of $U$ were visited, one may start all its initial particles active. Delay each original sleeper until its first activation in the given history. This yields a legal stabilization with exactly the same jumps. This observation allows a union bound over deterministic incoming counts. Independence conditional on these counts is not needed.
+
+\section{A large local maximum needs an exceptional event}
+\begin{proposition}\label{pr:witness}
+There exist $a,c,C,b>0$ and $k_0$ such that for each $x$ and integer $k\ge k_0$ there is an event $\mathcal A(x,k)$ determined by initial bits and stacks in $B(x,3k)$, of probability at most $C\exp(-c k^a)$ uniformly over $0\le r\le r_+$. On its complement, every terminal history considered above satisfies
+\begin{equation}\label{eq:grow}
+ m(x)=k\quad\Longrightarrow\quad
+ \max_{y\in B(x,2k)}m(y)>k+b\lfloor k^{4/5}\rfloor .
+\end{equation}
+The event can be taken the same for all finite cubes and for the seeded system.
+\end{proposition}
+\begin{proof}
+We describe the exceptional events and throughout the proof assume that $m(x)=k$ and the right side of \eqref{eq:grow} fails, with $0<b\le1$ to be chosen. Thus the local maximum under consideration is at most $2k$. Put
+\[
+ j=\lfloor k^{4/5}\rfloor,\qquad R_0=\lfloor k^{0.42}\rfloor .
+\]
+
+\emph{Step 1. Full coverage near the point.}
+Require that for every $y\in B(x,2k)$ and every prefix of at most $2k$ jump directions at $y$, each direction count differs from its mean by at most $k^{0.51}$. By Hoeffding and a union bound the probability of failure is at most $C e^{-c k^{0.02}}$ after changing constants. Then $|\mathcal R(K_l^z)|\le C k^{0.51}\sqrt l$ by \eqref{eq:gradient} for $z\in B(x,2R_0)$ and $l\le k$.
+
+Use \eqref{eq:balance} with $l=\lfloor k^{0.9}\rfloor$ at $x$. Since $\nu_y\le2$ and $\xi_y\ge0$, we get
+\[
+ (Q^l m)(x)\ge k-l-C k^{0.51}\sqrt l=k-o(k).
+\]
+For a killed cube this implies $\dist_\infty(x,\Lambda^c)>k^{0.44}$, with $\Lambda$ denoting the domain here. Otherwise one coordinate of the walk has probability bounded below to be beyond a face at time $l$, by the ordinary one-dimensional central limit theorem at fixed $d$. There $m=0$, and everywhere in the support of the kernel it is at most $k+bj$, a contradiction.
+
+Next use $l=\lfloor k^{0.86}\rfloor$. We still have $(Q^l m)(x)\ge k-o(k)$. For $z\in B(x,2R_0)$ the same lower bound holds by the first difference estimate of \eqref{eq:heat}, since the cost is at most $C k R_0/\sqrt l=o(k)$. In \eqref{eq:balance} centered at $z$, the internal final occupation is at most one. The exterior contribution, if present, is $o(1)$ by the last bound in \eqref{eq:heat}, distance at least $k^{0.44}/2$, and at most $2Dk$ exits at any exterior point of the kernel support. Thus $m(z)\ge k-o(k)$ for all these $z$. In particular $B(x,2R_0)$ lies in the domain and is fully visited.
+
+\emph{Step 2. Positive mass change in the inner region.}
+Partition a neighborhood of $B(x,R_0)$ into disjoint integer cubes of side $L=\lceil k^{1/20}\rceil$, keeping those meeting this ball. All are in $B(x,2R_0)$ for large $k$. Require in each such cube $U$ that
+\begin{enumerate}
+\item the iid initial count plus one be at most $(r_++\Delta/16)|U|$,
+\item for all the initial counts permitted by our models and all deterministic incoming counts between $0$ and $2Dk$ at each inner boundary site, stabilization in $U$ with all these particles active either fails to visit every site or leaves at least $(\rsecond+\Delta/2)|U|$ particles.
+\end{enumerate}
+For the first condition use the upper tail of a binomial. For the second condition fix the initial bits. There are at most three choices of the treatment at the origin, and at most $(2Dk+1)^{C L^{d-1}}$ boundary vectors. The stacks are independent of the initial bits. Proposition~\ref{pr:density} gives the required bound on the failure probability, since $L/\log k\to\infty$. Even after summing over cubes this is at most $C e^{-c k^{a}}$ for some $a>0$.
+
+By Step 1 and the restriction observation, each of these cubes has
+\[
+ \sum_{y\in U}(\xi_y-\nu_y)\ge (3\Delta/16)|U|.
+\]
+Consequently
+\begin{equation}\label{eq:positive}
+ \sum_y K_j^x(y)(\xi_y-\nu_y)\ge (\Delta/8)j
+\end{equation}
+for large $k$. To see this, the kernel has mass $j$ and outside the chosen cubes its mass is $o(1)$ by \eqref{eq:heat}. There the summands have $\xi_y-\nu_y\ge-2$. Inside the cubes replace the kernel by its cube averages. The summed absolute change in weights is at most $C L\sqrt j$ by \eqref{eq:gradient}. Indeed on each cube the sum of absolute deviations from the average is bounded by $C L$ times the sum of internal absolute nearest-neighbor differences, by averaging over pairs and using paths that change coordinates in order. Each edge lies on at most $C L^{d+1}$ such ordered paths before division by the volume. The error is $o(j)$ since $|\xi_y-\nu_y|\le2$ inside.
+
+\emph{Step 3. Improving the direction error.}
+The bound in Step 1 on the noise is insufficient on the scale of \eqref{eq:positive}. Split $K_j^x$ into the time-zero term and sums $\phi=\sum_{i=l}^{l'-1} Q^i(x,\cdot)$ with $l$ a power of two and $l'=\min(2l,j)$. For such a sum,
+\begin{equation}\label{eq:l2}
+ \sum_y\left(\max_e|\phi(y+e)-\phi(y)|\right)^2\le C l^{1-d/2}.
+\end{equation}
+Indeed the sum of all squared edge differences is $2D\langle\phi,(I-P)\phi\rangle$ in the usual counting inner product. Use $I-P=2(I-Q)$, telescope one time sum and use \eqref{eq:heat} on the other.
+
+For each $l$ use the cube $U_l=B(x,\lceil\sqrt l\log k\rceil)$, contained in $B(x,2R_0)$ for sufficiently large $k$. The contribution from departures outside $U_l$ to $\mathcal R(\phi)$ is $o(k^{-2})$ by \eqref{eq:heat}. In fact gradients there have summed absolute value at most $C l e^{-c(\log k)^2}$ and only departures in $B(x,2k)$ enter the sum.
+
+Require the following bound for stabilization in $U_l$ for every initial and incoming choice as in Step 2, whenever all departure counts inside are at most $2k$,
+\begin{equation}\label{eq:noise}
+ \left|\sum_{y\in U_l,e}E(y,e)(\phi(y+e)-\phi(y))\right|
+ \le k^{0.55} l^{1/4}(\log k)^{d/2}.
+\end{equation}
+Use the actual destination of every exit for evaluating $\phi$. For a fixed choice of counts expose the directions at the successive departures, stopping before any site would exceed $2k$ jumps. The centered increments have conditional mean zero given each departure site $y$, with absolute value at most twice the corresponding gradient maximum in \eqref{eq:l2}. The sum of squared bounds is at most $C k l^{1-d/2}$. The exponential martingale bound (conditional Hoeffding, with these predictable bounds) therefore gives failure probability at most
+\[
+ 2\exp\big(-c k^{0.1} l^{(d-1)/2}(\log k)^d\big).
+\]
+For the union over incoming vectors the logarithm of their number is at most $C l^{(d-1)/2}(\log k)^d$. This leaves stretched exponential decay in $k$, also after summing over the time intervals. As before the original history uses one of these inputs and has full coverage in the cube. Thus \eqref{eq:noise} is valid for its counts. For time zero use Step 1. Summing gives
+\[
+ |\mathcal R(K_j^x)|\le C k^{0.51}+C k^{0.55}j^{1/4}(\log k)^{d/2}+o(1)=o(j).
+\]
+
+Finally \eqref{eq:balance} and the assumed local upper bound on $m$ give at most $2bj+o(j)$ for the left side of \eqref{eq:positive}. Take $b=\Delta/32$ for a contradiction. The union of the failure events in the three steps is the claimed $\mathcal A(x,k)$. The bounds apply to the whole family of terminal histories because all the tested inputs are deterministic once the initial bits are fixed, and no choice of the outer domain enters the tests.
+\end{proof}
+
+\section{A local upper envelope and connected sets}
+For each dyadic integer $j\ge k_0$ let $\mathcal B(x,j)$ be the event that some $\mathcal A(y,k)$ occurs with $j\le k<2j$ and $\|y-x\|_\infty\le C_1 j^2$. Take $C_1$ sufficiently large. By Proposition~\ref{pr:witness},
+\begin{equation}\label{eq:bad}
+ \P(\mathcal B(x,j))\le C e^{-c j^a},
+ \qquad \mathcal B(x,j)\text{ depends only on data in }B(x,C_2 j^2).
+\end{equation}
+Changing constants in stretched exponential bounds is harmless. For any of the terminal histories, starting from a value $m(x)\ge k_0$ one can follow increasing values by \eqref{eq:grow} until reaching some $y$ with $\mathcal A(y,m(y))$. In fact strict increase already suffices. There are at most $m(y)$ steps, each of length at most $2m(y)$, since the terminal history is finite. Thus for any sufficiently large dyadic $j_0$,
+\begin{equation}\label{eq:envelope}
+ m(x)\le 2j_0+\sum_{j\ge j_0\ \mathrm{dyadic}} 2j\,\ind_{\mathcal B(x,j)}=:U(x).
+\end{equation}
+A more direct tail estimate follows by taking $j_0$ a dyadic number of order $k/4$ to bound $\P(m(x)\ge k)$ by $\sum_{j\ge j_0}C e^{-c j^a}$. This proves \eqref{eq:site} in every finite cube. Monotone exhaustion then gives the assertion on the whole lattice. Equivalently, the bound applies to the supremum over all finite legal histories by the stack comparison in a large enough box. For infinite initial data this is the usual sitewise odometer obtained by finite exhaustion. In particular there can be no infinite local activity.
+
+\begin{lemma}\label{le:animal}
+For $j_0$ sufficiently large there are $C,c,\beta>0$ such that for all integers $l\ge1$,
+\[
+ \P\left(\exists\, W\ni0\text{ connected},\ |W|\le l,\
+          \sum_{x\in W}U(x)>C l\right)\le C e^{-c l^\beta}.
+\]
+\end{lemma}
+\begin{proof}
+Use a fixed integer $p>2d+3$. For $j\ge l^{1/(2p)}$ the chance of any mark $\mathcal B(x,j)$ within distance $l$ of zero, summed over the dyadic $j$ in question, has the asserted form by \eqref{eq:bad}. For a smaller $j\ge j_0$ we bound the chance that some such $W$ has at least $l/j^2$ marked sites.
+
+Partition the lattice into cubes of side $L=j^p$ with fixed origin convention. Any connected set of size at most $l$ containing zero meets a connected collection of at most $C(l/L+1)$ cubes containing the origin cube. Traverse a spanning tree in at most $2l$ steps and split the walk into pieces of length at most $L$, each meeting boundedly many cubes. By the same traversal bound on the cube lattice there are at most $\exp(C l/L)$ possible collections, using $L\le \sqrt l$. A fixed collection has at most $C l L^{d-1}$ candidate sites. Color these sites by their coordinates modulo $\lceil 3 C_2 j^2\rceil+1$, with at most $C_3 j^{2d}$ colors. Within a color the events in \eqref{eq:bad} are independent.
+
+The event in question forces at least $m=\lceil l/(C_3 j^{2+2d})\rceil$ marked sites in some color. For a given collection and color the probability is at most
+\[
+ \binom{\lceil C l L^{d-1}\rceil}{m}(C e^{-c j^a})^m\le e^{-c' j^a m}.
+\]
+Indeed the ratio of the number of candidates to $m$ is at most a fixed polynomial in $j$, absorbed by increasing $j_0$. The number of collections costs at most $\exp(C l/j^p)$, absorbed by half of this exponent for $j_0$ large. Since $j\le l^{1/(2p)}$, $m\ge c l^{1/2}$, and even after summing over colors and scales the failure probability has stretched exponential decay. Outside these failures the sum of the nonconstant terms of \eqref{eq:envelope} over $W$ is at most $\sum_{j\ge j_0\ \mathrm{dyadic}}2l/j$, proving the claim.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{th:main}]
+In the seeded system with finite range the number of jumps is almost surely finite. Indeed an infinitely firing site would send infinitely many particles to each neighbor, forcing infinite range by the particle bound in every finite set. Its visited set is connected and contains $0$. Therefore $J\le\sum_{x\in V}U(x)$ on finite range, and Lemma~\ref{le:animal} with $l=\lfloor c n\rfloor$ gives \eqref{eq:compare} by taking $c$ sufficiently small. Finally $J\ge R-1$ and \eqref{eq:compare} transfer both upper and lower bounds between the tails, with a constant rescaling of their arguments and an error smaller than any power. Since $\rho_*\le r_+$ for large $d$ by \texttt{memory.tex}, this proves the stated equivalence.
+\end{proof}
+
+\paragraph{Remaining question.}
+Neither a power-law estimate for the range at the actual threshold nor a linear survival estimate arbitrarily close to it at fixed dimension is proved here.
+\end{document}

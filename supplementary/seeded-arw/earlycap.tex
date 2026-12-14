@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[bookmarksnumbered,hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\numberwithin{equation}{section}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\st}{\preceq_{\rm st}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\norm}[1]{\left\Vert #1\right\Vert}
+\newcommand{\abs}[1]{\left| #1\right|}
+
+\newcommand{\dd}{\mathrm d}
+\newcommand{\rc}{\rho_*}
+\newcommand{\Tor}{\mathbb T}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Id}{I_{\mathrm{op}}}
+\title{A cap on early growth of seeded activated random walk\\with arbitrary finite inputs in high dimensions}
+\author{Research manuscript for WP3}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+At the true seeding threshold, for every prescribed power of the dimension, we give exponential tails on the scale of the fourth power of radius for stabilization in a ball up to that power of the dimension. The estimates include arbitrary additional particles. They give a polynomial cost for restarting an exploration with a prescribed finite set of exposed sites, through the indicated scales. We combine the tilted release expansion and the spatial correction for the local rewards, using a small killing rate only outside the ball.
+\end{abstract}
+
+\section{Statement and application}
+
+Use simple nearest-neighbor activated random walk with fixed sleep rate $\lambda>0$, jump rate one and
+\[
+ D=2d,\qquad \tau=D^{-1},\qquad
+ s=\lambda/(1+\lambda),\quad u=1-s .
+\]
+Write $\rc$ for the threshold for unbounded range starting with one active and iid Bernoulli$(r)$ sleepers off its site, as in the grant. We work with iid Bernoulli$(r)$ sleepers everywhere and a deterministic finite multiset of active inputs $\alpha$, with $m=|\alpha|$. Count all jumps, including the last one to the sink. Use $B_L(x)$ for a lattice ball of \emph{Euclidean} radius $L$.
+
+\begin{theorem}\label{t:main}
+There are constants $a,b>0$ depending on $\lambda$ only, with the following property. For every fixed $k>0$, in all sufficiently high dimensions depending also on $k$, whenever
+\begin{equation}\label{eq:range}
+ 1\le L\le D^k,\qquad 0\le r\le \rc+a L^{-2},\quad r\le1 ,
+\end{equation}
+the number $J_L$ of jumps in $B_L(x)$ killed on exit satisfies
+\begin{equation}\label{eq:mgf}
+ \log \E\exp(b J_L/L^4)\le m/L^2 .
+\end{equation}
+Inputs here are in the ball. One may omit sleepers at any specified sites.
+\end{theorem}
+
+One consequence concerns a single tree of deliveries processed by generations. Each arrival at an old bit $c$ leaves a fresh Bernoulli$(s)$ bit $b'$ and produces $1+c-b'$ pending jumps. The initial arrival is at depth zero and the jumps it emits lead to depth one. For $h\le D^k$ the number of arrivals through depth $h$ is at most one plus $J_h$ from the same seed, in the ball centered there, by performing this prefix before the remaining stabilization. The bound applies with or without a sleeper at the seed. This gives an exponential upper tail on scale $h^4$ for the number of vertices exposed through a prescribed generation.
+
+More generally after any finite history revealed by the ordinary online rule, suppose $m'$ deliveries remain and all their positions are specified. Let $A$ be the finite set of exposed sites, with arbitrary stored bits. Unused local instructions are fresh and all unexposed bits remain independent. In a ball as above containing the delivery positions we can bound the continuation by the theorem with $m=m'+|A|$. For each exposed site add one active input on top of a new iid sleeper field. This dominates even a stored bit one, since an additional active particle in place of a sleeper can only increase the odometer. The comparison uses fresh gap and direction stacks, with the cumulative emission order from Section 2 of \texttt{threshold.tex}. In particular $h$ more generations can be treated whenever the ball contains their support with the one-step margin needed for their incoming jumps. No assumptions on the likelihood of the given history enter this bound.
+
+The theorem does not allow $k$ to increase with $d$. We prove it using \texttt{orders.tex}, \texttt{tilt.tex} and \texttt{spatial.tex}, referring also to their release estimates in \texttt{releases.tex}. Dependence of constants $C_q$ on a fixed expansion order and its cutoffs is permitted, whereas $C_\lambda$ is independent of that order once $D$ is sufficiently large.
+
+\section{A finite network and a test function}
+
+We prove a bound for $\ell=\max(L,L_0)$ with $L_0$ a sufficiently large constant independent of $D,k$. Translate the center to zero. Work on a sufficiently large even torus for all arguments below. Use a killing probability $\theta_y$ per emitted jump depending only on its source $y$, with
+\[
+ \theta_y=0 \quad (|y|_2\le\ell),\qquad
+ \theta_y=A/\ell^2 \quad (|y|_2>\ell),
+\]
+where $A$ is a fixed absolute constant and $L_0^2\ge2A$. Write $P$ for the simple walk on the torus without killing. There is a function $W$ satisfying
+\begin{align}
+ &1\le W\le C,\quad \sup|\nabla W|\le C/\ell,\qquad
+ \sup_{i,j}|\nabla_i\nabla_j W|\le C/\ell^2,\label{eq:weight}\\
+ &W(y)-(1-\theta_y)PW(y)\ge \ell^{-2}\quad\text{everywhere}.\label{eq:drift}
+\end{align}
+In the first line take coordinate differences, including mixed differences. Choose a smooth function of $|y|_2^2/\ell^2$ equal to $10-|y|_2^2/\ell^2$ inside radius $3\ell/2$ and flat beyond $2\ell$, bounded between one and ten. All coordinate derivative bounds including the second derivatives have dimension-free constants by the chain rule. In the inner ball $W-PW=\ell^{-2}$ exactly. Elsewhere $|W-PW|\le C/\ell^2$, so take $A>C+1$.
+
+Write $J$ for the total number of jumps. Stabilization is finite with all moments for fixed torus, since the particle count is bounded and a prescribed finite sequence of directions and losses can route every moving particle to a killing site and kill it, using no successful sleeps. More explicitly one can use the distance to a site of positive killing as a decreasing potential for each move towards it, killing there, and force only jumps whenever a particle is active. This gives a uniform positive termination probability in bounded batches. Monotonicity under delayed deliveries and additional inputs gives $J_L\le J$ in a coupling.
+
+Let $F$ be a bounded nonnegative increasing observation of the visit indicators and the numbers of departures at the sites, $\E F>0$, with no explicit dependence on $r$. Set
+\[
+ \dd\Q=(F/\E F)\dd\P,\quad \HH=\E_{\Q}\log(F/\E F),\quad
+ M=\E_{\Q} J,\quad E=\sqrt{(M+m)\HH}.
+\]
+Let $I_y$ indicate a visit, including the initial sources, $T_y=\E_\Q I_y$, $T=\sum T_y$, $g_y$ the tilted expected departures, $\xi_y$ the terminal bit, $U_y=\E_\Q(\xi_y-r)$ and $\langle Z\rangle_W=\sum W(y) Z_y$. Then $T\le M+m$ and
+\begin{equation}\label{eq:balance}
+ \langle U\rangle_W+\ell^{-2}M\le C(m+E).
+\end{equation}
+Indeed unused bits at unvisited sites retain their original law. First-visit bit draws and the directions and retentions of jumps can be compared to fresh draws by the entropy bound, Section 3 of \texttt{tilt.tex}, with at most $C E$ expected mismatches. This bound uses the entropy chain rule and Cauchy--Schwarz on the predictable draws, with mean count at most $C(M+m)$. Under a reference jump from $y$ the mean $W$ value of its destination, zero on loss, is $(1-\theta_y)PW(y)$. Apply \eqref{eq:drift} to mass balance.
+
+
+
+\section{Matching the homogeneous coefficient}
+
+Fix $q\ge4$ for now and take all the fixed cutoffs of \texttt{spatial.tex}, Sections 2 and 3. We need the following joint form of the estimates. The coefficient $A_*(\tau,1,z)$ is that of Section 5 of \texttt{orders.tex}, at retention one.
+
+\begin{lemma}\label{l:joint}
+For $r=s+z\tau$ with $|z-su|\le su/2$,
+\begin{equation}\label{eq:joint}
+ \langle U\rangle_W\ge
+ A_*(\tau,1,z)\langle T\rangle_W
+ -C_q(\tau^q+\tau/\ell^2)T-C_\lambda E .
+\end{equation}
+For $r$ in a fixed neighborhood of $s$ in $(0,1)$ we also have
+\begin{equation}\label{eq:crude}
+ \langle U\rangle_W\ge(s-r)\langle T\rangle_W-C_\lambda E .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We give the details of combining the estimates since the killing law varies and the observation and spatial weight are used at the same time.
+
+\paragraph{Held sites.}
+For a set $S$ of weak sites, keep a last active there after a visit, sending only compulsory jumps, and use the subscripts $S$ on observations of that procedure. Write $d_j=\E(F-F_{\{j\}})/\E F$. As in Section 3 of \texttt{tilt.tex},
+\[
+ \sum_j d_j\le C_\lambda E,\qquad
+ 0\le \E(F_S-F_{S\cup\{j\}})/\E F\le s^{-|S|}d_j
+ \quad(j\notin S).
+\]
+The first bound uses the one-bit comparison of \texttt{response.tex} and the first-visit entropy estimate for the density score. The second uses the next sleeps at held sites. Neither argument assumes common retention since the retained directions and losses can be fixed in the gap comparison. On a hit at a single weak site $j$, the first release sleeps with conditional probability $s$, independently of $F_{\{j\}}$. This already gives $\E_\Q[I_j\xi_j]\ge s(T_j-d_j)$. Misses carry unchanged bits, proving \eqref{eq:crude}.
+
+\paragraph{Release expansion.}
+Apply the rules of Section 4 of \texttt{tilt.tex} at each original root $a$ with factor $W(a)$. Every dropped weight costs at most the bound there times $\sup W$. The initial error from stopping the release tree at depth $2q$ is positive at least $(s/2)Z_{jj}$ before the spatial weighting, where $Z_{jx}$ is the probability of a later hit at $x$ in the single-site release at $j$, including the hit at $j$ and weighted by $F_{\{j\}}/\E F$. Indeed the proof of the rerouting estimate in \texttt{releases.tex}, Section 2, still applies. Every forced retention costs at most a factor two, the number of forced steps is bounded, and directions given retention are uniform. The later-hit comparison with additional weak sites uses only the forced sleeps and holds with the same change in constants. The shell estimate $\sum_{\dist(j,x)=a}Z_{jx}\le C_aD^a Z_{jj}$ still follows by testing shortest paths with each retention probability at least $1/2$. Thus all later truncation errors are absorbed by the initial positive term by the two-slot estimate from \texttt{releases.tex}, since $1\le W\le C$.
+
+In the \emph{truncated} coefficients we may use retention one everywhere at an additional cost of $C_q\tau \ell^{-2} T$. To justify the factor $\tau$, use the independent binary trees of proposals from Lemma 3.1 of \texttt{releases.tex}, including independent uniforms for losses. The no-delivery term of a centered release is $s-r$ times the remaining expression and is independent of retention. All other nontrivial corrections require a proposed positive-length hit on a specified slot. Mark the last edge into that slot, at cost $\tau$, and discard further restrictions as in the cited lemma. A discrepancy from the unit-retention calculation requires also a uniform below $A/\ell^2$ on some proposed edge. Test for this on the full bounded tree, independently of the directions even if it is the same edge. Thus the absolute difference of coefficients for a correction admits the very same one-slot bound with an extra $C_q/\ell^2$. Here one can first list the old slots and all proposed positions, expand in the bounded bit basis on their union, and take zero coefficients for unused slots. This puts the two calculations on the same list. Free deletions and inclusion-exclusion conversions do not involve retention. Telescoping the finitely many corrections, every changed term has at least one correction and a required visit, giving the claimed cost upon summation. The one-slot and two-slot estimates themselves for the inhomogeneous calculation need only the direction probabilities and the bound one for retention.
+
+Use the resulting unit-retention singleton coefficients $a_{av}$ and residual coefficients $c_{a,B}$ of Section 2 of \texttt{spatial.tex}. Write $Q(B)=\E_\Q\prod_{i\in B}I_i$ and $\beta=su(-z+2su)>0$. We have obtained
+\begin{align*}
+ \langle U\rangle_W\ge{}&
+ \sum_{a,v} W(a)a_{av}T_v+
+ \beta\tau^3\sum_{a}\sum_{i\sim a} W(a)Q(\{a,i\})\\
+ &+\sum_{a,B:\ |B|\ge2}W(a)c_{a,B}Q(B)
+ -C_q(\tau^q+\tau/\ell^2)T-C_\lambda E.
+\end{align*}
+The leading loss of a weight is $O_\lambda(E)$ and all weight losses after a prior correction are $O_q(\tau E)$, as in the cited tilted expansion. This explains the order-independent constant on $E$. By the singleton calculation in \texttt{spatial.tex}, the first sum equals $A_0\langle T\rangle_W+O_q(\tau^2 T/\ell^2)$, using \eqref{eq:weight} and the symmetric displacements of the homogeneous coefficients.
+
+
+\paragraph{The postponed forest.}
+Use exactly the schedule of \texttt{orders.tex}, Section 3, with the actual retention at each jump. Let $B_{\rm far}$ be the tilted expected number of ordered adjacent visited pairs whose first accepted vertices are at tree distance greater than the fixed distance cutoff $L_{\rm f}$, counting different trees at infinite distance. Let $K_{\rm bl}$ count blocked proposals. Section 5 of \texttt{tilt.tex} gives, for the finite kernel cutoff $L_1$ of the residuals,
+\begin{align*}
+ \E_\Q K_{\rm bl}
+ +\sum_{j=1}^{L_1}\E_\Q
+ \sum_{x\ne y} I_x I_y P^j(x,y)\ind_{\{\dist_{\rm tree}(v_x,v_y)>L_{\rm f}\}}
+ \le C_q(\tau B_{\rm far}+\tau^q T+E+\ell^{-2}T),
+\end{align*}
+where $v_x$ denotes a first accepted vertex. Indeed pair with unit-retention reference draws for the tree records, of which there are at most $C_q$ per visited site. The entropy comparison to the original law costs at most $C_q E$ mismatches in expectation, and replacing each reference retention by one costs at most $C_q\ell^{-2}T$ more. The emission-order tests for moving one end of a kernel toward the other and the delivery-order estimates for bounded coincidences in the reference tree then apply without change. Comparisons are made only for the tested tree records, excluding the intervening stabilizations on used sites. The order equivalence needed here holds also with site-dependent losses, decided at the origin of the edge.
+
+The far part of the leading pair term is at least $\beta\tau^3 B_{\rm far}$. For the residual terms of tree diameter above $L_{\rm f}$, use the preceding display with the two-slot kernel bound $C_q\tau^3\sum_{l=1}^{L_1}P^l(v,w)$ for the absolute coefficients summed over the original roots and all sets containing $v,w$. This costs at most
+\[
+ C_q\tau^3(\tau B_{\rm far}+\tau^q T+E+\ell^{-2}T).
+\]
+The remaining close terms including the leading pair reward are assigned to the last common ancestor of the first vertices. Apply the spatial state equation in Section 2 of \texttt{spatial.tex} with unit retention. Its scalar and vector correctors have norms at most $C_q\tau^3$, the latter in the $\ell^1$ norm over components. The error of the spatial Taylor formula is at most $C_q\tau^3/\ell^2$ per accepted vertex by \eqref{eq:weight}. The ideal root mean of the corrected value vanishes. When telescoping this equation in the actual forest use the reference comparisons just described, including in the initialization. A block or a mismatch can affect only boundedly many forward groups, and the values in each group are bounded by $C_q\tau^3$. Thus the close contribution equals
+\[
+ a_*\langle T\rangle_W+
+ O_q\left(\tau^3(\tau B_{\rm far}+\tau^q T+E+\ell^{-2}T)\right),
+\]
+where $A_*=A_0+a_*$. These equations use an ideal transition only for bounded subtrees, even at retention one. Their inversion at this parameter was justified in the cited spatial and scalar calculations. Since $\beta\ge s^2u^2/2$ and $D$ is sufficiently large depending on $q,\lambda$, the far and mismatch errors are absorbed as in \eqref{eq:joint}. This proves the lemma.
+\end{proof}
+
+\section{Choice of scale}
+
+Take a fixed $q>\max(2k,4)$ and first choose a small constant $c_1>0$ depending only on $\lambda$. By monotonicity it suffices to estimate the torus experiment at $r=\rc+c_2/\ell^2$, with $c_2$ sufficiently small depending only on $\lambda,c_1$. Indeed we may take $a\le c_2/L_0^2$. By \texttt{orders.tex}, $\rc=s+su\tau+O_\lambda(\tau^2)$. We show
+\begin{equation}\label{eq:lower}
+ \langle U\rangle_W\ge -\tfrac12\ell^{-2}(M+m)-C_\lambda E.
+\end{equation}
+If $\ell^2<c_1D$, this follows from \eqref{eq:crude}, taking $c_1,c_2$ small enough, since $(r-s)\ell^2\le C_\lambda c_1+c_2$. If $\ell^2\ge c_1D$ then $|z-su|\le su/2$ for $D$ large and $c_2$ sufficiently small. In this case Section 5 and Theorem 1.1 of \texttt{orders.tex} give
+\[
+ A_*(\tau,1,z)\ge -2c_2/\ell^2-C_q\tau^q .
+\]
+Indeed the scalar is the reciprocal ideal mean fresh count up to $O_q(\tau^q)$, analytically extended through its zero within $O_q(\tau^q)$ of $\rc$, with density derivative $-1+O_q(\tau)$. Now $\ell^2\tau^q\to0$ uniformly over the required scales as $D$ grows, and $C_q\tau\to0$. Apply \eqref{eq:joint}, using $T\le M+m$, to conclude \eqref{eq:lower} by further decreasing $c_2$ if necessary.
+
+Combining with \eqref{eq:balance} and absorbing the square root gives a constant $C_\lambda$ independent of $k$ for which
+\[
+ M\le C_\lambda(\ell^2 m+\ell^4\HH).
+\]
+Use $F=\exp(t(J\wedge n))$ with $n$ finite, $0\le t\le c_3/\ell^4$ for a small constant $c_3$ depending only on $\lambda$. Then $\HH\le t M$ and the log moment derivative is at most $M\le2 C_\lambda\ell^2 m$. Integrate and let $n$ increase. Since $1\le\ell/L\le L_0$, a sufficiently small $b>0$ gives \eqref{eq:mgf} by the domination $J_L\le J$.
+
+\paragraph{Limitation.}
+The increasing-weight and spatial comparisons above use a fixed number of local corrections and a fixed memory depth. Making the exponent $k$ larger requires increasing both before choosing the dimension. To use polynomial caps at unbounded scales in a fixed dimension one would need a further improvement of the scalar estimate or a different source of growth control.
+\end{document}

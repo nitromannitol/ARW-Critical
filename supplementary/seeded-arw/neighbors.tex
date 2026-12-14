@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\title{A bound on new neighbors after a release\\and the critical window for seeded activated random walk}
+\author{Research note for WP3, Problem \texttt{p:ucd}}
+\date{}
+\begin{document}
+\maketitle
+\section{Statement}
+Use the simple nearest-neighbor model on $\Z^d$ with jump rate one and sleep rate $\lambda>0$. A lone active particle can sleep and an arrival wakes a sleeper. In the problem there is a single active particle at the origin, with independent Bernoulli$(\rho)$ sleepers elsewhere. Let $R$ count sites ever active, $J$ count jumps, $\theta(\rho)=\P_\rho(R=\infty)$ and $\rho_*=\inf\{\rho:\theta(\rho)>0\}$. Write
+\[
+ D=2d,\quad s=\lambda/(1+\lambda),\quad u=1-s,\quad \mu=s+su/D .
+\]
+Constants may depend on $\lambda$.
+\begin{theorem}\label{th:bounds}
+For fixed $\lambda>0$ and all sufficiently large $d$,
+\begin{align}
+ |\rho_*-\mu| &\le C D^{-2}, \label{eq:loc}\\
+ c(\rho-\rho_*)\le\theta(\rho)&\le C(\rho-\rho_*)\quad\text{when }\rho\ge \rho_*+K D^{-2},\label{eq:surv}\\
+ \theta(\rho_*)&\le C D^{-2}.\label{eq:critical}
+\end{align}
+For any fixed $A,B>0$ and sufficiently large $d$, uniformly for $|\rho-\rho_*|\le B D^{-2}$ and $1\le n\le A D^4$,
+\[
+ \P_\rho(R\ge n)\asymp_{\lambda,A,B} n^{-1/2},\qquad
+ \P_\rho(J\ge n)\asymp_{\lambda,A,B} n^{-1/2}.
+\]
+\end{theorem}
+The proof of the upper bound on $\rho_*$ and the lower bound on survival uses the immediate-return comparison in \texttt{returns.tex}. We sharpen the opposite bound from \texttt{threshold.tex} by counting the effect of releasing a particle at a neighbor instead of applying concentration at each site separately. All estimates below for killed systems use the instruction representation and comparison in Section 2 of \texttt{threshold.tex}.
+
+\section{New neighbors after a release}
+Take a finite volume $K_0$ with killing at exit. For now put iid Bernoulli$(\rho)$ sleepers at \emph{all} sites and a deterministic finite number of additional active particles with counts $\alpha(x)\ge0$ in $K_0$. When the two kinds coincide they are all active. The geometric termination argument uses the particle bound $|K_0|+\sum_x\alpha(x)$ in this case. The initial sleeper bits are revealed only on first activation. We use $H_x$ for the event of a visit, including having an additional particle initially, and $T_x=\P(H_x)$. Denote the final occupation by $\xi_x$. Define
+\[
+ X_x=\P(H_x,\xi_x=1)-sT_x .
+\]
+Weak stabilization at $x$ keeps one active particle there after a visit and stabilizes all other sites. Leave an unvisited site alone. A weak site can send out particles while it has at least two. The event of its own visit is unaffected by keeping a site weak. Denote the visited set with $w$ weak by $V^w$, and put
+\[
+ L_{wv}=\P(H_v,\ v\notin V^w).
+\]
+Here both procedures use the same stacks. The weak visited set is contained in the ordinary one, by continuing weak stabilization to ordinary stabilization.
+
+\begin{lemma}\label{le:neighbor}
+We have $X_w\ge0$ and
+\[
+ \sum_{v\in K_0:\,v\sim w} L_{wv}\le (1+1/u)D X_w/s .
+\]
+\end{lemma}
+\begin{proof}
+On $H_w$ release the particle left at $w$ by weak stabilization. Its next instruction is fresh. If it sleeps, the whole system is stable. Otherwise stabilize weakly at $w$ again. Let $\mathcal B_w$ denote the event that $w$ was visited, this release was a jump, and some particle returned to $w$ before the second weak stabilization ended. The first return suffices to leave an active particle at $w$ after that stabilization. Its next instruction gives another chance $s$ of final retention. Thus $X_w\ge s\P(\mathcal B_w)$.
+
+Run the continuation so that, until the first return to $w$, each newly visited neighbor $v$ of $w$ outside $V^w$ is toppled next. This is possible since at most one new neighbor is reached in one jump. That instruction goes to $w$ with probability $u/D$, independently of the history leading to that first visit. The successes of these tests before or producing the first return are mutually exclusive and imply $\mathcal B_w$. Thus the expected number of new neighbors up to the first return (or until stabilization if there is none) is at most $D\P(\mathcal B_w)/u$. After a first return there are at most $D$ further new neighbors, and that part occurs only on $\mathcal B_w$. Their combined expected number is the sum in the lemma by order independence.
+\end{proof}
+
+\section{Weighted retention}
+Assume $\rho\ge s$. Write $P_{K_0}$ for the killed walk matrix. Take nonnegative weights $\varphi$ with $\varphi(v)\le 2\varphi(w)$ for neighboring sites in $K_0$. Let $B_x$ be the expected number of exits from $x$. We claim
+\begin{equation}\label{eq:weighted}
+ \sum_x\varphi(x)(X_x+B_x)\ge
+ (su/D-C_0/D^2)\sum_x\varphi(x)T_x .
+\end{equation}
+To see this let $\xi^v_w$ be the occupation at $w\sim v$ after weak stabilization at $v$, and $k_v$ the number of neighbors of $v$ inside. First keep $v,w$ both weak. The event of visiting $v$ then has probability $T_v-L_{wv}$, since the extra weak rule at $v$ only acts once $v$ is reached. If $w$ has also been visited, release $w$ while $v$ stays weak. A sleep at this release, of conditional probability $s$, leaves the system weakly stable at $v$. If $w$ is unvisited, its bit is still Bernoulli$(\rho)$. Therefore
+\[
+ \E[\ind_{H_v}\xi^v_w]\ge s(T_v-L_{wv}).
+\]
+On $H_v$ release the single particle at $v$ after weak stabilization there. It exits with probability $u(D-k_v)/D$. If it jumps to an interior neighbor $w$, locally stabilize $w$. The chance to send at least one particle straight back to $v$ is $u/D$ if $w$ was empty and $(1+u)/D-u/D^2$ if occupied. With such a return, weakly stabilize again at $v$ and use the chance $s$ of a final sleep. Consequently
+\[
+ X_v+B_v\ge
+ \frac{u(D-k_v)}{D}T_v+
+ \frac{su}{D^2}
+ \left(uk_vT_v+(1-u/D)\sum_{w\sim v,\ w\in K_0}\E[\ind_{H_v}\xi^v_w]\right).
+\]
+Since $u+s=1$ and the exit term covers missing neighbors, this gives
+\[
+ X_v+B_v\ge
+ (su/D-C/D^2)T_v-\frac{C}{D^2}\sum_{w\sim v,\ w\in K_0} L_{wv}.
+\]
+Multiply by the weights and sum. The last subtraction is at most $(C'/D)\sum_w\varphi(w)X_w$ by Lemma~\ref{le:neighbor}. Move it to the left, use $B_w\ge0$ and divide by $1+C'/D$ to obtain \eqref{eq:weighted}.
+
+With unit weights, conservation and independence of first visits from the initial bit give
+\[
+ \sum_x(X_x+B_x)=\sum_x\alpha(x)+(\rho-s)\sum_x T_x .
+\]
+In particular, for $r_b=\mu-C_0/D^2$,
+\begin{equation}\label{eq:susc}
+ \E_\rho R\le\frac{\sum_x\alpha(x)}{r_b-\rho}\qquad(s\le \rho<r_b).
+\end{equation}
+This holds in infinite volume by exhaustion, and bounds the range from the single seed in the question by monotonicity (remove the possible sleeper at the origin). Thus $\rho_*\ge r_b$ by monotonicity. Theorem 1 of \texttt{returns.tex} proves the upper bound in \eqref{eq:loc}.
+
+
+There is also uniform spatial control at this lower bound on the threshold. Let $G_\alpha(x)$ denote expected departures at $x$ from the given extra particles. Let $G_{\rm rw}=\sum_{j\ge0}P^j$ be the infinite-volume simple random walk Green kernel. Then
+\begin{equation}\label{eq:spatial}
+ G_\alpha(x)\le \sum_y\alpha(y)\sum_z G_{\rm rw}(y,z)2^{-\|z-x\|_1}
+ \qquad(0\le\rho\le r_b).
+\end{equation}
+Indeed, use the inner sum as the test function $\varphi(y)$. It is bounded and tends to zero at infinity in $d\ge3$, by transience and decay of the walk Green kernel (equivalently use the Fourier multiplier $(1-d^{-1}\sum_j\cos t_j)^{-1}$, integrable in $d>2$). By translation of the summation variable it satisfies the weight condition. In $K_0$ write $g(y)$ for expected departures, finite by geometric termination. Expected inflow is $P_{K_0}g$, by freshness of each jump direction. Thus $X=\alpha+(\rho-s)T-(I-P_{K_0})g$. For $s\le\rho<r_b$, \eqref{eq:weighted} gives
+\[
+ g(x)\le\sum_y g(y)(I-P_{K_0})\varphi(y)
+ \le\sum_y\varphi(y)(\alpha(y)+B_y).
+\]
+Here $(I-P_{K_0})\varphi(y)\ge 2^{-\|y-x\|_1}$, taking $x\in K_0$. The sum of the $B_y$ is bounded independently of the volume for each such $\rho$, by conservation, \eqref{eq:susc} and $X\ge0$. Their support is at the boundary. Exhaustion proves the bound, and monotonicity includes $r_b$ by first passing to this endpoint in each fixed box (finite product dependence on the initial bits), then exhausting again.
+
+\section{Survival and tails}
+Return to the original one-seed law. Put $p_r(n)=\P_r(R\ge n)$. The entropy argument of Section 5 of \texttt{threshold.tex} gives
+\[
+ \max\{(1-e^{-1})q-p,\ p\log(p/q)-p\}
+ \le \frac{(r-t)^2}{t(1-t)}\E_r[R\wedge n],
+ \qquad p=p_r(n),\quad q=p_t(n).
+\]
+Indeed the sample stopped on first visiting $n$ sites or becoming stable reads $(R\wedge n)-1$ Bernoulli bits. The binary relative entropy of the event is at most the expected number of observations times the one-bit relative entropy, by the likelihood ratio and data processing. The two lower bounds follow by testing with minus the event indicator and by $(1-p)\log(1-p)\ge-p$, respectively.
+
+We first show, for $t\ge r_b$,
+\begin{equation}\label{eq:rangetail}
+ p_t(n)\le C(t-r_b+n^{-1/2}).
+\end{equation}
+Let $b=t-r_b+n^{-1/2}$. If $b\ge(r_b-s)/2$ then $t-s+n^{-1/2}\le3b$ and we can use the upper range bound of Section 5 of \texttt{threshold.tex}. Otherwise take $r=r_b-b\ge s$. By \eqref{eq:susc}, $\E_r R\le1/b$, whence $p\le b$ and the right side of the entropy bound is $O(b)$ since $t$ stays away from zero and one. This proves \eqref{eq:rangetail}. For $t<r_b$ replace $t$ on the right by $r_b$ using monotonicity. Sending $n$ to infinity and using \eqref{eq:loc} and Theorem 1 of \texttt{returns.tex} yields \eqref{eq:surv}--\eqref{eq:critical} with $K$ sufficiently large.
+
+Suppose $|t-\rho_*|\le B D^{-2}$ and $n\le A D^4$. The upper bound \eqref{eq:rangetail} gives $p_t(n)\le C_{\lambda,A,B}/\sqrt n$. For the lower bound take $r=\mu+b_0/\sqrt n$, where $b_0$ is a sufficiently large fixed constant depending on $\lambda,A,B$. When $n$ is above a fixed constant we have $r\le1$, and $r-\mu\ge C_\lambda/D^2$ for the constant required by Theorem 1 of \texttt{returns.tex}. Thus $p_r(n)\ge c/\sqrt n$. Summing \eqref{eq:rangetail} at density $r$ through $n$ gives $\E_r[R\wedge n]\le C\sqrt n$. Since $|t-r|\le C/\sqrt n$, the entropy bound is $O(n^{-1/2})$ and the term $p\log(p/q)-p$ gives the desired lower bound for $q$. Small fixed $n$ can be handled by monotonicity in $n$.
+
+For the jump lower bound use $J\ge R-1$ with a larger fixed $A$. For the upper bound we repeat the confinement estimate of Section 6 of \texttt{threshold.tex} with more walk steps. For any connected set $S$ of $l\le A D^4$ sites through $0$, write $P_S$ for the killed walk. The time-twelve maximum transition probability is $O(D^{-6})$ by Cauchy--Schwarz and counting opposite pairs at a return. Thus $\|P_S^{12}1\|_\infty\le C_A D^{-2}$. Put $a=D^{-1/8}$ and $f=\sum_{j=0}^{11}a^{-j}P_S^j1$. Then $P_S f\le af$ and $1\le f\le D^2$ for sufficiently large $d$. The product of $f(y)/f(x)$ over the first $n$ jumps $x\to y$, set to zero if those jumps do not exist or leave $S$, has expectation at most $a^n$ by conditioning on successive departure sites. On staying inside it is at least $D^{-2l}$ by telescoping over at most $l$ particles. There are at most $D^{2(l-1)}$ such sets by traversal of spanning trees. Consequently
+\[
+ \P_t(J\ge n,\ R\le n/80)\le
+ \sum_{1\le l\le n/80}D^{4l-2-n/8}\le C D^{-n/16}.
+\]
+Combine with the range upper bound for $R>n/80$ to complete the proof.
+
+\paragraph{Extent of the result.}
+The estimates still leave a density interval of length $O(D^{-2})$ next to the actual threshold. They permit a strictly positive critical survival probability. The spatial estimate \eqref{eq:spatial} reaches $r_b$, whose equality with the true threshold has not been shown.
+\end{document}

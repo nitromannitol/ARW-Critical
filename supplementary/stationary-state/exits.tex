@@ -1,0 +1,175 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\G}{\mathcal G}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Emax}{\mathcal E}
+\newcommand{\Lout}{\mathsf L}
+\newcommand{\Rout}{\mathsf R}
+\newcommand{\rev}{\mathrm{rev}}
+\newcommand{\diam}{\mathrm{diam}}
+\newcommand{\bx}{\mathbf b}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Om}{\Omega}
+\newcommand{\norm}[1]{\left\Vert #1\right\Vert}
+\newcommand{\abs}[1]{\left| #1\right|}
+\newcommand{\inftybox}[1]{\left| #1\right|_\infty}
+\newcommand{\Qm}{Q}
+\newcommand{\Dmax}{\mathcal D}
+\newcommand{\err}{\mathcal E}
+\newcommand{\ov}{\overline}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Cset}{\mathcal C}
+\newcommand{\HH}{\mathcal H}
+
+
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\mass}{\operatorname{mass}}
+\newcommand{\cK}{\mathcal K}
+\title{Exit counts tested against the final count\\in the wired chain}
+\author{An inequality with forbidden edges}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\section{Statement}
+Use the finite killed network of Section 2 of \texttt{lower.tex}, with no self-loops, positive finite sleep rates, sink $\partial$, $s_i=\lambda_i/(1+\lambda_i)$, $u_i=1-s_i$, and stationary law $\pi$. Use $N$ for the total number of bits equal to one and $\mathbf N$ for the diagonal matrix of these counts. Start at $\pi$, and apply an ordered list of deterministic additions to the system, stabilizing between them. Let $L$ be the total number of exits during any specified sublist of $k$ of these additions, and let $N'$ be the final count after the whole list. For each directed edge, including each sink edge, specify $0\le z_e\le1$. Let $Z$ be the product of the weights of all jumps throughout the list, counted with multiplicity.
+
+\begin{theorem}\label{th:exit}
+For any $f\ge0$ nondecreasing on the possible counts,
+\begin{equation}\label{eq:main}
+ \E[L Z f(N')]\le k\,\E[Z f(N')].
+\end{equation}
+\end{theorem}
+
+For instance the mean number of exits in one specified addition conditional on a lower bound for the final count and avoidance of a given set of directed edges throughout the list is at most one, whenever the conditioning event has positive probability. The estimate compares with the probability of the event itself. It is complementary to the unnormalized walk comparison of \texttt{pair.tex}.
+
+\section{A commutator}
+Write $A_i$ for a weighted addition, $B_i$ for sending one extra particle on a weighted jump from $i$ and then stabilizing, and $R_i=s_i^{-1}(A_i-u_i B_i)$. These operate on column measures. The superscript $\{i\}$ means that the site is removed and trajectories with any jump to that site are discarded. Use
+\[
+ q_i\mu=\mu_i^0-(u_i/s_i)B_i^{\{i\}}\mu_i^1,\qquad Q_i=e_i q_i ,
+\]
+where the slices are unnormalized on the other sites and $e_i$ embeds with $i$ vacant. All these matrices include the weights $z$. For the nonnegative cone
+$\cK=\{\mu\ge0:Q_i\mu\ge0\ \forall i\}$ we use the following facts:
+\begin{align*}
+ &\pi\in\cK,\qquad A_j\cK\subset\cK,\qquad
+ M_j\cK\subset\cK,\quad M_j=I-s_j Q_j,\qquad
+        \mass M_j\mu\le\mass\mu\quad(\mu\in\cK),\\
+ &A_i=B_i+s_i(R_i-B_i)Q_i,\qquad A_i(R_i-B_i)=0 .
+\end{align*}
+Here $\mass$ is the sum of entries. These are the weighted projection and iteration identities of Sections 2 and 4 of \texttt{lower.tex} and the multivariate argument of \texttt{rewards.tex}. The weights multiply through stabilization and never increase an entry. At zero weights one can use continuity. Also $R_i$ fills an empty $i$ deterministically without changing other bits.
+
+Write $A_h=\prod_j A_j^{h_j}$ for additions of a nonnegative integer vector. For any nonnegative column $\sigma$ supported on vacant $i$,
+\begin{equation}\label{eq:fill}
+ \langle f(N), A_h(R_i-B_i)\sigma\rangle\ge0
+\end{equation}
+for the tests of the theorem. In fact all three operators $A_h,R_i,B_i$ commute. In $(R_i-B_i) A_h\sigma$ only trajectories of $A_h$ which avoid $i$ need be retained. At the first pending input to $i$ hold that input until everything else has been stabilized, giving a factor $A_i$ killed by $R_i-B_i$. More formally, first stabilize off $i$ treating it as a sink and holding all inputs to $i$, including any prescribed by $h$. Each term with at least one such input vanishes. The surviving column is supported on vacant $i$. From each such state, filling produces count $N+1$, whereas sending a particle produces count at most $N+1$ with total weight at most one. This proves \eqref{eq:fill}.
+
+For a matrix $K$ put $[K]=\mathbf N K-K\mathbf N$. Thus
+\[
+ [R_i]Q_i=R_i Q_i,\qquad [Q_i]\mu\ge0
+                       \quad(\mu\ge0).
+\]
+For the second assertion the diagonal term commutes. The remaining part removes an occupied bit and sends one particle subject to no return. In the full count this decreases the count by exactly the number of exits. The negative coefficient in $Q_i$ therefore gives a nonnegative matrix supported at vacant $i$. Applying the commutator to the addition formula gives
+\begin{equation}\label{eq:iter}
+ [A_i]=s_i R_i Q_i+s_i(R_i-B_i)[Q_i]
+               +\sum_{j\in V} P_{ij} z_{ij}[A_j] M_i .
+\end{equation}
+When there are multiple internal edges, sum their individual terms. The formula follows by the product rule and $[B_i]=\sum_j P_{ij} z_{ij}[A_j]$, since the sink term is a scalar.
+
+\begin{lemma}\label{le:test}
+For $\mu\in\cK$, any $i,h$ and tests as in Theorem~\ref{th:exit},
+\[
+ \langle f(N),A_h[A_i]\mu\rangle\ge0.
+\]
+\end{lemma}
+\begin{proof}
+In \eqref{eq:iter} the first term tested in this way is nonnegative by the cone. For the second term use \eqref{eq:fill} on $[Q_i]\mu$. Iterate the remaining terms with the same $h$, using the cone for the products of the $M_i$ and their mass bound. The remainder in absolute value is at most $|V|\max f\,\mass\mu$ times the probability an ordinary killed walk from $i$ survives the given number of steps. This tends to zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:exit}]
+Treat one specified addition at a time. Its initial column, with the weights of the earlier additions, belongs to $\cK$. Its change of count is one minus its exits, so the contribution of that change to the weighted expectation against $f(N')$ is the expression in Lemma~\ref{le:test} with $h$ the remaining additions. Sum the inequalities.
+\end{proof}
+
+
+\section{One application to a projected column}
+Take unit weights and write $\partial_i=\partial/\partial\log\lambda_i$. For a fixed site $i$, let $U=V\setminus\{i\}$, $C=B_i^{\{i\}}$ for a single jump from $i$ with stabilization avoiding any returns there, and $C_L$ for that kernel weighted further by its total number of true exits. Then
+\begin{equation}\label{eq:q}
+ q_i(\mathbf N\pi-\partial_i\pi)=(u_i/s_i)(C-C_L)\pi_i^1 .
+\end{equation}
+Indeed $q_i\pi=0$ and $q_i\partial_i\pi=-(u_i/s_i)C\pi_i^1$ by differentiation, since the no-return kernel does not depend on the rate at $i$. Also $\mathbf N Q_i\pi=0$ so the commutator formula for $Q_i$ above gives $q_i\mathbf N\pi=-(u_i/s_i) C_L\pi_i^1$.
+
+\begin{corollary}\label{co:project}
+For any $h$ on $V$ and any nonnegative increasing function $f$ of the count on $U$,
+\[
+ \big\langle f(N_U),q_i A_h(\mathbf N\pi-\partial_i\pi)\big\rangle\ge0 .
+\]
+\end{corollary}
+\begin{proof}
+Use the network on $U$ where jumps to $i$ have weight zero. The column $\pi_i^1$ belongs to its cone. Indeed, for $j\in U$ take $q_j\pi=0$ in the full network and restrict to output bit one at $i$. In the subtracted term retain only histories started with bit one there and avoiding $i$. This can only increase the difference, and what remains is the $j$ projection of the asserted column in the reduced network.
+
+For each first destination $x\in U$, the corresponding difference $C-C_L$ is given by $[A_x^{\{i\}}]$ since the change of count is one minus the exits. A first jump to the sink gives zero difference. Apply Lemma~\ref{le:test} on $U$ and use the intertwining $q_i A_h=A_h^{\{i\}} q_i$. If $h$ contains an input at $i$ both sides of the intertwining are zero.
+\end{proof}
+
+The single-site version has $q_i(\eta_i\pi-\partial_i\pi)=0$. For the sum of the derivatives we obtain
+\[
+ q_i\left(\mathbf N\pi-\sum_j\partial_j\pi\right)
+   =(u_i/s_i)\left(C-C_L-\sum_{j\ne i}\partial_j C\right)\pi_i^1 .
+\]
+The additional derivatives follow by differentiating $q_i\pi=0$ in the other coordinates. They cannot be discarded.
+
+\section{Negative regression after a harmonic tilt}
+
+There is one choice of an external field under which we can compare the two conditional configurations on $U$ in full stochastic order. Suppose that every $j\in U$ has positive walk probability $a_j$ to reach the sink before $i$. Set $a_\partial=1$, $a_i=0$. Define
+\[
+ \widehat\pi(\eta)=
+    \frac{\pi(\eta)\prod_{j\in U} a_j^{\eta_j}}
+    {\E_\pi\prod_{j\in U} a_j^{\eta_j}},
+ \qquad b=\sum_y P_{iy}a_y=1/G_{ii},\qquad G=(I-P)^{-1}.
+\]
+The sum includes the sink. The identity for $b$ is the probability of escape before a positive return. Write $\widehat\pi^0,\widehat\pi^1$ for the conditional laws on $U$ under $\widehat\pi$, now normalized. Let $\widehat P_{jk}=P_{jk}a_k/a_j$ for $j\in U$, including the sink, and let $\widehat\nu$ be the stationary law on $U$ for this walk and the unchanged sleep rates. This is the walk conditioned to hit the sink before $i$, so row probabilities sum to one and absorption is almost sure.
+
+\begin{proposition}
+Under this tilt
+\[
+ \widehat\pi(\eta_i=1)=\frac{s_i}{s_i+u_i b},\qquad
+ \widehat\pi^1\preceq_{\rm st}\widehat\pi^0
+                       \preceq_{\rm st}\widehat\nu .
+\]
+\end{proposition}
+\begin{proof}
+Let $W$ be the diagonal matrix of weights $\prod_{j\in U}a_j^{\eta_j}$. For a no-return stabilization from a jump sent from $i$, multiply the likelihood by the ratios $a_k/a_j$ along each later jump $j\to k$ and by $a_y/b$ at the first destination $y$. Conservation cancels all intermediate factors. The product is the output weight divided by $b$ times the reciprocal of the input weight. Thus
+\[
+ W C=b\,\widehat A W,
+\]
+where $\widehat A$ sends the first jump with probabilities $P_{iy}a_y/b$ and uses the conditioned walk to stabilize. This includes the possibility of an immediate exit. From $\pi_i^0=(u_i/s_i)C\pi_i^1$ we get the stated one-site probability by taking mass, and $\widehat\pi^0=\widehat A\widehat\pi^1$.
+
+The no-return cone on $U$ used in Corollary~\ref{co:project} becomes the ordinary cone of the conditioned walk under multiplication by $W$. Indeed for the projection at $j\in U$ the relevant experiment removes the initial sleeper at $j$, forces its jump and avoids any return to $j$, as well as any visit to $i$. The likelihood ratio for the whole experiment is exactly the final weight divided by the initial weight, including the factor $1/a_j$ of the first jump. The diagonal part of the projection is unchanged. Hence $\widehat\pi^1$ is in this ordinary cone. One further addition increases its law in stochastic order by the cone comparison of \texttt{lower.tex}, and preserves the cone. Saturating on $U$ now gives the other comparison. This also covers an empty $U$ with both conditional laws degenerate.
+\end{proof}
+
+\section{Relation to the variance}
+For precision define, for any column $\nu$ and $h$,
+\[
+ D_x(\nu,h)=\langle N,(A_x-I)A_h\nu\rangle,\qquad
+ \Gamma_i(\nu,h)=[(I-P)D(\nu,h)]_i .
+\]
+Here the subscript selects a vector component. Write $\ell_i$ for the function on $U$ giving the expected number of true exits upon sending an extra particle by a jump from $i$, with bit $i$ initially vacant. All returns are allowed in computing this function. Then
+\[
+ \Gamma_i(\nu,h)=s_i\langle\ell_i,q_i A_h\nu\rangle
+\]
+by the decomposition of $A_i-B_i$ above and the count difference between filling and sending a particle. In particular for $\nu=-\mathbf N\pi$ these are the variance charges of \texttt{trace.tex}. Indeed the sum of the gains $D_x$ over successive unit drives through saturation is $\Var_\pi N$ by telescoping and $A_{\mathbf 1}\nu=(\mass\nu)\pi$.
+
+The corollary controls tests of the total count. To compare the variance charge at $i$ with the charge for the \emph{single} column $-\partial_i\pi$ one would want the same conclusion tested against $\ell_i$. This remains open here. The fill comparison \eqref{eq:fill} need not hold with this test. For example take three vertices $i,j,k$, with a jump from $i$ to $k$, a jump from $j$ to $k$, and a jump from $k$ to the sink, all deterministic. With all bits empty on the complement, filling $j$ leaves $k$ empty, while sending from $j$ can fill $k$. Neither operation can hit $i$. A jump from $i$ has strictly larger expected exits when $k$ is occupied, so the difference in \eqref{eq:fill} is negative for the test $\ell_i$ at $h=0$. This is a failure of the local argument. Also, even a comparison to the single derivative separately at each site would need a further estimate to control the sum of the resulting charges. No bound on the requested variance exponent follows yet.
+\end{document}

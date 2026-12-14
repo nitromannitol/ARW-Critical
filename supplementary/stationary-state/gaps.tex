@@ -1,0 +1,186 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\G}{\mathcal G}
+\newcommand{\T}{\mathcal T}
+\newcommand{\vac}{\mathrm{vac}}
+\newcommand{\id}{\mathrm{Id}}
+\title{Vacancy equations and a gap expansion for wired activated random walk}
+\author{Research note on the wired-chain conjectures}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive a positive identity expressing the stationary weight of a specified vacancy by a jump and stabilization avoiding that site. We also give a signed inverse to the kernel of activating every sleeper and stabilizing. On a path it has a formula in terms of interlaced vacancies and a sum over marked gaps. In particular the all-occupied probability has an explicit generating function for its reciprocal. The formulas also imply a uniform exponential upper bound with an explicit rate for a fully occupied prefix and an exact sum rule for the length of such a prefix.
+\end{abstract}
+
+\section{Addition and a vacancy identity}
+Take the interval $V=[1,n]$ of integers with sink sites $0,n+1$. At $i\in V$ the jump rate is one, the sleep rate is $\lambda_i\in(0,\infty)$, and the two jumps are equiprobable. Set
+\[
+ s_i=\lambda_i/(1+\lambda_i),\qquad a_i=1/(2\lambda_i).
+\]
+Use the stable state space $\{0,1\}^V$, coding sleepers by one. Let $\pi$ be the stationary law of the wired chain, given by stabilizing one active particle per site. Equivalently use the construction in \texttt{reverse.tex}. We use the abelian property of stabilization, also discussed there.
+
+Let $A_i$ act on column measures by adding one active particle at $i$ and stabilizing. The operators commute, with $A_0=A_{n+1}=\id$. Define
+\[
+ h_i=2A_i-A_{i-1}-A_{i+1},\qquad R_i=A_i+a_i h_i.
+\]
+For a set $S\subset V$, a subscript $S$ on these operators denotes the product over $S$, with empty product $\id$. We have
+\begin{equation}\label{eq:rule}
+ A_i h_i=0,\qquad R_S\delta_{\varnothing}=\delta_S ,
+\end{equation}
+where $\delta_S$ puts a sleeper at precisely the sites of $S$. For the first equality, after two additions at $i$, perform one compulsory jump. For the second, at an empty site the first addition gives a sleeper with probability $s_i$, otherwise an addition to a random neighbor. Solving for the sleeper gives $R_i$.
+
+For $i\in V$, let $\pi_i^\epsilon$ be the measure on stable configurations of $V\setminus\{i\}$ obtained by fixing the bit at $i$ to be $\epsilon$ in the probability mass function of $\pi$, without normalizing. On this reduced space let $Q_j$ denote addition at $j$ followed by stabilization with all outcomes hitting $i$ given weight zero. An addition at either exterior sink acts as identity. These substochastic operators commute.
+
+\begin{theorem}\label{th:vac}
+For every $i$,
+\begin{equation}\label{eq:vac}
+ \pi_i^0=a_i(Q_{i-1}+Q_{i+1})\pi_i^1.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Here is the algebraic justification for the substitution $A_i=0$. The polynomial algebra with symbols $A_j$ modulo the relations $A_jh_j=0$ is spanned by its squarefree monomials. To see this, in a monomial route any particle in excess of one at a site by a fair jump, averaging over its destination and deleting it upon exit. Each such operation is exactly the first relation of \eqref{eq:rule}. This finite system of reduction equations, for particle totals bounded by the degree, is absorbing. There is a positive probability in a bounded number of moves of using only left jumps until all sites have at most one particle. Hence its transient submatrix has spectral radius below one, and solving the equations gives the squarefree expansion in the quotient. Acting on the empty state has rank $2^n$ by the second relation of \eqref{eq:rule}, so equality on that state is equality in the quotient.
+Consequently
+\begin{equation}\label{eq:stat}
+ A_V=\sum_{S\subset V}\pi(\delta_S) R_S,
+\end{equation}
+where $\pi(\delta_S)$ denotes the mass of the state with occupied set $S$. Substitute zero for $A_i$ and $Q_j$ for $A_j$ at every other site. The relations hold because any hit at $i$ removes the entire outcome, including a compulsory jump there. On the reduced empty state the substituted $R_j$ for $j\ne i$ still create specified sleepers, by the first-action argument above. Now $R_i$ becomes $-a_i(Q_{i-1}+Q_{i+1})$ and the left side vanishes, giving \eqref{eq:vac}.
+\end{proof}
+
+\section{A single occupied run}
+Use the notation $Z_{l,r}^{p,q}$ for $l\le p\le q\le r$ and $l<r$, with integer endpoints from $0$ through $n+1$. The sum is over all choices of internal markers in $(p,q)$,
+\begin{equation}\label{eq:renew}
+ Z_{l,r}^{p,q}=\sum_{p<j_1<\cdots<j_k<q}
+ \frac{(r-l)\prod_{v=1}^k a_{j_v}}
+ {\prod_{v=0}^k (j_{v+1}-j_v)},\qquad j_0=l,\quad j_{k+1}=r.
+\end{equation}
+This includes the empty choice, contributing one. Write $Z_{l,r}=Z_{l,r}^{l,r}$. All intervals indexing products below are sets of integer sites.
+
+\begin{lemma}\label{le:run}
+Let $I=(l,r)$. In the quotient of \eqref{eq:rule},
+\begin{align}
+ R_I={}&Z_{l,r} A_I \notag\\
+ &-\sum_{i\in I}\frac{a_i}{i-l}Z_{i,r}\, A_l A_{I\setminus\{i\}}
+ -\sum_{j\in I}\frac{a_j}{r-j}Z_{l,j}\, A_r A_{I\setminus\{j\}}\notag\\
+ &+\sum_{l<i<j<r}\frac{a_i a_j}{(i-l)(r-j)}
+ Z_{i,j}\, A_l A_r A_{I\setminus\{i,j\}} .\label{eq:run}
+\end{align}
+\end{lemma}
+Thus the expansion can move at most one particle to each end of the run. The signs are essential.
+
+\begin{proof}
+In the expansion of $R_I$ fix the sites $T$ contributing $a_i h_i$, and suppress the scalar factors $a_i$ for now. The common multiplier $A_{I\setminus T}$ allows harmonic interpolation of the symbols $A$ at sites of $I\setminus T$ by \eqref{eq:rule}. Equivalently we may compute modulo the ideal annihilated by that multiplier. Write $t_0=l<t_1<\cdots<t_k<t_{k+1}=r$ with $T=\{t_1,\ldots,t_k\}$. Let $D$ be the Dirichlet Laplacian on these $k$ sites with edge conductances $1/(t_{v+1}-t_v)$, with endpoints grounded. In vector notation with $x_v=A_{t_v}$ we then have
+\[
+ (h_{t_v})_{v=1}^k=Dx-b,\qquad
+ b_v=\ind_{\{v=1\}}\frac{A_l}{t_1-l}+\ind_{\{v=k\}}\frac{A_r}{r-t_k}.
+\]
+For $k=0$ only the original term $A_I$ occurs. Otherwise the following identity holds in the reduced algebra,
+\begin{equation}\label{eq:det}
+ \prod_{v=1}^k h_{t_v}=\det\big(D\,\mathrm{diag}(x)-\mathrm{diag}(b)\big).
+\end{equation}
+Indeed, subtracting $\mathrm{diag}(Dx-b)$ leaves a matrix of row sums zero. Expand the determinant in that diagonal. Every term using a nonempty principal minor on a set $U$ of the remainder is multiplied by $\prod_{v\notin U}h_{t_v}$. In that term, the entries $x_v$ for $v\notin U$ can be put equal to zero in the minor since $x_v h_{t_v}=0$. The restricted matrix then still has row sums zero, so that term vanishes.
+
+Expanding \eqref{eq:det} in $-\mathrm{diag}(b)$ instead gives the contribution of a principal submatrix of $D$ times the corresponding product of $x$'s. Only the first or last index, or both when distinct, may be deleted. The determinant of such a submatrix for consecutive internal points between endpoints $u,w$ is $(w-u)$ divided by the product of the intervening gaps, by the tridiagonal determinant recursion, also for no internal points. Restore $A_{I\setminus T}$ and the scalar factors, and sum over $T$. The four possibilities give \eqref{eq:run}.
+\end{proof}
+
+
+\section{Arbitrary vacancy sets}
+Use vacancies to index rows and columns. Denote the probability of exactly the vacancies $X$ by $p(X)$. Let $K(X,Y)$ be the probability of ending with vacancies $Y$ after making all sleepers of the state with vacancies $X$ active and stabilizing. Define $D(X,Y)$ by
+\[
+ R_{V\setminus X}=\sum_Y D(X,Y) A_{V\setminus Y}.
+\]
+By \eqref{eq:rule} on the empty state, $D=K^{-1}$, and \eqref{eq:stat} becomes
+\begin{equation}\label{eq:inv}
+ \sum_X p(X)D(X,Y)=\ind_{\{Y=\varnothing\}} .
+\end{equation}
+
+\begin{theorem}\label{th:gap}
+For $Y=\{y_1<\cdots<y_m\}$ set $y_0=0,y_{m+1}=n+1$. List $X$ in increasing order, optionally prepending $0$ and optionally appending $n+1$, with at most one copy of each, to obtain $x_1,\ldots,x_m$. Sum over choices giving this length, using fixed additional endpoints $x_0=0,x_{m+1}=n+1$. For $0\le i\le m$ put
+\[
+ p_i=\max(x_i,y_i),\qquad q_i=\min(x_{i+1},y_{i+1}).
+\]
+Retain only choices with $p_i<q_i$ for every $i$, allowing $p_i=q_i$ at an exterior sink. Then
+\begin{equation}\label{eq:gap}
+ D(X,Y)=
+ \sum_{\text{retained choices}}
+ \prod_{\substack{1\le i\le m\\x_i\ne y_i}}
+ \frac{-a_{y_i}}{|x_i-y_i|}
+ \prod_{i=0}^m Z_{y_i,y_{i+1}}^{p_i,q_i}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{le:run} to every occupied run between old vacancies, including the outer runs to the sinks. A removal from site $y$ sends its particle to an old vacancy $x$ or sink with factor $-a_y/|x-y|$. If an old vacancy receives no particle it stays a vacancy, and if it receives one particle the new vacancy is its site of origin. A removal to a sink creates an additional vacancy, explaining the optional endpoints in the statement.
+
+When an old vacancy receives two particles, one from each adjacent run, use the reduction $A_x^2=A_x(A_{x-1}+A_{x+1})/2$ and route the excess by ordinary walk until a vacancy is reached. The first vacancies on each side are the two removed sites, because within any run the site sending to the left precedes the site sending to the right. These collision intervals have disjoint interiors and disjoint removed sites, so the reductions may be made independently. Exactly one of the two removed sites remains vacant. Match this new vacancy to $x$. Thus the matching is in order and must satisfy the restrictions of the theorem.
+
+Fix a matching. Consider a single gap with new ends $l=y_i,r=y_{i+1}$ and write $p=p_i,q=q_i$. Without any removals filled back in during reductions, the factor for this gap after the displayed move factors in \eqref{eq:gap} is $Z_{p,q}$, understood as one for the degenerate sink cases. For an additional removal $u$ to the old vacancy $p$ when $l<p$, the collision must fill $u$ and leave $l$ vacant. Its probability is $(p-l)/(u-l)$. Thus this extra removal has scalar factor
+\[
+ -a_u\gamma_l(u),\qquad
+ \gamma_l(u)=\frac1{u-p}-\frac1{u-l}.
+\]
+It changes the left endpoint of the remaining run to $u$. The right-end option at $v$ has factor $-a_v\gamma_r(v)$ with $\gamma_r(v)=1/(q-v)-1/(r-v)$. These factors vanish automatically for an endpoint that has not moved out of the gap. Each option uses a site strictly between $p$ and $q$, and if both occur $u<v$. Every such choice is valid, since the removal on the other side of the original vacancy is already specified by the matching in the adjoining run. Degenerate sink gaps contribute one. Consequently the gap factor is
+\begin{align*}
+ Z_{p,q}
+ &-\sum_{p<u<q} a_u\gamma_l(u) Z_{u,q}
+ -\sum_{p<v<q} a_v\gamma_r(v) Z_{p,v}\\
+ &+\sum_{p<u<v<q} a_u a_v\gamma_l(u)\gamma_r(v)Z_{u,v}.
+\end{align*}
+This equals $Z_{l,r}^{p,q}$. Indeed for a nonempty list of markers $j_1,\ldots,j_k$ between $p$ and $q$, the factor in \eqref{eq:renew} apart from the $a$'s and the internal inverse gaps is
+\[
+ \frac1{j_1-p}+\frac1{q-j_k}
+ +\frac{j_k-j_1}{(j_1-p)(q-j_k)}.
+\]
+The subtractions replace the first and last inverse gaps by $1/(j_1-l)$ and $1/(r-j_k)$ respectively, with the last sum giving the product correction when $k\ge2$. The constant coefficient stays one. This proves the claimed factorization.
+\end{proof}
+
+\section{Consequences in the homogeneous case}
+First, even for variable $a_i$, \eqref{eq:inv} with $Y=\varnothing$ gives
+\[
+ p(\varnothing)=1/Z_{0,n+1}.
+\]
+Now suppose $a_i=a$. Denote $Z_{0,k+1}$ by $Z_k^*$ and put $H(t)=-\log(1-t)$, $\gamma=1-\exp(-1/a)$. Summing over gaps and differentiating the power series $H/(1-aH)$ gives
+\begin{equation}\label{eq:Z}
+ \sum_{k\ge0} Z_k^* t^k=\frac{1}{(1-t)(1-aH(t))^2}.
+\end{equation}
+The only singularity in $|t|<1$ is a double pole at $\gamma$, so $Z_k^*\asymp(k+1)\gamma^{-k}$ by subtracting the principal part and bounding the analytic remainder on any strictly intermediate circle. In particular
+\[
+ \pi_n(\text{all occupied})\asymp\frac{\gamma^n}{n+1},\qquad
+ \pi_n(\text{first }k\text{ sites occupied})\le C\gamma^k
+ \quad(0\le k\le n).
+\]
+The second inequality uses the prefix bound $(k+1)\pi_k$ from the hereditary test of \texttt{reverse.tex}, also given in \texttt{boundary.tex}.
+
+Let $L,R$ now denote the lengths of the left and right fully occupied end runs of the random state distributed as $\pi_n$, each taken to equal $n$ for full occupancy. Define
+\[
+ \sum_{k\ge0} B_k t^k=\frac{aH(t)}{(1-t)(1-aH(t))},\qquad
+ \sum_{k\ge0} C_k t^k=\frac{a^2H(t)^2}{(1-t)(1-aH(t))^2}.
+\]
+Thus $B_k\asymp\gamma^{-k}$ for $k\ge1$ by a simple pole. With $J$ the number of vacancies and $D_* = B_L B_R$ when $J>0$, $D_*=C_n$ when $J=0$, there is a polynomial identity
+\begin{equation}\label{eq:poly}
+ 1=\E\Big[t^J\big(1+(1-t)(B_L+B_R)+(1-t)^2D_*\big)\Big].
+\end{equation}
+Indeed the reduction of double arrivals to an internal vacancy always fills a removed site, so only ejections to actual sinks increase the vacancy count. Each run has signed total weight one by \eqref{eq:run} at all $A_j=1$. For a run of length $k$ the sum of signed weights involving the left end is $-B_k$, since the first negative sum of \eqref{eq:run} and the double sum have generating functions $-aH\sum Z_k^*t^k$ and $a^2H^2\sum Z_k^*t^k$ respectively. The same holds on the right, and the weight of both moves on a single run is $C_k$. Apply \eqref{eq:inv} with test $t^{|Y|}$ to obtain \eqref{eq:poly}. Differentiating at one gives
+\[
+ \E J=2\E B_L,\qquad
+ \E[J(J-1)]=2\E[J(B_L+B_R)]-2\E D_*.
+\]
+In particular $\E B_L$ is of order $n$ at every fixed positive finite sleep rate by the known limit of the mean density in $(0,1)$ \cite{HJJ}. This also obstructs treating the expansion as a uniformly integrable local change on the end runs.
+
+\paragraph{Scope.}
+The positive identity \eqref{eq:vac} and the signed formula \eqref{eq:gap} hold at fixed volume. Neither the exponentially small probability of full occupancy nor the sum rule establishes convergence of general joint marginals or sublinear variance.
+
+\begin{thebibliography}{9}
+\bibitem{HJJ} C. Hoffman, T. Johnson and M. Junge. The density conjecture for activated random walk. \href{https://arxiv.org/abs/2406.01731v2}{arXiv:2406.01731v2}.
+\end{thebibliography}
+\end{document}

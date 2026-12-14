@@ -1,0 +1,253 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\G}{\mathcal G}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Emax}{\mathcal E}
+\newcommand{\Lout}{\mathsf L}
+\newcommand{\Rout}{\mathsf R}
+\newcommand{\rev}{\mathrm{rev}}
+\newcommand{\diam}{\mathrm{diam}}
+\newcommand{\bx}{\mathbf b}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Om}{\Omega}
+\newcommand{\norm}[1]{\left\Vert #1\right\Vert}
+\newcommand{\abs}[1]{\left| #1\right|}
+\newcommand{\inftybox}[1]{\left| #1\right|_\infty}
+\newcommand{\Qm}{Q}
+\newcommand{\Dmax}{\mathcal D}
+\newcommand{\err}{\mathcal E}
+\newcommand{\ov}{\overline}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Cset}{\mathcal C}
+\newcommand{\HH}{\mathcal H}
+
+
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\h}{\mathcal H}
+\newcommand{\sinf}[1]{\|#1\|_\infty}
+\newcommand{\mx}[1]{|#1|_\infty}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\psin}[1]{\left\|#1\right\|_{\psi_1}}
+\newcommand{\SBox}{\mathsf S}
+\newcommand{\uvec}{\mathbf1}
+
+\newcommand{\F}{\mathcal F}
+\newcommand{\V}{\mathcal V}
+\newcommand{\J}{\mathcal J}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\act}{\mathcal C}
+\newcommand{\Eout}{\mathbb E_{\mathrm{out}}}
+\newcommand{\Ecell}{\mathbb E_{\mathrm{cell}}}
+\newcommand{\proj}{\mathcal P}
+\newcommand{\av}{\operatorname{Av}}
+\newcommand{\eeone}{\mathbf e}
+\title{Spatial noise sensitivity of a critical wired potential}
+\author{Extending the single-region variance estimate}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a hypothetical nonconstant limit as in \texttt{limits.tex}. Resampling a fixed positive fraction of the spatial cells independently, at ever finer scales, destroys its covariance with the original potential. More precisely the variance on the terms using at most $c\log\log(1/r)$ cells tends to zero for partitions of mesh $r$. We prove an estimate on the contribution of an isolated cell allowing arbitrary observations a fixed distance away. The proof uses the localized stack couplings in \texttt{layers.tex} and the ordered increment comparison in \texttt{projection.tex}. It leaves open the presence of variance on terms using many cells.
+\end{abstract}
+
+\section{Statement}
+
+Use the setting of \texttt{projection.tex}. On boxes $D_N$ converging after rescaling to a nondegenerate open box $D$, let
+\[
+ Y_N(a)=\sum_j\omega_N(j)[G(\mu_*\uvec-\eta(t_N(a)))]_j/Q,\qquad Y_N=Y_N(0).
+\]
+The $\omega_N$ are probability measures converging after rescaling to a measure $\omega$ of bounded density. The potentials converge jointly for fixed lists to $Y(a)=\int X(a)\,d\omega$, where $U(a)=La+X(a)$ is the increasing response and $L$ solves the Dirichlet problem for $-\Delta/(2d)$. Set $F(a)=\int U(a)\,d\omega$, $\ell(a)=\int La\,d\omega$. The dimension $d$ is two or three, $\alpha=2-d/2$, and the record failure hypothesis in \texttt{limits.tex} is in force throughout.
+
+For $S\subset D_N$ write $\F_S$ for the sigma algebra of the positive stacks at those sites, and $\proj_S Z=\E[Z\mid\F_S]$. Use the product law of these stacks. For a deterministic partition of $D_N$ into cells of diameter at most $rN$ take the orthogonal expansion
+\[
+ \proj_{D_N}Y_N=\sum_{T}Y_{N,T}
+\]
+over sets $T$ of cells, where the term is a function of those stacks with mean zero over any one of its cells if $T\ne\emptyset$. It is given by inclusion-exclusion of the projections on subsets of $T$. This decomposition follows by expanding the product of the commuting projections integrating out individual cells plus their complements. There is a negligible remainder from the nonpositive stacks since the signed departures are positive with probability tending to one. For example two copies sharing all positive stacks then agree with probability tending to one, and the fourth moments of $Y_N$ are bounded.
+
+\begin{theorem}\label{th:noise}
+There is $c>0$ such that for $k(r)=\lfloor c\log\log(1/r)\rfloor$,
+\begin{equation}\label{eq:main}
+ \lim_{r\downarrow0}\limsup_N
+   \sum_{1\le |T|\le k(r)}\E Y_{N,T}^2=0.
+\end{equation}
+In particular, if each cell's positive stacks are independently replaced by fresh ones with probability $\epsilon_r$, where $\epsilon_r\log\log(1/r)\to\infty$, the absolute covariance between the old and new $Y_N$ tends to zero in the same order of limits.
+\end{theorem}
+
+We first extend two tools for stack couplings. We use deterministic sets $S$ of observed exterior sites. No upper bound on their cardinality will be needed.
+
+\section{Translations and band couplings with exterior data}
+
+Suppose $p$ is a smooth nonnegative function compactly supported in an open interior ball $B_0$ and flat on its zero set, meaning here that its derivatives through order two vanish there. Let $k=(-\Delta p/(2d),0)$. For $S$ outside $B_0$ in scaled coordinates, a simultaneous translation of a list of inputs by $k$ leaves the conditional residual law given $\F_S$ unchanged asymptotically. In the following we only need this statement for bounded Lipschitz tests of finite lists of residual values and averages, and by truncation for continuous tests with polynomial growth. More exactly the two conditional means differ by $o(1)$ in any fixed finite $L^b$, using lattice terminal potentials for the residuals.
+
+To verify this assertion, run the frozen ordinary operation in Lemma 1 of \texttt{layers.tex} on the complement of $S$ with input $v$ the lift of $k$. The proof there requires $Gv/Q\to p$ uniformly, $\sinf{G|v|}=O(Q)$, $p=0$ on $S$, $v$ zero on $S$, and the normalized negative demands negligible in potential on $\{p\le\epsilon\}$ as $\epsilon\downarrow0$. These hold by the lifts of \texttt{limits.tex}, using the second derivative condition and a positive distance between the support and the exterior sites. As in that proof, the counts divided by $Q$ approach $p$, the unfilled demands are bounded by a deterministic input of potential $o(Q)$ outside a vanishing exception, and the deliveries to $S$ have the favorable sign. The two marginal limits of the residuals coincide. This gives equality in any joint limit of this coupling, and conditional Jensen gives the assertion on the given sigma algebra. Negative translations follow by exchanging the two lists.
+
+We will also use this argument for the potential of the difference of two concentric radial annular sources of equal mass, the inner minus the outer, with the supports strictly separated. Its full space potential is zero off the outer ball by radial symmetry (use the same logarithmic constant for both in dimension two). It is nonnegative by the radial equation since the enclosed signed mass is always nonnegative. With smooth annular densities positive inside their respective open annuli, the potential has the required flatness on its zero set. Its boundary data on $D$ are zero. All these translations use finitely many functions at a time. Grid rounding for the lifts can preserve zeros off the indicated neighborhoods. For clarity we specify the lifts used below at the end of this section.
+
+We next use Proposition 3 of \texttt{layers.tex} with $C_N$ a small cell and $W$ its concentric surrounding ball, disjoint from $S$ with a positive margin. The coupling permits the two samples to agree on $\F_S$, with correct conditional marginals given $\F_S$, the common past in $C_N$ and both independent draws of the next band in $C_N$. To see this, preassign the positive stacks on $S$ as well as the common past and the independent band draws. The common first operation uses the same exterior entries on $S$. During the second, compact operation stop the coupling in case of an attempted delivery outside $W$, before any use of additional exterior entries. Its counts on $S$ are zero on success. Thus the unused entries of $S$ are in identical positions, and can be kept unchanged throughout, even on failure. Every draw of unassigned entries in each marginal is still fresh and has the specified law. The estimates on success probabilities and fields use the unconditional marginals.
+
+Here the first band, consisting of all entries through $k(-T)$ with $T$ large, needs an extension. We need independent draws even of these early entries, conditional on $S$, and agreement off $W$. Use only the compact operation of Lemma 2 of \texttt{layers.tex} with desired profile
+\begin{equation}\label{eq:early}
+ b P_0,\qquad b=B-TQ/2,\qquad B=2d\lceil Q^{5/4}/(2d)\rceil ,
+\end{equation}
+for fixed $T$ as $N$ tends to infinity. Take a smooth bump $P_0$ equal to one on the smaller ball, at most one, supported strictly inside $W$, positive inside its support ball, and satisfying $|\nabla^2 P_0|\le C P_0^{9/10}$. Such a radial cutoff can be obtained using $\exp(-1/t)$ near the outer edge, joined smoothly to a positive plateau.
+
+Here are the adjustments to the confinement proof, since its original estimates were for height $Q$. Round $b(I-P)P_0$ as in that proof. The potential errors for the rounded inputs in (6) of that note and for the absolute input restricted to $\{P_0\le Q^{-2/5}\}$ are at most $Q^{2/3}$, using the same Bernstein argument with variance $O(Q^{5/4}\log(2N))$. The potential of the absolute input is $O(Q^{5/4})$ and its restriction has potential $o(Q)$. In fact on that set the second derivative bound at neighbors is $O((Q^{-2/5}+N^{-1})^{9/10})$ by bounded gradient, and $Q=O(N^2)$. Use trap parameter $Q^{4/5}$ in place of $Q^{7/8}$. Both the signed comparison without the traps and the stopped noise estimate with them have error $O(\sqrt{Q^{5/4}}\log^2(2N))=o(Q^{2/3})$ with probability tending to one. The same offset just above $2Q^{3/4}$ gives the upper comparison. Thus the compact counts $a$ satisfy
+\[
+ bP_0-C Q^{4/5}\le a\le bP_0+C Q^{3/4}.
+\]
+The unfilled original demands are restricted to $\{P_0\le Q^{-2/5}\}$ for all large $N$, and the extra traps have potential $o(Q)$. The bound on traps filled remains $O(N^{d-2}Q^{3/4})$ by the same cutoff. The trap parameter still exceeds $Q^{3/4}$ by a power, so the ball tests and confinement apply. In particular $a=bP_0+o_{\P}(Q)$, and the unfilled demands are bounded outside a vanishing exception by a deterministic input of potential $o(Q)$.
+
+Use two such operations, with independent draws on $C_N$ through $k(-T)$ and common unused stacks as in that proposition. Coverage of this first band holds with probability tending to one. Whenever the original scaled solution is above $-T/3$ on $W$, the high comparison in the proposition works now with no first operation, since the compact counts are at most $B-TQ/2+o_{\P}(Q)$ on $W$. The reverse comparison also holds. If the deterministic profiles of the data have norm at most a fixed constant, the limsup of the probability of a failure of either height margin is at most $C_M e^{-MT}$ for any fixed $M$, by the residual moment bounds. This gives the first-band projection estimate from that proposition also given $S$, in the sense of the unconditional squared martingale increment. The last band is handled directly by keeping identical entries off it.
+
+For the lifts below we can work with the following independent functions for each comparison separately. The forcing one, the Laplacian of a compact cutoff constant on a neighborhood of the cells, and the radial sources in two disjoint annuli well inside that neighborhood are linearly independent by disjoint supports of the last three and by vanishing away from them. Approximate these grid values individually with zero preserved and nonnegative data kept nonnegative. For any prescribed finite number of real coefficients use rational approximation of the coefficients, preserving needed inequalities and additive identities, or the rational-linear extension in \texttt{limits.tex}. Equivalently all grid parameters in the following argument can be taken rational, choosing the grid widths within a factor of two. The smoothing lifts of the forcing one and the compact cutoff are the same for all cells of a patch. When treating a particular cell one only adds its own two annuli to this construction. Estimates for any joint subsequential limits suffice.
+
+\section{A cell with arbitrary observations at a distance}
+
+Let $R\le1$ be a small macroscopic radius. Choose a center $x_0$ with $B(x_0,8R)\subset D$, and let the observed set $S$ consist of arbitrary sites outside $B(x_0,6R)$ in scaled coordinates. Use pairwise disjoint cells $C_i$ contained after rescaling in balls of radii $r$ with centers $x_i$ in $B(x_0,R)$, their number at most $C_0 r^{-d}$. Take $r<R/1000$. All sets here may vary with $N$ in the indicated regions. Put
+\[
+ \Pi_i=\proj_{S\cup C_i}-\proj_S .
+\]
+These are mutually orthogonal projections. Indeed their ranges are functions of the indicated sets with conditional mean zero given $S$, and the extra cells are independent given $S$.
+
+\begin{proposition}\label{pr:gap}
+For constants $C,A$ independent of $R,r$,
+\begin{equation}\label{eq:gap}
+ \limsup_N\sum_i\|\Pi_iY_N\|_2^2\le C R^{-A} r^{\alpha/16}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Use the parameters
+\[
+ \Lambda=\log(2/r),\quad m=r^{d/2}\Lambda^3,\quad
+ w=r^{\alpha/2},\quad \delta=r^{\alpha/8}.
+\]
+It suffices to treat $r$ sufficiently small and $m R^{-d}<\delta$ and $\delta<R^2$, since otherwise the bound follows by Bessel and a uniform second moment, increasing $A$ if needed. Choose a smooth cutoff $p$ as above supported inside $B(x_0,5R)$ and equal to one on $B(x_0,3R)$, with $0\le p\le1$ and second derivatives bounded by $C/R^2$. Put $k=(-\Delta p/(2d),0)$, $v=(1,0)$. Average at the inputs
+\[
+ a=t k+u v
+\]
+where $t,u$ range independently over uniform grids on $[0,\delta)$ with left endpoints, of sizes $\lceil\delta/w\rceil$ and $\lceil\delta/(m R^{-d})\rceil$ respectively. Denote these averages by $\av_{t,u}$ and write $\bar Y_N=\av_{t,u}Y_N(a)$. By Bessel and Jensen,
+\begin{equation}\label{eq:sm}
+ \limsup_N\sum_i\|\Pi_i(Y_N-\bar Y_N)\|_2^2
+ \le C\delta R^{-2}.
+\end{equation}
+In fact split the signed change of input into positive and negative parts. The linear variogram bound for nonnegative inputs in \texttt{jumps.tex}, stationarity and the triangle inequality bound the variance of each difference by $C\delta R^{-2}$. The deterministic profiles $La$ are uniformly bounded.
+
+Fix a cell and take the local positive annular input $h$ of \texttt{projection.tex} centered at $x=x_i$, of mass $m$ and radii $8r,12r$, with zero boundary data. Use $q=Lh(x)\le Cr^\alpha\Lambda^4$ and $\ell(h)\le C m$. Let $\bar h$ be a radial smooth annular forcing of the same mass with radii $R/4,R/2$ about $x$ and zero boundary data. We have
+\[
+ 0\le\bar h\le C m R^{-d} v,\qquad
+ \ell(\bar h)\le C m .
+\]
+In particular $L(h-\bar h)$ is a compact translation of the kind just verified.
+
+Take the two systems sharing $S\cup C_i$ and independent elsewhere, and in each one the replacement of $C_i$ independently with the rest unchanged. Use the corresponding joint limits. We describe precisely the conditional statements in this proof. In each pair consisting of a replaced sample and the opposite original sample, the two are conditionally independent given $\F_S$ on the lattice, with the same conditional law for the two. One can include in the joint limit the random probability law $\nu_N$ of the vector of terminal residuals on the finite list, conditional on $\F_S$. Only the averages and values at $x$ are needed. Include the auxiliary inputs used below. These random probability laws are tight for weak convergence, since for each $\epsilon>0$ one can take increasing compact sets $K_j$ with expected mass outside at most $\epsilon 2^{-2j}$, $j\ge1$. Except on probability $\epsilon$, the mass outside each is at most $2^{-j}$, a tight family. Pass to a joint limit including this law $\nu$. Each of the pairs specified above then has conditional law $\nu\otimes\nu$ given $\nu$, by testing bounded continuous functions and using continuity of products of probability laws. Each individual sample also has conditional law $\nu$. The exterior translation identities pass to equalities for $\nu$ almost surely by the conditional estimates in the preceding section on a countable determining class. The unconditional moment bounds allow use of the indicated integrable tests. We write $\Eout$ for integration against $\nu$, or conditional expectation given $\nu$ in these comparisons. No assertion of independence between the original two copies is needed.
+
+Use the band functions $\psi_l$ of \texttt{projection.tex} with cutoff $T=w\lceil\Lambda/w\rceil$. For either sample set, as functions of the grid parameters,
+\[
+ F_j=F(a+jh),\qquad Z_j=U(a+jh)(x),\qquad
+ H_l=\av_{t,u}\psi_l(Z_0)(F_1-F_0),\quad H=\av_{t,u}(F_1-F_0).
+\]
+By the same argument as Lemma 3 of \texttt{projection.tex},
+\begin{equation}\label{eq:pr}
+ \limsup_N\|\Pi_i\bar Y_N\|_2^2
+ \le 2\sum_l\E[H_l^{(1)} H_l^{(2)}]+O(r^{10}),
+\end{equation}
+using a subsequence realizing the limsup. Parenthetical superscripts identify the two samples. Here the martingale starts with $\F_S$ already revealed. The changes needed for the coupling were given in Section 2. On the small surrounding ball, $La= t+uLv$, so the deterministic oscillation there is $O(r/R)$ by the interior gradient bound for the fixed smooth source $v$. This is at most $w/2$ by $\delta<R^2$ for small $r$. The residual oscillation in Lemma 2 of \texttt{projection.tex} uses harmonic extensions. To keep constants uniform when $R$ is small, take the largest dyadic radius comparable to $R$. Its contribution is at most $C_M\Lambda r/R$ and the smaller scales contribute at most $C_M r^\alpha\Lambda^2$. For the local change-of-cell comparison one needs these errors small compared with the local height $r^\alpha\Lambda^3$. In dimension two the first term would not be uniform with this choice. The following adjustment gives the necessary comparison in both dimensions.
+
+On the largest cube use its harmonic extension of the residual and subtract the affine Taylor polynomial at $x$ from that extension. The remainder on the local cube is at most $C_M\Lambda(r/R)^2$ by the interior second derivative estimate. The quantitative comparison in Lemma 2 of \texttt{projection.tex} now works by including this affine function in the local boundary tests. In detail, the possible coefficients of the affine polynomial are bounded by $C_M\Lambda/R$. Round each to a grid of mesh $r^\alpha$ in the centered affine coordinates, adding an extra constant to compensate for the rounding and the remaining oscillation. After removing this polynomial the error on the local cube is $O(C_M r^\alpha\Lambda^2)$ because $\delta<R^2$. Thus one can bracket strictly from above with deterministic affine functions with boundary excess at most $C'_M r^\alpha\Lambda^2$. Their number is polynomial in $1/r$ and the local deterministic comparison gains $c r^\alpha\Lambda^3$ as before. Affine functions equal their harmonic extensions. The same adjustment is used in all the comparisons between a sample and its replacement. For the band test itself one uses the original oscillation bound, which is $o(w)$ including $C_M\Lambda r/R$. The union over both grids still costs at most a polynomial factor.
+
+For a single sample define
+\begin{align*}
+ H_*&=\av_{t,u}(F_2-F_{-1}),\\
+ H_{*,l}&=\av_{t,u}\ind_{\{Z_{-1}\in[l-5w,l+7w]\}}\,(F_2-F_{-1}),\\
+ B_l&=w^{-1}\av_{t,u}\psi_l(Z_0)(Z_0-Z_{-2})(F_1-F_0).
+\end{align*}
+Using primes for replacements as in \texttt{projection.tex}, we have outside probability $C_M r^M$,
+\[
+ H\le H_*',\qquad H_l\le H_{*,l}'+B_l .
+\]
+Also $\sum_l H_l\le C H$, $\E H\le C m$, and $\sum_l\E B_l\le C m q/w$ by the ordered increment estimate (4) of that note. Thus
+\begin{equation}\label{eq:pair}
+ \sum_l\E[H_l^{(1)}H_l^{(2)}]
+ \le \sum_l\E[(\Eout H_l)(\Eout H_{*,l})]
+       + C\E\left[(\Eout H_*)\sum_l\Eout B_l\right]+O(r^{10}).
+\end{equation}
+Indeed apply the two comparisons to the second and first sample respectively, dropping the good event for the resulting nonnegative products. The original product on the exception is bounded using fourth moments. The pairs left after these comparisons are precisely the ones with the conditional product law above.
+
+The translation by $t k$ has deterministic height $t$ at $x$ and leaves the joint conditional residual law unchanged. The forward increment in $H_*$ has deterministic part $3\ell(h)$ independent of $t$. Counting the grid points that can pass the interval test gives
+\begin{equation}\label{eq:band}
+ \Eout H_{*,l}\le C(w/\delta)\Eout H_*.
+\end{equation}
+For the last bound needed in \eqref{eq:pair}, use the exterior translation by $L(h-\bar h)$ to give
+\[
+ \Eout H_*=
+ \av_u\Eout\left[F(uv+2\bar h)-F(uv-\bar h)\right]
+       +3(\ell(h)-\ell(\bar h)).
+\]
+The equality only needs the two single-input laws separately. By order and the bound on $\bar h$ the positive difference inside this average is at most
+\[
+ F((u+C m R^{-d})v)-F((u-Cm R^{-d})v).
+\]
+The grid spacing in $u$ is between $m R^{-d}/2$ and $m R^{-d}$, so each such interval overlaps only boundedly many others. Monotonicity, or summation of the corresponding Stieltjes masses, bounds the average by $C m R^{-d}/\delta$ times $F(C' v)-F(-C' v)$ for a fixed large $C'$. Consequently
+\begin{equation}\label{eq:envelope}
+ \Eout H_*\le (C m R^{-d}/\delta)\,D_0,\qquad
+ D_0=1+\Eout[F(C'v)-F(-C'v)] .
+\end{equation}
+The random variable $D_0$ has uniformly bounded exponential moments by conditional Jensen. On $D_0\le C_1\Lambda$ use \eqref{eq:band}--\eqref{eq:envelope} in \eqref{eq:pair} and the unconditional first moments of $H$ and the sum of the $B_l$. On its complement the terms in \eqref{eq:pair} are negligible to order $r^{10}$ by H\"older and increasing the constant in the threshold. Indeed all the moments needed of the unscaled fields are bounded and the explicit cost $1/w$ is polynomial. This proves
+\[
+ \sum_l\E[H_l^{(1)} H_l^{(2)}]
+ \le C m^2\Lambda R^{-d}
+          \left(\frac{w}{\delta^2}+\frac{q}{w\delta}\right)
+          +O(r^{10}).
+\]
+Sum \eqref{eq:pr} over the disjoint cells and use \eqref{eq:sm}. The two powers in the parentheses, up to logarithms, are $r^{\alpha/4}$ and $r^{3\alpha/8}$. Since $r^{-d}m^2=\Lambda^6$, we obtain \eqref{eq:gap} by enlarging $A$. At fixed $R,r$ all lists for the estimates are finite. Moving centers can be handled by subsequences with converging centers, enlarging the small radii by a factor of two and allowing a fixed small enlargement of the permitted set of centers. All margins above permit this change.
+\end{proof}
+
+\section{Several cells and noise sensitivity}
+
+\begin{proof}[Proof of Theorem~\ref{th:noise}]
+It is convenient to use the finer orthogonal expansion over the individual sites of $D_N$, with nonnegative weights $w_N(E)$ equal to the squared norms of its terms for site sets $E$. For nonempty sets these weights have bounded total sum. Grouping by which partition cells meet $E$ recovers the weights $\E Y_{N,T}^2$. For disjoint $S,C$,
+\begin{equation}\label{eq:id}
+ \|(\proj_{S\cup C}-\proj_S)Y_N\|_2^2
+ = \sum_{E\subset S\cup C,\ E\cap C\ne\emptyset}w_N(E).
+\end{equation}
+
+We can first require that $E$ meet a fixed compact interior set $K$ and then exhaust $D$ with such sets. In fact, as the boundary collar shrinks, the limsup of the sum of the nonempty weights supported in that collar tends to zero. To see this, approximate $Y_N$ by an interior standalone response with deterministic zero data, integrated over a slightly smaller interior set, using the positive stacks there and an independent nonpositive completion. The argument of Section 2 of \texttt{jumps.tex} gives arbitrarily small mean square error in the limsup. In detail, on the boundary of an inner rectangular box close to $D$ the limiting full field at zero input has supremum tending to zero in probability by continuity and the zero boundary values. A strictly larger deterministic tolerance on both sides brackets the restriction by the inner solutions with those two constant boundary shifts. The pointwise expected gap between the brackets equals twice the tolerance. Integrate with a continuous cutoff supported in the inner box and equal to one on a slightly smaller box, using the same lattice weights. The omitted mass tends to zero since $\omega$ has bounded density. Joint convergence and the uniform fourth moments give the asserted approximation by taking the tolerance small and then the inner box sufficiently large. The approximation is independent of the positive stacks in the remaining outer collar. Its centered projection there is zero. This proves the collar assertion.
+
+Fix $K$ now. Let $A$ be as in \eqref{eq:gap}, enlarged if necessary, and choose $0<\gamma<1/2$ so that
+\[
+ \gamma(A+d)<\alpha/32 .
+\]
+Take $k=k(r)$ and put $s_j=r^{\gamma^j}$ for $0\le j\le k$. With $c$ in Theorem~\ref{th:noise} small enough,
+\[
+ \log(1/s_k)\ge (\log(1/r))^{1/2}.
+\]
+All adjacent ratios $s_{j+1}/s_j$ tend uniformly to infinity. Suppose $E$ meets $K$ and meets at most $k$ partition cells. Choose a scaled site $x\in K$ of $E$. For some $j<k$ all the scaled sites of $E$ are either within distance $2s_j$ of $x$ or at distance at least $s_{j+1}$ from $x$. Indeed the $k$ distance intervals $(2s_j,s_{j+1})$ are separated by gaps of size greater than $r$ for small $r$. Each cell other than the one containing $x$ can meet at most one such interval, since its diameter is at most $r$.
+
+For this scale set $R=s_{j+1}/20$. Cover $K$ by at most $C R^{-d}$ balls of radius $R/2$ with centers $x_0$ such that $B(x_0,8R)\subset D$. In each ball use $S$ the complement in $D_N$ of the scaled ball $B(x_0,6R)$. A grid of spacing $s_j/\sqrt d$ supplies balls of radius $4s_j$ with centers in $B(x_0,R)$, one of which contains the whole ball of radius $2s_j$ around the given $x$. They can be divided into a bounded number of classes of disjoint balls by coloring the grid indices modulo a fixed integer. The sites of $E$ at distance at least $s_{j+1}$ from $x$ are in $S$. Thus $E$ is counted on the right of \eqref{eq:id} for a ball $C$ of one such class and this choice of $S$. Proposition~\ref{pr:gap} summed over these classes and coverings bounds the limsup of the total weight for the given scale by
+\[
+ C R^{-d-A}s_j^{\alpha/16}\le C' s_j^{\alpha/32}.
+\]
+Here $4s_j<R/1000$ for small $r$. The sum over $j<k$ tends to zero by the bound on $s_k$. The collar assertion proves \eqref{eq:main}.
+
+Finally, averaging a mean zero site dependence over a refreshed cell kills a term using that cell. The covariance for the positive stack projection is exactly the sum over $T\ne\emptyset$ of $(1-\epsilon_r)^{|T|}\E Y_{N,T}^2$. The large sets contribute at most $C\exp(-\epsilon_r k(r))$ and the smaller ones are covered by \eqref{eq:main}. The negligible nonpositive-stack remainder at both ends has no effect by Cauchy--Schwarz.
+\end{proof}
+
+\paragraph{Scope.}
+This argument controls isolated pieces of the set of sites in the orthogonal expansion, even when the other sites are observed. It cannot exclude a set with many points at every intermediate scale. In particular the noise sensitivity proved here is a necessary property under the failure hypothesis. It does not settle the variance power bound.
+\end{document}
+
