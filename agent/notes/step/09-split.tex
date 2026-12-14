@@ -1,0 +1,99 @@
+
+\section{Replacing long jumps by inputs}\label{sec:split}
+
+We compare two experiments by retaining more jumps. The number killed changes by exactly the number of extra inputs, so we will compare the excess~$F_R$ in~\eqref{eq:F}. We need to do this without conditioning the short jumps on a large list of individual destinations. We will describe just the counts for most of the inputs coming from places with many long jumps. For the rest we will estimate separately the experiments that never meet another input.
+
+Let~$R>R_0^{2/\gamma}$ and let~$r$ be dyadic with~$\nf12 R^\gamma\leq r\leq R^{\nf18}$. In this section~\eqref{eq:smooth} at scale~$r$ is required only inside the smaller cubes of side~$\ell_r$. The torus has side~$N\geq R^{10}$.
+
+\begin{proposition}\label{pr:split}
+Assume~\eqref{eq:torhyp},~\eqref{eq:A} and~\eqref{eq:B} at~$r$. Let~$n\geq1$, let~$m+z\leq n$, and assume that~$f$ satisfies~\eqref{eq:smooth} at~$r$ and~$|\supp f|\leq R^{5d}n$. Then
+\begin{multline}\label{eq:split}
+ \P\left(L+J_R\leq n,\ F_R>2 r^{80a}m+r^{-\nf a2}n-\beta_r D(f)\right)\\
+ \leq 2\exp(-r^{-120a}n)\,.
+\end{multline}
+\end{proposition}
+
+Here~$n$ can be much larger than the number of inputs. This permits using the estimate to prove the tail in~\eqref{eq:A} before we have a count bound at the new scale. In the second use we will take~$n$ closer to the total input size.
+
+\subsection{Independent proposals for destinations}
+
+Make every jump with kernel~$P_r$ first. For each loss, with independent probability~$1-\nf{h_R}{h_r}$ deliver the particle instead, using a displacement of law
+\begin{equation}\label{eq:long}
+ K(x)\coloneqq\frac{P_R(x)-P_r(x)}{h_r-h_R}\,.
+\end{equation}
+We call only these recovered jumps long in this section. We can decide to recover a jump when it is lost and defer its destination until it is needed. The short stabilization uses the original independent data at~$r$, with no information about which losses are recovered.
+
+Use source cubes~$C$ of dyadic side~$l$ with~$\nf12\sqrt r<l\leq\sqrt r$. There are probability mass functions~$q_C$ on possible destinations satisfying~\eqref{eq:smooth} at~$r$, such that
+\begin{equation}\label{eq:qC}
+ K(y-x)\leq (1+r^{-\nf13})q_C(y)
+ \quad(x\in C)\,,
+ \qquad \sup_y \sum_C l^d q_C(y)\leq C_1
+\end{equation}
+for a constant~$C_1=C_1(d)$. We verify this choice because the regularity in the destination will be used again when applying the induction.
+
+First take the supremum of~$K(y-x)$ over~$x\in C$. On all destination cubes of side~$\ell_r$ meeting its support, add~$R^{-10d}$. Normalize the resulting function to get~$q_C$. In the following bounds extend~$K$ by the radial formula to real arguments of norm at least~$\nf r2$ and by zero below this radius, working with periodic representatives. The norm of its gradient is bounded at distance~$v\geq\nf r2$ by~$C r^\alpha v^{-d-\alpha-1}$, by~\eqref{eq:tailstep} and~$R\geq 2r$. Thus the sum of the oscillations on shifts of size~$2\sqrt d l$ is at most~$\nf{C l}r$. The added mass is at most~$C R^{-9d}$ since the support is within distance~$3R$ of a point of~$C$. This gives both estimates in~\eqref{eq:qC}, the second by the same oscillation sum over sources with the destination fixed.
+
+For~\eqref{eq:smooth}, at the two transitions in~\eqref{eq:long} the nonconstant factor is~$1-\eta(v/r)$ or~$\eta(v/R)$. For either factor~$w$ as a function of the dimensionless argument,~$|w'|\leq Cw(1+|\log w|^2)$ where~$w>0$, by the defining formula. Hence the norm of the logarithmic gradient of~$K+R^{-10d}$ is at most~$\nf{C(1+\log^2 R)}r$. Indeed, when~$w\leq R^{-20d}$ its derivative is bounded by~$C R^{-20d}(1+\log^2 R)$, and the prefactor of~$w$ is bounded. The bound is at most~$\nf{1}{\ell_r}$ since~$\log R\leq C\log r$. The inequality between values at neighboring sites passes to the supremum, and both sites in a destination cube receive the same addition.
+
+Use independent lists of proposals with law~$q_C$ for successive long jumps from each~$C$, also independent of the short data and original inputs. For a long jump from~$x\in C$ accept its proposal~$y$ with probability
+\begin{equation*}
+ \frac{K(y-x)}{(1+r^{-\nf13})q_C(y)}\,.
+\end{equation*}
+On rejection, use a private new draw of law~$K(\cdot-x)$. Thus the true law is exact. We will specify each such exceptional destination individually.
+
+\subsection{Trials started by separate proposals}
+
+For each source cube treat the first
+\begin{equation}\label{eq:first}
+ l_0\coloneqq\lfloor l^d r^{-260a}\rfloor
+\end{equation}
+proposals separately. We have~$l_0\geq r^{\nf13}$, and the expected number of these proposals at each site, including unused ones, is at most~$C_1 r^{-260a}$ by~\eqref{eq:qC}. Later proposals from the same cube form one batch. We use this distinction even for a cube which produces a batch early in the experiment.
+
+Process the original inputs first and then deliver the long jumps in order of creation. Each time, finish the stabilization with kernel~$P_r$ of the new arrival before taking the next long jump, storing all newly recovered jumps for later. An earlier site is one receiving an arrival before the present short stabilization starts. For each accepted proposal among the first~$l_0$ of its cube, use a single-input experiment at~$r$ with independent initial bits. Couple it to the actual short stabilization until its first visit to an earlier site, completing the independent experiment with private draws from that hit on. This uses fresh data at all sites up to the hit. If the starting site itself is earlier, the independent experiment is entirely private. We count a hit if this first visit occurs.
+
+We record the two probability bounds for this order of processing. We can restrict to~$n\geq(\log2)r^{120a}$. Only consider histories before the total number of inputs and jumps exceeds~$n$. A full independent experiment can be counted at its start even if the short stabilization later exceeds this bound. With probability at least~$1-\exp(-r^{-113a}n)$, both of the following hold on~$L+J_R\leq n$.
+\begin{enumerate}
+\item[(i)] The number of rejections of all proposals and the number of hits just defined sum to at most~$r^{-110a}n$.
+\item[(ii)] The sum of~$Y_r-1$ over the independent experiments for accepted separate proposals is at most~$r^{-a}n$.
+\end{enumerate}
+
+To prove~(i), the conditional rejection probability is at most~$r^{-\nf13}$ before each of at most~$n$ proposals. Let~$T(v)$ be the probability of visiting~$v$ in a fresh experiment from zero at~$r$. Before drawing the next separate proposal from~$C$, the conditional probability of acceptance and a hit is at most
+\begin{equation*}
+ \sum_{x\text{ earlier}}\sum_y q_C(y) T(x-y)\,.
+\end{equation*}
+The sum of these bounds through the stopped procedure is at most~$C_1 r^{-260a} n\chi_r$. Indeed, we can enlarge the earlier sets in the sum to the entire set of at most~$n$ sites used before the last start and then include all separate proposals. By~\eqref{eq:A} we have~$\chi_r\leq C r^b$. The conditional exponential Markov bound at parameter one now proves~(i) with error at most~$\exp(-c r^{-110a}n)$. Here we use the product of the conditional exponential factors along the stopped procedure, as in the supermartingale bound of~\citet[Lemma 1]{HRMS}.
+
+For~(ii), condition on the history through acceptance and choice of starting position, before using site data for this arrival. The conditional mean of~$Y_r-1$ in the independent experiment is at most~$r^{-2a}$ by~\eqref{eq:torhyp}. From~\eqref{eq:A} its exponential moment at~$0\leq t\leq r^{-2b}$ is at most~$\exp(t r^{-2a}+C t^2 r^{2b})$, using the Taylor remainder of the exponential and~$Y_r\leq J_r$. Use~$t=r^{-2a}$ and at most~$n$ starts. This proves the two bounds.
+
+
+\subsection{Components containing several arrivals}
+
+\begin{proof}[Proof of Proposition~\ref{pr:split}]
+\emph{Step 1.} We use order independence to count the separate proposals that need a joint experiment. For a realized finite stabilization, take all long destinations as additional inputs at~$r$, retaining the same initial bits and short stacks. We obtain precisely the short stabilizations in the order just used by deferring those inputs. Thus the number of jumps is~$J_R$, and with the excess computed using all the inputs we have
+\begin{equation}\label{eq:excessid}
+ F_R=F_r\,.
+\end{equation}
+Indeed the number killed increases by exactly the number of extra inputs. Components in the rest of this proof refer to the resulting graph at~$r$.
+
+Let~$A$ contain the original inputs, all accepted batch destinations, all destinations on rejection, and the accepted separate proposals with hits in~(i). Every component missing~$A$ contains just one input. To see this, consider the first meeting of two different short stabilizations in the component. At the later start's first visit to an earlier site, this arrival is either already included in~$A$ by its source or rejection, or counted by~(i). A component missing~$A$ is therefore an entire independent experiment from~(ii).
+
+We show that except on an event of probability at most~$\exp(-r^{-104a}n)$, on~$L+J_R\leq n$ and~(i) at most~$r^{-100a}n$ further inputs are in the components meeting~$A$. We will count the records for~$A$ without specifying the original Poisson positions or the actual values of the accepted batch proposals.
+
+\emph{Step 2.} We bound the number of possible records. Specify the source cubes with batches, their batch sizes and the indices of the rejections in the batches. Also specify just the multiset of actual destinations for all rejections and the hits in~(i). The number of source cubes needed is at most~$\nf n{l_0}$. Each contains a visited site. In the graph at~$R$, these sites and the specified destinations are reached with at most~$n$ edges from the fixed possible starting set, of size at most~$m+R^{5d}n$. Use~\eqref{eq:traverse}, giving a bit to distinguish the two kinds of points. The batch sizes have sum at most~$n$, and at most~$r^{-110a}n$ indices must be given in the lists of total length at most~$n$. Thus the logarithm of the number of records is at most~$r^{-108a}n$. In detail, the cost for~$j$ positions, sizes or indices is bounded by~$Cj\log(R(1+\nf nj))$ by~\eqref{eq:traverse} and the binomial coefficient bound for compositions of an integer. We have~$j\leq 2r^{-110a}n$,~$\log R\leq C\log r$ and~$n\geq(\log2)r^{120a}$. These bounds also cover the choices of list lengths.
+
+For a fixed record use the original unconditioned Poisson positions and the specified entries of the independent batch lists to form~$A$, adding the fixed exceptional destinations. We do not impose the events that would have led to this record. The separate proposal lists are independent of~$A$ and of the short stacks. Given~$A$ of size at most~$2n$, if~$j$ more inputs are in its components, then their union with~$A$ stabilizes with at most~$n$ jumps and every component meets~$A$. Apply~\eqref{eq:unord} to the separate lists with~$p=C_1r^{-260a}$. For~$j\geq r^{-100a}n$ the factor in parentheses there is bounded by~$C r^{-60a}$.
+This yields the stated probability by summing over~$j$ and records, with the empty~$A$ case contributing nothing.
+
+\emph{Step 3.} We evaluate the joint stabilization. Specify all the additional destinations in components meeting~$A$, again with~\eqref{eq:traverse}. Including the previous records the logarithmic cost is at most~$r^{-98a}n$. At most~$2r^{-100a}n$ deterministic inputs have been added to the original~$m$. For each source cube with a batch let~$k_C$ be the number of its specified accepted entries. Their unconditioned law is that of a Poisson process of intensity~$k_C q_C$ given that the number of points equals~$k_C$, by~\citet[Proposition 3.8]{LaPe}. By the factorial formula for the Poisson law the logarithmic cost of this conditioning over all batches is at most
+\begin{equation*}
+ C\sum_{C:k_C>0}\log(2+k_C)\leq C\frac{n}{l_0}\log(2+l_0)\leq r^{-98a}n\,.
+\end{equation*}
+Thus we can use independent Poisson inputs of total intensity~$f+\sum_C k_C q_C$ by superposition~\citep[Theorem 3.3]{LaPe}. This intensity satisfies~\eqref{eq:smooth} at~$r$, has total mass at most~$2n$ and gives at least~$D(f)$ in~\eqref{eq:F}.
+
+Apply~\eqref{eq:B} at~$r$ with~$y=r^{-a}n$. Even summing over the specified data, except on an event of probability at most~$\exp(-r^{-42a}n)$ we have for the components meeting~$A$ an excess of at most
+\begin{equation*}
+ r^{80a}(m+2r^{-100a}n)+3r^{-a}n-\beta_r D(f)\,.
+\end{equation*}
+For all other components use~(ii), deleting at most~$2r^{-100a}n$ experiments from that sum. Each deletion increases the sum by at most one. By~\eqref{eq:excessid} these two bounds give~\eqref{eq:split}, including the sum of the error probabilities.
+\end{proof}
+
