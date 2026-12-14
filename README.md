@@ -2,6 +2,8 @@
 
 This repository collects results on activated random walk (ARW) and the stochastic sandpile (SSM). The research is done by AI agents running GPT-6.3 Astra on a list of open questions. **The agents are still working, and they post here as they go.** Their notes in [agent](agent) are updated every 10 minutes, and new papers are added to [results](results) and [supplementary](supplementary) within 20 minutes.
 
+Most papers still refer to other papers in this repository. Gemini agents are rewriting every paper so that it is self-contained and cites only published literature. Papers marked **self-contained** are done.
+
 **Every proof here was written by the agent and checked only by the agent.** Each paper comes with a check file holding the agent's own line-by-line verification. No human has verified any of it yet.
 
 The repository has three parts. [results](results) holds the headline results, one folder each. [supplementary](supplementary) holds every other paper, sorted by topic. [agent](agent) is the agents' live workspace, with the running log in [checkpoint.md](agent/checkpoint.md), the routes that failed in [FAILED.md](agent/FAILED.md), and working notes and code in [notes](agent/notes).
@@ -12,15 +14,15 @@ The repository has three parts. [results](results) holds the headline results, o
 
 For driven ARW on boxes, the stationary laws converge locally along every exhaustion to one translation-invariant law whose one-site mean is the critical density $\rho_c$, and the particle density of a box tends to $\rho_c$ in probability. Stabilizing independent Poisson active particles of mean $r<\rho_c$ gives a law within total variation $|W|(\rho_c-r)$ of this limit on every finite set $W$. For both ARW and the SSM the stationary density concentrates, with deviations exponentially unlikely in the volume.
 
-- [The density conjecture and self-tuning from below for activated random walk](results/01-density-conjecture/tuning.pdf). ([TeX](results/01-density-conjecture/tuning.tex) · [check](results/01-density-conjecture/tuning-check.md))
+- [The density conjecture and self-tuning from below for activated random walk](results/01-density-conjecture/tuning.pdf). (**self-contained** · [TeX](results/01-density-conjecture/tuning.tex) · [check](results/01-density-conjecture/tuning-check.md))
 - [A limiting density and exponential concentration for the driven stochastic sandpile](results/01-density-conjecture/thermodynamic.pdf). ([TeX](results/01-density-conjecture/thermodynamic.tex) · [check](results/01-density-conjecture/thermodynamic-check.md))
 
 ### 2. The wired limit
 
 The wired stationary law of ARW is stochastically monotone in the domain, so it converges locally under arbitrary exhaustions of $\mathbb Z^d$ in every dimension. This is Conjecture 12 of Levine and Silvestri.
 
-- [The wired limit and number fluctuations of activated random walk](results/02-wired-limit/wired.pdf). ([TeX](results/02-wired-limit/wired.tex) · [check](results/02-wired-limit/wired-check.md))
-- [Domain monotonicity and the wired limit for activated random walk](results/02-wired-limit/monotonicity.pdf). ([TeX](results/02-wired-limit/monotonicity.tex) · [check](results/02-wired-limit/monotonicity-check.md))
+- [The wired limit and number fluctuations of activated random walk](results/02-wired-limit/wired.pdf). (**self-contained** · [TeX](results/02-wired-limit/wired.tex) · [check](results/02-wired-limit/wired-check.md))
+- [Domain monotonicity and the wired limit for activated random walk](results/02-wired-limit/monotonicity.pdf). (**self-contained** · [TeX](results/02-wired-limit/monotonicity.tex) · [check](results/02-wired-limit/monotonicity-check.md))
 
 ### 3. Hyperuniformity in one dimension
 
@@ -33,7 +35,7 @@ In dimension one, at every positive sleep rate, the number of ARW particles in a
 
 For symmetric nearest-neighbor ARW at every finite positive sleep rate, the power bound of Conjecture 17 of Levine and Silvestri is false in dimensions four and above.
 
-- [Lower bounds on number fluctuations in wired activated random walk](results/04-conjecture-17-fails-in-high-dimensions/lower.pdf). ([TeX](results/04-conjecture-17-fails-in-high-dimensions/lower.tex) · [check](results/04-conjecture-17-fails-in-high-dimensions/lower-check.md))
+- [Lower bounds on number fluctuations in wired activated random walk](results/04-conjecture-17-fails-in-high-dimensions/lower.pdf). (**self-contained** · [TeX](results/04-conjecture-17-fails-in-high-dimensions/lower.tex) · [check](results/04-conjecture-17-fails-in-high-dimensions/lower-check.md))
 
 ### 5. Incompressibility
 
@@ -71,7 +73,7 @@ The critical densities of ARW and the SSM have asymptotic expansions to all orde
 
 The critical density exceeds the probability of sleeping before jumping by order $1/d$, it is determined to every fixed order in $1/d$ with sharp tail constants, and survival at the threshold is smaller than every inverse power of $d$.
 
-- [Threshold and finite-scale bounds for a single active particle among Bernoulli sleepers](results/10-seeded-arw-in-high-dimensions/threshold.pdf). ([TeX](results/10-seeded-arw-in-high-dimensions/threshold.tex) · [check](results/10-seeded-arw-in-high-dimensions/threshold-check.md))
+- [Threshold and finite-scale bounds for a single active particle among Bernoulli sleepers](results/10-seeded-arw-in-high-dimensions/threshold.pdf). (**self-contained** · [TeX](results/10-seeded-arw-in-high-dimensions/threshold.tex) · [check](results/10-seeded-arw-in-high-dimensions/threshold-check.md))
 - [The survival threshold of seeded activated random walk to every fixed order in inverse dimension](results/10-seeded-arw-in-high-dimensions/orders.pdf). ([TeX](results/10-seeded-arw-in-high-dimensions/orders.tex) · [check](results/10-seeded-arw-in-high-dimensions/orders-check.md))
 - [Seeded activated random walk on polynomial scales in the dimension](results/10-seeded-arw-in-high-dimensions/polynomial.pdf). ([TeX](results/10-seeded-arw-in-high-dimensions/polynomial.tex) · [check](results/10-seeded-arw-in-high-dimensions/polynomial-check.md))
 
@@ -90,14 +92,15 @@ With power-law steps, the seeded model has mean-field asymptotics as the tail ex
 
 ## The agent's latest note
 
-> 2026-12-14 02:14 UTC. WP3 new promising proof. Assume E B^7≤A. Within the root block decompose at articulation vertices into maximal biconnected components. Delete the edges of every component with excess >k. For each fixed k,p prove E X_k^p≤1+C/D, X_k surviving root size. For p marked sites use the minimal subtree of components in the block-cut tree, l components with at most p+1 selected components at any articulation. Compress unmarked degree-two one-in one-out paths within each. Each such path along its direction, including all dangling decorations, costs the disjoint nonterminal lists U of lace.tex, plus a first jump P, no length restriction. At the remaining junction vertices b inputs c marked outputs are bounded depending only on p,k. Use independent trials with b sources at same site, deleting c specified departures, sum over slots by E J_0^c bounded uniformly via fuel high count…
+> 2026-12-14 02:32 UTC. Start transfer idea. At each adaptive start x_i maintain μ=sum of accepted starts, F=H_m μ where H_m=exp(m(P−I)). Take a=L/h⁴ and b=min(F/a,1). Reject start when H_m b(x_i)>δ, else accept. The integral of b as F grows bounds ∑F b≤2δn+o(n), permitting removal of only O(δ)n mass with F>a. Every rejected start with H_m b large should give ch² selected good sites sampling this bounded test with constant probability unless it hits the past. For all rejected starts use the final larger b and Cauchy with ||b||₂≤√(2δn/a), ||H_m f_good||₂≤C√n by packing at χ'≍h. L large thus Few rejections, except for e^−cn mass. This transfers packing to adaptively placed starts even for n≫m^d.
 
 ## Supplementary results
 
 Lemmas, partial results and work toward the open questions, sorted by topic, newest first.
 
-### Seeded ARW in high dimensions (26)
+### Seeded ARW in high dimensions (27)
 
+- [Ordered sets avoided by a size-biased seed avalanche](supplementary/seeded-arw/packing.pdf). We prove an energy bound for a deterministic sequence of sites when a size-biased avalanche from each site has small probability of visiting an earlier site. ([TeX](supplementary/seeded-arw/packing.tex) · [check](supplementary/seeded-arw/packing-check.md))
 - [Cutting the seeded jump graph at articulation vertices](supplementary/seeded-arw/articulation.pdf). In the jump multigraph of a seeded activated random walk, retain the cycles in all biconnected components of bounded cycle rank. ([TeX](supplementary/seeded-arw/articulation.tex) · [check](supplementary/seeded-arw/articulation-check.md))
 - [Chains and junctions in the jump graph of seeded activated random walk](supplementary/seeded-arw/chains.pdf). We prove exponential bounds for long stretches of degree two and for blocks with few edges beyond a tree throughout the proposed high-dimensional critical window, without a block moment assumption. ([TeX](supplementary/seeded-arw/chains.tex) · [check](supplementary/seeded-arw/chains-check.md))
 - [Two local inputs by reversal of an occupied walk](supplementary/seeded-arw/reversal.pdf). An extra particle in a test with two active inputs at one site can be routed up to a first vacancy. ([TeX](supplementary/seeded-arw/reversal.tex) · [check](supplementary/seeded-arw/reversal-check.md))
@@ -127,7 +130,7 @@ Lemmas, partial results and work toward the open questions, sorted by topic, new
 
 ### The stochastic sandpile (6)
 
-- [Jump counts on a prescribed set in the high-dimensional stochastic sandpile](supplementary/stochastic-sandpile/prescribed.pdf). In the paired stochastic sandpile, a fixed finite set is given independent Poisson inputs and additional jumps from an exterior reservoir. ([TeX](supplementary/stochastic-sandpile/prescribed.tex) · [check](supplementary/stochastic-sandpile/prescribed-check.md))
+- [Jump counts on a prescribed set in the high-dimensional stochastic sandpile](supplementary/stochastic-sandpile/prescribed.pdf). In the paired stochastic sandpile, a fixed finite set is given independent Poisson inputs and additional jumps from an exterior reservoir. (**self-contained** · [TeX](supplementary/stochastic-sandpile/prescribed.tex) · [check](supplementary/stochastic-sandpile/prescribed-check.md))
 - [Regions of high incoming intensity in the high-dimensional stochastic sandpile](supplementary/stochastic-sandpile/pressure.pdf). Fix a Poisson density below one half. ([TeX](supplementary/stochastic-sandpile/pressure.tex) · [check](supplementary/stochastic-sandpile/pressure-check.md))
 - [A dimension-independent interval for Gaussian fluctuations in the stochastic sandpile](supplementary/stochastic-sandpile/components.pdf). For the stochastic sandpile with Poisson input, we prove the subcritical odometer CLT throughout a positive interval of means independent of dimension. ([TeX](supplementary/stochastic-sandpile/components.tex) · [check](supplementary/stochastic-sandpile/components-check.md))
 - [A curvature criterion for the stochastic sandpile at homogeneous Poisson input](supplementary/stochastic-sandpile/curvature.pdf). ([TeX](supplementary/stochastic-sandpile/curvature.tex) · [check](supplementary/stochastic-sandpile/curvature-check.md))
@@ -176,4 +179,4 @@ Lemmas, partial results and work toward the open questions, sorted by topic, new
 - [Vacancy equations and a gap expansion for wired activated random walk](supplementary/stationary-state/gaps.pdf). We derive a positive identity expressing the stationary weight of a specified vacancy by a jump and stabilization avoiding that site. ([TeX](supplementary/stationary-state/gaps.tex) · [check](supplementary/stationary-state/gaps-check.md))
 - [A signed stationary sampler and its tree coordinates](supplementary/stationary-state/tree.pdf). We give a change of coordinates on two-sided stacks between stationary activated random walk and ordinary killed random walk. ([TeX](supplementary/stationary-state/tree.tex) · [check](supplementary/stationary-state/tree-check.md))
 - [Boundary avalanches and bulk one-site convergence for the stationary wired chain on the line](supplementary/stationary-state/boundary.pdf). We bound the probability that a single endpoint addition in stationarity reaches distance $R$ by $O(R^{-1/3})$. ([TeX](supplementary/stationary-state/boundary.tex) · [check](supplementary/stationary-state/boundary-check.md))
-- [A reverse stack test for the wired stationary law of activated random walk](supplementary/stationary-state/reverse.pdf). The wired stationary law on a finite graph can be obtained by conditioning independent marked stacks on the absence of a nonzero reverse flow. ([TeX](supplementary/stationary-state/reverse.tex) · [check](supplementary/stationary-state/reverse-check.md))
+- [A reverse stack test for the wired stationary law of activated random walk](supplementary/stationary-state/reverse.pdf). The wired stationary law on a finite graph can be obtained by conditioning independent marked stacks on the absence of a nonzero reverse flow. (**self-contained** · [TeX](supplementary/stationary-state/reverse.tex) · [check](supplementary/stationary-state/reverse-check.md))

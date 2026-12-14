@@ -1,0 +1,216 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[bookmarksnumbered,hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\numberwithin{equation}{section}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\st}{\preceq_{\rm st}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\norm}[1]{\left\Vert #1\right\Vert}
+\newcommand{\abs}[1]{\left| #1\right|}
+
+\newcommand{\T}{\mathbb T}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title{Ordered sets avoided by a size-biased seed avalanche}
+\author{Research note for WP3, Problem \texttt{p:ucd}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove an energy bound for a deterministic sequence of sites when a size-biased avalanche from each site has small probability of visiting an earlier site. The bound holds also for groups with bounded internal potentials. The constants are uniform in the dimension under a fixed seed-block moment hypothesis. We compare first and second moments to a massive walk by bridge cuts and a lower bound from a single split. A discrete integration-by-parts estimate handles the second moment after summing over starting sites.
+\end{abstract}
+
+\section{Setup and result}
+Use the finite test of \texttt{holes.tex}. On the odd torus $\T=(\Z/N\Z)^d$, $N\ge5$, let $P$ be the uniform nearest-neighbor kernel, $D=2d$, $s=\lambda/(1+\lambda)$, $u=1-s$ and $\kappa=1/N$. Add an active particle at $x$ to iid Bernoulli$(r)$ sleepers including at $x$, with sleep rate $\lambda>0$, jump rate one and independent killing probability $\kappa$ per jump. Write $W$ for the set of visited sites, $R=|W|$, $\chi=\E R$ and $T(z)=\P_0(z\in W)$. The block of the seed has size $B$ after deletion of all bridges of the undirected multigraph of retained jumps. Assume
+\begin{equation}\label{hyp}
+ s/2\le r\le s+su/D+[su(2+u-2su)+s^2u^2/4]/D^2,\qquad
+ \chi\le N^{1/10},\qquad \E B^{200}\le A .
+\end{equation}
+The inequalities for the two moments also hold at lower $r$ by monotonicity of the graph. Constants depend only on $\lambda,A$, and $D$ is sufficiently large depending on them. Use counting measure and identify convolution kernels with their operators. Define
+\[
+ q_x(S)=\chi^{-1}\E_x[R\ind_{\{W\cap S\ne\varnothing\}}],\qquad
+ K(y)=q_0(\{y\}).
+\]
+In particular $K(0)=1$ and $K$ is symmetric.
+
+Let $G=(I-tQ)^{-1}$ be the nonnegative symmetric walk resolvent of Section 5 of \texttt{holes.tex}, recalled below. Put
+$\cE(f)=\ip{f}{G^2 f}=\norm{G f}_2^2$.
+\begin{theorem}\label{order}
+There are $\eps_0>0$ and $C<\infty$ with the following property.
+Let $A_1,\ldots,A_k$ be disjoint sets and $f$ a nonnegative function supported on their union. Put $f_i=f\ind_{A_i}$. Suppose for every $i$ and $x\in A_i$,
+\[
+ (G^2 f_i)(x)\le L,\qquad q_x\left(\bigcup_{j<i} A_j\right)\le\eps_0 .
+\]
+Then
+\begin{equation}\label{main}
+ \cE(f)\le C L \norm f_1,\qquad
+ \norm{P^j f}_2^2\le \frac{C L \norm f_1}{\min(j+1,\chi)^2}\quad (j\ge0),\qquad
+ \norm f_1\le C L N^d/\chi^2 .
+\end{equation}
+For an ordered sequence of distinct single sites with unit weights the internal bound holds with $L=C$.
+\end{theorem}
+In this display $\norm f_1$ is the counting-measure norm, with the subscript outside the norm signs. A useful way to produce groups is to start with internal energy at most $L$ times their mass and discard points with internal potential above $2L$. This costs at most half the mass and preserves the avoidance condition.
+
+\section{Walk comparison}
+The following facts from \texttt{lace.tex} and \texttt{holes.tex} will be used. A nonterminal piece marks an outgoing bridge of the root block to an initially vacant leaf with immediate sleep, divides by $a=(1-r)s$ and erases that leaf from the support, retaining the jump. Denote by $M$ the displacement measure to the erased leaf. Let $U$ sum lists of zero or more such pieces, each starting at the preceding erased leaf and with mutually disjoint supports. It records the displacement to the next root, which is allowed to lie in the support of an earlier piece. Denote by $M'$ and $b'$ the grouped connected contributions to the disjointness expansion for nonterminal and terminal lists respectively, where a terminal piece marks a site of the root block. Take $t=\sum M'$ and $Q=M/\sum M$. Then
+\begin{align}
+ &Q\ge cP,\qquad \sum_z Q(z)(1+|z|)^6\le C,\qquad
+ 0<c\le t<1,\qquad 1-t=(1+O(1/D))/\chi,\label{walk}\\
+ &U=(I-M')^{-1}=G(\delta+e_1),\qquad T=U b'=G(\delta+e_2),\qquad
+ \norm{e_1}_1+\norm{e_2}_1=o(1).\label{invert}
+\end{align}
+Here $|z|$ is graph distance to zero, $\delta$ is unit mass there and $o(1)$ refers to increasing $D$. Indeed the smoothing proof in \texttt{holes.tex} gives $\norm{G(M'-tQ)}_1=o(1)$, and $\norm{b'-\delta}_1=O(1/D)$. All estimates are for the full test without any extra absorbing set.
+
+For $p=48/47$,
+\begin{equation}\label{space}
+ \norm{T-\delta}_p+\norm{U-\delta}_p=O(D^{-1/48}),\qquad \norm G_p\le C .
+\end{equation}
+Use Theorem 1.1 and the open-list bound $U\le\delta+C T M$ of \texttt{lace.tex}, with $\norm{M}_p\le C D^{-1/48}$ by $\norm{M-(\sum M)P}_1=O(1/D)$. Its bootstrap needs the hypothesis only through the specified $r$. Invert $\delta+e_1$ in $\ell^1$ for the last bound. In particular $(G^2)(0)\le C$, giving the singleton assertion.
+
+Signed permutation symmetry and \eqref{walk} give for every frequency
+\begin{equation}\label{mult}
+ c(1-\widehat P)\le 1-\widehat Q\le C(1-\widehat P).
+\end{equation}
+For the upper bound telescope the character along a shortest path to $z$, using Cauchy--Schwarz on the squared difference. Average over signed permutations, so that each step contributes $2(1-\widehat P)$, and use the second moment of $Q$. We use the unnormalized forward transform.
+
+
+\section{First moment from a split}
+\begin{lemma}\label{low}
+For $f\ge0$,
+\[
+ c\,\cE(f)-C\norm f_2^2\ \le\ \ip{f}{K f}\ \le\ C\cE(f).
+\]
+\end{lemma}
+\begin{proof}
+For the upper bound, Proposition 2.1 of \texttt{bridges.tex} gives
+\begin{equation}\label{tree}
+ \P_0(y,z\in W)\le\sum_{v,b,h}T(v)L_2(b,h)T(y-v-b)T(z-v-h),
+ \qquad \sum_{b,h}L_2(b,h)\le C
+\end{equation}
+with $L_2\ge0$. Sum $z$ and divide by $\chi$. Then use \eqref{invert} and Parseval. More generally, any product of two convolution kernels from $U,T,G$ times a nonnegative kernel of mass $m'$ has quadratic form bounded in absolute value by $C m'\cE(f)$.
+
+For the lower bound fix a target $y$ and count ordered marks at $y$ and at an arbitrary site. Take an open list counted in $U$ from zero to $w$ and call its support $C_0$. At $w$ use a sleeper, a failed sleep and two retained jumps. Their probability factor is $c_0=r u(1-\kappa)^2\ge c$. From the two destinations by independent $P$ steps run independent tests with ranges $W_1,W_2$. Require $y\in W_1$ and give $W_2$ weight $|W_2|/\chi$. Require also that
+\[
+ C_0,\quad \{w\},\quad W_1,\quad W_2
+\]
+be pairwise disjoint. This mass contributes to $K(y)$. Indeed with disjointness the pieces can be executed delaying each indicated jump. The last common ancestor block of the two ordered marks is exactly $\{w\}$. Its two outgoing jumps in order identify both subtrees. The path of bridges to $w$ identifies the list, so the cutting rule of \texttt{bridges.tex} counts no extra multiplicity.
+
+Ignoring disjointness between the four sets gives the kernel $c_0 U P T$. We detail the error from doing so. The joint measure of $w$ and a mark $z\in C_0$ is bounded by
+\begin{equation}\label{open}
+ \sum_{v,b,h} U(v)L_*(b,h)U(w-v-b)T(z-v-h),\qquad
+ \sum_{b,h}L_*(b,h)\le C,\quad L_*(b,b)=0.
+\end{equation}
+In fact choose the unique piece containing $z$, starting at $v$. At that piece use the list of root-block sites and outgoing bridge endpoints, with $b$ the distinguished endpoint and $h$ the slot leading to $z$. The erased leaf forces different slots at distinct sites. If $z$ is in the root block, bound the point mass by $T$. Otherwise cut the bridge corresponding to $h$ before bounding by $T$. The expected pair count times $a^{-2}$ bounds the slot measure by the list length bound $3B$. Discard all restrictions between this piece and the two remaining open lists.
+
+If $w\in C_0$ set $z=w$ in \eqref{open}. For fixed slots the sum over $w-v$ is $(U T)(b-h)=o(1)$ by \eqref{space} and $b\ne h$. Thus after recording the displacement $w-v$ the error is bounded by $U T$ times a nonnegative kernel of mass $o(1)$, using $P T$ from $w$ to the target.
+
+For a required contact of $W_i$ with $C_0$, with $\{w\}$, or with the other trial, mark a contact location $z$. Use \eqref{tree} in each involved trial for the contact and its original mark, summing the arbitrary original mark in trial two against $1/\chi$ to give one. To see the resulting bound explicitly, given the slot shifts from \eqref{tree}, the displacement to the contact from $w$ in an involved trial is the sum of independent integration variables with kernels $P,T,T$ and one slot shift. Its original mark uses the same $P$ and first $T$ but a separate last $T$ and its own slot shift. In the case $z\in C_0$, the other expression for $z-w$ in \eqref{open} uses the difference of displacements with kernels $T,U$ and the shift $h-b$. For $z=w$ use zero, and for $W_1\cap W_2$ use the contact displacement of the second trial. The equality between the two expressions therefore costs at most
+\[
+ C D^{-1+4/48}
+\]
+uniformly in shifts, by Young's inequality with one $P$ and at most four $T,U$ kernels, any other $P$ taken in $\ell^1$. The prefix $U$ to $v$ (to $w$ if $C_0$ is unused) and the last $T$ to $y$ are free. If trial one is uninvolved use just $P T$ to $y$. Recording the net displacement between the two free factors and integrating the bounded slot measures again gives an error dominated by $U T$ times a kernel of mass $o(1)$. This accounts for every pairwise conflict.
+
+By \eqref{invert} the quadratic form of $U P T$ differs from that of $G^2P$ by $o(1)\cE(f)$. Moreover \eqref{walk}--\eqref{mult} imply
+\[
+ \ip{f}{G^2(I-P)f}\le C\ip{f}{Gf}\le C\norm f_2\sqrt{\cE(f)}.
+\]
+Combining the estimates and absorbing a small multiple of $\cE(f)$ proves the lower bound.
+\end{proof}
+
+
+\section{A discrete inequality and the second moment}
+For any $f\ge0$ put $g=Gf$, $v=G^2 f$,
+\[
+ S(f)=\sum_x v(x)g(x)^2,\qquad H(f)=\sum_x f(x)v(x)^2 .
+\]
+\begin{lemma}\label{boch}
+$S(f)\le \tfrac32 H(f)$. If $f_i$ are any three translates of $f$ and $g_i=G f_i,\ v_i=G^2 f_i$, then
+$\sum_x v_1(x) g_2(x) g_3(x)\le C H(f)$.
+\end{lemma}
+\begin{proof}
+Set $m=1-t$, $L=I-tQ=L_0+mI$, and
+\[
+ \Gamma(b,c)(x)=t\sum_y Q(y-x)(b(y)-b(x))(c(y)-c(x)).
+\]
+Write $\Gamma(b)=\Gamma(b,b)$. The product rule gives $L(v^2)=2vg-mv^2-\Gamma(v)$. Taking inner product with $g$ gives
+\[
+ 2S(f)=H(f)+m\sum_x v^2 g+\sum_x g\Gamma(v).
+\]
+The pointwise inequality
+\[
+ -L_0\Gamma(v)+2\Gamma(v,L_0v)\ge0
+\]
+follows by commuting $L_0$ with shifts. Indeed the left side is the average with weights $t^2Q(a)Q(b)$ of $(v(x+a+b)-v(x+a)-v(x+b)+v(x))^2$. Also $\sum_x v\Gamma(v,g)=\sum_x v^2 L_0 g$ by pairing the two orientations of each edge. Multiply the pointwise inequality by $v$, sum, and use $L_0 v=g-mv$ to obtain
+\[
+ \sum_x g\Gamma(v)+m\sum_x v\Gamma(v)
+ \le 2\sum_x v^2(f-mg).
+\]
+This proves the first assertion.
+
+Put $F=f_1+f_2+f_3$. By the same product rule,
+\[
+ \sum_x F v_i^2=\sum_x (G F)L(v_i^2)
+ \le 2\sum_x(GF)v_i g_i
+ \le 2\sqrt{S(F)S(f_i)} ,
+\]
+since $G^2 F\ge v_i$. Hence
+$S(F)\le\tfrac32 H(F)\le9\sqrt{S(F)}\sum_i\sqrt{S(f_i)}$.
+The desired sum is bounded by $S(F)$, which proves the assertion.
+\end{proof}
+
+\begin{lemma}\label{second}
+For $f\ge0$,
+\[
+ \sum_x f(x)\,\E_x\left[\frac R\chi\left(\sum_{y\in W}f(y)\right)^2\right]\le C H(f).
+\]
+\end{lemma}
+\begin{proof}
+Use three ordered marks, two with weights $f$ and one with unit weight divided by $\chi$. We spell out the upper bound for their joint visits. Cut just before the last common ancestor block, using the upper bound $a^{-1}T$ for the displacement to its entrance, also valid at the root. Each mark in that block uses a slot of the block list, with a point mass at that slot bounded by $T$ from the slot. Partition the other marks according to their outgoing bridges, giving distinct slots for distinct bridges. Cut at those bridges, with a factor $a^{-1}$ for each. Thus their slots and the in-block slots have a joint measure of bounded mass by $\E[(3B)^3]\le C$ for three slots and the corresponding lower moments for fewer. Each singleton detached mark uses $T$, and there can be just one pair of marks in a common detached subtree. For that pair use \eqref{tree}. This covers repeated marks too. Summation of the arbitrary mark on its last $T$ gives $\chi$, canceling its divisor.
+
+For clarity, replace each remaining $T$ by $G(\delta+|e_2|)$ from \eqref{invert}. Fix all shifts including these extra shifts for now. For three separate slots, summing the starting point and the two weighted marks yields a sum of three translated $g$ factors multiplied at the first branching location. If a pair is detached, there are two branching locations joined by one translated $G$. The arbitrary mark is at one of the two locations via its terminal edge. After it is summed out, precisely one of the three $g$ factors is alone at that location. Summing the joining edge turns that $g$ into a translated $v$. Symmetry of $G$ applies in either direction. Since $v\ge g$, Lemma~\ref{boch} bounds both cases by $C H(f)$ uniformly in the shifts. All shift measures have bounded mass. This proves the claim.
+\end{proof}
+
+\section{Ordering and thinning}
+\begin{proof}[Proof of Theorem~\ref{order}]
+It suffices to take $L=1$ by scaling and $f\ne0$. In particular $f\le1$ since $G^2\ge\delta$. Among all restrictions of $f$ to nonempty subsets of its positive support choose $b$ maximizing
+$M=\cE(b)/\norm b_1$.
+Discard the sites of $b$ with $(G^2 b)(x)>100M$. Their mass is at most $\norm b_1/100$. Write $d_0$ for the discarded function and $b'=b-d_0$. By maximality $\cE(d_0)\le M\norm{d_0}_1$, whence
+\[
+ \cE(b')\ge\cE(b)-2\sqrt{\cE(b)\cE(d_0)}
+ \ge 0.8 M\norm b_1,\qquad H(b')\le10^4 M^2\norm b_1 .
+\]
+The within-group contributions to $\ip{b'}{K b'}$ total at most $C\norm b_1$ by the upper bound of Lemma~\ref{low} and the internal potentials. The lower bound of that lemma applied to $b'$ therefore implies, for $M$ sufficiently large, that
+\[
+ \sum_{i>j}\ip{b'\ind_{A_i}}{K(b'\ind_{A_j})}\ge c M\norm b_1,
+\]
+by symmetry. On the other hand, viewing $R/\chi$ as a probability density in each starting trial, the sum is at most
+\[
+ \sum_i\sum_{x\in A_i} b'(x)
+ \sqrt{\eps_0\,\E_x\left[\frac R\chi
+              \left(\sum_{y\in W}b'(y)\right)^2\right]}
+ \le \sqrt{C\eps_0\norm b_1 H(b')}
+\]
+by Cauchy--Schwarz and Lemma~\ref{second}. Small fixed $\eps_0$ rules out such $M$. This proves the energy bound.
+
+The constant Fourier mode gives $\cE(f)\ge (1-t)^{-2}\norm f_1^2/N^d$. For the other assertion use $f\ge0$ to get $\norm{P^j f}_2\le\norm{P^j(I+P)^2 f}_2$. The multiplier of the right hand operator divided by $\widehat G$ is bounded in absolute value by $C((j+1)^{-1}+\chi^{-1})$. Indeed for $0\le z=\widehat P\le1$ use \eqref{mult} and $z^j(1-z)\le1/(j+1)$, and for $z<0$ use $|z|^j(1+z)\le1/(j+1)$. Parseval finishes the proof.
+\end{proof}
+
+The hypothesis \eqref{hyp} is still conditional. The point of the group version is to allow many sites selected in a single trial to be tested only against earlier trials.
+\end{document}
