@@ -92,7 +92,7 @@ With power-law steps, the seeded model has mean-field asymptotics as the tail ex
 
 ## The agent's latest note
 
-> 2026-12-14 05:32 UTC. For direct trial recursion, the obstruction is a single trial block of size ≍n later joined to the root. It may even surround its own starting site under a size bias. At displacement n^ε however the local density bound survives a probability loss n^p. Separate that large trial from the seed by an independent prefix of scale n^ε, and force a second connection back across the gap. Need ensure this works for nested mergers.
+> 2026-12-14 05:43 UTC. notes/direct-calibration.md gives a shorter path to all inputs of fuel.tex via the full trial in the bootstrap, including the high-accuracy scalar drift from particle conservation. No need for memory.tex, tilt.tex, polynomial.tex, density.tex or orders.tex except the finite matrix argument. The critical J tail follows by the change of measure for susceptibility using E J≤Cχ. Next audit from the most delicate late test comparison, holes/diagram estimates, energy and arrivals, then finite settings.
 
 ## Supplementary results
 
