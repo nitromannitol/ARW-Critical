@@ -1,0 +1,750 @@
+\documentclass[11pt]{amsart}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,nicefrac,graphicx,microtype,needspace}
+\usepackage[square]{natbib}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usepackage[citecolor=PineGreen,colorlinks=true,linkcolor=RoyalBlue,urlcolor=BrickRed]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+
+\newcommand{\nf}{\nicefrac}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\rv}{\rho_*}
+\newcommand{\rc}{\rho_{\mathrm c}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\st}{\preceq}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\mac}{\mathcal I}
+\title[Explosivity of activated random walk]{Explosivity of activated random walk in every dimension}
+\hypersetup{pdftitle={Explosivity of activated random walk in every dimension}}
+\begin{document}
+\bibliographystyle{plainnat}
+
+\begin{abstract}
+A particle walks among sleeping particles on the integer lattice. Each visit wakes a sleeper, and a particle alone at a site can fall asleep. Above the critical density for activity when all particles start awake, can one particle set off an avalanche that returns infinitely often to every site? We prove that this has positive probability in every dimension, for every positive sleep rate and almost every background from a translation-ergodic law above this density. This was known in dimension one. For independent sleepers, finite avalanches have an exponential radius tail. In large balls with killing, the jump counts on survival have a parabolic profile. The proof shows that waking a ball suffices to wake a larger ball even if its center moves.
+\end{abstract}
+\maketitle
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{wake-figure.pdf}
+\caption{An avalanche started by one active particle in a disk of radius~$160$, with sleep rate~$1$ and independent sleepers of density~$0.83$. Height and color show the number of jumps from each site before stabilization, from zero in blue to~$4594$ in yellow. Particles are killed on exit.}\label{fig:avalanche}
+\end{figure}
+
+\section{Introduction}
+
+In activated random walk on~$\Z^d$, each active particle performs simple random walk at rate one and falls asleep at rate~$\lambda$ while alone. A sleeper stays in place until another particle arrives, waking it instantly. Each site is empty, holds one sleeping particle or holds one or more active particles. We take $d\geq1$ and $0<\lambda<\infty$. A configuration is \textbf{stable} if every particle is asleep, so there is at most one particle per site. The process \textbf{fixates} if every site is visited by active particles only finitely often and otherwise \textbf{stays active}.
+
+For translation-ergodic initial laws with all particles active, the transition to activity depends only on the mean number of particles per site. Write $\rc=\rc(d,\lambda)$ for the critical density. There is almost sure fixation strictly below~$\rc$ and almost sure activity strictly above it by~\citet*[Theorem~2.13]{Rol}. What happens if almost all particles are asleep? For densities above~$\rc$,~\citet[p.~517]{Rol} asked whether a single added particle can keep the system active and whether activity is almost sure for every ergodic law with active particles.
+
+Both conclusions hold. We use \textbf{explosive} as in~\citet*[Theorem~1.1]{FH}. A stable configuration with particles is explosive if waking one of them has positive probability of keeping the system active.
+
+\begin{theorem}\label{th:erg}
+Let the initial configuration on~$\Z^d$ have a translation-ergodic law of finite mean density~$\rho$.
+\begin{enumerate}
+\item[(i)] \underline{\emph{Stable initial state.}} Suppose the law is supported on stable configurations. If $\rho>\rc$, then for almost every configuration either waking a particle at an arbitrary occupied site or adding one active particle at an arbitrary site gives positive probability of infinitely many visits to every site. If $\rho<\rc$, then for almost every configuration each such choice gives fixation almost surely.
+\item[(ii)] \underline{\emph{Active initial state.}} Suppose the law gives positive probability to an active particle at zero. If $\rho>\rc$, then the process stays active almost surely. If $\rho<\rc$, then it fixates almost surely.
+\end{enumerate}
+\end{theorem}
+
+On the line~\citet*[Theorem~1.2]{BHS} proved explosivity for independent Bernoulli sleepers with one active particle at the origin. Then~\citet[Theorem~1.1]{FH} proved it for ergodic initial laws and deduced almost sure activity when active particles are present. Theorem~\ref{th:erg} answers both questions in higher dimensions for nearest-neighbor simple random walk. The strict inequality $\rc<1$ holds for all $d,\lambda$ by~\citet*[Theorem~1.1]{AFG}.
+
+\subsection{Number of jumps in a ball}
+
+The hypothesis on the initial particles can be deterministic. Write $\N\coloneqq\{0,1,\ldots\}$, and let $\sigma\colon\Z^d\to\N$ count all initial particles, including active ones. We say that $\sigma$ has \textbf{limiting density}~$\rho$ if for every continuous compactly supported $\varphi\colon\R^d\to\R$,
+\begin{equation}\label{eq:weak}
+ \lim_{n\to\infty}\frac{1}{n^d}\sum_{x\in\Z^d}\sigma(x)\varphi\left(\frac xn\right)=\rho\int_{\R^d}\varphi(z)\,dz\,.
+\end{equation}
+No rate is required. For $y\in\Z^d$ and $R>0$ let $D_R(y)\coloneqq\{x\in\Z^d:\abs{x-y}<R\}$ in Euclidean norm and let $D_R\coloneqq D_R(0)$. Run the process on the input restricted to finite~$U$, killing on exit, and let $u_U(x)$ count the jumps from~$x$ up to stabilization. Couple all domains by the same instructions at each site, as detailed in Section~\ref{sec:notation}. Let~$\mac$ be the event that $u_{D_n}(x)\to\infty$ for every~$x$. For one active particle among sleepers, this is the event of infinitely many visits to every site.
+
+Above~$\rc$ the limiting shape on~$\mac$ is the mean exit time of a walk in a ball times the excess density. At the center of a ball of radius~$n$ the number of jumps is then asymptotic to $(\rho-\rc)n^2$. Off~$\mac$ the jump counts are uniformly of smaller order, even for configurations with infinitely many particles initially active. Figure~\ref{fig:avalanche} shows a simulation.
+
+\begin{theorem}\label{th:det}
+Let a deterministic initial configuration have bounded particle counts~$\sigma$ satisfying~\eqref{eq:weak}.
+\begin{enumerate}
+\item[(i)] If $\rho>\rc$ and at least one particle is active, then $\P(\mac)>0$.
+\item[(ii)] For every $\rho\geq0$, writing $t_+\coloneqq\max\{t,0\}$, almost surely
+\begin{equation}\label{eq:profile}
+ \lim_{n\to\infty}\max_{x\in D_n}\left|\frac{u_{D_n}(x)}{n^2}-\ind_{\mac}(\rho-\rc)_+\left(1-\frac{\abs{x}^2}{n^2}\right)\right|=0\,.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+In particular, finite changes in the initial configuration are allowed as long as at least one particle is active. The theorem also covers deterministic periodic particle counts, for which the mean over a period gives~$\rho$. Even at density one the positive probability cannot in general be replaced by one, since a lone active particle can sleep at its first instruction.
+
+\subsection{Independent sleepers}
+
+Place one active particle at the origin and independently a sleeping particle at each other site with probability~$\rho\in[0,1]$. Write $\P_\rho$ for the joint law. Let $\mathcal R$ be the supremum of $\abs{x}_\infty\coloneqq\max_i\abs{x_i}$ over sites visited by active particles and let
+\begin{equation*}
+ \rv\coloneqq\inf\{\rho\in[0,1]:\P_\rho(\mathcal R=\infty)>0\}\,.
+\end{equation*}
+Unbounded range asks only for visits arbitrarily far away. Above~$\rc$, the probability of a visit at distance~$k$ without infinitely many returns to zero is exponentially small in~$k$. Let $s\coloneqq\nf{\lambda}{(1+\lambda)}$.
+
+\begin{theorem}\label{th:iid}
+For the independent initial state just defined the following hold.
+\begin{enumerate}
+\item[(i)] \underline{\emph{Threshold.}} For every $d\geq1$ and $\lambda>0$,
+\begin{equation*}
+ \frac{2ds}{2d-(1-s)^2}\leq\rv\leq\rc<1\,.
+\end{equation*}
+\item[(ii)] \underline{\emph{Radius.}} For $\rho>\rc$ there exist $C(d,\lambda,\rho)<\infty$ and $c(d,\lambda,\rho)>0$ such that for each integer $k\geq1$,
+\begin{equation*}
+ \P_\rho\left(\{\mathcal R\geq k\}\cap\mac^c\right)\leq Ce^{-ck}\,.
+\end{equation*}
+\item[(iii)] \underline{\emph{Profile.}} For $\rho>\rc$ and $\epsilon>0$ there exist $C(d,\lambda,\rho,\epsilon)<\infty$ and $c(d,\lambda,\rho,\epsilon)>0$ such that for every integer $n\geq1$,
+\begin{equation*}
+ \P_\rho\left(\max_{x\in D_n}\abs{u_{D_n}(x)-\ind_{\mac}(\rho-\rc)(n^2-\abs{x}^2)}>\epsilon n^2\right)\leq Ce^{-cn}\,.
+\end{equation*}
+\end{enumerate}
+\end{theorem}
+
+Thus above~$\rc$ the events $\{\mathcal R=\infty\}$ and~$\mac$ agree almost surely. Since the first instruction is sleep with probability~$s>0$, the radius conditional on a finite avalanche also has an exponential tail. The conclusions above~$\rc$ leave open the behavior at~$\rc$.
+
+\subsection{Proof strategy}
+
+If active particles visit every site in a ball, then we can wake all particles in the ball from the start without changing the jump counts. This is the preemptive abelian property of~\citet*[Corollary~3.2]{HJJM}. We adapt the expansion from a visited interval in~\citet[proof of Theorem~1.1]{FH}. In higher dimensions reaching the boundary in a few places leaves open whether the process has visited enough new sites to repeat the argument. We obtain a lower bound for the number of jumps at every site of a larger ball.
+
+\begin{enumerate}
+\item In Section~\ref{sec:growth} we reduce expansion to a bound on jumps for all-active input. Run simple random walk killed on exiting the larger ball. Take the expected sum along the path of the initial particle count minus~$\rc$. We show that, up to an error small compared with the squared radius, this potential is a lower bound for the number of jumps from the starting site. If the excess density is positive, then there is room to discard a thin outer shell of particles. Its contribution is quadratic in the width, while the mean lifetime at that depth is of order the width times the radius.
+\item In Section~\ref{sec:iid} we use independence beyond a hyperplane at its first crossing. Each attempt there can start a sequence of expansions with centers moving away from the plane. The distance examined on failure has an exponential tail, so reaching a distant plane gives enough attempts to make failure exponentially unlikely.
+\item In Sections~\ref{sec:order} and~\ref{sec:density} we estimate how many particles stay behind. The exact sampling theorem of~\citet*[Theorem~1]{LL} identifies the stationary law in finite volume with the result of stabilizing one active particle per site. Extending a count comparison of~\citet*[Lemma~7]{F}, we show that this law dominates the result of every all-active input in stochastic order, and increases with the domain. Using independent Poisson input we identify its limiting density as~$\rc$.
+\item The central step is to make this convergence quantitative. In Section~\ref{sec:jumps} we divide a large cube into smaller ones. A high density would require high densities on many smaller cubes, but they exchange particles. We approximate the jump counts on the large cube by functions with bounded discrete Laplacian. There are few enough approximations that we can test each on independent smaller cubes. For each approximation we lower the incoming counts on every cube and use the resulting decrease in jump counts to detect a high density through a large potential.
+\item In Section~\ref{sec:concentration} we iterate the estimate for cubes to obtain exponential concentration in the side length. In dimension one we use the upper tail of~\citet*[Proposition~8.6]{HJJ}. The stochastic comparison now gives the lower bound on jumps. To reverse the bound we use the mixing theorem of~\citet[Theorem~1.2]{HJJM}, which gives closeness to stationarity when the probability of missing even one site is small.
+\end{enumerate}
+
+Figure~\ref{fig:proof} shows how the estimates enter the proof.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={align=center,font=\small},every path/.style={draw=black!65,->,line width=.6pt}]
+\node (order) at (0,0) {Stochastic order\\Section~\ref{sec:order}};
+\node (density) at (4.1,0) {Limiting density\\Section~\ref{sec:density}};
+\node (partition) at (8.6,0) {Independent cube tests\\Section~\ref{sec:jumps}};
+\node (concentration) at (6.3,-1.55) {Exponential concentration\\Section~\ref{sec:concentration}};
+\node (potential) at (0,-1.55) {Jump estimates\\Section~\ref{sec:concentration}};
+\node (growth) at (0,-3.1) {Growth of balls\\Section~\ref{sec:growth}};
+\node (erg) at (5.8,-3.1) {Explosivity and profile\\Theorems~\ref{th:erg} and~\ref{th:det}};
+\node (attempt) at (0,-4.65) {Repeated attempts\\Section~\ref{sec:iid}};
+\node (iid) at (5.8,-4.65) {Exponential bounds\\Theorem~\ref{th:iid}};
+\draw (order)--(density);
+\draw (density)--(concentration);
+\draw (partition)--(concentration);
+\draw (order)--(potential);
+\draw (concentration)--(potential);
+\draw (potential)--(growth);
+\draw (growth)--(erg);
+\draw (growth)--(attempt);
+\draw (attempt)--(iid);
+\end{tikzpicture}
+\caption{Dependence of the growth and probability estimates. The independent cube tests enter in dimensions two and higher.}\label{fig:proof}
+\end{figure}
+
+\subsection{Notation and the abelian property}\label{sec:notation}
+
+We write $x\sim y$ if $\abs{x-y}=1$ in Euclidean norm and $\partial U\coloneqq\{y\notin U:y\sim x\text{ for some }x\in U\}$ for the external vertex boundary of~$U\subset\Z^d$. A cube of side~$R\in\N\setminus\{0\}$ is a translate of~$C_R\coloneqq\{1,\ldots,R\}^d$. Unless specified otherwise $C<\infty$ and $c>0$ can change at each occurrence and depend on $d$ and $\lambda$.
+
+Write $\dist$ for Euclidean distance between sets or from a point to a set. Let $P$ be the transition matrix of simple random walk and $P_U$ its restriction to~$U\times U$. For finite~$U$ the Green function $G_U\coloneqq(\Id-P_U)^{-1}$ acts on functions $f\colon U\to\R$. Thus $G_U f(x)$ is the expected sum of~$f$ along the walk from~$x$ up to, but excluding, the first step outside~$U$. We extend these potentials by zero. We use counting measure for inner products and let $\norm{\cdot}_\infty$ denote the supremum norm. We identify numbers with constant functions when applying~$G_U$.
+
+At every site we sample an infinite list of instructions. All instructions are independent. Each is a sleep attempt with probability $s$ and otherwise a jump to a uniformly chosen neighbor. A \textbf{legal toppling} uses the next instruction at a site containing an active particle. A sleep attempt with more than one particle has no effect. To \textbf{stabilize} in finite~$U$, we use legal topplings until there are no active particles in~$U$, deleting particles as they leave. A site is \textbf{visited} if at some point, including initially, it contains an active particle. It then uses at least one instruction.
+
+We recall the abelian property in the form of~\citet[Lemma~2.4]{Rol}. Almost surely the numbers of instructions used at each site and the resulting stable configuration are independent of the legal order. For fixed lists this also determines the number $u_U(x)$ of jumps from each~$x$, our normalization of the \textbf{odometer}. By~\citet[Lemma~2.5]{Rol}, both counts increase when the domain or the initial state increases, with the order empty, one sleeping, one active, two active, and so on. These facts hold simultaneously for all finite experiments. At a finite stopping time of a procedure using only the instructions already revealed, the remaining lists are independent of the history and have the original product law by~\citet[Lemma~1]{LL}.
+
+For an initial configuration on~$\Z^d$ we use the increasing limit of the counts along finite exhaustions, as in~\citet[equation~(2.6)]{Rol}. Almost surely infinitely many instructions at a site imply infinitely many jumps to each neighbor and hence infinitely many instructions everywhere. This is the event~$\mac$. A finite set visited in the limit is visited in a sufficiently large finite volume. By the preemptive abelian property of~\citet[Corollary~3.2]{HJJM}, in a finite connected domain we may wake at time zero all sleepers on a set visited during stabilization without changing the counts. The same holds for a finite set visited in infinite volume by passage to the limit, as in~\citet[Lemma~2.1]{FH}. Their argument on the line uses only monotonicity and the finite statement, so applies in every dimension.
+
+With just one active particle added to a stable state or one sleeper woken, these counts also describe the continuous-time process. Indeed, give each active particle a clock of rate~$1+\lambda$ and use the lists at rings. The number of active particles after $k$ rings is at most $k+2$, so there are almost surely finitely many rings in every bounded time interval. Every site that stays active is eventually toppled almost surely. Each finite part of this history occurs in a sufficiently large domain and its counts are bounded by those of stabilization there. Conversely, no finite legal sequence can exceed the limiting counts of the history. At the first excess the site has used the same instructions as in the entire history and received at most as many particles. Legality would force the site to remain active after its last use in the history, by local monotonicity~\citep[Property~2 in Section~2.2]{Rol}. Thus~$\mac$ means that every site receives infinitely many visits. A process confined to a finite set makes only finitely many topplings by finite stabilization.
+
+For all-active input $h\colon U\to\N$, we write $u_U^h$ for the jump counts and $\Law_U(h)$ for the law of the terminal occupation field in~$\{0,1\}^U$. At each step of the finite driven chain we add one active particle at a uniform site and stabilize using fresh instructions. By the exact sampling theorem of~\citet[Theorem~1]{LL}, the stationary law of the driven chain with killing is
+\begin{equation}\label{eq:sample}
+ \pi_U\coloneqq \Law_U(\ind_U)\,.
+\end{equation}
+In fact $\Law_U(h)=\pi_U$ whenever $h\geq1$ by~\citet[equation~(8)]{LL}. For disconnected domains we use the product over connected components in~\eqref{eq:sample}.
+
+\section{Growth from an active ball}\label{sec:growth}
+
+We prove the assertions for deterministic and ergodic configurations in Theorems~\ref{th:det} and~\ref{th:erg}. We reduce both to a bound on the number of jumps from all-active input in a ball. The input may vanish on a shell, which will let us discard every particle that has yet to wake up.
+
+\begin{proposition}\label{pr:potential}
+Let $H\geq1$ and $\epsilon>0$. There exist $C(d,\lambda,H,\epsilon)<\infty$ and $c(d,\lambda,H,\epsilon)>0$ such that for each integer $R\geq1$, ball $U=D_R(y)$ and all-active input $h\colon U\to\{0,\ldots,\lfloor H\rfloor\}$,
+\begin{equation}\label{eq:lower}
+ \P\left(\max_{x\in U}\left(G_U(h-\rc)(x)-u_U^h(x)\right)>\epsilon R^2\right)\leq C e^{-cR}\,.
+\end{equation}
+\end{proposition}
+
+The error in~\eqref{eq:lower} is small compared with the squared radius. We will choose the radii so that the potential itself is positive of this order throughout the next ball. In Section~\ref{sec:concentration} we prove~\eqref{eq:lower} and obtain a matching upper bound for inputs with a supercritical limiting density.
+
+The following fluctuation estimate will also be useful when the initial state contains sleepers. Its proof in Section~\ref{sec:jumps} uses only the randomness in the jump directions.
+
+\begin{lemma}\label{le:sleepers}
+Let $U$ be a ball of integer radius~$R\geq1$ and fix an initial configuration on~$U$ of counts~$h$ bounded by~$H\geq1$, allowing sleeping particles. Let~$\eta$ be the terminal particle counts. For every $\epsilon>0$ there exist $C(d,H,\epsilon)<\infty$ and $c(d,H,\epsilon)>0$ such that
+\begin{equation*}
+ \P\left(\norm{u_U-G_U(h-\eta)}_\infty>\epsilon R^2\right)\leq C e^{-cR}\,.
+\end{equation*}
+\end{lemma}
+
+\subsection{Potentials in balls and cubes}
+
+We first record the two estimates on simple random walk that determine the growth rate. The expected lifetime from $x\in D_R(y)$ satisfies
+\begin{equation}\label{eq:time}
+ R^2-\abs{x-y}^2\leq G_{D_R(y)}1(x)\leq (R+1)^2-\abs{x-y}^2
+\end{equation}
+by~\citet*[Proposition~6.2.6]{Law} since the step has mean squared length one. For $0\leq t\leq R$ the expected occupation time of the outer shell satisfies
+\begin{equation}\label{eq:shell}
+ \norm{G_{D_R(y)}\ind_{\{\abs{\cdot-y}\geq R-t\}}}_\infty\leq d(t+2)^2\,.
+\end{equation}
+Indeed, let $b\coloneqq R-t-1$ and $v(x)\coloneqq(\abs{x-y}-b)_+^2$. The function $d((R+1-b)^2-v)$ is nonnegative on the external boundary and superharmonic inside by convexity of~$v$. At $\abs{x-y}\geq b+1$ we have $Pv(x)-v(x)\geq\nf1d$. To see this, bound the norm at the neighbors from below by the projection onto the radial unit vector at~$x$ and average the square. At $x=y$ in the shell, $b=-1$ and the inequality follows directly. Comparison gives~\eqref{eq:shell}.
+
+We also need two uniform consequences of regularity for the Dirichlet problem. One replaces discrete densities by their averages. The other bounds the number of functions needed to approximate potentials in a cube.
+
+\begin{lemma}\label{le:regular}
+Let $U$ be a ball of radius~$R$ or a cube of side~$R$, with $R\geq1$ an integer. Let $H\geq1$ and $\epsilon>0$.
+\begin{enumerate}
+\item[(i)] There exist $b(d,H,\epsilon)>0$ and $T_0(d,H,\epsilon)<\infty$ with the following property. Suppose $T\geq T_0$ with $T=R$ in the case of a ball. Suppose $v\colon U\to\R$ satisfies
+\begin{equation*}
+ \norm{v}_\infty\leq H T^2
+ \quad\text{and}\quad
+ \norm{(\Id-P_U)v}_\infty\leq H\,.
+\end{equation*}
+Then $\abs{v(x)-v(z)}\leq\epsilon T^2$ for $x,z\in U$ with $\abs{x-z}\leq bT$.
+\item[(ii)] There exist $\delta(d,H,\epsilon)>0$, an integer $k_0(d,H,\epsilon)$ and $R_0(d,H,\epsilon,k)<\infty$ for each $k\geq k_0$ such that the following holds for $R\geq R_0$. Partition $\Z^d$ into translates of $C_{\lfloor\nf Rk\rfloor}$ on a grid. Suppose $f\colon U\to[-H,H]$ satisfies
+\begin{equation*}
+ \abs{\sum_{x\in A} f(x)}\leq\delta\abs{A}
+\end{equation*}
+on each cube~$A$ of the partition contained in~$U$. Then $\norm{G_U f}_\infty\leq\epsilon R^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), in a cube extend~$v$ to~$\Z^d$ by odd reflection across the coordinate planes through its external faces, with zeros on the planes. The same bounds hold for this extension with~$P$ in place of~$P_U$, by cancellation on each plane. In a ball use~\eqref{eq:time} to bound $\abs{v}$ by $\nf{\epsilon}{3}T^2$ in a layer of width $\gamma T$ along the boundary, for $\gamma(d,H,\epsilon)>0$ small and $T$ large.
+
+Where a ball of radius $m\coloneqq\lfloor\alpha T\rfloor$ about~$x$ and its external boundary are available, replace~$v$ by the harmonic function with the same boundary data. The uniform error is at most $H(m+1)^2$ by~\eqref{eq:time}. The difference of harmonic values at neighbors in the concentric half ball is at most $\nf{CHT^2}m$ by~\citet[Theorem~6.3.8(a)]{Law}, or by linearity in dimension one. Choose $\alpha<\nf{\gamma}4$ small enough that the two replacement errors cost at most $\nf{\epsilon}2 T^2$ in total. Then choose $b<\nf{\alpha}{4\sqrt d}$ small enough to bound the difference along a shortest lattice path by the other half. In a ball, if the replacement is unavailable at~$x$, then both sites lie in the boundary layer.
+
+For~(ii), write $v\coloneqq G_U f$. By inclusion in a ball and~\eqref{eq:time}, we have $\norm{v}_\infty\leq C H R^2$. If $\norm{v}_\infty>\epsilon R^2$, then part~(i) gives $\langle v,v\rangle\geq c(d,H,\epsilon) R^{d+4}$, since a ball of small fixed relative radius about a maximizer of $\abs{v}$ contains at least $c(d,H,\epsilon)R^d$ sites of~$U$. Positivity of the eigenvalues of~$G_U$ and its row sum bound imply
+\begin{equation*}
+ c(d,H,\epsilon)R^{d+4}\leq\langle v,v\rangle\leq C R^2\langle v,f\rangle\,.
+\end{equation*}
+For each $\beta>0$ choose $k_0$ large enough that~(i) bounds the oscillation of~$v$ on each retained cube by~$\beta R^2$. Replacing $v$ there by a constant value from the cube and bounding the discarded layer of at most $\nf{C R^d}k$ sites directly gives
+\begin{equation*}
+ \abs{\langle v,f\rangle}\leq C(d,H)(\beta+\delta+k^{-1})R^{d+2}\,.
+\end{equation*}
+Choose $\beta$ and $\delta$ small and increase $k_0$ to contradict the lower bound.
+\end{proof}
+
+In particular, let $\sigma\colon\Z^d\to\{0,\ldots,H\}$ have the limiting density~$\rho$ in~\eqref{eq:weak}. For each $K<\infty$, as $R\to\infty$ through integers we have
+\begin{equation}\label{eq:uniform}
+ \sup_{\abs{y}\leq KR}\norm{G_{D_R(y)}(\sigma-\rho)}_\infty=o(R^2)\,.
+\end{equation}
+Indeed, for fixed~$k$ use one grid in Lemma~\ref{le:regular}(ii) with origin at a corner. Only boundedly many cube indices occur, and each scaled cube converges to a box with boundary of Lebesgue measure zero. The averages thus converge to~$\rho$.
+
+For later probability bounds let $g_R\coloneqq R$ if $d=1$ and $g_R\coloneqq\log(2R)$ otherwise. On each ball or cube~$U$ as above,
+\begin{equation}\label{eq:walk}
+ \max_{x,z\in U}G_U(x,z)\leq C g_R
+ \quad\text{and}\quad
+ \norm{G_U1}_\infty\leq C R^2\,.
+\end{equation}
+For the first bound use the strong Markov property at~$z$, inclusion in a ball centered there and~\citet[Proposition~6.3.2]{Law} for $d\geq2$. In dimension one use the escape probability from the center, the reciprocal radius by~\citet[Proposition~5.1.1]{Law}. The second bound follows from~\eqref{eq:time}.
+
+\subsection{Moving the center}
+
+For $a\in(0,\nf1{20})$ and integer $R$ let
+\begin{equation}\label{eq:radii}
+ R_1\coloneqq\lceil(1+a)R\rceil
+ \quad\text{and}\quad
+ L\coloneqq\lceil(1+2a)R\rceil\,.
+\end{equation}
+Starting with an active ball~$D_R(y)$, we want to visit all of~$D_{R_1}(z)$ for $\abs{z-y}\leq2aR$. In $U=D_L(z)$ we use only the input $h\coloneqq\sigma\ind_{D_R(y)}$, with every particle active. Let $E(R,y,z)$ be the event
+\begin{equation}\label{eq:advance}
+ \min_{x\in D_{R_1}(z)}u_U^h(x)\geq \frac12(\rho-\rc)aR^2\,.
+\end{equation}
+Here $\rho$ is the limiting density in the deterministic case or the mean in the independent case below.
+
+\begin{lemma}\label{le:advance}
+Let $H\geq1$ be an integer and $\rc<\rho\leq H$. There exists $a_0(d,H,\rho-\rc)>0$ such that for $0<a<a_0$ there exist $C(d,\lambda,H,\rho,a)<\infty$ and $c(d,\lambda,H,\rho,a)>0$ for which
+\begin{equation}\label{eq:advancedecay}
+ \P(E(R,y,z)^c)\leq Ce^{-cR}
+\end{equation}
+whenever $\abs{z-y}\leq 2aR$, in the following settings.
+\begin{enumerate}
+\item[(i)] Let $\sigma\colon\Z^d\to\{0,\ldots,H\}$ satisfy~\eqref{eq:weak}. For each $K<\infty$ there is a finite $R_0(d,\lambda,H,\rho,a,\sigma,K)$ such that the bound holds when $\abs z\leq KR$ and $R\geq R_0$.
+\item[(ii)] Let $(\sigma(x))_{x\in\Z^d}$ be independent identically distributed random variables in $\{0,\ldots,H\}$ of mean~$\rho$, independent of the lists. The bound holds for all centers and $R\geq1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $aR\geq2$, the ball $D_{L-6aR}(z)$ is contained in $D_R(y)$. By~\eqref{eq:time} and~\eqref{eq:shell}, for every $x\in D_{R_1}(z)$ we have
+\begin{equation*}
+ G_U(h-\rc)(x)\geq(\rho-\rc)(L^2-R_1^2)-dH(6aR+2)^2-\norm{G_U(\sigma-\rho)}_\infty\,.
+\end{equation*}
+Here $L^2-R_1^2\geq aR^2$. Choose $a_0<\nf1{20}$ so that $49dHa_0\leq\nf{(\rho-\rc)}{6}$. Whenever the last norm is at most $\nf{(\rho-\rc)}6 aR^2$, Proposition~\ref{pr:potential} with $\epsilon=\nf{(\rho-\rc)a}{24}$ gives~\eqref{eq:advancedecay} conditionally on~$\sigma$, since $L\leq2R$.
+
+In~(i) the norm bound holds eventually by~\eqref{eq:uniform}. In~(ii) the sum of squared coefficients in each row is bounded by $CR^2g_R$ by~\eqref{eq:walk}. The bounded differences estimate of~\citet*[Corollary~1(a)]{HRMS} and a union bound give an exceptional probability of at most $C R^d\exp(-\nf{cR^2}{g_R})\leq C e^{-cR}$, with constants as in the statement.
+\end{proof}
+
+These tests use the initial lists. They need no independence across radii. Indeed, suppose a stabilization visits all of~$D_R(y)$ in a domain containing both $D_R(y)$ and~$D_L(z)$. It has the same counts if we wake the particles of~$D_R(y)$ initially by the preemptive abelian property in Section~\ref{sec:notation}. After this change its counts dominate the test counts by monotonicity. Hence on $E(R,y,z)$ the stabilization visits all of~$D_{R_1}(z)$.
+
+\subsection{Deterministic configurations}
+
+For the upper bound on the odometer we will use the following consequence of the estimates in Section~\ref{sec:concentration}. We state it here to separate the argument with sleeping particles from the estimates for all-active input.
+
+\begin{proposition}\label{pr:upper}
+For particle counts $\sigma\colon\Z^d\to\N$ and $n\geq1$ let $h=\sigma|_{D_n}$ with all particles active.
+\begin{enumerate}
+\item[(i)] Let $\sigma\colon\Z^d\to\N$ be deterministic, bounded and satisfy~\eqref{eq:weak} with $\rho>\rc$. Then almost surely
+\begin{equation*}
+ \lim_{n\to\infty}n^{-2}\norm{u_{D_n}^h-G_{D_n}(\sigma-\rc)}_\infty=0\,.
+\end{equation*}
+\item[(ii)] For an integer~$H\geq1$, if the values of $\sigma$ are independent and identically distributed in $\{0,\ldots,H\}$ of mean $\rho>\rc$, independent of the lists, with a possible change at zero to a fixed value in the same range, then for each $\epsilon>0$ there exist $C(d,\lambda,H,\rho,\epsilon)<\infty$ and $c(d,\lambda,H,\rho,\epsilon)>0$ such that
+\begin{equation}\label{eq:upperiid}
+ \P\left(\max_{x\in D_n}\abs{u_{D_n}^h(x)-(\rho-\rc)(n^2-\abs{x}^2)}>\epsilon n^2\right)\leq Ce^{-cn}
+\end{equation}
+for every integer $n\geq1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{th:det} assuming the jump estimates]
+For a stable configuration the assertions are immediate. Suppose there is an active particle and first take $\rho>\rc$. We force visits in increasing balls using an initial path, then identify the profile on~$\mac$ without prescribing a path. To handle~$\mac^c$ we show that a large jump count even far from the origin forces infinitely many visits to every site.
+
+\emph{Step 1.} We prove positive probability of~$\mac$. Fix an integer $H\geq\norm{\sigma}_\infty$ and $0<a<a_0$ as in Lemma~\ref{le:advance}. Choose an integer $R_0$ large enough to include a site containing an active particle in~$D_{R_0}$. Force one such particle to follow a finite nearest-neighbor path visiting the whole ball and returning to its starting point. This has positive probability since we prescribe finitely many jump instructions. Topple only along the path. The particle counts are restored and every particle in the ball is active. Conditional on these jumps the unused lists have the original law.
+
+Using those lists, test $E(R_j,0,0)$ for $R_{j+1}=\lceil(1+a)R_j\rceil$ and $j\geq0$. By~\eqref{eq:advancedecay} the probability of a failure is at most $\sum_{j\geq0}Ce^{-cR_j}<1$ if $R_0$ is large. On simultaneous success the initial active ball and the implication following Lemma~\ref{le:advance} give visits to all the balls. Indeed each finite number of tests fits inside one large stabilization domain after the prescribed path. The lower bounds~\eqref{eq:advance} diverge at every fixed site.
+
+\emph{Step 2.} We show that on~$\mac$, almost surely every site in $D_{(1-4a)n}$ is visited in stabilization in~$D_n$ for all sufficiently large~$n$. Return to the original lists. By~\eqref{eq:advancedecay} and Borel--Cantelli, almost surely $E(R,0,0)$ holds for every sufficiently large integer~$R$. Choose $R_0$ above this random threshold. On~$\mac$ the ball $D_{R_0}$ is visited in~$D_n$ for every sufficiently large~$n$. Iterate~\eqref{eq:advance} until the first $R_j$ for which $\lceil(1+2a)R_j\rceil>n$. The preceding tests all fit in~$D_n$, so $D_{R_j}$ is visited, and $R_j>\nf{n}{(1+2a)}$.
+
+\emph{Step 3.} We identify the limit on~$\mac$. For $h_n=\sigma\ind_{D_{(1-4a)n}}$ the preceding visits give $u_{D_n}\geq u_{D_n}^{h_n}$ by preemptive activation and monotonicity. Apply~\eqref{eq:lower} with $\epsilon=a$ and Borel--Cantelli. Almost surely on~$\mac$, eventually
+\begin{equation*}
+ u_{D_n}\geq G_{D_n}(\sigma-\rc)-dH(4an+2)^2-an^2
+\end{equation*}
+by~\eqref{eq:shell}. The upper bound follows by waking every particle initially and applying Proposition~\ref{pr:upper}. Take $a$ to zero along a sequence, then apply~\eqref{eq:uniform} and~\eqref{eq:time} to obtain~\eqref{eq:profile} on~$\mac$.
+
+\emph{Step 4.} We prove the limit on~$\mac^c$. Fix $\epsilon>0$. Almost surely for all large~$n$, the jump counts in~$D_n$ are within $\nf{\epsilon}4 n^2$ of $v_n\coloneqq G_{D_n}(\sigma-\eta)$ by Lemma~\ref{le:sleepers} and Borel--Cantelli, with $\eta$ the terminal counts. If $u_{D_n}(y)>\epsilon n^2$, then $v_n(y)>\nf{3\epsilon}4 n^2$. By~\eqref{eq:time} and Lemma~\ref{le:regular}(i), there is a $b(d,H,\epsilon)>0$ such that $D_{\lfloor bn\rfloor}(y)\subset D_n$ and $v_n>\nf{\epsilon}2 n^2$ throughout this smaller ball. Thus it is visited.
+
+By~\eqref{eq:advancedecay} and Borel--Cantelli all events $E(R,y,y)$ with $\abs y\leq \nf{2R}b$ hold for every sufficiently large integer~$R$, since the number of centers is polynomial in~$R$. Starting at $R=\lfloor bn\rfloor$, the iteration now yields~$\mac$ by expanding around this fixed~$y$ forever. This rules out $\norm{u_{D_n}}_\infty>\epsilon n^2$ for large~$n$ on~$\mac^c$. Take a countable sequence of tolerances tending to zero.
+
+\emph{Step 5.} Suppose $\rho\leq\rc$. For each integer $m\geq1$, add one particle on each of $\lfloor(\rc-\rho)m^d\rfloor+1$ distinct residue classes modulo~$m$. Wake all particles. This choice is possible because $\rc<1$. The new field has limiting density in $(\rc,\rc+m^{-d}]$. By monotonicity, Proposition~\ref{pr:upper},~\eqref{eq:uniform} and~\eqref{eq:time}, almost surely $\limsup_{n\to\infty}n^{-2}\norm{u_{D_n}}_\infty\leq m^{-d}$. Let $m\to\infty$.
+\end{proof}
+
+\subsection{Ergodic initial laws}
+
+A bounded translation-ergodic field has the limit~\eqref{eq:weak} almost surely, with $\rho$ equal to its mean. Indeed apply~\citet*[Theorem~2]{BZ} to rectangles anchored at zero in each orthant with rational side lengths dilated by~$n$ and rounded down. These are increasing Tempelman F{\o}lner sequences, since the difference set has size at most $2^d$ times the size of the rectangle. Differences of rectangles and uniform approximation give~\eqref{eq:weak}.
+
+\begin{proof}[Proof of Theorem~\ref{th:erg}]
+If the law is supported on stable configurations of density $\rho>\rc$, then adding one active particle at a fixed site or waking a particle at an occupied site preserves~\eqref{eq:weak}. Almost surely Theorem~\ref{th:det} applies to every such choice. For an ergodic law with active particles, truncate the particle count at a fixed $H$ large enough to retain mean greater than~$\rc$, preserving the activity at every active site. The resulting bounded field is ergodic. Thus~$\mac$ has positive probability by Theorem~\ref{th:det} and monotonicity. The zero-one law and fixation criterion~\citep[Theorem~2.7]{Rol} give almost sure activity.
+
+For $\rho<\rc$, waking all particles gives fixation by~\citet[Theorem~2.13]{Rol}. Thus monotonicity and the fixation criterion~\citep[Theorem~2.7]{Rol} give the subcritical assertion for the original law, and the instruction counts remain finite for every choice of particles to wake. To allow one extra particle at a prescribed site, choose $m$ with $\rho+m^{-d}<\rc$. Start with all particles active and add one active particle at every site of a uniformly shifted copy of $m\Z^d$, independently of the initial field. Each ergodic component of the joint law has the same marginal laws on both factors by ergodicity of the factors, hence the same subcritical mean. Indeed the joint law splits into finitely many such components, since for every invariant event the number of shifts giving that event is almost surely constant by ergodicity of the field. Thus every invariant event of positive probability has probability at least $m^{-d}$. On each invariant atom the two marginals have invariant densities with respect to the original marginals, hence constant densities. Apply~\citet[Theorem~2.13]{Rol} and the fixation criterion~\citep[Theorem~2.7]{Rol} on each component, then fix a shift containing the prescribed site and use monotonicity.
+\end{proof}
+
+\section{Independent sleepers}\label{sec:iid}
+
+We prove the bounds on the threshold, the radius and the odometer in Theorem~\ref{th:iid}. Only the particle at zero is active initially. We write $\P$ for the joint probability~$\P_\rho$.
+
+\subsection{A lower bound on the threshold}
+
+To compare the number of sleepers woken with the number left behind, we use weak stabilization in the sense of~\citet*[Definition~3.3]{ST}. We include the possibility of an immediate return after a jump.
+
+\begin{proof}[Proof of Theorem~\ref{th:iid}(i)]
+The upper bound follows from Theorem~\ref{th:det} and the ergodic theorem as in Section~\ref{sec:growth}. For the lower bound fix a finite ball about zero. Let $N$ count the sites visited during stabilization there. Let $Y_x$ be the final occupation of~$x$ times the indicator that $x$ was visited, plus the number of exits from~$x$. A site $x\ne0$ is visited independently of its initial bit, since first entry can be decided without revealing the bit. Conservation thus gives
+\begin{equation*}
+ \sum_x \E Y_x=1+\rho(\E N-1)\,.
+\end{equation*}
+
+For each~$x$, stabilize while allowing topplings at~$x$ only with at least two active particles there. On a visit, this leaves one active particle at~$x$ and the rest stable. If there is no visit, then the result is already stable. Write $p$ for the fraction of neighbors of~$x$ outside the ball and $r\coloneqq\nf{(1-s)^2}{(2d)}$. From the one active particle, a sleep attempt or a jump outside contributes one to~$Y_x$, with total probability $s+(1-s)p$. With probability $(1-p)r$ the particle jumps inside and the next instruction at its destination sends a particle straight back. In this case repeat weak stabilization, which again leaves one active particle at~$x$. The unused instructions are fresh after each repetition. Thus
+\begin{equation*}
+ \E Y_x\geq \P(x\text{ visited})\frac{s+(1-s)p}{1-(1-p)r}
+ \geq \P(x\text{ visited})\frac{s}{1-r}\,,
+\end{equation*}
+since $r\leq1-s$. Thus $(\nf{s}{(1-r)}-\rho)\E N\leq1-\rho$, giving a uniform bound on $\E N$ for $\rho<\nf{s}{(1-r)}$. Monotone convergence rules out unbounded range.
+\end{proof}
+
+\subsection{From a distant visit to a filled ball}
+
+For the rest of the section suppose $\rho>\rc$. The next estimate allows us to start the growth argument from the first visit to a distant level, even if only a single particle arrives there. We work in a deterministic box to control the entire part of the history used to reach that level.
+
+\begin{proposition}\label{pr:reach}
+There exist an integer $M(d)$ and constants $C(d,\lambda,\rho)<\infty$ and $c(d,\lambda,\rho)>0$ such that for every integer $k\geq1$,
+\begin{equation}\label{eq:reach}
+ \P\left(\mathcal R\geq k\text{ and some site of }D_k\text{ is unvisited in }D_{Mk}\right)\leq Ce^{-ck}\,.
+\end{equation}
+\end{proposition}
+
+One attempt will use only the data on the far side of a coordinate hyperplane. It can fail after examining a long strip. What matters is that the strip width on failure has an exponential tail and the probability of success stays bounded away from zero.
+
+\begin{proof}
+Fix $0<a<a_0$ as in Lemma~\ref{le:advance} for $H=1$. Constants in this proof may also depend on~$a$, which we choose as a function of $d,\lambda,\rho$. Let $e$ be one of the $2d$ signed coordinate vectors. Let $\mathcal F_m$ be the sigma-field of all sites with $v\cdot e<m$, including their initial states and entire lists. Let $Q\coloneqq\{v:\abs{v}_\infty<k\}$.
+
+\emph{Step 1.} We specify the information available at the start of an attempt. For each $1\leq m\leq k$, ask if a finite legal sequence, toppling only in $Q\cap\{v:v\cdot e<m\}$, can send a particle to a site $x$ with $x\cdot e=m$ while keeping every earlier jump inside this intersection. This is $\mathcal F_m$-measurable. When such sequences exist, choose the first in a deterministic enumeration. Its endpoint~$x$ is determined by~$\mathcal F_m$. In particular $\abs{x}\leq\sqrt d k$. At the end of the sequence we have a particle at~$x$ and fresh data on $\{v:v\cdot e\geq m\}$. We can hold the particles strictly on the near side of the plane fixed. On $\{\mathcal R\geq k\}$ some~$e$ gives affirmative answers at every $m$ by following a legal history up to its first exit from~$Q$.
+
+\emph{Step 2.} We show that one attempt either visits an entire ball of radius at least~$k$ or fails within a strip of controlled width. Choose a fixed large integer $R_0\geq \nf{10}a$, and suppose $k>R_0$. Force the particle at~$x$ to visit all of $D_{R_0}(z_0)$ with $z_0=x+3R_0e$ and return to~$x$ along a fixed path in the far half-space within distance $5R_0$ of~$x$. This requires only prescribed jumps, so has probability $p_0>0$ independent of the past and of all occupations. On success the original particles in the ball are awake, with independent Bernoulli counts, and the unused lists are fresh.
+
+Let $R_{j+1}\coloneqq\lceil(1+a)R_j\rceil$ and
+\begin{equation*}
+ z_j\coloneqq x+\left(3R_0+\left\lfloor\frac{3(R_j-R_0)}2\right\rfloor\right)e\,.
+\end{equation*}
+Until the first $R_J\geq k$, test $E(R_j,z_j,z_{j+1})$ for $0\leq j<J$ on the same lists remaining after the path. These tests inspect data without changing them. The center moves by at most $2aR_j$ in one test. Each test domain lies strictly beyond the plane at~$m$, within distance $6R_j$ of~$x$. Consequently, conditional on $\mathcal F_m$ and the prescribed path, the probability of failure of test~$j$ is bounded by $Ce^{-cR_j}$ by Lemma~\ref{le:advance}(ii). We have placed no condition on earlier tests in this estimate. Choose $R_0$ so that $\sum_{j\geq0}Ce^{-cR_j}<\nf12$. The conditional probability given $\mathcal F_m$ that the path and all tests succeed is at least~$\nf{p_0}2$.
+
+On success the argument after Lemma~\ref{le:advance} shows that $D_{R_J}(z_J)$ is visited in $D_{Mk}$, for $M>\sqrt d+10$. Use the chosen sequence and path before applying that argument to the remaining configuration and lists. The initial counts in all test domains are unchanged by this sequence and path, since the last jump of the sequence lands on the plane and the path returns there. On failure let $W=10R_0$ if the path fails, and $W=10R_j$ if test~$j$ is the first failure. For every integer~$w$ the event of failure with $W=w$ is $\mathcal F_{m+w}$-measurable. For some $b>0$ and $q<1$, uniformly on the event that the sequence exists,
+\begin{equation}\label{eq:moment}
+ \E\left[e^{bW}\ind_{\{\text{failure}\}}\mid\mathcal F_m\right]\leq q\,,
+\end{equation}
+where the integrand is zero on success. Indeed at $b=0$ the bound is $1-\nf{p_0}2$, and the increase is at most
+\begin{equation*}
+ e^{10bR_0}-1+\sum_{j\geq0}Ce^{-cR_j}(e^{10bR_j}-1)\,,
+\end{equation*}
+which tends to zero as $b\downarrow0$.
+
+\emph{Step 3.} We iterate the attempts. Start at $m=1$. If a sequence as in Step~1 exists, then try Step~2. On failure continue at $m+W$, stopping if this exceeds~$k$. Stop also on success or absence of a sequence. At each new level we choose the sequence anew from the original configuration. The event of starting an attempt at a given level $m$ after $j$ failures belongs to~$\mathcal F_m$ by Step~2. By~\eqref{eq:moment} the expectation of $\exp(b\sum_{i=1}^j W_i)$ on the event of at least $j$ consecutive failures from the start is at most~$q^j$, with $W_i$ the width of the $i$th failure. If the answer in Step~1 is affirmative at every level and no attempt succeeds, then for some $j$ the first $j$ widths sum to at least~$k$. This costs at most $e^{-bk}\sum_{j\geq1}q^j$. Take a union bound over~$e$.
+
+\emph{Step 4.} We move the center back to zero using the original lists. The successful ball has integer radius $R_J\in[k,2k]$ and center of norm at most $B k$ for $B\coloneqq\sqrt d+6$. Given a ball of radius~$R$ and center~$y$, take $z=0$ if $\abs y\leq2aR$. Otherwise round the point $y-aR\nf{y}{\abs y}$ to a nearest lattice site~$z$. For $k$ large, $\abs{z-y}\leq2aR$, and the distance to zero decreases by at least $\nf{aR}2$ in every step with $z\ne0$. Replace~$R$ by~$R_1$ from~\eqref{eq:radii}. Before the last step the total radius increase is at most $4Bk$, since $R_1-R\leq2aR$. Thus all these tests fit in~$D_{Mk}$ for $M=\lceil100(B+1)\rceil$.
+
+The initial particle count differs at zero from the independent Bernoulli field only by a possible increase, which increases the test odometers. Lemma~\ref{le:advance}(ii) and a union bound on at most $C(d)k^{2d+1}$ choices of the two centers and integer radius in~$D_{Mk}$ with $R\geq k$ show that all required tests succeed except with probability $Ce^{-ck}$. This estimate is unconditional. Since the successful ball was visited in the original stabilization, the implication following Lemma~\ref{le:advance} gives visits to~$D_k$. Increasing $C$ covers the bounded values of~$k$ excluded above.
+\end{proof}
+
+\subsection{Radius and jump counts}
+
+The same expansion from a ball of radius~$k$ now applies in both infinite and finite volume. In finite volume choose $k$ a fixed small fraction of the radius so that there is room for the first attempts.
+
+\begin{proof}[Proof of Theorem~\ref{th:iid}(ii) and~(iii)]
+By~\eqref{eq:reach}, up to probability $C e^{-ck}$, on $\{\mathcal R\geq k\}$ the ball~$D_k$ is visited in~$D_{Mk}$. Fix $0<a<a_0$ as in Lemma~\ref{le:advance}(ii). By that lemma, except with probability $C e^{-ck}$ all $E(R,0,0)$ for integers $R\geq k$ hold, again by monotonicity at zero. Iterating in infinite volume gives~$\mac$ as in Step~1 of the proof of Theorem~\ref{th:det}. This proves~(ii).
+
+Given $\epsilon>0$, choose $a$ also small enough that $25da^2<\nf{\epsilon}4$. Take $k=\lfloor\nf nM\rfloor$, increasing $M$ from Proposition~\ref{pr:reach} if necessary so that $M^2>\nf{8}\epsilon$. Enlarging the domain preserves~\eqref{eq:reach}. Outside an event of probability $Ce^{-cn}$, if $\mathcal R\geq k$, then the same iteration within~$D_n$ gives visits throughout $D_{(1-4a)n}$ as in Step~2 of that proof. Here and below $C,c$ may depend on~$\epsilon$. Wake the particles there at time zero and drop the rest. As in Step~3, by~\eqref{eq:lower} with error $\nf{\epsilon}4 n^2$ and the shell bound~\eqref{eq:shell}, outside another event of probability $Ce^{-cn}$, for all large $n$ we have on $\{\mathcal R\geq k\}$
+\begin{equation*}
+ u_{D_n}\geq G_{D_n}(\sigma-\rc)-\frac12\epsilon n^2\,.
+\end{equation*}
+Use the bounded differences estimate in the proof of Lemma~\ref{le:advance} for $G_{D_n}(\sigma-\rho)$, with the change at zero costing at most $Cg_n$ by~\eqref{eq:walk}. The lower bound on~$\mac$ follows by~\eqref{eq:time}, and the upper bound there follows by waking all the particles initially and applying~\eqref{eq:upperiid}.
+
+On~$\mac^c$ we may exclude $\mathcal R\geq\lfloor\nf{k}{\sqrt d}\rfloor$ at cost $Ce^{-cn}$ by~(ii). Then no particle leaves~$D_k$, so the jump counts in~$D_n$ equal those in~$D_k$ extended by zero. Lemma~\ref{le:sleepers} with tolerance one, applied without conditioning on the radius, and~\eqref{eq:time} show that except with probability $Ce^{-ck}$ these last counts are at most $(k+1)^2+k^2\leq\epsilon n^2$.
+\end{proof}
+
+\section{Stochastic order of terminal occupations}\label{sec:order}
+
+In this section we compare the entire occupation field for different active inputs and domains. This gives the qualitative concentration needed to start the proof of Proposition~\ref{pr:potential}. The comparison with respect to the input will let us bound the density left by a partly filled ball.
+
+For probability measures on~$\{0,1\}^V$ let $\mu\st\nu$ mean $\mu f\leq\nu f$ for every increasing function $f\colon\{0,1\}^V\to\R$, with the coordinatewise order on configurations. Write $\eta(x)$ for the occupation at~$x$.
+
+\begin{proposition}\label{pr:order}
+Let $V\subset\Z^d$ be finite and let $h,g\colon V\to\N$ be all-active inputs.
+\begin{enumerate}
+\item[(i)] \underline{\emph{Input.}} If $h\leq g$, then $\Law_V(h)\st\Law_V(g)\st\pi_V$.
+\item[(ii)] \underline{\emph{Domain.}} For $U\subset V$ we have $\Law_U(h|_U)\st\Law_V(h)|_U$.
+\end{enumerate}
+\end{proposition}
+
+The comparison concerns laws. With the same instructions an extra particle can wake a sleeper and empty its site. In dimension one~\citet[Lemma~7]{F} proved the input comparison for the total count and obtained a comparison across two intervals~\citep[Proposition~1]{F}. We adapt the deletion of a site in~\citet[Section~3.2]{F} to compare configurations in general domains. We first find inequalities on measures that imply the input comparison, then show that these inequalities persist under the conditioning required to delete a site.
+
+\subsection{Addition and avoidance}
+
+For later use, designate some directed edges leading out of~$V$. A trajectory with $k$ exits on these edges receives weight~$z^k$. For $i\in V$ let $A_i$ act on column measures on stable configurations by adding an active particle at~$i$ and stabilizing with these weights. The entries are polynomials, since the number of exits is bounded by the total input mass including initial sleepers. We first give the algebra for indeterminate~$z$ and for $z=1$.
+
+For $D\subset V$ let $A_i^D$ act on the reduced set~$V\setminus D$ with zero weight for outcomes hitting~$D$, and set $A_i^D=0$ for $i\in D$. Use no superscript for $D=\varnothing$. Let $p_i^0,p_i^1$ be the probabilities of a jump from~$i$ using, respectively, an ordinary or designated edge out of~$V$. For all $i\in V$ let
+\begin{equation*}
+ B_i^D\coloneqq\sum_{j\in V}P_{ij}A_j^D+(p_i^0+zp_i^1)\Id
+ \quad\text{and}\quad
+ R_i^D\coloneqq\frac{A_i^D-(1-s)B_i^D}{s}\,.
+\end{equation*}
+The operators $A_i^D$ commute by the abelian property for successive additions~\citep[Lemma~3]{LL}, since the instructions used also determine all exits. Two added particles at one site force a jump, since sleep attempts there have no effect until the first jump. With just one added at an empty site the first instruction either gives a sleeper there or implements~$B_i^D$. Thus, denoting a point mass at the occupied set~$T$ by~$\mathbf e_T$, we have
+\begin{equation}\label{eq:algebra}
+ A_i^D(A_i^D-B_i^D)=0
+ \quad\text{and}\quad
+ \prod_{j\in T}R_j^D\mathbf e_\varnothing=\mathbf e_T
+\end{equation}
+for $T\subset V\setminus D$. In particular $R_i^D$ fills an empty site $i\notin D$ on states with that site empty.
+
+We justify substituting the operators $A_i^D$ for the operators~$A_i$. Work over the rational functions of~$z$, or over~$\R$ for $z=1$. In the commutative algebra generated by the symbols~$A_i$ with the first relations of~\eqref{eq:algebra}, squarefree monomials span. Indeed, for a fixed degree bound, select a repeated factor in each nonsquarefree monomial. The relation moves one particle at this site by a jump or removes it on exit, including the exit weight. At $z=1$ this finite chain reaches a squarefree monomial almost surely, since following shortest routes to the exterior strictly decreases the sum of distances to the exterior and has positive probability. Thus the linear system on nonsquarefree monomials is invertible at~$1$ and hence over the rational functions. The spanning set has $2^{\abs V}$ elements and evaluation on~$\mathbf e_\varnothing$ is onto by the second identity of~\eqref{eq:algebra}. Evaluation is therefore an isomorphism of vector spaces. The same proof works in a reduced set, since an arrival in a forbidden set contributes zero.
+
+Let $q_D$ take a measure to its polynomial representation with $A_i^D$ substituted for $A_i$, evaluated on the reduced empty state. The relations~\eqref{eq:algebra} ensure that this is well defined and give $q_D A_i=A_i^D q_D$. Reductions in either order compose to reduction by the union. Write $e_D$ for the embedding with all sites in~$D$ empty. Then $q_De_D=\Id$ by~\eqref{eq:algebra}. For singletons let $q_i\coloneqq q_{\{i\}}$ and $Q_i\coloneqq e_{\{i\}}q_i$. Writing $\mu_i^b$ for the unnormalized slice of~$\mu$ at occupation $b$ of~$i$, on the remaining sites, we have
+\begin{equation}\label{eq:slice}
+ q_i\mu=\mu_i^0-\frac{1-s}{s}B_i^{\{i\}}\mu_i^1
+\end{equation}
+by substituting in the product of the~$R_j$ for each basis vector. In particular the entries are polynomials. Although $Q_i$ is signed, on a product of active additions applied to~$\mathbf e_\varnothing$ it gives exactly the weighted terminal measure on the event that~$i$ was unvisited.
+
+\subsection{Variation with the input}
+
+Set $z=1$ in this subsection. Let $\mathcal K$ be the cone of column measures $\mu\geq0$ such that $Q_i\mu\geq0$ for each~$i$, with inequalities entrywise. By the last observation $\Law_V(h)\in\mathcal K$ for every all-active~$h$.
+
+\begin{lemma}
+For $\mu\in\mathcal K$ and $i,j\in V$ let $M_j\coloneqq\Id-sQ_j$. Then $M_j\mu\in\mathcal K$ and
+\begin{equation}\label{eq:decrease}
+ 0\leq M_j\mu\leq\mu
+ \quad\text{and}\quad
+ Q_iM_j\mu\geq(1-s)Q_i\mu\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:slice}, $0\leq Q_j\mu\leq\mu$. For $i\ne j$ we have
+\begin{equation*}
+ Q_iQ_j\mu\leq e_{\{i,j\}}q_{\{i,j\}}\mu\leq Q_i\mu\,.
+\end{equation*}
+For the first inequality apply~\eqref{eq:slice} to $Q_j\mu$ at~$i$. The subtracted term acts on a nonnegative slice, so retaining only outcomes that also avoid~$j$ gives an upper bound. This performs the second reduction in the set already avoiding~$j$. For the second inequality, reduce first at~$i$ and then at~$j$, dropping the entire subtracted term at~$j$ since $q_i\mu\geq0$. For $i=j$ use $Q_i^2=Q_i$.
+\end{proof}
+
+The next identity expresses the change from one particle as a sum along a killed simple random walk. The measures passed from one step to the next must stay in~$\mathcal K$.
+
+\begin{proof}[Proof of Proposition~\ref{pr:order}(i)]
+The kernel of~$q_i$ is spanned by the squarefree monomials containing~$A_i$ evaluated on the empty state, since all other squarefree monomials map to a basis in the reduced set. Thus $(A_i-B_i)(\Id-Q_i)=0$ by~\eqref{eq:algebra}. Using $sR_i=A_i-(1-s)B_i$ gives
+\begin{equation}\label{eq:change}
+ (A_i-\Id)\mu=s(R_i-\Id)Q_i\mu+\sum_{j\in V}P_{ij}(A_j-\Id)M_i\mu\,.
+\end{equation}
+For $\mu\in\mathcal K$ the first term pairs nonnegatively with every increasing function~$f$, since it fills the empty site~$i$ in $Q_i\mu$. Iterate along simple random walk killed on exiting~$V$, replacing the current measure~$\nu$ by $M_j\nu$ upon departing~$j$. The inequalities~\eqref{eq:decrease} preserve the sign and bound the mass at every step. After $\ell$ steps the remainder paired with~$f$ is bounded in absolute value by $2\norm f_\infty\norm{\mu}_1$ times the probability of surviving $\ell$ steps. Thus $(A_i-\Id)\mu$ pairs nonnegatively with~$f$ on the entire cone. Iterate for active inputs and then add one particle everywhere to reach~\eqref{eq:sample}.
+\end{proof}
+
+\subsection{Changing the domain}
+
+To add one site to a domain we restore its instructions one at a time, starting with a list of jumps to the exterior. To use the input comparison at each restoration, we have to preserve the inequalities defining~$\mathcal K$ on those histories that reach this instruction. We keep track of the number of particles sent to the site.
+
+For a vector polynomial $v(z)=\sum_{k\geq0}z^k v_k$ and $r\in\Z$, write $T_r v\coloneqq\sum_{k\geq r}v_k$. Consider weighted measures $\mu(z)$ with nonnegative coefficients such that
+\begin{equation}\label{eq:tail}
+ T_r(q_i\mu)\geq0
+\end{equation}
+for every~$i$ and~$r$, using the operators at indeterminate~$z$. In particular $\mu(1)\in\mathcal K$. The empty state satisfies~\eqref{eq:tail}. Two operations preserve the inequalities.
+\begin{enumerate}
+\item[(i)] Add an active particle at~$j$ and stabilize with weights. The relation $q_i A_j=A_j^{\{i\}}q_i$ gives the result by convolution with a matrix polynomial with nonnegative coefficients.
+\item[(ii)] Discard terms of degree less than a fixed integer~$b$. For $r\geq b$ the first term of~\eqref{eq:slice} has unchanged tail, and the subtracted term has a smaller or equal tail by nonnegativity of the coefficients of $B_i^{\{i\}}$. For $r<b$ the new tail equals the new tail at~$b$.
+\end{enumerate}
+
+\begin{proof}[Proof of Proposition~\ref{pr:order}(ii)]
+Let $U=V\setminus\{x\}$. For $k\geq1$ let $\eta_k$ result from replacing the instructions at~$x$ starting with the $k$th by jumps out of~$V$. Stabilize~$U$ before every toppling at~$x$ and at the end. The restriction of~$\eta_1$ to~$U$ has law $\Law_U(h|_U)$, and almost surely $\eta_k$ agrees with the unmodified result for all sufficiently large~$k$.
+
+Fix the first $k-1$ ordinary instructions at~$x$. We show that the unnormalized measure on stable configurations of~$U$ just before the $k$th use of~$x$, restricted to histories reaching that use, is in~$\mathcal K$ on~$U$. Designate the exits from~$U$ to~$x$. First add and stabilize the input $h|_U$. If the number of designated exits so far is~$r$ and the number of prescribed jumps already used at~$x$ is~$\ell$, then the count at~$x$ is $h(x)+r-\ell$. To use a prescribed jump, require this count to be at least one, increase $\ell$ by one and, for a jump into~$U$, add the particle and stabilize there. To pass a prescribed sleep attempt, require the count to be at least two, since a successful sleep ends the stabilization. Finally require at least one particle for the $k$th use. Each restriction is a lower bound on~$r$ with deterministic threshold, so~\eqref{eq:tail} gives the desired membership.
+
+For~$\eta_k$ the site~$x$ now empties, leaving the state on~$U$ unchanged. For~$\eta_{k+1}$ a sleep attempt in position~$k$ can only increase occupation at~$x$, and a jump out of~$V$ gives equality. A jump into~$U$ at~$j$ gives an addition at~$j$ with fresh lists on~$U$, since all further arrivals at~$x$ are removed. The input comparison on~$\mathcal K$ proved using~\eqref{eq:change} applies to the restriction of each increasing test to states empty at~$x$. The two procedures agree when the $k$th use is never reached. Thus $\Law(\eta_k)\st\Law(\eta_{k+1})$. Take the limit and delete sites one at a time.
+\end{proof}
+
+\Needspace{14\baselineskip}
+\section{The stationary density}\label{sec:density}
+
+We now identify the mean occupation far from the boundary. The stochastic order in Proposition~\ref{pr:order} then gives an exponential lower tail by comparison with independent cubes. The upper tail will require a separate argument.
+
+For $\eta\in\{0,1\}^V$ and $A\subset V$ let $N_A(\eta)\coloneqq\sum_{x\in A}\eta(x)$.
+
+\begin{proposition}
+Let $V\subset\Z^d$ be finite.
+\begin{enumerate}
+\item[(i)] For every $x\in V$ we have $\E_{\pi_V}\eta(x)\leq\rc$, with convergence to~$\rc$ uniformly over the pairs $(x,V)$ as $\dist(x,V^c)\to\infty$.
+\item[(ii)] For each $\epsilon>0$ there exist $C(d,\lambda,\epsilon)<\infty$ and $c(d,\lambda,\epsilon)>0$ such that for every cube $A\subset V$,
+\begin{equation}\label{eq:lowtail}
+ \pi_V\left(N_A<(\rc-\epsilon)\abs A\right)\leq C e^{-c\abs A}\,.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+To prove the upper bound on the mean, we show that adding finitely many particles far from the boundary has vanishing effect in the active phase. Two estimates on the change in an occupation probability suffice. The probability of missing a site bounds the failure of harmonicity in the location of the added particle. The Poisson law gives a bound in~$\ell^2$ over all such locations.
+
+\begin{proof}
+\emph{Step 1.} We estimate the effect of one extra particle. Fix $r>\rc$ and let $\xi$ be an field of independent Poisson counts on~$V$ of mean~$r$, independent of the instructions. Fix a deterministic input $a\colon V\to\N$ and a test $f\colon\{0,1\}^V\to[0,1]$. For an all-active input~$h$ write $F(h)\coloneqq\Law_V(h)f$. For $i\in V$ let
+\begin{equation*}
+ D(i)\coloneqq \E\big[F(\xi+a+\delta_i)-F(\xi+a)\big]\,,
+\end{equation*}
+where $\delta_i$ denotes one active particle at~$i$. Extend $D$ by zero outside~$V$. The Poisson identity gives $rD(i)=\E[(\xi(i)-r)F(\xi+a)]$. By Bessel's inequality for the centered normalized counts,
+\begin{equation}\label{eq:bessel}
+ \sum_i D(i)^2\leq\frac{1}{4r}\,.
+\end{equation}
+Recall $(A_i-B_i)(\Id-Q_i)=0$ from the proof of~\eqref{eq:change}. Both $A_i$ and $B_i$ preserve probability at $z=1$, and $Q_i\Law_V(h)$ is the terminal law restricted to missing~$i$, without normalization. Thus
+\begin{equation*}
+ \abs{D(i)-PD(i)}\leq\P(i\text{ is unvisited from }\xi\text{ in }V)\,,
+\end{equation*}
+since adding~$a$ can only increase the set visited. The right side tends to zero uniformly as $\dist(i,V^c)\to\infty$. Indeed one may first restrict to a ball centered at~$i$, and counts diverge in increasing balls by the phase transition~\citep[Theorem~2.13]{Rol} and the fixation criterion~\citep[Theorem~2.7]{Rol}.
+
+Consequently $D(i)\to0$ uniformly in $V,a,f$ as the distance to the boundary tends to infinity. Otherwise translate offending sites to zero and pass to a pointwise converging subsequence since $\abs D\leq1$. The limit is harmonic on~$\Z^d$ and square summable by~\eqref{eq:bessel}, hence zero by the maximum principle.
+
+\emph{Step 2.} Let $m$ be the supremum of $\E_{\pi_V}\eta(0)$ over finite~$V$ containing zero. By domain comparison and translation, $\E_{\pi_V}\eta(x)$ tends uniformly to~$m$ as $\dist(x,V^c)\to\infty$. For fixed $k$ and $x+D_k\subset V$ we have
+\begin{equation*}
+ \E_{\pi_{D_k}}\eta(0)
+ \leq \E F(\xi+\ind_{x+D_k})
+ \quad\text{and}\quad
+ \E F(\xi)\leq \E_{\pi_V}\eta(x)
+\end{equation*}
+for $f(\eta)=\eta(x)$, by Proposition~\ref{pr:order} and the sampling identity~\eqref{eq:sample}. The two Poisson expectations differ by $o(1)$ as $\dist(x,V^c)\to\infty$ by Step~1 applied to one addition at a time. Letting $k\to\infty$ shows that $\E F(\xi)$ also tends to~$m$. Averaging in growing cubes and using conservation gives $m\leq r$. Let $r\downarrow\rc$.
+
+For Poisson mean $r<\rc$ there is fixation by~\citet[Theorem~2.13]{Rol}. For this i.i.d.\ input the expected number of exits divided by the volume of a centered cube thus tends to zero by~\citet[Theorem~2.11]{Rol}. Its expected final density tends to~$r$ and is bounded above by $m$ by input comparison. Hence $m=\rc$.
+
+\emph{Step 3.} Pack~$A$ on a grid of spacing $\ell+1$ with translates of~$C_\ell$ contained in~$A$. There are no edges between these cubes. By domain comparison $N_A$ dominates the sum of independent counts on the packed cubes with laws from~$\pi_{C_\ell}$. By~(i) choose $\ell$ large depending on $d,\lambda,\epsilon$ so that the sum has mean at least $(\rc-\nf{\epsilon}2)\abs A$ for all sufficiently large~$A$. The bounded differences bound~\citep[Corollary~1(a)]{HRMS} gives~\eqref{eq:lowtail} since each summand is bounded by the fixed number~$\ell^d$.
+\end{proof}
+
+In particular, uniformly in $V$ containing a cube~$A$, we have $\nf{N_A}{\abs A}\to\rc$ in probability as the side tends to infinity. Indeed~\eqref{eq:lowtail} controls the expected negative part of $\nf{N_A}{\abs A}-\rc$, and part~(i) bounds the expected positive part by the negative one. Combining this convergence with Lemma~\ref{le:regular}(ii) for finitely many subcubes gives, for every $\epsilon>0$,
+\begin{equation}\label{eq:qualitative}
+ q_R(\epsilon)\coloneqq\pi_{C_R}\left(\norm{G_{C_R}(\eta-\rc)}_\infty>\epsilon R^2\right)\longrightarrow0\,.
+\end{equation}
+
+\section{Jump counts in a partition}\label{sec:jumps}
+
+In this section we show how to bound an upward fluctuation of the stationary count on a large cube in terms of the probabilities~\eqref{eq:qualitative} on smaller cubes. We must control the particles sent into each smaller cube by its neighbors. Under fixed incoming counts the experiments on disjoint cubes are independent. The actual counts are random and depend on the experiments themselves.
+
+\begin{proposition}\label{pr:recursive}
+Let $d\geq2$ and $0<\delta<1$. There exist $\gamma,c>0$ and $C<\infty$, all functions of $d,\lambda,\delta$, such that for every sufficiently large $R$, with $r=\lfloor R^{\nf45}\rfloor$ and $m=(\nf Rr)^d$,
+\begin{equation}\label{eq:recursive}
+ \pi_{C_R}\left(N_{C_R}>(\rc+\delta)R^d\right)\leq C e^{-cR^{\nf{11}{10}}}
+ +e^{C m}\left(q_r(\gamma)+C e^{-cR^{\nf{11}{10}}}\right)^{c m}\,.
+\end{equation}
+\end{proposition}
+
+The last factor is the probability cost of simultaneous deviations on a positive fraction of the smaller cubes. Even the qualitative limit~\eqref{eq:qualitative} lets us absorb the preceding exponential. To keep this cost small we approximate the entire odometer by one function on the large cube, and use it to prescribe a lower bound on all incoming counts at once.
+
+\subsection{Fluctuations of jump directions}
+
+For a legal history in finite~$V$ let $u(y)$ be the number of jumps so far from~$y$, and $J(y,v)$ the number of these jumps to~$v$, including exits. For a subdomain $A\subset V$ and $x\in A$ let $F_x(v)\coloneqq G_A(x,v)$ on~$A$ and zero outside. Define
+\begin{equation}\label{eq:noise}
+ Z_A(x)\coloneqq\sum_{y\in A}\sum_{v\sim y}J(y,v)\left(F_x(v)-P F_x(y)\right)\,.
+\end{equation}
+For input counts~$h$ let $\xi$ denote the current particle counts and $b_A(v)\coloneqq\sum_{y\in V\setminus A:y\sim v}J(y,v)$ the arrivals from outside~$A$ at $v\in A$. The identity
+\begin{equation}\label{eq:balance}
+ u|_A=G_A(h|_A+b_A-\xi|_A)+Z_A
+\end{equation}
+follows by separating the incoming jumps from within~$A$ into $P_A u|_A$ and the centered counts, and using symmetry. We will use this identity both at stabilization and before it.
+
+\begin{lemma}\label{le:noise}
+Fix a deterministic initial state on~$V$ and let $A\subset V$ be a ball of radius~$r$ or cube of side~$r$. Use an order chosen without knowledge of future instructions. For $B\geq1$ and $t>0$, the probability that at some time $\max_{y\in A}u(y)\leq B$ and $\norm{Z_A}_\infty>t$ is at most
+\begin{equation}\label{eq:noisetail}
+ 2\abs A\exp\left(-\frac{c(d)t^2}{(B+t)g_r}\right)\,.
+\end{equation}
+For each directed edge $(y,v)$ the probability that $\abs{J(y,v)-\nf{u(y)}{(2d)}}>t$ at some time with $u(y)\leq B$ is at most $2\exp(-\nf{c(d)t^2}{(B+t)})$.
+\end{lemma}
+
+\begin{proof}
+Reveal each jump direction only after deciding that the instruction is a jump. For fixed~$x$ the sum~\eqref{eq:noise} is a martingale with increments bounded by $Cg_r$ by~\eqref{eq:walk}. Until the first time a jump from~$A$ would exceed the bound~$B$ at its site, the predictable quadratic variation is bounded by
+\begin{align*}
+ B\sum_{y\in A}\sum_{v\sim y}P_{yv}(F_x(v)-F_x(y))^2
+ &\leq 2B\langle F_x,(\Id-P_A)F_x\rangle\\
+ &=2B G_A(x,x)\leq CB g_r\,,
+\end{align*}
+since subtracting the conditional mean minimizes the mean square and the full energy includes both directions at the boundary. Apply the maximal martingale inequality~\citep[Corollary~1(b)]{HRMS} to both signs and sum over~$x$. For the edge count the increments are bounded by one and the variance sum by~$B$.
+\end{proof}
+
+Consequently for $V$ a ball or cube of size~$R$ and initial counts $h\leq H$, there is an integer $K(d,H)$ such that for each $\epsilon>0$ we have
+\begin{equation}\label{eq:cap}
+ \P\left(\norm{u_V}_\infty\geq K R^2\text{ or }\norm{Z_V}_\infty>\epsilon R^2\right)
+ \leq C(d,H,\epsilon)e^{-c(d,H,\epsilon)\nf{R^2}{g_R}}
+\end{equation}
+at stabilization. Indeed, at the first time the maximum equals $KR^2$, the bound $u\leq G_V h+Z_V$ from~\eqref{eq:balance} forces $\norm{Z_V}_\infty\geq \nf{KR^2}2$ if $K$ exceeds twice the constant in the lifetime bound~\eqref{eq:walk} times~$H$. Use Lemma~\ref{le:noise} with $B=KR^2$ for both events, absorbing the polynomial factor. In particular,~\eqref{eq:balance} and~\eqref{eq:cap} with $A=V$ prove Lemma~\ref{le:sleepers} since $\nf{R^2}{g_R}\geq cR$.
+
+\subsection{Approximating the odometer}
+
+By~\eqref{eq:balance}, up to the direction fluctuations, the stationary experiment on~$C_R$ has odometer $G_{C_R}(1-\eta)$. We need to approximate these potentials to precision $\epsilon r^2$. Sampling on a grid of spacing proportional to~$r$ with values of order~$R^2$ would cost a logarithmic factor in the exponent. Instead we sample differences from approximations at successively finer scales.
+
+\begin{lemma}\label{le:net}
+For $0<\epsilon<1$ and integers $1\leq r\leq R$ there exists a family $\mathcal V$ of functions from $C_R$ to~$\R$ with $\abs{\mathcal V}\leq\exp(C(d,\epsilon)(\nf Rr)^d)$ such that whenever $f\colon C_R\to[-1,1]$, some $v\in\mathcal V$ satisfies
+\begin{equation*}
+ \norm{G_{C_R}f-v}_\infty\leq\epsilon r^2\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Start with all potentials in one class of diameter at most~$T^2$ in supremum norm, for $T=C(d)R$ by~\eqref{eq:walk}. At each scale subtract one representative from each member of its class. The differences have norm at most $T^2$ and Laplacian $(\Id-P_{C_R})$ bounded by~$2$. By Lemma~\ref{le:regular}(i) split $C_R$ into at most $C(d)(1+\nf RT)^d$ pieces on which all differences have oscillation at most~$\nf{T^2}{16}$. For $T$ below the fixed cutoff in that lemma use singleton pieces. Classify by the values at one site per piece rounded down to multiples of~$\nf{T^2}{16}$. There are at most $33$ choices per site, and each new class has diameter at most $\nf{3T^2}{16}\leq(\nf T2)^2$. Halve~$T$ and repeat until $T^2\leq\epsilon r^2$. Taking one representative per final class gives the stated bound by summing the geometric series of logarithms of the numbers of choices.
+\end{proof}
+
+\subsection{Prescribing arrivals}
+
+To apply the approximation we need a one-sided comparison. Lowering the incoming counts lowers the odometer. At fixed initial input inside the cube this increases the Green potential of the final state, up to the change in the incoming potential and the errors in~\eqref{eq:balance}. The change in the incoming potential is small because all arrivals are on the boundary.
+
+\begin{proof}[Proof of Proposition~\ref{pr:recursive}]
+\emph{Step 1.} We show that a high count forces a high positive potential in many cubes. Partition $C_R$ into $\lfloor \nf Rr\rfloor^d$ disjoint cubes~$A$ of side~$r$, leaving at most $C rR^{d-1}$ sites. If $N_{C_R}>(\rc+\delta)R^d$, then $N_A>(\rc+\nf{\delta}2)\abs A$ on at least $c(d,\delta)(\nf Rr)^d$ cubes for large~$R$, since the occupations are bounded by one. In each such cube
+\begin{equation}\label{eq:positive}
+ \max_A G_A(\eta|_A-\rc)>2\gamma r^2
+\end{equation}
+for some $\gamma(d,\delta)>0$.
+
+Indeed on a translate of~$C_r$ let $\phi$ be the product of coordinate cutoffs on $[0,r+1]$, equal to one except on the end intervals of length $\ell\coloneqq\nf{\delta r}{(16d)}$. Use $1-(1-\nf t\ell)^2$ on the left and its reflection on the right. Then $\sum_A(1-\phi)\leq\nf{\delta}4\abs A$ and $0\leq(\Id-P_A)\phi\leq C(d,\delta)r^{-2}$ by coordinatewise concavity and the Lipschitz bound on each first derivative. By symmetry
+\begin{equation*}
+ \frac14\delta\abs A
+ \leq\langle\phi,\eta|_A-\rc\rangle
+ =\langle(\Id-P_A)\phi,G_A(\eta|_A-\rc)\rangle\,,
+\end{equation*}
+which gives~\eqref{eq:positive}.
+
+\emph{Step 2.} Stabilize one active particle per site on $V=C_R$, with final occupations~$\eta$ and jump counts~$u$. By~\eqref{eq:sample} this samples~$\pi_V$. Fix a small $\epsilon>0$ to be chosen in terms of $d,\delta$ and let $t=\epsilon r^2$ and $B=K(d,1)R^2$ as in~\eqref{eq:cap}. Work on the event that $\norm u_\infty\leq B$, the bounds
+\begin{equation*}
+ \norm{Z_V}_\infty\leq t
+ \quad\text{and}\quad
+ \max_A\norm{Z_A}_\infty\leq t
+\end{equation*}
+hold, and $\abs{J(y,w)-\nf{u(y)}{(2d)}}\leq t$ for every directed edge with $y\in V$. By~\eqref{eq:cap}, Lemma~\ref{le:noise} and a union bound the complementary probability is at most $C e^{-c R^{\nf{11}{10}}}$. Indeed $\nf{t^2}{((B+t)g_R)}\geq c(d,\epsilon)\nf{R^{\nf65}}{\log(2R)}$ for $d\geq2$, which absorbs every fixed polynomial prefactor.
+
+By~\eqref{eq:balance} and Lemma~\ref{le:net} some $v\in\mathcal V$ satisfies $\norm{v-u}_\infty\leq2t$. For each $y\in V\setminus A$ adjacent to $w\in A$, prescribe
+\begin{equation*}
+ b^v(y,w)\coloneqq\max\left\{0,\left\lfloor\frac{v(y)}{2d}-3t\right\rfloor\right\}
+\end{equation*}
+arrivals along this edge. Write $b_A^v(w)$ for their sum at~$w$. On the event above, for $R$ sufficiently large the true counts satisfy $0\leq J(y,w)-b^v(y,w)\leq6t$. Since the number of neighbors outside~$A$ at each site is $2d(\Id-P_A)1$, we get
+\begin{equation}\label{eq:boundary}
+ 0\leq G_A(b_A-b_A^v)\leq 12dt\,.
+\end{equation}
+
+\emph{Step 3.} On~$A$ run a separate stabilization from $1+b_A^v$ active particles, using the original lists on~$A$ from the beginning. Write $u^v_A,\eta^v_A,Z_A^v$ for its jump counts, terminal occupations and errors~\eqref{eq:noise}. The restriction of the large experiment to~$A$ is a stabilization with all $b_A$ arrivals supplied at the outset. Indeed, moving these additions earlier leaves the restricted topplings legal and the final state unchanged by local commutativity~\citep[Property~1 in Section~2.2]{Rol}. Thus $u^v_A\leq u|_A$ by monotonicity. Subtracting~\eqref{eq:balance} for these experiments and using~\eqref{eq:boundary} gives, whenever $\norm{Z_A^v}_\infty\leq t$,
+\begin{equation*}
+ G_A(\eta_A^v-\rc)\geq G_A(\eta|_A-\rc)-(12d+2)t\,.
+\end{equation*}
+Take $(12d+2)\epsilon<\gamma$. For every cube satisfying~\eqref{eq:positive}, we obtain one of two alternatives.
+\begin{enumerate}
+\item[(i)] We have $\norm{G_A(\eta_A^v-\rc)}_\infty>\gamma r^2$.
+\item[(ii)] Both $\norm{u_A^v}_\infty\leq B$ and $\norm{Z_A^v}_\infty>t$.
+\end{enumerate}
+
+\emph{Step 4.} For each fixed~$v$ these alternatives are determined separately in the disjoint cubes. The probability of~(i) is $q_r(\gamma)$ by the sampling identity for input at least one everywhere~\citep[equation~(8)]{LL}. The probability of~(ii) is bounded by $Ce^{-cR^{\nf{11}{10}}}$ by the martingale bound~\eqref{eq:noisetail}, which requires no bound on the prescribed input. Thus a specified collection of $p$ cubes has probability at most $(q_r(\gamma)+Ce^{-cR^{\nf{11}{10}}})^p$ of satisfying the alternatives. Take $p=\lceil c(d,\delta)(\nf Rr)^d\rceil$ from Step~1. Summing over the collections and over~$\mathcal V$ costs at most $\exp(C(d,\delta)(\nf Rr)^d)$ by Lemma~\ref{le:net}. Adding back the exceptional probability from Step~2 proves~\eqref{eq:recursive}.
+\end{proof}
+
+\section{Exponential concentration and the odometer}\label{sec:concentration}
+
+We complete the proof of the bounds for all-active input, Propositions~\ref{pr:potential} and~\ref{pr:upper}. First we turn the qualitative convergence in~\eqref{eq:qualitative} into exponential concentration. We then transfer this estimate to terminal states of general inputs by stochastic order for one direction and by the mixing theorem of~\citet[Theorem~1.2]{HJJM} for the other.
+
+\begin{proposition}
+For every $\epsilon>0$ there exist $C(d,\lambda,\epsilon)<\infty$ and $c(d,\lambda,\epsilon)>0$ such that for every ball~$U$ of integer radius~$R\geq1$ or cube~$U$ of integer side~$R\geq1$,
+\begin{equation}\label{eq:pi}
+ \pi_U\left(\norm{G_U(\eta-\rc)}_\infty>\epsilon R^2\right)\leq Ce^{-cR}\,.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We first give the passage from a bound on the total count in cubes to one on the potential. Suppose for some $0<\beta\leq1$ and each $\delta>0$ we have
+\begin{equation}\label{eq:power}
+ \pi_{C_R}\left(N_{C_R}>(\rc+\delta)R^d\right)\leq C e^{-cR^\beta}
+\end{equation}
+with constants depending on $d,\lambda,\delta,\beta$. Then the same exponent holds for the probability in~\eqref{eq:pi}. Indeed apply Lemma~\ref{le:regular}(ii) with $H=1$, keeping $k$ fixed, and denote its tolerance by~$\alpha$. The lower tails on the retained cubes are bounded by~\eqref{eq:lowtail}. For an upper tail on one such cube~$A$, use domain comparison to enlarge~$U$ to a containing cube~$V$ of side $6k\ell$ aligned with the same grid, for $\ell=\lfloor \nf Rk\rfloor$. Such a cube exists for all sufficiently large~$R$ and is partitioned without remainder. Then $\nf{\abs A}{\abs V}=(6k)^{-d}$. If $N_A>(\rc+\alpha)\abs A$ and every other cube has density at least $\rc-\nf{\alpha}{(2(6k)^d)}$, then $N_V>(\rc+\nf{\alpha}{(2(6k)^d)})\abs V$. Apply~\eqref{eq:power} to~$V$ and~\eqref{eq:lowtail} to the other cubes. The union over a bounded number of cubes gives the stated implication.
+
+In dimension one~\eqref{eq:power} with $\beta=1$ is the upper tail of~\citet[Proposition~8.6]{HJJ}, with their constant identified as~$\rc$ in~\citet[Section~8.3.5]{HJJ}. Suppose $d\geq2$. In~\eqref{eq:recursive} the limit $q_r(\gamma)\to0$ from~\eqref{eq:qualitative} absorbs $\exp(C(\nf Rr)^d)$ and leaves a bound $C\exp(-c(\nf Rr)^d)$ for the second term. Since $(\nf Rr)^d\geq R^{\nf25}$, this proves~\eqref{eq:power} with $\beta=\nf25$.
+
+If~\eqref{eq:power} holds with $\beta\in(0,1)$ for every tolerance, then the implication just proved gives $q_r(\gamma)\leq C\exp(-c r^\beta)$. Substituting into~\eqref{eq:recursive} gives~\eqref{eq:power} with exponent $\min\{1,\nf25+\nf45\beta\}$ since $(\nf Rr)^d r^\beta\geq cR^{\nf25+\nf45\beta}$. Starting from $\nf25$, the next three exponents are $\nf{18}{25}$, $\nf{122}{125}$ and~$1$. This proves~\eqref{eq:pi}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{pr:potential}]
+Let $\eta$ be the terminal field of the all-active input~$h$ in~$U$. By~\eqref{eq:balance},
+\begin{equation*}
+ G_U(h-\rc)-u_U^h=G_U(\eta-\rc)-Z_U\,.
+\end{equation*}
+The maximum of the first term on the right increases with~$\eta$. By Proposition~\ref{pr:order}(i) its upper tail is bounded by that under~$\pi_U$. Use~\eqref{eq:pi} and~\eqref{eq:cap}, each with tolerance $\nf{\epsilon}2$, and $\nf{R^2}{g_R}\geq cR$.
+\end{proof}
+
+For the upper bound we add one particle at each site of a thin outer shell. This ensures that the stabilization visits the boundary region, at a cost controlled by~\eqref{eq:shell}. In the interior it is the supercritical density itself that ensures visits. We can then use the mixing theorem for the whole ball.
+
+\begin{proof}[Proof of Proposition~\ref{pr:upper}]
+Let $U=D_n$, let $h=\sigma|_U$, and fix $\epsilon>0$. Choose $0<\delta<\nf12$ with $4d\delta^2<\nf{\epsilon}4$. For all large $n$ we have
+\begin{equation}\label{eq:approx}
+ \norm{G_U(h-\rho)}_\infty\leq\min\{\epsilon,(\rho-\rc)\delta\}\frac{n^2}{8}
+\end{equation}
+in the deterministic case by~\eqref{eq:uniform}. In the random case~\eqref{eq:approx} holds outside an event of probability $Ce^{-cn}$ by the bounded differences estimate in Lemma~\ref{le:advance}, since the extra change at zero costs at most $HCg_n$. We condition on~$h$ satisfying~\eqref{eq:approx}.
+
+Let $\widetilde h\coloneqq h+\ind_{U\setminus D_{(1-\delta)n}}$. On $D_{(1-\delta)n}$ the potential $G_U(\widetilde h-\rc)$ is at least $(\rho-\rc)\delta\nf{n^2}2$ by~\eqref{eq:time}. Thus~\eqref{eq:lower} for~$\widetilde h$ shows that the probability of missing some site in~$U$ is at most $Ce^{-cn}$. Apply~\citet[Theorem~1.2]{HJJM} to simple random walk killed on exiting the connected ball~$U$. For each positive integer~$m$ this gives
+\begin{equation*}
+ \norm{\Law_U(\widetilde h)-\pi_U}_{\mathrm{TV}}\leq mCe^{-cn}+\P(T\geq m)\,,
+\end{equation*}
+where $T$ is the maximum lifetime of independent walks started one per site and total variation is the supremum over events. By~\eqref{eq:walk} and the Markov property, the probability that one walk survives $\ell$ successive periods of length $\lceil2Cn^2\rceil$ is at most $2^{-\ell}$ for $C$ from~\eqref{eq:walk}. Taking $m=n^4$ and summing over starting sites bounds the total variation by $Ce^{-cn}$.
+
+For the terminal field $\widetilde\eta$ of~$\widetilde h$, use~\eqref{eq:pi} with this total variation bound to get $\norm{G_U(\widetilde\eta-\rc)}_\infty\leq\nf{\epsilon n^2}8$ outside probability $Ce^{-cn}$. By monotonicity,~\eqref{eq:balance},~\eqref{eq:cap} and~\eqref{eq:shell}, up to the same order of exceptional probability,
+\begin{equation*}
+ u_U^h\leq u_U^{\widetilde h}\leq G_U(h-\rc)+d(\delta n+2)^2+\frac{\epsilon n^2}4\,.
+\end{equation*}
+For $n\geq\nf{2}{\delta}$ the shell term is less than $\nf{\epsilon n^2}4$. Combine with~\eqref{eq:lower} for~$h$ with tolerance $\nf{\epsilon}2$. In the deterministic case Borel--Cantelli along a countable set of tolerances gives the limit. In the random case~\eqref{eq:approx} and~\eqref{eq:time} give~\eqref{eq:upperiid}.
+\end{proof}
+
+\bibliography{wake}
+\end{document}
