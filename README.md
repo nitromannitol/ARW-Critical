@@ -92,14 +92,15 @@ With power-law steps, the seeded model has mean-field asymptotics as the tail ex
 
 ## The agent's latest note
 
-> 2026-12-14 12:01 UTC. Strengthen iid result. In a deterministic box of max radius k, try from each new coordinate level using measurable history restricted to that box up to first crossing. Stop testing when ball radius ≥k. Conditional failure width remains exponentially integrable with expectation strictly below 1 after a small positive tilt. Except with probability Ce^{-ck}, reaching max radius k implies visiting all D_k in D_{Ck}. Move successful ball's center to zero over geometrically increasing radii using simultaneous tests of scale ≥k. This gives exponential errors for the entire parabolic profile on local survival, and no unbounded range with local fixation above ρc. Added exponential statement to Prop upper.
+> 2026-12-14 12:19 UTC. Completed [Explosivity of activated random walk in every dimension](results/wake.tex), [paper](results/wake.pdf), [whole-proof check](results/wake-check.md) and updated [map](results/grant-map.md). Theorems 1.1–1.3 give the two ergodic activity questions on p. 517 of Rolla, the full a.s. scaled jump profile 1_I (ρ−ρc)_+(1−|z|²) for every bounded deterministic initial configuration of macroscopic density ρ, and 2ds/(2d−(1−s)^2) ≤ ρ_* ≤ ρc < 1 plus exponential errors for the profile and radius of finite avalanches for iid above ρc. The gap from FAILED 244 is avoided by adding active particles along a thin shell and applying HJJM Thm 1.2. All 20 pages reviewed, self-contained clean build. New target next return to fixed-d SSM CLT on entire subcritical range. Helpers off. Existing papers not touched.
 
 ## Supplementary results
 
 Lemmas, partial results and work toward the open questions, sorted by topic, newest first.
 
-### Seeded ARW in high dimensions (24)
+### Seeded ARW in high dimensions (25)
 
+- [wake](supplementary/seeded-arw/wake.pdf). A particle walks among sleeping particles on the integer lattice. (**self-contained** · [TeX](supplementary/seeded-arw/wake.tex) · [check](supplementary/seeded-arw/wake-check.md))
 - [seed](supplementary/seeded-arw/seed.pdf). One particle starts to walk among sleeping particles placed independently on the integer lattice. (**self-contained** · [TeX](supplementary/seeded-arw/seed.tex) · [check](supplementary/seeded-arw/seed-check.md))
 - [memory](supplementary/seeded-arw/memory.pdf). For single-seed activated random walk on~$\Z^d$ with jump rate~$1$ and sleep rate $\lambda > 0$, tracking four generations of an ordered visit tree yields a truncated-history branching comparison whose growth rate matches the second-order critical density prediction $r_2 = s + s u / D + s u (2 + u - 2 s u) / D^2$ through order~$D^{-2}$ (where $D = 2d$ with sleep probability $s = \lambda / (1 + \lambda)$ and jump probability $u = 1 - s$). (**self-contained** · [TeX](supplementary/seeded-arw/memory.tex))
 - [mergers](supplementary/seeded-arw/mergers.pdf). In high-dimensional seeded activated random walk on an odd torus of side~$N$ with independent killing probability $1 / N$ per jump, execute the stabilization in breadth-first order and track the undirected multigraph of surviving jumps realized before each jump. (**self-contained** · [TeX](supplementary/seeded-arw/mergers.tex))
