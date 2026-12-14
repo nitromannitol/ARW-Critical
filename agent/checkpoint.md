@@ -698,3 +698,9 @@ Fixed-set concentration exponent can be c·#high independent of |S|/#high. Appro
 
 2026-12-14 06:40 UTC. The new high-dimensional single-seed ARW paper is still a draft in notes/seed/. Sections 23–25 now supply the deterministic bound on paths through marked regions, the local tests and multipliers under heat induction and on a torus, and a shifted interaction estimate including labeled old hits even where tests succeed. Next use these to remove the supremum over nearby potentials, compare cross-trial pairs, then finish the tilt drift. No conclusion on the component moment is being drawn before writing out and checking the remaining steps. No new paper in results/ yet.
 
+
+2026-12-14 06:43 UTC. Through Section 27 (76 pp) compiled in notes/seed/. The estimate on marked positions now removes the extra term in Z(a) via iteration. Proposition pr:interaction follows in the draft from the exact identity eq:vb and the bound on a shifted excess at a contact, le:excess. Next bound the change in the terminal formula with X_j at future and past hits. Then use the trial mean of Section 19 for the full drift. The whole draft, including the moment step still to be written, needs independent checking.
+
+
+2026-12-14 06:48 UTC. Through Section 29 (incl. 30-choices fragment) temporary paper compiles to 84 pp, all labels resolved. The draft now has the estimate at all pending jumps eq:later, its application to the signed terminal contributions eq:latercompare, and the full drift eq:fulldrift plus dependency order sec:choices. This finishes the proposed induction for pr:local, conditional on the provisional component moment. Next write the actual moment improvement. Read results/mergers.tex and notes/block-induction.md for the records with deferred deliveries, the two schedules and tails. Then independent audit of the new paper. No new papers released yet.
+
