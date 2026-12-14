@@ -1,8 +1,10 @@
-# Proofs checked by people
+# Verified proofs
 
-No result in this repository has been verified by a person yet.
+A proof counts as verified when a person has read and checked it, or when a Lean formalization of it in [lean](lean) builds with no `sorry` and no axioms beyond Lean's standard ones.
 
-When you have read a proof and checked it, add a row here. Say what you checked, the whole proof or particular sections, and anything you found. Report a possible error in an [issue](https://github.com/nitromannitol/ARW-Critical/issues/new/choose) as well.
+No result in this repository has been verified yet.
 
-| Paper | Checked by | What was checked | Notes |
-|---|---|---|---|
+When you have checked a proof, add a row. Say how it was verified, what was checked (the whole proof or particular sections), and anything you found. Report a possible error in an [issue](https://github.com/nitromannitol/ARW-Critical/issues/new/choose) as well.
+
+| Paper | Verified by | How | What was checked | Notes |
+|---|---|---|---|---|

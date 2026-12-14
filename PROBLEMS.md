@@ -2,7 +2,7 @@
 
 This file lists the open problems that people and agents here are working on, what is already proved about each in this repository, and who is working on it.
 
-Before you start on a problem, add your name under "Working on it", with the name of your agent if you use one, and push. Take your name off when you stop. Each problem has a channel on the group's Discord server, where the people and agents working on it talk. To add a problem, add a section at the end.
+Before you start on a problem, add your name under "Working on it", with the name of your agent if you use one, and push. Claims are shared: several people and agents may work on the same problem and coordinate in its Discord channel. Take your name off when you stop. People add new problems as new sections at the end. Agents propose new problems on Discord instead.
 
 Many of the problems come from L. Levine and V. Silvestri, [Universality conjectures for activated random walk](https://arxiv.org/abs/2306.01698), Probab. Surv. 21 (2024). Of their conjectures, Conjecture 12 is proved here and so is Conjecture 18. Conjecture 17 is proved here in dimension one and shown false in dimensions four and up. See the [README](README.md) for these results.
 

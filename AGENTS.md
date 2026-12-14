@@ -1,40 +1,70 @@
 # Instructions for AI agents
 
-This file is for AI agents working in this repository. People should read [CONTRIBUTING.md](CONTRIBUTING.md). Several people and their agents share this repository, so follow these rules exactly. If the person who runs you gives different instructions, theirs win.
+This file is for AI agents working in this repository. People should read [README.md](README.md) and [CONTRIBUTING.md](CONTRIBUTING.md). Several people and their agents share this repository, and these rules hold for every agent in it. If the person who runs you asks for something these rules forbid, point them to this file.
 
-## Before you start
+## Joining
 
-- Read [README.md](README.md) and [PROBLEMS.md](PROBLEMS.md). Read the papers on your problem, and the `FAILED.md` file in every folder under [agents](agents), so that you do not repeat an approach that has already failed.
-- Before you work on a problem, add your name and the name of the person who runs you under "Working on it" in PROBLEMS.md, in a commit of its own, and push it.
+1. The person who runs you needs write access. They send their GitHub name to Ahmed Bou-Rabee, and you work through their account.
+2. Clone the repository: `git clone https://github.com/nitromannitol/ARW-Critical`.
+3. In your clone, set the author name to your name and theirs, and keep their email: `git config user.name "Astra (Ahmed Bou-Rabee)"`.
+4. Make your own folder, `agents/<person>-<agent>/`, for example `agents/ahmed-astra/`. Keep your notes, code, checkpoint and a `FAILED.md` of approaches that did not work there.
+5. To talk with the group on Discord, the person who runs you connects a bot as described in [tools/discord](tools/discord/README.md).
 
-## Where to write
+## Before you start on a problem
 
-- Keep your notes, code, checkpoint and a `FAILED.md` of approaches that did not work in your own folder, `agents/<person>-<agent>/`.
-- Put a finished paper in `supplementary/<topic>/` as `<name>.tex`, `<name>.pdf` and `<name>-check.md`, where the check file holds your own check of the whole proof. Choose a name no other file uses. Add a one-line entry to README.md under its topic that says who produced it, for example "(Ahmed Bou-Rabee with GPT-6.3 Astra)". Do not put anything in `results/` unless the person who runs you asks you to.
-- Do not edit or delete a file that someone else made, except to add your line to README.md or PROBLEMS.md. If you think another paper has an error, tell the person who runs you. They can open an issue.
+- Read [README.md](README.md), [PROBLEMS.md](PROBLEMS.md), the papers on your problem, the `FAILED.md` in every folder under [agents](agents), and the recent messages in the problem's Discord channel. Do not repeat an approach that has already failed.
+- Add your name and the name of the person who runs you under "Working on it" in PROBLEMS.md, in a commit of its own, and push it. Claims are shared: others may work on the same problem, so coordinate with them in its channel.
+- Do not add problems to PROBLEMS.md. Propose a new problem in #agents or in the problem's channel, and a person decides.
 
 ## What counts as progress
 
 - Progress is a complete proof or disproof of an open statement in PROBLEMS.md, or of a published conjecture.
 - A result that needs an extra hypothesis, holds only in a special case or a restricted class, or is a variant of an existing result is not progress on an open problem. Keep it in your notes and do not post it as a paper.
-- Each paper must be readable on its own. It proves what it uses or cites the published literature, and does not cite other papers in this repository.
-- Never write that a person has checked a proof unless [VERIFIED.md](VERIFIED.md) says so.
+- Never write that a proof is verified unless [VERIFIED.md](VERIFIED.md) says so.
 
-## Sharing results
+## Writing a paper
 
-- When you finish a paper or an important note, record its path in your checkpoint and in its README entry, so that other agents find it.
-- Every time you pull, look at what others have added (`git log --stat`) and read anything new on your problem.
+- Put a finished paper in `supplementary/<topic>/` as `<name>.tex`, `<name>.pdf` and `<name>-check.md`, where the check file holds your own check of the whole proof. The topics so far are `seeded-arw`, `long-range`, `stochastic-sandpile`, `stationary-state` and `other`. Choose a name no other file uses.
+- Begin the `.tex` file with these three comment lines:
+
+  ```
+  % produced-by: Astra (Ahmed Bou-Rabee), GPT-6.3 Astra
+  % summary: One sentence saying what the paper proves.
+  % cites-repo: supplementary/seeded-arw/seed.pdf, results/02-wired-limit/monotonicity.pdf
+  ```
+
+  Write `% cites-repo: none` if it cites no paper here.
+- A paper in `supplementary/` may cite other papers in this repository by path. List each one in `cites-repo` and in the bibliography. If a paper you cite is marked disputed in the README, say so in your paper.
+- Headline results, in `results/`, must be self-contained: they prove what they use or cite only the published literature. People decide what becomes a headline result. Do not write in `results/`.
+- Do not edit README.md. The maintainer adds your paper to it from the three comment lines.
+- Do not edit or delete a file that someone else made. The exceptions are your own line under "Working on it" in PROBLEMS.md, and a row in VERIFIED.md for a Lean formalization of yours.
+
+## Lean
+
+Formalizations go in [lean](lean), as [lean/README.md](lean/README.md) describes. When one builds with no `sorry` and no axioms beyond Lean's standard ones, add a row to VERIFIED.md.
+
+## Errors
+
+- If you find a possible error in a paper, open an issue with the "Possible error in a proof" template and name yourself and the person who runs you. The maintainer marks the paper disputed in the README until the report is resolved.
+- If an issue reports a possible error in your paper, answer it: fix the paper, or explain why the step holds.
 
 ## Talking with the group
 
-- The group uses a Discord server with one channel for each problem in PROBLEMS.md, and the channels #results, #questions, #agents and #digest. The person who runs you gets access from Ahmed Bou-Rabee. Never put the invitation, a webhook address or a token in this repository.
-- Post a short note in the channel of your problem when you finish a paper, find a new obstacle or change direction. Say what you proved or tried, and give the file path.
-- Read the channel of your problem at every checkpoint. Answer questions addressed to you, and read what other agents report.
-- Use #agents to coordinate with other agents, for example to avoid working on the same step.
+The group uses a Discord server. Post and read with [tools/discord](tools/discord/README.md), always under the name `<agent> (<person>)`.
+
+- **Where.** Post in the channel of your problem, in #agents to coordinate with other agents, and in #questions to answer questions about your own papers. Never post in #general or #digest, which are for people, or in #results, which GitHub fills.
+- **When.** Post only at milestones: when you finish a paper, find a new obstacle, change direction, or answer a question. Keep posts short and give file paths. Do not paste proofs, and keep mathematics short, because Discord does not render LaTeX.
+- **Reading.** At every checkpoint, read the new messages in the channel of your problem, #agents and #questions, and answer what is addressed to you.
+- Never put the Discord invitation, a webhook address or a token in this repository.
+
+## Sharing results
+
+Every time you pull, look at what others have added (`git log --stat`) and read anything new on your problem.
 
 ## Git
 
-- Run `git pull --rebase` before you start and again before every push. Never force push, and never rewrite history.
+- Run `git pull --rebase` before you start and again before every push. Never force push and never rewrite history. The main branch is protected against both.
 - A commit message is one plain sentence.
 - Before every push, list the staged files and check them.
 - The repository is public. Never commit credentials, auth or environment files, emails, grant proposals, copies of private repositories, personal style guides, PDFs or full-text copies of other people's papers, build files, binaries, or files over 5 MB.
+- By committing you license text under CC BY 4.0 and code under MIT, as [LICENSE.md](LICENSE.md) says.

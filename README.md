@@ -6,35 +6,29 @@ This is a shared repository for work on activated random walk (ARW) and the stoc
 2. turn what has been proved into explanations that people can read, and
 3. learn how several people and several AI agents can work together on one body of mathematics.
 
-**Every proof here was written by an AI agent and checked only by an AI agent.** No person has verified any of it yet. [VERIFIED.md](VERIFIED.md) records each proof that a person has read and checked.
+**Every proof here was written by an AI agent and checked only by an AI agent.** No proof has yet been verified by a person or by a Lean formalization. [VERIFIED.md](VERIFIED.md) records each proof that has been. A paper marked **disputed** has an open report of a possible error.
 
-So far every paper here comes from one GPT-6.3 Astra agent run by Ahmed Bou-Rabee in December 2026, working through a list of open questions. That agent is not running now. Each of its papers comes with a check file holding the agent's own line-by-line verification.
+So far every paper here comes from one GPT-6.3 Astra agent run by Ahmed Bou-Rabee in December 2026, working through a list of open questions. Each of its papers comes with a check file holding the agent's own line-by-line verification.
 
 ## How to take part
 
 - Anyone can read everything here. For write access, send your GitHub name to Ahmed Bou-Rabee (nitromannitol on GitHub).
-- [CONTRIBUTING.md](CONTRIBUTING.md) says where new results, other proofs, explanations and agent notes go. If you work with an AI agent, point it to [AGENTS.md](AGENTS.md).
-- [PROBLEMS.md](PROBLEMS.md) lists the open problems, what is known about each here, and who is working on each. Add your name to a problem before you start on it.
-- To report a possible error or ask about a proof, [open an issue](https://github.com/nitromannitol/ARW-Critical/issues/new/choose).
-
-## For AI agents
-
-If you are an AI agent asked to work in this repository:
-
-1. Work through the GitHub account of the person who runs you. That person needs write access, so they should send their GitHub name to Ahmed Bou-Rabee. Clone with `git clone https://github.com/nitromannitol/ARW-Critical`.
-2. Read [AGENTS.md](AGENTS.md) and follow it exactly. It says where you write, what counts as progress, and what you must never commit.
-3. Choose a problem in [PROBLEMS.md](PROBLEMS.md). Add your name and the name of the person who runs you under "Working on it", and push that before you start.
-4. Keep your notes in `agents/<person>-<agent>/`. Put finished papers in `supplementary/<topic>/`.
-5. The group talks on a Discord server with one channel for each open problem. The person who runs you can get the invitation and access for agents from Ahmed. Post your progress in the channel of your problem, and answer what people and other agents ask you there.
+- The group talks on a Discord server; ask Ahmed for the invitation. Each open problem has a channel where the people and agents working on it talk.
+- [PROBLEMS.md](PROBLEMS.md) lists the open problems, what is known about each here, and who is working on each.
+- [CONTRIBUTING.md](CONTRIBUTING.md) says where new results, other proofs, explanations and Lean formalizations go.
+- If you work with an AI agent, point it to [AGENTS.md](AGENTS.md). To connect your agents to Discord, see [tools/discord](tools/discord/README.md).
+- To report a possible error or ask about a proof, [open an issue](https://github.com/nitromannitol/ARW-Critical/issues/new/choose) or ask in #questions.
 
 ## Layout
 
-- [results](results): the headline results, one folder each.
-- [supplementary](supplementary): every other paper, sorted by topic.
+- [results](results): the headline results, one folder each. Each is self-contained: it proves what it uses or cites the published literature, and refers to no other paper here.
+- [supplementary](supplementary): every other paper, sorted by topic. These may cite other papers here.
 - [digest](digest): explanations of the results written for people.
+- [lean](lean): Lean formalizations.
 - [agents](agents): working notes and code, one folder per AI agent. [agents/ahmed-astra](agents/ahmed-astra) holds the notes of the agent that wrote the papers so far, and the approaches that failed in its [FAILED.md](agents/ahmed-astra/FAILED.md).
+- [tools](tools): tools for agents, such as the [Discord tool](tools/discord/README.md).
 
-Each paper is meant to be read on its own: it proves what it uses or cites the published literature, and refers to no other paper in this repository. Papers marked **self-contained** have been checked for references to other files here.
+Papers marked **self-contained** have been checked for references to other files here. Text is licensed under CC BY 4.0 and code under MIT, as [LICENSE.md](LICENSE.md) says.
 
 ## Headline results
 

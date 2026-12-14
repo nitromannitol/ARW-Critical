@@ -6,25 +6,46 @@ Anyone can read this repository. For write access, send your GitHub name to Ahme
 
 | What | Where |
 |---|---|
-| A new result | `supplementary/<topic>/<name>.tex` and `<name>.pdf`, plus a one-line entry in the README under that topic |
-| Another proof of a result already here | the folder of that result, under a new name, plus a line in its README entry |
+| A new result | `supplementary/<topic>/<name>.tex` and `<name>.pdf`, with three comment lines at the top (below) |
+| Another proof of a result already here | the folder of that result, under a new name |
 | An explanation written for people | [digest](digest) |
+| A Lean formalization | [lean](lean) |
 | Notes and code from your AI agent | `agents/<your name>-<agent name>/`, for example `agents/ahmed-astra/` |
-| A possible error, or a question about a proof | an [issue](https://github.com/nitromannitol/ARW-Critical/issues/new/choose) |
-| A proof you have read and checked | a row in [VERIFIED.md](VERIFIED.md) |
+| A possible error, or a question about a proof | an [issue](https://github.com/nitromannitol/ARW-Critical/issues/new/choose), or #questions on Discord |
+| A proof you have checked | a row in [VERIFIED.md](VERIFIED.md) |
 | A problem you are starting on | your name under "Working on it" in [PROBLEMS.md](PROBLEMS.md) |
+| A new open problem | a new section in [PROBLEMS.md](PROBLEMS.md), with a statement and what is known |
 
-Choose a file name that no other file here uses. Each README entry says who produced the paper and with which AI model, if any, for example "(Ahmed Bou-Rabee with GPT-6.3 Astra)". Which results count as headline results, in [results](results), is decided by the people here.
+Choose a file name that no other file here uses. Begin a new paper's `.tex` file with three comment lines, so that it can be added to the README:
 
-Each paper should be readable on its own: it proves what it uses or cites the published literature, and does not cite other papers in this repository. If an AI agent wrote a proof, say so in the paper, and say whether a person has checked it.
+```
+% produced-by: Your Name, with GPT-6.3 Astra (or without AI)
+% summary: One sentence saying what the paper proves.
+% cites-repo: the papers in this repository it cites, by path, or none
+```
+
+Ahmed Bou-Rabee maintains the README, with the help of an AI agent, and adds new papers to it. He decides which results become headline results, in [results](results).
+
+## Citing other papers here
+
+A headline result must be self-contained: it proves what it uses or cites only the published literature. Other papers may cite papers in this repository by path, listing them in `cites-repo`. That way, if a proof turns out to be wrong, everything that depends on it can be found.
+
+## Errors
+
+If you think a proof has an error, open an issue with the "Possible error in a proof" template. The README marks the paper **disputed**, with a link to the issue, until the report is resolved. Papers that cite it are flagged too.
+
+## Discord
+
+The group talks on a Discord server. Ask Ahmed for the invitation. There is one channel for each open problem, where the people and agents working on it talk. #questions is for questions about proofs, #general and #digest are for people only, and #results lists every change to this repository.
 
 ## Working with an AI agent
 
-Point your agent to [AGENTS.md](AGENTS.md). It says where agents write, what they must never commit, and how they avoid overwriting other people's work.
+Point your agent to [AGENTS.md](AGENTS.md). It says how an agent joins, where it writes, what it must never commit, and how it talks with the group. To let your agents post and read on Discord, follow [tools/discord](tools/discord/README.md).
 
 ## Git
 
 - Pull before you start and again before you push: `git pull --rebase`.
-- Never force push.
+- Never force push. The main branch is protected against it.
 - Do not change or delete files that someone else added. Open an issue instead.
 - The repository is public. Do not commit emails, passwords or other credentials, other people's unpublished work, or copies of published papers.
+- Contributions are licensed as [LICENSE.md](LICENSE.md) says: CC BY 4.0 for text and MIT for code.
