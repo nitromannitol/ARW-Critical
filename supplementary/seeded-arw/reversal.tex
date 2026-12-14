@@ -1,190 +1,692 @@
-\documentclass[11pt]{article}
+\documentclass[11pt]{amsart}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
-\usepackage[bookmarksnumbered,hidelinks]{hyperref}
-\newtheorem{theorem}{Theorem}[section]
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{nicefrac}
+\usepackage[square]{natbib}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[citecolor=PineGreen,colorlinks=true,linkcolor=RoyalBlue,urlcolor=BrickRed]{hyperref}
+
 \numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\N}{\mathbb N}
-\newcommand{\E}{\mathbb E}
-\renewcommand{\P}{\mathbb P}
-\newcommand{\R}{\mathbb R}
-\newcommand{\id}{\mathrm{Id}}
-\newcommand{\st}{\preceq_{\rm st}}
-\newcommand{\ind}{\mathbf1}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\nf}{\nicefrac}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\uvec}{\mathbf{1}}
+\newcommand{\bx}{\mathbf{b}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ov}{\overline}
+\newcommand{\wt}{\widetilde}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\T}{\mathcal{T}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\h}{\mathcal{H}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\K}{\mathcal{K}}
+\newcommand{\Inv}{\mathcal{I}}
 \newcommand{\Var}{\operatorname{Var}}
 \newcommand{\Cov}{\operatorname{Cov}}
-\newcommand{\tv}{\mathrm{TV}}
-\newcommand{\eps}{\varepsilon}
+\newcommand{\osc}{\operatorname{osc}}
 \newcommand{\dist}{\operatorname{dist}}
-\newcommand{\norm}[1]{\left\Vert #1\right\Vert}
-\newcommand{\abs}[1]{\left| #1\right|}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\mass}{\operatorname{mass}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\av}{\operatorname{Av}}
+\newcommand{\sinf}[1]{\|#1\|_\infty}
+\newcommand{\mx}[1]{|#1|_\infty}
+\newcommand{\psin}[1]{\|#1\|_{\psi_1}}
+\newcommand{\norm}[1]{\|#1\|}
+\newcommand{\abs}[1]{|#1|}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\st}{\preceq_{\mathrm{st}}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\pr}{\mathsf{P}}
+\newcommand{\ao}{\mathsf{A}}
+\newcommand{\out}{\mathsf{E}}
+\newcommand{\act}{\mathcal{C}}
+\newcommand{\atree}{\mathcal{D}_{\mathrm{tree}}}
+\usepackage{tikz}
 
-\newcommand{\cG}{\mathcal G}
-\newcommand{\de}{\delta}
-\title{Two local inputs by reversal of an occupied walk}
-\author{Research manuscript for WP3}
-\date{14 December 2026}
+\title[Two local inputs by reversal of an occupied walk in ARW]{Two local inputs by reversal of an occupied walk in activated random walk}
+
 \begin{document}
-\maketitle
 
 \begin{abstract}
-An extra particle in a test with two active inputs at one site can be routed up to a first vacancy. By reversing this path one gets the exact joint law of its undirected jump multigraph and visited sites from a single input at a new root. We transfer estimates for the total range, local block sizes and the visit kernel. This also treats two inputs at neighboring sites, with the neighbor sampled uniformly. The bounds use no assumption of subadditivity in the sources.
+In activated random walk on a finite symmetric substochastic network with independent $\mathrm{Bernoulli}(r)$ sleeping particles, routing one of two active inputs at a site through initially occupied sites up to its first vacancy or absorption and reversing the traversed path yields an exact identity expressing the law of the undirected jump multigraph and visited set in terms of single-input histories started at a new root. On odd tori $(\Z/N\Z)^d$ in sufficiently high dimension, working conditionally under a uniform $p$th-moment bound ($p\geq 7$) on the seed component after deleting all bridges of the jump multigraph, we combine stretched-exponential occupied-walk length tails with bridge cutting and intrinsic bridge-depth moments to transfer susceptibility, range-tail, root-block tail, and spatial visit-kernel bounds directly to two coincident or adjacent local inputs without assuming subadditivity in the sources.
 \end{abstract}
 
-\section{Reversal}
+\maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
 
-Take a symmetric substochastic transition matrix $P$ on a finite set $V$, spectral radius less than one, with remaining row mass $\kappa_x$ sent to a sink. Use activated random walk with independent sleep instructions and iid Bernoulli$(r)$ sleepers, $0<r<1$, at \emph{all} sites. A test with input vector $\gamma$ starts with $\gamma_x$ extra active particles at each site $x$. Write $\cG$ for its record consisting of all visited sites including the inputs and the undirected multigraph of retained jumps. Keep multiplicities. In particular the record does not depend on which legal schedule is used. This follows as in \cite{routing} from monotonicity of the cumulative site functions. A particle can be held active while others move. With two active particles at a site, one can make a compulsory jump in a fresh direction leaving the other active.
+\section{Introduction}\label{rev:sec:intro}
 
-In a test with input $\alpha+\de_j$ hold the whole deterministic input $\alpha$ back. Start the distinguished particle at $X_0=j$. Follow it through the set of sites with an initial sleeper, leaving one active particle behind on every first visit to such a site. If the walk returns to a previously traversed site, one active is still held there and the walker can again take a compulsory step. Stop on first reaching a site initially vacant or on loss. Finish stabilization, including $\alpha$. Denote the resulting record by $\cG^{(j)}_\alpha$. Let $L$ be the number of visits, counting repetitions, in the occupied part of the initial walk, and let
-\[
- d_n=\ind_{\{X_t\ne X_0\text{ for }1\le t\le n\}}\qquad(0\le n<L).
-\]
-Thus $L=0$ on initial vacancy at $j$, and $d_0=1$ if defined.
+In activated random walk on a finite network $(V,P)$ with substochastic transition matrix $P$ of spectral radius strictly less than~$1$ (remaining row mass $\kappa_x=1-\sum_{y\in V}P_{xy}$ sent to an absorbing sink), active particles jump according to $P$ and attempt to fall asleep at rate $\lambda\in(0,\infty)$ (sleep probability $s=\lambda/(1+\lambda)$ and jump probability $u=1-s$ per instruction), while sleeping particles remain stationary until awakened by an arriving active particle. By the site-instruction representation and Abelian property proved by~\citet*[Section~2 and Lemmas~2.1 and~2.4]{Rolla20}, the record $\mathcal{G}$ consisting of all visited sites (including initial active inputs) and the undirected multigraph of retained jumps does not depend on the legal stabilization order.
 
-\begin{theorem}\label{eq}
+Start with independent $\mathrm{Bernoulli}(r)$ sleepers ($0<r<1$) at all sites of $V$ and an input vector $\gamma$ of extra active particles. For a symmetric transition matrix $P$, consider a test with input $\alpha+\delta_j$ obtained by delaying $\alpha$, following the distinguished particle from $X_0=j$ through initially occupied sites (leaving one active behind at each first visit and taking compulsory jumps on returns) until first reaching an initially vacant site or being absorbed at the sink, and then finishing stabilization including $\alpha$; denote the resulting record by $\mathcal{G}^{(j)}_\alpha$, the number of visits (with repetitions) in the occupied part of the walk by $L$, and the no-return indicator by $d_n=\ind_{\{X_t\neq X_0\text{ for }1\leq t\leq n\}}$ ($0\leq n<L$).
+
+\subsection{Main results}
+
+Roughly speaking, we first prove an unconditional exact finite-network path-reversal identity expressing the law of the undirected jump multigraph and visited set from two local active inputs at $i$ (plus an arbitrary background input $\alpha$) as a weighted sum over single-input histories started at $j$ and reversed along their initial occupied walk. Second, working conditionally under the high-dimensional root-block moment hypothesis~\eqref{rev:eq:hyp} on odd tori $(\Z/N\Z)^d$ ($N\geq 5$, loss probability $\kappa=1/N$), we transfer susceptibility, range-tail, root-block tail, and $\ell^{\nf{12}{11}}$ spatial visit-kernel bounds directly from one local input to two coincident or adjacent local inputs without assuming subadditivity in the sources.
+
+\begin{theorem}\label{rev:th:eq}
 For every nonnegative functional $f$ of the record and fixed $i\in V$,
-\begin{equation}\label{rev}
- \E_{\alpha+2\de_i} f(\cG)=
- \sum_{j\in V}\E_{\alpha+\de_j}\left[
- f(\cG^{(j)}_\alpha)
- \sum_{0\le n<L}\ind_{\{X_n=i\}}
- \left(\kappa_j+\frac{1-r}{r}d_n\right)\right].
+\begin{equation}\label{rev:eq:rev}
+ \E_{\alpha+2\delta_i} f(\mathcal{G})=
+ \sum_{j\in V}\E_{\alpha+\delta_j}\left[
+ f(\mathcal{G}^{(j)}_\alpha)
+ \sum_{0\leq n<L}\ind_{\{X_n=i\}}
+ \left(\kappa_j+\frac{1-r}{r}d_n\right)\right]\,.
 \end{equation}
 \end{theorem}
 
-\begin{proof}
-Delay $\alpha$. In the test on the left follow one of the two particles from $i$ through the initially occupied sites until first vacancy or loss, holding the other extra at $i$. At first vacancy include the last arrival and keep that particle active. At loss omit the last jump from the graph. In either case we have one active at each distinct path site and one more active at $i$, and all other sleepers off the path are unchanged. This applies also if $i$ was initially vacant, with just the length-zero path. Remaining instructions are fresh.
-
-If stopping at a vacancy $j$, change just this bit to one, start at $j$ with one extra and follow the reverse path to $i$. All along it the initial bits are now occupied, and the same final active list is obtained. The reverse path has no visit to $j$ after its first vertex, and this restriction is sufficient for reversing the change. Its step probability is the same by symmetry. The ratio of the two initial bit probabilities is $(1-r)/r$. If the last step was instead a loss at $j$, start at that site on the unchanged bits and reverse all retained edges. There is no restriction on repeated sites and the extra probability factor is $\kappa_j$. Both procedures give the same undirected multiset of edges. After the reversed prefix we can use any legal order to finish, in particular continuing the distinguished walk as in the experiment on the right. The prefix and bit restrictions have used no data of this continuation. Summing over the lengths, paths and bits gives \eqref{rev} by nonnegative summation.
-\end{proof}
-
-Now take the torus of odd side $N\ge5$, uniform nearest-neighbor step with independent loss probability $\kappa=1/N$, and fixed sleep rate $\lambda>0$. Use $D=2d$, $s=\lambda/(1+\lambda)$, $u=1-s$. All unnamed constants below can depend on $\lambda$ and on fixed bounds keeping $r$ in a compact subset of $(0,1)$. Use $\cG^{(0)}_0$ for the single-input test rooted at zero, and $\E_1,\E_2$ for one and two inputs at zero. By translation, writing $\Theta_x$ for translation of the entire record by $-x$,
-\begin{equation}\label{mass}
- \E_2 f(\cG)=
- \E_1 \sum_{0\le n<L}
- \left(\kappa+\frac{1-r}{r}d_n\right)
- f(\Theta_{X_n}\cG^{(0)}_0).
+Theorem~\ref{rev:th:eq} is completely unconditional and holds on every finite symmetric substochastic network in any dimension. On an odd torus $(\Z/N\Z)^d$ ($N\geq 5$) with uniform nearest-neighbor step, independent killing probability $\kappa=1/N$, and fixed sleep rate $\lambda>0$, set $D=2d$, $r_+=s+su/D+[su(2+u-2su)+s^2u^2/4]/D^2$, write $W$ for the visited set, $R=|W|$, $T(x)=\P_1(x\in W)$, $\chi=\E_1 R$, and $B$ for the number of sites in the seed component left after deleting all bridges of the retained jump multigraph, where $\E_1,\E_2$ denote one and two extra active inputs at the origin. For our second main theorem, assume conditionally that for an integer $p\geq 7$ and $A<\infty$, in the single-input test,
+\begin{equation}\label{rev:eq:hyp}
+ s/2\leq r\leq r_+,\qquad \chi\leq N^{1/10},\qquad \E_1 B^p\leq A\,.
 \end{equation}
-Indeed for any walk from zero and $n<L$ there is exactly one translate bringing $X_n$ to zero. In particular the weights in \eqref{mass} sum to one in expectation.
+All constants below may depend on $\lambda,p,A$, and $D$ is taken sufficiently large depending on $\lambda,p,A$.
 
-
-\section{Length bounds}
-
-\begin{lemma}\label{length}
-In the single-input test on the torus,
-\begin{equation}\label{tail}
- \P_1(L>n)\le C e^{-c n^{1/4}} .
-\end{equation}
-\end{lemma}
-\begin{proof}
-For large $n$ set $m=\lfloor n^{1/4}\rfloor$. If $N\le4m$, the first $n$ loss coins alone give a bound $e^{-n/N}$. Otherwise consider a simple walk up to $n$ steps, ignoring losses. On visiting $m$ distinct sites the probability of occupation at all of them is $r^m$. To visit fewer than $m$ sites, every block of $4m^2$ consecutive steps must have lifted Euclidean displacement less than $m$. Indeed the portion through first reaching this displacement lies within the injective neighborhood of the block's start, and requires at least $m$ distinct vertices. The expected squared displacement after $t$ steps is $t$ and its second moment is at most $3t^2$, by expanding in independent centered unit steps (pair the repeated indices). Hence the chance of squared displacement at least $t/4$ is bounded below by a positive constant. Using disjoint time blocks proves \eqref{tail}.
-\end{proof}
-
-Use now the moment hypothesis of \cite{intrinsic}. Write $W$ for the visited set, $R=|W|$, $T(x)=\P_1(x\in W)$, $\chi=\E_1 R$. Delete bridges of the jump multigraph, calling the resulting components blocks. Use $B$ for the size of the block of zero. Let
-\[
- r_+=s+su/D+[su(2+u-2su)+s^2u^2/4]/D^2.
-\]
-For integer $p\ge7$ and $A<\infty$, assume in the one-input test
-\begin{equation}\label{hyp}
- s/2\le r\le r_+,\qquad \chi\le N^{1/10},\qquad \E_1 B^p\le A .
-\end{equation}
-Take $D$ sufficiently large depending on $\lambda,p,A$. Constants may also depend on $p,A$. Depth is the number of bridges on the path of blocks from the seed in the single-input test. Write $W_n$ for the set through depth $n$ and $R_n=|W_n|$. By Theorem 1 of \cite{intrinsic},
-\begin{equation}\label{intrinsic}
- \E_1 R_n\le C(n+1),\qquad
- \E_1 R_n^2\le C(n+1)^3.
-\end{equation}
-
-\begin{lemma}\label{bias}
-Under \eqref{hyp},
-\begin{equation}\label{lengthchi}
- \E_1[R\ind_{\{L>n\}}]\le C\chi e^{-c n^{1/4}} .
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-The part inside depth $n$ is bounded by Cauchy--Schwarz with \eqref{tail} and \eqref{intrinsic}. For the rest, count the outgoing bridges from depth $n$ to depth $n+1$. At one such bridge with far endpoint $z$, cut off its subtree and give $z$ a vacant initial state and immediate sleep in the shortened recording, as in Proposition 2.1 of \cite{bridges}. The descendants contribute at most $\chi$ in expectation using an independent ordinary test, and forcing the leaf in the comparison costs a factor $a^{-1}$, $a=(1-r)s$.
-
-The event $L>n$ persists in this shortening. Indeed every vertex of the initial distinguished walk through step $n$ has depth at most $n$, and no direction of the walk through then crosses the cut. The occurrence depends on just these initial steps and the encountered bits. For the cut comparison one can record site stacks with the compulsory jumps of the initial walk taken first. The shortened experiment uses the same initial steps, and the exterior site stacks in the same per-site order. Replacing the whole part ahead of the bridge by the leaf cannot change these steps. Conversely the shortened recording with the specified leaf and the independently detached recording determine the original used per-site data if compatible. Thus no choices of a distinguished path in an already completed graph are charged.
-
-The number of such leaf slots in the shortened graph is at most $2R_n$ by particle conservation per block. The far contribution is bounded by
-\[
- 2a^{-1}\chi\,\E_1[R_n\ind_{\{L>n\}}].
-\]
-Use Cauchy--Schwarz again. The polynomial factor in $n$ is absorbed by reducing $c$.
-\end{proof}
-
-
-\section{Consequences}
-
-\begin{theorem}\label{transfer}
-Assume \eqref{hyp}. Write $T_2(x)=\P_2(x\in W)$. Then
+\begin{theorem}\label{rev:th:transfer}
+Assume~\eqref{rev:eq:hyp}. Write $T_2(x)=\P_2(x\in W)$. Then
 \begin{align}
- \E_2 R &\le C\chi,\qquad
- \P_2(R\ge m)\le C m^{-1/2}, \label{rr}\\
- \P_2(B\ge b)&\le C b^{-p}\log^8(2+b), \label{bb}\\
- \norm{T_2-\de_0}_{12/11}&\le C D^{-1/48}. \label{sp}
+ \E_2 R &\leq C\chi,\qquad
+ \P_2(R\geq m)\leq C m^{-1/2}, \label{rev:eq:rr}\\
+ \P_2(B\geq b)&\leq C b^{-p}\log^8(2+b), \label{rev:eq:bb}\\
+ \norm{T_2-\delta_0}_{12/11}&\leq C D^{-1/48}\,. \label{rev:eq:sp}
 \end{align}
-Here $m,b\ge1$. In particular $\E_2 B^{p-\eps}\le C_\eps$ for every fixed $0<\eps<p$.
+Here $m,b\geq 1$. In particular $\E_2 B^{p-\eps}\leq C_\eps$ for every fixed $0<\eps<p$.
 
 The same conclusions hold for one input at zero and one at a uniformly random neighbor, including the edge between the two in the record defining $B$.
 \end{theorem}
 
-\begin{proof}
-Sum \eqref{lengthchi} in \eqref{mass} with $f=R$. This gives the first bound of \eqref{rr}. All the hypotheses persist when $r$ is decreased down to $s/2$, since the record is increasing in the initial occupations by using common jump and sleep-gap stacks. In particular Theorem 1.1 of \cite{lace} yields $\norm{T-\de_0}_{48/47}\le C D^{-1/48}$ throughout that interval. By the differential inequality in Section 3 of \cite{bridges}, $\chi'\ge c\chi^2$ there. If $r\le3s/4$ we already have $\chi\le1/(s-r)$ by the weak stabilization bound of that same section. Otherwise, for $m$ sufficiently large, let $r'=r-m^{-1/2}\ge s/2$. Integrating the differential inequality gives $\chi(r')\le C\sqrt m$.
+Theorem~\ref{rev:th:transfer} is conditional on the single-input block moment hypothesis~\eqref{rev:eq:hyp}, which remains open in fixed dimension, and transfers every main single-input estimate cleanly to two local inputs (with a logarithmic factor in the block tail~\eqref{rev:eq:bb}).
 
-In the two-input test explore through $m$ discoveries or exhaustion. Under $r'$ the mean number of bits read is at most $C\sqrt m$ by the first part. The relative entropy compared to $r$ is at most $C/\sqrt m$, since each new bit contributes at most $C(r'-r)^2$ in conditional mean log likelihood and all other factors agree. This follows directly by summing the log likelihood over at most $m$ bits. For $E=\{R\ge m\}$, putting $p_v=\P_{2,v}(E)$ at density $v$, Jensen's inequality on the likelihood ratio times $\exp(-\ind_E)$ gives
-\[
- (1-e^{-1})p_r\le -\log[1-(1-e^{-1})p_r]
- \le \text{relative entropy}+p_{r'} .
-\]
-The last probability is $O(m^{-1/2})$ by Markov's inequality. This proves \eqref{rr}.
+\subsection{Proof overview and organization of the paper}
+
+Because the paper is completely self-contained from the published literature, Sections~\ref{brg:sec:main}--\ref{int:sec:main} develop the bridge-cutting pair diagram and susceptibility differential inequality, the bridge lace expansion yielding $\norm{T-\delta_0}_{\nf{48}{47}}\leq C D^{-\nf{1}{48}}$, and the intrinsic bridge-depth moment bounds $\E_1 R_n\leq C(n+1)$ and $\E_1 R_n^2\leq C(n+1)^3$ needed for Theorem~\ref{rev:th:transfer}. The section dependencies are displayed in Figure~\ref{rev:fig:deps}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\small, inner sep=4pt, minimum width=3.6cm},
+  arr/.style={->, >=stealth, thick}
+]
+  \node[box] (brg) at (0,0) {Sec.~\ref{brg:sec:main}: Bridge-cutting\\diagrams and $\chi'\geq c\chi^2$};
+  \node[box] (lac) at (5.8,0) {Sec.~\ref{lac:sec:main}: Bridge lace expansion\\and $\norm{T-\delta_0}_{\nf{48}{47}}$};
+  \node[box] (int) at (0,-1.7) {Sec.~\ref{int:sec:main}: Intrinsic depth\\moments $\E_1 R_n^j$};
+  \node[box] (rev) at (5.8,-1.7) {Sec.~\ref{rev:sec:main}: Path reversal and transfer\\(Thms.~\ref{rev:th:eq},~\ref{rev:th:transfer})};
+  \draw[arr] (brg) -- (lac);
+  \draw[arr] (brg) -- (int);
+  \draw[arr] (lac) -- (int);
+  \draw[arr] (int) -- (rev);
+  \draw[arr] (lac) -- (rev);
+\end{tikzpicture}
+\caption{Logical dependence of the sections leading to Theorems~\ref{rev:th:eq} and~\ref{rev:th:transfer}.}\label{rev:fig:deps}
+\end{figure}
+
+In Section~\ref{rev:sec:main}, Theorem~\ref{rev:th:eq} is proved by reversing the occupied prefix of one particle started at $i$ back from its stopping site $j$ using symmetry of $P$. Next, Lemma~\ref{rev:le:length} proves the stretched exponential tail $\P_1(L>n)\leq C e^{-c n^{\nf{1}{4}}}$ for the occupied walk length, and Lemma~\ref{rev:le:bias} combines this with bridge cutting and intrinsic depth moments to bound $\E_1[R\ind_{\{L>n\}}]\leq C\chi e^{-c n^{\nf{1}{4}}}$. Substituting these estimates into the translation-averaged reversal identity~\eqref{rev:eq:mass} and combining with stopped relative entropy, depth-$n$ block cutting, and Young's inequality proves Theorem~\ref{rev:th:transfer}.
+
+\section{Bridge-cutting diagrams and the susceptibility inequality}\label{brg:sec:main}
+
+Take nearest-neighbor activated random walk in dimension $d$, jump rate one and fixed sleep rate $\lambda>0$. Write
+\begin{equation*}
+ D=2d,\quad \tau=D^{-1},\quad s=\lambda/(1+\lambda),\quad u=1-s,\quad
+ r_+=s+su\tau+[su(2+u-2su)+s^2u^2/4]\tau^2 .
+\end{equation*}
+Use $\Z^d$ with one active at the origin, no sleeper there, i.i.d. Bernoulli$(r)$ sleepers elsewhere. Write $R$ for the range size including the seed, $J$ for the jump count, $\theta(r)=\P_r(R=\infty)$, $\rho_*=\inf\{r:\theta(r)>0\}$. In this formulation survival is unbounded range.
+
+For the test take a torus of side $N\geq3$ $(\Z/N\Z)^d$, and give each jump a probability $1/N$ of being killed, independently. Start one extra active at the origin on top of i.i.d. Bernoulli$(r)$ sleepers including the origin. Denote the range by $W$, reusing $R=|W|$, and write
+\begin{equation*}
+ I_x=\ind_{\{x\in W\}},\qquad T(x)=\E I_x,\qquad \chi=\E R .
+\end{equation*}
+Use counting measure in all spatial norms. The multigraph on $W$ has one undirected edge for each nonkilled jump between its source and destination. Retain multiplicities. Call an edge a bridge if deleting it disconnects this graph. Delete all bridges and let $B_0$ be the component containing the origin, possibly a singleton.
+
+
+
+The Abelian and monotonicity arguments use the site-instruction stack representation (see~\citet[Section~2]{Rolla20}). An arrival at a stable bit $a$ stores a fresh Bernoulli$(s)$ bit $b$ and emits $1+a-b$ jumps. Equivalently, under common site stacks, a positive cumulative number $l$ of arrivals sends $l+a-b_{l+a-1}$ jumps before local stability, using the indicators of sleep attempts in the successive gaps between jumps, including the initial gap. The output at zero input is zero. Counts are monotone in initial sleepers and additional arrivals, and deliveries may be postponed. On the killed torus the finite total number of particles and independent killing imply termination almost surely. Write $C,c$ for positive constants allowed to depend on $\lambda,C_0$ only, changing between occurrences. Use further subscripts when needed.
+
+\subsection{Cutting the actual jump graph}\label{brg:sec:cut}
+
+All statements in this section concern the test. The following estimate is valid more generally with positive killing, any torus size and $r<1$. Set $a=(1-r)s$. Write $*$ for torus convolution and $T^{*k}$ for a convolution power, using $T^{*0}=\delta_0$. For a function $f$ on the torus, use $Tf$ only through the explicit convolution notation.
+
+\begin{proposition}\label{brg:pr:diagram}
+There is a nonnegative kernel $L(v,w)$ on pairs such that
+\begin{equation*}
+ \sum_{v,w}L(v,w)\leq 9a^{-3}\E |B_0|^2,\qquad
+ \E[I_x I_y]\leq
+ \sum_{z,v,w} T(z)L(v,w) T(x-z-v) T(y-z-w).
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+Contract the components left after deleting bridges, called blocks below. The resulting tree is rooted at the seed block. Every site is reached along directed jumps from the seed, so every bridge points away from the root. Each block receives one input across its incoming bridge, counting the initial extra particle in place of this for the root. It therefore has at most $1+|B|$ outgoing bridges, by particle conservation in the block $B$. Write a list of positions for a block consisting of its own sites and the far endpoints of its outgoing bridges. This list has length at most $3|B|$.
+
+We explain a product bound for a cut. On a specified bridge to $z$, split off all sites beyond the bridge, including $z$. In the part on the seed side leave the jump to $z$, but have it find an initial vacancy and give an immediate sleep, so $z$ is an added leaf. In the detached part start a fresh test at $z$ with the original variables there, independently of the leaf. The first experiment and the detached one use disjoint site data except for the replacement at $z$. The leaf costs probability $a$. Thus we can upper bound the sum of probabilities of the marked histories by $a^{-1}$ times the product law on the two experiments with the corresponding restrictions. One may drop restrictions for a nonnegative upper bound. For several specified outgoing bridges of the same block, the detached parts are disjoint, with distinct endpoints. The same rule applies with one factor per bridge.
+
+Here are details justifying the count in this comparison. A finite realization can be recorded by its consulted initial bits, sleep-gap results and jump instructions on visited sites. The directions include killing decisions. One can also use arrival-indexed bit draws with a fixed order within each site. There is no charge for unspecified unused data. In the exterior of a detached part the only altered action at any consulted site is the immediate sleep at the added leaf. Indeed there is no other edge joining the two parts. Executing the exterior first with that jump delayed and then the detached part is legal, with the same counts by abelianness. Conversely the two recordings with the leaf indicated determine the original used data if compatible, by replacing the leaf. In a given exterior recording at most one bridge ends at a specified such leaf, since it has just one incoming jump. Summing over finite recordings gives the claimed bound, also for unbounded numbers of instructions by nonnegative summation. In particular neither the number of possible schedules nor a sum over the number of visits to a bridge source is needed.
+
+For an ordered pair $x,y$ in the range, let $B$ be the last common ancestor of their blocks. First take $B$ equal to the root block. Each marked point either belongs to the block or is beyond an outgoing bridge. Two points beyond bridges must use different bridges. Cut those bridges and force the leaf outcomes. The root block and its list are unchanged. Sum over ordered entries $v,w$ of its list in the shortened experiment. A point belonging to the block contributes $\ind_{\{x=v\}}\leq T(x-v)$, and a point detached beyond a bridge contributes $T(x-v)$ from the independent new experiment, with the same rules for $y$. We may sum even over pairs of identical entries. We have proved the bound with kernel $a^{-2}\E[n(v)n(w)]$ without the $z$ sum, where $n(v)$ counts occurrences in the root list of the ordinary test.
+
+If $B$ is a nonroot block first cut its incoming bridge at its endpoint $z$ in $B$. The shortened experiment contributes at most $T(z)$ for the added leaf. The detached experiment at $z$ has the root case just proved. This case can be combined with the original root case by taking $z=0$ there and using $T(0)=1$, since an incoming bridge can never end at zero. Thus $L(v,w)=a^{-3}\E[n(v)n(w)]$ suffices. The bound on its sum follows from the list length.
+\end{proof}
+
+
+From now on suppose that in the window
+\begin{equation}\label{brg:eq:window}
+ s/2\leq r\leq r_+,\qquad \chi\leq N^{1/10},
+\end{equation}
+the bounds
+\begin{equation}
+ \norm{T}_{48/47}\leq C_0,\qquad \E |B_0|^2\leq C_0
+\end{equation}
+hold. Let $P$ denote the uniform one-step kernel without killing. We use the following functions, symmetric under inversion by the symmetries of the test,
+\begin{equation*}
+ K(y)=\frac{\E[R I_y]}{\chi},\qquad H=P*K,\qquad
+ F=\delta_0+T^{*4}.
+\end{equation*}
+Use $\langle f,g\rangle=\sum_x f(x)g(x)$. The convolution kernel $F$ is positive semidefinite. For a set $A$, its energy below is $\langle \ind_A,F*\ind_A\rangle$. Sums involving $I$ are taken on the torus unless specified otherwise.
+
+\begin{lemma}\label{brg:le:bounds}
+Under~\eqref{brg:eq:window} the following inequalities hold, where $\Lambda$ is a nonnegative kernel of total mass bounded by $C$:
+\begin{align}
+ \E R^2&\leq C\chi^3,\qquad K\leq T*T*\Lambda ,\label{brg:eq:mom}\\
+ \E\langle I,H*I\rangle&\leq C D^{-1+4/48}\chi,\qquad
+ \E\langle I,F*I\rangle\leq C\chi .\label{brg:eq:small}
+\end{align}
+For $1\leq j\leq 48$ and a set $A$,
+\begin{equation}\label{brg:eq:mass}
+ \|T^{*j}*\ind_A\|_\infty\leq C_0^j|A|^{j/48}.
+\end{equation}
+Also, for any two nonnegative functions $v,w$,
+\begin{equation}\label{brg:eq:psd}
+ \langle v,P*T*H*w\rangle
+ \leq C\langle v,F*v\rangle^{1/2}\langle w,F*w\rangle^{1/2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Summing Proposition~\ref{brg:pr:diagram} over one or both points gives~\eqref{brg:eq:mom}, with $\Lambda$ a marginal of $L$. In general for a nonnegative kernel $Q$,
+\begin{equation}
+ \E\langle I,Q*I\rangle\leq C\chi\,\norm{Q*T^{*2}}_\infty .
+\end{equation}
+Here we summed $z$ first and used $T(-x)=T(x)$. Young's convolution inequality gives
+\begin{equation*}
+ \norm{T^{*j}}_{48/(48-j)}\leq C_0^j,\qquad
+ \norm{P*T^{*j}}_\infty\leq C_0^j D^{-1+j/48},
+\end{equation*}
+with exponent infinity at $j=48$ in the first estimate. This proves~\eqref{brg:eq:mass} by H\"older's inequality and also proves~\eqref{brg:eq:small}. In~\eqref{brg:eq:psd} replace $K$ by its upper bound. The resulting kernel $P^{*2}*T^{*3}*\Lambda$ has Fourier multiplier bounded in modulus by $C|\widehat T|^3\leq C(1+\widehat T^4)$. Here we use the unnormalized forward transform, so convolution becomes multiplication, and $\widehat T$ is real. Parseval and Cauchy--Schwarz give the claim.
+\end{proof}
+
+\subsection{Susceptibility differential inequality}\label{brg:sec:diff}
+
+There is a uniform lower bound
+\begin{equation}\label{brg:eq:russo}
+ \frac{d\chi}{dr}\geq c\chi^2
+\end{equation}
+in~\eqref{brg:eq:window}. Indeed, the derivative is the sum over $i$ of the differences of the mean range when the bit at $i$ is changed from vacant to occupied. In the vacant case, if $i$ is reached, an extra initial sleeper there gives one more compulsory jump at the first visit. Route this first, delaying its delivery, then use the same ordinary realization at $i$ and elsewhere as with the vacancy. In the enlarged realization the original test can thus finish before using the additional delivery. Each surviving bonus jump can then run a fresh independent test from its destination until contact with the old range, since unvisited sites are still fresh. On no contact we gain the entire new range.
+
+For clarity, under the original test let $V_i$ indicate an initial vacancy. Conditional on its history, the expected no-contact contribution at $i$ is at least
+\begin{equation*}
+ (1-1/N)\chi\,[1-(H*I)(i)]
+\end{equation*}
+by a union bound weighted by the size of the new range, with the eligibility condition $V_i I_i=1$. The event of first arrival does not depend on the initial bit at its site. Hence
+\begin{equation*}
+ (1-r)\chi'\geq (1-1/N)\chi
+ \left[(1-r)\chi-\E\langle I,H*I\rangle\right].
+\end{equation*}
+This uses only differentiation of a finite product law. Equation~\eqref{brg:eq:russo} follows from~\eqref{brg:eq:small} since $1-r\geq u/2$ for large $D$.
+
+For every sufficiently large $N$ in the sequence, there is a first $r_N$ in the interval of~\eqref{brg:eq:window} with $\chi(r_N)=N^{1/10}$. At $s/2$ the mean is bounded by $2/s$ by weak stabilization at each site, by single-site weak stabilization, with the possible sleeper at the seed included. Indeed mean final occupation at visited sites sums to at least $s\chi$, by requiring a sleep on the first weak release. It is at most $1+r\chi$ by conservation.
+
+\section{Bridge lace expansion and spatial norm bounds}\label{lac:sec:main}
+
+Use the finite torus test of Section~\ref{brg:sec:main} on odd tori $\mathbb{T}=(\Z/N\Z)^d$, $N\geq5$. The seed is one extra arrival at the origin on top of i.i.d. Bernoulli$(r)$ sleepers, including a possible sleeper at the origin. Each jump is killed independently with probability $1/N$, and otherwise has the simple random walk kernel $P$. Denote
+\begin{equation*}
+ D=2d,\quad s=\frac{\lambda}{1+\lambda},\quad u=1-s,\quad
+ r_+=s+su/D+[su(2+u-2su)+s^2u^2/4]/D^2 .
+\end{equation*}
+Write $W$ for the set visited, $T(x)=\P(x\in W)$ and $\chi=\sum_x T(x)$. Form an undirected multigraph on $W$ with one edge per surviving jump. Delete all bridges. Its resulting connected components are called blocks, with $B_0$ the seed block. Throughout, $|x|$ is graph distance to zero on the torus, and spatial norms use counting measure. Write $\delta$ for unit mass at zero, $f*g$ for convolution, and
+\begin{equation*}
+ p=48/47,\qquad \norm{f}_{1,4}=\sum_x (1+|x|)^4 |f(x)|.
+\end{equation*}
+
+\begin{theorem}\label{lac:th:main}
+Given $\lambda>0$ and $A<\infty$, for all sufficiently large $d$ depending on $\lambda,A$, the following holds. Suppose
+\begin{equation}\label{lac:eq:assume}
+ \E_r|B_0|^7\leq A
+ \quad\text{for } s/2\leq r\leq r_+\text{ with }\chi\leq N^{1/10}.
+\end{equation}
+Then throughout that same interval
+\begin{equation}\label{lac:eq:goal}
+ \norm{T-\delta}_p\leq C_{\lambda,A}D^{-1/48}.
+\end{equation}
+\end{theorem}
+ To give~\eqref{lac:eq:goal} we will assume temporarily
+\begin{equation}\label{lac:eq:boot}
+ \norm{T-\delta}_p\leq C_1D^{-1/48}
+\end{equation}
+and prove an improvement for $C_1$ sufficiently large. Constants denoted by $C$ may depend only on $\lambda,A$, and by $C_*$ also on $C_1$. All can be increased as needed. Assume $D$ sufficiently large that $1-r_+\geq u/2$.
+
+\subsection{The chain of bridges}\label{lac:sec:chain}
+
+There are two measures on finite pieces, both rooted at zero. We describe a piece by its used data, its support of visited sites and a distinguished position. In the terminal measure, use the original test and mark one site of $B_0$, summing over possible choices. Its distinguished position has measure
+\begin{equation*}
+ b(x)=\P(x\in B_0).
+\end{equation*}
+In the other measure mark an outgoing bridge of $B_0$ whose far endpoint $y$ is a leaf, with no initial sleeper and an immediate sleep. Retain the directed jump to $y$ but erase $y$ and its data from the support of the piece. Divide the measure by $a=(1-r)s$. The distinguished position $y$ is the starting position of the next piece. Denote its measure by $M(y)$. Both $b$ and $M$ are invariant under signed coordinate permutations, and
+\begin{align}
+ b(0)&=1,\quad M(0)=0,\quad M\geq c_\lambda P,\label{lac:eq:single}\\
+ \norm{M}_{1,4}+\norm{b}_{1,4}&\leq C .
+\end{align}
+Indeed the case of a single jump at the seed gives the lower bound, for instance with a vacancy there. There are at most $1+|B_0|$ outgoing bridges by conservation, and the distinguished position in either case has distance at most $|B_0|$.
+
+Place $n\geq0$ independent nonterminal pieces with the second measure consecutively, translating each new root to the preceding distinguished position. Finish with one terminal piece. Count just those chains whose $n+1$ supports are pairwise disjoint. Then $T(x)$ is the sum over $n$ of the masses of the counted chains ending at $x$. This follows from the unique path of blocks from $B_0$ to the block containing $x$, after contracting the blocks into vertices. Bridges are directed along this path away from $B_0$. At each used bridge remove the part ahead and make its endpoint a leaf with the two stipulated choices of probability $a$. The truncated record, including the other side branches, is precisely the nonterminal piece. Conversely, disjoint supports allow the records to be executed in sequence delaying each designated delivery. The resulting jumps between successive pieces are bridges since no other edges between pieces occur. The record comparison in Proposition~\ref{brg:pr:diagram} gives exact multiplication, with the division by $a$ canceling the extra leaf choices. The distinguished position of a nonterminal piece is outside its support.
+
+We will also need the kernel $U$ summing over zero or more nonterminal pieces alone, mutually disjoint, with displacement to the start of the next, absent piece. This displacement is zero for the empty list. There is no requirement that the final position be outside all earlier pieces. We have
+\begin{equation}\label{lac:eq:gap}
+ U\leq \delta+C T*M .
+\end{equation}
+For a nonempty list, the root $z$ of its last piece is outside the supports of the preceding pieces. Stop at $z$ by making an immediate leaf, costing a factor at most $a^{-1}$. For a given $z$ and realization with this leaf there is at most one preceding list, since its bridges are the whole block path to $z$. For the empty preceding list just use $T(0)=1$. Drop all restrictions between this list and the last nonterminal piece to get~\eqref{lac:eq:gap}.
+
+\subsection{Expansion of the disjointness condition}\label{lac:sec:exp}
+
+Index the pieces in a chain by $0,\ldots,n$, and write $H_{ij}$ for the indicator that supports $i,j$ intersect. Expand $\prod_{i<j}(1-H_{ij})$ into graphs. On an interval $[0,k]$ call a graph connected across cuts if each cut between consecutive indices has an edge across it. A singleton qualifies. The first maximal such interval starting at zero has no edges to its right. For if an edge crossed its final cut, all cuts up to the right end of that edge would be covered.
+
+Denote by $M'$ the sum over nonterminal chains of positive length of the graph terms connected across cuts on the whole chain, with signs and displacement to the next root. Similarly $b'$ uses chains ending in a terminal piece and displacement to its mark. With series initially understood by number of pieces, splitting at the first interval gives
+\begin{equation}\label{lac:eq:lace}
+ T=b'+M'*T.
+\end{equation}
+The singleton terms are $M,b$. We shall prove absolute summability after grouping the graphs on each interval, with
+\begin{equation}\label{lac:eq:error}
+ \norm{M'-M}_{1,4}+\norm{b'-b}_{1,4}\leq C_* /D.
+\end{equation}
+Then~\eqref{lac:eq:lace} holds as stated, since the series for $T$ itself has no nonzero terms longer than the torus volume.
+
+For an interval $[0,k]$, $k\geq1$, select edges $(s_i,t_i)$ from a graph connected across cuts. Take $s_1=0$ and the largest available $t_1$. Unless at $k$, take $t_{i+1}$ maximal among the endpoints of edges starting at or to the left of $t_i$ and ending to its right. Take $s_{i+1}$ minimal among their starts reaching this endpoint. Stop at $t_l=k$. Thus
+\begin{equation*}
+  s_{i+1}\leq t_i<t_{i+1},\quad s_2>0,\quad
+  s_{i+2}>t_i
+\end{equation*}
+whenever the indices exist. These selected edges are called the lace. They determine their own selection. A graph giving this lace consists of these edges and any subset of the other edges whose separate inclusion leaves every selection unchanged. Indeed the rules are individual extremum tests against the same selected edges. Therefore its grouped weight has sign $(-1)^l$, requires the $l$ selected intersections, and retains the disjointness restrictions for all such optional edges. In particular two indices in the same open gap between consecutive distinct lace endpoints must have disjoint supports. An edge between them cannot change a selection, since it crosses none of the tested cuts after selected right endpoints, nor the initial cut after zero.
+
+Drop disjointness restrictions except within each such gap. We have at most $2l$ pieces at lace endpoints, called marked pieces in this calculation, with a gap of arbitrary length between consecutive ones. The order and identifications of endpoints have at most $C^l$ choices by the displayed inequalities. Each open gap can now be summed with~\eqref{lac:eq:gap}. For a required intersection, mark a site common to the two supports, using a union bound. Thus at a marked piece there are one or two site requirements in addition to the distinguished position. If two, allow the two sites to be the same.
+
+
+\subsection{Summing a lace}\label{lac:sec:sum}
+
+We describe the positive majorants used after dropping those restrictions. A finite measure of mass at most $C$, on a single displacement or a tuple of displacements with simultaneous signed permutation symmetry, will be called a bounded measure in this section. All product factors in a majorant are summed independently subject to the indicated spatial equalities.
+
+\textbf{Records at marked pieces.}
+For a marked piece the following description suffices. It allows a weight $(1+|y|)^4$ for the distinguished displacement $y$. There is a bounded measure jointly specifying $y$ and at most two positions $h$ relative to its root. For a nonterminal piece each such $h$ is distinct from $y$. Each required site has displacement, relative to the root of the piece, of one of the forms
+\begin{equation}\label{lac:eq:forms}
+ h+z,\qquad h+z+v+z'.
+\end{equation}
+Here $z,z'$ have weight $T$ and are free displacement variables. The second form occurs only when the two sites use a common $h$ and common $z$, and then the two offsets $v$ have a joint bounded measure independent of the first one, and the last variables $z'$ are separate. Measures in this description are upper bounds, allowing finitely many choices of form.
+
+To verify it, for a site in the root block use its own position $h$ and $\ind_{\{z=0\}}\leq T(z)$. For sites in different outgoing subtrees of the root block, use their bridge endpoints as $h$, first forcing those leaves as in Proposition~\ref{brg:pr:diagram}. Each detached trial costs an extra factor $a^{-1}$ and gives one factor $T$. The distinguished leaf of a nonterminal piece belongs to none of the required sites or subtrees, since it is outside the support. In the shortened configuration those chosen leaves are distinct and are distinct from all root block sites. If both required sites are in the same outgoing subtree, force its leaf once and use the two-point bound of that proposition for the detached trial. This gives the second form with $z$ the common translation and the $v$ distributed by its kernel $L$. In every case the root recording has at most three choices from the list of sites and outgoing bridges, counting also the distinguished position. Summing all choices costs at most $C\E[(1+|B_0|)^7]$ including the fourth power of the distinguished displacement. All bounded measures can be taken invariant under the symmetries by this construction.
+
+\textbf{Weighted gaps.}
+For a gap with total displacement $x$,~\eqref{lac:eq:gap} bounds its unweighted measure by sums of products with at most one free $T$ displacement and a bounded measure, translating by their sum. If weighted by $(1+|x|)^4$, it suffices to allow at most five free $T$ displacements and a bounded number of bounded measures. Indeed for $n$ displacements $x_i$,
+\begin{equation*}
+ (1+|x|)^4\leq (1+\textstyle\sum_i|x_i|)^4.
+\end{equation*}
+Expand the right hand side, selecting at most four distinct pieces in their order, with powers summing to at most four. For each ordered selection pattern the multinomial factors are bounded. Drop restrictions between selected pieces and the remaining gaps and among different remaining gaps. The selected pieces have bounded weighted measures by Section~\ref{lac:sec:chain}. Each remaining gap is summed using~\eqref{lac:eq:gap}. There are at most five of them.
+
+To pay the weight of the full displacement, use
+\begin{equation*}
+ (1+|\textstyle\sum_i x_i|)^4
+ \leq (m+1)^3(1+\textstyle\sum_{i=1}^m |x_i|^4)
+\end{equation*}
+on the $m\leq4l$ displacements of marked pieces and of whole gaps. Hence at most one marked piece or gap requires the fourth power at a time. Polynomial factors in $l$ may be included in $C^l$.
+
+\textbf{The equalities and their cost.}
+
+Each selected intersection gives one equation equating its required site displacements in common coordinates. In the equation for $(s_i,t_i)$ the root displacement between them is the sum of the distinguished steps from $s_i$ up to but excluding $t_i$, including the displacements of intervening gaps. There are at most two marked indices strictly inside this interval, namely $t_{i-1}$ and $s_{i+1}$ when applicable. Each such equation therefore uses at most three gap displacements, and the number of free $T$ variables with nonzero coefficients in it is at most
+\begin{equation*}
+ 3+4+2+2=11.
+\end{equation*}
+The extra four allow a weighted gap. Every free variable is used in at least one equation and at most two, with coefficient $1$ or $-1$. Indeed a gap is covered by at least one lace interval and at most two, and in~\eqref{lac:eq:forms} shared variables occur at the two different edges meeting that piece. Variables of different pieces and gaps are separate.
+
+We give an explicit bound on the sum with these equations. For each free $T$ variable expand $T=\delta+f$, $f=T-\delta\geq0$. From~\eqref{lac:eq:boot} and orbits of nonzero vectors on odd tori,
+\begin{equation}
+ \norm{f}_q\leq C_1 D^{-1+1/q}\qquad (p\leq q\leq\infty).
+\end{equation}
+Indeed each nonzero orbit has size at least $D$, by permutations and signs of its nonzero coordinates. This gives the stated bound at infinity from $p$, and interpolation gives the others.
+
+Fix a term with $h_0$ variables of weight $f$. Let $j_0$ be the number of equations involving none of them. First hold fixed all displacements with bounded measures. For $h_0>0$, partition the $f$ variables into $k_0=\min(h_0,24)$ classes so no equation uses two members of one class. If $h_0\leq24$ take singletons. Otherwise color greedily, since a variable occurs with at most twenty others. Given all other classes, each class has at most one assignment satisfying the equations. For $k_0\geq2$, apply H\"older with $k_0$ equal exponents to the product, in each factor omitting one class and raising the other weights to $1/(k_0-1)$. In its $k_0$th-power sum the omitted class is determined, and dropping restrictions on the others is an upper bound. Hence the full sum is bounded by
+\begin{equation*}
+ \norm{f}_{k_0/(k_0-1)}^{h_0}\leq C_*^{h_0}D^{-h_0/k_0}.
+\end{equation*}
+For $k_0=1$ use the supremum bound instead. Take cost one if $h_0=0$.
+
+Each of the $j_0$ equations still to be imposed costs a further small factor if taken in a disjoint subcollection. Among them select at least $j_0/3$ by choosing a most frequent residue of $i$ modulo three. The index intervals so selected have disjoint vertex sets. For each such equation fix everything except the joint bounded measure of the root recording at the left marked piece. That piece is nonterminal. The part of the equation from this joint measure is $y-h$ or its negative, for $h$ the position for the required site. In the second form of~\eqref{lac:eq:forms}, the extra offset $v$ was specified by an independent measure. The nonzero displacement $y-h$ has invariant law of mass at most $C$, and so any prescribed value costs at most $C/D$. The selected equations use separate root measures. This argument is valid after the previous sum since its bound was uniform in all bounded-measure displacements. If $j_0>0$ we get a power of $D^{-1}$ of exponent at least $\max(1,j_0/3)$.
+
+Combining the costs and using $l\leq 2 h_0+j_0$ gives the bound
+\begin{equation*}
+ C_*^l D^{-\max(1,l/48)}
+\end{equation*}
+including all choices, since the total number of variables is at most $11l$ and the remaining bounded-measure factors cost at most $C^l$. Summing over $l\geq1$ gives~\eqref{lac:eq:error} for large $D$ depending also on $C_1$. All sums within these upper bounds are of nonnegative terms. This proves the required summability of the grouped terms and justifies~\eqref{lac:eq:lace}.
+
+
+\subsection{Inverting a symmetric walk with a small signed error}
+
+The next estimates are on odd tori. Let $Q$ be a signed-permutation invariant probability kernel satisfying
+\begin{equation*}
+ Q(0)=0,\qquad Q\geq c P,\qquad \norm{Q}_{1,4}\leq C ,
+\end{equation*}
+with $c,C$ independent of the dimension. Write $G_t=(\delta-t Q)^{-1}$ in the convolution algebra, where $0\leq t<1$ and $(1-t)^{-1}\leq 2N^{1/10}$. We give details of the dimension dependence.
+
+\begin{lemma}\label{lac:le:green}
+For large $D$ one has $\norm{G_t-\delta}_p\leq C' D^{-1/48}$.
+\end{lemma}
+\begin{proof}
+The orbit bound gives $\norm{Q^{*n}}_\infty\leq1/D$ for every $n\geq1$. Also for any $j\geq4$,
+\begin{equation}\label{lac:eq:heat}
+ \norm{P^{*j}}_\infty\leq C'\min(D^{-2}, j^{-144}+N^{-288}).
+\end{equation}
+For the first bound use the fourth power, maximal at zero by Cauchy--Schwarz, and count the pairings of steps. For the second, sum coordinates in $288$ disjoint groups partitioning all axes as equally as possible. The projected walk on the smaller torus has multiplier $\sum a_i\cos\theta_i$, where the $a_i$ sum to one and have a positive absolute lower bound. Its absolute value to power $j$ is bounded by
+\begin{equation*}
+ e^{-c' j\sum_i \dist(\theta_i,2\pi\Z)^2}
+ +e^{-c' j\sum_i \dist(\theta_i,\pi+2\pi\Z)^2}.
+\end{equation*}
+Summing the normalized Fourier bound on the grid, each one-dimensional factor costs at most $C'(j^{-1/2}+N^{-1})$ by integral comparison. This proves~\eqref{lac:eq:heat} since each original point belongs to one projected fiber.
+
+Split $Q$ into a mixture with fixed positive weight on $P$. In $n$ steps the probability of fewer than $c'n$ such walk steps is at most $C'e^{-c'n}$. In the exceptional mixture every single-step component has supremum norm at most $1/D$, since each is a probability with no mass at zero and the same symmetries. For $n$ above a fixed constant, use~\eqref{lac:eq:heat} and the geometric mean of the two bounds on the other mixture to obtain
+\begin{equation*}
+ \norm{Q^{*n}}_\infty\leq C'D^{-1}(e^{-c'n}+n^{-72}+N^{-144}).
+\end{equation*}
+Now use $\norm{Q^{*n}}_p\leq\norm{Q^{*n}}_\infty^{1/48}$, summing with $t^n$. The series with $n^{-72/48}$ converges and $N^{-3}/(1-t)$ is bounded. The initially omitted terms use the orbit bound alone.
+\end{proof}
+
+\begin{lemma}\label{lac:le:invert}
+For a signed-permutation invariant real kernel $E$ of total mass zero, convolution by $G_t*E$ on $\ell^p$ has operator norm at most
+\begin{equation*}
+ C' D^{1-2/48}\norm{E}_{1,4}.
+\end{equation*}
+\end{lemma}
+\begin{proof}
+For $\ell^2$, write Fourier variables $\theta_i=2\pi j_i/N$. Symmetry and the bound
+\begin{equation*}
+ 1-\cos(y\cdot\theta)
+ \leq |y|\sum_i |y_i|(1-\cos\theta_i)
+\end{equation*}
+by telescoping and Cauchy--Schwarz, with shortest coordinate representatives, give
+\begin{equation*}
+ |\widehat E(\theta)|\leq \norm{E}_{1,4}(1-\widehat P(\theta)).
+\end{equation*}
+For $t\geq1/2$ the denominator $1-t\widehat Q$ is at least $(c/2)(1-\widehat P)$ and is positive at zero. For smaller $t$ the estimate is immediate. This gives the $\ell^2$ operator bound $C'\norm{E}_{1,4}$.
+
+For $\ell^1$ we show the bound $C'D\norm{E}_{1,4}$. It is enough to treat $t\geq1/2$. Let $\sigma(f)=\sum_y f(y)\sum_i y_i^2$. Subtract from $E$ the multiple $\sigma(E)(Q-\delta)/\sigma(Q)$, whose contribution after convolution has norm at most $2\norm{E}_{1,4}$ by telescoping the geometric series. Indeed $\sigma(Q)\geq1$. The remaining kernel $E_0$ has zero mass, all second moments zero and $\norm{E_0}_{1,4}\leq C'\norm{E}_{1,4}$. For the product walk heat kernel $p_v=\exp(v(P-\delta))$,
+\begin{equation}\label{lac:eq:heatdiff}
+ \norm{p_v*E_0}_1\leq C'\norm{E_0}_{1,4}\min(1,(D/v)^2).
+\end{equation}
+
+Here are details of this discrete second-moment cancellation. Any product of four coordinate first differences of $p_v$ has $\ell^1$ norm at most $C'(D/v)^2$. Split into four heat intervals, assign one difference to each, and in the relevant direction retain just the independent Poisson count of jumps in that direction, of mean $v/(4D)$. The $\ell^1$ norm of its mass function minus its translate by one is at most $1/\sqrt{v/(4D)}$ by the Poisson probability ratios and Cauchy--Schwarz. Projection to the torus and convolution with the other steps can only decrease this norm.
+
+For one coordinate write $U_i$ for translation by a unit and $C_i(k)=(U_i^k+U_i^{-k})/2$. The operator $C_i(k)-\Id$ equals $C_i(1)-\Id$ times the sum of translates $U_i^{a-b}$ for $0\leq a,b<|k|$, by factoring the two geometric sums. This sum has mass $k^2$. Subtracting $k^2\Id$ gives a sum of second differences with total absolute coefficient mass at most $C' k^4$, by pairing opposite translates and applying the same factorization. Thus
+\begin{equation*}
+ C_i(k)=\Id+k^2(C_i(1)-\Id)+
+  \text{translated fourth differences of coefficient norm at most }C' k^4.
+\end{equation*}
+For the product $\prod_i C_i(y_i)$, telescope its difference from identity, retaining the sum of the individual differences. The remaining terms are products of two individual differences and contractions. This follows by telescoping the preceding partial products in the first telescoping formula. Their fourth-difference coefficient sum is bounded by $C'\sum_{i<j} y_i^2 y_j^2$. Averaging the product against $E_0$ gives precisely convolution by $E_0$, by sign symmetry. The constant and second-order terms vanish. This proves~\eqref{lac:eq:heatdiff} with the trivial contraction bound for small $v$.
+
+Finally
+\begin{equation*}
+ G_t=\int_0^\infty e^{-(1-t)v}\exp(tv(Q-\delta))\,dv .
+\end{equation*}
+The heat kernel in the integrand is the convolution of $p_{ctv}$ with a probability measure since $Q\geq cP$. Integrating~\eqref{lac:eq:heatdiff} costs at most $C'D$. This gives the $\ell^1$ bound. Interpolation of the two operator bounds with $1/p=1-1/48$ proves the lemma.
+\end{proof}
+
+
+\subsection{Improving the spatial bound}
+
+Normalize $Q=M/\sum M$. The bounds~\eqref{lac:eq:single} and the fourth moment in Section~\ref{lac:sec:chain} give the hypotheses of Section 5 with constants independent of $C_1$. Write $t=\sum M'$. From~\eqref{lac:eq:error}, $t>0$ for all sufficiently large $D$ depending also on $C_1$, and $\sum b'\geq1/2$. Summing~\eqref{lac:eq:lace} gives $(1-t)\chi=\sum b'$. Hence $t<1$ and $(1-t)^{-1}\leq 2N^{1/10}$. Both corrections are invariant under signed coordinate permutations by the chain construction. Thus
+\begin{equation*}
+ E=M'-tQ,\qquad \sum E=0,\qquad \norm{E}_{1,4}\leq C_* /D .
+\end{equation*}
+Using Lemma~\ref{lac:le:invert} in~\eqref{lac:eq:lace} gives
+\begin{equation*}
+ \norm{T-G_t*b'}_p
+ \leq C_* D^{-2/48}\norm{T}_p .
+\end{equation*}
+For $b$ the orbit bound gives $\norm{b-\delta}_p\leq C D^{-1/48}$ since its mass is bounded and $b(0)=1$. By~\eqref{lac:eq:error}, Lemma~\ref{lac:le:green} and Young's inequality,
+\begin{equation*}
+ \norm{G_t*b'-\delta}_p\leq C D^{-1/48}+ C_* /D .
+\end{equation*}
+In particular the coefficient of the first power is independent of $C_1$. Choose $C_1$ sufficiently large relative to it. Taking $D$ sufficiently large depending on $C_1$ improves~\eqref{lac:eq:boot} to half its right hand side.
+
+For completeness, at $s/2$ the first-visit weak stabilization bound gives $\chi\leq 2/s$, as in Section~\ref{brg:sec:diff}. Hence~\eqref{lac:eq:boot} holds there by the nonzero orbit bound after enlarging $C_1$. The interval in~\eqref{lac:eq:assume} is either empty or starts there by monotonicity. The finite input distribution makes $T$ continuous in $r$, so the improvement proves~\eqref{lac:eq:goal}. This finishes the proof.
+
+\section{Intrinsic depth moments in the bridge tree}\label{int:sec:main}
+
+Let $\lambda>0$, $D=2d$, $s=\lambda/(1+\lambda)$, $u=1-s$ and
+\begin{equation*}
+ r_+=s+su/D+[su(2+u-2su)+s^2u^2/4]/D^2 .
+\end{equation*}
+On the torus of odd side $N\geq5$, start an extra active particle at zero and i.i.d. Bernoulli$(r)$ sleepers at every site. Each jump is independently lost with probability $1/N$ and otherwise goes to a uniform neighbor. Use breadth-first order, leaving a fresh Bernoulli$(s)$ bit $b'$ at an arrival to old bit $b$ and queuing $1+b-b'$ jumps. Process these jumps with direction and retention determined on removal from the queue. Fix the sibling order. Write $W$ for the visited set, $R=|W|$, $\chi=\E R$, $T(x)=\P(x\in W)$.
+
+In the undirected multigraph of retained jumps delete all bridges. The components left are called blocks. Use $B$ for the number of sites in the seed block. The depth of a site is the number of bridges on the block path from the seed. Write $W_h$ for sites at depth at most $h$, $R_h=|W_h|$ and $L_h=R_h-R_{h-1}$, putting $R_{-1}=0$. These definitions also apply to any prefix of the history. We use $B,W_h,R_h,L_h$ without reference to a time for the final quantities.
+
+Throughout suppose that for some integer $p\geq7$ and finite $A$,
+\begin{equation}\label{int:eq:hyp}
+ s/2\leq r\leq r_+,\qquad \chi\leq N^{1/10},\qquad \E B^p\leq A .
+\end{equation}
+Take $D$ sufficiently large depending on $\lambda,p,A$. Constants are uniform in $D,N,r$, and may depend on $\lambda,p,A$.
+
+\begin{theorem}\label{int:th:intrinsic}
+There exists $q\in(0,1)$ with $1-q\asymp 1/\chi$ such that
+\begin{equation}\label{int:eq:means}
+ \E L_h=q^h \E B+O(1/D),\qquad
+ \E R_h^j\leq C (1+h)^{2j-1}\quad(1\leq j\leq p).
+\end{equation}
+In particular the mean number of sites through depth $h$ is comparable to $\min(1+h,\chi)$.
+\end{theorem}
+
+
+
+
+
+
+
+\subsection{Mass of a level}
+
+We use the bridge-chain notation of Sections~\ref{lac:sec:chain}--\ref{lac:sec:sum}. Its spatial norm bound holds at the parameter under consideration. Indeed~\eqref{int:eq:hyp} also holds down to $s/2$ on decreasing the density. The full departure counts and hence the jump multigraph are monotone in common sleep-gap and outgoing stacks. Old nonbridges persist when edges are added. The continuity proof there applies up to the density under consideration, so
+\begin{equation*}
+ \|T-\delta_0\|_{48/47}\leq C D^{-1/48}.
+\end{equation*}
+
+Use $z$ per nonterminal piece in the bridge chain. The disjoint chain for $T$ has exactly one nonterminal piece per bridge on its marked path. Take masses in the spatial variable. In the notation below a prime denotes a grouped lace coefficient, not differentiation. Write
+\begin{equation*}
+ g(z)=\sum_{h\geq0} z^h\E L_h,\qquad
+ m(z)=\sum_{j\geq1}m'_j z^j,\qquad b(z)=\sum_{j\geq0} b'_j z^j.
+\end{equation*}
+Here $m'_j$ is the total signed mass of grouped graphs connected across cuts in a chain of $j$ nonterminal pieces, and $b'_j$ is that for $j$ nonterminal pieces followed by the terminal piece. The grouping is exactly that of Section~\ref{lac:sec:exp}. As power series,
+\begin{equation}\label{int:eq:ren}
+ g=b+mg,\qquad b'_0=\E B,\qquad m'_1=\sum_x M(x)\geq c>0 .
+\end{equation}
+We need
+\begin{equation}\label{int:eq:weighted}
+ \sum_{j\geq1}j|b'_j|+\sum_{j\geq2} j|m'_j|\leq C/D .
+\end{equation}
+
+
+To verify~\eqref{int:eq:weighted}, mark one nonterminal piece. A lace of $l\geq1$ edges has at most $2l$ endpoint pieces and at most $2l$ open gaps. Marking an endpoint piece only costs this factor. For an open gap use the disjointness within it. Specify the marked piece, drop its disjointness with the others and the restrictions between the parts on either side. The measure for the whole marked gap is at most
+\begin{equation*}
+ U*M*U
+\end{equation*}
+for $U$ of Section~\ref{lac:sec:chain}, since each of the two lists may have any length including zero, and the mark is a single unrestricted nonterminal piece. Thus its displacement uses at most two free $T$ factors by $U\leq\delta_0+C T*M$, together with bounded measures. This bound already sums over the location of the mark within the gap. It is used only for the one gap with a mark.
+
+For clarity, each selected contact uses at most three gap displacements and at most four free displacements from the two endpoint pieces as in Section~\ref{lac:sec:sum}. Marking the gap therefore leaves at most eight free displacements per equation. Each free displacement is required with coefficient $1$ or $-1$ in at least one equation and at most two. A marked piece required at one or two contacts uses only the bounded joint measures there, valid by $\E B^7\leq A$. In the expansion $T=\delta_0+(T-\delta_0)$ the 24-color H\"older bound and the disjoint selection of equations without any off-origin factor apply unchanged. In particular for an equation with all free factors set to zero the left distinguished position is still distinct from the contact slot at its root piece. Their difference is a nonzero invariant displacement, with mass at any specified value at most $C/D$. The resulting bound $C^l D^{-\max(1,l/48)}$ absorbs the choices of endpoint or gap and is summable with total $O(1/D)$. This proves~\eqref{int:eq:weighted} by exactly the grouped absolute bounds, which also justify evaluating~\eqref{int:eq:ren} at $z=1$.
+
+Set $q=m(1)$. By~\eqref{int:eq:weighted} and~\eqref{int:eq:ren}, $q>0$ and
+\begin{equation*}
+ 1-q=b(1)/\chi,\qquad b(1)=\E B+O(1/D)>0 .
+\end{equation*}
+Write $\|f\|_\mathrm{abs}$ for the sum of absolute coefficients of a series. For $j\geq2$,
+\begin{equation*}
+ \left\|\frac{z^j-z}{1-qz}\right\|_\mathrm{abs}
+ =2(1-q^{j-1})/(1-q)\leq 2(j-1).
+\end{equation*}
+Consequently
+\begin{equation*}
+ g(z)=\frac1{1-qz}\,b(z)
+ \left(1-\frac{m(z)-qz}{1-qz}\right)^{-1}
+      =\frac1{1-qz}\big(\E B+e(z)\big),\qquad
+ \|e\|_\mathrm{abs}\leq C/D .
+\end{equation*}
+Indeed the fraction within parentheses has absolute norm $O(1/D)$, allowing a geometric series. This proves the level estimate in~\eqref{int:eq:means}. Summing through level $h$ gives the upper bound by $C(1+h)$, also at most $\chi$. For a lower bound use the first $\min(1+h,\lfloor1/(1-q)\rfloor)$ coefficients, on which $q^j$ is bounded below by a positive constant since $q\geq c$. This gives the claimed comparison.
+
+\subsection{Multiple marked sites}
+
+We prove the moment assertion in~\eqref{int:eq:means} by induction on $j$. The case $j=1$ is done. For an ordered $j$-tuple in $W_h$, repetitions allowed, consider the last common ancestor of the blocks of its sites. Let $z$ be the entrance site to this block, using zero when it is the root. If it is a nonroot block, first cut its incoming bridge at $z$ as in Proposition~\ref{brg:pr:diagram}. Require in the exterior test with an artificial leaf at $z$ that $z$ have depth at most $h$. Use, for each choice of $z$, the upper bound
+\begin{equation*}
+ a^{-1}\P(z\in W_h),\qquad a=(1-r)s.
+\end{equation*}
+Here replacing a subtree beyond a bridge by a leaf leaves the depth unchanged. The resulting independent detached test has $z$ as root. The same bound includes the original root case, using $\P(0\in W_h)=1$.
+
+In the detached test each marked site lies in its root block or in one of $k$ different outgoing subtrees, each of these carrying at least one mark. Cut these $k$ bridges and make their far endpoints leaves, at cost at most $a^{-k}$. The root block and outgoing list are unchanged in the shortened test. If $j_0$ marks lie in the root block, the choices of these sites and the $k$ slots are at most $B^{j_0}(1+B)^k$, using conservation. Their expected count is bounded since $j_0+k\leq j\leq p$. The remaining $k$ groups have positive sizes $j_i<j$, by the last common ancestor choice. Give each an independent test with depth bound $h$, dropping restrictions on intersections and remaining depth. The total after summing $z$ is bounded by a constant times
+\begin{equation*}
+ (1+h)\prod_{i=1}^k(1+h)^{2j_i-1}
+  =(1+h)^{1+2(j-j_0)-k}.
+\end{equation*}
+For $k=0$ use $j_0=j$. Otherwise $2j_0+k\geq2$, so the bound suffices in every case. The number of assignments only depends on $p$. This proves Theorem~\ref{int:th:intrinsic}.
+
+\section{Path reversal and transfer to two local inputs}\label{rev:sec:main}
+
+Take a symmetric substochastic transition matrix $P$ on a finite set $V$, spectral radius less than one, with remaining row mass $\kappa_x$ sent to a sink. Use activated random walk with independent sleep instructions and i.i.d. Bernoulli$(r)$ sleepers, $0<r<1$, at all sites. A test with input vector $\gamma$ starts with $\gamma_x$ extra active particles at each site $x$. Write $\mathcal{G}$ for its record consisting of all visited sites including the inputs and the undirected multigraph of retained jumps. Keep multiplicities. In particular the record does not depend on which legal schedule is used. This follows from the site-instruction representation and Abelian property~\citep[Section~2 and Lemmas~2.1 and~2.4]{Rolla20}. A particle can be held active while others move. With two active particles at a site, one can make a compulsory jump in a fresh direction leaving the other active.
+
+In a test with input $\alpha+\delta_j$ hold the whole deterministic input $\alpha$ back. Start the distinguished particle at $X_0=j$. Follow it through the set of sites with an initial sleeper, leaving one active particle behind on every first visit to such a site. If the walk returns to a previously traversed site, one active is still held there and the walker can again take a compulsory step. Stop on first reaching a site initially vacant or on loss. Finish stabilization, including $\alpha$. Denote the resulting record by $\mathcal{G}^{(j)}_\alpha$. Let $L$ be the number of visits, counting repetitions, in the occupied part of the initial walk, and let
+\begin{equation*}
+ d_n=\ind_{\{X_t\neq X_0\text{ for }1\leq t\leq n\}}\qquad(0\leq n<L).
+\end{equation*}
+Thus $L=0$ on initial vacancy at $j$, and $d_0=1$ if defined.
+
+We now prove Theorem~\ref{rev:th:eq}.
+
+\begin{proof}
+Delay $\alpha$. In the test on the left follow one of the two particles from $i$ through the initially occupied sites until first vacancy or loss, holding the other extra at $i$. At first vacancy include the last arrival and keep that particle active. At loss omit the last jump from the graph. In either case we have one active at each distinct path site and one more active at $i$, and all other sleepers off the path are unchanged. This applies also if $i$ was initially vacant, with just the length-zero path. Remaining instructions are fresh.
+
+If stopping at a vacancy $j$, change just this bit to one, start at $j$ with one extra and follow the reverse path to $i$. All along it the initial bits are now occupied, and the same final active list is obtained. The reverse path has no visit to $j$ after its first vertex, and this restriction is sufficient for reversing the change. Its step probability is the same by symmetry. The ratio of the two initial bit probabilities is $(1-r)/r$. If the last step was instead a loss at $j$, start at that site on the unchanged bits and reverse all retained edges. There is no restriction on repeated sites and the extra probability factor is $\kappa_j$. Both procedures give the same undirected multiset of edges. After the reversed prefix we can use any legal order to finish, in particular continuing the distinguished walk as in the experiment on the right. The prefix and bit restrictions have used no data of this continuation. Summing over the lengths, paths and bits gives~\eqref{rev:eq:rev} by nonnegative summation.
+\end{proof}
+
+Now take the torus of odd side $N\geq5$, uniform nearest-neighbor step with independent loss probability $\kappa=1/N$, and fixed sleep rate $\lambda>0$. Use $D=2d$, $s=\lambda/(1+\lambda)$, $u=1-s$. All unnamed constants below can depend on $\lambda$ and on fixed bounds keeping $r$ in a compact subset of $(0,1)$. Use $\mathcal{G}^{(0)}_0$ for the single-input test rooted at zero, and $\E_1,\E_2$ for one and two inputs at zero. By translation, writing $\Theta_x$ for translation of the entire record by $-x$,
+\begin{equation}\label{rev:eq:mass}
+ \E_2 f(\mathcal{G})=
+ \E_1 \sum_{0\leq n<L}
+ \left(\kappa+\frac{1-r}{r}d_n\right)
+ f(\Theta_{X_n}\mathcal{G}^{(0)}_0).
+\end{equation}
+Indeed for any walk from zero and $n<L$ there is exactly one translate bringing $X_n$ to zero. In particular the weights in~\eqref{rev:eq:mass} sum to one in expectation.
+
+
+\subsection{Length bounds}
+
+\begin{lemma}\label{rev:le:length}
+In the single-input test on the torus,
+\begin{equation}\label{rev:eq:tail}
+ \P_1(L>n)\leq C e^{-c n^{1/4}} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For large $n$ set $m=\lfloor n^{1/4}\rfloor$. If $N\leq4m$, the first $n$ loss coins alone give a bound $e^{-n/N}$. Otherwise consider a simple walk up to $n$ steps, ignoring losses. On visiting $m$ distinct sites the probability of occupation at all of them is $r^m$. To visit fewer than $m$ sites, every block of $4m^2$ consecutive steps must have lifted Euclidean displacement less than $m$. Indeed the portion through first reaching this displacement lies within the injective neighborhood of the block's start, and requires at least $m$ distinct vertices. The expected squared displacement after $t$ steps is $t$ and its second moment is at most $3t^2$, by expanding in independent centered unit steps (pair the repeated indices). Hence the chance of squared displacement at least $t/4$ is bounded below by a positive constant. Using disjoint time blocks proves~\eqref{rev:eq:tail}.
+\end{proof}
+
+Use now the moment hypothesis of Section~\ref{int:sec:main}. Write $W$ for the visited set, $R=|W|$, $T(x)=\P_1(x\in W)$, $\chi=\E_1 R$. Delete bridges of the jump multigraph, calling the resulting components blocks. Use $B$ for the size of the block of zero. Let
+\begin{equation*}
+ r_+=s+su/D+[su(2+u-2su)+s^2u^2/4]/D^2.
+\end{equation*}
+For integer $p\geq7$ and $A<\infty$, assume in the one-input test
+\begin{equation*}
+ s/2\leq r\leq r_+,\qquad \chi\leq N^{1/10},\qquad \E_1 B^p\leq A .
+\end{equation*}
+Take $D$ sufficiently large depending on $\lambda,p,A$. Constants may also depend on $p,A$. Depth is the number of bridges on the path of blocks from the seed in the single-input test. Write $W_n$ for the set through depth $n$ and $R_n=|W_n|$. By Theorem~\ref{int:th:intrinsic},
+\begin{equation}\label{rev:eq:intrinsic}
+ \E_1 R_n\leq C(n+1),\qquad
+ \E_1 R_n^2\leq C(n+1)^3.
+\end{equation}
+
+\begin{lemma}\label{rev:le:bias}
+Under~\eqref{rev:eq:hyp},
+\begin{equation}\label{rev:eq:lengthchi}
+ \E_1[R\ind_{\{L>n\}}]\leq C\chi e^{-c n^{1/4}} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The part inside depth $n$ is bounded by Cauchy--Schwarz with~\eqref{rev:eq:tail} and~\eqref{rev:eq:intrinsic}. For the rest, count the outgoing bridges from depth $n$ to depth $n+1$. At one such bridge with far endpoint $z$, cut off its subtree and give $z$ a vacant initial state and immediate sleep in the shortened recording, as in Proposition~\ref{brg:pr:diagram}. The descendants contribute at most $\chi$ in expectation using an independent ordinary test, and forcing the leaf in the comparison costs a factor $a^{-1}$, $a=(1-r)s$.
+
+The event $L>n$ persists in this shortening. Indeed every vertex of the initial distinguished walk through step $n$ has depth at most $n$, and no direction of the walk through then crosses the cut. The occurrence depends on just these initial steps and the encountered bits. For the cut comparison one can record site stacks with the compulsory jumps of the initial walk taken first. The shortened experiment uses the same initial steps, and the exterior site stacks in the same per-site order. Replacing the whole part ahead of the bridge by the leaf cannot change these steps. Conversely the shortened recording with the specified leaf and the independently detached recording determine the original used per-site data if compatible. Thus no choices of a distinguished path in an already completed graph are charged.
+
+The number of such leaf slots in the shortened graph is at most $2R_n$ by particle conservation per block. The far contribution is bounded by
+\begin{equation*}
+ 2a^{-1}\chi\,\E_1[R_n\ind_{\{L>n\}}].
+\end{equation*}
+Use Cauchy--Schwarz again. The polynomial factor in $n$ is absorbed by reducing $c$.
+\end{proof}
+
+
+\subsection{Consequences}
+
+We now prove Theorem~\ref{rev:th:transfer}.
+
+\begin{proof}
+Sum~\eqref{rev:eq:lengthchi} in~\eqref{rev:eq:mass} with $f=R$. This gives the first bound of~\eqref{rev:eq:rr}. All the hypotheses persist when $r$ is decreased down to $s/2$, since the record is increasing in the initial occupations by using common jump and sleep-gap stacks. In particular Theorem~\ref{lac:th:main} yields $\norm{T-\delta_0}_{48/47}\leq C D^{-1/48}$ throughout that interval. By the differential inequality~\eqref{brg:eq:russo} of Section~\ref{brg:sec:diff}, $\chi'\geq c\chi^2$ there. If $r\leq3s/4$ we already have $\chi\leq1/(s-r)$ by the weak stabilization bound of that same section. Otherwise, for $m$ sufficiently large, let $r'=r-m^{-1/2}\geq s/2$. Integrating the differential inequality gives $\chi(r')\leq C\sqrt m$.
+
+In the two-input test explore through $m$ discoveries or exhaustion. Under $r'$ the mean number of bits read is at most $C\sqrt m$ by the first part. The relative entropy compared to $r$ is at most $C/\sqrt m$, since each new bit contributes at most $C(r'-r)^2$ in conditional mean log likelihood and all other factors agree. This follows directly by summing the log likelihood over at most $m$ bits. For $E=\{R\geq m\}$, putting $p_v=\P_{2,v}(E)$ at density $v$, Jensen's inequality on the likelihood ratio times $\exp(-\ind_E)$ gives
+\begin{equation*}
+ (1-e^{-1})p_r\leq -\log[1-(1-e^{-1})p_r]
+ \leq \text{relative entropy}+p_{r'} .
+\end{equation*}
+The last probability is $O(m^{-1/2})$ by Markov's inequality. This proves~\eqref{rev:eq:rr}.
 
 In a single-input recording, the chance of any block of size at least $b$ at depth at most $n$ is bounded by
-\[
- \P_1(B\ge b)(1+a^{-1}\E_1 R_n)\le C(n+1)b^{-p}.
-\]
-Indeed, apart from the root, cut the bridge into this block and count the possible forced leaves at depth at most $n$ in the shortened recording. The depth of $X_n$ on $L>n$ is at most $n$. Thus \eqref{mass} bounds $\P_2(B\ge b)$ by
-\[
- C\sum_{n\ge0}\min\big\{(n+1)b^{-p},e^{-c n^{1/4}}\big\}.
-\]
-Split at $C'\log^4(2+b)$ for sufficiently large $C'$ to obtain \eqref{bb}.
+\begin{equation*}
+ \P_1(B\geq b)(1+a^{-1}\E_1 R_n)\leq C(n+1)b^{-p}.
+\end{equation*}
+Indeed, apart from the root, cut the bridge into this block and count the possible forced leaves at depth at most $n$ in the shortened recording. The depth of $X_n$ on $L>n$ is at most $n$. Thus~\eqref{rev:eq:mass} bounds $\P_2(B\geq b)$ by
+\begin{equation*}
+ C\sum_{n\geq0}\min\big\{(n+1)b^{-p},e^{-c n^{1/4}}\big\}.
+\end{equation*}
+Split at $C'\log^4(2+b)$ for sufficiently large $C'$ to obtain~\eqref{rev:eq:bb}.
 
 Finally write
-\[
+\begin{equation*}
  A_n(x)=\P_1(n<L,\ X_n+x\in W).
-\]
-It is bounded by $\P_1(L>n)$, and also by $\sum_y\P_1(y\in W_n,\ y+x\in W)$. In the second estimate use the joint visit diagram of Proposition 2.1 of \cite{bridges}. The common ancestral block has depth at most $n$. Its entrance $z$ in the cut recording has this same depth. Thus with the pair kernel $K(v,w)$ in that proposition and $T_n(z)=\P_1(z\in W_n)$ we have
+\end{equation*}
+It is bounded by $\P_1(L>n)$, and also by $\sum_y\P_1(y\in W_n,\ y+x\in W)$. In the second estimate use the joint visit diagram of Proposition~\ref{brg:pr:diagram}. The common ancestral block has depth at most $n$. Its entrance $z$ in the cut recording has this same depth. Thus with the pair kernel $K(v,w)$ in that proposition and $T_n(z)=\P_1(z\in W_n)$ we have
 \begin{align*}
- A_n(x)&\le\sum_{z,v,w,y}T_n(z)K(v,w) T(y-z-v)T(y+x-z-w)\\
+ A_n(x)&\leq\sum_{z,v,w,y}T_n(z)K(v,w) T(y-z-v)T(y+x-z-w)\\
  &=\E_1 R_n \sum_{v,w} K(v,w) (T*T)(x+v-w).
 \end{align*}
 This includes the root case by $T_n(0)=1$. The mass of $K$ is bounded. By Young's inequality and the single-input spatial estimate,
-$\norm{A_n}_{48/46}\le C(n+1)$.
-The function $A_n$ is invariant under signed permutations. Each nonzero orbit has size at least $D$ since the torus is odd. Off zero its supremum is at most the geometric mean of $C(n+1)D^{-46/48}$ and the bound in \eqref{tail}. Interpolate between $48/46$ and infinity, giving the latter weight $1/23$. We get
-\[
- \norm{A_n\ind_{\{x\ne0\}}}_{12/11}\le
+$\norm{A_n}_{48/46}\leq C(n+1)$.
+The function $A_n$ is invariant under signed permutations. Each nonzero orbit has size at least $D$ since the torus is odd. Off zero its supremum is at most the geometric mean of $C(n+1)D^{-46/48}$ and the bound in~\eqref{rev:eq:tail}. Interpolate between $48/46$ and infinity, giving the latter weight $1/23$. We get
+\begin{equation*}
+ \norm{A_n\ind_{\{x\neq0\}}}_{12/11}\leq
  C (n+1)e^{-c' n^{1/4}}D^{-1/48}.
-\]
-Summing with \eqref{mass} proves \eqref{sp}.
+\end{equation*}
+Summing with~\eqref{rev:eq:mass} proves~\eqref{rev:eq:sp}.
 
 For the neighboring inputs note that in the two-input experiment one compulsory step can always be taken first. The resulting cases give the exact mixture
-\begin{equation}\label{mix}
- \E_2 f=(1-\kappa)\E_{\rm adj}f+\kappa\E_1 f
+\begin{equation}
+ \E_2 f=(1-\kappa)\E_\mathrm{adj}f+\kappa\E_1 f
 \end{equation}
-for any functional of the record, with the edge included for the neighboring inputs. After that first step one extra particle and the original site content remain at zero, active, and all remaining directions and sleep instructions are fresh. The estimates transfer by positivity and $1-\kappa\ge4/5$.
+for any functional of the record, with the edge included for the neighboring inputs. After that first step one extra particle and the original site content remain at zero, active, and all remaining directions and sleep instructions are fresh. The estimates transfer by positivity and $1-\kappa\geq4/5$.
 \end{proof}
 
-For quantities invariant under signed permutations, such as $R,B$, the last comparison applies to any fixed choice of the neighbor. There is no unrestricted uniform-in-root bound on $\E_2 B^p$ in \eqref{bb}, and the high moment in the one-input test is still a hypothesis.
+For quantities invariant under signed permutations, such as $R,B$, the last comparison applies to any fixed choice of the neighbor. There is no unrestricted uniform-in-root bound on $\E_2 B^p$ in~\eqref{rev:eq:bb}, and the high moment in the one-input test is still a hypothesis.
 
-\begin{thebibliography}{9}
-\bibitem{bridges} \texttt{bridges.tex}, bridge criterion for the seeded exponents.
-\bibitem{lace} \texttt{lace.tex}, spatial estimate from the root block moment.
-\bibitem{intrinsic} \texttt{intrinsic.tex}, moments through bounded bridge depth.
-\bibitem{routing} \texttt{routing.tex}, site functions and the recorded jump graph.
+\begin{thebibliography}{99}
+\bibitem[Rolla(2020)]{Rolla20} L.~T.~Rolla, \emph{Activated random walks on $\mathbb{Z}^d$}, Probab.\ Surv.\ \textbf{17} (2020), 478--544, DOI~\href{https://doi.org/10.1214/19-PS339}{10.1214/19-PS339} (\href{https://arxiv.org/abs/1906.05037}{arXiv:1906.05037}).
 \end{thebibliography}
-\end{document}
 
+\end{document}
