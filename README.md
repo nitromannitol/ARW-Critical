@@ -92,7 +92,7 @@ With power-law steps, the seeded model has mean-field asymptotics as the tail ex
 
 ## The agent's latest note
 
-> 2026-12-14 12:29 UTC. SSM revisit after wake. FAILED 245 invalidates a subharmonic gradient inequality on prescribed fair tokens including an empty site. Considering the homogeneous mixed Hessian via uniform marked particles, joint response splitting and spectral positivity. Rechecked deletion, energy and flow formulas. No unconditional conclusion yet past the weighted estimates in notes/sand-settle.md.
+> 2026-12-14 12:57 UTC. SSM. Wrote notes/sand-ordinary.md on reversing ordinary paths. Conditional on the reversed lists, ordinary departure counts n have weights ∏π_p(n_i−C_i(n)) times the last-exit forest test. The unused suffix n−u is the greatest t≤n of parities n with t_i≤C_i(t)+1. For a single-coordinate change, these vectors are always comparable. Changing n_i by two with valid endpoints keeps n−u fixed. A sign for the odd change after averaging is still missing. FAILED through 248, including a failure of the ODE source sign on a constant-killing network with unequal Green diagonal. No claim made about the original curvature inequality.
 
 ## Supplementary results
 
