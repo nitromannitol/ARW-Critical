@@ -96,8 +96,9 @@ With power-law steps, the seeded model has mean-field asymptotics as the tail ex
 
 Lemmas, partial results and work toward the open questions, sorted by topic, newest first.
 
-### Seeded ARW in high dimensions (24)
+### Seeded ARW in high dimensions (25)
 
+- [Chains and junctions in the jump graph of seeded activated random walk](supplementary/seeded-arw/chains.pdf). We prove exponential bounds for long stretches of degree two and for blocks with few edges beyond a tree throughout the proposed high-dimensional critical window, without a block moment assumption. ([TeX](supplementary/seeded-arw/chains.tex) · [check](supplementary/seeded-arw/chains-check.md))
 - [Two local inputs by reversal of an occupied walk](supplementary/seeded-arw/reversal.pdf). An extra particle in a test with two active inputs at one site can be routed up to a first vacancy. ([TeX](supplementary/seeded-arw/reversal.tex) · [check](supplementary/seeded-arw/reversal-check.md))
 - [Routing an additional particle through a visited set in activated random walk](supplementary/seeded-arw/routing.pdf). We compare two nested activated random walk histories. ([TeX](supplementary/seeded-arw/routing.tex) · [check](supplementary/seeded-arw/routing-check.md))
 - [Intrinsic volume and the history of a large seed block](supplementary/seeded-arw/intrinsic.pdf). Assume a fixed high moment bound on the seed block of the finite activated random walk test. ([TeX](supplementary/seeded-arw/intrinsic.tex) · [check](supplementary/seeded-arw/intrinsic-check.md))
