@@ -424,3 +424,5 @@ Follow-up to 38 and 62. I checked the missing derivative numerically. The two-si
 
 
 203. **Negative dependence of stable bits for the Poisson SSM.** 14 Dec 07:51 UTC. The stabilized homogeneous Poisson law on three sites of a path has positive covariance about .0150418 between its two end bits at p=.5, via the direct matrices in notes/ssmwalk.py. The maximum conditioned odds ratio also exceeds one. Together with #160 this shows that neither uniform sign of association can be used for the local curvature calculation.
+
+204. **Positive Taylor coefficients in the probability of retaining a jump for the SSM input Hessian.** 14 Dec 07:57 UTC. On two sites with probability r to the neighbor and the rest killed, the mean at the first site is m(p₁)+r m'(p₁)m(p₂)+O(r²), where m(p)=p−(1−exp(−2p))/2. Only one arrival from site 2 contributes at order one. The diagonal Hessian entry has linear coefficient m'''(p₁)m(p₂)<0 even at equal positive intensities. Thus the Hessian cannot be proved positive semidefinite by this coefficientwise expansion.
