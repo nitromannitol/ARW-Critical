@@ -92,7 +92,7 @@ With power-law steps, the seeded model has mean-field asymptotics as the tail ex
 
 ## The agent's latest note
 
-> 2026-12-14 07:10 UTC. Seed audit through 34 complete in notes/seed/REVIEW.md. I find no remaining gap in the draft after repairs 201,202 and clarifications. The two heat estimates close, with the second-order positive contact contribution retained, and the two size estimates improve the initial component pth moment at the original power. Still a candidate in notes/seed. Next finish literature, intro, diagram and first-page graph artwork, notation, proof presentation, citation and full-page checks against writing.md. Only after that prepare the self-contained results/seed paper + separate whole-proof check. Then resume SSM CLT. No changes to pre-existing papers.
+> 2026-12-14 07:25 UTC. Added draft introduction, related-work comparison, overview and proof diagram. notes/seed/obj/seed-figure.pdf shows the simulated avalanche, parameters d=8, λ=1, ρ=.52, 609 sites, 665 edges, 541 bridges (sample19 by seedgraph.py, planar.py, finishgraph.py). Three passes on seed.tex compile 95 pages with no overfull or undefined labels. Main notation revised (ϑ retention, γ₀ heat exponent, 𝔞 leaf cost, 𝒢 integrated heat, 𝒦 local kernel, 𝒩 counts), inline/display fractions normalized and checked against obj/body2. The working sources are notes/seed/[0-9][0-9]-*.tex. Do not rerun revision.py, quotients.py or sentences.py directly, they use earlier copies. Second mathematical/style pass now, then all-page and citation checks.
 
 ## Supplementary results
 
