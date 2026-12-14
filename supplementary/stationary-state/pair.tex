@@ -1,153 +1,317 @@
-\documentclass[11pt]{article}
+\documentclass[11pt]{amsart}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amsthm,amssymb,mathtools}
-\usepackage[hidelinks]{hyperref}
-\newtheorem{theorem}{Theorem}
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{corollary}[theorem]{Corollary}
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\N}{\mathbb N}
-\newcommand{\E}{\mathbb E}
-\renewcommand{\P}{\mathbb P}
-\newcommand{\ind}{\mathbf1}
-\newcommand{\G}{\mathcal G}
-\newcommand{\T}{\mathcal T}
-\newcommand{\Emax}{\mathcal E}
-\newcommand{\Lout}{\mathsf L}
-\newcommand{\Rout}{\mathsf R}
-\newcommand{\rev}{\mathrm{rev}}
-\newcommand{\diam}{\mathrm{diam}}
-\newcommand{\bx}{\mathbf b}
-\newcommand{\ee}{\mathrm e}
-\newcommand{\eps}{\varepsilon}
-\newcommand{\Om}{\Omega}
-\newcommand{\norm}[1]{\left\Vert #1\right\Vert}
-\newcommand{\abs}[1]{\left| #1\right|}
-\newcommand{\inftybox}[1]{\left| #1\right|_\infty}
-\newcommand{\Qm}{Q}
-\newcommand{\Dmax}{\mathcal D}
-\newcommand{\err}{\mathcal E}
-\newcommand{\ov}{\overline}
-\newcommand{\R}{\mathbb R}
-\newcommand{\Cset}{\mathcal C}
-\newcommand{\HH}{\mathcal H}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[square]{natbib}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[citecolor=PineGreen,colorlinks=true,linkcolor=RoyalBlue,urlcolor=BrickRed]{hyperref}
+\usepackage{nicefrac}
 
+\newcommand{\nf}{\nicefrac}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\id}{\mathrm{Id}}
 \newcommand{\Var}{\operatorname{Var}}
 \newcommand{\Cov}{\operatorname{Cov}}
-\newcommand{\mass}{\operatorname{mass}}
-\title{Two rewards, one trace, and an avoidance bound}
-\author{Finite-network estimates for the wired chain}
-\date{13 December 2026}
+\newcommand{\mass}{\mathbf{1}^{\mathsf{T}}}
+
+\title[Two edge rewards and a forbidden-edge bound]{Two edge rewards, a trace comparison, and a forbidden-edge bound}
+\date{}
+
 \begin{document}
+
+\begin{abstract}
+We study additive jump statistics of the driven-dissipative wired Markov chain of activated random walk on an arbitrary finite transient network with positive finite sleep rates. Given two nonnegative edge rewards $w$ and $v$ with killed-walk expectations $p$ and $q$, we study the negative covariance $T^h(w, v)$ between the $w$-reward accumulated during stationary stabilization of an active input $h$ and the terminal $q$-potential, proving that the discrete Laplacian of its single-particle increment at every vertex $i$ lies between $0$ and $s_i(1 - s_i) p_i q_i$, where $s_i$ is the lone-particle sleep probability. As consequences we obtain an exact variance decomposition for every additive jump reward and a sharp Green-trace upper bound for the change in stationary mean particle count when internal transition probabilities increase at the expense of killing. We also bound the expected reward restricted to stabilizations avoiding an arbitrary set of forbidden directed edges.
+\end{abstract}
+
 \maketitle
 
-Take a finite killed network with transition matrix $P$ of zero diagonal and spectral radius below one, as in Section 2 of \texttt{lower.tex}. Write $G=(I-P)^{-1}$, let $s_i\in(0,1)$ be the probability of sleep in a lone test and let $u_i=1-s_i$. We use column measures and the results of \texttt{rewards.tex}, \texttt{trace.tex} and \texttt{insertion.tex}. We first sharpen the product bound of \texttt{trace.tex} and treat general nonnegative jump rewards. A final lemma addresses the related problem with a single reward.
+\section{Introduction}
 
-\section{Two rewards}
-For a nonnegative edge reward $w$, let $B_i^w$ be its sum along an ordinary killed walk from $i$, and $p_i=\E B_i^w$. A second nonnegative reward $v$ gives $q_i=\E B_i^v$. In this note use $\mathfrak q_i$ for the avoidance projection of \texttt{lower.tex} to distinguish it from this potential. Write $\pi$ for the stationary law, $f_q(\eta)=\sum_i q_i\eta_i$ and $J_h^w$ for the sum of rewards in a stationary stabilization of deterministic nonnegative integer drive $h$, with final bits $\eta$. Define
-\[
- T^h(w,v)=-\Cov(J_h^w,f_q(\eta)),\quad
- D_x(h)=T^{h+\delta_x}(w,v)-T^h(w,v),\quad
- \Gamma(h)=(I-P)D(h).
-\]
+Let $V$ be a nonempty finite vertex set equipped with a nonnegative substochastic transition matrix $P = (P_{ij})_{i,j \in V}$ having zero diagonal and spectral radius strictly less than~$1$. Attach an absorbing sink~$\partial$ with exit probability $P_{i\partial} = 1 - \sum_{j \in V} P_{ij}$ from each $i \in V$; parallel directed edges (both internal and to~$\partial$) may be distinguished by labels, with transition probability $P_e$ on each directed edge~$e$. Each site $i \in V$ has a positive finite sleep rate $\lambda_i \in (0, \infty)$. In \textbf{activated random walk} on $(V, P)$, an active particle at~$i$ jumps at rate~$1$ according to the edge probabilities out of~$i$ and attempts to sleep at rate~$\lambda_i$; a sleep attempt succeeds only when the particle is alone at~$i$, every arrival wakes a sleeping particle, and jumps to~$\partial$ remove the particle. Let
+\begin{equation*}
+ s_i = \frac{\lambda_i}{1 + \lambda_i} \in (0, 1)\,, \qquad
+ u_i = 1 - s_i = \frac{1}{1 + \lambda_i}\,, \qquad
+ a_i = \frac{u_i}{s_i} = \frac{1}{\lambda_i}\,.
+\end{equation*}
+Let $G = (I - P)^{-1}$ be the Green matrix of the killed random walk on~$V$. Identify stable configurations $\eta \in \{0, 1\}^V$ with subsets of~$V$, and write $\pi = \pi_P$ for the stationary distribution of the \textbf{wired Markov chain} on $\{0, 1\}^V$, obtained by stabilizing one initially active particle at every site of~$V$ as proved by \citet*[Theorem~1]{LL24} (see also \citet*[Section~4]{LS} and Section~\ref{sec:algebra}). Let $N(\eta) = \sum_{i \in V} \eta_i$.
+
+For a deterministic nonnegative edge reward $w(e) \geq 0$ (defined on every directed internal and sink edge~$e$), let $B_i^w$ denote the sum of $w(e)$ along an ordinary killed random walk started at $i \in V$, and let $p_i = \E_i[B_i^w]$. For a second nonnegative edge reward~$v$, define $q_i = \E_i[B_i^v]$ and the linear terminal potential $f_q(\eta) = \sum_{i \in V} q_i \eta_i$. Starting from a stationary configuration $\xi \sim \pi$, stabilizing a deterministic input $h \in \N_0^V$ (where $\N_0 = \{0, 1, 2, \ldots\}$) produces terminal bits $\eta \sim \pi$ and a total $w$-reward $J_h^w$. Writing $\delta_x \in \N_0^V$ for the unit coordinate vector at $x \in V$, define
+\begin{equation*}
+ T^h(w, v) = -\Cov\big(J_h^w, \, f_q(\eta)\big)\,, \qquad
+ D_x(h) = T^{h + \delta_x}(w, v) - T^h(w, v)\,, \qquad
+ \Gamma(h) = (I - P) D(h)\,.
+\end{equation*}
+
+Our first main theorem bounds $\Gamma_i(h)$ above and below, decomposes $\Var(J_h^w)$, and compares stationary mean particle counts across ordered transition matrices.
 
 \begin{theorem}\label{th:pair}
-For every $i$ and $h$,
-\begin{equation}\label{eq:pair}
- 0\le\Gamma_i(h)\le s_i u_i\,p_i q_i.
-\end{equation}
-If $h_i>0$, then $\Gamma_i(h)=0$. For the variance of the reward itself,
-\begin{equation}\label{eq:variance}
- \Var J_h^w=\sum_x h_x\Var B_x^w+2T^h(w,w).
-\end{equation}
-Thus the variance increment at $x$ is between $\Var B_x^w$ and
-\[
- \Var B_x^w+2\sum_i G_{xi}s_i u_i p_i^2 .
-\]
-For total exits $p=q=\mathbf1$, the factor $s_i$ in \eqref{eq:pair} improves the general charge estimate of \texttt{trace.tex}. Its comparison of stationary mean counts between two kernels therefore also holds with $s_i u_i$ in place of $u_i$.
+Let $(V, P, (\lambda_i)_{i \in V})$ be a finite transient network with zero diagonal as above, and let $w, v$ be deterministic nonnegative edge rewards.
+\begin{enumerate}
+ \item[(i)] \underline{\emph{Two-reward Laplacian bound}}: For every $h \in \N_0^V$ and every $i \in V$,
+ \begin{equation}\label{eq:pair}
+  0 \leq \Gamma_i(h) \leq s_i u_i p_i q_i\,,
+ \end{equation}
+ and $\Gamma_i(h) = 0$ whenever $h_i > 0$.
+ \item[(ii)] \underline{\emph{Variance identity and increment bound}}: For every $h \in \N_0^V$,
+ \begin{equation}\label{eq:variance}
+  \Var(J_h^w) = \sum_{x \in V} h_x \Var(B_x^w) + 2 T^h(w, w)\,.
+ \end{equation}
+ Consequently, for every $x \in V$, the variance increment $\Var(J_{h + \delta_x}^w) - \Var(J_h^w)$ lies between $\Var(B_x^w)$ and $\Var(B_x^w) + 2 \sum_{i \in V} G_{xi} s_i u_i p_i^2$.
+ \item[(iii)] \underline{\emph{Green-trace comparison of stationary mean counts}}: If $P_1$ is a second nonnegative substochastic matrix on~$V$ with zero diagonal, spectral radius strictly less than~$1$, and $P \leq P_1$ entrywise (with killing probabilities adjusted accordingly and the same sleep rates), then with $G_1 = (I - P_1)^{-1}$,
+ \begin{equation}\label{eq:trace}
+  0 \leq \pi_{P_1} N - \pi_P N \leq \sum_{i \in V} s_i u_i (G_{1, ii} - G_{ii})\,.
+ \end{equation}
+\end{enumerate}
 \end{theorem}
 
-\begin{proof}
-Let $A_h$ be the addition kernel of $h$, let $A_i$ denote a single addition at $i$ and let $B_i$ without a superscript be the transition kernel of sending one jump from $i$ and stabilizing, without affecting a possible sleeper there before that jump. Denote the expected $v$-reward of the latter experiment on stable bits $\zeta$ by $\ell_i^v(\zeta)$. This includes the initial jump. Conservation with the potential $q$ gives
-\[
- \E_\zeta f_q(\text{output of } B_i)
-      = f_q(\zeta)+q_i-\ell_i^v(\zeta).
-\]
-Indeed each jump from $j$ to $k$ has mean reward $q_j-(Pq)_j$, the expected loss of potential, with $q_\partial=0$. The next jump direction is fresh. Set $Q_i$ equal to $\mathfrak q_i$ embedded with $i$ empty. As in Lemma 2 of \texttt{trace.tex}, $A_i-B_i$ vanishes on the kernel of this projection, and on a vacant $i$ it compares filling $i$ with sending a jump. Thus
-\[
- \langle f_q,(A_i-B_i)\mu\rangle
-       =s_i\langle\ell_i^v,Q_i\mu\rangle .
-\]
-Use the terminal column $\nu_w$ weighted by $w$ in the saturated experiment from one active per site. By \texttt{rewards.tex},
-\[
- T^h(w,v)=\langle f_q,(A_h-I)\nu_w\rangle,
- \qquad \Gamma_i(h)=s_i\langle\ell_i^v,Q_i A_h\nu_w\rangle .
-\]
-The column after projection is nonnegative by the cone property there and zero when $h_i>0$ by intertwining.
+Our second main result controls the expected jump reward restricted to stabilizations that avoid an arbitrary prescribed set of forbidden directed edges. For a set $F$ of directed edges and a nonnegative edge reward~$w$, let $p_x^F$ denote the expected $w$-reward accumulated by an ordinary killed random walk from~$x$ strictly before its first traversal of an edge in~$F$ (or along its entire path if it avoids~$F$), and let $E_h$ be the event that no edge in~$F$ is traversed during stationary stabilization of~$h$.
 
-For $h_i=0$, set $U=V\setminus\{i\}$. On $U$ use the trace of the walk including all the marks of passages through $i$. Its stationary law is denoted by $\nu$. Write $b$ for the jump row at $i$, including the sink, and $A$ for one input from $b$ followed by trace stabilization. Use the kernels $C$ and $D$ of \texttt{insertion.tex} with $A=C+AD$. Specifically, send a pending particle at $i$ along $b$. Keep a first return and route subsequent returns until $U$ is stable. The output on $U$ is counted by $C$ if there was no return and by $D$ otherwise, with a particle again pending in the second case. Use $C_w$ for $C$ weighted by the total $w$-reward of this stage.
+\begin{theorem}\label{th:avoid}
+For every finite transient network $(V, P, (\lambda_i)_{i \in V})$ with zero diagonal, every nonnegative edge reward~$w$, every set~$F$ of directed edges, and every $h \in \N_0^V$,
+\begin{equation}\label{eq:avoid}
+ \E\big[\ind_{E_h} J_h^w\big] \leq h \cdot p^F\,.
+\end{equation}
+\end{theorem}
 
-Let $A_h^0$ add $h$ on $U$ and retain only outcomes with no arrival at $i$. Write $\pi_i^1$ for the unnormalized slice on $U$ with $i$ occupied. The convolution of saturated jump counts in \texttt{rewards.tex} gives
-\[
- \mathfrak q_i\nu_w=(u_i/s_i) C_w\pi_i^1 .
-\]
-Indeed the terms for the reward accumulated before the forced release cancel in this projection. Intertwining for $A_h$ and the insertion identity now give, writing $\ell_i^v$ on $U$ with $i$ vacant,
-\begin{equation}\label{eq:last}
- \Gamma_i(h)=s_i u_i\sum_{k\ge0}u_i^k
-       \big\langle\ell_i^v,A_h^0 C_w D^k\nu\big\rangle .
+\subsection{Strategy of the proof}
+
+In Section~\ref{sec:algebra}, we develop the edge-weighted addition algebra and site-exclusion cone on finite networks (allowing self-loops, which arise when tracing onto a reduced vertex set), establish negative covariance between increasing terminal functions and jump counts (Lemma~\ref{le:negcov}), and derive a walk-path expansion for weighted masses (Lemma~\ref{le:walk-exp}). In Section~\ref{sec:insert}, we trace the walk onto $U = V \setminus \{i\}$ and prove the resolvent formula expressing the occupied slice~$\pi_i^1$ in terms of the trace stationary law~$\nu$ and the return kernel~$\widetilde{D}$ (Lemma~\ref{le:insert}). Section~\ref{sec:proof-pair} combines Lemmas~\ref{le:negcov} and~\ref{le:insert} with a stopped martingale decomposition and a single-edge redirection derivative to prove Theorem~\ref{th:pair}. Finally, Section~\ref{sec:proof-avoid} applies Lemma~\ref{le:walk-exp} with zero weights on~$F$ to prove Theorem~\ref{th:avoid}.
+
+Throughout, inequalities between vectors or measures are coordinatewise, $\langle f, \mu \rangle = \sum_\eta f(\eta)\mu(\eta)$, $\mass\mu = \sum_\eta \mu(\eta)$, and $\|\mu\|_1 = \sum_\eta |\mu(\eta)|$.
+
+\section{Edge-weighted addition operators and negative covariances}\label{sec:algebra}
+
+In this section we work on a finite transient network $(V, P, (\lambda_i)_{i \in V})$ where self-loops $P_{ii} \geq 0$ are permitted (with $P_{ii} < 1$ automatically by transience). Allowing self-loops is needed in Section~\ref{sec:proof-pair} because tracing a loopless network onto $U = V \setminus \{i\}$ introduces self-loops on~$U$.
+
+\subsection{Weighted operators and the site-exclusion cone}
+
+In the sitewise instruction representation, each site $i \in V$ carries an independent stack of i.i.d.\ instructions, each a sleep attempt with probability~$s_i$ and a jump along a directed edge~$e$ exiting~$i$ with probability $u_i P_e$. Ignoring self-loops leaves the occupancy unchanged at every step, so given initial bit $b \in \{0, 1\}$ and $\ell \geq 1$ arrivals from outside (or initially), the total number of non-loop departures needed to reach local stability is nondecreasing in~$\ell$ (and~$0$ at $\ell = 0$), and every step along a labeled edge (including self-loops) is determined up to order by the same first-excess comparison. Hence the Abelian property holds for total counts of all directed edges (including self-loops and labeled sink edges). Stabilization terminates almost surely with finite moments of all orders because a bounded batch of instructions routes particles along shortest paths to~$\partial$ with uniformly positive probability. Holding one active particle at each site and routing excess particles by compulsory jumps to~$\partial$ verifies that $\pi = \mathcal{L}_V(\ind_V)$ is the unique stationary distribution of the wired Markov chain~\citep[Theorem~1]{LL24}.
+
+Assign to every directed edge~$e$ (internal, self-loop, or sink) a weight $z_e \in [0, 1]$, and write $z^J = \prod_e z_e^{J(e)}$ for a vector~$J$ of directed edge counts. Let $\mathcal{M}(V) = \R^{\{0, 1\}^V}$ denote the space of signed column measures on $\{0, 1\}^V$, with standard basis $\delta_T$ ($T \subseteq V$). For each $i \in V$, let $\mathsf{A}_i(z)$ be the linear operator on $\mathcal{M}(V)$ corresponding to adding one active particle at~$i$ and stabilizing, multiplying each outcome by~$z^J$ for the edges traversed during that stabilization. For $D \subseteq V$, define $\mathsf{A}_j^D(z)$ on $\mathcal{M}(V \setminus D)$ for $j \in V \setminus D$ by assigning weight~$0$ to every outcome with a jump entering~$D$, and set $\mathsf{A}_j^D(z) = 0$ for $j \in D$. For all $i \in V$, define operators on $\mathcal{M}(V \setminus D)$ by
+\begin{equation*}
+ \mathsf{B}_i^D(z) = \sum_{e = (i, j) :\, j \in V} P_e z_e \mathsf{A}_j^D(z) + \left(\sum_{e :\, i \to \partial} P_e z_e\right)\id \quad\text{and}\quad \mathsf{R}_i^D(z) = s_i^{-1} \mathsf{A}_i^D(z) - a_i \mathsf{B}_i^D(z)\,,
+\end{equation*}
+omitting the superscript when $D = \varnothing$ and omitting~$(z)$ when $z \equiv 1$. Note that even when $P_{ii} > 0$, adding two active particles at~$i$ forces one jump out of~$i$ carrying weight~$z_e$ (and returning to~$i$ when $e$ is a self-loop, producing $P_e z_e \mathsf{A}_i^D(z)^2$ inside $\mathsf{A}_i^D(z)\mathsf{B}_i^D(z)$), while conditioning on the first instruction at a vacant site $i \notin D$ gives $\mathsf{A}_i^D(z)\delta_S = s_i \delta_{S \cup \{i\}} + u_i \mathsf{B}_i^D(z)\delta_S$. Hence
+\begin{equation}\label{eq:alg}
+ \mathsf{A}_i^D(z)\big(\mathsf{A}_i^D(z) - \mathsf{B}_i^D(z)\big) = 0 \quad (i \in V) \qquad \text{and} \qquad \prod_{i \in T} \mathsf{R}_i^D(z)\delta_\varnothing = \delta_T \quad (T \subseteq V \setminus D)\,.
 \end{equation}
 
-Compare the sum to a trace experiment started from $\nu$. Run a full $A$ by repeated $D$ stages and a final $C$, then stabilize $h$ in the trace and perform another $A$. Assign the actual rewards for the original jumps, so a trace jump through $i$ earns both rewards. Each of the two $A$ operations also earns its first jump's reward. Denote their respective totals by $Y^w$ and $Z^v$ for rewards $w$ and $v$. No reward on the intervening drive $h$ is counted. In the sum in \eqref{eq:last}, drop $u_i^k$, increase the reward of the final $C$ to that of the entire first $A$ and allow the intervening $h$ to use the full trace kernel. All terms are nonnegative. Finally $\ell_i^v$ with $i$ vacant is bounded by the expected reward of a full $A$ from the same bits. To see this, give the vacant $i$ the same sequence of outgoing destinations, making it transparent in the second experiment. The total number of departures there at each possible input count can only increase. The first-excess comparison from \texttt{lower.tex} orders the jump counts everywhere, hence the uses of each directed edge as well. This works also with the initial jump held fixed. Consequently
-\[
- \Gamma_i(h)\le s_i u_i\,\E[Y^w Z^v].
-\]
+At each fixed weight vector $z \in [0, 1]^E$, reducing non-squarefree monomials of bounded degree in the commutative algebra generated by $(\mathsf{A}_i(z))_{i \in V}$ modulo $\mathsf{A}_i^2 = \mathsf{A}_i \mathsf{B}_i(z)$ yields a finite linear system $(I - K(z)) u = L(z) v$, where $0 \leq K(z) \leq K(\ind)$ entrywise and $K(\ind)$ is the transient excess-routing transition matrix (self-loops do not obstruct eventual exit to~$\partial$). Hence $I - K(z)$ is invertible, the $2^{|V|}$ squarefree monomials span, and~\eqref{eq:alg} implies that evaluation on~$\delta_\varnothing$ is a linear isomorphism onto $\mathcal{M}(V)$ (and likewise on every $V \setminus D$).
 
-The trace experiment has $\E Y^w=p_i$ and $\E Z^v=q_i$. Conditional on the first jump from $i$, the reward is a constant plus a stationary trace reward from its destination. For the sink there is no further reward. The terminal bits of a full $A$ have law $\nu$ even given this first jump. On the trace, regard each two-step route through $i$ as a labelled edge, retaining self-loops. Abelianness on the transparent network justifies doing the return stages in place of immediate routing, with the same joint law of terminal bits and the original edge counts. One can fix the initial jump in this comparison and order only the subsequent topplings.
+Substitution $\mathsf{A}_j(z) \mapsto \mathsf{A}_j^D(z)$ therefore defines a linear map $\mathfrak{q}_D(z)\colon \mathcal{M}(V) \to \mathcal{M}(V \setminus D)$ intertwining $\mathsf{A}_j(z)$ with $\mathsf{A}_j^D(z)$ and composing across disjoint subsets to the union. Let $\mathfrak{e}_D\colon \mathcal{M}(V \setminus D) \to \mathcal{M}(V)$ embed measures with~$D$ empty; then $\mathfrak{q}_D(z)\mathfrak{e}_D = \id$. For singletons $D = \{i\}$, write $\mathfrak{q}_i(z) = \mathfrak{q}_{\{i\}}(z)$ and $\mathfrak{Q}_i(z) = \mathfrak{e}_{\{i\}}\mathfrak{q}_i(z)$. Since $\mathsf{R}_i^{\{i\}}(z) = -a_i \mathsf{B}_i^{\{i\}}(z)$, decomposing $\mu$ into its slices $\mu_i^0, \mu_i^1 \in \mathcal{M}(V \setminus \{i\})$ at $\eta_i = 0$ and $\eta_i = 1$ yields
+\begin{equation}\label{eq:proj}
+ \mathfrak{q}_i(z)\mu = \mu_i^0 - a_i \mathsf{B}_i^{\{i\}}(z)\mu_i^1\,.
+\end{equation}
+Notice that substituting $\mathsf{A}_i^{\{i\}}(z) = 0$ discards every return to~$i$, including an immediate self-loop at~$i$.
 
-For clarity, Theorem 1 of \texttt{rewards.tex} applies to jump rewards on a network with self-loops. Keep the loops when measuring rewards. In the weighted algebra the relation $A_j(A_j-B_j)=0$ still holds by the compulsory jump, even if a term of $B_j$ contains $A_j$ itself. The empty-site identity for $R_j$ follows by the first instruction and also holds. The transient excess-routing system remains invertible, since loops do not obstruct termination. The substitution $A_j=0$ still discards every jump back to $j$, now including an immediate loop. This proves the required weighted projection identity by the same basis argument as in Section 2 of \texttt{lower.tex}. The unweighted cone comparisons, the saturated convolution, and the proof by routing excess inputs before the saturated stabilization in \texttt{rewards.tex} all apply verbatim. In particular the expected reward is the ordinary walk mean, which also follows by conservation of the expected number of arrivals at stationarity.
+Following the cone method inspired by \citet*[Lemma~7 and Section~3]{Forien}, define for each $z \in [0, 1]^E$ the cone $\mathcal{K}_z = \{\mu \in \mathcal{M}(V) : \mu \geq 0 \text{ and } \mathfrak{Q}_i(z)\mu \geq 0 \text{ for all } i \in V\}$ (writing $\mathcal{K} = \mathcal{K}_{\ind}$ at $z \equiv 1$) and the operators $\mathcal{M}_i(z) = \id - s_i \mathfrak{Q}_i(z)$.
 
-The expected reward of the last $A$ given its starting bits is increasing, by the same comparison of jump counts with more initial sleepers used in \texttt{trace.tex}. With this increasing test, conditional on each internal first destination of the initial $A$, the covariance with its reward is nonpositive even across the intervening $h$. Indeed its negative is the difference of the two ordered quantities in Theorem 1 of \texttt{rewards.tex} for the first input plus $h$ and for $h$ alone. In the sink case the first reward is constant. The mean of the final reward is $q_i$ in all cases, so $\E[Y^w Z^v]\le p_iq_i$. The empty $U$ case also follows immediately with just the two independent initial jumps. This proves \eqref{eq:pair}.
+\begin{lemma}\label{le:cone-walk}
+For every weight vector $z \in [0, 1]^E$:
+\begin{enumerate}
+ \item[(i)] We have $\pi \in \mathcal{K}_z$, and for every $\mu \in \mathcal{K}_z$ and every $i, j \in V$, both $\mathsf{A}_j(z)\mu$ and $\mathcal{M}_j(z)\mu$ belong to~$\mathcal{K}_z$, with $\mass\mathcal{M}_j(z)\mu \leq \mass\mu$.
+ \item[(ii)] For every $i \in V$, $(\mathsf{A}_i(z) - \mathsf{B}_i(z))(\id - \mathfrak{Q}_i(z)) = 0$ and
+ \begin{equation}\label{eq:AM}
+  \mathsf{A}_i(z) = s_i \mathsf{R}_i(z)\mathfrak{Q}_i(z) + \mathsf{B}_i(z)\mathcal{M}_i(z)\,.
+ \end{equation}
+ \item[(iii)] At $z \equiv 1$, for every $\mu \in \mathcal{K}$, every coordinatewise nondecreasing $f\colon \{0, 1\}^V \to \R$, and every $h_1 \leq h_2$ in~$\N_0^V$, we have $\langle f, \mathsf{A}_{h_1}\mu \rangle \leq \langle f, \mathsf{A}_{h_2}\mu \rangle$, where $\mathsf{A}_h = \prod_{i \in V} \mathsf{A}_i^{h_i}$.
+\end{enumerate}
+\end{lemma}
 
-For \eqref{eq:variance} let $\xi$ denote the initial bits. Along a jump $j\to k$ use the centered increment $w(j,k)-p_j+p_k$ with $p_\partial=0$. Labelled parallel edges are treated separately. Its sum $M$ is a stopped martingale and
-\[
- J_h^w-h\cdot p=M+f_p(\xi)-f_p(\eta).
-\]
-The conditional mean of $M$ at the start is zero. Its second moment equals $\sum_x h_x\Var B_x^w$ by orthogonality, since the mean number of departures at each site is the same as for independent ordinary walks from $h$. The latter fact follows by equating mean arrivals and departures at every site and inverting $I-P$. All second moments exist by the finite bounded-batch estimate. Now
-\[
- \Var J_h^w+2\Cov(J_h^w,f_p(\eta))
-    =\Var(M+f_p(\xi))-\Var f_p(\eta)=\E M^2,
-\]
-as required. Multiply \eqref{eq:pair} by the Green matrix for the increment bound. The mean comparison follows by taking $v$ to mark all exits and $w$ to mark a sink edge divided by its probability in the proof of Theorem 1 of \texttt{trace.tex}.
+\begin{proof}
+At $z \equiv 1$, $\pi = \mathsf{A}_{\ind_V}\delta_\varnothing$ contains an addition at every~$i$, so $\mathfrak{q}_i\pi = 0$ and hence $\pi_i^0 = a_i \mathsf{B}_i^{\{i\}}\pi_i^1$. Since $0 \leq \mathsf{B}_i^{\{i\}}(z) \leq \mathsf{B}_i^{\{i\}}$, \eqref{eq:proj} gives $\mathfrak{q}_i(z)\pi \geq 0$, so $\pi \in \mathcal{K}_z$. Intertwining gives $\mathfrak{q}_i(z)\mathsf{A}_j(z)\mu = \mathsf{A}_j^{\{i\}}(z)\mathfrak{q}_i(z)\mu \geq 0$ for $\mu \in \mathcal{K}_z$, so $\mathsf{A}_j(z)\mathcal{K}_z \subseteq \mathcal{K}_z$. For $i \ne j$ and $\mu \in \mathcal{K}_z$, applying~\eqref{eq:proj} at~$i$ to $\mathfrak{Q}_j(z)\mu$ and discarding outcomes visiting~$j$ from the subtracted term yields $\mathfrak{Q}_i(z)\mathfrak{Q}_j(z)\mu \leq \mathfrak{e}_{\{i,j\}}\mathfrak{q}_{\{i,j\}}(z)\mu$; conversely, projecting off~$i$ first and dropping the subtracted term at~$j$ yields $\mathfrak{e}_{\{i,j\}}\mathfrak{q}_{\{i,j\}}(z)\mu \leq \mathfrak{Q}_i(z)\mu$. By idempotence this also holds for $i = j$. Since $0 \leq \mathfrak{Q}_j(z)\mu \leq \mu$, we get $0 \leq \mathcal{M}_j(z)\mu \leq \mu$ and $\mathfrak{Q}_i(z)\mathcal{M}_j(z)\mu \geq (1 - s_j)\mathfrak{Q}_i(z)\mu \geq 0$, proving~(i).
+
+Under the squarefree-basis isomorphism, $\ker\mathfrak{q}_i(z) = \operatorname{im}(\id - \mathfrak{Q}_i(z))$ is spanned by squarefree monomials containing~$\mathsf{A}_i(z)$, so~\eqref{eq:alg} implies $(\mathsf{A}_i(z) - \mathsf{B}_i(z))(\id - \mathfrak{Q}_i(z)) = 0$. Expanding with $s_i \mathsf{R}_i(z) = \mathsf{A}_i(z) - u_i \mathsf{B}_i(z)$ yields~\eqref{eq:AM}, proving~(ii).
+
+At $z \equiv 1$, subtracting~$\id$ in~\eqref{eq:AM} gives $(\mathsf{A}_i - \id)\mu = s_i(\mathsf{R}_i - \id)\mathfrak{Q}_i\mu + \sum_{j \in V} P_{ij}(\mathsf{A}_j - \id)\mathcal{M}_i\mu$. For nondecreasing~$f$ and $\mu \in \mathcal{K}$, the first term pairs nonnegatively with~$f$ because $\mathsf{R}_i$ fills vacant~$i$ on $\mathfrak{Q}_i\mu \geq 0$. Iterating along the killed walk~$P$ (keeping every column in~$\mathcal{K}$ by~(i)) leaves a remainder bounded by $2\|f\|_\infty \|\mu\|_1 \sum_j (P^\ell)_{ij} \to 0$ as $\ell \to \infty$, proving $\langle f, (\mathsf{A}_i - \id)\mu \rangle \geq 0$. Iterating one particle at a time gives~(iii).
 \end{proof}
 
-\section{One reward with avoidance}
-For nonnegative edge rewards $w$ and a forbidden set $F$ of directed edges, let $p_x^F$ be the expected ordinary walk reward strictly before the first use of $F$, or the entire reward on paths avoiding $F$. Write $E_h$ for avoidance of $F$ throughout the stationary stabilization.
-\begin{lemma}\label{le:avoid}
-For every drive $h$,
-\begin{equation}\label{eq:avoid}
- \E[\ind_{E_h} J_h^w]\le h\cdot p^F .
+\subsection{Negative covariances and weighted walk-path expansion}
+
+Let $\eta_*$ and $J_*$ denote the terminal configuration and directed edge-count vector obtained by stabilizing one initially active particle at every site of~$V$ from the empty state (so $\eta_* \sim \pi$). For a deterministic nonnegative edge reward~$w$, define the column measure $\nu_w \in \mathcal{M}(V)$ by
+\begin{equation*}
+ \nu_w(\zeta) = \E\big[(w \cdot J_*)\ind_{\{\eta_* = \zeta\}}\big] \qquad (\zeta \in \{0, 1\}^V)\,.
+\end{equation*}
+
+\begin{lemma}\label{le:negcov}
+Let $(V, P, (\lambda_i)_{i \in V})$ be a finite transient network (allowing self-loops), let $w$ be a deterministic nonnegative edge reward, and let $f\colon \{0, 1\}^V \to \R$ be coordinatewise nondecreasing. Then $\nu_w \in \mathcal{K}$, and for every $h \in \N_0^V$,
+\begin{equation}\label{eq:T-formula}
+ -\Cov\big(f(\eta), \, w \cdot J_h\big) = \big\langle f, \, (\mathsf{A}_h - \id)\nu_w \big\rangle\,,
+\end{equation}
+which is nonnegative and nondecreasing in every coordinate of~$h$. Moreover, if $g, h \in \N_0^V$, $Y_g = w \cdot J_g$ is the reward of stabilizing~$g$ from $\xi \sim \pi$, and $\eta_{g + h}$ is the terminal configuration after subsequently stabilizing~$h$, then $\Cov(Y_g, f(\eta_{g + h})) \leq 0$.
+\end{lemma}
+
+\begin{proof}
+For every weight vector $z \in (0, 1)^E$, let $\pi(z) = \mathsf{A}_{\ind_V}(z)\delta_\varnothing$ be the edge-weighted terminal column starting from one active particle per site. Because $\ind_V$ adds a particle at every site~$i$, intertwining gives $\mathfrak{q}_i(z)\pi(z) = 0$, so~\eqref{eq:proj} yields
+\begin{equation}\label{eq:conv-pi}
+ \pi_i^0(z) = a_i \mathsf{B}_i^{\{i\}}(z)\pi_i^1(z)\,.
+\end{equation}
+By uniqueness of convergent multivariate power series on $(0, 1)^E$, identity~\eqref{eq:conv-pi} holds as a convolution of edge-count distributions: weighting the slice $\eta_{*, i} = 0$ by $w \cdot J_*$ equals $a_i$ times the slice $\eta_{*, i} = 1$ pushed forward by the no-return jump kernel $\mathsf{B}_i^{\{i\}}$ and weighted by the sum of the reward already accumulated before the forced jump plus the reward $w \cdot J^{\mathrm{nr}}$ of the no-return jump experiment itself. That is,
+\begin{equation}\label{eq:q-nu}
+ \mathfrak{q}_i \nu_w = (\nu_w)_i^0 - a_i \mathsf{B}_i^{\{i\}}(\nu_w)_i^1 = a_i \mathsf{B}_{i, w}^{\{i\}} \pi_i^1 \geq 0\,,
+\end{equation}
+where $\mathsf{B}_{i, w}^{\{i\}}$ denotes the operator $\mathsf{B}_i^{\{i\}}$ weighted by the reward $w \cdot J^{\mathrm{nr}}$ of the forced jump and its no-return stabilization on $V \setminus \{i\}$. Thus $\nu_w \in \mathcal{K}$.
+
+To prove~\eqref{eq:T-formula}, realize the stationary start $\xi \sim \pi$ for the addition of~$h$ by first running the experiment from~$\ind_V$ (producing $(\eta_*, J_*)$) and then adding~$h$ (producing $(\eta, J_h)$). The terminal column weighted by $w \cdot (J_* + J_h)$ equals $\mathsf{A}_h \nu_w + \E[(w \cdot J_h)\ind_{\{\eta = \cdot\}}]$. By the Abelian property, we may instead hold one active particle at every site of~$V$, route the excess~$h$ particles first by compulsory jumps to~$\partial$ (accumulating an independent ordinary-walk reward of mean $h \cdot p$), and finally stabilize the held $\ind_V$ particles on fresh stacks; this yields the exact same weighted column $\nu_w + (h \cdot p)\pi$. Comparing total mass gives $\E[w \cdot J_h] = h \cdot p$, and subtracting yields $\E[(w \cdot J_h)\ind_{\{\eta = \cdot\}}] - (h \cdot p)\pi = (\id - \mathsf{A}_h)\nu_w$. Pairing with~$-f$ establishes~\eqref{eq:T-formula}. Nonnegativity and monotonicity in~$h$ follow from $\nu_w \in \mathcal{K}$ and Lemma~\ref{le:cone-walk}(iii).
+
+For the final statement, decomposing $w \cdot J_{g + h} = Y_g + Y_h$ (where $(Y_h, \eta_{g + h})$ has the stationary joint law for~$h$) gives $-\Cov(Y_g, f(\eta_{g + h})) = \langle f, (\mathsf{A}_{g + h} - \mathsf{A}_h)\nu_w \rangle \geq 0$ by monotonicity in~$h$.
+\end{proof}
+
+We also record the walk-path expansion of $\mass(\mathsf{A}_h(z)\pi)$ needed in Section~\ref{sec:proof-avoid}. Write an ordinary killed random walk from $x \in V$ as its sequence of directed edges $e_1, \ldots, e_m$, where $e_a$ starts at $i_a \in V$, $e_1, \ldots, e_{m-1}$ are internal, and $e_m$ enters~$\partial$; set $\gamma_\ell = (i_1, \ldots, i_\ell)$ and $\mathcal{M}_{\gamma_\ell}(z) = \mathcal{M}_{i_\ell}(z) \cdots \mathcal{M}_{i_1}(z)$.
+
+\begin{lemma}\label{le:walk-exp}
+For every finite transient network $(V, P, (\lambda_i)_{i \in V})$ with zero diagonal, every edge weight vector $z \in [0, 1]^E$, every $h \in \N_0^V$, and every $x \in V$,
+\begin{equation}\label{eq:walk-exp}
+ \mass\big(\mathsf{A}_h(z)\pi\big) - \mass\big(\mathsf{A}_{h + \delta_x}(z)\pi\big)
+ = \E_x\!\left[\sum_{\ell=1}^m \left(\prod_{a < \ell} z_{e_a}\right)(1 - z_{e_\ell})\,\mass\big(\mathcal{M}_{\gamma_\ell}(z)\mathsf{A}_h(z)\pi\big)\right]\,.
 \end{equation}
 \end{lemma}
-\begin{proof}
-Give each edge the weight $z_e=0$ for $e\in F$ and $z_e=\exp(-t w(e))$ elsewhere, $t\ge0$. Write $S_h(t)$ for the expectation of the product of weights in the stationary stabilization. The weighted walk expansion from Proposition 3 of \texttt{odometer.tex}, or Section 4 of \texttt{lower.tex} with these weights, gives
-\[
- S_h(t)-S_{h+\delta_x}(t)=
- \E_x\sum_{l=1}^m \left(\prod_{a<l}z_{e_a}\right)(1-z_{e_l})
-      \mass M_{\gamma_l}(z)A_h(z)\pi .
-\]
-Here $e_1,\ldots,e_m$ are the edges of a killed walk from $x$ and $\gamma_l$ is the list of its first $l$ departure sites. The matrices $M_j(z)=I-s_j Q_j(z)$, with the weighted no-return projections, are applied in chronological order. As in \texttt{lower.tex}, the starting column $\pi$ belongs to the cone at these weights by the projection formula. The updates and additions preserve that cone and do not increase the masses, so every last factor is at most one. The matrices also have nonnegative entries nonincreasing in $t$, by the block formula for $M_j$ and the path definitions of the additions. Zero weights follow directly or by continuity.
 
-In taking the difference of this display between $t$ and zero, all terms for a first forbidden edge can only decrease. For ordinary edges before it the increase is bounded above by $t w(e_l)$, and after it every term vanishes. Therefore
-\[
- S_h(t)-S_{h+\delta_x}(t)-S_h(0)+S_{h+\delta_x}(0)\le t p_x^F .
-\]
-Sum over an arbitrary ordering of the inputs and use $S_0(t)=1$. Division by $t$ and passage to zero give \eqref{eq:avoid}.
+\begin{proof}
+Since $\mathsf{R}_i(z)$ fills vacant~$i$ with zero jumps, $\mass(\mathsf{R}_i(z)\mathfrak{Q}_i(z)\mu) = \mass(\mathfrak{Q}_i(z)\mu)$. Taking total mass in~\eqref{eq:AM} for every $\mu \in \mathcal{K}_z$ gives
+\begin{equation*}
+ \mass\mu - \mass\mathsf{A}_i(z)\mu
+ = \sum_{e \text{ from } i} P_e (1 - z_e)\mass\mathcal{M}_i(z)\mu
+ + \sum_{e = (i, j) :\, j \in V} P_e z_e \big(\mass\mathcal{M}_i(z)\mu - \mass\mathsf{A}_j(z)\mathcal{M}_i(z)\mu\big)\,.
+\end{equation*}
+Iterating this identity~$L$ times from $\mu = \mathsf{A}_h(z)\pi \in \mathcal{K}_z$ at $i = x$ keeps every intermediate column in~$\mathcal{K}_z$ with mass at most~$1$ by Lemma~\ref{le:cone-walk}(i). The remainder after~$L$ steps is at most $\P_x(m > L) \to 0$ as $L \to \infty$, proving~\eqref{eq:walk-exp}.
 \end{proof}
 
-For example, let $F$ consist of arrivals at a site $i$ and $w$ mark sink exits. For a drive distributed as one jump from $i$, counting that jump as well, the upper bound is the walk probability of absorption before returning, $1/G_{ii}$. Thus with $w$ marking sink exits,
-\[
- s_i\mass Q_i\nu_w \le u_i/G_{ii}.
-\]
-Indeed for this mass use the first projected column in the proof above, leave the original sleeper in place on the no-return event, then drop the requirement that the site was occupied. This conclusion concerns the unweighted mass. In \eqref{eq:last} the second reward can depend on the state left by the first. The one-reward avoidance argument does not give the same escape factor there. Neither estimate settles the subvolume variance question in dimension two or three.
+\section{Inserting one vertex into the trace network}\label{sec:insert}
+
+In this section we return to a loopless finite transient network $(V, P, (\lambda_i)_{i \in V})$ and relate the occupied slice~$\pi_i^1$ of~$\pi$ at a chosen vertex $i \in V$ to the stationary distribution~$\nu$ of the trace network on $U = V \setminus \{i\}$.
+
+Fix $i \in V$ and set $U = V \setminus \{i\}$. Trace the killed random walk~$P$ onto~$U$ by recording its first return to~$U$ (or absorption at~$\partial$) after at least one step, keeping each two-step passage $j \to i \to k$ as a distinct labeled edge on~$U$ (including self-loops $j \to i \to j$ and exits $j \to i \to \partial$). The resulting substochastic transition matrix on~$U$ is $\widetilde{P}_{jk} = P_{jk} + P_{ji} P_{ik}$ ($j, k \in U$), which is transient because~$P$ is transient. Keep the original sleep rates $(\lambda_j)_{j \in U}$ on~$U$, and let~$\nu$ denote the stationary distribution of the wired Markov chain on this trace network.
+
+Let $b$ denote the one-step jump distribution out of~$i$ on $U \cup \{\partial\}$ (with probabilities $P_e$ on edges~$e$ exiting~$i$), and let $A$ denote the linear operator on $\mathcal{M}(U)$ obtained by adding one active particle according to~$b$ (doing nothing if~$\partial$ is drawn) and stabilizing in the trace network. Equivalently, $A$ stabilizes one pending active particle at~$i$ on the network $V$ with site~$i$ made to have sleep rate~$0$ (so every particle at~$i$ jumps immediately along~$b$). Define two unnormalized transition kernels $C$ and $\widetilde{D}$ on $\mathcal{M}(U)$ as follows: starting from a stable configuration on~$U$ and one pending active particle at~$i$, route that particle out of~$i$ according to~$b$; during the ensuing stabilization on~$U$, hold the first particle that returns to~$i$ (if present) and route every subsequent arrival at~$i$ immediately according to~$b$ until~$U$ is stable. Let $C$ record the terminal law on~$U$ on the event of no return to~$i$, and let $\widetilde{D}$ record the terminal law on~$U$ on the event of at least one return to~$i$ (leaving one active particle pending at~$i$). Notice that $C$ coincides with the no-return jump operator $\mathsf{B}_i^{\{i\}}$ of Section~\ref{sec:algebra}.
+
+\begin{lemma}\label{le:insert}
+For the trace network on $U = V \setminus \{i\}$ with stationary distribution~$\nu$ and kernels $A, C, \widetilde{D}$ defined above,
+\begin{equation*}
+ A = C + A\widetilde{D} \qquad \text{and} \qquad \pi_i^1 = s_i (I - u_i \widetilde{D})^{-1}\nu = s_i \sum_{k=0}^\infty u_i^k \widetilde{D}^k \nu\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+On the network~$V$ with sleep rate~$0$ at~$i$, Abelianness and almost sure termination hold (as a limit of positive sleep rates $\lambda_i \downarrow 0$ with uniform bounded-batch termination, or directly because every arrival at~$i$ simply jumps out along~$b$). Routing every arrival at~$i$ immediately yields~$A$, while holding the first return at~$i$ until~$U$ stabilizes and then routing it on the fresh remaining stacks yields $C + A\widetilde{D}$, proving $A = C + A\widetilde{D}$.
+
+Now sample $\pi$ on~$V$ by starting with one active particle at every site of~$V$. Hold one active particle at~$i$ while stabilizing~$U$ completely, routing every particle arriving at~$i$ immediately out along~$b$ (legal because the held particle keeps~$i$ active). When~$U$ first becomes stable with only the single held particle remaining at~$i$, the configuration on~$U$ is the result of stabilizing one active particle per site in the trace network and therefore has law~$\nu$. Now execute the lone-particle sleep test at~$i$ on the fresh stack at~$i$: with probability~$s_i$, the particle sleeps at~$i$ and stabilization finishes (contributing $s_i \nu$ to $\pi_i^1$); with probability~$u_i$, the particle jumps out along~$b$, and we execute the single-stage rule $(C, \widetilde{D})$ above. On the no-return event (kernel~$C$), stabilization finishes with~$i$ empty (contributing to $\pi_i^0$). On the return event (kernel~$\widetilde{D}$), one active particle is again pending at~$i$ while~$U$ is stable, so the procedure restarts with another fresh lone-particle test at~$i$. Since $\widetilde{D}$ has column sums at most~$1$ and $u_i \in (0, 1)$, summing over the number $k \geq 0$ of failed tests with returns converges and yields $\pi_i^1 = s_i \sum_{k=0}^\infty u_i^k \widetilde{D}^k \nu = s_i (I - u_i \widetilde{D})^{-1}\nu$.
+\end{proof}
+
+\section{Proof of the two-reward bounds}\label{sec:proof-pair}
+
+In this section we combine Lemmas~\ref{le:negcov} and~\ref{le:insert} with a martingale variance identity and a single-edge redirection derivative to prove all three parts of Theorem~\ref{th:pair}.
+
+\begin{proof}[Proof of Theorem~\ref{th:pair}]
+\emph{Step 1.} We derive the representation $\Gamma_i(h) = s_i \langle \ell_i^v, \mathfrak{Q}_i \mathsf{A}_h \nu_w \rangle$ and prove the lower bound in~\eqref{eq:pair}. For each stable configuration $\zeta \in \{0, 1\}^V$, let $\ell_i^v(\zeta)$ denote the expected $v$-reward accumulated when one particle is sent from~$i$ along~$b$ and stabilized in~$V$ without disturbing a possible sleeper already at~$i$ (counting the initial jump from~$i$). Along every jump $e = (j, k)$ (with $q_\partial = 0$), the expected $v$-reward of a single step out of~$j$ equals $q_j - (P q)_j$, so conservation of potential yields
+\begin{equation*}
+ \big\langle f_q, \, \mathsf{B}_i \delta_\zeta \big\rangle = f_q(\zeta) + q_i - \ell_i^v(\zeta)\,.
+\end{equation*}
+In particular, on a configuration $\zeta$ with $\zeta_i = 0$, since $\mathsf{A}_i \delta_\zeta = s_i \delta_{\zeta \cup \{i\}} + u_i \mathsf{B}_i \delta_\zeta$ and $f_q(\zeta \cup \{i\}) = f_q(\zeta) + q_i$, subtracting $\langle f_q, \mathsf{B}_i \delta_\zeta \rangle$ gives $\langle f_q, (\mathsf{A}_i - \mathsf{B}_i)\delta_\zeta \rangle = s_i \ell_i^v(\zeta)$. Because $(\mathsf{A}_i - \mathsf{B}_i)(\id - \mathfrak{Q}_i) = 0$ by Lemma~\ref{le:cone-walk}(ii) and $\mathfrak{Q}_i\mu$ is supported on configurations with~$i$ empty, we obtain for every $\mu \in \mathcal{M}(V)$
+\begin{equation*}
+ \big\langle f_q, \, (\mathsf{A}_i - \mathsf{B}_i)\mu \big\rangle = s_i \big\langle \ell_i^v, \, \mathfrak{Q}_i \mu \big\rangle\,.
+\end{equation*}
+By~\eqref{eq:T-formula} in Lemma~\ref{le:negcov}, $T^h(w, v) = \langle f_q, (\mathsf{A}_h - \id)\nu_w \rangle$, so $D_x(h) = \langle f_q, (\mathsf{A}_x - \id)\mathsf{A}_h \nu_w \rangle$ and
+\begin{equation*}
+ \Gamma_i(h) = \big((I - P)D(h)\big)_i = \big\langle f_q, \, (\mathsf{A}_i - \mathsf{B}_i)\mathsf{A}_h \nu_w \big\rangle = s_i \big\langle \ell_i^v, \, \mathfrak{Q}_i \mathsf{A}_h \nu_w \big\rangle\,.
+\end{equation*}
+Since $\nu_w \in \mathcal{K}$ and $\mathsf{A}_h$ preserves~$\mathcal{K}$ (Lemmas~\ref{le:cone-walk}(i) and~\ref{le:negcov}) while $\ell_i^v \geq 0$, we obtain $\Gamma_i(h) \geq 0$. Moreover, intertwining gives $\mathfrak{q}_i \mathsf{A}_h \nu_w = \mathsf{A}_h^{\{i\}} \mathfrak{q}_i \nu_w$, which vanishes whenever $h_i > 0$ because $\mathsf{A}_i^{\{i\}} = 0$.
+
+\emph{Step 2.} We prove the upper bound $\Gamma_i(h) \leq s_i u_i p_i q_i$ for $h_i = 0$. Write $U = V \setminus \{i\}$, let $C_w = \mathsf{B}_{i, w}^{\{i\}}$ be the $w$-reward-weighted kernel $C$ of Section~\ref{sec:insert}, and view $\ell_i^v$ on $\{0, 1\}^U$ with~$i$ vacant. Combining~\eqref{eq:q-nu} with Lemma~\ref{le:insert} and intertwining yields
+\begin{equation}\label{eq:last}
+ \Gamma_i(h) = s_i u_i \sum_{k=0}^\infty u_i^k \big\langle \ell_i^v, \, \mathsf{A}_h^{\{i\}} C_w \widetilde{D}^k \nu \big\rangle\,.
+\end{equation}
+If $U = \varnothing$, then $k = 0$ is the only term and $\Gamma_i(h) = s_i u_i p_i q_i$ directly from the two independent initial sink jumps. Assume $U \ne \varnothing$.
+
+Compare~\eqref{eq:last} to the following experiment on the trace network on~$U$ started from~$\nu$: execute one full $A$ operation by running repeated $\widetilde{D}$ stages until a final $C$ stage, then stabilize~$h$ in the trace network, and finally execute a second full $A$ operation. Assign to every trace edge the sum of the original edge rewards of its underlying one-step or two-step path through~$i$, and include the initial jump from~$i$ in each of the two~$A$ operations. Let $Y^w$ and $Z^v$ be the $w$-reward of the first $A$ operation and the $v$-reward of the second $A$ operation (counting no reward on the intervening drive~$h$). In~\eqref{eq:last}, dropping $u_i^k \leq 1$, increasing the reward of the final~$C$ stage to the full reward $Y^w$ of the first~$A$ operation, and replacing the restricted operator $\mathsf{A}_h^{\{i\}}$ by the full trace operator $\widetilde{\mathsf{A}}_h$ can only increase every nonnegative term. Moreover, for every stable configuration~$\zeta$ on~$U$, $\ell_i^v(\zeta)$ (with~$i$ vacant and sleep rate $\lambda_i > 0$) is bounded above by the expected $v$-reward of a full trace $A$ operation (with sleep rate~$0$ at~$i$) started from~$\zeta$: coupling both on the same outgoing direction lists at every site (including~$i$), removing sleeps at~$i$ can only increase the local output function at~$i$, so the Abelian first-excess comparison orders the jump counts along every directed edge. Consequently,
+\begin{equation*}
+ \Gamma_i(h) \leq s_i u_i\,\E[Y^w Z^v]\,.
+\end{equation*}
+
+We now verify that $\E[Y^w Z^v] \leq p_i q_i$. For each fixed outcome of the initial jump $e_0$ out of~$i$ in the first~$A$ operation, Abelianness on the network with sleep rate~$0$ at~$i$ shows that the joint law of $Y^w$ and the post-$A$ configuration on~$U$ matches taking $e_0$ immediately and stabilizing in the trace network (which preserves the stationary law~$\nu$ even conditional on~$e_0$). If $e_0$ enters~$\partial$, then $Y^w = w(e_0)$ is constant and independent of~$Z^v$, whose mean is~$q_i$. If $e_0 = (i, j)$ with $j \in U$, then $Y^w = w(e_0) + \widetilde{Y}_j^w$, where $\widetilde{Y}_j^w$ is the $w$-reward of adding one active particle at~$j$ in the trace network started from~$\nu$. Let $g(\zeta)$ be the conditional expectation of $Z^v$ given the stable configuration $\zeta \in \{0, 1\}^U$ just before the second $A$ operation. Because increasing initial sleepers on~$U$ increases local departure counts at every site for fixed instruction stacks, the first-excess comparison implies that $g\colon \{0, 1\}^U \to [0, \infty)$ is coordinatewise nondecreasing. Applying Lemma~\ref{le:negcov} to the trace network on~$U$ (which permits self-loops!) with drive $g_1 = \delta_j$ followed by $h$ gives $\Cov(\widetilde{Y}_j^w, g(\eta_{\delta_j + h})) \leq 0$. Averaging over~$e_0$ and using $\E[Y^w] = p_i$ and $\E[Z^v] = q_i$ (by stationarity of~$\nu$ and walk-mean conservation) yields $\E[Y^w Z^v] \leq p_i q_i$, proving~\eqref{eq:pair}.
+
+\emph{Step 3.} We prove~\eqref{eq:variance} and the increment bound. Let $\xi \sim \pi$ be the initial configuration and $\eta \sim \pi$ the terminal configuration after stabilizing~$h$. Along every jump along an edge $e = (j, k)$ (with $p_\partial = 0$), assign the centered increment $w(e) - p_j + p_k$. Summing these increments over all jumps executed in a fixed legal order gives a stopped martingale~$M$ satisfying
+\begin{equation*}
+ J_h^w - h \cdot p = M + f_p(\xi) - f_p(\eta)\,.
+\end{equation*}
+Because all jump counts have finite second moments and $\E[M \mid \xi] = 0$, $M$ is uncorrelated with $f_p(\xi)$. Moreover, by stationarity of~$\pi$, the expected arrival vector and expected departure vector at every site coincide and satisfy $v = h + P^{\mathsf{T}} v$, so $v = G^{\mathsf{T}} h$ equals the expected visit vector of independent ordinary walks started from~$h$. By orthogonality of martingale increments, $\E[M^2]$ equals the sum over $j \in V$ of $v_j$ times the one-step conditional variance $\sum_{e = (j, k)} P_e (w(e) - p_j + p_k)^2$, which equals $\sum_{x \in V} h_x \Var(B_x^w)$. Therefore
+\begin{equation*}
+ \Var(J_h^w) + 2\Cov\big(J_h^w, \, f_p(\eta)\big) = \Var\big(M + f_p(\xi)\big) - \Var\big(f_p(\eta)\big) = \E[M^2] = \sum_{x \in V} h_x \Var(B_x^w)\,,
+\end{equation*}
+which is~\eqref{eq:variance}. Multiplying~\eqref{eq:pair} (for $v = w$) by the entrywise nonnegative Green matrix $G = (I - P)^{-1}$ yields $0 \leq D_x(h) \leq \sum_{i \in V} G_{xi} s_i u_i p_i^2$, giving the stated bounds on $\Var(J_{h + \delta_x}^w) - \Var(J_h^w) = \Var(B_x^w) + 2 D_x(h)$.
+
+\emph{Step 4.} We deduce~\eqref{eq:trace}. Interpolate linearly between~$P$ and~$P_1$ by $P(r) = (1 - r)P + r P_1$ for $r \in [0, 1]$, and let $G(r) = (I - P(r))^{-1}$. At every interior parameter $r \in (0, 1)$, increasing an internal probability $P_{jk}$ ($j \ne k$) at the expense of a sink edge~$e$ of positive probability $P_e > 0$ at~$j$ differentiates the distribution $\pi_{P(r)} = \mathcal{L}_{V, P(r)}(\ind_V)$ as follows: differentiating the product of transition probabilities of each finite stabilizing history in a fixed legal order replaces one occurrence of the sink jump~$e$ by a jump to~$k$ (which by the Abelian property may be held until the rest of stabilization finishes and then added at~$k$) minus the unaltered outcome, summing over all occurrences of~$e$. Uniform bounded-batch exponential tails on the stabilization length at interior parameters justify term-by-term differentiation, yielding the derivative measure $P_e^{-1}(\mathsf{A}_k - \id)\nu_{\ind_e}$ per unit of redirected probability.
+
+Pairing with $N(\eta) = f_{\ind}(\eta)$ (choosing $v$ to mark all sink edges, so $q \equiv \ind_V$) and taking $w = P_e^{-1}\ind_e$ (for which $p_i = G_{ij}(r)$) shows that the derivative of $\pi_{P(r)} N$ per unit of redirected probability from~$e$ to~$k$ equals $D_k(0) = \sum_{i \in V} G_{ki}(r)\Gamma_i(0)$. By~\eqref{eq:pair},
+\begin{equation*}
+ 0 \leq D_k(0) \leq \sum_{i \in V} G_{ki}(r) s_i u_i G_{ij}(r) = \frac{\partial}{\partial P_{jk}} \sum_{i \in V} s_i u_i G_{ii}(r)\,,
+\end{equation*}
+using $\frac{\partial G}{\partial P_{jk}} = G \delta_j \delta_k^{\mathsf{T}} G$. Summing over all redirected pairs $(j, k)$ weighted by $P_{1, jk} - P_{jk} \geq 0$ and integrating over $r \in (0, 1)$ (using continuity at the endpoints $r = 0, 1$ via finite truncation of the almost surely terminating stabilization) establishes~\eqref{eq:trace}.
+\end{proof}
+
+\section{Proof of the forbidden-edge bound}\label{sec:proof-avoid}
+
+In this section we prove Theorem~\ref{th:avoid} by differentiating the walk-path expansion of Lemma~\ref{le:walk-exp} at $t = 0^+$.
+
+\begin{proof}[Proof of Theorem~\ref{th:avoid}]
+For $t \geq 0$, define the edge weight vector $z(t) \in [0, 1]^E$ by $z_e(t) = 0$ if $e \in F$ and $z_e(t) = \exp(-t w(e))$ if $e \notin F$. Set $S_h(t) = \mass(\mathsf{A}_h(z(t))\pi) = \E[\ind_{E_h} \exp(-t J_h^w)]$. Applying Lemma~\ref{le:walk-exp} at $z(t)$ gives, for every $h \in \N_0^V$ and $x \in V$,
+\begin{equation}\label{eq:S-diff}
+ S_h(t) - S_{h + \delta_x}(t)
+ = \E_x\!\left[\sum_{\ell=1}^m \left(\prod_{a < \ell} z_{e_a}(t)\right)\big(1 - z_{e_\ell}(t)\big)\,\mass\big(\mathcal{M}_{\gamma_\ell}(z(t))\mathsf{A}_h(z(t))\pi\big)\right]\,.
+\end{equation}
+By Lemma~\ref{le:cone-walk}(i), the mass factor $\mass(\mathcal{M}_{\gamma_\ell}(z(t))\mathsf{A}_h(z(t))\pi)$ lies in $[0, 1]$. Moreover, in slices indexed by the bit at~$j$, equation~\eqref{eq:proj} gives the block matrix
+\begin{equation*}
+ \mathcal{M}_j(z) =
+ \begin{pmatrix}
+  u_j \id & u_j \mathsf{B}_j^{\{j\}}(z) \\
+  0 & \id
+ \end{pmatrix}\,,
+\end{equation*}
+whose entries are nonnegative and nonincreasing in~$t$ (just as the entries of $\mathsf{A}_h(z(t))$ are nonnegative and nonincreasing in~$t$). Hence the mass factor in~\eqref{eq:S-diff} is nonincreasing in~$t$.
+
+Subtract~\eqref{eq:S-diff} at $t = 0$ from~\eqref{eq:S-diff} at $t > 0$. Along each walk trajectory $e_1, \ldots, e_m$:
+\begin{itemize}
+ \item for every index~$\ell$ strictly before the first traversal of~$F$, the term at $t = 0$ vanishes (since $1 - z_{e_\ell}(0) = 0$), while the term at $t > 0$ is at most $1 - e^{-t w(e_\ell)} \leq t w(e_\ell)$;
+ \item at the first index~$\ell$ with $e_\ell \in F$, we have $1 - z_{e_\ell}(t) = 1 - z_{e_\ell}(0) = 1$, while both $\prod_{a < \ell} z_{e_a}(t)$ and the mass factor are nonincreasing in~$t$, so the difference is at most~$0$;
+ \item for every index~$\ell$ strictly after the first traversal of~$F$, the product $\prod_{a < \ell} z_{e_a}(t)$ vanishes for all $t \geq 0$.
+\end{itemize}
+Taking expectations therefore gives
+\begin{equation*}
+ \big(S_h(t) - S_{h + \delta_x}(t)\big) - \big(S_h(0) - S_{h + \delta_x}(0)\big) \leq t p_x^F\,.
+\end{equation*}
+Summing along an arbitrary ordering of the inputs in~$h$ from~$0$ to~$h$ and using $S_0(t) = 1$ yields $S_h(0) - S_h(t) \leq t (h \cdot p^F)$. Dividing by $t > 0$ and letting $t \downarrow 0$ via monotone convergence establishes~\eqref{eq:avoid}.
+\end{proof}
+
+As an illustration of Theorem~\ref{th:avoid}, let~$F$ consist of all directed edges entering a fixed vertex $i \in V$, and let~$w$ indicate all sink edges. For an initial drive distributed as one jump out of~$i$ (including the initial jump itself in the exit count), $p^F$ averages to the probability that a walk from~$i$ exits~$V$ before returning to~$i$, which equals $\nf{1}{G_{ii}}$. Comparing the no-return projection~\eqref{eq:q-nu} with a stationary start (keeping the sleeper at~$i$ on the no-return event and dropping the condition that~$i$ was occupied) yields $s_i \mass\mathfrak{Q}_i\nu_w \leq \nf{u_i}{G_{ii}}$. This estimate bounds the unweighted mass of $\mathfrak{Q}_i\nu_w$, whereas in~\eqref{eq:last} the second reward $\ell_i^v$ depends on the state left by the first; the forbidden-edge bound does not supply the same factor $\nf{1}{G_{ii}}$ in~\eqref{eq:pair}, and neither bound settles whether the particle-count variance on cubes in $\Z^2$ or~$\Z^3$ is strictly below volume.
+
+\begin{thebibliography}{9}
+\bibitem[Forien(2025)]{Forien}
+N.~Forien,
+\emph{A new proof of superadditivity and of the density conjecture for Activated Random Walks on the line},
+\href{https://arxiv.org/abs/2502.02579}{arXiv:2502.02579}, 2025.
+
+\bibitem[Levine and Liang(2024)]{LL24}
+L.~Levine and F.~Liang,
+\emph{Exact sampling and fast mixing of activated random walk},
+Electron.\ J.\ Probab.\ 29 (2024), Paper No.~1, 1--20,
+\href{https://arxiv.org/abs/2110.14008}{arXiv:2110.14008}.
+
+\bibitem[Levine and Silvestri(2024)]{LS}
+L.~Levine and V.~Silvestri,
+\emph{Universality conjectures for activated random walk},
+Probab.\ Surv.\ 21 (2024), 1--27,
+\href{https://arxiv.org/abs/2306.01698}{arXiv:2306.01698}.
+\end{thebibliography}
+
 \end{document}

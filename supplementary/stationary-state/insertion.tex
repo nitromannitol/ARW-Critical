@@ -1,112 +1,162 @@
-\documentclass[11pt]{article}
+\documentclass[11pt]{amsart}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amsthm,amssymb,mathtools}
-\usepackage[hidelinks]{hyperref}
-\newtheorem{theorem}{Theorem}
+\usepackage{nicefrac}
+\usepackage[square]{natbib}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[citecolor=PineGreen,colorlinks=true,linkcolor=RoyalBlue,urlcolor=BrickRed]{hyperref}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\N}{\mathbb N}
-\newcommand{\E}{\mathbb E}
-\renewcommand{\P}{\mathbb P}
-\newcommand{\ind}{\mathbf1}
-\newcommand{\G}{\mathcal G}
-\newcommand{\T}{\mathcal T}
-\newcommand{\Emax}{\mathcal E}
-\newcommand{\Lout}{\mathsf L}
-\newcommand{\Rout}{\mathsf R}
-\newcommand{\rev}{\mathrm{rev}}
-\newcommand{\diam}{\mathrm{diam}}
-\newcommand{\bx}{\mathbf b}
-\newcommand{\ee}{\mathrm e}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\nf}{\nicefrac}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\uvec}{\mathbf{1}}
+\newcommand{\bx}{\mathbf{b}}
+\newcommand{\ee}{\mathrm{e}}
 \newcommand{\eps}{\varepsilon}
-\newcommand{\Om}{\Omega}
-\newcommand{\norm}[1]{\left\Vert #1\right\Vert}
-\newcommand{\abs}[1]{\left| #1\right|}
-\newcommand{\inftybox}[1]{\left| #1\right|_\infty}
-\newcommand{\Qm}{Q}
-\newcommand{\Dmax}{\mathcal D}
-\newcommand{\err}{\mathcal E}
 \newcommand{\ov}{\overline}
-\newcommand{\R}{\mathbb R}
-\newcommand{\Cset}{\mathcal C}
-\newcommand{\HH}{\mathcal H}
-
-
+\newcommand{\wt}{\widetilde}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\T}{\mathcal{T}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\h}{\mathcal{H}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\K}{\mathcal{K}}
+\newcommand{\Inv}{\mathcal{I}}
 \newcommand{\Var}{\operatorname{Var}}
 \newcommand{\Cov}{\operatorname{Cov}}
-\newcommand{\st}{\preceq_{\rm st}}
-\title{Inserting one vertex into the trace of a wired network}
-\author{Note on a possible count recursion}
-\date{13 December 2026}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\mass}{\operatorname{mass}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\av}{\operatorname{Av}}
+\newcommand{\sinf}[1]{\|#1\|_\infty}
+\newcommand{\mx}[1]{|#1|_\infty}
+\newcommand{\psin}[1]{\|#1\|_{\psi_1}}
+\newcommand{\norm}[1]{\|#1\|}
+\newcommand{\abs}[1]{|#1|}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\st}{\preceq_{\mathrm{st}}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\pr}{\mathsf{P}}
+\newcommand{\ao}{\mathsf{A}}
+\newcommand{\out}{\mathsf{E}}
+\newcommand{\act}{\mathcal{C}}
+\newcommand{\atree}{\mathcal{D}_{\mathrm{tree}}}
+
+\title[Inserting one vertex into the traced walk network for ARW]{Inserting one vertex into the traced walk network of activated random walk}
+
 \begin{document}
+
+\begin{abstract}
+In activated random walk on an arbitrary finite killed network with wired boundary conditions, removing a single vertex and observing the underlying random walk only upon visits to the remaining vertices defines a traced walk network with its own wired stationary distribution. We prove an exact operator identity relating the stationary measure of the traced network to the occupied and vacant slices of the full network, and construct a coupling in which the total stationary particle count of the full network equals the count of the traced network plus a single Bernoulli indicator. Conditional on the traced count $k$, the success probability of this indicator has an exact geometric-failure representation in terms of the sleep probability at the inserted vertex and a return-stage count independent of that sleep probability, implying exact variance-increment and mean-concavity formulas.
+\end{abstract}
+
 \maketitle
 
-Use a finite killed network as in Section 2 of \texttt{lower.tex}, allowing self-loops. These can be erased by ignoring jumps to the same site, renormalizing the jump law and replacing $\lambda_j$ by $\lambda_j/(1-P_{jj})$. Indeed a loop is an ineffective instruction even at a lone active site, and the starting states and observations here are stable configurations only. We can therefore use the finite stationary law and saturation results from that section. Write $\pi$ for the law on $V$.
+\section{Introduction}\label{ins:sec:intro}
 
-Choose $i\in V$, $U=V\setminus\{i\}$, and trace the walk onto $U$, using its first visit back to $U$ after at least one step or absorption, whichever comes first. The resulting matrix is
-\[
- \widetilde P_{jk}= P_{jk} +P_{ji}P_{ik}/(1-P_{ii}),\qquad j,k\in U.
-\]
-It is transient since the original walk is killed almost surely. Keep the original rates on $U$ before any erasure of the resulting self-loops. Denote the trace stationary law by $\nu$ and the two unnormalized slices of $\pi$ on $U$ by $\pi_i^0,\pi_i^1$. Write $s=\lambda_i/(\lambda_i+1-P_{ii})$. The probability law $b$ on $U\cup\{\partial\}$ is $P_{ij}/(1-P_{ii})$ for $j\ne i$, including the sink.
+In activated random walk on a nonempty finite killed network $(V,P,(\lambda_j)_{j\in V})$ whose substochastic transition matrix $P$ has spectral radius strictly less than~$1$ (allowing self-loops $P_{jj}\geq 0$), active particles jump according to $P$ (exiting to an absorbing sink $\partial$ with probability $P_{j\partial}=1-\sum_{k\in V}P_{jk}$) and attempt to sleep at rate $\lambda_j\in(0,\infty)$, while sleeping particles remain stationary until awakened by an arriving active particle. Because self-loops are ineffective instructions even for a lone active particle, erasing loops merely rescales off-diagonal jumps and sleep rates without altering stable outcomes; hence the Abelian property and least-action principle proved by~\citet*[Lemmas~2.1 and~2.4]{Rolla20} and the exact sampling theorem of~\citet*[Theorem~2.1 and Lemma~2.4]{LL24} remain valid with self-loops allowed, and stabilizing one active particle at every site of $V$ yields the unique wired stationary distribution $\pi$ on $\{0,1\}^V$.
 
-\begin{lemma}\label{le:id}
-In the trace network use the transition $A$ of adding one active according to $b$, doing nothing if the sink is drawn. Then
-\[
- \nu=\pi_i^0+A\pi_i^1,\qquad s\nu\le\pi_i^1
-\]
-where the inequality is entrywise.
+Fix a vertex $i\in V$ and set $U=V\setminus\{i\}$. Define the \textbf{trace walk} on $U$ by recording the first return to $U$ after at least one step (or absorption at $\partial$), with transition matrix $\wt P_{jk}=P_{jk}+P_{ji}P_{ik}/(1-P_{ii})$ ($j,k\in U$), and let $\nu$ be the wired stationary distribution on $\{0,1\}^U$ for the trace network $(U,\wt P,(\lambda_j)_{j\in U})$. Write $\pi_i^0$ and $\pi_i^1$ for the unnormalized slices of $\pi$ on $\{0,1\}^U$ with $\eta_i=0$ and $\eta_i=1$, set $s=\lambda_i/(\lambda_i+1-P_{ii})\in(0,1)$, and let $b$ be the exit distribution from $i$ given by $b_j=P_{ij}/(1-P_{ii})$ ($j\in U$) and $b_\partial=P_{i\partial}/(1-P_{ii})$.
+
+\subsection{Main results}
+
+Roughly speaking, we prove that inserting one vertex $i$ back into its traced network $(U,\wt P)$ increases the total stationary particle count by a single Bernoulli random variable $I\in\{0,1\}$, whose conditional probability given the trace count $M=k$ has an exact geometric-failure representation in terms of the sleep probability $s$ at site~$i$ and a return-stage count $R_k$ completely independent of~$s$.
+
+\begin{lemma}\label{ins:le:id}
+In the trace network on $U$, let $A$ denote the transition operator on column measures corresponding to adding one active particle at a random site drawn from $b$ and stabilizing (doing nothing if $\partial$ is drawn). Then
+\begin{equation}\label{ins:eq:id}
+ \nu=\pi_i^0+A\pi_i^1\,,\qquad s\nu\leq\pi_i^1\,,
+\end{equation}
+where the inequality holds entrywise on $\{0,1\}^U$.
 \end{lemma}
-\begin{proof}
-Start one active at each site and hold the last particle at $i$ while there is work on $U$. Every arrival to $i$ in this stage can immediately be routed until leaving $i$ since the held particle is active. This is exactly the trace stabilization on $U$ with one active per site. Its outcome, when $i$ can first be tested alone and $U$ is stable, has law $\nu$. The sleep probability then is $s$ after disregarding loops. If the test fails, send the particle according to $b$ and route all returns to $i$ through it until only one is left there, if any, when $U$ is stable. Equivalently hold the first return and route all later returns immediately. For the trace step use independent samples from $b$ whenever a routing decision at $i$ is needed. Define $C$ as the transition with no returns, and $D$ the transition when there is a return, with the first returning particle still held at the end. These are unnormalized kernels on $U$, keeping the marks of encounters at $i$ before any loop erasure on $U$. Thus with column laws
-\[
- A=C+AD .
-\]
-Indeed run a transparent site at $i$, with sleep rate zero there, starting with a single active there and the chosen stable state on $U$. Routing all encounters immediately gives $A$. Holding one active on the first return until the rest is stable and routing it then is another legal order on that network. The stabilization has the same law, and by freshness of the remaining instructions its last part is $A$ applied to the state after $D$. Abelianness and finite termination apply to a transparent vertex as well. The local instructions at that vertex simply send out every arrival. Alternatively both orders are obtained as limits of the respective legal orders at positive sleep rate tending to zero, with termination uniform by the sink-directed bounded batch argument. If there is no return, the choice at $i$ has finished. With a return the original procedure restarts with the held particle and another lone test.
 
-Writing $u=1-s$, we get
-\[
- p:=\pi_i^1=s(I-uD)^{-1}\nu,\qquad
- \pi_i^0=uC(I-uD)^{-1}\nu .
-\]
-Indeed $D$ has column sums at most one and the Neumann series sums over the possible numbers of failed tests with returns. The first term gives the lower bound. For the equality, $uC+sA=A(I-uD)$ and $A\nu=\nu$.
-\end{proof}
+Lemma~\ref{ins:le:id} relates the trace stationary law $\nu$ directly to the two slices $\pi_i^0$ and $\pi_i^1$ through a single trace addition $A$, and provides the foundation for coupling the total particle counts $N=\sum_{j\in V}\eta_j$ under $\pi$ and $M=\sum_{j\in U}\xi_j$ under $\nu$.
 
-\begin{theorem}\label{th:count}
-Write $N$ for the count under $\pi$ and $M$ for the count under $\nu$. There is a coupling in which $N=M+I$, with $I\in\{0,1\}$. Given $M=k$ the success probability $d_k$ of $I$ is a function of $s$, with $d_k\in[s,1]$. It has the form
-\begin{equation}\label{eq:d}
- d_k=1-\E[(1-s)^{R_k}]
+\begin{theorem}\label{ins:th:count}
+Let $N=\sum_{j\in V}\eta_j$ be the total particle count under $\pi$ and let $M=\sum_{j\in U}\xi_j$ be the total particle count under $\nu$. There exists a coupling of $N$ and $M$ such that $N=M+I$ with $I\in\{0,1\}$. Conditional on $M=k$, the probability $d_k=\P(I=1\mid M=k)$ lies in $[s,1]$ and admits the representation
+\begin{equation}\label{ins:eq:d}
+ d_k=1-\E\bigl[(1-s)^{R_k}\bigr]\,,
 \end{equation}
-for a positive integer variable $R_k$ whose distribution depends on the trace and the markings at $i$ and is independent of $s$.
+where $R_k$ is a positive integer-valued random variable whose distribution depends on the trace network and the exit law $b$ from $i$, and is completely independent of $s$.
 \end{theorem}
-\begin{proof}
-Sample from $\nu$ and write $M_0$ for that count. Perform one full $A$ operation by the successive alternatives $C,D$, always continuing a $D$ by a fresh such operation, until $C$. Use independent instructions conditional on each current state, with $C,D$ together giving total probability one. This is a legal stabilization of the transparent-site network described above. It terminates almost surely, so only finitely many stages are used.
 
-Enumerate the stages $1,2,\ldots,\tau$ of this procedure. Take the level before stage one to be $M_0+1$, counting the pending particle. The level can only decrease, by the number of actual sink exits. At the end it is $M'$ distributed as $M$, by $A\nu=\nu$. Write $b_k=\P(M=k)$. A downward crossing of $k$ means the level goes from $>k$ to $\le k$ within some stage. It occurs at most once and has probability
-\[
- \P(M_0+1>k)-\P(M'>k)=b_k.
-\]
-For $b_k>0$ define $R_k$ to have the conditional law of the stage of that crossing.
+Theorem~\ref{ins:th:count} implies two direct structural consequences established at the end of Section~\ref{ins:sec:main}: writing $\delta=\E[d_M]$, the variance increment satisfies $\Var(N)-\Var(M)=\delta(1-\delta)+2\Cov(M,d_M)$, and the mean particle count $\E[N]=\E[M]+\sum_k\P(M=k)(1-\E[(1-s)^{R_k}])$ is increasing and concave as a function of the single-site sleep probability $s\in(0,1)$.
 
-Now insert independent coins of success probability $s$ at the start of each stage, stopping immediately at the first success with the pending particle asleep. By the construction of Lemma~\ref{le:id} the level at stopping, or after all stages on no success, has law $N$. Thus
-\[
- \P(N>k)-\P(M>k)=b_k d_k
-\]
-with \eqref{eq:d}, since on a crossing the excess event requires a success at or before that stage. This proves the coupling by sampling $M$ then $I$ with the given probabilities, assigning any $d_k$ in $[s,1]$ off the support.
+\subsection{Strategy of the proof and organization}
+
+Section~\ref{ins:sec:main} proves Lemma~\ref{ins:le:id}, Theorem~\ref{ins:th:count}, and the variance and concavity corollaries directly from the Abelian property and exact sampling, with no external technical prerequisites. For Lemma~\ref{ins:le:id}, we hold one active particle at site~$i$ while stabilizing $U$ to reach $\nu$, decompose a failed sleep attempt at $i$ into no-return and return kernels $C$ and $D$, and verify the kernel identity $A=C+AD$ in the auxiliary network where site~$i$ has sleep rate~$0$. For Theorem~\ref{ins:th:count}, we execute one zero-sleep-rate $A$-operation in successive return stages from $\xi_0\sim\nu$, define $R_k$ as the stage of the unique downward crossing of level $k$, and toss independent coins of success probability $s$ before each stage so that stopping at the first success realizes the exact law of $N$ simultaneously for all $s\in(0,1)$.
+
+\section{Inserting one vertex into the traced walk network}\label{ins:sec:main}
+
+Consider a finite killed network on a nonempty finite vertex set $V$ with substochastic transition matrix $P=(P_{jk})_{j,k\in V}$ having spectral radius strictly less than $1$ (allowing self-loops $P_{jj}\geq 0$) and positive finite sleep rates $\lambda_j\in(0,\infty)$. Self-loops may be erased without changing the distribution of stable outcomes: a jump from $j$ to $j$ is an ineffective instruction even for a lone active particle, so erasing loops renormalizes off-diagonal jumps by $(1-P_{jj})^{-1}$ and replaces $\lambda_j$ by $\lambda_j/(1-P_{jj})$. Thus the Abelian property, finite termination, and exact sampling of the wired stationary law $\pi$ by stabilizing one active particle per site~\citep[Lemmas~2.1 and~2.4]{Rolla20},~\citep[Theorem~2.1 and Lemma~2.4]{LL24} remain valid with self-loops allowed.
+
+Fix a vertex $i\in V$ and set $U=V\setminus\{i\}$. Define the \textbf{trace walk} on $U$ by recording the first visit back to $U$ after at least one step (or absorption at the sink $\partial$, whichever occurs first). Its transition matrix $\wt P$ on $U$ is given by
+\begin{equation*}
+ \wt P_{jk}=P_{jk}+\frac{P_{ji}P_{ik}}{1-P_{ii}}\qquad (j,k\in U)\,,\end{equation*}
+which has spectral radius strictly less than $1$ because the original walk is absorbed almost surely. Equip $U$ with the original sleep rates $(\lambda_j)_{j\in U}$ before erasing any self-loops created in $\wt P$, and let $\nu$ be the wired stationary law on $\{0,1\}^U$ for the trace network $(U,\wt P,\lambda|_U)$. Let $\pi_i^0,\pi_i^1$ denote the unnormalized slices of $\pi$ on $\{0,1\}^U$ corresponding to $\eta_i=0$ and $\eta_i=1$, respectively. Let
+\begin{equation*}
+ s=\frac{\lambda_i}{\lambda_i+1-P_{ii}}\in(0,1),\qquad u=1-s\,,\end{equation*}
+and let $b$ be the probability distribution on $U\cup\{\partial\}$ given by $b_j=P_{ij}/(1-P_{ii})$ for $j\in U$ and $b_\partial=P_{i\partial}/(1-P_{ii})$ (the first destination upon leaving $i$).
+
+\begin{proof}[Proof of Lemma~\ref{ins:le:id}]
+To sample from $\pi$, place one active particle at every site of $V$ and stabilize in two stages using the Abelian property. In the first stage, hold one active particle reserved at site $i$ while stabilizing all activity on $U$. Whenever an active particle arrives at $i$ during this stage, there are at least two active particles at $i$, so the arriving particle is immediately routed by compulsory jumps until it leaves $i$ according to $b$. Thus the first stage executes precisely the trace stabilization on $U$ from $\uvec_U$, leaving $U$ in a stable configuration distributed as $\nu$ together with one lone active particle at $i$ and fresh remaining instructions at $i$ and on $U$.
+
+Now test the lone active particle at $i$. Ignoring self-loops at $i$, it falls asleep at $i$ with probability $s$, ending the stabilization with bit $1$ at $i$. Otherwise (with probability $u=1-s$), it leaves $i$ along a destination sampled from $b$, and we stabilize the resulting configuration on $U$ while holding the first particle that returns to $i$ (if any) and routing all subsequent returns immediately via independent draws from $b$ until $U$ is again stable. Let $C$ be the substochastic kernel on $\{0,1\}^U$ for the outcome with no return to $i$, and let $D$ be the substochastic kernel on $\{0,1\}^U$ for the outcome with at least one return to $i$ (retaining the first returned particle as a held active particle at $i$). Note that $C+D$ is stochastic (every column sums to $1$) because finite stabilization terminates almost surely, and the sub-Markovian kernel $D$ has spectral radius strictly less than $1$ (in fact $(I-uD)^{-1}=\sum_{k=0}^\infty u^k D^k$ converges in the $\ell^1$ column-sum norm since $u<1$ and each column sum of $D$ is at most $1$).
+
+We claim the kernel identity
+\begin{equation}\label{ins:eq:ACD}
+ A=C+AD\,.\end{equation}
+Consider the auxiliary network on $V$ in which site $i$ has sleep rate $0$ (so every particle arriving at $i$ jumps immediately until exiting $i$ according to $b$). Starting from every stable configuration on $U$ and one active particle at $i$, routing every visit to $i$ immediately yields the trace addition $A$. On the other hand, holding the first returning particle at $i$ until $U$ is stable and only then releasing it to stabilize the rest yields $C$ on the no-return event and $AD$ on the return event (by freshness of remaining instructions after $D$). Both schedules are legal stabilizations of the zero-sleep-rate network (and finite termination holds uniformly by prescribing sink-directed shortest-path jumps in a bounded batch of positive probability; equivalently, both orders are obtained as limits as $\lambda_i\downarrow 0$ of legal orders at positive sleep rates). By the Abelian property, the two terminal distributions agree, proving~\eqref{ins:eq:ACD}.
+
+Returning to the original network at sleep rate $\lambda_i$, each return to $i$ (kernel $D$) restores a lone active particle at $i$ with fresh instructions and restarts the lone test. Summing over the number $k\geq 0$ of failed tests followed by returns gives
+\begin{equation*}
+ p:=\pi_i^1=s\sum_{k=0}^\infty u^k D^k\nu=s(I-uD)^{-1}\nu,\qquad
+ \pi_i^0=uC\sum_{k=0}^\infty u^k D^k\nu=uC(I-uD)^{-1}\nu\,.\end{equation*}
+The $k=0$ term gives $s\nu\leq\pi_i^1$ entrywise. Furthermore, by~\eqref{ins:eq:ACD}, $uC+sA=u(A-AD)+sA=A(I-uD)$, and therefore
+\begin{equation*}
+ \pi_i^0+A\pi_i^1=(uC+sA)(I-uD)^{-1}\nu=A\nu=\nu\,,\end{equation*}
+since $\nu$ is stationary under $A$. This proves~\eqref{ins:eq:id}.
 \end{proof}
 
-For an alternative expression write $m(\xi)$ for the number of particles in a trace state $\xi$. Let $\xi'$ be the output of $A$ on $\xi$. Then
-\begin{equation}\label{eq:dalt}
- b_k d_k=\sum_\xi p(\xi)\ind_{\{m(\xi)\ge k\}}
-                  \P_\xi(m(\xi')\le k).
-\end{equation}
-This follows from the first identity of Lemma~\ref{le:id}, by comparing counts before and after routing a remaining sleeper. The right hand side with $\nu$ in place of $p$ equals $b_k$.
+\begin{proof}[Proof of Theorem~\ref{ins:th:count}]
+Sample an initial configuration $\xi_0\sim\nu$ on $U$ with particle count $M_0=|\xi_0|$, and perform one complete $A$-operation in the zero-sleep-rate network by executing successive stages: at each stage, apply the coupled $(C,D)$ stabilization from the current stable configuration on $U$ and the pending particle at $i$, continuing to a new stage whenever a return ($D$) occurs and stopping when no return ($C$) occurs. Because the zero-sleep-rate stabilization terminates almost surely, the total number of stages $\tau\geq 1$ is finite almost surely.
 
-In particular, with $\delta=\E d_M$,
-\begin{equation}\label{eq:var}
- \Var N-\Var M=\delta(1-\delta)+2\Cov(M,d_M).
-\end{equation}
-The function $\E N$ is increasing and concave in $s$ by \eqref{eq:d}. If the covariance in \eqref{eq:var} were nonpositive on all networks, tracing one site at a time would give $\Var N\le|V|/4$. The stronger property that $d_k$ is nonincreasing in $k$ on the support would imply the covariance sign. Neither property is proved here. An entrywise comparison $\pi_i^1\le\nu$ is false even for two sites (probability $9/10$ across in each direction and rates one) and would not by itself suffice for monotonicity of the ratios.
+Track the total number of particles remaining in the system (including the pending particle at $i$ before stopping): before stage $1$ the level is $M_0+1$, during each stage the level can only decrease (by the number of sink exits in that stage), and after the final stage $\tau$ the level is $M'=|\xi_\tau|$, which has the same distribution as $M_0$ since $A\nu=\nu$. For each integer $k\in\{0,\dots,|U|\}$, let $b_k=\P(M=k)$. Say that a \textbf{downward crossing of $k$} occurs at stage $r\in\{1,\dots,\tau\}$ if the level strictly exceeds $k$ just before stage $r$ and is at most $k$ just after stage $r$. Because the level is nonincreasing, at most one downward crossing of $k$ can occur, and it occurs if and only if $M_0+1>k$ and $M'\leq k$. Therefore its probability is
+\begin{equation*}
+ \P(M_0+1>k)-\P(M'>k)=\P(M_0\geq k)-\P(M_0>k)=b_k\,.\end{equation*}
+Whenever $b_k>0$, let $R_k\in\{1,2,\dots\}$ have the conditional distribution of the stage $r$ at which the downward crossing of $k$ occurs; notice that the entire zero-sleep-rate process is independent of $s$.
+
+Now independently toss a coin of success probability $s$ immediately before each stage $r=1,2,\dots,\tau$, stopping the procedure with the pending particle asleep at $i$ at the first success (or continuing to the end of stage $\tau$ with $i$ vacant if all $\tau$ coins fail). By the stage construction in the proof of Lemma~\ref{ins:le:id}, the final total particle count at stopping has exact law $N$. Moreover, the event $\{N>k\}$ coincides with the disjoint union of $\{M'>k\}$ and the event that a downward crossing of $k$ occurs at some stage $r$ and at least one of the first $r$ coins succeeds. Hence
+\begin{equation*}
+ \P(N>k)-\P(M>k)=b_k\bigl(1-\E[(1-s)^{R_k}]\bigr)=b_k d_k\,,\end{equation*}
+with $d_k\in[s,1]$ since $R_k\geq 1$. For every $k$ with $b_k=0$, set $d_k=s$. Then $0\leq\P(N>k)-\P(M>k)=b_k d_k\leq b_k=\P(M+1>k)-\P(M>k)$ for every $k$, which is realized precisely by sampling $M\sim\mathcal{L}(M)$ and then setting $N=M+I$ with $I\sim\mathrm{Bernoulli}(d_M)$ given $M$.
+\end{proof}
+
+We also record an alternative expression for $b_k d_k$ and two direct corollaries of Theorem~\ref{ins:th:count}. Writing $m(\xi)=|\xi|$ for the particle count of $\xi\in\{0,1\}^U$ and $\xi'$ for the output of $A$ applied to $\xi$, the identity $\nu=\pi_i^0+A\pi_i^1$ (comparing counts before and after releasing the sleeper at $i$) yields
+\begin{equation}\label{ins:eq:dalt}
+ b_k d_k=\sum_{\xi\in\{0,1\}^U}\pi_i^1(\xi)\ind_{\{m(\xi)\geq k\}}\P_\xi\bigl(m(\xi')\leq k\bigr)\,.\end{equation}
+Indeed, $\P(N>k)=\pi_i^0(m>k)+\pi_i^1(m\geq k)$, whereas $\P(M>k)=\pi_i^0(m>k)+\sum_\xi\pi_i^1(\xi)\P_\xi(m(\xi')>k)$, and subtracting gives~\eqref{ins:eq:dalt} because $m(\xi')\leq m(\xi)+1$ implies $\P_\xi(m(\xi')>k)=0$ whenever $m(\xi)<k$. Furthermore, setting $\delta=\E[d_M]$, Theorem~\ref{ins:th:count} gives
+\begin{equation}
+ \Var(N)-\Var(M)=\delta(1-\delta)+2\Cov(M,d_M)\,,\end{equation}
+and~\eqref{ins:eq:d} implies that the mean count $\E[N]=\E[M]+\sum_k b_k(1-\E[(1-s)^{R_k}])$ is increasing and concave as a function of $s\in(0,1)$.
+
+\begin{thebibliography}{99}
+\bibitem[Levine and Liang(2024)]{LL24} L.~Levine and F.~Liang, \emph{Exact sampling and fast mixing of activated random walk}, Electron.\ J.\ Probab.\ \textbf{29} (2024), Paper No.~184, 1--20 (\href{https://arxiv.org/abs/2110.14008}{arXiv:2110.14008}).
+\bibitem[Rolla(2020)]{Rolla20} L.~T.~Rolla, \emph{Activated random walks on $\mathbb{Z}^d$}, Probab.\ Surv.\ \textbf{17} (2020), 478--544, DOI~\href{https://doi.org/10.1214/19-PS339}{10.1214/19-PS339} (\href{https://arxiv.org/abs/1906.05037}{arXiv:1906.05037}).
+\end{thebibliography}
 
 \end{document}

@@ -1,0 +1,278 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[square]{natbib}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[citecolor=PineGreen,colorlinks=true,linkcolor=RoyalBlue,urlcolor=BrickRed]{hyperref}
+\usepackage{nicefrac}
+
+\newcommand{\nf}{\nicefrac}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\uvec}{\mathbf{1}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tr}{\mathsf{T}}
+\newcommand{\full}{\mathsf{F}}
+\newcommand{\evec}{\mathbf{e}}
+\newcommand{\pwt}{\mathbb{P}_w}
+\newcommand{\ewt}{\mathbb{E}_w}
+
+\title[Spectral comparison with one site omitted]{Spectral mixtures and occupation probabilities with one site omitted}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+We study activated random walk on an arbitrary finite transient network with positive finite sleep rates and killing at a sink, allowing self-loops. Starting from the fully occupied stable configuration and stabilizing an arbitrary nonnegative integer vector of added active particles, we show that the probability that every site in a specified subset $J$ remains occupied is a mixture of products of random-walk avoidance probabilities whenever $J$ omits at most one vertex of the network. For the full vertex set, the mixing weights form a positively associated determinant-weighted distribution on subsets. For a subset omitting one vertex, we express the mixing weights explicitly through an inverse-positive matrix of expected excursion counts and prove their nonnegativity via positive association and a last-visit decomposition.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $V$ be a nonempty finite vertex set equipped with a nonnegative substochastic transition matrix $P = (P_{jk})_{j,k \in V}$ whose spectral radius is strictly less than~$1$ (self-loops $P_{jj} \geq 0$ are allowed). Let $c = (I - P)\uvec \in [0, 1]^V$ be the column vector of probabilities of jumping directly to the absorbing sink~$\partial$, where $\uvec$ is the all-ones vector on~$V$, and let $G = (I - P)^{-1}$ be the killed-walk Green matrix. Assign each site $j \in V$ a positive finite sleep rate $\lambda_j \in (0, \infty)$, and let
+\begin{equation*}
+ s_j = \frac{\lambda_j}{1 + \lambda_j} \in (0, 1)\,, \qquad a_j = \frac{1}{\lambda_j} = \frac{1 - s_j}{s_j}\,.
+\end{equation*}
+In \textbf{activated random walk} on $(V, P)$, an active particle at~$j$ jumps at rate~$1$ according to~$P$ and~$c$ and attempts to fall asleep at rate~$\lambda_j$; a sleep attempt succeeds only when the particle is alone at~$j$, every arrival wakes a sleeping particle, and jumps to~$\partial$ remove the particle. Identify each stable configuration $\eta \in \{0, 1\}^V$ with its set of occupied sites $\{j \in V : \eta_j = 1\} \subseteq V$. Starting from the fully occupied stable state $\full = V$, let $\eta(b)$ denote the random stable configuration obtained after adding $b_j \in \N_0$ active particles at each site $j \in V$ and stabilizing, where $\N_0 = \{0, 1, 2, \ldots\}$. Write~$\pi$ for the stationary distribution of the \textbf{wired Markov chain} on $\{0, 1\}^V$, obtained by stabilizing one initially active particle per site from the empty configuration as proved by \citet*[Theorem~1]{LL24} (see also \citet*[Section~4]{LS} and the short verification in Section~\ref{sec:spectral}).
+
+For every subset $T \subseteq V$, consider an ordinary killed random walk with transition matrix~$P$ and define vectors $z(T), h(T), q(T) \in \R^V$ by
+\begin{equation*}
+ z_j(T) = \P_j(\text{exit } V \text{ without visiting } T)\,, \qquad
+ h_j(T) = c_j + \sum_{k \in V} P_{jk} z_k(T)\,, \qquad
+ q_j(T) = \ind_{\{j \in T\}} h_j(T)\,,
+\end{equation*}
+where the starting vertex counts as a visit in~$z_j(T)$ (so $z_j(T) = \ind_{\{j \notin T\}} h_j(T)$ and $q(T) = c - (I - P)z(T)$). Multiplying by~$G = (I - P)^{-1}$ gives
+\begin{equation}\label{eq:gq}
+ G q(T) = \uvec - z(T)\,.
+\end{equation}
+Define the matrix $M_T = I - P\operatorname{diag}(\ind_{V \setminus T})$, its determinant $D_T = \det M_T = \det(I - P_{V \setminus T, V \setminus T})$, and the probability distribution~$w$ on subsets $T \subseteq V$ by
+\begin{equation*}
+ w_T = \frac{1}{Z} \frac{\prod_{j \in T} a_j}{D_T}\,, \qquad Z = \sum_{T \subseteq V} \frac{\prod_{j \in T} a_j}{D_T}\,.
+\end{equation*}
+Each determinant~$D_T$ is strictly positive by transience and continuity along $I - r P_{V \setminus T, V \setminus T}$ ($r \in [0, 1]$), and $h(T) = M_T^{-1} c$. Write $\pwt$ and~$\ewt$ for probability and expectation under~$w$.
+
+For $j \in T$ and $k \in T \setminus \{j\}$, let $L_{kj}(T)$ denote the expected number of visits to~$j$ by the killed walk started at~$k$ before exiting~$V$ or making a positive-time visit to $T \setminus \{j\}$. Define the $V \times V$ matrix~$B$ by
+\begin{equation}\label{eq:B}
+ B_{jj} = \lambda_j \pwt(j \in T)\,, \qquad
+ B_{jk} = -\lambda_j \sum_{T \ni j, k} w_T L_{kj}(T) \quad (k \ne j)\,.
+\end{equation}
+We show in Lemma~\ref{le:matrix} (and by continuity at the end of Section~\ref{sec:assoc}) that~$B$ is invertible with entrywise nonnegative inverse $B^{-1} \geq 0$. Let $\evec_i \in \R^V$ denote the unit coordinate vector at $i \in V$.
+
+\begin{theorem}\label{th:main}
+Let $(V, P, (\lambda_j)_{j \in V})$ be a finite transient network as above. For every subset $J \subseteq V$ omitting at most one vertex, there exists a probability distribution $p_J$ on subsets of~$V$ such that, simultaneously for all $b \in \N_0^V$,
+\begin{equation}\label{eq:mix}
+ \P_{\full}\big(J \subseteq \eta(b)\big) = \sum_{T \subseteq V} p_J(T) \prod_{j \in V} z_j(T)^{b_j}\,,
+ \qquad p_J(\varnothing) = \pi(J \subseteq \eta)\,,
+\end{equation}
+with the convention $0^0 = 1$. For $J = V$, one may take $p_V = w$. For $J = V \setminus \{i\}$, one may take
+\begin{equation}\label{eq:answer}
+ p_{V \setminus \{i\}}(T) = w_T F_i(T)\,, \qquad
+ F_i(T) = 1 + \big(\ewt[q] - q(T)\big)^\tr d\,, \qquad
+ d = B^{-1}\evec_i\,,
+\end{equation}
+where $d \geq 0$ entrywise and $F_i$ attains its minimum at $T = \{i\}$.
+\end{theorem}
+
+As an immediate consequence of~\eqref{eq:mix}, whenever $J$ omits at most one vertex, all successive forward differences of $b \mapsto \P_{\full}(J \subseteq \eta(b))$ (allowing repeated coordinates) alternate in sign, because each forward difference in~$b_j$ multiplies the $T$-summand by $z_j(T) - 1 \leq 0$. Note that by the Schur complement identity, $D_T = D_\varnothing \det G_{T, T}$.
+
+\subsection{Strategy of the proof}
+
+In Section~\ref{sec:spectral}, we recall the finite-network addition algebra (including self-loops) and expand the initial full state~$\delta_\full$ and single-vacancy states~$\delta_{V \setminus S}$ in the eigenbasis~$\chi_T$ of the addition operators under the temporary hypothesis $c > 0$. In Section~\ref{sec:cancel}, we express $1/(D_T \prod_{i \in S} h_i(T))$ as an exponential integral over a polyhedral cone to show that $\ewt[y_S(T) \mid T \setminus S] = 0$ and identify $\chi_T(\full) = w_T$ (Lemma~\ref{le:integral}). In Section~\ref{sec:matrix}, we verify that~$B$ represents $-\ewt[y q^\tr]$, prove that $B$ and its principal submatrices have nonnegative inverses, and verify that $w_T F_i(T)$ equals the spectral coefficient of $\{V \setminus \{i\} \subseteq \eta\}$ (Lemma~\ref{le:matrix}). In Section~\ref{sec:assoc}, we establish positive association of~$w$ conditioned on specified coordinates, sandwich~$d = B^{-1}\evec_i$ between two multiples of row~$i$ of~$G$ using a last-visit decomposition (Lemma~\ref{le:sand}), deduce $F_i \geq 0$, and finally remove the assumption $c > 0$ by approximating~$P$ with $(1 - \eps)P$.
+
+\section{Addition algebra and spectral components}\label{sec:spectral}
+
+In this section we review the commutative addition algebra on $(V, P)$ with self-loops permitted, and construct the simultaneous eigenbasis $(\chi_T)_{T \subseteq V}$ under the assumption that $c_j > 0$ for every $j \in V$.
+
+Work in the sitewise instruction representation: each site $j \in V$ carries an independent infinite stack of i.i.d.\ instructions, each a sleep attempt with probability~$s_j$ and a jump to $k \in V \cup \{\partial\}$ with probability $(1 - s_j) P_{jk}$ (where $P_{j\partial} = c_j$). As a self-loop jump from~$j$ back to~$j$ leaves the particle count at every site unchanged, a site receiving $\ell \geq 1$ active arrivals from outside (or initially) executes a nondecreasing number of non-loop departures to reach local stability, with~$0$ departures when $\ell = 0$. The usual first-excess comparison therefore yields the Abelian property: the terminal configuration is independent of the legal toppling order, and active inputs may be delayed. Stabilization terminates almost surely from every finite initial mass because~$P$ has spectral radius strictly less than~$1$, and unused instructions remain independent with their original law. Adding one active particle at every site of~$V$ to an arbitrary stable configuration, holding one particle per site, and routing all excess particles by compulsory jumps to~$\partial$ leaves fresh stacks stabilizing one active particle per site, proving that $\pi$ is the unique stationary distribution of the wired Markov chain~\citep[Theorem~1]{LL24}.
+
+Identify column vectors in $\R^{\{0, 1\}^V}$ with signed measures on $\{0, 1\}^V$, with standard basis $\delta_S$ for $S \subseteq V$ ($\delta_\varnothing$ denoting the empty configuration). For each $j \in V$, let $A_j$ be the linear operator on $\R^{\{0, 1\}^V}$ corresponding to adding one active particle at~$j$ and stabilizing. Define
+\begin{equation*}
+ B_j = c_j I + \sum_{k \in V} P_{jk} A_k \qquad \text{and} \qquad r_j = s_j^{-1} A_j - a_j B_j = A_j + a_j\!\left(A_j - c_j I - \sum_{k \in V} P_{jk} A_k\right)\,.
+\end{equation*}
+The operators $(A_j)_{j \in V}$ commute by the Abelian property. Adding two active particles at~$j$ forces a compulsory jump out of~$j$ (even if $P_{jj} > 0$, because the jump probability $P_{jj}$ simply returns the excess particle to~$j$, producing $P_{jj} A_j^2$ inside $A_j B_j$), giving $A_j(A_j - B_j) = 0$, or equivalently $A_j(r_j - A_j) = 0$. On every configuration $S \subseteq V$ with $j \notin S$, conditioning on the first instruction at~$j$ yields $A_j \delta_S = s_j \delta_{S \cup \{j\}} + (1 - s_j) B_j \delta_S$, so $r_j \delta_S = \delta_{S \cup \{j\}}$ and hence
+\begin{equation}\label{eq:basis-r}
+ A_j(r_j - A_j) = 0 \quad (j \in V) \qquad \text{and} \qquad \prod_{j \in S} r_j\,\delta_\varnothing = \delta_S \quad (S \subseteq V)\,.
+\end{equation}
+
+Let $\mathcal{A}_V$ be the commutative $\R$-algebra generated by $(A_j)_{j \in V}$ modulo the relations $A_j^2 = A_j B_j$. For each fixed degree bound $m \geq 1$, rewriting each non-squarefree monomial of degree at most~$m$ by replacing one factor~$A_j^2$ with~$A_j B_j$ gives a finite linear system $(I - K) u = v$, where~$v$ is a combination of squarefree monomials and~$K$ is the substochastic transition matrix of moving one excess particle according to~$P$ until it becomes squarefree or exits to~$\partial$. Because~$P$ has spectral radius strictly less than~$1$, self-loops do not prevent eventual exit, so $K$ has spectral radius strictly less than~$1$ and $I - K$ is invertible. Thus the $2^{|V|}$ squarefree monomials $\prod_{j \in S} A_j$ ($S \subseteq V$) span~$\mathcal{A}_V$. Since~\eqref{eq:basis-r} shows that evaluation $p(A) \mapsto p(A)\delta_\varnothing$ maps~$\mathcal{A}_V$ onto the $2^{|V|}$-dimensional space $\R^{\{0, 1\}^V}$, evaluation at~$\delta_\varnothing$ is a linear isomorphism.
+
+Assume for the remainder of this section and Sections~\ref{sec:cancel}--\ref{sec:matrix} that $c_j > 0$ for every $j \in V$. For each $T \subseteq V$, define the signed column measure
+\begin{equation*}
+ \chi_T = \prod_{j \in T} (r_j - A_j) \prod_{j \notin T} A_j\,\delta_\varnothing\,.
+\end{equation*}
+Expanding $\prod_{j \in V} r_j = \prod_{j \in V} ((r_j - A_j) + A_j)$ gives $\delta_\full = \sum_{T \subseteq V} \chi_T$, while $\chi_\varnothing = \prod_{j \in V} A_j \delta_\varnothing = \pi$. We verify that
+\begin{equation}\label{eq:eig}
+ A_j \chi_T = z_j(T) \chi_T \qquad \text{and} \qquad r_j \chi_T = \big(z_j(T) - a_j q_j(T)\big)\chi_T \qquad (j \in V)\,.
+\end{equation}
+Indeed, for $j \in T$ we have $A_j(r_j - A_j) = 0$, so $A_j \chi_T = 0 = z_j(T)\chi_T$. For $j \notin T$, the relation $A_j^2 = A_j B_j$ gives $(A_j - \sum_{k \notin T} P_{jk} A_k)\chi_T = c_j \chi_T$, which is the linear escape system $(I - P_{V \setminus T, V \setminus T})(A_j \chi_T)_{j \notin T} = (c_j \chi_T)_{j \notin T}$ whose unique solution is $A_j \chi_T = z_j(T)\chi_T$. Substituting into the definition of~$r_j$ gives the second identity of~\eqref{eq:eig}.
+
+For each $T \subseteq V$ and $j \in V$, note that $z_j(T) - a_j q_j(T)$ equals $h_j(T) > 0$ if $j \notin T$ and $-a_j h_j(T) < 0$ if $j \in T$ (strictly nonzero because $c > 0$). Define
+\begin{equation*}
+ y_j(T) = \frac{1}{z_j(T) - a_j q_j(T)} = \frac{\ind_{\{j \notin T\}} - \lambda_j \ind_{\{j \in T\}}}{h_j(T)}\,, \qquad
+ y_S(T) = \prod_{j \in S} y_j(T) \quad (S \subseteq V)\,.
+\end{equation*}
+For each $T \subseteq V$, evaluating $A_j \mapsto z_j(T)$ defines an algebra homomorphism $\mathcal{A}_V \to \R$ (since $z_j(T)$ satisfies $z_j(T)(z_j(T) - c_j - \sum_k P_{jk} z_k(T)) = 0$). Because $c > 0$, we have $z_j(T) > 0$ if and only if $j \notin T$, so all $2^{|V|}$ evaluation points $(z_j(T))_{j \in V}$ are distinct, and the polynomial defining~$\chi_T$ evaluates to a nonzero scalar at~$T$ and to~$0$ at every $T_1 \ne T$. By the evaluation isomorphism onto $\R^{\{0, 1\}^V}$, the $2^{|V|}$ vectors $(\chi_T)_{T \subseteq V}$ form a basis of $\R^{\{0, 1\}^V}$. By~\eqref{eq:eig}, each operator~$r_j$ is invertible with eigenvalues $y_j(T)^{-1}$; applying $\prod_{j \in S} r_j^{-1}$ to $\delta_\full = \sum_{T \subseteq V} \chi_T$ yields
+\begin{equation}\label{eq:dual}
+ \delta_{V \setminus S} = \sum_{T \subseteq V} y_S(T)\chi_T \qquad (S \subseteq V)\,.
+\end{equation}
+In particular, the $2^{|V|} \times 2^{|V|}$ matrix with entries $y_S(T)$ is invertible.
+
+\section{A cone-integral cancellation}\label{sec:cancel}
+
+In this section we prove Lemma~\ref{le:integral}, establishing that $\ewt[y_S(T) \mid T \setminus S] = 0$ for every nonempty $S \subseteq V$ and identifying the full-state spectral coefficients $\chi_T(\full) = w_T$. We continue to assume $c > 0$.
+
+\begin{lemma}\label{le:integral}
+Assume $c_j > 0$ for all $j \in V$. Fix a nonempty subset $S \subseteq V$ and fix $T \setminus S$. As a function of $T \cap S$, the quantity
+\begin{equation*}
+ b(S, T) = \frac{1}{D_T \prod_{i \in S} h_i(T)}
+\end{equation*}
+has nonnegative mixed forward differences in distinct coordinates of~$S$ (with the positive direction corresponding to adding an element to~$T$), and its full mixed difference over all of~$S$ vanishes. Consequently,
+\begin{equation}\label{eq:zero}
+ \ewt\big[y_S(T) \mid T \setminus S\big] = 0 \qquad \text{and} \qquad \chi_T(\full) = w_T \quad (T \subseteq V)\,,
+\end{equation}
+where $\chi_T(\full)$ denotes the coefficient of~$\delta_\full$ in~$\chi_T$.
+\end{lemma}
+
+\begin{proof}
+Let $U = V \setminus S$ and $H = M_T^\tr$. Given a vector $x_S \in [0, \infty)^S$, determine $x_U \in \R^U$ uniquely by solving $(H x)_U = 0$; this system uses the same principal submatrix $H_{U, U}$ and off-diagonal block $H_{U, S}$ for every choice of $T \cap S$, and $H_{U, U}^{-1} \geq 0$ by the Neumann series, whence $x_U \geq 0$. We show that
+\begin{equation}\label{eq:int}
+ b(S, T) = \frac{1}{\det H_{U, U}} \int_{x_S \geq 0} \ee^{-c^\tr x} \prod_{i \in S \setminus T} \ind_{\{x_i \geq (P^\tr x)_i\}}\,dx_S\,,
+\end{equation}
+with the convention $\det H_{\varnothing, \varnothing} = 1$. On the integration domain, the indicators require precisely $u = (H x)_S \geq 0$ (since for $i \in S \cap T$ we have $(H x)_i = x_i \geq 0$, while for $i \in S \setminus T$ we have $(H x)_i = x_i - (P^\tr x)_i \geq 0$). Conversely, every $u \in [0, \infty)^S$ yields $x = H^{-1}(u, 0) \geq 0$ in the $(S, U)$ block ordering. By the Schur complement identity, the linear change of variables $x_S \mapsto u$ has Jacobian $\det H / \det H_{U, U} = D_T / \det H_{U, U}$. Moreover, $c^\tr x = (H^{-\tr} c)_S^\tr u = (M_T^{-1} c)_S^\tr u = h(T)_S^\tr u$. Thus the integral in~\eqref{eq:int} equals $(D_T / \det H_{U, U})^{-1} \prod_{i \in S} h_i(T)^{-1}$, proving~\eqref{eq:int}.
+
+Taking a mixed forward difference of~\eqref{eq:int} over a subset of coordinates in~$S$ replaces the corresponding indicators $\ind_{\{x_i \geq (P^\tr x)_i\}}$ by their complements $\ind_{\{x_i < (P^\tr x)_i\}}$, which is nonnegative. If all coordinates in~$S$ are differenced, then the integrand requires $x_i < (P^\tr x)_i$ for every $i \in S$, whereas $(H x)_U = 0$ gives $x_i \leq (P^\tr x)_i$ for every $i \in U$ (with equality for $i \in U \setminus T$ and $x_i = 0 \leq (P^\tr x)_i$ for $i \in U \cap T$). Summing over $i \in V$ gives $\sum_{i \in V} x_i < \sum_{i \in V} (P^\tr x)_i = \sum_{j \in V} (\sum_{i \in V} P_{ji}) x_j \leq \sum_{j \in V} x_j$ (since $S \ne \varnothing$ and $P$ is substochastic), a contradiction. Thus the full mixed difference over~$S$ is~$0$.
+
+In the conditional sum $\sum_{T \cap S} w_T y_S(T)$ at fixed $T \setminus S$, the factors~$a_i$ in~$w_T$ and $-\lambda_i = -a_i^{-1}$ in $y_i(T)$ cancel for $i \in T \cap S$, leaving a positive constant multiple of the alternating sum of $b(S, T)$ over $T \cap S$, which vanishes. This proves the first equality of~\eqref{eq:zero}. Evaluating~\eqref{eq:dual} at the full state~$\full$ gives $\sum_{T \subseteq V} y_S(T)\chi_T(\full) = \ind_{\{S = \varnothing\}}$ for every $S \subseteq V$. Since $w$ satisfies the exact same system (using $\sum_T w_T = 1$ for $S = \varnothing$ and $\ewt[y_S(T)] = 0$ for $S \ne \varnothing$) and the matrix $(y_S(T))_{S, T}$ is invertible, we conclude that $\chi_T(\full) = w_T$.
+\end{proof}
+
+\section{The matrix for one omitted site}\label{sec:matrix}
+
+In this section we prove Lemma~\ref{le:matrix}, connecting the excursion matrix~$B$ in~\eqref{eq:B} to the spectral dual vectors $y = (y_j)_{j \in V}$ and showing that~$w_T F_i(T)$ in~\eqref{eq:answer} equals the signed spectral weight of the event $\{V \setminus \{i\} \subseteq \eta\}$.
+
+\begin{lemma}\label{le:matrix}
+Assume $c_j > 0$ for all $j \in V$. Then the matrix~$B$ in~\eqref{eq:B} satisfies
+\begin{equation*}
+ B = -\ewt\big[y q^\tr\big]\,, \qquad B G^\tr = \ewt\big[y z^\tr\big] \geq 0\,, \qquad (B G^\tr)_{jj} = \pwt(j \notin T) \quad (j \in V)\,.
+\end{equation*}
+Moreover, $B$ and every nonempty principal submatrix of~$B$ are invertible with entrywise nonnegative inverses, and the function~$F_i$ in~\eqref{eq:answer} satisfies
+\begin{equation}\label{eq:spec-wt}
+ w_T F_i(T) = \big\langle \ind_{\{V \setminus \{i\} \subseteq \eta\}}, \, \chi_T \big\rangle \qquad (T \subseteq V)\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1.} We identify $B = -\ewt[y q^\tr]$. For $k = j$, we have $y_j(T) q_j(T) = -\lambda_j \ind_{\{j \in T\}}$, matching~$B_{jj}$. Fix $j \in V$ and a subset $U \subseteq V \setminus \{j\}$, set $T = U \cup \{j\}$, and let $g = (I - P_{V \setminus U, V \setminus U})^{-1}_{jj}$ be the expected number of visits to~$j$ started from~$j$ before exiting~$V$ or visiting~$U$. By the diagonal cofactor formula and decomposing a walk avoiding~$U$ at its last visit to~$j$,
+\begin{equation}\label{eq:ratio}
+ g = \frac{D_T}{D_U}\,, \qquad w_U = \lambda_j w_T g\,, \qquad h_j(U) = g h_j(T)\,.
+\end{equation}
+For every $k \in U$, a walk started at~$k$ that avoids~$U$ at positive times either also avoids~$j$ (probability $h_k(T)$) or first hits~$j$ before returning to~$U$ or exiting (probability $L_{kj}(T)/g$, by the strong Markov property at the first hit of~$j$) and then avoids~$U$ from~$j$ (probability $h_j(U)$). Hence
+\begin{equation*}
+ h_k(U) - h_k(T) = \frac{L_{kj}(T) h_j(U)}{g}\,.
+\end{equation*}
+Using~\eqref{eq:ratio}, the pair $(U, T)$ contributes
+\begin{equation*}
+ w_U y_j(U) q_k(U) + w_T y_j(T) q_k(T) = \frac{w_U h_k(U)}{h_j(U)} - \frac{\lambda_j w_T h_k(T)}{h_j(T)} = \frac{\lambda_j w_T g}{h_j(U)}\big(h_k(U) - h_k(T)\big) = \lambda_j w_T L_{kj}(T)
+\end{equation*}
+to $\ewt[y_j q_k]$, while for $k \notin T$ both terms vanish. Summing over all $U \subseteq V \setminus \{j\}$ gives $B_{jk} = -\ewt[y_j q_k]$.
+
+\emph{Step 2.} We prove $B G^\tr \geq 0$ and inverse positivity of~$B$. By~\eqref{eq:gq} and~\eqref{eq:zero} (for $S = \{j\}$), we have $B G^\tr = -\ewt[y(\uvec - z)^\tr] = \ewt[y z^\tr]$. On the diagonal, $y_j(T) z_j(T) = \ind_{\{j \notin T\}}$, so $(B G^\tr)_{jj} = \pwt(j \notin T) > 0$. For arbitrary $j, k \in V$, applying $A_k$ to~\eqref{eq:dual} for $S = \{j\}$ and reading the coefficient at~$\full$ using~\eqref{eq:eig} and~\eqref{eq:zero} yields
+\begin{equation*}
+ (A_k \delta_{V \setminus \{j\}})(\full) = \sum_{T \subseteq V} y_j(T) z_k(T) \chi_T(\full) = \ewt\big[y_j z_k\big] = (B G^\tr)_{jk}\,,
+\end{equation*}
+which is nonnegative because $A_k$ is a stochastic operator.
+
+By~\eqref{eq:B}, the off-diagonal entries of~$B$ are nonpositive, and the strictly positive vector $v = G^\tr \uvec$ (with $v_j \geq 1$) maps under~$B$ to $B v = (B G^\tr)\uvec$, whose $j$th entry is at least $(B G^\tr)_{jj} = \pwt(j \notin T) > 0$. The same holds for every nonempty principal submatrix $B_{W, W}$ with $v|_W$, since dropping nonpositive off-diagonal entries can only increase each row sum. Scaling the columns of $B_{W, W}$ by~$v|_W$ produces a matrix with positive diagonal, nonpositive off-diagonal entries, and strictly positive row sums; factoring out its diagonal on the left leaves $I - N$ with $N \geq 0$ having row sums strictly below~$1$, whose Neumann series $\sum_{m \geq 0} N^m \geq 0$ converges. Thus $B$ and every nonempty principal submatrix have nonnegative inverses.
+
+\emph{Step 3.} We verify~\eqref{eq:spec-wt}. Pairing~\eqref{eq:dual} with $\ind_{\{V \setminus \{i\} \subseteq \eta\}}$ yields $\sum_{T \subseteq V} y_S(T)\langle \ind_{\{V \setminus \{i\} \subseteq \eta\}}, \chi_T \rangle = \ind_{\{S \subseteq \{i\}\}}$ for every $S \subseteq V$. By invertibility of $(y_S(T))_{S, T}$, it suffices to verify $\ewt[y_S F_i] = \ind_{\{S \subseteq \{i\}\}}$ for every $S \subseteq V$. For $S = \varnothing$, $\ewt[F_i] = 1$ by~\eqref{eq:answer}. For $S = \{j\}$,~\eqref{eq:zero} gives $\ewt[y_j F_i] = -\ewt[y_j q^\tr] d = (B d)_j = \ind_{\{j = i\}}$. For $|S| \geq 2$ and every $k \in V$, applying $A_k$ to~\eqref{eq:dual} and reading the coefficient at~$\full$ gives $\ewt[y_S z_k] = (A_k \delta_{V \setminus S})(\full) = 0$, because adding one particle cannot fill two or more vacancies; since $q = c - (I - P)z$,~\eqref{eq:zero} yields $\ewt[y_S q_k] = 0$ and hence $\ewt[y_S F_i] = 0$.
+\end{proof}
+
+\section{Positive association and completion of the proof}\label{sec:assoc}
+
+In this section we prove positive association of the determinant-weighted law~$w$, sandwich the vector $d = B^{-1}\evec_i$ between two multiples of row~$i$ of~$G$ (Lemma~\ref{le:sand}), deduce $F_i \geq 0$, and pass to general transient matrices~$P$ to complete the proof of Theorem~\ref{th:main}.
+
+We first verify that the distribution~$w$ on $\{0, 1\}^V$ (identifying $T \subseteq V$ with $\ind_T$) is positively associated, even after conditioning on every specified subset of coordinates. Fix $j \in V$ and $U \subseteq V \setminus \{j\}$, and set $T = U \cup \{j\}$. By~\eqref{eq:ratio}, the ratio $w_T / w_U = a_j / g$ is nondecreasing in~$U$, because enlarging~$U$ decreases the expected number of visits~$g$ to~$j$ before hitting~$U$ or exiting~$V$. Inducting on the number of unconditioned coordinates proves conditional positive association: splitting on the last free coordinate~$j$, each slice is positively associated by induction; the conditional law given $j \in T$ has a coordinatewise nondecreasing likelihood ratio relative to that given $j \notin T$; applying positive association on the slice $j \notin T$ shows that the conditional mean of every nondecreasing function given $j \in T$ dominates its conditional mean given $j \notin T$; hence the covariance of the conditional means of every pair of nondecreasing functions is nonnegative, completing the induction.
+
+\begin{lemma}\label{le:sand}
+Assume $c_j > 0$ for all $j \in V$. Fix $i \in V$, and let $d = B^{-1}\evec_i$ and $\beta = \nf{d_i}{G_{ii}}$. Then
+\begin{equation}\label{eq:sand}
+ \beta G_{ij}\,\pwt(i \in T \mid j \in T) \leq d_j \leq \beta G_{ij} \qquad \text{for every } j \in V\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the upper bound, let $u_j = \beta G_{ij}$ ($j \in V$). Then $u_i = d_i$, while for every $j \ne i$ we have $(B u)_j = \beta (B G^\tr)_{ji} \geq 0 = (B d)_j$ by Lemma~\ref{le:matrix}. Subtracting and multiplying on $V \setminus \{i\}$ by the nonnegative inverse of the principal submatrix $B_{V \setminus \{i\}, V \setminus \{i\}}$ (Lemma~\ref{le:matrix}) gives $d_j \leq u_j$ for all $j \in V$.
+
+For the lower bound, let $v_j = G_{ij}\,\pwt(i \in T \mid j \in T)$ ($j \in V$). Then $v_i = G_{ii} = \beta^{-1} d_i$, so by the nonnegative inverse of $B_{V \setminus \{i\}, V \setminus \{i\}}$ it suffices to verify $(B v)_j \leq 0$ for every $j \ne i$. For every $T \subseteq V$ containing both~$i$ and~$j$, decomposing each visit to~$j$ by a walk started at~$i$ according to the most recent earlier time spent in $T \setminus \{j\}$ (which exists because $i \in T \setminus \{j\}$) gives the last-visit identity
+\begin{equation}\label{eq:last}
+ G_{ij} = \sum_{k \in T \setminus \{j\}} G_{ik} L_{kj}(T)\,.
+\end{equation}
+Next, for every $k \ne j$, we show that
+\begin{equation}\label{eq:bias}
+ \sum_{T \ni j, k} w_T L_{kj}(T)\ind_{\{i \in T\}}
+ \leq \pwt(i \in T \mid k \in T) \sum_{T \ni j, k} w_T L_{kj}(T)\,.
+\end{equation}
+Rewriting $T = U \cup \{j\}$ with $j \notin U$ and using~\eqref{eq:ratio} together with the first-hit identity from Step~1 of Lemma~\ref{le:matrix} gives
+\begin{equation*}
+ w_T L_{kj}(T) = a_j w_U\,\P_k\big(\text{first positive-time visit to } U \cup \{j\} \text{ before exit is at } j\big)\,.
+\end{equation*}
+Under~$w$ conditioned on $k \in U$, the product of this walk probability with $\ind_{\{j \notin U\}}$ is nonincreasing in~$U$, while $\ind_{\{i \in U\}}$ is nondecreasing in~$U$ (and equals $\ind_{\{i \in T\}}$ when $j \notin U$). Conditional positive association of~$w$ given $k \in U$ therefore yields~\eqref{eq:bias} (including $k = i$).
+
+Averaging~\eqref{eq:last} against $w_T \ind_{\{i, j \in T\}}$ and applying~\eqref{eq:bias} gives
+\begin{equation*}
+ G_{ij}\,\pwt(i, j \in T) \leq \sum_{k \ne j} v_k \sum_{T \ni j, k} w_T L_{kj}(T)\,.
+\end{equation*}
+Multiplying by~$\lambda_j$ and using~\eqref{eq:B} together with $v_j \pwt(j \in T) = G_{ij}\pwt(i, j \in T)$ gives $(B v)_j \leq 0$, proving the lower bound in~\eqref{eq:sand}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Assume first that $c_j > 0$ for all $j \in V$. Applying $\prod_{j \in V} A_j^{b_j}$ to $\delta_\full = \sum_{T \subseteq V} \chi_T$ via~\eqref{eq:eig} gives
+\begin{equation*}
+ \P_\full\big(J \subseteq \eta(b)\big) = \sum_{T \subseteq V} \big\langle \ind_{\{J \subseteq \eta\}}, \, \chi_T \big\rangle \prod_{j \in V} z_j(T)^{b_j}\,,
+\end{equation*}
+with $p_J(\varnothing) = \langle \ind_{\{J \subseteq \eta\}}, \pi \rangle = \pi(J \subseteq \eta)$. For $J = V$, Lemma~\ref{le:integral} gives $\chi_T(\full) = w_T \geq 0$. For $J = V \setminus \{i\}$, Lemma~\ref{le:matrix} gives $\langle \ind_{\{J \subseteq \eta\}}, \chi_T \rangle = w_T F_i(T)$, whose sum over~$T$ is~$1$ by~\eqref{eq:answer}.
+
+It remains to verify that $F_i(T) \geq 0$ with minimum at $T = \{i\}$. By the upper bound in~\eqref{eq:sand} and~\eqref{eq:gq}, we have $q(T)^\tr d \leq \beta (G q(T))_i = \beta(1 - z_i(T)) \leq \beta$ for every $T \subseteq V$, with equality at $T = \{i\}$ because $q_i(\{i\}) = h_i(\{i\}) = \nf{1}{G_{ii}}$ and $q_j(\{i\}) = 0$ for $j \ne i$. Hence $F_i$ attains its minimum at $T = \{i\}$. Using the upper bound $d_j \leq \beta G_{ij}$ with equality at $j = i$ and the nonpositive off-diagonal entries of~$B$ gives
+\begin{equation*}
+ 1 = (B d)_i \geq \beta (B G^\tr)_{ii} = \beta\,\pwt(i \notin T)\,.
+\end{equation*}
+On the other hand, using the lower bound in~\eqref{eq:sand} gives
+\begin{equation*}
+ \ewt[q]^\tr d \geq \beta \sum_{j \in V} G_{ij}\,\pwt(i \in T \mid j \in T)\,\ewt[q_j]
+ \geq \beta \sum_{j \in V} G_{ij}\,\ewt\big[\ind_{\{i \in T\}} q_j\big]
+ = \beta\,\pwt(i \in T)\,,
+\end{equation*}
+where the second inequality applies conditional positive association of~$w$ given $j \in T$ (since $q_j(T) = h_j(T)$ is nonincreasing in~$T$ on $\{j \in T\}$) and the final equality uses~\eqref{eq:gq} on $\{i \in T\}$. Adding the last two displays yields $1 + \ewt[q]^\tr d \geq \beta$, so $F_i(\{i\}) = 1 + \ewt[q]^\tr d - \beta \geq 0$. This proves Theorem~\ref{th:main} when $c > 0$.
+
+Finally, for an arbitrary transient substochastic matrix~$P$, replace~$P$ by $P_\eps = (1 - \eps)P$ for $\eps \in (0, 1)$, which has strictly positive exit vector $c_\eps \geq \eps \uvec$. As $\eps \downarrow 0$, all walk quantities $G, z(T), h(T), q(T), L_{kj}(T)$, the determinants~$D_T$, and the weights~$w_T$ converge continuously by transience. In the limit $\eps \downarrow 0$, $B$ still has nonpositive off-diagonal entries while $B G^\tr \geq 0$ still has strictly positive diagonal $(B G^\tr)_{jj} = \pwt(j \notin T) > 0$ (since $w$ has full support on $2^V$), so the column-scaling argument of Step~2 of Lemma~\ref{le:matrix} ensures that~$B$ remains invertible and $B_\eps^{-1} \to B^{-1} \geq 0$. On the probabilistic side, for each fixed $b \in \N_0^V$, coupling the instruction stacks under~$P_\eps$ and~$P$ up to a large deterministic truncation of the almost surely finite stabilization time shows that $\P_{\full, P_\eps}(J \subseteq \eta(b)) \to \P_{\full, P}(J \subseteq \eta(b))$ and $\pi_{P_\eps}(J \subseteq \eta) \to \pi_P(J \subseteq \eta)$. Passing to the limit $\eps \downarrow 0$ establishes~\eqref{eq:mix}, \eqref{eq:answer}, and~\eqref{eq:sand} for arbitrary transient~$P$, even when distinct subsets~$T$ share the same avoidance vector~$z(T)$.
+\end{proof}
+
+The spectral expansion holds with signed coefficients for an arbitrary subset $J \subseteq V$, but the argument above relies on the fact that one added particle cannot fill two vacancies, reducing the case $|V \setminus J| = 1$ to a single vertex-indexed matrix~$B$. Whether an analogous nonnegative mixture holds for arbitrary subsets~$J$, or yields subvolume variance bounds on $\Z^2$ and~$\Z^3$, remains open.
+
+\begin{thebibliography}{9}
+\bibitem[Levine and Liang(2024)]{LL24}
+L.~Levine and F.~Liang,
+\emph{Exact sampling and fast mixing of activated random walk},
+Electron.\ J.\ Probab.\ 29 (2024), Paper No.~1, 1--20,
+\href{https://arxiv.org/abs/2110.14008}{arXiv:2110.14008}.
+
+\bibitem[Levine and Silvestri(2024)]{LS}
+L.~Levine and V.~Silvestri,
+\emph{Universality conjectures for activated random walk},
+Probab.\ Surv.\ 21 (2024), 1--27,
+\href{https://arxiv.org/abs/2306.01698}{arXiv:2306.01698}.
+\end{thebibliography}
+
+\end{document}
