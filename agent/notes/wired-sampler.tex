@@ -1,0 +1,81 @@
+
+\section{Signed sampling and a restriction bound on the line}\label{sec:sampler}
+From now on use the interval $V=[1,n]$ on the integer line, with sinks $0,n+1$. Write $\pi_n=\pi_{[1,n]}$ and $s=\lambda/(1+\lambda)$. We first construct the samples that will be used for estimates.
+
+\subsection{Two-sided stacks and selection}
+At each $i$ take independent sequences indexed by $\Z$, a sequence $e_i$ of fair jump directions and a sequence $b_i$ of Bernoulli$(s)$ bits. Before conditioning, all variables are independent. Let $C_e(y)$ count arrivals from a signed vector of departures $y$. At site $i$ count each direction $e_i(j)$ with $1\le j\le y_i$ if $y_i\ge0$, and count with a minus sign each direction with $y_i<j\le0$ otherwise. Only internal arrivals occur in the equations. We keep analogous separate counts at the sinks. Write $\bx(z)_i=b_i(z_i)$.
+
+For integer $t$ on $V$ consider
+\begin{equation}\label{sam:signed}
+ z=t+C_e(y),\qquad y=z-\bx(z).
+\end{equation}
+We also use the ordinary walk equation $u=t+C_e(u)$. A supersolution has $\ge$ in place of the arrival equality, with the rule for departures unchanged. In each system take the least supersolution in the coordinatewise order.
+
+\begin{lemma}\label{sam:least}
+Almost surely for every $t$ both least supersolutions exist, are solutions and are nondecreasing in $t$. Their departure counts are also nondecreasing.
+\end{lemma}
+\begin{proof}
+Write $P$ for the matrix of the killed walk and $M=I-P^{\mathsf T}$. Its inverse is nonnegative by the geometric series. For either equation the internal arrival map $C$ as a function of the unknown vector is nondecreasing, since $k-b_i(k)$ is nondecreasing. The strong law gives
+\[
+ z-C(z)=Mz+o(\|z\|_\infty)
+ \qquad(\|z\|_\infty\to\infty).
+\]
+Indeed errors in each finite collection of signed counts up to a coordinate $k$ are bounded by $\epsilon|k|+C_\epsilon$ for either sign, and the bit correction is bounded. A large multiple of $M^{-1}\mathbf1$ rounded up is a supersolution. Supersolutions are closed under coordinatewise minimum. Those below a fixed one are bounded below, since otherwise on dividing by diverging max norms there would be a limit vector $v\le0$ with $\|v\|_\infty=1$, $Mv\ge0$, which is impossible. Thus there is a least supersolution. At it $t+C(z)$ is another supersolution no larger than $z$, so equality holds. Monotonicity follows by inclusion of the sets of supersolutions. These arguments hold also after any fixed finite shifts of the stack indices.
+\end{proof}
+
+Let $\tree$ be the event that the arrows $e_i(0)$ form no directed cycle in $V$. Equivalently there is no nonzero integer vector $u\ge0$ with $-C_e(-u)\ge u$. Indeed the total number of reverse departures is $\sum_i u_i$, so in such an inequality all go into the support of $u$, and the index-zero arrows there must contain a cycle. Conversely one departure on each site of a cycle suffices. On a line the only cycles use adjacent arrows pointing at each other. Thus on $\tree$ arrows point left through some $B\in[0,n]$ and right afterwards. Conditional on $\tree$, $B$ is uniform on these $n+1$ integers and all other variables are fresh. We call this the tree law.
+
+Use the reverse event
+\begin{equation}\label{sam:good}
+ \G_V=\{\text{no nonzero integer }w\ge0\text{ has }
+   -C_e(-w+\bx(0)-\bx(-w))\ge w\}.
+\end{equation}
+A shift of the two stacks by vectors $y,z$ means that their entries $e_i(y_i),b_i(z_i)$ become the entries at zero.
+\begin{proposition}\label{sam:map}
+For every deterministic integer $t$, shift the two stacks by the departures $y$ and arrivals $z$ of the least solution in \eqref{sam:signed}. This gives a measure-preserving bijection modulo null sets from $\tree$ to $\G_V$ for the underlying product measure. In particular
+\[
+ \P(\G_V)=\P(\tree)=(n+1)2^{-n}.
+\]
+Under the tree law, $\bx(z)$ has distribution $\pi_n$ for every $t$.
+\end{proposition}
+\begin{proof}
+First take any solution and denote the shifted stacks by $e',b'$. A change $v$ in $z$ changes the departures by $v+\bx'(0)-\bx'(v)$. Arrival differences are counted on $e'$ by additivity of the signed counts. A smaller comparable supersolution exists exactly when \eqref{sam:good} fails in the shifted stacks, by taking $v=-w$. Thus a solution is least exactly when its shift passes the test. The corresponding selection test for the ordinary equation is $\tree$, by the same reasoning with zero bits.
+
+For the inverse on $\G_V$ take the least ordinary solution
+\begin{equation}\label{sam:inverse}
+ u=\bx'(0)-t+C_{e'}(u).
+\end{equation}
+Shift $e'$ by $u$ and $b'$ by $u-\bx'(0)$. The new directions satisfy $\tree$ by the ordinary test. The vectors $y=-u$, $z=\bx'(0)-u$ solve \eqref{sam:signed} in these stacks, by $C_e(-u)=-C_{e'}(u)$, and are least because the starting stacks of the inverse pass $\G_V$. Conversely in a forward image from $\tree$, the vector $-y$ is a solution of \eqref{sam:inverse} and is least since the starting directions of the forward map pass $\tree$. The two maps are inverse. On each set of the countable partition by $y,z$ the forward map is a fixed translation preserving product measure. Its pieces have disjoint images and exhaust $\G_V$ up to null sets. This proves the bijection and the probability formula.
+
+In particular the law of the shifted bits at zero is independent of $t$. Take $t=\mathbf1$. Then $z\ge\mathbf1$, since otherwise $w=(\mathbf1-z)_+$ is nonzero and $y\ge-w$ implies $w\le-C_e(-w)$ in contradiction to $\tree$. Thus also $y\ge0$.
+
+To identify this solution, process active inputs one at a time, holding pending deliveries. On an arrival at a stable bit $b$ perform $b$ compulsory jumps, then leave a fresh Bernoulli$(s)$ bit $b'$ and make the additional jump if $b'=0$. A compulsory jump is obtained by ignoring wasted sleep attempts while at least two particles are active. This procedure has the stabilization law by sequential exposure of fresh instructions. Starting empty, after $l\ge1$ arrivals at a site it has made $l-b_i(l)$ jumps, using the fresh positive-index directions in order and the $l$th bit for its last state. With no input the jump count is zero. The output for each number of arrivals is nondecreasing. In the tree law the positive-index variables are unconditioned. With one active input per site the processing cannot first exceed the arrival counts $z$, since all available inputs then total at most the corresponding coordinates of $\mathbf1+C_e(y)$. At termination its counts solve \eqref{sam:signed} since all sites received at least one input. Leastness proves equality, hence the asserted terminal law.
+\end{proof}
+
+\subsection{Ordinary walk translations}\label{sam:walk}
+The following two uses of ordinary walks will be helpful.
+\begin{enumerate}
+\item At $t=0$ in \eqref{sam:signed}, zero is a supersolution, so $z,y\le0$. Consequently the inverse \eqref{sam:inverse} has $u\ge0$. This is the least nonnegative solution as well, hence the arrival and departure counts of ordinary walks routed from the terminal sleepers to the sinks. Indeed forward routing gives that solution by the same first-excess comparison, with one jump per input. The positive-index directions of $e'$ are independent of all bits under $\G_V$ since the test involves only nonpositive indices. Thus, conditional on the terminal bits, the negatives of the signed jump counts in \eqref{sam:signed} are distributed as counts of independent walks from the sleepers.
+\item On the tree law let $R_v$ shift both sequences by $q$ where $q=v+C_e(q)$ is the least signed ordinary solution. Then $R_vR_w=R_{v+w}$ since translating the supersolution equations by $q$ just changes the source and shifts the stacks. The ordinary test shows $R_v$ preserves $\tree$ with $R_0$ the identity there. Its inverse is $R_{-v}$, so it preserves the tree law by the same countable partition argument. For $v\ge0$ the solution $q\ge0$ by monotonicity and represents independent walks from $v$ to the sinks. In \eqref{sam:signed} the least arrival and departure vectors with source $t+v$ are each $q$ plus their counterparts at source $t$ on $R_v$ of the environment, by translating the equations. Thus each signed exit count changes by the corresponding ordinary signed exit count.
+\end{enumerate}
+
+\subsection{A comparison for a count in a window}
+Two properties of $\G_V$ follow immediately from \eqref{sam:good}. The event is increasing in the time-zero bits, keeping the rest of the stacks fixed. Hence $\pi_n$ stochastically dominates independent Bernoulli$(s)$ bits, by positive association for product measures. Also $\G_V$ implies the reverse test on every subinterval with its own sinks, by extending a forbidden vector by zeros. We need only the following simple consequence.
+\begin{lemma}\label{sam:restriction}
+Let $A$ be an event on $m$ consecutive bits and $p=\pi_m(A)$. Then $\pi(A)\le C m\sqrt p$. If $A$ is increasing or decreasing, this upper bound holds also under every wired law whose domain contains the interval.
+\end{lemma}
+\begin{proof}
+For an ordered partition of $[1,n]$ into intervals of lengths $s_1,\ldots,s_h$, heredity, independence before conditioning and Proposition~\ref{sam:map} give the inequality of measures
+\[
+ \pi_n\le\frac{\prod_{i=1}^h(s_i+1)}{n+1}\bigotimes_{i=1}^h\pi_{s_i}.
+\]
+Empty pieces are allowed. Take $n=mT$ and count by $Y$ the occurrences of $A$ among $T$ disjoint consecutive blocks of length $m$. For any specified $k$ blocks, partition at their boundaries only. The $k+1$ remaining gaps have total length at most $mT$. Thus for $1\le k\le T$,
+\begin{align*}
+ \pi_n(Y\ge k)&\le
+ \binom{T}{k}\frac{(m+1)^k p^k}{n+1}
+ \left(1+\frac{mT}{k+1}\right)^{k+1}\\
+ &\le \big(C m^2p(T/k)^2\big)^k .
+\end{align*}
+For $k\ge C' m\sqrt p\,T$ this is at most $2^{-k}$ with a suitable constant. It follows that $\E_{\pi_n}Y/T\le C'm\sqrt p+2/T$. For fixed $m$ this expectation tends to $\pi(A)$ as $T\to\infty$ by Theorem~\ref{intro:limit}. Indeed a block with both boundary distances tending to infinity has the common limit, uniformly as those distances grow by the sequential criterion, and the fraction of blocks at any fixed bounded distance tends to zero. For an increasing event use stochastic domination by the limit, and for a decreasing event use domination of $\pi_m$ by the ambient law. This proves the lemma.
+\end{proof}
+
