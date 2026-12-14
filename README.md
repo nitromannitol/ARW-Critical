@@ -14,40 +14,40 @@ The repository has three parts. [results](results) holds the headline results, o
 
 For driven ARW on boxes, the stationary laws converge locally along every exhaustion to one translation-invariant law whose one-site mean is the critical density $\rho_c$, and the particle density of a box tends to $\rho_c$ in probability. Stabilizing independent Poisson active particles of mean $r<\rho_c$ gives a law within total variation $|W|(\rho_c-r)$ of this limit on every finite set $W$. For both ARW and the SSM the stationary density concentrates, with deviations exponentially unlikely in the volume.
 
-- [The density conjecture and self-tuning from below for activated random walk](results/01-density-conjecture/tuning.pdf). (**self-contained** · [TeX](results/01-density-conjecture/tuning.tex))
+- [tuning](results/01-density-conjecture/tuning.pdf). (**self-contained** · [TeX](results/01-density-conjecture/tuning.tex))
 - [thermodynamic](results/01-density-conjecture/thermodynamic.pdf). (**self-contained** · [TeX](results/01-density-conjecture/thermodynamic.tex))
 
 ### 2. The wired limit
 
 The wired stationary law of ARW is stochastically monotone in the domain, so it converges locally under arbitrary exhaustions of $\mathbb Z^d$ in every dimension. This is Conjecture 12 of Levine and Silvestri.
 
-- [The wired limit and number fluctuations of activated random walk](results/02-wired-limit/wired.pdf). (**self-contained** · [TeX](results/02-wired-limit/wired.tex))
-- [Domain monotonicity and the wired limit for activated random walk](results/02-wired-limit/monotonicity.pdf). (**self-contained** · [TeX](results/02-wired-limit/monotonicity.tex))
+- [wired](results/02-wired-limit/wired.pdf). (**self-contained** · [TeX](results/02-wired-limit/wired.tex))
+- [monotonicity](results/02-wired-limit/monotonicity.pdf). (**self-contained** · [TeX](results/02-wired-limit/monotonicity.tex))
 
 ### 3. Hyperuniformity in one dimension
 
 In dimension one, at every positive sleep rate, the number of ARW particles in a window of length $n$ has variance $O(n^{1-\varepsilon})$, uniformly in the ambient domain. This is Conjecture 17 of Levine and Silvestri in dimension one. The same power saving holds for the SSM with paired jumps.
 
-- [Sublinear number variance for the stationary wired activated random walk on the line](results/03-hyperuniformity-in-one-dimension/hyperuniformity.pdf). (**self-contained** · [TeX](results/03-hyperuniformity-in-one-dimension/hyperuniformity.tex))
-- [Power savings for stationary counts in the one-dimensional stochastic sandpile](results/03-hyperuniformity-in-one-dimension/paired.pdf). (**self-contained** · [TeX](results/03-hyperuniformity-in-one-dimension/paired.tex))
+- [hyperuniformity](results/03-hyperuniformity-in-one-dimension/hyperuniformity.pdf). (**self-contained** · [TeX](results/03-hyperuniformity-in-one-dimension/hyperuniformity.tex))
+- [paired](results/03-hyperuniformity-in-one-dimension/paired.pdf). (**self-contained** · [TeX](results/03-hyperuniformity-in-one-dimension/paired.tex))
 
 ### 4. Conjecture 17 fails in dimension four and up
 
 For symmetric nearest-neighbor ARW at every finite positive sleep rate, the power bound of Conjecture 17 of Levine and Silvestri is false in dimensions four and above.
 
-- [Lower bounds on number fluctuations in wired activated random walk](results/04-conjecture-17-fails-in-high-dimensions/lower.pdf). (**self-contained** · [TeX](results/04-conjecture-17-fails-in-high-dimensions/lower.tex))
+- [lower](results/04-conjecture-17-fails-in-high-dimensions/lower.pdf). (**self-contained** · [TeX](results/04-conjecture-17-fails-in-high-dimensions/lower.tex))
 
 ### 5. Incompressibility
 
 In dimension $d\ge2$ the wired stationary law has exponential upper tails in the volume for every fixed density excess. This is Conjecture 18 of Levine and Silvestri.
 
-- [Incompressibility of wired activated random walk](results/05-incompressibility/incompressibility.pdf). (**self-contained** · [TeX](results/05-incompressibility/incompressibility.tex))
+- [incompressibility](results/05-incompressibility/incompressibility.pdf). (**self-contained** · [TeX](results/05-incompressibility/incompressibility.tex))
 
 ### 6. The point-source shape
 
 Starting $n$ particles at the origin, ARW and the SSM visit a ball of volume asymptotic to $n/\rho_c$, in the sense of inner and outer inclusions, and the scaled number of jumps converges to an explicit profile. Error probabilities are exponentially small in $n^{1/d}$.
 
-- [The point-source ball and odometer for activated random walk and the stochastic sandpile](results/06-point-source-shape/source.pdf). (**self-contained** · [TeX](results/06-point-source-shape/source.tex))
+- [source](results/06-point-source-shape/source.pdf). (**self-contained** · [TeX](results/06-point-source-shape/source.tex))
 
 ### 7. Subcritical behavior
 
@@ -55,7 +55,7 @@ The driven density equals the fixation threshold of Poisson data. Below it, $k$ 
 
 - [The Poisson threshold, local odometers and exponential confinement in two stochastic sandpiles](results/07-subcritical-behavior/spread.pdf). (**self-contained** · [TeX](results/07-subcritical-behavior/spread.tex))
 - [A subcritical odometer central limit theorem for activated random walk](results/07-subcritical-behavior/localization.pdf). (**self-contained** · [TeX](results/07-subcritical-behavior/localization.tex))
-- [Exponential localization and Gaussian fluctuations in the stochastic sandpile at fixed density below one half in high dimensions](results/07-subcritical-behavior/highdim.pdf). (**self-contained** · [TeX](results/07-subcritical-behavior/highdim.tex))
+- [highdim](results/07-subcritical-behavior/highdim.pdf). (**self-contained** · [TeX](results/07-subcritical-behavior/highdim.tex))
 
 ### 8. The driven odometer on a line
 
@@ -92,16 +92,14 @@ With power-law steps, the seeded model has mean-field asymptotics as the tail ex
 
 ## The agent's latest note
 
-> 2026-12-14 03:10 UTC. Fair-token identity gives positive gradient h_i(n)=W(n+e_i)−W(n), W the expected odometer from fair inputs. It is harmonic for a marked particle that jumps with one coincident token independently, stopping when n_i=0. Poisson token integration by parts exchanges the two endpoint weights n_i and (P²n)_i. The Hessian D satisfies diag(D−PDP)=−(I−P)h off the target pointwise in n, so K:D=0 on summing over a source-free region up to boundary errors for K=I−P². Investigating a gradient energy argument.
+> 2026-12-14 03:32 UTC. Possible escape from the marginal length count. Compare the actual response at two arriving colors at one shared site with independent copies. The total mean number of departures after two arrivals is 2+r−s, at most 2(1+r−s) for r≥s. For a functional needing just one further outgoing slot, the collision correction has a favorable sign. If a switching expansion can exploit this, positive error terms require at least two outgoing continuations. Such a contact takes one fewer length variable per rank. Need handle later returns and dependent common site data.
 
 ## Supplementary results
 
 Lemmas, partial results and work toward the open questions, sorted by topic, newest first.
 
-### Seeded ARW in high dimensions (29)
+### Seeded ARW in high dimensions (27)
 
-- [From infinite-volume count fluctuations to finite wired potentials and back](supplementary/seeded-arw/converse.pdf). For wired activated random walk on $\Z^d$ in dimensions $d=2$ and $d=3$ at any fixed positive finite sleep rate, we establish a converse transfer from infinite-volume cube particle-count fluctuations to finite-volume Green potential exponential norms. (**self-contained** · [TeX](supplementary/seeded-arw/converse.tex))
-- [Boundary avalanches and bulk one-site convergence for the stationary wired chain on the line](supplementary/seeded-arw/boundary.pdf). For one-dimensional wired stationary activated random walk on an integer interval $[1,n]$, we bound the probability that a single active addition at endpoint $1$ causes activity at distance $R$ by $O(R^{-1/3})$. (**self-contained** · [TeX](supplementary/seeded-arw/boundary.tex))
 - [Ordered sets avoided by a size-biased seed avalanche](supplementary/seeded-arw/packing.pdf). We prove an energy bound for a deterministic sequence of sites when a size-biased avalanche from each site has small probability of visiting an earlier site. ([TeX](supplementary/seeded-arw/packing.tex) · [check](supplementary/seeded-arw/packing-check.md))
 - [Cutting the seeded jump graph at articulation vertices](supplementary/seeded-arw/articulation.pdf). In the jump multigraph of a seeded activated random walk, retain the cycles in all biconnected components of bounded cycle rank. ([TeX](supplementary/seeded-arw/articulation.tex) · [check](supplementary/seeded-arw/articulation-check.md))
 - [Chains and junctions in the jump graph of seeded activated random walk](supplementary/seeded-arw/chains.pdf). We prove exponential bounds for long stretches of degree two and for blocks with few edges beyond a tree throughout the proposed high-dimensional critical window, without a block moment assumption. ([TeX](supplementary/seeded-arw/chains.tex) · [check](supplementary/seeded-arw/chains-check.md))
@@ -139,17 +137,19 @@ Lemmas, partial results and work toward the open questions, sorted by topic, new
 - [Single additions and subcritical Gaussian fluctuations in the stochastic sandpile](supplementary/stochastic-sandpile/influence.pdf). For subcritical Poisson input on the lattice the mean total jump response to one addition is locally integrable in the density. ([TeX](supplementary/stochastic-sandpile/influence.tex) · [check](supplementary/stochastic-sandpile/influence-check.md))
 - [A finite-box criterion for subcritical stochastic sandpile fluctuations](supplementary/stochastic-sandpile/criterion.pdf). ([TeX](supplementary/stochastic-sandpile/criterion.tex) · [check](supplementary/stochastic-sandpile/criterion-check.md))
 
-### The stationary state, number fluctuations and the critical wired chain (39)
+### The stationary state, number fluctuations and the critical wired chain (41)
 
+- [conditional](supplementary/stationary-state/conditional.pdf). In activated random walk on finite boxes of $\Z^d$ with wired boundary conditions, active particles perform simple symmetric random walks and fall asleep at a positive rate, while sleeping particles awaken on contact with active ones. (**self-contained** · [TeX](supplementary/stationary-state/conditional.tex))
+- [local](supplementary/stationary-state/local.pdf). We study the driven-dissipative wired Markov chain of simple symmetric activated random walk on $\Z^d$ ($d \geq 2$) with fixed positive sleep rate, where particles exiting a finite domain are removed. (**self-contained** · [TeX](supplementary/stationary-state/local.tex))
+- [branches](supplementary/stationary-state/branches.pdf). In activated random walk on finite boxes of $\Z^d$ with wired boundary conditions, active particles perform simple symmetric random walks and fall asleep at a positive rate, while sleeping particles awaken on contact with active ones. (**self-contained** · [TeX](supplementary/stationary-state/branches.tex))
+- [ceilings](supplementary/stationary-state/ceilings.pdf). In activated random walk on a finite killed network, the stationary distribution under wired boundary conditions can be sampled from two-sided instruction stacks conditioned on the event that the index-zero jump directions contain no directed cycle. (**self-contained** · [TeX](supplementary/stationary-state/ceilings.tex))
+- [boundary](supplementary/stationary-state/boundary.pdf). In one-dimensional activated random walk on a finite integer interval with wired boundary conditions, active particles perform simple symmetric random walks and fall asleep at a positive rate, while sleeping particles awaken upon contact with active ones. (**self-contained** · [TeX](supplementary/stationary-state/boundary.tex))
+- [blocks](supplementary/stationary-state/blocks.pdf). In one-dimensional activated random walk on a finite interval with wired boundary conditions, active particles perform simple symmetric random walks and fall asleep at a positive rate, while sleeping particles awaken on contact with active ones. (**self-contained** · [TeX](supplementary/stationary-state/blocks.tex))
+- [after](supplementary/stationary-state/after.pdf). In activated random walk on finite boxes of $\Z^d$ with wired boundary conditions, active particles perform simple random walks and fall asleep at a positive rate, while sleeping particles awaken upon contact with active ones. (**self-contained** · [TeX](supplementary/stationary-state/after.tex))
 - [Stationary additions, walk paths, and odometer variances](supplementary/stationary-state/odometer.pdf). We study additive jump statistics of wired activated random walk on an arbitrary finite transient network with positive finite sleep rates. (**self-contained** · [TeX](supplementary/stationary-state/odometer.tex))
-- [Conditioning the comparison on exterior stacks in the critical response process](supplementary/stationary-state/conditional.pdf). Under the hypothetical failure of every subvolume power bound on the cube particle-count variance for wired activated random walk in dimensions two and three, we establish a local exterior-conditioned potential ordering for nonlinear increasing tests of future response lists. (**self-contained** · [TeX](supplementary/stationary-state/conditional.tex))
-- [Independent stacks with a displaced origin for the wired chain](supplementary/stationary-state/ceilings.pdf). On any finite killed network for activated random walk, we construct couplings between completely independent two-sided bit and direction stacks (the raw law) and stacks conditioned on the acyclic index-zero forest event (the tree law), which samples the wired stationary distribution $\pi_V$ for arbitrary signed sources. (**self-contained** · [TeX](supplementary/stationary-state/ceilings.tex))
-- [Two exterior estimates for a critical wired response](supplementary/stationary-state/branches.pdf). Under the hypothetical failure of every subvolume power bound on the cube particle-count variance for wired activated random walk in dimensions two and three, we prove two exterior approximation estimates for the limiting continuous spatial response field $U(a)$ on a fixed box $D$. (**self-contained** · [TeX](supplementary/stationary-state/branches.tex))
-- [A uniform block comparison and incompressibility for stationary wired activated random walk on the line](supplementary/stationary-state/blocks.pdf). A rare event on a finite integer interval under its own wired stationary law for one-dimensional activated random walk remains rare when that interval is embedded anywhere inside a much larger wired domain. (**self-contained** · [TeX](supplementary/stationary-state/blocks.tex))
 - [A potential ordering for nonlinear tests of future response lists](supplementary/stationary-state/nonlinear.pdf). We study the continuous random response fields that would arise as scaling limits of wired activated random walk in dimensions $d = 2$ and $d = 3$ if every subvolume power bound on the infinite-volume cube-count variance failed. (**self-contained** · [TeX](supplementary/stationary-state/nonlinear.tex))
-- [The response after a jump in a critical wired limit](supplementary/stationary-state/after.pdf). We study the hypothetical critical scaling limit of wired activated random walk in dimensions two and three, assuming the failure of every subvolume power bound on the infinite-volume cube particle-count variance. (**self-contained** · [TeX](supplementary/stationary-state/after.tex))
-- [Localizing the potential of wired activated random walk](supplementary/stationary-state/local.pdf). Suppose that for wired activated random walk in dimension $d \ge 2$, the supremum of the centered Green potential in every finite box of size $N$ has exponential norm at most $C N^\zeta$ for some $0 < \zeta < 2$. (**self-contained** · [TeX](supplementary/stationary-state/local.tex))
 - [Trap sets for the wired chain and a spectral comparison with one site omitted](supplementary/stationary-state/omission.pdf). From full occupation the probability that all sites in a specified list are occupied after a drive is a mixture of products of walk avoidance probabilities if the list omits at most one vertex. ([TeX](supplementary/stationary-state/omission.tex) · [check](supplementary/stationary-state/omission-check.md))
+- [From infinite-volume count fluctuations to finite wired potentials and back](supplementary/stationary-state/converse.pdf). A bound on the standard deviation of cube counts for the infinite wired law gives exponential moment bounds on the centered potentials in all finite boxes. ([TeX](supplementary/stationary-state/converse.tex) · [check](supplementary/stationary-state/converse-check.md))
 - [Spatial derivatives of level times in the critical response process](supplementary/stationary-state/levels.pdf). In the proposed critical limit in dimensions two and three we describe the input derivative of an individual crossing time. ([TeX](supplementary/stationary-state/levels.tex) · [check](supplementary/stationary-state/levels-check.md))
 - [Returning exits to the wired chain Records and a law for the total count](supplementary/stationary-state/feedback.pdf). Suppose a marked exit is sent back to a random site with probability $t$. ([TeX](supplementary/stationary-state/feedback.tex) · [check](supplementary/stationary-state/feedback-check.md))
 - [Spatial decorrelation across a height gap in a critical wired response](supplementary/stationary-state/separation.pdf). Under the critical failure hypothesis we bound the difference between a two-time law and its exterior projection by the probability that the two heights are not strictly separated on the projected region. ([TeX](supplementary/stationary-state/separation.tex) · [check](supplementary/stationary-state/separation-check.md))

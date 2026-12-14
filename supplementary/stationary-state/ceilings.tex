@@ -1,7 +1,10 @@
-\documentclass[11pt]{article}
+\documentclass[11pt]{amsart}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amsthm,amssymb,mathtools}
-\usepackage[hidelinks]{hyperref}
+\usepackage{nicefrac}
+\usepackage[square]{natbib}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[citecolor=PineGreen,colorlinks=true,linkcolor=RoyalBlue,urlcolor=BrickRed]{hyperref}
 
 \numberwithin{equation}{section}
 \newtheorem{theorem}{Theorem}[section]
@@ -10,9 +13,8 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
-\theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
 
+\newcommand{\nf}{\nicefrac}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\R}{\mathbb{R}}
@@ -54,208 +56,209 @@
 \newcommand{\act}{\mathcal{C}}
 \newcommand{\atree}{\mathcal{D}_{\mathrm{tree}}}
 
-\title{Independent stacks with a displaced origin for the wired chain}
-\author{}
-\date{}
+\title[Coupling instruction stacks for activated random walk]{Coupling unconditioned and acyclic-direction instruction stacks for activated random walk}
+
 \begin{document}
-\maketitle
+
 \begin{abstract}
-On any finite killed network for activated random walk, we construct couplings between completely independent two-sided bit and direction stacks (the raw law) and stacks conditioned on the acyclic index-zero forest event (the tree law), which samples the wired stationary distribution $\pi_V$ for arbitrary signed sources. First, backward cycle popping couples the two laws via a nonnegative vector $a$ with exact geometric marginal tails $\P(a_i\ge k)=(1-1/G_{ii})^k$, such that for all signed sources with nonpositive tree departures, the raw and tree departures differ only by $a$ while the terminal sleeper configurations and signed exit counts coincide. Second, displacing the source by a deterministic nonnegative vector $H$ with $G^{\mathsf{T}}H=q\uvec$ yields a uniform coupling across all signed sources whose tree departures lie below $q/2$, with a single sub-exponential error vector $R$ obeying $\P(\sinf{R}>C(\sqrt{qgv}+gv))\le C|V|\ee^{-v}$ ($g=\max_i G_{ii}$).
+In activated random walk on a finite killed network, the stationary distribution under wired boundary conditions can be sampled from two-sided instruction stacks conditioned on the event that the index-zero jump directions contain no directed cycle. Because this global conditioning couples disjoint subdomains, localization arguments benefit from working with completely independent unconditioned stacks instead. We construct two couplings between the unconditioned product law and the acyclic-direction law. First, backward cycle popping couples the two laws up to a single geometric displacement vector simultaneously for all sources producing nonpositive departures. Second, shifting the origin by a boundary source of constant potential $q$ extends this coupling, with sub-exponential displacement error, simultaneously to all sources whose departures stay below $q/2$.
 \end{abstract}
+
+\maketitle
 
 \section{Introduction}\label{ceil:sec:intro}
 
-In the two-sided stack formulation of wired activated random walk on a finite killed network $(V,P,\lambda)$ with spectral radius of $P$ strictly less than $1$ and Green matrix $G=(I-P)^{-1}$, exact sampling from the wired stationary law $\pi_V$ \cite[Theorem 2.1]{LL24}, \cite[Lemmas 2.1 and 2.4]{Rolla20} can be realized by conditioning independent two-sided bit and direction stacks on the event $\atree$ that the index-zero direction arrows form no directed cycle inside $V$, and solving the signed stabilization equations for any deterministic signed source $t\in\Z^V$ (Section~\ref{rt:sec:main}).
+In activated random walk on a finite killed network $(V,P,(\lambda_i)_{i\in V})$ whose substochastic transition matrix $P$ has spectral radius strictly less than~$1$ and Green matrix $G=(I-P)^{-1}$, active particles jump according to $P$ (exiting to an absorbing sink $\partial$ with probability $P_{i\partial}=1-\sum_{j\in V}P_{ij}$) and attempt to sleep at rate $\lambda_i\in(0,\infty)$ (probability $s_i=\lambda_i/(1+\lambda_i)$ per instruction), while sleeping particles remain stationary until awakened by an arriving active particle. By the Abelian property and least-action principle proved by~\citet*[Lemmas~2.1 and~2.4]{Rolla20}, finite stabilization on $V$ does not depend on the toppling order, and by the exact sampling theorem of~\citet*[Theorem~2.1 and Lemma~2.4]{LL24}, stabilizing one active particle at every site of $V$ produces the unique stationary distribution $\pi_V$ of driven-dissipative activated random walk on $V$ with wired boundary conditions.
 
-For localization arguments across multiple spatial domains, it is highly advantageous to work directly with completely independent (\emph{raw}) two-sided stacks, without the global forest conditioning $\atree$, because raw stacks on disjoint domains are automatically independent. This paper constructs couplings between the raw product law and the tree-conditioned law (Lemma~\ref{ceil:le:pop} and Proposition~\ref{ceil:pr:move}):
-\begin{enumerate}
- \item By backward cycle popping on the nonpositive direction stacks, we couple the raw and tree laws via a nonnegative integer vector $a\in\Z_{\ge 0}^V$ with exact marginal tails $\P(a_i\ge k)=(1-1/G_{ii})^k$ ($k\ge 1$) such that simultaneously for every signed source $t$ with nonpositive tree departures $y^{\mathrm{tree}}(t)\le 0$, the raw departures and arrivals differ from the tree ones solely by subtracting $a$, while the terminal sleeper configurations $\eta^{\mathrm{raw}}(t)=\eta^{\mathrm{tree}}(t)$ and signed exit counts coincide exactly (Lemma~\ref{ceil:le:pop}).
- \item Given any deterministic nonnegative source $H\in\Z_{\ge 0}^V$ satisfying $G^{\mathsf{T}}H=q\uvec$ for some $q>0$, shifting the tree law by an ordinary killed random walk of input $-H$ yields a coupling of the raw and tree laws with a single sub-exponential error vector $R$ obeying $\P(\sinf{R}>C(\sqrt{qgv}+gv))\le C|V|\ee^{-v}$ ($v\ge 1$, $g=\max_i G_{ii}$) such that outside probability $C|V|\ee^{-cq/g}$,
- \[
-  y^{\mathrm{raw}}(t-H)+q\uvec=y^{\mathrm{tree}}(t)+R,\qquad
-  z^{\mathrm{raw}}(t-H)+q\uvec=z^{\mathrm{tree}}(t)+R,\qquad
-  \eta^{\mathrm{raw}}(t-H)=\eta^{\mathrm{tree}}(t)
- \]
- simultaneously for every $t\in\Z^V$ satisfying the ceiling $\max_{i\in V}y_i^{\mathrm{tree}}(t)\le q/2$ (Proposition~\ref{ceil:pr:move}).
-\end{enumerate}
+As established in Section~\ref{rt:sec:main} (Theorem~\ref{rt:th:map}), $\pi_V$ can be sampled from two-sided instruction stacks $(e_i(k),b_i(k))_{i\in V,\,k\in\Z}$ conditioned on the event $\atree$ that the index-zero arrows $i\mapsto e_i(0)$ contain no directed cycle inside $V$: for every deterministic signed source $t\in\Z^V$, the least signed solution $(z^{\mathrm{tree}}(t),y^{\mathrm{tree}}(t),\eta^{\mathrm{tree}}(t))$ of $z=t+C_e(y)$, $y_i=z_i-b_i(z_i)$, $\eta=z-y$ has terminal sleeper configuration $\eta^{\mathrm{tree}}(t)\sim\pi_V$. Write $(z^{\mathrm{raw}}(t),y^{\mathrm{raw}}(t),\eta^{\mathrm{raw}}(t))$ for the least signed solution of the same equations under the \textbf{unconditioned stack law}, in which all two-sided direction stacks $e_i(k)$ and bit stacks $b_i(k)$ are mutually independent without conditioning on $\atree$, and let $g=\max_{i\in V}G_{ii}$.
 
-In applications where a family of sources has heights bounded in probability on a scale $D$ with $D/(g\log(2|V|))\to\infty$, choosing $q$ comparable to a large multiple of $D$ makes the displacement error $R/D$ vanish in probability while preserving exact independence of raw stacks across disjoint domains; verifying the height ceiling at a critical source is a separate problem.
+\subsection{Main results}
 
-Section~\ref{rt:sec:main} gives a self-contained proof of the reverse stack test, the signed tree sampler, and the ordinary-walk shift action on finite networks. Section~\ref{ceil:sec:main} proves Lemma~\ref{ceil:le:pop} and Proposition~\ref{ceil:pr:move}.
+For localization arguments across multiple spatial domains, working directly with unconditioned two-sided stacks is advantageous because unconditioned stacks on disjoint domains are automatically independent. Roughly speaking, we show that backward cycle popping couples the unconditioned product law to the acyclic-direction law up to a single geometric displacement vector $a$ simultaneously for all sources with nonpositive departures, and that displacing the origin by a deterministic boundary source of constant potential $q$ extends this coupling simultaneously to all sources whose departures remain below $q/2$, up to a single sub-exponential error vector $R$.
 
-\section{Reverse stacks and tree coordinates}\label{rt:sec:main}
+\begin{lemma}\label{ceil:le:pop}
+There exists a coupling of the unconditioned stack law and the acyclic-direction law together with a nonnegative integer random vector $a\in\Z_{\geq 0}^V$ satisfying
+\begin{equation}\label{ceil:eq:geom}
+ \P(a_i\geq k)=\Bigl(1-\frac{1}{G_{ii}}\Bigr)^k\qquad (i\in V,\ k\geq 1)
+\end{equation}
+such that, almost surely, simultaneously for every $t\in\Z^V$ with $y^{\mathrm{tree}}(t)\leq 0$,
+\begin{equation}\label{ceil:eq:neg}
+ y^{\mathrm{raw}}(t)=y^{\mathrm{tree}}(t)-a\,,\qquad z^{\mathrm{raw}}(t)=z^{\mathrm{tree}}(t)-a\,,\qquad \eta^{\mathrm{raw}}(t)=\eta^{\mathrm{tree}}(t)\,,
+\end{equation}
+and the signed exit counts to every sink agree as well.
+\end{lemma}
 
-This section constructs a stationary two-sided stack representation of the wired law $\pi_V$ on an arbitrary finite killed network, establishes a measure-preserving bijection between this stationary environment and an acyclic ordinary-walk (tree) environment, identifies the resulting linear mean response and ordinary-walk intertwining action, and proves a bit-flip and forced-release identity for derivatives with respect to sleep rates.
+Lemma~\ref{ceil:le:pop} shows that when the acyclic-direction departures stay nonpositive, removing the global conditioning $\atree$ changes the arrival and departure vectors only by subtracting a source-independent vector $a$ whose marginals are exact geometric random variables of mean $G_{ii}-1$, while leaving the terminal sleeper configuration completely unchanged. Composing this coupling with an ordinary killed random walk shift of constant mean visit count $q$ raises the upper threshold on $y^{\mathrm{tree}}(t)$ from $0$ to $q/2$.
 
-\subsection{The reverse stack test and signed input coordinates}\label{rt:sec:rev}
+\begin{theorem}\label{ceil:pr:move}
+Let $H\in\Z_{\geq 0}^V$ and $q>0$ satisfy $G^{\mathsf{T}}H=q\uvec$. There exist absolute constants $C<\infty$ and $c>0$, a coupling of the unconditioned stack law and the acyclic-direction law independent of the source $t$, and a single integer random vector $R\in\Z^V$ obeying
+\begin{equation}\label{ceil:eq:tail}
+ \P\bigl(\sinf{R}>C(\sqrt{qgv}+gv)\bigr)\leq C|V|\ee^{-v}\qquad (v\geq 1)\,,
+\end{equation}
+such that outside an event of probability at most $C|V|\ee^{-cq/g}$, simultaneously for every $t\in\Z^V$ with $\max_{i\in V}y_i^{\mathrm{tree}}(t)\leq q/2$,
+\begin{equation}\label{ceil:eq:trans}
+ y^{\mathrm{raw}}(t-H)+q\uvec=y^{\mathrm{tree}}(t)+R\,,\qquad
+ z^{\mathrm{raw}}(t-H)+q\uvec=z^{\mathrm{tree}}(t)+R\,,\qquad
+ \eta^{\mathrm{raw}}(t-H)=\eta^{\mathrm{tree}}(t)\,.
+\end{equation}
+\end{theorem}
+
+On a finite nearest-neighbor lattice domain $V\subset\Z^d$ with simple symmetric walk, every positive multiple $q$ of $2d$ produces an integer boundary source $H_i=q P_{i\partial}$ satisfying $G^{\mathsf{T}}H=q\uvec$. Whenever a family of sources has departure heights bounded in probability on a scale $D$ with $D/(g\log(2|V|))\to\infty$, choosing $q$ to be a large multiple of $D$ makes the normalized displacement error $R/D$ vanish in probability while preserving exact independence of unconditioned stacks across disjoint domains; verifying the height bound $\max_i y_i^{\mathrm{tree}}(t)\leq q/2$ in a given scaling regime is a separate problem.
+
+\subsection{Strategy of the proof and organization}
+
+Because the paper is self-contained from the published literature, Section~\ref{rt:sec:main} proves the two-sided marked-stack characterization of $\pi_V$ conditioned on the no-reverse-flow event (Theorem~\ref{rt:th:rev}), establishes the bijection to stacks conditioned on acyclic index-zero directions (Theorem~\ref{rt:th:map}), and constructs the measure-preserving ordinary-walk shift action $\mathsf{R}_v$ (Proposition~\ref{rt:pr:shift}).
+
+Section~\ref{ceil:sec:main} then proves Lemma~\ref{ceil:le:pop} and Theorem~\ref{ceil:pr:move}. For Lemma~\ref{ceil:le:pop}, we pop directed cycles sequentially on the nonpositive direction stacks until an acyclic index-zero layer appears; uniqueness of the popped arrow lists yields exact conditional independence of the remaining acyclic-direction stacks, and a rank-one determinant perturbation computes the exact geometric marginals~\eqref{ceil:eq:geom}. For Theorem~\ref{ceil:pr:move}, we apply the ordinary-walk shift $\mathsf{R}_{-H}$ to the coupled acyclic-direction sample, bound the resulting visit-count fluctuations $-u-q\uvec$ by a moment-generating-function estimate for geometric visit counts, and invoke Lemma~\ref{ceil:le:pop} on the event $\{\min_i(-u_i)\geq q/2\}$.
+
+\section{Two-sided stacks and acyclic initial directions}\label{rt:sec:main}
+
+This section constructs a stationary two-sided stack representation of the wired law $\pi_V$ on an arbitrary finite killed network, establishes a measure-preserving bijection between this stationary environment and an acyclic-direction environment, and identifies the resulting linear mean response and ordinary-walk intertwining action.
+
+\subsection{The no-reverse-flow event and signed input coordinates}\label{rt:sec:rev}
 
 Let $V$ be a nonempty finite set and let $P=(P_{ij})_{i,j\in V}$ be a nonnegative substochastic transition matrix on $V$ with spectral radius strictly less than $1$. A jump from $i\in V$ moves to $j\in V$ with probability $P_{ij}$ and otherwise exits to an absorbing sink $\partial$ (with probability $P_{i\partial}=1-\sum_{j\in V}P_{ij}$); we allow distinct edges to the sink to carry labels. Assign each site $i\in V$ a finite positive sleep rate $\lambda_i\in(0,\infty)$ and set
-\[
- s_i = \frac{\lambda_i}{1+\lambda_i}\in(0,1).
-\]
+\begin{equation*}
+ s_i = \frac{\lambda_i}{1+\lambda_i}\in(0,1)\,.\end{equation*}
 Sample independent random variables across all sites $i\in V$:
 \begin{itemize}
- \item two-sided bit stacks $b_i(k)\sim\mathrm{Bernoulli}(s_i)$ for $k\in\Z$,
- \item two-sided direction stacks $e_i(m)$ drawn from the one-step jump law at $i$ (taking values in $V$ or the labelled sink edges) for $m\in\Z$.
+\item two-sided bit stacks $b_i(k)\sim\mathrm{Bernoulli}(s_i)$ for $k\in\Z$,
+\item two-sided direction stacks $e_i(m)$ drawn from the one-step jump law at $i$ (taking values in $V$ or the labelled sink edges) for $m\in\Z$.
 \end{itemize}
-Write $\omega=(e,b)$ for the full two-sided environment, and for any $z\in\Z^V$ write $\bx(z)\in\{0,1\}^V$ for the vector with coordinates $\bx(z)_i = b_i(z_i)$.
+Write $\omega=(e,b)$ for the full two-sided environment, and for every $z\in\Z^V$ write $\bx(z)\in\{0,1\}^V$ for the vector with coordinates $\bx(z)_i = b_i(z_i)$.
 
-For $i\in V$ and $l\in\Z_{\ge0}$, define the reverse departure count
-\[
- d_i^-(l) = l + b_i(-l) - b_i(0).
-\]
-Then $d_i^-(0)=0$ and $d_i^-(l+1)-d_i^-(l)=1+b_i(-l-1)-b_i(-l)\in\{0,1,2\}$, so $d_i^-$ is nondecreasing. Given a vector $a\in\Z_{\ge0}^V$, send $d_i^-(a_i)$ particles out of each site $i\in V$ along the reverse directions
-\[
- e_i(0),\, e_i(-1),\,\dots,\, e_i\big(1-d_i^-(a_i)\big),
-\]
-and write $C^-(a)\in\Z_{\ge0}^V$ for the vector of numbers of particles received at each site of $V$ (ignoring jumps to the sink). Define the reverse-stack selection event
+For $i\in V$ and $l\in\Z_{\geq0}$, define the reverse departure count
+\begin{equation*}
+ d_i^-(l) = l + b_i(-l) - b_i(0)\,.\end{equation*}
+Then $d_i^-(0)=0$ and $d_i^-(l+1)-d_i^-(l)=1+b_i(-l-1)-b_i(-l)\in\{0,1,2\}$, so $d_i^-$ is nondecreasing. Given a vector $a\in\Z_{\geq0}^V$, send $d_i^-(a_i)$ particles out of each site $i\in V$ along the reverse directions
+\begin{equation*}
+ e_i(0),\, e_i(-1),\,\dots,\, e_i\big(1-d_i^-(a_i)\big)\,,\end{equation*}
+and write $C^-(a)\in\Z_{\geq0}^V$ for the vector of numbers of particles received at each site of $V$ (ignoring jumps to the sink). Define the reverse-stack selection event
 \begin{equation}\label{rt:eq:good}
- \G_V = \big\{\text{there is no nonzero }a\in\Z_{\ge0}^V\text{ with }C^-(a)\ge a\big\},
-\end{equation}
-where vector inequalities are coordinatewise. By~\eqref{rt:eq:good}, $\G_V$ is hereditary under restriction: if $\varnothing\ne U\subset V$ (with jumps leaving $U$ sent to the sink), then $\G_V\subset\G_U$, because extending any $a\in\Z_{\ge0}^U$ by zero on $V\setminus U$ preserves the reverse subsolution inequality.
+ \G_V = \big\{\text{there is no nonzero }a\in\Z_{\geq0}^V\text{ with }C^-(a)\geq a\big\}\,,\end{equation}
+where vector inequalities are coordinatewise. By~\eqref{rt:eq:good}, $\G_V$ is hereditary under restriction: if $\varnothing\ne U\subset V$ (with jumps leaving $U$ sent to the sink), then $\G_V\subset\G_U$, because extending any $a\in\Z_{\geq0}^U$ by zero on $V\setminus U$ preserves the reverse subsolution inequality.
 
 To embed forward and reverse flows in one signed framework, define for each $i\in V$, each destination $j$ (in $V$ or a labelled sink edge), and each $m\in\Z$ the signed jump count
-\[
+\begin{equation*}
  Q_{ij}(m) =
  \begin{cases}
-  \displaystyle\sum_{l=1}^{m}\ind_{\{e_i(l)=j\}}, & m\ge0,\\[1ex]
+  \displaystyle\sum_{l=1}^{m}\ind_{\{e_i(l)=j\}}, & m\geq0,\\[1ex]
   \displaystyle-\sum_{l=m+1}^{0}\ind_{\{e_i(l)=j\}}, & m<0.
- \end{cases}
-\]
+ \end{cases}\end{equation*}
 For $y\in\Z^V$, write $C_e(y)\in\Z^V$ for the vector of internal signed deliveries,
-\[
- C_e(y)_j = \sum_{i\in V} Q_{ij}(y_i) \qquad (j\in V).
-\]
+\begin{equation*}
+ C_e(y)_j = \sum_{i\in V} Q_{ij}(y_i) \qquad (j\in V)\,.\end{equation*}
 For $z\in\Z^V$, define
-\[
+\begin{equation*}
  d_i(z_i) = z_i + b_i(0) - b_i(z_i), \qquad
  C(z) = C_e(d(z)), \qquad
- \mathsf{H}(z) = z - C(z).
-\]
-Each $d_i:\Z\to\Z$ is nondecreasing (since $d_i(z_i+1)-d_i(z_i)=1+b_i(z_i)-b_i(z_i+1)\ge0$), so $C:\Z^V\to\Z^V$ is nondecreasing. For $a\in\Z_{\ge0}^V$, we have $d_i(-a_i)=-d_i^-(a_i)$ and therefore $C(-a)=-C^-(a)$.
+ \mathsf{H}(z) = z - C(z)\,.\end{equation*}
+Each $d_i:\Z\to\Z$ is nondecreasing (since $d_i(z_i+1)-d_i(z_i)=1+b_i(z_i)-b_i(z_i+1)\geq0$), so $C:\Z^V\to\Z^V$ is nondecreasing. For $a\in\Z_{\geq0}^V$, we have $d_i(-a_i)=-d_i^-(a_i)$ and therefore $C(-a)=-C^-(a)$.
 
 For each $z\in\Z^V$, define the shift map $\T_z$ on environments $\omega=(e,b)$ by moving index $z_i$ of $b_i$ to $0$ and index $d_i(z_i)$ of $e_i$ to $0$:
-\[
+\begin{equation*}
  (\T_z b)_i(k) = b_i(z_i+k), \qquad
- (\T_z e)_i(m) = e_i\big(d_i(z_i)+m\big) \qquad (i\in V,\ k,m\in\Z).
-\]
+ (\T_z e)_i(m) = e_i\big(d_i(z_i)+m\big) \qquad (i\in V,\ k,m\in\Z)\,.\end{equation*}
 Because the bit changes telescope,
-\[
+\begin{equation*}
  d_i^\omega(z_i) + d_i^{\T_z\omega}(y_i)
   = z_i+b_i(0)-b_i(z_i) + y_i+b_i(z_i)-b_i(z_i+y_i)
-  = d_i^\omega(z_i+y_i),
-\]
-the maps $(\T_z)_{z\in\Z^V}$ form an action of $\Z^V$ ($\T_y\T_z=\T_{z+y}$ and $\T_0=\Id$). For any fixed $z\in\Z^V$, the shift preserves the product law of $b$, and conditional on all bits $b$ the direction shifts $d_i(z_i)$ are deterministic, so $\T_z$ preserves the product law of $(e,b)$. Writing subscripts to indicate the environment, the identity $Q_{ij}^{\T_z\omega}(m) = Q_{ij}^\omega(d_i(z_i)+m)-Q_{ij}^\omega(d_i(z_i))$ (valid for all $m\in\Z$) gives the cocycle relation
+  = d_i^\omega(z_i+y_i)\,,\end{equation*}
+the maps $(\T_z)_{z\in\Z^V}$ form an action of $\Z^V$ ($\T_y\T_z=\T_{z+y}$ and $\T_0=\Id$). For every fixed $z\in\Z^V$, the shift preserves the product law of $b$, and conditional on all bits $b$ the direction shifts $d_i(z_i)$ are deterministic, so $\T_z$ preserves the product law of $(e,b)$. Writing subscripts to indicate the environment, the identity $Q_{ij}^{\T_z\omega}(m) = Q_{ij}^\omega(d_i(z_i)+m)-Q_{ij}^\omega(d_i(z_i))$ (valid for all $m\in\Z$) gives the cocycle relation
 \begin{equation}\label{rt:eq:cocycle}
- \mathsf{H}_{\T_z\omega}(y) = \mathsf{H}_\omega(z+y) - \mathsf{H}_\omega(z) \qquad (z,y\in\Z^V).
-\end{equation}
+ \mathsf{H}_{\T_z\omega}(y) = \mathsf{H}_\omega(z+y) - \mathsf{H}_\omega(z) \qquad (z,y\in\Z^V)\,.\end{equation}
 
 \begin{lemma}\label{rt:le:least}
-Almost surely under the product law, on a $\T$-invariant event of full probability, for every $t\in\Z^V$ there exists a coordinatewise least vector $z=z_\omega(t)\in\Z^V$ among all supersolutions $\mathsf{H}_\omega(z)\ge t$. It satisfies $\mathsf{H}_\omega(z)=t$, and $t\mapsto z_\omega(t)$ is nondecreasing. Moreover, for every $z\in\Z^V$,
+Almost surely under the product law, on a $\T$-invariant event of full probability, for every $t\in\Z^V$ there exists a coordinatewise least vector $z=z_\omega(t)\in\Z^V$ among all supersolutions $\mathsf{H}_\omega(z)\geq t$. It satisfies $\mathsf{H}_\omega(z)=t$, and $t\mapsto z_\omega(t)$ is nondecreasing. Moreover, for every $z\in\Z^V$,
 \begin{equation}\label{rt:eq:select}
- \T_z\omega\in\G_V \quad\Longleftrightarrow\quad z = z_\omega\big(\mathsf{H}_\omega(z)\big).
-\end{equation}
+ \T_z\omega\in\G_V \quad\Longleftrightarrow\quad z = z_\omega\big(\mathsf{H}_\omega(z)\big)\,.\end{equation}
 \end{lemma}
 
 \begin{proof}
-Set $M=\Id-P^{\mathsf{T}}$. Because $P$ has spectral radius strictly less than $1$, $M^{-1}=\sum_{n\ge0}(P^{\mathsf{T}})^n$ is entrywise nonnegative, and $w=M^{-1}\uvec_V$ satisfies $w_i\ge1$ for every $i\in V$. By the strong law of large numbers applied to both half-stacks of $e_i$ for each of the finitely many sites $i\in V$, there is a $\T$-invariant event of full product probability on which, for every $\eps>0$, there exists $C_\eps(\omega)<\infty$ such that $|Q_{ij}(m)-P_{ij}m|\le\eps|m|+C_\eps(\omega)$ for all $i,j\in V$ and $m\in\Z$. Since $|d_i(z_i)-z_i|\le1$, it follows that uniformly as $\sinf{z}\to\infty$,
+Set $M=\Id-P^{\mathsf{T}}$. Because $P$ has spectral radius strictly less than $1$, $M^{-1}=\sum_{n\geq0}(P^{\mathsf{T}})^n$ is entrywise nonnegative, and $w=M^{-1}\uvec_V$ satisfies $w_i\geq1$ for every $i\in V$. By the strong law of large numbers applied to both half-stacks of $e_i$ for each of the finitely many sites $i\in V$, there is a $\T$-invariant event of full product probability on which, for every $\eps>0$, there exists $C_\eps(\omega)<\infty$ such that $|Q_{ij}(m)-P_{ij}m|\leq\eps|m|+C_\eps(\omega)$ for all $i,j\in V$ and $m\in\Z$. Since $|d_i(z_i)-z_i|\leq1$, it follows that uniformly as $\sinf{z}\to\infty$,
 \begin{equation}\label{rt:eq:asym}
- \mathsf{H}_\omega(z) = Mz + o(\sinf{z}).
-\end{equation}
-On this event, fix $t\in\Z^V$. Since $M\lceil K w\rceil\ge K\uvec_V$, \eqref{rt:eq:asym} ensures that $z^*=\lceil K w\rceil$ is a supersolution ($\mathsf{H}_\omega(z^*)\ge t$) for all sufficiently large $K$. If $x,y\in\Z^V$ are supersolutions, then $C(x\wedge y)\le C(x)\wedge C(y)$ by monotonicity of $C$, so $(x\wedge y)-C(x\wedge y)\ge (x-C(x))\wedge(y-C(y))\ge t$, showing that $x\wedge y$ is also a supersolution.
+ \mathsf{H}_\omega(z) = Mz + o(\sinf{z})\,.\end{equation}
+On this event, fix $t\in\Z^V$. Since $M\lceil K w\rceil\geq K\uvec_V$,~\eqref{rt:eq:asym} ensures that $z^*=\lceil K w\rceil$ is a supersolution ($\mathsf{H}_\omega(z^*)\geq t$) for all sufficiently large $K$. If $x,y\in\Z^V$ are supersolutions, then $C(x\wedge y)\leq C(x)\wedge C(y)$ by monotonicity of $C$, so $(x\wedge y)-C(x\wedge y)\geq (x-C(x))\wedge(y-C(y))\geq t$, showing that $x\wedge y$ is also a supersolution.
 
-Consider the set of supersolutions $z$ satisfying $z\le z^*$. We claim that this set is bounded below. Otherwise there exists a sequence $(z^{(n)})$ of supersolutions with $z^{(n)}\le z^*$ and $\sinf{z^{(n)}}\to\infty$. Passing to a subsequence, $z^{(n)}/\sinf{z^{(n)}}$ converges to a vector $v\in\R^V$ with $\sinf{v}=1$, $v\le0$ (from $z^{(n)}\le z^*$), and $Mv\ge0$ (from $\mathsf{H}_\omega(z^{(n)})\ge t$ and~\eqref{rt:eq:asym}). Since $M^{-1}\ge0$, this gives $v=M^{-1}(Mv)\ge0$, contradicting $v\le0$ and $\sinf{v}=1$.
+Consider the set of supersolutions $z$ satisfying $z\leq z^*$. We claim that this set is bounded below. Otherwise there exists a sequence $(z^{(n)})$ of supersolutions with $z^{(n)}\leq z^*$ and $\sinf{z^{(n)}}\to\infty$. Passing to a subsequence, $z^{(n)}/\sinf{z^{(n)}}$ converges to a vector $v\in\R^V$ with $\sinf{v}=1$, $v\leq0$ (from $z^{(n)}\leq z^*$), and $Mv\geq0$ (from $\mathsf{H}_\omega(z^{(n)})\geq t$ and~\eqref{rt:eq:asym}). Since $M^{-1}\geq0$, this gives $v=M^{-1}(Mv)\geq0$, contradicting $v\leq0$ and $\sinf{v}=1$.
 
-Taking the coordinatewise minimum over the finite set of supersolutions below $z^*$ therefore yields a vector $z=z_\omega(t)$ that is a supersolution and lies below every supersolution $x$ (since $x\wedge z^*\le z^*$ is a supersolution, so $z\le x\wedge z^*\le x$). Monotonicity of $t\mapsto z_\omega(t)$ is immediate because $t\le t'$ implies every supersolution for $t'$ is a supersolution for $t$. Furthermore, at $z=z_\omega(t)$ we have $z'=t+C(z)\le z$, whence $C(z')\le C(z)=z'-t$, so $z'$ is again a supersolution; by leastness $z'\ge z$, proving $z=t+C(z)$, i.e., $\mathsf{H}_\omega(z)=t$.
+Taking the coordinatewise minimum over the finite set of supersolutions below $z^*$ therefore yields a vector $z=z_\omega(t)$ that is a supersolution and lies below every supersolution $x$ (since $x\wedge z^*\leq z^*$ is a supersolution, so $z\leq x\wedge z^*\leq x$). Monotonicity of $t\mapsto z_\omega(t)$ is immediate because $t\leq t'$ implies every supersolution for $t'$ is a supersolution for $t$. Furthermore, at $z=z_\omega(t)$ we have $z'=t+C(z)\leq z$, whence $C(z')\leq C(z)=z'-t$, so $z'$ is again a supersolution; by leastness $z'\geq z$, proving $z=t+C(z)$, i.e., $\mathsf{H}_\omega(z)=t$.
 
-Finally, by~\eqref{rt:eq:cocycle} and $C(-a)=-C^-(a)$, we have $\T_z\omega\notin\G_V$ if and only if there exists $a\in\Z_{\ge0}^V\setminus\{0\}$ such that $\mathsf{H}_{\T_z\omega}(-a)=-a+C_{\T_z\omega}^-(a)\ge0$, equivalently $\mathsf{H}_\omega(z-a)\ge\mathsf{H}_\omega(z)$. If $z\ne z_\omega(\mathsf{H}_\omega(z))$, then $a=z-z_\omega(\mathsf{H}_\omega(z))$ is a nonzero vector in $\Z_{\ge0}^V$ with $\mathsf{H}_\omega(z-a)=\mathsf{H}_\omega(z)$, so $\T_z\omega\notin\G_V$; conversely, any such $a$ shows $z$ is not the least supersolution for $\mathsf{H}_\omega(z)$. This proves~\eqref{rt:eq:select}.
+Finally, by~\eqref{rt:eq:cocycle} and $C(-a)=-C^-(a)$, we have $\T_z\omega\notin\G_V$ if and only if there exists $a\in\Z_{\geq0}^V\setminus\{0\}$ such that $\mathsf{H}_{\T_z\omega}(-a)=-a+C_{\T_z\omega}^-(a)\geq0$, equivalently $\mathsf{H}_\omega(z-a)\geq\mathsf{H}_\omega(z)$. If $z\ne z_\omega(\mathsf{H}_\omega(z))$, then $a=z-z_\omega(\mathsf{H}_\omega(z))$ is a nonzero vector in $\Z_{\geq0}^V$ with $\mathsf{H}_\omega(z-a)=\mathsf{H}_\omega(z)$, so $\T_z\omega\notin\G_V$; conversely, every such $a$ shows $z$ is not the least supersolution for $\mathsf{H}_\omega(z)$. This proves~\eqref{rt:eq:select}.
 \end{proof}
 
 \begin{theorem}\label{rt:th:rev}
 Under the product law on $(e,b)$,
 \begin{equation}\label{rt:eq:prob}
  \P(\G_V) = \det(\Id-P) > 0, \qquad
- \mathcal{L}\big(\bx(0)\mid\G_V\big) = \pi_V,
-\end{equation}
+ \mathcal{L}\big(\bx(0)\mid\G_V\big) = \pi_V\,,\end{equation}
 where $\pi_V$ is the wired stationary law (obtained by stabilizing one active particle at every site of $V$). On $\G_V$ (modulo a $\T$-invariant null set), the maps
-\[
- \mathsf{U}_t\omega = \T_{z_\omega(t)}\omega \qquad (t\in\Z^V)
-\]
-form a measure-preserving action of $\Z^V$ on $\P(\cdot\mid\G_V)$ (in particular, $\mathsf{U}_{t+h}=\mathsf{U}_h\mathsf{U}_t$ and $\mathsf{U}_t^{-1}=\mathsf{U}_{-t}$). For $t\in\Z_{\ge0}^V$, $\mathsf{U}_t$ realizes the forward ARW stabilization of $t$ active particles added to the stable configuration $\bx(0)$ using the fresh positive stacks $(e_i(k),b_i(k))_{k\ge1}$: specifically, $z_\omega(t)$ is the vector of arrival counts, $d(z_\omega(t))$ is the vector of departure counts, and $(\mathsf{U}_t b)(0)=\bx(z_\omega(t))$ is the terminal configuration.
+\begin{equation*}
+ \mathsf{U}_t\omega = \T_{z_\omega(t)}\omega \qquad (t\in\Z^V)\end{equation*}
+form a measure-preserving action of $\Z^V$ on $\P(\cdot\mid\G_V)$ (in particular, $\mathsf{U}_{t+h}=\mathsf{U}_h\mathsf{U}_t$ and $\mathsf{U}_t^{-1}=\mathsf{U}_{-t}$). For $t\in\Z_{\geq0}^V$, $\mathsf{U}_t$ realizes the forward ARW stabilization of $t$ active particles added to the stable configuration $\bx(0)$ using the fresh positive stacks $(e_i(k),b_i(k))_{k\geq1}$: specifically, $z_\omega(t)$ is the vector of arrival counts, $d(z_\omega(t))$ is the vector of departure counts, and $(\mathsf{U}_t b)(0)=\bx(z_\omega(t))$ is the terminal configuration.
 
-Moreover, for $t\in\Z_{\ge0}^V$, let $A^-(t)=-z_\omega(-t)$ under $\P(\cdot\mid\G_V)$. Then $A^-(t)$ is the coordinatewise greatest vector $a\in\Z_{\ge0}^V$ satisfying $a\le t+C^-(a)$ (and satisfies $A^-(t)=t+C^-(A^-(t))$); the reverse exit counts formed from the first $d_i^-(A_i^-(t))$ reverse directions at each $i\in V$ have the same joint law as the forward exit counts in stationary addition of $t$. For every $t\in\Z_{\ge0}^V$, the expected forward arrival and departure vectors under $\P(\cdot\mid\G_V)$ both equal $M^{-1}t$, where $M=\Id-P^{\mathsf{T}}$, and the expected number of jumps from $i$ to destination $j$ (internal or labelled sink) is $P_{ij}(M^{-1}t)_i$.
+Moreover, for $t\in\Z_{\geq0}^V$, let $A^-(t)=-z_\omega(-t)$ under $\P(\cdot\mid\G_V)$. Then $A^-(t)$ is the coordinatewise greatest vector $a\in\Z_{\geq0}^V$ satisfying $a\leq t+C^-(a)$ (and satisfies $A^-(t)=t+C^-(A^-(t))$); the reverse exit counts formed from the first $d_i^-(A_i^-(t))$ reverse directions at each $i\in V$ have the same joint law as the forward exit counts in stationary addition of $t$. For every $t\in\Z_{\geq0}^V$, the expected forward arrival and departure vectors under $\P(\cdot\mid\G_V)$ both equal $M^{-1}t$, where $M=\Id-P^{\mathsf{T}}$, and the expected number of jumps from $i$ to destination $j$ (internal or labelled sink) is $P_{ij}(M^{-1}t)_i$.
 \end{theorem}
 
 \begin{proof}
 We work on the $\T$-invariant full-probability event of Lemma~\ref{rt:le:least}. Let $B_K=[-K,K]^V\cap\Z^V$. Because $\mathsf{H}_\omega(z_\omega(t))=t$, the map $t\mapsto z_\omega(t)$ is injective, and by~\eqref{rt:eq:select} its image is precisely $\{z\in\Z^V:\T_z\omega\in\G_V\}$. Therefore
-\[
- \sum_{z\in B_K} \ind_{\G_V}(\T_z\omega) = \#\big\{t\in\Z^V : z_\omega(t)\in B_K\big\}.
-\]
+\begin{equation*}
+ \sum_{z\in B_K} \ind_{\G_V}(\T_z\omega) = \#\big\{t\in\Z^V : z_\omega(t)\in B_K\big\}\,.\end{equation*}
 From~\eqref{rt:eq:asym} we have $M^{-1}\mathsf{H}_\omega(z) = z + o(\sinf{z})$ uniformly as $\sinf{z}\to\infty$. Fix $\eps\in(0,1)$. For all sufficiently large $K$ (depending on $\omega$), every $z\notin B_K$ satisfies $M^{-1}\mathsf{H}_\omega(z)\notin[-(1-\eps)K,(1-\eps)K]^V$, while every $z\in B_K$ satisfies $M^{-1}\mathsf{H}_\omega(z)\in[-(1+\eps)K,(1+\eps)K]^V$. Consequently, for all large $K$,
-\[
+\begin{equation*}
  \#\big(\Z^V\cap M[-(1-\eps)K,(1-\eps)K]^V\big)
-  \le \#\{t\in\Z^V : z_\omega(t)\in B_K\}
-  \le \#\big(\Z^V\cap M[-(1+\eps)K,(1+\eps)K]^V\big).
-\]
+  \leq \#\{t\in\Z^V : z_\omega(t)\in B_K\}
+  \leq \#\big(\Z^V\cap M[-(1+\eps)K,(1+\eps)K]^V\big)\,.\end{equation*}
 Notice $\det M = \det(\Id-P)>0$ by continuity of $\det(\Id-rP)$ for $r\in[0,1]$ (since the spectral radius of $P$ is strictly less than $1$). By lattice-point counting in a parallelepiped, dividing by $|B_K|=(2K+1)^{|V|}$ and letting $K\to\infty$ and then $\eps\to0$ gives
-\[
- \lim_{K\to\infty}\frac{1}{|B_K|}\sum_{z\in B_K}\ind_{\G_V}(\T_z\omega) = \det(\Id-P)
-\]
+\begin{equation*}
+ \lim_{K\to\infty}\frac{1}{|B_K|}\sum_{z\in B_K}\ind_{\G_V}(\T_z\omega) = \det(\Id-P)\end{equation*}
 almost surely. Taking expectations by bounded convergence and using that each fixed shift $\T_z$ preserves the product law proves $\P(\G_V)=\det(\Id-P)>0$.
 
-Next consider $\mathsf{U}_t\omega=\T_{z_\omega(t)}\omega$ on $\G_V$. By~\eqref{rt:eq:select}, $\mathsf{U}_t\omega\in\G_V$ and $z_\omega(0)=0$ on $\G_V$. For any $t,h\in\Z^V$, the cocycle identity~\eqref{rt:eq:cocycle} shows that $y\in\Z^V$ satisfies $\mathsf{H}_{\mathsf{U}_t\omega}(y)\ge h$ if and only if $\mathsf{H}_\omega(z_\omega(t)+y)\ge t+h$. Taking least supersolutions yields
-\[
- z_\omega(t+h) = z_\omega(t) + z_{\mathsf{U}_t\omega}(h),
-\]
+Next consider $\mathsf{U}_t\omega=\T_{z_\omega(t)}\omega$ on $\G_V$. By~\eqref{rt:eq:select}, $\mathsf{U}_t\omega\in\G_V$ and $z_\omega(0)=0$ on $\G_V$. For every $t,h\in\Z^V$, the cocycle identity~\eqref{rt:eq:cocycle} shows that $y\in\Z^V$ satisfies $\mathsf{H}_{\mathsf{U}_t\omega}(y)\geq h$ if and only if $\mathsf{H}_\omega(z_\omega(t)+y)\geq t+h$. Taking least supersolutions yields
+\begin{equation*}
+ z_\omega(t+h) = z_\omega(t) + z_{\mathsf{U}_t\omega}(h)\,,\end{equation*}
 whence $\mathsf{U}_{t+h}\omega = \T_{z_\omega(t+h)}\omega = \T_{z_{\mathsf{U}_t\omega}(h)}\T_{z_\omega(t)}\omega = \mathsf{U}_h(\mathsf{U}_t\omega)$, and $\mathsf{U}_0=\Id$. In particular, each $\mathsf{U}_t$ is a bijection on $\G_V$ (modulo null sets) with inverse $\mathsf{U}_{-t}$. To verify invariance of $\P(\cdot\mid\G_V)$, partition $\G_V$ countably into the pieces $E_z = \{\omega\in\G_V : z_\omega(t)=z\}$ ($z\in\Z^V$). On each piece $E_z$, $\mathsf{U}_t$ coincides with the product-measure-preserving shift $\T_z$, and the images $\T_z(E_z)$ are pairwise disjoint (by injectivity of $\mathsf{U}_t$) and exhaust $\G_V$ up to null sets. Hence $\P(\mathsf{U}_t^{-1}E\cap\G_V)=\P(E\cap\G_V)$ for every measurable $E\subset\G_V$, so $\mathsf{U}_t$ preserves $\P(\cdot\mid\G_V)$.
 
-Because $\G_V$ depends only on $(b_i(k),e_i(k))_{k\le0}$, conditional on $\G_V$ the positive stacks $(b_i(k),e_i(k))_{k\ge1}$ are independent of the nonpositive stacks and retain their original product law. Fix $t\in\Z_{\ge0}^V$. Start with sleepers $\bx(0)$ and add $t$ active particles, processing arrivals one at a time (allowing pending deliveries). Whenever an arrival occurs at site $i$ with current stable bit $a\in\{0,1\}$, there are $1+a$ active particles at $i$: if $a=1$, one compulsory jump occurs, leaving a lone active particle that sleeps with probability $s_i$ and jumps otherwise. Thus the $k$th arrival at $i$ leaves a fresh $\mathrm{Bernoulli}(s_i)$ bit $b_i(k)$ and produces $1+b_i(k-1)-b_i(k)$ jumps, executed along the next unread forward directions $e_i$. Summing over $k=1,\dots,z_i$ shows that $z_i$ arrivals at $i$ produce $d_i(z_i)=z_i+b_i(0)-b_i(z_i)$ departures and leave bit $b_i(z_i)$. Since $t\ge0$ and $z_\omega(0)=0$ on $\G_V$, monotonicity gives $z_\omega(t)\ge0$. During any legal arrival-by-arrival processing, no site can be the first to exceed $z_\omega(t)$: while all arrival counts remain at most $z_\omega(t)$, the total number of particles available at site $i$ is at most $t_i+C_i(z_\omega(t))=z_\omega(t)_i$. Thus the terminal arrival vector $z^*\in\Z_{\ge0}^V$ satisfies $z^*\le z_\omega(t)$; since no pending inputs remain at termination, $z^*=t+C(z^*)$, so $z^*\ge z_\omega(t)$ by leastness. Hence $z^*=z_\omega(t)$, the departure vector is $d(z_\omega(t))$, and the terminal configuration is $\bx(z_\omega(t))=(\mathsf{U}_t b)(0)$.
+Because $\G_V$ depends only on $(b_i(k),e_i(k))_{k\leq0}$, conditional on $\G_V$ the positive stacks $(b_i(k),e_i(k))_{k\geq1}$ are independent of the nonpositive stacks and retain their original product law. Fix $t\in\Z_{\geq0}^V$. Start with sleepers $\bx(0)$ and add $t$ active particles, processing arrivals one at a time (allowing pending deliveries). Whenever an arrival occurs at site $i$ with current stable bit $a\in\{0,1\}$, there are $1+a$ active particles at $i$: if $a=1$, one compulsory jump occurs, leaving a lone active particle that sleeps with probability $s_i$ and jumps otherwise. Thus the $k$th arrival at $i$ leaves a fresh $\mathrm{Bernoulli}(s_i)$ bit $b_i(k)$ and produces $1+b_i(k-1)-b_i(k)$ jumps, executed along the next unread forward directions $e_i$. Summing over $k=1,\dots,z_i$ shows that $z_i$ arrivals at $i$ produce $d_i(z_i)=z_i+b_i(0)-b_i(z_i)$ departures and leave bit $b_i(z_i)$. Since $t\geq0$ and $z_\omega(0)=0$ on $\G_V$, monotonicity gives $z_\omega(t)\geq0$. During any legal arrival-by-arrival processing, no site can be the first to exceed $z_\omega(t)$: while all arrival counts remain at most $z_\omega(t)$, the total number of particles available at site $i$ is at most $t_i+C_i(z_\omega(t))=z_\omega(t)_i$. Thus the terminal arrival vector $z^*\in\Z_{\geq0}^V$ satisfies $z^*\leq z_\omega(t)$; since no pending inputs remain at termination, $z^*=t+C(z^*)$, so $z^*\geq z_\omega(t)$ by leastness. Hence $z^*=z_\omega(t)$, the departure vector is $d(z_\omega(t))$, and the terminal configuration is $\bx(z_\omega(t))=(\mathsf{U}_t b)(0)$.
 
-By the Abelian and exact-sampling properties of finite killed networks (see~\cite[Lemmas~2.1, 2.4, and~2.5]{Rolla20} and~\cite[Theorem~2.1 and Lemma~2.4]{LL24}; directly, adding $\uvec_V$ to any stable configuration, holding one active particle at every site, and routing all excess particles to the sink by compulsory jumps leaves $\uvec_V$ active on fresh instructions, yielding $\pi_V$ independently of the initial state), applying $\mathsf{U}_{\uvec_V}$ sends the time-zero bit law to $\pi_V$. Since $\mathsf{U}_{\uvec_V}$ preserves $\P(\cdot\mid\G_V)$, we conclude that $\mathcal{L}(\bx(0)\mid\G_V)=\pi_V$, proving~\eqref{rt:eq:prob}.
+By the Abelian and exact-sampling properties of finite killed networks (see~\citep[Lemmas~2.1, 2.4, and~2.5]{Rolla20} and~\citep[Theorem~2.1 and Lemma~2.4]{LL24}; directly, adding $\uvec_V$ to every stable configuration, holding one active particle at every site, and routing all excess particles to the sink by compulsory jumps leaves $\uvec_V$ active on fresh instructions, yielding $\pi_V$ independently of the initial state), applying $\mathsf{U}_{\uvec_V}$ sends the time-zero bit law to $\pi_V$. Since $\mathsf{U}_{\uvec_V}$ preserves $\P(\cdot\mid\G_V)$, we conclude that $\mathcal{L}(\bx(0)\mid\G_V)=\pi_V$, proving~\eqref{rt:eq:prob}.
 
-Now let $t\in\Z_{\ge0}^V$ and set $A^-(t)=-z_\omega(-t)$ on $\G_V$. Since $-t\le0$, monotonicity gives $z_\omega(-t)\le z_\omega(0)=0$, so $A^-(t)\in\Z_{\ge0}^V$. For $a=-z\in\Z_{\ge0}^V$, the inequality $\mathsf{H}_\omega(z)\ge-t$ reads $-a+C^-(a)\ge-t$, i.e., $a\le t+C^-(a)$; hence $A^-(t)$ is the greatest nonnegative vector with $a\le t+C^-(a)$, and satisfies $A^-(t)=t+C^-(A^-(t))$. Setting $\omega'=\mathsf{U}_{-t}\omega$, which has the same conditional law $\P(\cdot\mid\G_V)$, we have $\mathsf{U}_t\omega'=\omega$ with forward arrival vector $z_{\omega'}(t)=-z_\omega(-t)=A^-(t)$ and departure vector
-\[
+Now let $t\in\Z_{\geq0}^V$ and set $A^-(t)=-z_\omega(-t)$ on $\G_V$. Since $-t\leq0$, monotonicity gives $z_\omega(-t)\leq z_\omega(0)=0$, so $A^-(t)\in\Z_{\geq0}^V$. For $a=-z\in\Z_{\geq0}^V$, the inequality $\mathsf{H}_\omega(z)\geq-t$ reads $-a+C^-(a)\geq-t$, i.e., $a\leq t+C^-(a)$; hence $A^-(t)$ is the greatest nonnegative vector with $a\leq t+C^-(a)$, and satisfies $A^-(t)=t+C^-(A^-(t))$. Setting $\omega'=\mathsf{U}_{-t}\omega$, which has the same conditional law $\P(\cdot\mid\G_V)$, we have $\mathsf{U}_t\omega'=\omega$ with forward arrival vector $z_{\omega'}(t)=-z_\omega(-t)=A^-(t)$ and departure vector
+\begin{equation*}
  d_i^{\omega'}\big(A_i^-(t)\big)
   = A_i^-(t) + b_i\big(-A_i^-(t)\big) - b_i(0)
-  = d_i^-\big(A_i^-(t)\big).
-\]
+  = d_i^-\big(A_i^-(t)\big)\,.\end{equation*}
 Moreover, the forward directions $e'_i(1),\dots,e'_i(d_i^-(A_i^-(t)))$ in $\omega'$ are precisely $e_i(1-d_i^-(A_i^-(t))),\dots,e_i(0)$ in reverse order, so the joint law of all exit counts (including labelled sinks) agrees with that of forward stationary addition of $t$.
 
-Finally, for $t\in\Z_{\ge0}^V$ under $\P(\cdot\mid\G_V)$, the total number of jumps in forward stabilization of $t$ has an exponential tail (and hence finite expectation), because from any configuration of at most $|V|+\sum_i t_i$ particles there is a uniformly positive probability of routing every particle directly to the sink along shortest paths in a bounded batch of steps. By stationarity under $\mathsf{U}_t$, $\E[b_i(0)\mid\G_V]=\E[b_i(z_\omega(t)_i)\mid\G_V]$, so the expected arrival and departure vectors agree:
-\[
- v_i := \E[z_\omega(t)_i\mid\G_V] = \E[d_i(z_\omega(t)_i)\mid\G_V] < \infty.
-\]
-In the sequential forward stabilization on the fresh positive stacks $(e_i(k))_{k\ge1}$, each direction $e_i(k)$ is drawn independently with law $P_{i\cdot}$ only after it is determined from previously inspected instructions that site $i$ executes a $k$th jump. By Wald's identity, $\E[Q_{ij}(d_i(z_\omega(t)_i))\mid\G_V]=P_{ij}v_i$ for every destination $j$ (internal or labelled sink). Taking expectations in $z_\omega(t)=t+C(z_\omega(t))$ yields $v = t + P^{\mathsf{T}}v$, whence $v=M^{-1}t$.
+Finally, for $t\in\Z_{\geq0}^V$ under $\P(\cdot\mid\G_V)$, the total number of jumps in forward stabilization of $t$ has an exponential tail (and hence finite expectation), because from every configuration of at most $|V|+\sum_i t_i$ particles there is a uniformly positive probability of routing every particle directly to the sink along shortest paths in a bounded batch of steps. By stationarity under $\mathsf{U}_t$, $\E[b_i(0)\mid\G_V]=\E[b_i(z_\omega(t)_i)\mid\G_V]$, so the expected arrival and departure vectors agree:
+\begin{equation*}
+ v_i := \E[z_\omega(t)_i\mid\G_V] = \E[d_i(z_\omega(t)_i)\mid\G_V] < \infty\,.\end{equation*}
+In the sequential forward stabilization on the fresh positive stacks $(e_i(k))_{k\geq1}$, each direction $e_i(k)$ is drawn independently with law $P_{i\cdot}$ only after it is determined from previously inspected instructions that site $i$ executes a $k$th jump. By Wald's identity, $\E[Q_{ij}(d_i(z_\omega(t)_i))\mid\G_V]=P_{ij}v_i$ for every destination $j$ (internal or labelled sink). Taking expectations in $z_\omega(t)=t+C(z_\omega(t))$ yields $v = t + P^{\mathsf{T}}v$, whence $v=M^{-1}t$.
 \end{proof}
 
-\subsection{Tree coordinates and the signed stationary sampler}\label{rt:sec:tree}
+\subsection{Acyclic initial directions and the signed stack representation}\label{rt:sec:tree}
 
 Retain the finite killed network $(V,P,(\lambda_i)_{i\in V})$ and the two-sided product law on $(e,b)$. Define the acyclic index-zero direction event
-\begin{equation}\label{rt:eq:atree}
- \atree = \big\{\text{the directed graph }i\mapsto e_i(0)\text{ on }V\text{ has no directed cycle inside }V\big\}.
-\end{equation}
-We observe that $\atree$ is precisely the reverse-stack event $\G_V$ for the ordinary killed random walk model obtained by setting all bits identically to zero ($b_i(k)\equiv0$). Indeed, when all bits are zero, $d_i^-(l)=l$. If $a\in\Z_{\ge0}^V\setminus\{0\}$ satisfies $C_e^-(a)\ge a$ (where $C_e^-(a)=-C_e(-a)$), then on the nonempty support $S=\{i\in V:a_i\ge1\}$ we have
-\[
- \sum_{i\in S} a_i \le \sum_{i\in S} C_e^-(a)_i \le \sum_{i\in S} d_i^-(a_i) = \sum_{i\in S} a_i.
-\]
+\begin{equation}
+ \atree = \big\{\text{the directed graph }i\mapsto e_i(0)\text{ on }V\text{ has no directed cycle inside }V\big\}\,.\end{equation}
+We observe that $\atree$ is precisely the reverse-stack event $\G_V$ for the ordinary killed random walk model obtained by setting all bits identically to zero ($b_i(k)\equiv0$). Indeed, when all bits are zero, $d_i^-(l)=l$. If $a\in\Z_{\geq0}^V\setminus\{0\}$ satisfies $C_e^-(a)\geq a$ (where $C_e^-(a)=-C_e(-a)$), then on the nonempty support $S=\{i\in V:a_i\geq1\}$ we have
+\begin{equation*}
+ \sum_{i\in S} a_i \leq \sum_{i\in S} C_e^-(a)_i \leq \sum_{i\in S} d_i^-(a_i) = \sum_{i\in S} a_i\,.\end{equation*}
 Hence equality holds throughout, which forces every reverse direction used from $S$---in particular $e_i(0)$ for every $i\in S$---to land in $S$. Since $S$ is finite and nonempty, the map $i\mapsto e_i(0)$ on $S$ must contain a directed cycle inside $S\subset V$. Conversely, any directed cycle $C_0\subset V$ of $i\mapsto e_i(0)$ gives a nonzero subsolution $a=\ind_{C_0}$ with $C_e^-(a)=a$. The proofs of Lemma~\ref{rt:le:least} and the determinant formula in Theorem~\ref{rt:th:rev} did not use $s_i>0$ and apply unchanged with constant zero bits. In particular,
-\[
- \P(\atree) = \det(\Id-P) = \P(\G_V) > 0.
-\]
-Under the \emph{tree law} $\P(\cdot\mid\atree)$, the bit stacks $(b_i(k))_{i\in V,\,k\in\Z}$ remain completely independent of $e$ with their original i.i.d.\ $\mathrm{Bernoulli}(s_i)$ law, and all directions $e_i(m)$ for $m\ne0$ remain independent of $(e_i(0))_{i\in V}$ with their original i.i.d.\ jump laws.
+\begin{equation*}
+ \P(\atree) = \det(\Id-P) = \P(\G_V) > 0\,.\end{equation*}
+Under the \textbf{acyclic-direction law} $\P(\cdot\mid\atree)$, the bit stacks $(b_i(k))_{i\in V,\,k\in\Z}$ remain completely independent of $e$ with their original i.i.d.\ $\mathrm{Bernoulli}(s_i)$ law, and all directions $e_i(m)$ for $m\ne0$ remain independent of $(e_i(0))_{i\in V}$ with their original i.i.d.\ jump laws.
 
 \begin{theorem}\label{rt:th:map}
 Almost surely under the product law (and hence under $\P(\cdot\mid\atree)$), for every deterministic signed source $t\in\Z^V$, the system
 \begin{equation}\label{rt:eq:signed}
- z = t + C_e(y), \qquad y = z - \bx(z)
-\end{equation}
-has a coordinatewise least supersolution $z=z(t)\in\Z^V$ (meaning the least vector with $z\ge t+C_e(z-\bx(z))$), which solves~\eqref{rt:eq:signed} with equality. The corresponding departure vector $y=y(t)=z(t)-\bx(z(t))$ is likewise the least supersolution of $y\ge F_t(y)$, where $F_t(y) = t+C_e(y)-\bx(t+C_e(y))$.
+ z = t + C_e(y), \qquad y = z - \bx(z)\end{equation}
+has a coordinatewise least supersolution $z=z(t)\in\Z^V$ (meaning the least vector with $z\geq t+C_e(z-\bx(z))$), which solves~\eqref{rt:eq:signed} with equality. The corresponding departure vector $y=y(t)=z(t)-\bx(z(t))$ is likewise the least supersolution of $y\geq F_t(y)$, where $F_t(y) = t+C_e(y)-\bx(t+C_e(y))$.
 
 Define the map $\Phi_t(e,b)=(e',b')$ by shifting $e$ by $y(t)$ and $b$ by $z(t)$:
-\[
+\begin{equation*}
  e'_i(m) = e_i\big(y_i(t)+m\big), \qquad
- b'_i(k) = b_i\big(z_i(t)+k\big) \qquad (i\in V,\ m,k\in\Z).
-\]
+ b'_i(k) = b_i\big(z_i(t)+k\big) \qquad (i\in V,\ m,k\in\Z)\,.\end{equation*}
 Then:
 \begin{enumerate}
  \item $\Phi_t$ maps $\P(\cdot\mid\atree)$ bijectively (modulo null sets) to $\P(\cdot\mid\G_V)$. Its inverse on $\G_V$ takes the least signed solution $u\in\Z^V$ of
@@ -265,28 +268,26 @@ Then:
  and shifts $e'$ by $u$ and $b'$ by $u-\bx'(0)$ (recovering $y=-u$ and $z=\bx'(0)-u$).
  \item Under $\P(\cdot\mid\atree)$, the terminal bit vector $\eta=\bx(z(t))$ has the wired stationary law $\pi_V$.
  \item The vectors $z(t)$ and $y(t)$ are nondecreasing in $t\in\Z^V$.
- \item For every $v\in\Z^V$, $\Phi_{t+v}=\mathsf{U}_v\Phi_t$ almost surely on $\atree$, where $\mathsf{U}_v$ is the stationary action of Theorem~\ref{rt:th:rev}. In particular, when $v\in\Z_{\ge0}^V$, the increments $z(t+v)-z(t)$ and $y(t+v)-y(t)$ are the arrival and departure counts of the forward stationary addition of $v$ to $\Phi_t(e,b)$, with $Q_{ij}(y_i(t+v))-Q_{ij}(y_i(t))$ counting jumps along each edge.
+ \item For every $v\in\Z^V$, $\Phi_{t+v}=\mathsf{U}_v\Phi_t$ almost surely on $\atree$, where $\mathsf{U}_v$ is the stationary action of Theorem~\ref{rt:th:rev}. In particular, when $v\in\Z_{\geq0}^V$, the increments $z(t+v)-z(t)$ and $y(t+v)-y(t)$ are the arrival and departure counts of the forward stationary addition of $v$ to $\Phi_t(e,b)$, with $Q_{ij}(y_i(t+v))-Q_{ij}(y_i(t))$ counting jumps along each edge.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Since $k\mapsto k-b_i(k)$ is nondecreasing and differs from $k$ by at most $1$, the map $z\mapsto z-C_e(z-\bx(z))$ satisfies the same monotonicity and asymptotic strong-law estimate $Mz+o(\sinf{z})$ as in Lemma~\ref{rt:le:least}. Exactly the same proof (taking supersolutions $\lceil K M^{-1}\uvec_V\rceil$, coordinatewise minima, and boundedness below) shows that on a full-probability shift-invariant event, for every $t\in\Z^V$ there is a least supersolution $z(t)$ of $z\ge t+C_e(z-\bx(z))$, that it satisfies~\eqref{rt:eq:signed} with equality, and that $z(t)$ (hence also $y(t)=z(t)-\bx(z(t))$) is nondecreasing in $t$. The same argument gives the least signed solution of the ordinary-walk equation~\eqref{rt:eq:inv}.
+Since $k\mapsto k-b_i(k)$ is nondecreasing and differs from $k$ by at most $1$, the map $z\mapsto z-C_e(z-\bx(z))$ satisfies the same monotonicity and asymptotic strong-law estimate $Mz+o(\sinf{z})$ as in Lemma~\ref{rt:le:least}. Exactly the same proof (taking supersolutions $\lceil K M^{-1}\uvec_V\rceil$, coordinatewise minima, and boundedness below) shows that on a full-probability shift-invariant event, for every $t\in\Z^V$ there is a least supersolution $z(t)$ of $z\geq t+C_e(z-\bx(z))$, that it satisfies~\eqref{rt:eq:signed} with equality, and that $z(t)$ (hence also $y(t)=z(t)-\bx(z(t))$) is nondecreasing in $t$. The same argument gives the least signed solution of the ordinary-walk equation~\eqref{rt:eq:inv}.
 
-To verify the departure characterization, write $\phi_i(k)=k-b_i(k)$, so $F_t(y)=\phi(t+C_e(y))$. Clearly $y(t)=\phi(z(t))=F_t(y(t))$. Conversely, for any $w\in\Z^V$ with $w\ge F_t(w)$, setting $\tilde{z}=t+C_e(w)$ gives $\phi(\tilde{z})=F_t(w)\le w$, hence $t+C_e(\phi(\tilde{z}))\le t+C_e(w)=\tilde{z}$. Thus $\tilde{z}$ is a supersolution for~\eqref{rt:eq:signed}, so $\tilde{z}\ge z(t)$ and therefore $w\ge\phi(\tilde{z})\ge\phi(z(t))=y(t)$. Hence $y(t)$ is the least supersolution of $y\ge F_t(y)$.
+To verify the departure characterization, write $\phi_i(k)=k-b_i(k)$, so $F_t(y)=\phi(t+C_e(y))$. Clearly $y(t)=\phi(z(t))=F_t(y(t))$. Conversely, for every $w\in\Z^V$ with $w\geq F_t(w)$, setting $\tilde{z}=t+C_e(w)$ gives $\phi(\tilde{z})=F_t(w)\leq w$, hence $t+C_e(\phi(\tilde{z}))\leq t+C_e(w)=\tilde{z}$. Thus $\tilde{z}$ is a supersolution for~\eqref{rt:eq:signed}, so $\tilde{z}\geq z(t)$ and therefore $w\geq\phi(\tilde{z})\geq\phi(z(t))=y(t)$. Hence $y(t)$ is the least supersolution of $y\geq F_t(y)$.
 
-Let $(z,y)$ be any solution of~\eqref{rt:eq:signed} and write $(e',b')$ for the shifted stacks $e'_i(m)=e_i(y_i+m)$, $b'_i(k)=b_i(z_i+k)$. For any increment $w\in\Z^V$, the departure change from $z$ to $z+w$ is
-\[
- \big(z+w-\bx(z+w)\big) - \big(z-\bx(z)\big) = w + \bx'(0) - \bx'(w) = d_{(e',b')}(w).
-\]
-Consequently $C_e(z+w-\bx(z+w)) - C_e(y) = C_{(e',b')}(w)$, and subtracting $z=t+C_e(y)$ shows that for any $v\in\Z^V$,
+Let $(z,y)$ be any solution of~\eqref{rt:eq:signed} and write $(e',b')$ for the shifted stacks $e'_i(m)=e_i(y_i+m)$, $b'_i(k)=b_i(z_i+k)$. For every increment $w\in\Z^V$, the departure change from $z$ to $z+w$ is
+\begin{equation*}
+ \big(z+w-\bx(z+w)\big) - \big(z-\bx(z)\big) = w + \bx'(0) - \bx'(w) = d_{(e',b')}(w)\,.\end{equation*}
+Consequently $C_e(z+w-\bx(z+w)) - C_e(y) = C_{(e',b')}(w)$, and subtracting $z=t+C_e(y)$ shows that for every $v\in\Z^V$,
 \begin{equation}\label{rt:eq:diffsup}
- z+w \ge t+v + C_e\big(z+w-\bx(z+w)\big)
+ z+w \geq t+v + C_e\big(z+w-\bx(z+w)\big)
   \quad\Longleftrightarrow\quad
- \mathsf{H}_{(e',b')}(w) \ge v.
-\end{equation}
-Taking $v=0$, we see that $z$ is the least supersolution of~\eqref{rt:eq:signed} if and only if there is no nonzero $a\in\Z_{\ge0}^V$ with $\mathsf{H}_{(e',b')}(-a)\ge0$, that is, if and only if $(e',b')\in\G_V$. Applying~\eqref{rt:eq:diffsup} at $z=z(t)$ for general $v\in\Z^V$ shows that $z(t+v)-z(t) = z_{\Phi_t(e,b)}(v)$, which yields $\Phi_{t+v}=\mathsf{U}_v\Phi_t$ together with the arrival, departure, and edge-count increment assertions for $v\ge0$.
+ \mathsf{H}_{(e',b')}(w) \geq v\,.\end{equation}
+Taking $v=0$, we see that $z$ is the least supersolution of~\eqref{rt:eq:signed} if and only if there is no nonzero $a\in\Z_{\geq0}^V$ with $\mathsf{H}_{(e',b')}(-a)\geq0$, that is, if and only if $(e',b')\in\G_V$. Applying~\eqref{rt:eq:diffsup} at $z=z(t)$ for general $v\in\Z^V$ shows that $z(t+v)-z(t) = z_{\Phi_t(e,b)}(v)$, which yields $\Phi_{t+v}=\mathsf{U}_v\Phi_t$ together with the arrival, departure, and edge-count increment assertions for $v\geq0$.
 
-To construct the inverse on $\G_V$, let $(e',b')\in\G_V$, take the least signed solution $u$ of~\eqref{rt:eq:inv}, and define $(e,b)$ by shifting $e'$ by $u$ and $b'$ by $u-\bx'(0)$. By the constant-zero-bit case of~\eqref{rt:eq:select}, $e\in\atree$ because $u$ is the least solution of $u-C_{e'}(u)=\bx'(0)-t$. Put $y=-u$ and $z=\bx'(0)-u$. Then $\bx(z)_i=b_i(\bx'(0)_i-u_i)=b'_i(0)$, so $z-\bx(z)=-u=y$. Moreover $C_e(y)=C_e(-u)=-C_{e'}(u)$, so $t+C_e(y)=t-C_{e'}(u)=\bx'(0)-u=z$. Since shifting $(e,b)$ by $(y,z)$ recovers $(e',b')\in\G_V$, the equivalence established above shows that $z$ is the least supersolution of~\eqref{rt:eq:signed} in $(e,b)$, i.e., $\Phi_t(e,b)=(e',b')$. Conversely, starting from $(e,b)\in\atree$ and setting $(e',b')=\Phi_t(e,b)$, the vector $u=-y(t)$ solves~\eqref{rt:eq:inv} and shifting $e'$ by $u$ recovers $e\in\atree$, so $u=-y(t)$ is the least solution of~\eqref{rt:eq:inv}. Thus $\Phi_t$ is a bijection between $\atree$ and $\G_V$ modulo null sets.
+To construct the inverse on $\G_V$, let $(e',b')\in\G_V$, take the least signed solution $u$ of~\eqref{rt:eq:inv}, and define $(e,b)$ by shifting $e'$ by $u$ and $b'$ by $u-\bx'(0)$. By the constant-zero-bit case of~\eqref{rt:eq:select}, $e\in\atree$ because $u$ is the least solution of $u-C_{e'}(u)=\bx'(0)-t$. Let $y=-u$ and $z=\bx'(0)-u$. Then $\bx(z)_i=b_i(\bx'(0)_i-u_i)=b'_i(0)$, so $z-\bx(z)=-u=y$. Moreover $C_e(y)=C_e(-u)=-C_{e'}(u)$, so $t+C_e(y)=t-C_{e'}(u)=\bx'(0)-u=z$. Since shifting $(e,b)$ by $(y,z)$ recovers $(e',b')\in\G_V$, the equivalence established above shows that $z$ is the least supersolution of~\eqref{rt:eq:signed} in $(e,b)$, i.e., $\Phi_t(e,b)=(e',b')$. Conversely, starting from $(e,b)\in\atree$ and setting $(e',b')=\Phi_t(e,b)$, the vector $u=-y(t)$ solves~\eqref{rt:eq:inv} and shifting $e'$ by $u$ recovers $e\in\atree$, so $u=-y(t)$ is the least solution of~\eqref{rt:eq:inv}. Thus $\Phi_t$ is a bijection between $\atree$ and $\G_V$ modulo null sets.
 
 Finally, partitioning $\atree$ countably according to the values of $(z(t),y(t))\in\Z^V\times\Z^V$, on each piece $\Phi_t$ is a fixed translation of the stacks $(e,b)$, which preserves the product measure. Because the images are disjoint and exhaust $\G_V$ up to null sets, and $\P(\atree)=\P(\G_V)>0$, $\Phi_t$ maps $\P(\cdot\mid\atree)$ to $\P(\cdot\mid\G_V)$. In particular, $\eta=\bx(z(t))=\bx'(0)$ has law $\pi_V$ by Theorem~\ref{rt:th:rev}.
 \end{proof}
@@ -295,144 +296,101 @@ Finally, partitioning $\atree$ countably according to the values of $(z(t),y(t))
 Let $m\in[0,1]^V$ be the vector of wired stationary means $m_i=\pi_V(\eta_i=1)$, and set $M=\Id-P^{\mathsf{T}}$ (so $M^{-1}=G^{\mathsf{T}}$, where $G=(\Id-P)^{-1}$). Under $\P(\cdot\mid\atree)$, for every deterministic $t\in\Z^V$, the solution $(z,y)$ of~\eqref{rt:eq:signed} has an exponential tail (hence finite moments of all orders) and satisfies
 \begin{equation}\label{rt:eq:mean}
  \E[y\mid\atree] = M^{-1}(t-m), \qquad
- \E[Q_{ij}(y_i)\mid\atree] = P_{ij}\,\E[y_i\mid\atree]
-\end{equation}
+ \E[Q_{ij}(y_i)\mid\atree] = P_{ij}\,\E[y_i\mid\atree]\end{equation}
 for every $i\in V$ and every destination $j$ (internal or labelled sink). Furthermore:
 \begin{enumerate}
- \item If $t\le0$, then $z\le0$ and $y\le0$ almost surely on $\atree$; conditional on $\eta=\bx(z)$, the nonnegative vector $-y$ and edge counts $(-Q_{ij}(y_i))$ have the joint law of the visit and edge-traversal counts of independent killed random walks started from $\eta-t\in\Z_{\ge0}^V$ and run to absorption at the sink.
- \item If $t\ge\uvec_V$, then $z\ge\uvec_V$ and $y\ge0$ almost surely on $\atree$, and $(z,y,\eta)$ coincides with the arrival counts, departure counts, and terminal sleepers of ordinary ARW stabilization on $V$ starting from $t$ active particles and no initial sleepers on the fresh positive stacks $(e_i(k),b_i(k))_{k\ge1}$.
+ \item If $t\leq0$, then $z\leq0$ and $y\leq0$ almost surely on $\atree$; conditional on $\eta=\bx(z)$, the nonnegative vector $-y$ and edge counts $(-Q_{ij}(y_i))$ have the joint law of the visit and edge-traversal counts of independent killed random walks started from $\eta-t\in\Z_{\geq0}^V$ and run to absorption at the sink.
+ \item If $t\geq\uvec_V$, then $z\geq\uvec_V$ and $y\geq0$ almost surely on $\atree$, and $(z,y,\eta)$ coincides with the arrival counts, departure counts, and terminal sleepers of ordinary ARW stabilization on $V$ starting from $t$ active particles and no initial sleepers on the fresh positive stacks $(e_i(k),b_i(k))_{k\geq1}$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-We first verify that $y$ (and hence $z=y+\bx(z)$) has an exponential tail on a fixed finite network $V$. Set $h=G\uvec_V$ with $h_\partial=0$, so $h_i\ge1$ and $(Ph)_i=h_i-1$ for all $i\in V$. Under the unconditioned product law, for each $i\in V$ and each half-stack ($k\ge1$ or $k\le0$), the variables $h(e_i(k))-(Ph)_i$ are i.i.d., centered, and bounded. By Hoeffding's inequality and a union bound over $l\ge1$ and $i\in V$, there exists a nonnegative random variable $Z$ with an exponential tail such that simultaneously for all $i\in V$ and all $m\in\Z$,
-\[
- \sum_{j\in V} h_j\,|Q_{ij}(m)| \le (Ph)_i|m| + \tfrac12|m| + Z.
-\]
-Since $\P(\atree)>0$, $Z$ also has an exponential tail under $\P(\cdot\mid\atree)$. Using $|y_j|\le|t_j|+1+|C_e(y)_j|\le|t_j|+1+\sum_{i\in V}|Q_{ij}(y_i)|$, multiplying by $h_j$, and summing over $j\in V$ gives
-\[
+We first verify that $y$ (and hence $z=y+\bx(z)$) has an exponential tail on a fixed finite network $V$. Set $h=G\uvec_V$ with $h_\partial=0$, so $h_i\geq1$ and $(Ph)_i=h_i-1$ for all $i\in V$. Under the unconditioned product law, for each $i\in V$ and each half-stack ($k\geq1$ or $k\leq0$), the variables $h(e_i(k))-(Ph)_i$ are i.i.d., centered, and bounded. By Hoeffding's inequality and a union bound over $l\geq1$ and $i\in V$, there exists a nonnegative random variable $Z$ with an exponential tail such that simultaneously for all $i\in V$ and all $m\in\Z$,
+\begin{equation*}
+ \sum_{j\in V} h_j\,|Q_{ij}(m)| \leq (Ph)_i|m| + \tfrac12|m| + Z\,.\end{equation*}
+Since $\P(\atree)>0$, $Z$ also has an exponential tail under $\P(\cdot\mid\atree)$. Using $|y_j|\leq|t_j|+1+|C_e(y)_j|\leq|t_j|+1+\sum_{i\in V}|Q_{ij}(y_i)|$, multiplying by $h_j$, and summing over $j\in V$ gives
+\begin{equation*}
  \sum_{j\in V} h_j|y_j|
-  \le \sum_{j\in V} h_j(|t_j|+1) + \sum_{i\in V}\big((h_i-\tfrac12)|y_i|+Z\big),
-\]
-whence $\frac12\sum_{i\in V}|y_i|\le\sum_{j\in V}h_j(|t_j|+1)+|V|Z$. Thus $y$ and $z$ have exponential tails and finite moments of all orders under $\P(\cdot\mid\atree)$.
+  \leq \sum_{j\in V} h_j(|t_j|+1) + \sum_{i\in V}\big((h_i-\tfrac12)|y_i|+Z\big)\,,\end{equation*}
+whence $\frac12\sum_{i\in V}|y_i|\leq\sum_{j\in V}h_j(|t_j|+1)+|V|Z$. Thus $y$ and $z$ have exponential tails and finite moments of all orders under $\P(\cdot\mid\atree)$.
 
-Now prove assertion~1. Suppose $t\le0$. Then at $z=0$ we have $y=-\bx(0)\le0$, so $C_e(y)\le0$ and $t+C_e(y)\le0=z$. Thus $0$ is a supersolution of~\eqref{rt:eq:signed}, which forces $z(t)\le0$, $y(t)\le0$, and $u=-y(t)\ge0$. In the shifted environment $(e',b')=\Phi_t(e,b)\sim\P(\cdot\mid\G_V)$, Theorem~\ref{rt:th:map} identifies $u$ as the least signed solution of $u=\eta-t+C_{e'}(u)$ where $\eta=\bx'(0)$. Because $u\ge0$, $u$ is also the least \emph{nonnegative} solution of $u=\eta-t+C_{e'}(u)$. Since $\eta-t\in\Z_{\ge0}^V$, the least nonnegative solution is obtained by routing $\eta-t$ independent killed random walks to absorption along the positive directions $(e'_i(k))_{k\ge1}$. Under $\P(\cdot\mid\G_V)$, these positive directions are fresh and independent of $\eta$, and $Q_{ij}^e(y_i)=Q_{ij}^e(-u_i)=-Q_{ij}^{e'}(u_i)$. This proves assertion~1, and taking expectations yields $\E[-y\mid\atree]=M^{-1}(m-t)$ and $\E[-Q_{ij}(y_i)\mid\atree]=P_{ij}\E[-y_i\mid\atree]$, verifying~\eqref{rt:eq:mean} for all $t\le0$.
+Now prove assertion~1. Suppose $t\leq0$. Then at $z=0$ we have $y=-\bx(0)\leq0$, so $C_e(y)\leq0$ and $t+C_e(y)\leq0=z$. Thus $0$ is a supersolution of~\eqref{rt:eq:signed}, which forces $z(t)\leq0$, $y(t)\leq0$, and $u=-y(t)\geq0$. In the shifted environment $(e',b')=\Phi_t(e,b)\sim\P(\cdot\mid\G_V)$, Theorem~\ref{rt:th:map} identifies $u$ as the least signed solution of $u=\eta-t+C_{e'}(u)$ where $\eta=\bx'(0)$. Because $u\geq0$, $u$ is also the least nonnegative solution of $u=\eta-t+C_{e'}(u)$. Since $\eta-t\in\Z_{\geq0}^V$, the least nonnegative solution is obtained by routing $\eta-t$ independent killed random walks to absorption along the positive directions $(e'_i(k))_{k\geq1}$. Under $\P(\cdot\mid\G_V)$, these positive directions are fresh and independent of $\eta$, and $Q_{ij}^e(y_i)=Q_{ij}^e(-u_i)=-Q_{ij}^{e'}(u_i)$. This proves assertion~1, and taking expectations yields $\E[-y\mid\atree]=M^{-1}(m-t)$ and $\E[-Q_{ij}(y_i)\mid\atree]=P_{ij}\E[-y_i\mid\atree]$, verifying~\eqref{rt:eq:mean} for all $t\leq0$.
 
-For an arbitrary signed $t\in\Z^V$, choose $t_0=t\wedge0\le0$ and put $v=t-t_0\in\Z_{\ge0}^V$. By Theorem~\ref{rt:th:map}(4) and Theorem~\ref{rt:th:rev}, the increments $y(t)-y(t_0)$ and $Q_{ij}(y_i(t))-Q_{ij}(y_i(t_0))$ have means $M^{-1}v$ and $P_{ij}(M^{-1}v)_i$ under $\P(\cdot\mid\atree)$. Adding these to~\eqref{rt:eq:mean} at $t_0$ proves~\eqref{rt:eq:mean} for every $t\in\Z^V$.
+For an arbitrary signed $t\in\Z^V$, choose $t_0=t\wedge0\leq0$ and let $v=t-t_0\in\Z_{\geq0}^V$. By Theorem~\ref{rt:th:map}(4) and Theorem~\ref{rt:th:rev}, the increments $y(t)-y(t_0)$ and $Q_{ij}(y_i(t))-Q_{ij}(y_i(t_0))$ have means $M^{-1}v$ and $P_{ij}(M^{-1}v)_i$ under $\P(\cdot\mid\atree)$. Adding these to~\eqref{rt:eq:mean} at $t_0$ proves~\eqref{rt:eq:mean} for every $t\in\Z^V$.
 
-Finally, prove assertion~2. Suppose $t\ge\uvec_V$, and set $a=(\uvec_V-z)_+\in\Z_{\ge0}^V$. For each $i\in V$, if $z_i\ge1$ then $a_i=0$ and $y_i=z_i-b_i(z_i)\ge0=-a_i$; if $z_i\le0$ then $a_i=1-z_i$ and $y_i=z_i-b_i(z_i)\ge z_i-1=-a_i$. Hence $y\ge-a$, so $C_e(y)\ge C_e(-a)=-C_e^-(a)$. For every $i$ with $a_i>0$, we have $1-a_i=z_i=t_i+C_e(y)_i\ge1-C_e^-(a)_i$, so $a_i\le C_e^-(a)_i$; for $i$ with $a_i=0$, $a_i\le C_e^-(a)_i$ holds trivially. Thus $a\le C_e^-(a)$, which contradicts $\atree$ unless $a=0$. Therefore $z\ge\uvec_V$ and $y=z-\bx(z)\ge0$ almost surely on $\atree$. Now run ordinary arrival-by-arrival ARW stabilization on $V$ from $t\ge\uvec_V$ active particles and no initial sleepers using the fresh positive stacks $(e_i(k),b_i(k))_{k\ge1}$: the first arrival at each site $i$ sees an empty site, produces $1-b_i(1)$ jumps, and leaves bit $b_i(1)$; each subsequent $k$th arrival ($k\ge2$) sees bit $b_i(k-1)$, produces $1+b_i(k-1)-b_i(k)$ jumps, and leaves bit $b_i(k)$. Summing over $k=1,\dots,z^*_i$ (where $z^*_i\ge t_i\ge1$) shows that the terminal arrival vector $z^*$ has departure vector $y^*=z^*-\bx(z^*)$ and satisfies $z^*=t+C_e(z^*-\bx(z^*))$. Hence $z^*\ge z$ by leastness of $z$, while the first-excess argument gives $z^*\le z$, proving $(z^*,y^*,\bx(z^*))=(z,y,\eta)$.
+Finally, prove assertion~2. Suppose $t\geq\uvec_V$, and set $a=(\uvec_V-z)_+\in\Z_{\geq0}^V$. For each $i\in V$, if $z_i\geq1$ then $a_i=0$ and $y_i=z_i-b_i(z_i)\geq0=-a_i$; if $z_i\leq0$ then $a_i=1-z_i$ and $y_i=z_i-b_i(z_i)\geq z_i-1=-a_i$. Hence $y\geq-a$, so $C_e(y)\geq C_e(-a)=-C_e^-(a)$. For every $i$ with $a_i>0$, we have $1-a_i=z_i=t_i+C_e(y)_i\geq1-C_e^-(a)_i$, so $a_i\leq C_e^-(a)_i$; for $i$ with $a_i=0$, $a_i\leq C_e^-(a)_i$ holds trivially. Thus $a\leq C_e^-(a)$, which contradicts $\atree$ unless $a=0$. Therefore $z\geq\uvec_V$ and $y=z-\bx(z)\geq0$ almost surely on $\atree$. Now run ordinary arrival-by-arrival ARW stabilization on $V$ from $t\geq\uvec_V$ active particles and no initial sleepers using the fresh positive stacks $(e_i(k),b_i(k))_{k\geq1}$: the first arrival at each site $i$ sees an empty site, produces $1-b_i(1)$ jumps, and leaves bit $b_i(1)$; each subsequent $k$th arrival ($k\geq2$) sees bit $b_i(k-1)$, produces $1+b_i(k-1)-b_i(k)$ jumps, and leaves bit $b_i(k)$. Summing over $k=1,\dots,z^*_i$ (where $z^*_i\geq t_i\geq1$) shows that the terminal arrival vector $z^*$ has departure vector $y^*=z^*-\bx(z^*)$ and satisfies $z^*=t+C_e(z^*-\bx(z^*))$. Hence $z^*\geq z$ by leastness of $z$, while the first-excess argument gives $z^*\leq z$, proving $(z^*,y^*,\bx(z^*))=(z,y,\eta)$.
 \end{proof}
 
 \begin{proposition}\label{rt:pr:shift}
-For any $v\in\Z^V$, let $q=q(v)\in\Z^V$ be the least signed solution of $q=v+C_e(q)$ on $\atree$, and define $\mathsf{R}_v(e,b)=(\wt{e},\wt{b})$ by shifting both the direction stacks and the bit stacks by $q$:
-\[
+For every $v\in\Z^V$, let $q=q(v)\in\Z^V$ be the least signed solution of $q=v+C_e(q)$ on $\atree$, and define $\mathsf{R}_v(e,b)=(\wt{e},\wt{b})$ by shifting both the direction stacks and the bit stacks by $q$:
+\begin{equation*}
  \wt{e}_i(m) = e_i(q_i+m), \qquad
- \wt{b}_i(k) = b_i(q_i+k) \qquad (i\in V,\ m,k\in\Z).
-\]
+ \wt{b}_i(k) = b_i(q_i+k) \qquad (i\in V,\ m,k\in\Z)\,.\end{equation*}
 Then $(\mathsf{R}_v)_{v\in\Z^V}$ is a measure-preserving action of $\Z^V$ on $\P(\cdot\mid\atree)$, and for every $t,v\in\Z^V$,
 \begin{equation}\label{rt:eq:intertwine}
- \Phi_{t+v} = \Phi_t\circ\mathsf{R}_v \qquad\text{almost surely on }\atree.
-\end{equation}
-In particular, $\Phi_t\circ\mathsf{R}_v = \mathsf{U}_v\circ\Phi_t$. Moreover, when $v\in\Z_{\ge0}^V$, $q\in\Z_{\ge0}^V$ is the visit-count vector of ordinary killed random walks routing $v$ to the sink on the positive direction stacks $(e_i(k))_{k\ge1}$ independently of $b$, and the solutions $(z(t+v),y(t+v))$ on $(e,b)$ and $(\wt{z}(t),\wt{y}(t))$ on $\mathsf{R}_v(e,b)$ satisfy $\wt{z}(t)=z(t+v)-q$ and $\wt{y}(t)=y(t+v)-q$.
+ \Phi_{t+v} = \Phi_t\circ\mathsf{R}_v \qquad\text{almost surely on }\atree\,.\end{equation}
+In particular, $\Phi_t\circ\mathsf{R}_v = \mathsf{U}_v\circ\Phi_t$. Moreover, when $v\in\Z_{\geq0}^V$, $q\in\Z_{\geq0}^V$ is the visit-count vector of ordinary killed random walks routing $v$ to the sink on the positive direction stacks $(e_i(k))_{k\geq1}$ independently of $b$, and the solutions $(z(t+v),y(t+v))$ on $(e,b)$ and $(\wt{z}(t),\wt{y}(t))$ on $\mathsf{R}_v(e,b)$ satisfy $\wt{z}(t)=z(t+v)-q$ and $\wt{y}(t)=y(t+v)-q$.
 \end{proposition}
 
 \begin{proof}
-The action of $\mathsf{R}_v$ on $e$ alone is the constant-zero-bit case of Theorem~\ref{rt:th:rev}, hence is a measure-preserving $\Z^V$-action on the direction marginal of $\P(\cdot\mid\atree)$ with $q_\omega(v+w)=q_\omega(v)+q_{\mathsf{R}_v\omega}(w)$. Because $b$ is independent of $e$ and its product law is invariant under any deterministic shift (and $q$ is determined by $e$), shifting both $e$ and $b$ by $q$ forms a measure-preserving $\Z^V$-action on $\P(\cdot\mid\atree)$.
+The action of $\mathsf{R}_v$ on $e$ alone is the constant-zero-bit case of Theorem~\ref{rt:th:rev}, hence is a measure-preserving $\Z^V$-action on the direction marginal of $\P(\cdot\mid\atree)$ with $q_\omega(v+w)=q_\omega(v)+q_{\mathsf{R}_v\omega}(w)$. Because $b$ is independent of $e$ and its product law is invariant under every deterministic shift (and $q$ is determined by $e$), shifting both $e$ and $b$ by $q$ forms a measure-preserving $\Z^V$-action on $\P(\cdot\mid\atree)$.
 
-Given any $z\in\Z^V$, put $\wt{z}=z-q$ and $\wt{y}=z-\bx(z)-q=y-q$. Then $\wt{b}_i(\wt{z}_i)=b_i(q_i+z_i-q_i)=b_i(z_i)$, so $\wt{y}=\wt{z}-\wt{\bx}(\wt{z})$. Moreover,
-\[
- C_{\wt{e}}(\wt{y}) = C_e(q+\wt{y}) - C_e(q) = C_e(y) - (q-v),
-\]
-whence $t+C_{\wt{e}}(\wt{y}) = (t+v+C_e(y))-q$. Therefore $\wt{z}\ge t+C_{\wt{e}}(\wt{z}-\wt{\bx}(\wt{z}))$ if and only if $z\ge t+v+C_e(z-\bx(z))$. Subtracting $q$ thus gives an order-preserving bijection between the supersolutions for $t+v$ on $(e,b)$ and those for $t$ on $\mathsf{R}_v(e,b)$, proving $\wt{z}(t)=z(t+v)-q$ and $\wt{y}(t)=y(t+v)-q$. Consequently, $\Phi_t(\mathsf{R}_v(e,b))$ shifts $e$ by $q+\wt{y}(t)=y(t+v)$ and $b$ by $q+\wt{z}(t)=z(t+v)$, proving~\eqref{rt:eq:intertwine}. Combining~\eqref{rt:eq:intertwine} with Theorem~\ref{rt:th:map}(4) gives $\Phi_t\circ\mathsf{R}_v=\mathsf{U}_v\circ\Phi_t$. Finally, for $v\ge0$, monotonicity and $q(0)=0$ on $\atree$ give $q\ge0$, so $q$ is the least nonnegative solution of $q=v+C_e(q)$, which coincides with the visit counts of ordinary killed walks routing $v$ on $(e_i(k))_{k\ge1}$.
+Given $z\in\Z^V$, let $\wt{z}=z-q$ and $\wt{y}=z-\bx(z)-q=y-q$. Then $\wt{b}_i(\wt{z}_i)=b_i(q_i+z_i-q_i)=b_i(z_i)$, so $\wt{y}=\wt{z}-\wt{\bx}(\wt{z})$. Moreover,
+\begin{equation*}
+ C_{\wt{e}}(\wt{y}) = C_e(q+\wt{y}) - C_e(q) = C_e(y) - (q-v)\,,\end{equation*}
+whence $t+C_{\wt{e}}(\wt{y}) = (t+v+C_e(y))-q$. Therefore $\wt{z}\geq t+C_{\wt{e}}(\wt{z}-\wt{\bx}(\wt{z}))$ if and only if $z\geq t+v+C_e(z-\bx(z))$. Subtracting $q$ thus gives an order-preserving bijection between the supersolutions for $t+v$ on $(e,b)$ and those for $t$ on $\mathsf{R}_v(e,b)$, proving $\wt{z}(t)=z(t+v)-q$ and $\wt{y}(t)=y(t+v)-q$. Consequently, $\Phi_t(\mathsf{R}_v(e,b))$ shifts $e$ by $q+\wt{y}(t)=y(t+v)$ and $b$ by $q+\wt{z}(t)=z(t+v)$, proving~\eqref{rt:eq:intertwine}. Combining~\eqref{rt:eq:intertwine} with Theorem~\ref{rt:th:map}(4) gives $\Phi_t\circ\mathsf{R}_v=\mathsf{U}_v\circ\Phi_t$. Finally, for $v\geq0$, monotonicity and $q(0)=0$ on $\atree$ give $q\geq0$, so $q$ is the least nonnegative solution of $q=v+C_e(q)$, which coincides with the visit counts of ordinary killed walks routing $v$ on $(e_i(k))_{k\geq1}$.
 \end{proof}
 
-\section{Independent stacks with a displaced origin}\label{ceil:sec:main}
+\section{Coupling unconditioned and acyclic-direction instruction stacks}\label{ceil:sec:main}
 
-We now work on a general finite killed network $(V,P,\lambda)$ with spectral radius of $P$ strictly less than $1$, Green matrix $G=(I-P)^{-1}$, maximum diagonal entry $g=\max_{i\in V}G_{ii}$, and sleep probabilities $s_i=\lambda_i/(1+\lambda_i)$. We compare the \emph{raw law}, in which all two-sided direction stacks $e_i(k)$ and bit stacks $b_i(k)$ ($i\in V,k\in\Z$) are completely independent, with the \emph{tree law}, in which the raw law is conditioned on the acyclic event $\atree$ that the arrows $i\mapsto e_i(0)$ have no directed cycle inside $V$. For any deterministic signed source $t\in\Z^V$, write $(z^\mathrm{raw}(t),y^\mathrm{raw}(t),\eta^\mathrm{raw}(t))$ and $(z^\mathrm{tree}(t),y^\mathrm{tree}(t),\eta^\mathrm{tree}(t))$ for the least signed solutions of
-\[
- z=t+C_e(y),\qquad y_i=z_i-b_i(z_i),\qquad \eta(t)=z(t)-y(t)
-\]
-under the raw and tree laws respectively. By Theorem~\ref{rt:th:map}, $\P(\atree)=\det(I-P)$ and under the tree law $\eta^\mathrm{tree}(t)\sim\pi_V$ for every deterministic $t\in\Z^V$.
+In this section we prove Lemma~\ref{ceil:le:pop} and Theorem~\ref{ceil:pr:move} on a general finite killed network $(V,P,(\lambda_i)_{i\in V})$ with Green matrix $G=(I-P)^{-1}$, maximum diagonal entry $g=\max_{i\in V}G_{ii}$, and sleep probabilities $s_i=\lambda_i/(1+\lambda_i)$.
 
-\begin{lemma}\label{ceil:le:pop}
-There exists a coupling of the raw law and the tree law together with a nonnegative integer random vector $a\in\Z_{\ge 0}^V$ satisfying
-\begin{equation}\label{ceil:eq:geom}
- \P(a_i\ge k)=\Bigl(1-\frac{1}{G_{ii}}\Bigr)^k\qquad (i\in V,\ k\ge 1)
-\end{equation}
-such that, almost surely, simultaneously for every $t\in\Z^V$ with $y^\mathrm{tree}(t)\le 0$,
-\begin{equation}\label{ceil:eq:neg}
- y^\mathrm{raw}(t)=y^\mathrm{tree}(t)-a,\qquad z^\mathrm{raw}(t)=z^\mathrm{tree}(t)-a,\qquad \eta^\mathrm{raw}(t)=\eta^\mathrm{tree}(t),
-\end{equation}
-and the signed exit counts to every sink agree as well.
-\end{lemma}
+\begin{proof}[Proof of Lemma~\ref{ceil:le:pop}]
+Start with unconditioned independent stacks $(b,e)$ and perform backward cycle popping on the nonpositive direction stacks. Maintain a current index vector $-a\in\Z_{\leq 0}^V$, initialized at $a=0$. Whenever the current arrows $i\mapsto e_i(-a_i)$ ($i\in V$) contain a directed cycle inside $V$, pick one such cycle and increment $a_i$ by $1$ for every $i$ on that cycle (replacing $e_i(-a_i)$ by its predecessor $e_i(-a_i-1)$). Each popped cycle removes one outgoing internal arrow and one incoming internal arrow at every vertex of the cycle, so at every step the cumulative vector $a$ satisfies $-C_e(-a)=a$. Since $\mathsf{H}_0(-a)=-a-C_e(-a)=0$ for the zero-bit balance map, the strong-law asymptotics~\eqref{rt:eq:asym} (as in the proof of Lemma~\ref{rt:le:least}) imply that the set of all $a\in\Z_{\geq 0}^V$ satisfying $-C_e(-a)=a$ is almost surely bounded; hence cycle popping terminates in finitely many steps almost surely.
 
-\begin{proof}
-Start with raw independent stacks $(b,e)$ and perform backward cycle popping on the nonpositive direction stacks. Maintain a current index vector $-a\in\Z_{\le 0}^V$, initialized at $a=0$. Whenever the current arrows $i\mapsto e_i(-a_i)$ ($i\in V$) contain a directed cycle inside $V$, pick one such cycle and increment $a_i$ by $1$ for every $i$ on that cycle (replacing $e_i(-a_i)$ by its predecessor $e_i(-a_i-1)$). Each popped cycle removes one outgoing internal arrow and one incoming internal arrow at every vertex of the cycle, so at every step the cumulative vector $a$ satisfies $-C_e(-a)=a$. Since $\mathsf{H}_0(-a)=-a-C_e(-a)=0$ for the zero-bit balance map, the strong-law asymptotics \eqref{rt:eq:asym} (as in the proof of Lemma~\ref{rt:le:least}) imply that the set of all $a\in\Z_{\ge 0}^V$ satisfying $-C_e(-a)=a$ is almost surely bounded; hence cycle popping terminates in finitely many steps almost surely.
+The final collection of popped arrow lists $(e_i(0),e_i(-1),\dots,e_i(1-a_i))_{i\in V}$ does not depend on the order in which cycles are chosen. Indeed, since every vertex has out-degree $1$ in the current arrow configuration, every pair of simultaneously available directed cycles are either identical or vertex-disjoint. Disjoint cycles remain available after either one is popped, and popping them in either order produces the same state. Induction on the upper bound for the remaining number of pops establishes uniqueness of the terminal popped lists.
 
-The final collection of popped arrow lists $(e_i(0),e_i(-1),\dots,e_i(1-a_i))_{i\in V}$ does not depend on the order in which cycles are chosen. Indeed, since every vertex has out-degree $1$ in the current arrow configuration, any two simultaneously available directed cycles are either identical or vertex-disjoint. Disjoint cycles remain available after either one is popped, and popping them in either order produces the same state. Induction on the upper bound for the remaining number of pops establishes uniqueness of the terminal popped lists.
+Consider a finite tuple of ordered lists of internal arrows $(\gamma_i)_{i\in V}$ (with lengths $a_i\geq 0$) that can be emptied by some legal sequence of cycle pops without reading further arrows. By uniqueness of the terminal collection, the event that the popped lists equal such a tuple $(\gamma_i)_{i\in V}$ coincides with the event that each stack $e_i$ begins backwards with $\gamma_i$ followed immediately by an acyclic layer at indices $(-a_i)_{i\in V}$. By independence of the unconditioned stacks and $\P(\atree)=\det(I-P)$, this event has probability $\det(I-P)$ times the product of the transition probabilities of all arrows in $(\gamma_i)_{i\in V}$. Consequently, conditional on the popped lists $(\gamma_i)_{i\in V}$, the remaining nonpositive direction stacks $(e_i(k-a_i))_{i\in V,\,k\leq 0}$ have the exact acyclic-direction law on nonpositive indices. Shift each bit stack backwards by $a_i$ (putting $b_i(k-a_i)$ at index $k$); since $a$ is determined solely by the direction stacks, the shifted bit stacks retain their independent product law independent of the remaining nonpositive directions. Complete these shifted bit stacks and remaining nonpositive directions to a full sample conditioned on $\atree$ by independently resampling all positive directions $e_i^\mathrm{tree}(k)$ ($k\geq 1$) from the original jump laws. (The popped arrows themselves cannot be reused as positive directions of the acyclic-direction sample because they are biased toward cycles.)
 
-Call a finite tuple of ordered lists of internal arrows $(\gamma_i)_{i\in V}$ (with lengths $a_i\ge 0$) \emph{admissible} if these lists can be emptied by some legal sequence of cycle pops without reading any further arrows. By uniqueness of the terminal collection, the event that the popped lists equal a given admissible tuple $(\gamma_i)_{i\in V}$ coincides with the event that each stack $e_i$ begins backwards with $\gamma_i$ followed immediately by an acyclic layer at indices $(-a_i)_{i\in V}$. By independence of the raw stacks and $\P(\atree)=\det(I-P)$, this event has probability $\det(I-P)$ times the product of the transition probabilities of all arrows in $(\gamma_i)_{i\in V}$. Consequently, conditional on the popped lists $(\gamma_i)_{i\in V}$, the remaining nonpositive direction stacks $(e_i(k-a_i))_{i\in V,\,k\le 0}$ have the exact tree law on nonpositive indices. Shift each bit stack backwards by $a_i$ (putting $b_i(k-a_i)$ at index $k$); since $a$ is determined solely by the direction stacks, the shifted bit stacks retain their independent product law independent of the remaining nonpositive directions. Complete these shifted bit stacks and remaining nonpositive directions to a full tree sample by independently resampling all positive directions $e_i^\mathrm{tree}(k)$ ($k\ge 1$) from the original jump laws. (The popped arrows themselves cannot be reused as positive tree directions because they are biased toward cycles.)
-
-To compute the marginal law of $a_i$, fix $i\in V$ and $w\in[0,1]$, and define the modified transition matrix $P(w)$ by multiplying every internal entry in row $i$ of $P$ by $w$ (redirecting the removed mass $(1-w)\sum_{j\in V}P_{ij}$ to the sink). Because every popped arrow is internal, multiplying the weight of each admissible tuple $(\gamma_j)_{j\in V}$ by $w^{a_i}$ yields the exact probability weight of that tuple under $P(w)$ divided by $\det(I-P(w))$. Summing over all admissible tuples (whose probabilities sum to $1$ under both $P$ and $P(w)$) gives
-\[
- \E\bigl[w^{a_i}\bigr]=\frac{\det(I-P)}{\det(I-P(w))}.
-\]
+To compute the marginal law of $a_i$, fix $i\in V$ and $w\in[0,1]$, and define the modified transition matrix $P(w)$ by multiplying every internal entry in row $i$ of $P$ by $w$ (redirecting the removed mass $(1-w)\sum_{j\in V}P_{ij}$ to the sink). Because every popped arrow is internal, multiplying the weight of each such tuple $(\gamma_j)_{j\in V}$ by $w^{a_i}$ yields the exact probability weight of that tuple under $P(w)$ divided by $\det(I-P(w))$. Summing over all such tuples (whose probabilities sum to $1$ under both $P$ and $P(w)$) gives
+\begin{equation*}
+ \E\bigl[w^{a_i}\bigr]=\frac{\det(I-P)}{\det(I-P(w))}\,.\end{equation*}
 Since $I-P(w)=(I-P)+(1-w)\mathbf{e}_i(P^{\mathsf{T}}\mathbf{e}_i)^{\mathsf{T}}$ is a rank-one perturbation of $I-P$ (writing $\mathbf{e}_i$ for the $i$-th standard basis vector), the matrix determinant lemma gives
-\[
- \frac{\det(I-P(w))}{\det(I-P)}=1+(1-w)(PG)_{ii}=1+(1-w)(G_{ii}-1),
-\]
-using $(PG)_{ii}=(G-I)_{ii}=G_{ii}-1$. Expanding $(1+(1-w)(G_{ii}-1))^{-1}=\sum_{k=0}^\infty G_{ii}^{-1}(1-G_{ii}^{-1})^k w^k$ proves \eqref{ceil:eq:geom} (including the degenerate case $G_{ii}=1$, where $a_i=0$ almost surely).
+\begin{equation*}
+ \frac{\det(I-P(w))}{\det(I-P)}=1+(1-w)(PG)_{ii}=1+(1-w)(G_{ii}-1)\,,\end{equation*}
+using $(PG)_{ii}=(G-I)_{ii}=G_{ii}-1$. Expanding $(1+(1-w)(G_{ii}-1))^{-1}=\sum_{k=0}^\infty G_{ii}^{-1}(1-G_{ii}^{-1})^k w^k$ proves~\eqref{ceil:eq:geom} (including the degenerate case $G_{ii}=1$, where $a_i=0$ almost surely).
 
-Finally, shift both raw stacks backwards by $a$, defining recentered coordinates $(\tilde z,\tilde y)=(z+a,y+a)$. Because $C_e(-a)=-a$, the recentered deliveries satisfy $\tilde C_{\tilde e}(\tilde y)=C_e(\tilde y-a)-C_e(-a)=C_e(y)+a$, so $(z,y)$ is a supersolution (or solution) of the raw equations with source $t$ if and only if $(\tilde z,\tilde y)$ is a supersolution (or solution) of the recentered raw equations with the \emph{same} source $t$. Whenever $y^\mathrm{tree}(t)\le 0$, the tree solution $(z^\mathrm{tree}(t),y^\mathrm{tree}(t))$ reads only nonpositive direction indices, where the recentered raw stacks and tree stacks agree identically (as do all bit stacks). Therefore $(z^\mathrm{tree}(t),y^\mathrm{tree}(t))$ is a solution of the recentered raw equations, which implies $(z^\mathrm{raw}(t)+a,y^\mathrm{raw}(t)+a)\le(z^\mathrm{tree}(t),y^\mathrm{tree}(t))$. In particular $y^\mathrm{raw}(t)+a\le 0$ as well, so $(z^\mathrm{raw}(t)+a,y^\mathrm{raw}(t)+a)$ also reads only nonpositive direction indices and is therefore a tree solution; minimality of the tree solution gives the reverse inequality. This proves \eqref{ceil:eq:neg}. Because every popped arrow is internal, the signed exit counts to each sink also coincide.
+Finally, shift both unconditioned stacks backwards by $a$, defining recentered coordinates $(\tilde z,\tilde y)=(z+a,y+a)$. Because $C_e(-a)=-a$, the recentered deliveries satisfy $\tilde C_{\tilde e}(\tilde y)=C_e(\tilde y-a)-C_e(-a)=C_e(y)+a$, so $(z,y)$ is a supersolution (or solution) of the unconditioned equations with source $t$ if and only if $(\tilde z,\tilde y)$ is a supersolution (or solution) of the recentered unconditioned equations with the same source $t$. Whenever $y^\mathrm{tree}(t)\leq 0$, the solution $(z^\mathrm{tree}(t),y^\mathrm{tree}(t))$ conditioned on $\atree$ reads only nonpositive direction indices, where the recentered unconditioned stacks and stacks conditioned on $\atree$ agree identically (as do all bit stacks). Therefore $(z^\mathrm{tree}(t),y^\mathrm{tree}(t))$ is a solution of the recentered unconditioned equations, which implies $(z^\mathrm{raw}(t)+a,y^\mathrm{raw}(t)+a)\leq(z^\mathrm{tree}(t),y^\mathrm{tree}(t))$. In particular $y^\mathrm{raw}(t)+a\leq 0$ as well, so $(z^\mathrm{raw}(t)+a,y^\mathrm{raw}(t)+a)$ also reads only nonpositive direction indices and is therefore a solution conditioned on $\atree$; minimality of the solution conditioned on $\atree$ gives the reverse inequality. This proves~\eqref{ceil:eq:neg}. Because every popped arrow is internal, the signed exit counts to each sink also coincide.
 \end{proof}
 
-We now displace the origin by a deterministic nonnegative source $H\in\Z_{\ge 0}^V$ satisfying $G^{\mathsf{T}}H=q\uvec$ for some $q>0$ (for example, on a finite nearest-neighbor lattice domain $V\subset\Z^d$ with simple symmetric walk, any positive multiple $q$ of $2d$ yields an integer boundary source $H_i=q P_{i\partial}$ with $G^{\mathsf{T}}H=q\uvec$).
-
-\begin{proposition}\label{ceil:pr:move}
-Let $H\in\Z_{\ge 0}^V$ and $q>0$ satisfy $G^{\mathsf{T}}H=q\uvec$. There exists a coupling of the raw law and the tree law, independent of the source $t$, together with a single integer random vector $R\in\Z^V$ obeying
-\begin{equation}\label{ceil:eq:tail}
- \P\bigl(\sinf{R}>C(\sqrt{qgv}+gv)\bigr)\le C|V|\ee^{-v}\qquad (v\ge 1),
-\end{equation}
-such that outside an event of probability at most $C|V|\ee^{-cq/g}$, simultaneously for every $t\in\Z^V$ with $\max_{i\in V}y_i^\mathrm{tree}(t)\le q/2$,
-\begin{equation}\label{ceil:eq:trans}
- y^\mathrm{raw}(t-H)+q\uvec=y^\mathrm{tree}(t)+R,\qquad
- z^\mathrm{raw}(t-H)+q\uvec=z^\mathrm{tree}(t)+R,\qquad
- \eta^\mathrm{raw}(t-H)=\eta^\mathrm{tree}(t),
-\end{equation}
-where $C,c>0$ are absolute constants.
-\end{proposition}
-
-\begin{proof}
-Let $\omega_{\mathrm{raw}}$ and $\omega_0$ be the raw and tree samples coupled in Lemma~\ref{ceil:le:pop}, with cycle-pop vector $a$. In the tree sample $\omega_0$, solve the ordinary signed walk equation $u=-H+C_{e^{\omega_0}}(u)$ (the least signed solution), and apply the measure-preserving ordinary walk shift $\mathsf{R}_{-H}$ of Proposition~\ref{rt:pr:shift} (shifting both directions and bits of $\omega_0$ by $u$) to obtain a new sample $\omega_{\mathrm{tree}}=\mathsf{R}_{-H}\omega_0$ having the exact tree law. Translating the signed equations by $u$ gives, simultaneously for every $t\in\Z^V$,
-\[
+\begin{proof}[Proof of Theorem~\ref{ceil:pr:move}]
+Let $\omega_{\mathrm{raw}}$ and $\omega_0$ be the unconditioned and $\atree$-conditioned samples coupled in Lemma~\ref{ceil:le:pop}, with cycle-pop vector $a$. In the $\atree$-conditioned sample $\omega_0$, solve the ordinary signed walk equation $u=-H+C_{e^{\omega_0}}(u)$ (the least signed solution), and apply the measure-preserving ordinary walk shift $\mathsf{R}_{-H}$ of Proposition~\ref{rt:pr:shift} (shifting both directions and bits of $\omega_0$ by $u$) to obtain a new sample $\omega_{\mathrm{tree}}=\mathsf{R}_{-H}\omega_0$ having the exact acyclic-direction law. Translating the signed equations by $u$ gives, simultaneously for every $t\in\Z^V$,
+\begin{equation*}
  y_{\omega_0}(t-H)=u+y_{\omega_{\mathrm{tree}}}(t),\qquad
  z_{\omega_0}(t-H)=u+z_{\omega_{\mathrm{tree}}}(t),\qquad
- \eta_{\omega_0}(t-H)=\eta_{\omega_{\mathrm{tree}}}(t).
-\]
-Because the inverse action $\mathsf{R}_H$ maps $\omega_{\mathrm{tree}}$ back to $\omega_0$ by routing $H\ge 0$ ordinary independent random walks to absorption on the fresh positive directions of $\omega_{\mathrm{tree}}$, the vector $-u\ge 0$ has the exact law of the total visit counts to each site of $H$ independent killed random walks, with mean $\E[-u_i]=(G^{\mathsf{T}}H)_i=q$.
+ \eta_{\omega_0}(t-H)=\eta_{\omega_{\mathrm{tree}}}(t)\,.\end{equation*}
+Because the inverse action $\mathsf{R}_H$ maps $\omega_{\mathrm{tree}}$ back to $\omega_0$ by routing $H\geq 0$ ordinary independent random walks to absorption on the fresh positive directions of $\omega_{\mathrm{tree}}$, the vector $-u\geq 0$ has the exact law of the total visit counts to each site of $H$ independent killed random walks, with mean $\E[-u_i]=(G^{\mathsf{T}}H)_i=q$.
 
-For a single killed walk starting at $j\in V$, the number of visits $N_{ji}$ to site $i$ equals a $\mathrm{Bernoulli}(h_{ji})$ hitting indicator times an independent $\mathrm{Geom}_1(1/G_{ii})$ variable of mean $G_{ii}$ (supported on $\{1,2,\dots\}$), where $h_{ji}=G_{ji}/G_{ii}$ so $\E[N_{ji}]=G_{ji}$. For every integer $k\ge 2$, the $k$-th moment of a $\mathrm{Geom}_1(1/G_{ii})$ variable is at most $k!(2g)^{k-1}G_{ii}$, so $\E[N_{ji}^k]\le k!(2g)^{k-1}\E[N_{ji}]$. Consequently, for $|\theta|\le 1/(4g)$,
-\[
+For a single killed walk starting at $j\in V$, the number of visits $N_{ji}$ to site $i$ equals a $\mathrm{Bernoulli}(h_{ji})$ hitting indicator times an independent $\mathrm{Geom}_1(1/G_{ii})$ variable of mean $G_{ii}$ (supported on $\{1,2,\dots\}$), where $h_{ji}=G_{ji}/G_{ii}$ so $\E[N_{ji}]=G_{ji}$. For every integer $k\geq 2$, the $k$-th moment of a $\mathrm{Geom}_1(1/G_{ii})$ variable is at most $k!(2g)^{k-1}G_{ii}$, so $\E[N_{ji}^k]\leq k!(2g)^{k-1}\E[N_{ji}]$. Consequently, for $|\theta|\leq 1/(4g)$,
+\begin{equation*}
  \E\bigl[\ee^{\theta(N_{ji}-\E N_{ji})}\bigr]
- \le 1+\sum_{k=2}^\infty\frac{|\theta|^k}{k!}\E[|N_{ji}-\E N_{ji}|^k]
- \le 1+C_0 g\theta^2\E[N_{ji}]
- \le \exp\bigl(C_0 g\theta^2\E[N_{ji}]\bigr),
-\]
-using $\E[|N_{ji}-\E N_{ji}|^k]\le 2^k(\E[N_{ji}^k]+(\E N_{ji})^k)\le k!(C_1 g)^{k-1}\E[N_{ji}]$. Multiplying over all independent walks started from $H$ (whose means sum to $\sum_j H_j G_{ji}=q$) yields
-\[
- \E\bigl[\ee^{\theta(-u_i-q)}\bigr]\le\exp\bigl(C_0 gq\theta^2\bigr)\qquad (|\theta|\le c_0/g).
-\]
-Standard Chernoff optimization (taking $\theta=\min(c_0/g, \Delta/(2C_0 gq))$) and a union bound over $i\in V$ show that $\sinf{-u-q\uvec}$ satisfies the sub-exponential tail \eqref{ceil:eq:tail}, and in particular $\P(\min_i(-u_i)<q/2)\le 2|V|\ee^{-cq/g}$.
+ \leq 1+\sum_{k=2}^\infty\frac{|\theta|^k}{k!}\E[|N_{ji}-\E N_{ji}|^k]
+ \leq 1+C_0 g\theta^2\E[N_{ji}]
+ \leq \exp\bigl(C_0 g\theta^2\E[N_{ji}]\bigr)\,,\end{equation*}
+using $\E[|N_{ji}-\E N_{ji}|^k]\leq 2^k(\E[N_{ji}^k]+(\E N_{ji})^k)\leq k!(C_1 g)^{k-1}\E[N_{ji}]$. Multiplying over all independent walks started from $H$ (whose means sum to $\sum_j H_j G_{ji}=q$) yields
+\begin{equation*}
+ \E\bigl[\ee^{\theta(-u_i-q)}\bigr]\leq\exp\bigl(C_0 gq\theta^2\bigr)\qquad (|\theta|\leq c_0/g)\,.\end{equation*}
+Standard Chernoff optimization (taking $\theta=\min(c_0/g, \Delta/(2C_0 gq))$) and a union bound over $i\in V$ show that $\sinf{-u-q\uvec}$ satisfies the sub-exponential tail~\eqref{ceil:eq:tail}, and in particular $\P(\min_i(-u_i)<q/2)\leq 2|V|\ee^{-cq/g}$.
 
-Set $R=q\uvec+u-a$. By \eqref{ceil:eq:geom}, each $a_i$ is stochastically dominated by a $\mathrm{Geom}_0(1/g)$ variable, so $\P(a_i\ge Cgv)\le \ee^{-v}$ for $v\ge 1$. Combining the tails for $q\uvec+u$ and $a$ gives \eqref{ceil:eq:tail}. Finally, on the event $\{\min_i(-u_i)\ge q/2\}$ (which holds outside probability $2|V|\ee^{-cq/g}$), every $t\in\Z^V$ with $\max_i y_{\omega_{\mathrm{tree}},i}(t)\le q/2$ satisfies $y_{\omega_0}(t-H)=u+y_{\omega_{\mathrm{tree}}}(t)\le 0$. Applying Lemma~\ref{ceil:le:pop} to $\omega_{\mathrm{raw}}$ and $\omega_0$ at $t-H$ yields
-\[
- y^\mathrm{raw}(t-H)=y_{\omega_0}(t-H)-a=u+y^\mathrm{tree}(t)-a=y^\mathrm{tree}(t)-q\uvec+R,
-\]
-and the same for $z^\mathrm{raw}(t-H)$, together with $\eta^\mathrm{raw}(t-H)=\eta_{\omega_0}(t-H)=\eta^\mathrm{tree}(t)$. This proves \eqref{ceil:eq:trans}.
+Set $R=q\uvec+u-a$. By~\eqref{ceil:eq:geom}, each $a_i$ is stochastically dominated by a $\mathrm{Geom}_0(1/g)$ variable, so $\P(a_i\geq Cgv)\leq \ee^{-v}$ for $v\geq 1$. Combining the tails for $q\uvec+u$ and $a$ gives~\eqref{ceil:eq:tail}. Finally, on the event $\{\min_i(-u_i)\geq q/2\}$ (which holds outside probability $2|V|\ee^{-cq/g}$), every $t\in\Z^V$ with $\max_i y_{\omega_{\mathrm{tree}},i}(t)\leq q/2$ satisfies $y_{\omega_0}(t-H)=u+y_{\omega_{\mathrm{tree}}}(t)\leq 0$. Applying Lemma~\ref{ceil:le:pop} to $\omega_{\mathrm{raw}}$ and $\omega_0$ at $t-H$ yields
+\begin{equation*}
+ y^\mathrm{raw}(t-H)=y_{\omega_0}(t-H)-a=u+y^\mathrm{tree}(t)-a=y^\mathrm{tree}(t)-q\uvec+R\,,\end{equation*}
+and the same for $z^\mathrm{raw}(t-H)$, together with $\eta^\mathrm{raw}(t-H)=\eta_{\omega_0}(t-H)=\eta^\mathrm{tree}(t)$. This proves~\eqref{ceil:eq:trans}.
 \end{proof}
 
 \begin{thebibliography}{99}
-\bibitem{LL24} L.~Levine and F.~Liang, \emph{Exact sampling and fast mixing of activated random walk}, Electron.\ J.\ Probab.\ \textbf{29} (2024), Paper No.~184, 1--20 (\href{https://arxiv.org/abs/2110.14008}{arXiv:2110.14008}).
-\bibitem{Rolla20} L.~T.~Rolla, \emph{Activated random walks on $\mathbb{Z}^d$}, Probab.\ Surv.\ \textbf{17} (2020), 478--544 (\href{https://arxiv.org/abs/1906.05037}{arXiv:1906.05037}).
+\bibitem[Levine and Liang(2024)]{LL24} L.~Levine and F.~Liang, \emph{Exact sampling and fast mixing of activated random walk}, Electron.\ J.\ Probab.\ \textbf{29} (2024), Paper No.~184, 1--20 (\href{https://arxiv.org/abs/2110.14008}{arXiv:2110.14008}).
+\bibitem[Rolla(2020)]{Rolla20} L.~T.~Rolla, \emph{Activated random walks on $\mathbb{Z}^d$}, Probab.\ Surv.\ \textbf{17} (2020), 478--544, DOI~\href{https://doi.org/10.1214/19-PS339}{10.1214/19-PS339} (\href{https://arxiv.org/abs/1906.05037}{arXiv:1906.05037}).
 \end{thebibliography}
+
 \end{document}

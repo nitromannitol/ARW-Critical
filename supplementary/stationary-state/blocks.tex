@@ -1,7 +1,10 @@
-\documentclass[11pt]{article}
+\documentclass[11pt]{amsart}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amsthm,amssymb,mathtools}
-\usepackage[hidelinks]{hyperref}
+\usepackage{nicefrac}
+\usepackage[square]{natbib}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[citecolor=PineGreen,colorlinks=true,linkcolor=RoyalBlue,urlcolor=BrickRed]{hyperref}
 
 \numberwithin{equation}{section}
 \newtheorem{theorem}{Theorem}[section]
@@ -10,9 +13,8 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
-\theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
 
+\newcommand{\nf}{\nicefrac}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\R}{\mathbb{R}}
@@ -54,171 +56,184 @@
 \newcommand{\act}{\mathcal{C}}
 \newcommand{\atree}{\mathcal{D}_{\mathrm{tree}}}
 
-\title{A uniform block comparison and incompressibility for stationary wired activated random walk on the line}
-\author{}
-\date{}
+\title[Subinterval probabilities and incompressibility for ARW]{Subinterval probabilities and incompressibility for one-dimensional activated random walk}
+
 \begin{document}
-\maketitle
+
 \begin{abstract}
-A rare event on a finite integer interval under its own wired stationary law for one-dimensional activated random walk remains rare when that interval is embedded anywhere inside a much larger wired domain. We prove a uniform power comparison with a linear prefactor in the block length and no dependence on the ambient domain length, for both the wired sleeper law $\pi_n$ and the full conditioned marked-stack law $\nu_n$. As consequences, we obtain an exact specific relative entropy characterization of bulk limits of $\nu_n$, transfer the known exponential density concentration on whole intervals uniformly to all subintervals and every subsequential bulk limit—proving the one-dimensional incompressibility conjecture of Levine and Silvestri for every bulk limit—and establish finite-volume sufficient conditions for exhaustion-independent local convergence and hyperuniformity.
+In one-dimensional activated random walk on a finite interval with wired boundary conditions, active particles perform simple symmetric random walks and fall asleep at a positive rate, while sleeping particles awaken on contact with active ones. Levine and Silvestri (2024) conjectured that every infinite-volume stationary limit is incompressible, meaning that excess particle density above the critical density has exponentially small probability. We show that the probability of an event on a subinterval of length $m$ inside an arbitrarily large interval is controlled solely by $m$ and its standalone probability on an interval of length $m$, uniformly in the ambient length. Combining this comparison with the concentration bounds of Hoffman, Johnson, and Junge (2024) proves incompressibility in every bulk limit, characterizes bulk stack limits by specific relative entropy, and reduces local convergence and hyperuniformity to standalone interval bounds.
 \end{abstract}
+
+\maketitle
 
 \section{Introduction}\label{blk:sec:intro}
 
-Consider one-dimensional activated random walk on finite integer intervals $[1,n]=\{1,\dots,n\}\subset\Z$ with simple symmetric nearest-neighbor jumps at rate $1$, fixed sleep rate $\lambda\in(0,\infty)$, sleep probability $s=\lambda/(1+\lambda)$, and killing upon exiting $[1,n]$ (the wired boundary condition). By the Abelian property \cite[Lemmas 2.1 and 2.4]{Rolla20} and exact sampling \cite[Theorem 2.1 and Lemma 2.4]{LL24}, stabilizing one active particle at every site of $[1,n]$ produces the unique stationary distribution $\pi_n$ of the wired chain on $\{0,1\}^{[1,n]}$, where $1$ denotes a sleeping particle and $0$ denotes an empty site.
+In one-dimensional activated random walk on a finite integer interval $[1,n]=\{1,\dots,n\}\subset\Z$ with sleep rate $\lambda\in(0,\infty)$, active particles perform independent simple symmetric nearest-neighbor random walks at rate~$1$ and attempt to fall asleep at rate~$\lambda$ (probability $s=\lambda/(1+\lambda)$ per instruction), while sleeping particles remain stationary until awakened by an arriving active particle and particles exiting $[1,n]$ are killed at the sinks $\{0,n+1\}$. By the Abelian property and least-action principle proved by~\citet*[Lemmas~2.1 and~2.4]{Rolla20}, the terminal stable configuration after stabilizing a finite collection of active particles does not depend on the toppling order. By the exact sampling theorem of~\citet*[Theorem~2.1 and Lemma~2.4]{LL24}, stabilizing one active particle at every site of $[1,n]$ produces the unique stationary distribution $\pi_n$ on $\{0,1\}^{[1,n]}$ of driven-dissipative activated random walk with wired boundary conditions, where $1$ denotes a sleeping particle and $0$ an empty site.
 
-In \cite[Section 4]{LS24}, Levine and Silvestri formulated interlocking universality conjectures for the wired stationary distribution $\pi_n$, including the existence of an exhaustion-independent infinite-volume local limit, incompressibility \cite[Conjecture 20]{LS24} (uniform exponential decay of the upper density tail above the critical density $\rho_c$), and hyperuniformity \cite[Conjecture 26]{LS24} (sublinear variance of the particle count on intervals). For the whole interval $[1,m]$, Hoffman, Johnson, and Junge \cite[Theorem 1.1 and Propositions 8.5 and 8.6]{HJJ24} proved that the critical density $\rho_c\in(0,1)$ coincides across models and established exponential concentration of the particle count $N_{[1,m]}$ around $\rho_c m$. Subsequently, Johnson, Junge, and Meisel \cite[Theorem 1.1]{JJM26} transferred lower-tail density bounds to subintervals $I\subset[1,n]$ of length $m$, with a prefactor polynomial in the ambient length $n$.
+\citet*[Section~4]{LS24} formulated interlocking universality conjectures for $\pi_n$, including the existence of an exhaustion-independent infinite-volume local limit, incompressibility~\citep[Conjecture~20]{LS24} (exponential decay of upper density deviations above the critical density $\rho_c$), and hyperuniformity~\citep[Conjecture~26]{LS24} (sublinear variance of the particle count on intervals). On the entire interval $[1,m]$, \citet*[Theorem~1.1 and Propositions~8.5 and~8.6]{HJJ24} proved that the critical density $\rho_c\in(0,1)$ coincides across models and established exponential concentration of the particle count $N_{[1,m]}=\sum_{j=1}^m\eta_j$ around $\rho_c m$. Subsequently, \citet*[Theorem~1.1]{JJM26} transferred lower-tail density bounds to subintervals $I\subset[1,n]$ of length $m$, with a prefactor polynomial in the ambient length $n$.
 
-The purpose of this paper is to prove a uniform block comparison (Theorem~\ref{blk:th:comp}) showing that any rare event on an interval of length $m$ under its standalone wired law $\pi_m$ (or full conditioned marked-stack law $\nu_m$) remains rare when embedded anywhere inside an arbitrarily large ambient interval $[1,n]$, with a bound depending only on $m$ and the standalone probability $p$, and completely independent of $n$:
-\[
- P_n(A\text{ on }I)\le C m\bigl(\sqrt{p}+d^{-1/19}\bigr),\qquad P_n(A\text{ on }I)\le C m p^{1/20},
-\]
-where $d$ is the distance from $I$ to the sinks $\{0,n+1\}$, and $P(A\text{ on }I)\le C m\sqrt{P_m(A)}$ in every subsequential bulk limit $P$. From this comparison we deduce:
-\begin{itemize}
- \item an exact specific relative entropy characterization of bulk limits of the conditioned marked-stack law $\nu_n$ (Proposition~\ref{blk:pr:entropy});
- \item uniform exponential density concentration $\pi_n(|N_I-\rho_c m|>\delta m)\le C_\delta\ee^{-c_\delta m}$ with no dependence on the ambient length $n$, establishing the incompressibility conjecture \cite[Conjecture 20]{LS24} in dimension one for every subsequential bulk limit (Corollary~\ref{blk:co:exp});
- \item two finite-volume sufficient conditions reducing exhaustion-independent local convergence and hyperuniformity \cite[Section 4 and Conjecture 26]{LS24} to standalone interval estimates (Corollary~\ref{blk:co:reduction}).
-\end{itemize}
+\subsection{Main results}
 
-The paper is self-contained. Section~\ref{r1d:sec:rev} develops the reverse-stack characterization of $\pi_V$ and $\nu_V$ on finite networks and the one-dimensional cut test. Section~\ref{bnd:sec:main} proves the $O(R^{-1/3})$ endpoint avalanche bound, the $O(R^{-1/9})$ one-site extension total variation bound for both $\pi_n$ and $\nu_n$, and bulk one-site convergence to $\rho_c$. Section~\ref{blk:sec:main} then establishes Theorem~\ref{blk:th:comp}, Proposition~\ref{blk:pr:entropy}, and Corollaries~\ref{blk:co:exp} and~\ref{blk:co:reduction}.
+Roughly speaking, we show that every rare event on an interval of length $m$ under its standalone stationary distribution $\pi_m$ (or its full conditioned two-sided instruction-stack law $\nu_m$, defined in Section~\ref{r1d:sec:rev}) remains rare when embedded anywhere inside an arbitrarily large ambient interval $[1,n]$, with a quantitative bound depending only on $m$ and the standalone probability $p$, and completely independent of $n$. Throughout, $P_n$ denotes either $\pi_n$ for all $n\geq 1$ or $\nu_n$ for all $n\geq 1$, with events translated naturally across integer intervals.
 
-\section{The reverse stack test for the wired stationary law}\label{r1d:sec:rev}
+\begin{theorem}\label{blk:th:comp}
+Let $\lambda\in(0,\infty)$. There exists $C(\lambda)<\infty$ such that, for every ambient length $n\geq 1$, every integer subinterval $I\subset[1,n]$ of length $m\geq 1$ at minimum distance $d=\min\{\min(i,n+1-i):i\in I\}$ from the sinks $\{0,n+1\}$, and every measurable event $A$ on the coordinates (configurations or marked stacks) in $I$, setting $p=P_m(A)$, we have
+\begin{align}
+ P_n(A\text{ on }I)&\leq C m\bigl(\sqrt{p}+d^{-\nf{1}{19}}\bigr)\,,\label{blk:eq:asym}\\
+ P_n(A\text{ on }I)&\leq C m p^{\nf{1}{20}}\,.\label{blk:eq:unif}
+\end{align}
+In particular, every subsequential local limit $P$ along an exhaustion of $\Z$ by finite domains satisfies, for every finite interval $I\subset\Z$ of length $m$,
+\begin{equation}\label{blk:eq:inf}
+ P(A\text{ on }I)\leq C m\sqrt{P_m(A)}\,.
+\end{equation}
+\end{theorem}
 
-We begin by presenting a reverse-stack representation of the wired stationary distribution of activated random walk on an arbitrary finite killed network, together with its specialization to one-dimensional intervals and cuts.
+Theorem~\ref{blk:th:comp} upgrades the polynomial-in-$n$ subinterval restriction inequality of~\eqref{bnd:eq:restriction} to an estimate completely independent of the ambient length $n$ in~\eqref{blk:eq:unif}, and improves the exponent to $\nf{1}{2}$ in the bulk limit~\eqref{blk:eq:inf}. Combining~\eqref{blk:eq:unif} with the standalone interval concentration of~\citet{HJJ24} immediately removes the ambient-length prefactor from~\citet{JJM26} and resolves the one-dimensional incompressibility conjecture of~\citet[Conjecture~20]{LS24} for every subsequential bulk limit.
+
+\begin{corollary}\label{blk:co:exp}
+Let $\lambda\in(0,\infty)$. For every $\delta>0$, there exist constants $C(\lambda,\delta)<\infty$ and $c(\lambda,\delta)>0$ such that, for every ambient length $n\geq 1$ and every subinterval $I\subset[1,n]$ of length $m\geq 1$,
+\begin{equation*}
+ \pi_n\bigl(|N_I-\rho_c m|>\delta m\bigr)\leq C\ee^{-cm}\,.
+\end{equation*}
+The same bound holds in every subsequential local limit along an exhaustion of $\Z$ by finite domains, on every interval $I\subset\Z$ of length $m$.
+\end{corollary}
+
+\begin{proof}[Proof of Corollary~\ref{blk:co:exp}, assuming Theorem~\ref{blk:th:comp}]
+For $n=m$, \citet[Theorem~1.1 and Propositions~8.5 and~8.6]{HJJ24} proved $\pi_m(|N_{[1,m]}-\rho_c m|>\delta m)\leq C'(\lambda,\delta)\ee^{-c'(\lambda,\delta)m}$. Applying~\eqref{blk:eq:unif} gives $\pi_n(|N_I-\rho_c m|>\delta m)\leq C m(C'\ee^{-c'm})^{\nf{1}{20}}$, and absorbing the linear factor $m$ into the exponential yields the uniform bound in $n$ and hence in every subsequential local limit.
+\end{proof}
+
+In particular, for every $\zeta>\rho_c$, taking $\delta=\zeta-\rho_c$ gives $\pi(N_I\geq\zeta m)\leq C\ee^{-cm}$ in every subsequential bulk limit $\pi$, and the prefactor $C$ can be removed by lowering the exponential rate for the finitely many small $m$ because $\pi(N_I\geq\zeta m)\leq\E_\pi[N_I]/(\zeta m)=\rho_c/\zeta<1$ by bulk one-site convergence (Theorem~\ref{bnd:th:main}(3)) and Markov's inequality. Moreover, by the Borel--Cantelli lemma, empirical densities $N_{I_m}/m$ converge almost surely to $\rho_c$ along every deterministic sequence of intervals of length $m$.
+
+In Section~\ref{blk:sec:main}, we also deduce two further consequences of Theorem~\ref{blk:th:comp}: an exact specific relative entropy characterization of bulk limits of the conditioned marked-stack law $\nu_n$ (Proposition~\ref{blk:pr:entropy}, showing that bulk limits minimize specific relative entropy at $\log 2$ among shift-invariant laws supported on the global no-reverse-flow event), and two finite-volume sufficient conditions reducing exhaustion-independent local convergence and hyperuniformity to standalone interval bounds (Corollary~\ref{blk:co:reduction}).
+
+\subsection{Strategy of the proof and organization}
+
+Because the paper is self-contained from the published literature, we develop the two-sided marked-stack representation and the one-site boundary extension bound before proving Theorem~\ref{blk:th:comp}.
+
+In Section~\ref{r1d:sec:rev}, we prove that $\pi_V$ is the time-zero bit marginal of independent two-sided marked stacks conditioned on the absence of a nonzero reverse flow (Theorem~\ref{r1d:th:main}), compute its exact probability $(n+1)2^{-n}$ on $[1,n]$, and establish the one-dimensional gluing condition (Proposition~\ref{r1d:pr:cut}). In Section~\ref{bnd:sec:main}, we adapt the preemptive toppling principle of~\citet*[Lemmas~3.1 and~3.3]{HJJM25} to bound boundary avalanches by $O(R^{-\nf{1}{3}})$, combine this with reverse-exit dispersion and strict-minimum counts to prove an $O(R^{-\nf{1}{9}})$ total variation bound for extending $[1,n]$ by one site, and deduce shift invariance and bulk one-site convergence to $\rho_c$ (Theorem~\ref{bnd:th:main}).
+
+In Section~\ref{blk:sec:main}, we prove Theorem~\ref{blk:th:comp} by balancing the $O(d^{-\nf{1}{9}})$ shift-invariance error against a hereditary packing bound over $T=\lceil d^{\nf{1}{18}}\rceil$ consecutive disjoint copies of $I$. The key point is that applying the hereditary bound to only $k$ chosen copies and their $k-1$ internal gaps pays a factor $(m+1)^k(1+mT/(k-1))^{k-1}$ rather than a factor per copy, yielding exponential tail decay in $k$ above $C'm\sqrt{p}\,T$. Section~\ref{blk:sec:main} concludes by proving Proposition~\ref{blk:pr:entropy} and Corollary~\ref{blk:co:reduction}.
+
+\section{Two-sided instruction stacks and the wired stationary distribution}\label{r1d:sec:rev}
+
+We begin by presenting a two-sided instruction-stack representation of the wired stationary distribution of activated random walk on an arbitrary finite killed network, together with its specialization to one-dimensional intervals and cuts.
 
 Let $V$ be a nonempty finite vertex set, and let $P=(P_{ij})_{i,j\in V}$ be a substochastic transition matrix on $V$ with spectral radius strictly less than $1$. At each step from $i\in V$, a particle jumps to $j\in V$ with probability $P_{ij}$ and otherwise exits to a sink with probability $P_{i\partial}=1-\sum_{j\in V}P_{ij}$ (sink jumps may carry distinct sink labels). Assign each site $i\in V$ a finite positive sleep rate $\lambda_i\in(0,\infty)$ and set
-\[
- s_i=\frac{\lambda_i}{1+\lambda_i}\in(0,1).
-\]
-In the site-wise instruction stack construction of activated random walk \cite[Section 2.2]{Rolla20}, each active particle at site $i$ independently attempts to sleep with probability $s_i$ and otherwise jumps according to the jump distribution at $i$, with sleeping particles reawakened upon arrival of another particle. By the Abelian property and least-action principle \cite[Lemmas 2.1 and 2.4]{Rolla20}, finite stabilization on $V$ does not depend on the order of legal topplings, and by exact sampling \cite[Theorem 2.1 and Lemma 2.4]{LL24} (also verified directly in the proof of Theorem~\ref{r1d:th:main} below), stabilizing one active particle at every site of $V$ produces the unique stationary distribution $\pi_V$ of the wired chain under arbitrary single-site additions and stabilizations. We encode stable configurations as vectors in $\{0,1\}^V$, coding a sleeping particle by $1$ and an empty site by $0$.
+\begin{equation*}
+ s_i=\frac{\lambda_i}{1+\lambda_i}\in(0,1)\,.\end{equation*}
+In the site-wise instruction stack construction of activated random walk~\citep[Section~2.2]{Rolla20}, each active particle at site $i$ independently attempts to sleep with probability $s_i$ and otherwise jumps according to the jump distribution at $i$, with sleeping particles reawakened upon arrival of another particle. By the Abelian property and least-action principle~\citep[Lemmas~2.1 and~2.4]{Rolla20}, finite stabilization on $V$ does not depend on the order of legal topplings, and by exact sampling~\citep[Theorem~2.1 and Lemma~2.4]{LL24} (also verified directly in the proof of Theorem~\ref{r1d:th:main} below), stabilizing one active particle at every site of $V$ produces the unique stationary distribution $\pi_V$ of driven-dissipative activated random walk with wired boundary conditions under single-site additions and stabilizations. We encode stable configurations as vectors in $\{0,1\}^V$, coding a sleeping particle by $1$ and an empty site by $0$.
 
 On the product probability space of two-sided marked stacks, sample independent random variables at all sites $i\in V$:
 \begin{itemize}
- \item independent Bernoulli$(s_i)$ bits $b_i(k)\in\{0,1\}$ for $k\in\Z$;
- \item independent jump destinations $e_i(j)$ for $j\in\Z$, each distributed according to the jump law at $i$ (including sink labels).
+\item independent Bernoulli$(s_i)$ bits $b_i(k)\in\{0,1\}$ for $k\in\Z$;
+\item independent jump destinations $e_i(j)$ for $j\in\Z$, each distributed according to the jump law at $i$ (including sink labels).
 \end{itemize}
-For $i\in V$ and $l\ge 0$, define the reverse departure count
-\[
- d_i^-(l)=l+b_i(-l)-b_i(0).
-\]
-Then $d_i^-(0)=0$ and $l\mapsto d_i^-(l)$ is nondecreasing (increasing $l$ by $1$ changes $d_i^-(l)$ by $1+b_i(-l-1)-b_i(-l)\in\{0,1,2\}$). Given a vector $a\in\Z_{\ge 0}^V$, send $d_i^-(a_i)$ particles out of each site $i$ along the reverse directions
-\[
- e_i(0),e_i(-1),\dots,e_i(1-d_i^-(a_i)),
-\]
-and let $C^-(a)\in\Z_{\ge 0}^V$ be the vector of particle counts received at sites of $V$ (ignoring jumps to the sink). Define the reverse-test event
-\begin{equation}\label{r1d:eq:good}
- \G_V=\bigl\{\text{there is no nonzero }a\in\Z_{\ge 0}^V\text{ with }C^-(a)\ge a\bigr\},
-\end{equation}
+For $i\in V$ and $l\geq 0$, define the reverse departure count
+\begin{equation*}
+ d_i^-(l)=l+b_i(-l)-b_i(0)\,.\end{equation*}
+Then $d_i^-(0)=0$ and $l\mapsto d_i^-(l)$ is nondecreasing (increasing $l$ by $1$ changes $d_i^-(l)$ by $1+b_i(-l-1)-b_i(-l)\in\{0,1,2\}$). Given a vector $a\in\Z_{\geq 0}^V$, send $d_i^-(a_i)$ particles out of each site $i$ along the reverse directions
+\begin{equation*}
+ e_i(0),e_i(-1),\dots,e_i(1-d_i^-(a_i))\,,\end{equation*}
+and let $C^-(a)\in\Z_{\geq 0}^V$ be the vector of particle counts received at sites of $V$ (ignoring jumps to the sink). Define the event that no nonzero reverse flow exists by
+\begin{equation}
+ \G_V=\bigl\{\text{there is no nonzero }a\in\Z_{\geq 0}^V\text{ with }C^-(a)\geq a\bigr\}\,,\end{equation}
 where vector inequalities are understood coordinatewise.
 
 \begin{theorem}\label{r1d:th:main}
 Under the independent product law of the two-sided marked stacks $(b,e)$ on $V$,
-\begin{equation}\label{r1d:eq:prob}
+\begin{equation}
  \P(\G_V)=\det(I-P),\qquad
- \mathcal{L}\bigl((b_i(0))_{i\in V}\mid\G_V\bigr)=\pi_V.
-\end{equation}
+ \mathcal{L}\bigl((b_i(0))_{i\in V}\mid\G_V\bigr)=\pi_V\,.\end{equation}
 Moreover, the conditional law $\nu_V=\P(\cdot\mid\G_V)$ of the entire marked-stack environment is invariant under an invertible commuting action $(\mathsf{U}_t)_{t\in\Z^V}$ lifting each single-particle addition and stabilization.
 \end{theorem}
 
 In particular, on the nearest-neighbor integer interval $V=[1,n]=\{1,\dots,n\}$ with simple symmetric jumps ($P_{i,i\pm 1}=1/2$ for interior neighbors and killing at $0$ and $n+1$), expanding the tridiagonal determinant $D_n=\det(I-P_{[1,n]})$ gives $D_n=D_{n-1}-\frac{1}{4}D_{n-2}$ with $D_0=D_1=1$, hence
 \begin{equation}\label{r1d:eq:interval}
- \P(\G_{[1,n]})=(n+1)2^{-n}\qquad (n\ge 0),
-\end{equation}
-where the empty interval $n=0$ passes vacuously with probability $1$. Note also that the event $\G_V$ is hereditary: if $W\subset V$ is equipped with the restricted matrix $P|_W$ (treating jumps from $W$ to $V\setminus W$ as exits to the sink), then $\G_V\subset\G_W$, since any nonzero $a\in\Z_{\ge 0}^W$ with $C_W^-(a)\ge a$ extends by zeros to a nonzero vector on $V$ violating $\G_V$.
+ \P(\G_{[1,n]})=(n+1)2^{-n}\qquad (n\geq 0)\,,\end{equation}
+where the empty interval $n=0$ satisfies the condition vacuously with probability $1$. Note also that the event $\G_V$ is hereditary: if $W\subset V$ is equipped with the restricted matrix $P|_W$ (treating jumps from $W$ to $V\setminus W$ as exits to the sink), then $\G_V\subset\G_W$, since every nonzero $a\in\Z_{\geq 0}^W$ with $C_W^-(a)\geq a$ extends by zeros to a nonzero vector on $V$ violating $\G_V$.
 
 To prove Theorem~\ref{r1d:th:main}, define signed jump counts for $i,j\in V$ and $m\in\Z$ by
-\[
+\begin{equation*}
  Q_{ij}(m)=
  \begin{cases}
-  \sum_{l=1}^m \ind_{\{e_i(l)=j\}}, & m\ge 0,\\
+  \sum_{l=1}^m \ind_{\{e_i(l)=j\}}, & m\geq 0,\\
   -\sum_{l=m+1}^0 \ind_{\{e_i(l)=j\}}, & m<0,
- \end{cases}
-\]
+ \end{cases}\end{equation*}
 and extend the same convention to sink labels. For $z\in\Z^V$, set
-\[
+\begin{equation*}
  d_i(z_i)=z_i+b_i(0)-b_i(z_i),\qquad
  C_j(z)=\sum_{i\in V}Q_{ij}(d_i(z_i)),\qquad
- \mathsf{H}(z)=z-C(z).
-\]
-Here $z\mapsto d_i(z_i)$ and $z\mapsto C(z)$ are coordinatewise nondecreasing, and $C(-a)=-C^-(a)$ for $a\in\Z_{\ge 0}^V$. For each $z\in\Z^V$, let $\T_z$ be the shift map on the environment $\omega=(b,e)$ that translates each bit stack by $z_i$ (putting $b_i(z_i)$ at index $0$) and each direction stack by $d_i(z_i)$ (putting $e_i(d_i(z_i))$ at index $0$). Because the bit increments $b_i(0)-b_i(z_i)$ telescope, the maps $(\T_z)_{z\in\Z^V}$ form a group action of $\Z^V$. Each $\T_z$ preserves the product law of $(b,e)$: conditional on all bit stacks $b$, the shifts $d_i(z_i)$ of the direction stacks are deterministic and preserve the independent product law of $e$, while the deterministic shift of $b$ preserves its product law. Writing subscripts for the environment, the signed counts satisfy the cocycle identity
+ \mathsf{H}(z)=z-C(z)\,.\end{equation*}
+Here $z\mapsto d_i(z_i)$ and $z\mapsto C(z)$ are coordinatewise nondecreasing, and $C(-a)=-C^-(a)$ for $a\in\Z_{\geq 0}^V$. For each $z\in\Z^V$, let $\T_z$ be the shift map on the environment $\omega=(b,e)$ that translates each bit stack by $z_i$ (putting $b_i(z_i)$ at index $0$) and each direction stack by $d_i(z_i)$ (putting $e_i(d_i(z_i))$ at index $0$). Because the bit increments $b_i(0)-b_i(z_i)$ telescope, the maps $(\T_z)_{z\in\Z^V}$ form a group action of $\Z^V$. Each $\T_z$ preserves the product law of $(b,e)$: conditional on all bit stacks $b$, the shifts $d_i(z_i)$ of the direction stacks are deterministic and preserve the independent product law of $e$, while the deterministic shift of $b$ preserves its product law. Writing subscripts for the environment, the signed counts satisfy the cocycle identity
 \begin{equation}\label{r1d:eq:cocycle}
- \mathsf{H}_{\T_z\omega}(y)=\mathsf{H}_\omega(z+y)-\mathsf{H}_\omega(z)\qquad (y,z\in\Z^V).
-\end{equation}
+ \mathsf{H}_{\T_z\omega}(y)=\mathsf{H}_\omega(z+y)-\mathsf{H}_\omega(z)\qquad (y,z\in\Z^V)\,.\end{equation}
 
 \begin{lemma}\label{r1d:le:least}
-Almost surely under the product law, for every $t\in\Z^V$ there exists a coordinatewise least vector $z=z_\omega(t)\in\Z^V$ satisfying $\mathsf{H}_\omega(z)\ge t$. It satisfies $\mathsf{H}_\omega(z)=t$, is nondecreasing in $t$, and obeys
+Almost surely under the product law, for every $t\in\Z^V$ there exists a coordinatewise least vector $z=z_\omega(t)\in\Z^V$ satisfying $\mathsf{H}_\omega(z)\geq t$. It satisfies $\mathsf{H}_\omega(z)=t$, is nondecreasing in $t$, and obeys
 \begin{equation}\label{r1d:eq:select}
- \T_z\omega\in\G_V \quad\Longleftrightarrow\quad z=z_\omega(\mathsf{H}_\omega(z)).
-\end{equation}
+ \T_z\omega\in\G_V \quad\Longleftrightarrow\quad z=z_\omega(\mathsf{H}_\omega(z))\,.\end{equation}
 \end{lemma}
 
 \begin{proof}
-Let $M=I-P^{\mathsf{T}}$. Because the spectral radius of $P$ is strictly less than $1$, the inverse $M^{-1}=\sum_{k=0}^\infty (P^{\mathsf{T}})^k$ exists and is entrywise nonnegative; set $w=M^{-1}\uvec$, so $w_i\ge 1$ for all $i\in V$. Applying the strong law of large numbers to both ends of each of the finitely many direction stacks shows that almost surely,
+Let $M=I-P^{\mathsf{T}}$. Because the spectral radius of $P$ is strictly less than $1$, the inverse $M^{-1}=\sum_{k=0}^\infty (P^{\mathsf{T}})^k$ exists and is entrywise nonnegative; set $w=M^{-1}\uvec$, so $w_i\geq 1$ for all $i\in V$. Applying the strong law of large numbers to both ends of each of the finitely many direction stacks shows that almost surely,
 \begin{equation}\label{r1d:eq:asym}
- \mathsf{H}_\omega(z)=Mz+o(\sinf{z})\qquad (\sinf{z}\to\infty),
-\end{equation}
-uniformly over $z\in\Z^V$ (for any $\eps>0$ there is a random finite $C_\eps$ such that $|Q_{ij}(m)-P_{ij}m|\le\eps|m|+C_\eps$ for all $i,j\in V$ and $m\in\Z$, and the bounded bit offsets $|b_i(0)-b_i(z_i)|\le 1$ are absorbed into $C_\eps$).
+ \mathsf{H}_\omega(z)=Mz+o(\sinf{z})\qquad (\sinf{z}\to\infty)\,,\end{equation}
+uniformly over $z\in\Z^V$ (for every $\eps>0$ there is a random finite $C_\eps$ such that $|Q_{ij}(m)-P_{ij}m|\leq\eps|m|+C_\eps$ for all $i,j\in V$ and $m\in\Z$, and the bounded bit offsets $|b_i(0)-b_i(z_i)|\leq 1$ are absorbed into $C_\eps$).
 
-Fix $t\in\Z^V$. For sufficiently large $K>0$, the vector $\lceil Kw\rceil$ satisfies $\mathsf{H}_\omega(\lceil Kw\rceil)\ge t$ by \eqref{r1d:eq:asym} since $Mw=\uvec$. If $x,y\in\Z^V$ both satisfy $\mathsf{H}_\omega(x)\ge t$ and $\mathsf{H}_\omega(y)\ge t$, then their coordinatewise minimum $x\wedge y$ also satisfies $\mathsf{H}_\omega(x\wedge y)\ge t$ by monotonicity of $C$. Moreover, the set of supersolutions below a fixed supersolution $z^*$ is bounded below: if a sequence $z^{(k)}\le z^*$ of supersolutions had $\sinf{z^{(k)}}\to\infty$, then passing to a subsequence along which $z^{(k)}/\sinf{z^{(k)}}\to v$ would give a unit vector $v\le 0$ with $Mv\ge 0$ by \eqref{r1d:eq:asym}, contradicting $v=M^{-1}(Mv)\ge 0$. Hence taking coordinatewise minima produces a least supersolution $z=z_\omega(t)$ among all supersolutions, which is nondecreasing in $t$. Since $t+C(z)\le z$ and $C$ is nondecreasing, $z'=t+C(z)$ satisfies $z'-C(z')\ge z'-C(z)=t$, so $z'$ is also a supersolution; by minimality $z\le z'=t+C(z)\le z$, proving $\mathsf{H}_\omega(z)=t$.
+Fix $t\in\Z^V$. For sufficiently large $K>0$, the vector $\lceil Kw\rceil$ satisfies $\mathsf{H}_\omega(\lceil Kw\rceil)\geq t$ by~\eqref{r1d:eq:asym} since $Mw=\uvec$. If $x,y\in\Z^V$ both satisfy $\mathsf{H}_\omega(x)\geq t$ and $\mathsf{H}_\omega(y)\geq t$, then their coordinatewise minimum $x\wedge y$ also satisfies $\mathsf{H}_\omega(x\wedge y)\geq t$ by monotonicity of $C$. Moreover, the set of supersolutions below a fixed supersolution $z^*$ is bounded below: if a sequence $z^{(k)}\leq z^*$ of supersolutions had $\sinf{z^{(k)}}\to\infty$, then passing to a subsequence along which $z^{(k)}/\sinf{z^{(k)}}\to v$ would give a unit vector $v\leq 0$ with $Mv\geq 0$ by~\eqref{r1d:eq:asym}, contradicting $v=M^{-1}(Mv)\geq 0$. Hence taking coordinatewise minima produces a least supersolution $z=z_\omega(t)$ among all supersolutions, which is nondecreasing in $t$. Since $t+C(z)\leq z$ and $C$ is nondecreasing, $z'=t+C(z)$ satisfies $z'-C(z')\geq z'-C(z)=t$, so $z'$ is also a supersolution; by minimality $z\leq z'=t+C(z)\leq z$, proving $\mathsf{H}_\omega(z)=t$.
 
-Finally, by \eqref{r1d:eq:cocycle}, failure of $\T_z\omega\in\G_V$ is equivalent to the existence of a nonzero $a\in\Z_{\ge 0}^V$ with $\mathsf{H}_\omega(z-a)\ge\mathsf{H}_\omega(z)$, i.e., a vector strictly below $z$ in the coordinatewise order that is a supersolution for $t=\mathsf{H}_\omega(z)$. Since any supersolution $x$ for $t=\mathsf{H}_\omega(z)$ can be replaced by $x\wedge z\le z$, this occurs if and only if $z\neq z_\omega(\mathsf{H}_\omega(z))$, establishing \eqref{r1d:eq:select}.
+Finally, by~\eqref{r1d:eq:cocycle}, failure of $\T_z\omega\in\G_V$ is equivalent to the existence of a nonzero $a\in\Z_{\geq 0}^V$ with $\mathsf{H}_\omega(z-a)\geq\mathsf{H}_\omega(z)$, that is, a vector strictly below $z$ in the coordinatewise order that is a supersolution for $t=\mathsf{H}_\omega(z)$. Since every supersolution $x$ for $t=\mathsf{H}_\omega(z)$ can be replaced by $x\wedge z\leq z$, this occurs if and only if $z\neq z_\omega(\mathsf{H}_\omega(z))$, establishing~\eqref{r1d:eq:select}.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{r1d:th:main}]
-Work on the $\T$-invariant event of full product probability where \eqref{r1d:eq:asym} and Lemma~\ref{r1d:le:least} hold. For each integer $K\ge 1$, put $B_K=[-K,K]^V\cap\Z^V$. By \eqref{r1d:eq:select}, the map $t\mapsto z_\omega(t)$ bijects $\{t\in\Z^V:z_\omega(t)\in B_K\}$ onto $\{z\in B_K:\T_z\omega\in\G_V\}$, so
-\[
- \sum_{z\in B_K}\ind_{\G_V}(\T_z\omega)=\#\{t\in\Z^V:z_\omega(t)\in B_K\}.
-\]
-By \eqref{r1d:eq:asym}, $M^{-1}\mathsf{H}_\omega(z)=z+o(\sinf{z})$ uniformly. Fix $0<\eps<1$. Almost surely for all sufficiently large $K$, every $z\notin B_K$ satisfies $M^{-1}\mathsf{H}_\omega(z)\notin[-(1-\eps)K,(1-\eps)K]^V$, while every $z\in B_K$ satisfies $M^{-1}\mathsf{H}_\omega(z)\in[-(1+\eps)K,(1+\eps)K]^V$. Therefore, the set $\{t\in\Z^V:z_\omega(t)\in B_K\}$ contains $\Z^V\cap M[-(1-\eps)K,(1-\eps)K]^V$ and is contained in $\Z^V\cap M[-(1+\eps)K,(1+\eps)K]^V$. Counting lattice points in these parallelepipeds gives
-\[
- (1-\eps)^{|V|}\det M\le\liminf_{K\to\infty}\frac{1}{|B_K|}\sum_{z\in B_K}\ind_{\G_V}(\T_z\omega)
- \le\limsup_{K\to\infty}\frac{1}{|B_K|}\sum_{z\in B_K}\ind_{\G_V}(\T_z\omega)\le(1+\eps)^{|V|}\det M,
-\]
+Work on the $\T$-invariant event of full product probability where~\eqref{r1d:eq:asym} and Lemma~\ref{r1d:le:least} hold. For each integer $K\geq 1$, let $B_K=[-K,K]^V\cap\Z^V$. By~\eqref{r1d:eq:select}, the map $t\mapsto z_\omega(t)$ bijects $\{t\in\Z^V:z_\omega(t)\in B_K\}$ onto $\{z\in B_K:\T_z\omega\in\G_V\}$, so
+\begin{equation*}
+ \sum_{z\in B_K}\ind_{\G_V}(\T_z\omega)=\#\{t\in\Z^V:z_\omega(t)\in B_K\}\,.\end{equation*}
+By~\eqref{r1d:eq:asym}, $M^{-1}\mathsf{H}_\omega(z)=z+o(\sinf{z})$ uniformly. Fix $0<\eps<1$. Almost surely for all sufficiently large $K$, every $z\notin B_K$ satisfies $M^{-1}\mathsf{H}_\omega(z)\notin[-(1-\eps)K,(1-\eps)K]^V$, while every $z\in B_K$ satisfies $M^{-1}\mathsf{H}_\omega(z)\in[-(1+\eps)K,(1+\eps)K]^V$. Therefore, the set $\{t\in\Z^V:z_\omega(t)\in B_K\}$ contains $\Z^V\cap M[-(1-\eps)K,(1-\eps)K]^V$ and is contained in $\Z^V\cap M[-(1+\eps)K,(1+\eps)K]^V$. Counting lattice points in these parallelepipeds gives
+\begin{equation*}
+ (1-\eps)^{|V|}\det M\leq\liminf_{K\to\infty}\frac{1}{|B_K|}\sum_{z\in B_K}\ind_{\G_V}(\T_z\omega)
+ \leq\limsup_{K\to\infty}\frac{1}{|B_K|}\sum_{z\in B_K}\ind_{\G_V}(\T_z\omega)\leq(1+\eps)^{|V|}\det M\,,\end{equation*}
 where $\det M=\det(I-P)>0$ by continuity of $\det(I-rP)>0$ for $r\in[0,1]$. Letting $\eps\downarrow 0$, taking expectations by bounded convergence, and using shift invariance of the product law proves $\P(\G_V)=\det(I-P)$.
 
 For $\omega\in\G_V$ and $t\in\Z^V$, define
-\[
- \mathsf{U}_t\omega=\T_{z_\omega(t)}\omega.
-\]
-By \eqref{r1d:eq:select}, $\mathsf{U}_t\omega\in\G_V$ and $z_\omega(0)=0$. By \eqref{r1d:eq:cocycle} and minimality of $z_\omega(\cdot)$, we have $z_\omega(t+h)=z_\omega(t)+z_{\mathsf{U}_t\omega}(h)$ for all $t,h\in\Z^V$, so $(\mathsf{U}_t)_{t\in\Z^V}$ is a commuting group action on $\G_V$ with $(\mathsf{U}_t)^{-1}=\mathsf{U}_{-t}$. Each $\mathsf{U}_t$ preserves $\nu_V=\P(\cdot\mid\G_V)$: partitioning $\G_V$ into the countable disjoint pieces $E_z=\{\omega\in\G_V:z_\omega(t)=z\}$, the map $\mathsf{U}_t$ acts on $E_z$ as the product-measure-preserving shift $\T_z$, and the images $\T_z(E_z)=\{\omega'\in\G_V:z_{\omega'}(-t)=-z\}$ are disjoint and partition $\G_V$ up to null sets.
+\begin{equation*}
+ \mathsf{U}_t\omega=\T_{z_\omega(t)}\omega\,.\end{equation*}
+By~\eqref{r1d:eq:select}, $\mathsf{U}_t\omega\in\G_V$ and $z_\omega(0)=0$. By~\eqref{r1d:eq:cocycle} and minimality of $z_\omega(\cdot)$, we have $z_\omega(t+h)=z_\omega(t)+z_{\mathsf{U}_t\omega}(h)$ for all $t,h\in\Z^V$, so $(\mathsf{U}_t)_{t\in\Z^V}$ is a commuting group action on $\G_V$ with $(\mathsf{U}_t)^{-1}=\mathsf{U}_{-t}$. Each $\mathsf{U}_t$ preserves $\nu_V=\P(\cdot\mid\G_V)$: partitioning $\G_V$ into the countable disjoint pieces $E_z=\{\omega\in\G_V:z_\omega(t)=z\}$, the map $\mathsf{U}_t$ acts on $E_z$ as the product-measure-preserving shift $\T_z$, and the images $\T_z(E_z)=\{\omega'\in\G_V:z_{\omega'}(-t)=-z\}$ are disjoint and partition $\G_V$ up to null sets.
 
-To identify the marginal law of $(b_i(0))_{i\in V}$ under $\nu_V$, observe that $\G_V$ depends only on indices $k\le 0$ in $(b,e)$, so conditional on $\G_V$ the forward bits $b_i(k)$ and forward directions $e_i(k)$ for $k\ge 1$ remain mutually independent of the nonpositive stacks and keep their original laws. Start with sleeping particles at $\{i:b_i(0)=1\}$ and add $t\in\Z_{\ge 0}^V$ active particles. Process arrivals at sites sequentially (holding pending jumps in a queue). At site $i$ with current stable bit $a\in\{0,1\}$, one arriving active particle produces $1+a-b$ jumps and leaves a fresh Bernoulli$(s_i)$ bit $b$: if $a=1$, a compulsory jump occurs first leaving one active particle that attempts to sleep with probability $s_i$ (jumping if it fails); if $a=0$, the lone arriving particle immediately attempts to sleep. Thus using $b_i(k)$ for the new stable bit after the $k$-th arrival at $i$ and reading $e_i(1),e_i(2),\dots$ in order for the jumps from $i$ realizes the exact ARW transition law, with $d_i(z_i)=z_i+b_i(0)-b_i(z_i)$ cumulative departures after $z_i$ arrivals. Since $t\ge 0$ implies $z_\omega(t)\ge z_\omega(0)=0$, no legal sequential processing can be the first to exceed $z_\omega(t)$ at any site (while all arrival counts are at most $z_\omega(t)$, the total supply at $i$ is at most $t_i+C_i(z_\omega(t))=z_\omega(t)_i$). Processing until all pending arrivals are exhausted therefore stops at a solution $z\le z_\omega(t)$ of $\mathsf{H}_\omega(z)=t$, which must equal $z_\omega(t)$ by minimality. Hence the time-zero bits of $\mathsf{U}_t\omega$ give the stabilized configuration after adding $t$ active particles to $(b_i(0))_{i\in V}$ and stabilizing.
+To identify the marginal law of $(b_i(0))_{i\in V}$ under $\nu_V$, observe that $\G_V$ depends only on indices $k\leq 0$ in $(b,e)$, so conditional on $\G_V$ the forward bits $b_i(k)$ and forward directions $e_i(k)$ for $k\geq 1$ remain mutually independent of the nonpositive stacks and keep their original laws. Start with sleeping particles at $\{i:b_i(0)=1\}$ and add $t\in\Z_{\geq 0}^V$ active particles. Process arrivals at sites sequentially (holding pending jumps in a queue). At site $i$ with current stable bit $a\in\{0,1\}$, one arriving active particle produces $1+a-b$ jumps and leaves a fresh Bernoulli$(s_i)$ bit $b$: if $a=1$, a compulsory jump occurs first leaving one active particle that attempts to sleep with probability $s_i$ (jumping if it fails); if $a=0$, the lone arriving particle immediately attempts to sleep. Thus using $b_i(k)$ for the new stable bit after the $k$-th arrival at $i$ and reading $e_i(1),e_i(2),\dots$ in order for the jumps from $i$ realizes the exact ARW transition law, with $d_i(z_i)=z_i+b_i(0)-b_i(z_i)$ cumulative departures after $z_i$ arrivals. Since $t\geq 0$ implies $z_\omega(t)\geq z_\omega(0)=0$, no legal sequential processing can be the first to exceed $z_\omega(t)$ at each site (while all arrival counts are at most $z_\omega(t)$, the total supply at $i$ is at most $t_i+C_i(z_\omega(t))=z_\omega(t)_i$). Processing until all pending arrivals are exhausted therefore stops at a solution $z\leq z_\omega(t)$ of $\mathsf{H}_\omega(z)=t$, which must equal $z_\omega(t)$ by minimality. Hence the time-zero bits of $\mathsf{U}_t\omega$ give the stabilized configuration after adding $t$ active particles to $(b_i(0))_{i\in V}$ and stabilizing.
 
-Because $\nu_V$ is invariant under $\mathsf{U}_t$, the law of $(b_i(0))_{i\in V}$ under $\nu_V$ is stationary under adding $t=\uvec_V$ (one active particle per site) and stabilizing. On any stable starting configuration, adding one active particle at every site allows reserving one active particle at each site, routing all excess particles to the sink via compulsory jumps (which terminates almost surely because the killed walk is transient), and then stabilizing the single remaining active particle per site on fresh instructions, yielding $\pi_V$ regardless of the starting configuration \cite[Theorem 2.1]{LL24}. Therefore $\mathcal{L}((b_i(0))_{i\in V}\mid\G_V)=\pi_V$.
+Because $\nu_V$ is invariant under $\mathsf{U}_t$, the law of $(b_i(0))_{i\in V}$ under $\nu_V$ is stationary under adding $t=\uvec_V$ (one active particle per site) and stabilizing. On every stable starting configuration, adding one active particle at every site allows reserving one active particle at each site, routing all excess particles to the sink via compulsory jumps (which terminates almost surely because the killed walk is transient), and then stabilizing the single remaining active particle per site on fresh instructions, yielding $\pi_V$ regardless of the starting configuration~\citep[Theorem~2.1]{LL24}. Therefore $\mathcal{L}((b_i(0))_{i\in V}\mid\G_V)=\pi_V$.
 \end{proof}
 
 We record three immediate consequences of Theorem~\ref{r1d:th:main} that will be used repeatedly:
 \begin{enumerate}
- \item \emph{Reverse currents and forward-backward duality.} Under $\nu_V$, for any $t\in\Z_{\ge 0}^V$, set $A^{\mathrm{rev}}(t)=-z_\omega(-t)\ge 0$. By Lemma~\ref{r1d:le:least}, $A^{\mathrm{rev}}(t)$ is the coordinatewise greatest nonnegative solution of
+ \item \underline{\emph{Reverse currents and forward-backward duality}}: Under $\nu_V$, for every $t\in\Z_{\geq 0}^V$, set $A^{\mathrm{rev}}(t)=-z_\omega(-t)\geq 0$. By Lemma~\ref{r1d:le:least}, $A^{\mathrm{rev}}(t)$ is the coordinatewise greatest nonnegative solution of
  \begin{equation}\label{r1d:eq:reverse}
-  A^{\mathrm{rev}}(t)=t+C^-(A^{\mathrm{rev}}(t)),
+  A^{\mathrm{rev}}(t)=t+C^-(A^{\mathrm{rev}}(t))\,,
  \end{equation}
- and indeed the greatest vector $a\in\Z_{\ge 0}^V$ with $a\le t+C^-(a)$. Since $\mathsf{U}_{-t}$ preserves $\nu_V$ and the forward addition $\mathsf{U}_t$ from $\mathsf{U}_{-t}\omega$ back to $\omega$ uses the exact same directions $e_i(0),e_i(-1),\dots,e_i(1-d_i^-(A_i^{\mathrm{rev}}(t)))$ in reverse index order, the vector of reverse outgoing counts to each sink formed from those directions has the exact same joint law as the outgoing sink counts in forward stationary addition of $t$. For $t=k\delta_i$ ($k\ge 0$), these outgoing counts have stationary increments in $k$.
- \item \emph{Expected stationary fluxes.} In forward stationary addition of $t\in\Z_{\ge 0}^V$, the expected arrival and departure vectors agree by stationarity and are finite (since in a bounded batch of moves every particle can jump along a shortest path to the sink with positive probability, giving exponential tails on the total number of jumps). Calling this common expectation $v$, conditioning on each successive fresh jump draw gives $v=t+P^{\mathsf{T}}v$, hence $v=(I-P^{\mathsf{T}})^{-1}t$, and the expected count of jumps along edge $(i,j)$ (including sink edges) is $v_i P_{ij}$. In particular, on the 1D interval $[1,n]$ with simple symmetric jumps, adding $k$ particles at site $1$ yields expected left-exit count $k\frac{n}{n+1}$ and expected directed jumps across $(x,x+1)$ and $(x,x-1)$ both equal to
+ and indeed the greatest vector $a\in\Z_{\geq 0}^V$ with $a\leq t+C^-(a)$. Since $\mathsf{U}_{-t}$ preserves $\nu_V$ and the forward addition $\mathsf{U}_t$ from $\mathsf{U}_{-t}\omega$ back to $\omega$ uses the exact same directions $e_i(0),e_i(-1),\dots,e_i(1-d_i^-(A_i^{\mathrm{rev}}(t)))$ in reverse index order, the vector of reverse outgoing counts to each sink formed from those directions has the exact same joint law as the outgoing sink counts in forward stationary addition of $t$. For $t=k\delta_i$ ($k\geq 0$), these outgoing counts have stationary increments in $k$.
+ \item \underline{\emph{Expected stationary fluxes}}: In forward stationary addition of $t\in\Z_{\geq 0}^V$, the expected arrival and departure vectors agree by stationarity and are finite (since in a bounded batch of moves every particle can jump along a shortest path to the sink with positive probability, giving exponential tails on the total number of jumps). Calling this common expectation $v$, conditioning on each successive fresh jump draw gives $v=t+P^{\mathsf{T}}v$, hence $v=(I-P^{\mathsf{T}})^{-1}t$, and the expected count of jumps along edge $(i,j)$ (including sink edges) is $v_i P_{ij}$. In particular, on the 1D interval $[1,n]$ with simple symmetric jumps, adding $k$ particles at site $1$ yields expected left-exit count $k\frac{n}{n+1}$ and expected directed jumps across $(x,x+1)$ and $(x,x-1)$ both equal to
  \begin{equation}\label{r1d:eq:flux}
-  k\frac{n+1-x}{n+1}\qquad (1\le x\le n).
+  k\frac{n+1-x}{n+1}\qquad (1\leq x\leq n)\,.
  \end{equation}
- \item \emph{Stochastic domination over independent Bernoulli$(s_i)$ bits.} For fixed values of all directions $e$ and all bits $b_i(k)$ with $k\neq 0$, increasing any time-zero bit $b_i(0)$ from $0$ to $1$ decreases $d_i^-(l)=l+b_i(-l)-b_i(0)$ for every $l\ge 1$ and hence decreases $C^-(a)$ coordinatewise. Thus the indicator $\ind_{\G_V}$ is nondecreasing in the time-zero bits $(b_i(0))_{i\in V}$. By Harris's inequality for independent random variables applied to $(b_i(0))_{i\in V}$ conditional on all other marks, and then integrating over the other marks, $\pi_V$ stochastically dominates the product measure $\bigotimes_{i\in V}\mathrm{Bernoulli}(s_i)$.
+ \item \underline{\emph{Stochastic domination over independent Bernoulli$(s_i)$ bits}}: For fixed values of all directions $e$ and all bits $b_i(k)$ with $k\neq 0$, increasing a time-zero bit $b_i(0)$ from $0$ to $1$ decreases $d_i^-(l)=l+b_i(-l)-b_i(0)$ for every $l\geq 1$ and hence decreases $C^-(a)$ coordinatewise. Thus the indicator $\ind_{\G_V}$ is nondecreasing in the time-zero bits $(b_i(0))_{i\in V}$. By Harris's inequality for independent random variables applied to $(b_i(0))_{i\in V}$ conditional on all other marks, and then integrating over the other marks, $\pi_V$ stochastically dominates the product measure $\bigotimes_{i\in V}\mathrm{Bernoulli}(s_i)$.
 \end{enumerate}
 
-We conclude this section with the scalar cut characterization on a one-dimensional interval. Consider two adjacent integer intervals of lengths $l,r\ge 1$ with simple symmetric nearest-neighbor jumps and common sleep rate $\lambda\in(0,\infty)$. First condition the independent marked-stack environments on the two intervals separately on their respective reverse tests (killing jumps across the cut between them). Let $F_l(k)$ be the reverse outgoing count across the cut from the left interval given $k$ reverse inputs at its right endpoint (computed via \eqref{r1d:eq:reverse} on the left interval), and define $F_r(k)$ symmetrically on the right interval given $k$ reverse inputs at its left endpoint. Then $F_l$ and $F_r$ are independent nondecreasing integer-valued processes starting at $0$, with stationary increments and means
-\[
- \E F_l(k)=\frac{l}{l+1}k,\qquad \E F_r(k)=\frac{r}{r+1}k.
-\]
+We conclude this section with the scalar gluing characterization on a one-dimensional interval. Consider two adjacent integer intervals of lengths $l,r\geq 1$ with simple symmetric nearest-neighbor jumps and common sleep rate $\lambda\in(0,\infty)$. First condition the independent marked-stack environments on the two intervals separately on their respective no-reverse-flow events (killing jumps across the cut between them). Let $F_l(k)$ be the reverse outgoing count across the cut from the left interval given $k$ reverse inputs at its right endpoint (computed via~\eqref{r1d:eq:reverse} on the left interval), and define $F_r(k)$ symmetrically on the right interval given $k$ reverse inputs at its left endpoint. Then $F_l$ and $F_r$ are independent nondecreasing integer-valued processes starting at $0$, with stationary increments and means
+\begin{equation*}
+ \E F_l(k)=\frac{l}{l+1}k,\qquad \E F_r(k)=\frac{r}{r+1}k\,.\end{equation*}
 
 \begin{proposition}\label{r1d:pr:cut}
 The conditional marked-stack environment $\nu_{l+r}$ on the combined interval of length $l+r$ is the independent pair of conditional environments on the two subintervals further conditioned on the event
 \begin{equation}\label{r1d:eq:cut}
- F_l(F_r(k))<k\qquad\text{for every integer }k\ge 1.
-\end{equation}
-The probability of \eqref{r1d:eq:cut} under the independent pair is
-\[
- \frac{l+r+1}{(l+1)(r+1)}.
-\]
+ F_l(F_r(k))<k\qquad\text{for every integer }k\geq 1\,.\end{equation}
+The probability of~\eqref{r1d:eq:cut} under the independent pair is
+\begin{equation*}
+ \frac{l+r+1}{(l+1)(r+1)}\,.\end{equation*}
 \end{proposition}
 
 \begin{proof}
-Suppose both subintervals pass their own reverse tests. Any nonzero reverse subsolution $a=(a_{\mathrm{L}},a_{\mathrm{R}})$ on the combined interval must send a positive number of particles in both directions across the cut: if no particle crossed from left to right, then $a_{\mathrm{R}}$ would be a reverse subsolution on the right interval alone, forcing $a_{\mathrm{R}}=0$, which in turn forces $a_{\mathrm{L}}=0$. If $k\ge 1$ particles cross from left to right in $a$, then $a_{\mathrm{R}}$ is a reverse subsolution on the right interval with boundary input $k$, so by maximality of the greatest reverse response $a_{\mathrm{R}}$ sends at most $F_r(k)$ particles back to the left. Likewise, $a_{\mathrm{L}}$ then sends at most $F_l(F_r(k))$ particles from left to right, forcing $F_l(F_r(k))\ge k$. Conversely, if $F_l(F_r(k))\ge k$ for some $k\ge 1$, then concatenating the greatest reverse response on the right for input $k$ with the greatest reverse response on the left for input $F_r(k)$ produces a nonzero vector on the combined interval in which each side receives at least its required input across the cut, violating $\G_{l+r}$. Thus $\G_{l+r}$ equals the intersection of the two subinterval tests with \eqref{r1d:eq:cut}. Dividing \eqref{r1d:eq:interval} for length $l+r$ by the product of \eqref{r1d:eq:interval} for lengths $l$ and $r$ gives the stated probability.
+Suppose both subintervals satisfy their own no-reverse-flow events. Every nonzero reverse subsolution $a=(a_{\mathrm{L}},a_{\mathrm{R}})$ on the combined interval must send a positive number of particles in both directions across the cut: if no particle crossed from left to right, then $a_{\mathrm{R}}$ would be a reverse subsolution on the right interval alone, forcing $a_{\mathrm{R}}=0$, which in turn forces $a_{\mathrm{L}}=0$. If $k\geq 1$ particles cross from left to right in $a$, then $a_{\mathrm{R}}$ is a reverse subsolution on the right interval with boundary input $k$, so by maximality of the greatest reverse response $a_{\mathrm{R}}$ sends at most $F_r(k)$ particles back to the left. Likewise, $a_{\mathrm{L}}$ then sends at most $F_l(F_r(k))$ particles from left to right, forcing $F_l(F_r(k))\geq k$. Conversely, if $F_l(F_r(k))\geq k$ for some $k\geq 1$, then concatenating the greatest reverse response on the right for input $k$ with the greatest reverse response on the left for input $F_r(k)$ produces a nonzero vector on the combined interval in which each side receives at least its required input across the cut, violating $\G_{l+r}$. Thus $\G_{l+r}$ equals the intersection of the two subinterval events with~\eqref{r1d:eq:cut}. Dividing~\eqref{r1d:eq:interval} for length $l+r$ by the product of~\eqref{r1d:eq:interval} for lengths $l$ and $r$ gives the stated probability.
 \end{proof}
 
 \section{Boundary avalanches, one-site extensions, and bulk one-site convergence}\label{bnd:sec:main}
@@ -226,319 +241,260 @@ Suppose both subintervals pass their own reverse tests. Any nonzero reverse subs
 Throughout this section we consider simple symmetric nearest-neighbor activated random walk on integer intervals $I\subset\Z$ with jump rate $1$, fixed sleep rate $\lambda\in(0,\infty)$, sleep probability $s=\lambda/(1+\lambda)$, and killing upon exiting $I$. Denote by $\pi_I$ the wired stationary distribution on $\{0,1\}^I$ and by $\nu_I$ the conditional law of the full two-sided marked stacks on $I$ given $\G_I$ (Theorem~\ref{r1d:th:main}), writing $\pi_n=\pi_{[1,n]}$ and $\nu_n=\nu_{[1,n]}$. Constants $C,c>0$ may depend only on $\lambda$.
 
 \begin{theorem}\label{bnd:th:main}
-For all integers $n\ge R\ge 2$, the following hold:
+For all integers $n\geq R\geq 2$, the following hold:
 \begin{enumerate}
- \item Starting from $\pi_n$, adding a single active particle at site $1$ and stabilizing causes activity at site $R$ with probability at most $C R^{-1/3}$.
- \item For the full restriction to $[R,n]$, both for the wired stationary configurations and for the entire marked-stack environments,
+\item Starting from $\pi_n$, adding a single active particle at site $1$ and stabilizing causes activity at site $R$ with probability at most $C R^{-\nf{1}{3}}$.
+\item For the full restriction to $[R,n]$, both for the wired stationary configurations and for the entire marked-stack environments,
  \begin{equation}\label{bnd:eq:tv}
-  \bigl\|\nu_{[0,n]}|_{[R,n]}-\nu_{[1,n]}|_{[R,n]}\bigr\|_{\TV}\le C R^{-1/9},
+  \bigl\|\nu_{[0,n]}|_{[R,n]}-\nu_{[1,n]}|_{[R,n]}\bigr\|_{\TV}\leq C R^{-\nf{1}{9}},
   \qquad
-  \bigl\|\pi_{[0,n]}|_{[R,n]}-\pi_{[1,n]}|_{[R,n]}\bigr\|_{\TV}\le C R^{-1/9}.
+  \bigl\|\pi_{[0,n]}|_{[R,n]}-\pi_{[1,n]}|_{[R,n]}\bigr\|_{\TV}\leq C R^{-\nf{1}{9}}\,.
  \end{equation}
- \item As $\min(i,n+1-i)\to\infty$,
+\item As $\min(i,n+1-i)\to\infty$,
  \begin{equation}\label{bnd:eq:site}
-  \pi_n(\eta_i=1)\longrightarrow\rho_c,
+  \pi_n(\eta_i=1)\longrightarrow\rho_c\,,
  \end{equation}
- where $\rho_c\in(0,1)$ is the one-dimensional critical density of activated random walk \cite[Theorem 1.1]{HJJ24}.
+where $\rho_c\in(0,1)$ is the one-dimensional critical density of activated random walk~\citep[Theorem~1.1]{HJJ24}.
 \end{enumerate}
 Consequently, every subsequential local limit of $\pi_V$ along an exhaustion of $\Z$ by finite sets $V$ is shift invariant and has one-site mean $\rho_c$, and every subsequential local limit of $\nu_V$ is shift invariant.
 \end{theorem}
 
 \subsection{Moving particles in descending order}
 
-Sample $\eta\sim\pi_n$, add one active particle at site $1$, and stabilize using fresh ordinary site instruction stacks (each instruction independently sleep with probability $s$, otherwise jump left or right with probability $(1-s)/2$ each). A \emph{visit} to a site means that the site contains an active particle at some stage of stabilization (including site $1$). Write $q_x$ for the probability that site $x$ is visited.
+Sample $\eta\sim\pi_n$, add one active particle at site $1$, and stabilize using fresh ordinary site instruction stacks (each instruction independently sleep with probability $s$, otherwise jump left or right with probability $(1-s)/2$ each). A \textbf{visit} to a site means that the site contains an active particle at some stage of stabilization (including site $1$). Write $q_x$ for the probability that site $x$ is visited.
 
-Fix a block $B=[a,b]$ of length $m=b-a+1\ge 2$ with $2\le a\le b\le n$. Let $\F_a$ be the $\sigma$-algebra generated by the entire initial configuration $\eta$ on $[1,n]$ together with the complete fresh instruction stacks on $[1,a-1]$. For any $v\ge a$, the event that $v$ is visited coincides with the event that stabilizing the initial configuration plus the added particle at $1$ within $[1,v-1]$ (killing exits out of $[1,v-1]$) sends at least one particle to $v$, because initially all activity lies at site $1$ and the first arrival at $v$ makes $v$ active. In particular, the event of visiting $a$ is $\F_a$-measurable. Put
-\[
- p=\P(\text{visit }b\mid\F_a).
-\]
-Call the block $B$ \emph{dense} if its rightmost $\lfloor m/2\rfloor$ sites contain at least $\frac{s}{2}\lfloor m/2\rfloor$ sleepers in $\eta$. Since $\pi_n$ stochastically dominates i.i.d.\ $\mathrm{Bernoulli}(s)$ random variables (Section~\ref{r1d:sec:rev}, item 3), Chernoff's bound gives $\P(B\text{ is not dense})\le C\ee^{-cm}$.
+Fix a block $B=[a,b]$ of length $m=b-a+1\geq 2$ with $2\leq a\leq b\leq n$. Let $\F_a$ be the $\sigma$-algebra generated by the entire initial configuration $\eta$ on $[1,n]$ together with the complete fresh instruction stacks on $[1,a-1]$. For every $v\geq a$, the event that $v$ is visited coincides with the event that stabilizing the initial configuration plus the added particle at $1$ within $[1,v-1]$ (killing exits out of $[1,v-1]$) sends at least one particle to $v$, because initially all activity lies at site $1$ and the first arrival at $v$ makes $v$ active. In particular, the event of visiting $a$ is $\F_a$-measurable. Let
+\begin{equation*}
+ p=\P(\text{visit }b\mid\F_a)\,.\end{equation*}
+Let $E(B)$ denote the event that the rightmost $\lfloor m/2\rfloor$ sites of $B$ contain at least $\nf{s}{2}\lfloor m/2\rfloor$ sleepers in $\eta$. Since $\pi_n$ stochastically dominates i.i.d.\ $\mathrm{Bernoulli}(s)$ random variables (Section~\ref{r1d:sec:rev}), Chernoff's bound gives $\P(E(B)^c)\leq C\ee^{-cm}$.
 
 \begin{lemma}\label{bnd:le:jump}
 Let $J_B$ denote the total number of jumps starting at sites in $B$ during the stabilization. There exist constants $c_0,c_1>0$ depending only on $\lambda$ such that
-\[
- \E(J_B\mid\F_a)\ge c_1 m^2\qquad\text{on }\bigl\{B\text{ is dense and }p\ge 1-c_0/m^2\bigr\}.
-\]
+\begin{equation*}
+ \E(J_B\mid\F_a)\geq c_1 m^2\qquad\text{on }\bigl\{E(B)\text{ holds and }p\geq 1-c_0/m^2\bigr\}\,.\end{equation*}
 \end{lemma}
 
 \begin{proof}
 Define an auxiliary sequential procedure using only the fresh instruction stacks in $B$, without inspecting whether its moves are needed for stabilization. Take the initial sleepers of $\eta$ located at sites $x\in B$ in strictly decreasing order of $x$. For each such labelled particle in turn, move it along a simple symmetric random walk starting at $x$ until it first hits either $a-1$ or $x+1$, leaving it there (even if active, removing it only if it hits a sink). Each step of the walker at its current position $v\in[a,x]$ reads the instruction stack at $v$ through its first jump instruction, ignoring any intervening sleep instructions (as if reactivating the walker) and leaving all other particles at $v$ undisturbed; upon landing at a neighbor, any sleeping particle there is awakened. Because we process initial sleepers in strictly decreasing order of $x$, when the turn of $x$ begins its original particle is still at $x$ (possibly already awakened), no instruction outside $B$ is ever read, and conditional on $\F_a$ all these walks are independent simple random walks absorbed at $\{a-1,x+1\}$.
 
-Consider any step of the walker started at $x$ while it sits at $v\in[a,x]$. Define the auxiliary event $E_{\mathrm{step}}$ that in the \emph{original} initial configuration $\eta+\delta_1$, run using the original stacks on $[1,a-1]$ together with the \emph{remaining unused} stacks on $B$, site $v$ is visited. (This event is a purely mathematical test that is not revealed to the auxiliary procedure.) Conditional on $\F_a$ and the entire auxiliary history prior to this step, the remaining stacks on $[a,n]$ are fresh and independent of the frozen stacks on $[1,a-1]$, so $\P(E_{\mathrm{step}}\mid\F_a,\text{history})=\P(\text{visit }v\mid\F_a)\ge p$ since visiting $b\ge v$ entails visiting $v$.
+Consider a step of the walker started at $x$ while it sits at $v\in[a,x]$. Define the auxiliary event $E_{\mathrm{step}}$ that in the original initial configuration $\eta+\delta_1$, run using the original stacks on $[1,a-1]$ together with the remaining unused stacks on $B$, site $v$ is visited. (This event is not revealed to the auxiliary procedure.) Conditional on $\F_a$ and the entire auxiliary history prior to this step, the remaining stacks on $[a,n]$ are fresh and independent of the frozen stacks on $[1,a-1]$, so $\P(E_{\mathrm{step}}\mid\F_a,\text{history})=\P(\text{visit }v\mid\F_a)\geq p$ since visiting $b\geq v$ entails visiting $v$.
 
-Whenever $E_{\mathrm{step}}$ holds, there is a legal toppling prefix supported strictly in $[1,v-1]$ (using the remaining stacks) that delivers a particle to $v$ from the original configuration $\eta+\delta_1$. In the current auxiliary configuration just before the step, every site in $[1,v-1]$ contains at least as many particles in at least as active a state as in $\eta+\delta_1$: every earlier walker started strictly to the right of $x\ge v$, the current walker started at $x\ge v$, and any original particle left of $v$ was either left untouched or awakened. By monotonicity of legal topplings \cite[Lemma 2.5]{Rolla20}, the same prefix on $[1,v-1]$ is legal from the current auxiliary configuration and delivers an active particle to $v$.
+Whenever $E_{\mathrm{step}}$ holds, there is a legal toppling prefix supported strictly in $[1,v-1]$ (using the remaining stacks) that delivers a particle to $v$ from the original configuration $\eta+\delta_1$. In the current auxiliary configuration just before the step, every site in $[1,v-1]$ contains at least as many particles in at least as active a state as in $\eta+\delta_1$: every earlier walker started strictly to the right of $x\geq v$, the current walker started at $x\geq v$, and every original particle left of $v$ was either left untouched or awakened. By monotonicity of legal topplings~\citep[Lemma~2.5]{Rolla20}, the same prefix on $[1,v-1]$ is legal from the current auxiliary configuration and delivers an active particle to $v$.
 
-Consequently, on $E_{\mathrm{step}}$, advancing the designated walker at $v$ through its first jump instruction is preemptive in the sense of \cite[Lemmas 3.1 and 3.3]{HJJM25}. Explicitly, in a legal stabilization from the current auxiliary configuration, one could first execute that prefix in $[1,v-1]$, leaving at least two active particles at $v$, so every instruction in the run through the first jump at $v$ is legal. Executing that run at $v$ before the prefix on $[1,v-1]$ leaves the exact same final configuration and instruction-stack pointers: intervening sleep instructions at $v$ are cancelled by the subsequent arrival from the prefix, and an extra early arrival at the jump destination commutes with every legal toppling in the prefix (preserving legality and leaving the same active particles if a previously successful sleep now fails). Hence the stabilizing jump-count vector from the state before the step equals $\delta_v$ plus the stabilizing jump-count vector from the state after the step on the remaining stacks. By induction over steps, as long as $E_{\mathrm{step}}$ succeeds at every step up to a given count, all those auxiliary jumps are counted in $J_B$.
+Consequently, on $E_{\mathrm{step}}$, advancing the designated walker at $v$ through its first jump instruction is preemptive in the sense of~\citep[Lemmas~3.1 and~3.3]{HJJM25}. Explicitly, in a legal stabilization from the current auxiliary configuration, one could first execute that prefix in $[1,v-1]$, leaving at least two active particles at $v$, so every instruction in the run through the first jump at $v$ is legal. Executing that run at $v$ before the prefix on $[1,v-1]$ leaves the exact same final configuration and instruction-stack pointers: intervening sleep instructions at $v$ are cancelled by the subsequent arrival from the prefix, and an extra early arrival at the jump destination commutes with every legal toppling in the prefix (preserving legality and leaving the same active particles if a previously successful sleep now fails). Hence the stabilizing jump-count vector from the state before the step equals $\delta_v$ plus the stabilizing jump-count vector from the state after the step on the remaining stacks. By induction over steps, as long as $E_{\mathrm{step}}$ succeeds at every step up to a given count, all those auxiliary jumps are counted in $J_B$.
 
-Let $D$ be the total number of steps of all the auxiliary walks from sleepers in $B$. By gambler's ruin, the walk from $x$ between $a-1$ and $x+1$ has mean duration $x-a+1$, and from any point in $[a,x]$ its remaining expected duration is at most $(m+1)^2$; summing over steps gives $\E[(D_x)^2\mid\F_a]\le C m^2(x-a+1)$ for each individual walk length $D_x$. On $\{B\text{ is dense}\}$, there are at least $\frac{s}{2}\lfloor m/2\rfloor$ sleepers with $x-a+1\ge m/2$, so by conditional independence of the walks,
-\[
- c m^2\le\E(D\mid\F_a)\le m^2,\qquad \E(D^2\mid\F_a)\le C m^4.
-\]
-By the Paley--Zygmund inequality, $\P(D\ge c_2 m^2\mid\F_a)\ge c_3>0$ for constants $c_2,c_3>0$ depending only on $\lambda$. Let $K_m=\lceil c_2 m^2\rceil$. For each $1\le r\le K_m$, the probability that step $r$ exists and its event $E_{\mathrm{step}}$ fails is at most $1-p$ (conditioning on the history just before step $r$, without conditioning on earlier test outcomes). By a union bound over $1\le r\le K_m$, the probability that $D\ge K_m$ and all first $K_m$ tests succeed is at least $c_3-K_m(1-p)$. Choosing $c_0=c_3/(2(c_2+1))$ gives $\E(J_B\mid\F_a)\ge K_m(c_3/2)\ge c_1 m^2$ whenever $B$ is dense and $p\ge 1-c_0/m^2$.
+Let $D$ be the total number of steps of all the auxiliary walks from sleepers in $B$. By gambler's ruin, the walk from $x$ between $a-1$ and $x+1$ has mean duration $x-a+1$, and from every point in $[a,x]$ its remaining expected duration is at most $(m+1)^2$; summing over steps gives $\E[(D_x)^2\mid\F_a]\leq C m^2(x-a+1)$ for each individual walk length $D_x$. On $E(B)$, there are at least $\frac{s}{2}\lfloor m/2\rfloor$ sleepers with $x-a+1\geq m/2$, so by conditional independence of the walks,
+\begin{equation*}
+ c m^2\leq\E(D\mid\F_a)\leq m^2,\qquad \E(D^2\mid\F_a)\leq C m^4\,.\end{equation*}
+By the Paley--Zygmund inequality, $\P(D\geq c_2 m^2\mid\F_a)\geq c_3>0$ for constants $c_2,c_3>0$ depending only on $\lambda$. Let $K_m=\lceil c_2 m^2\rceil$. For each $1\leq r\leq K_m$, the probability that step $r$ exists and its event $E_{\mathrm{step}}$ fails is at most $1-p$ (conditioning on the history just before step $r$, without conditioning on earlier test outcomes). By a union bound over $1\leq r\leq K_m$, the probability that $D\geq K_m$ and all first $K_m$ tests succeed is at least $c_3-K_m(1-p)$. Choosing $c_0=c_3/(2(c_2+1))$ gives $\E(J_B\mid\F_a)\geq K_m(c_3/2)\geq c_1 m^2$ whenever $E(B)$ holds and $p\geq 1-c_0/m^2$.
 \end{proof}
 
-By \eqref{r1d:eq:flux}, the unconditional expectation of $J_B$ is at most $2m$. Combining Markov's inequality, Lemma~\ref{bnd:le:jump}, and the density tail bound $\P(B\text{ not dense})\le C\ee^{-cm}$ yields
-\[
- \P(p\ge 1-c_0/m^2)\le \frac{\E J_B}{c_1 m^2}+\P(B\text{ not dense})\le \frac{C}{m}.
-\]
-Because $p=0$ whenever $a$ is not visited, we have $q_a-q_b=\E[(1-p)\ind_{\{\text{visit }a\}}]\ge (c_0/m^2)\P(\text{visit }a,\ p<1-c_0/m^2)$, and hence
+By~\eqref{r1d:eq:flux}, the unconditional expectation of $J_B$ is at most $2m$. Combining Markov's inequality, Lemma~\ref{bnd:le:jump}, and the tail bound $\P(E(B)^c)\leq C\ee^{-cm}$ yields
+\begin{equation*}
+ \P(p\geq 1-c_0/m^2)\leq \frac{\E J_B}{c_1 m^2}+\P(E(B)^c)\leq \frac{C}{m}\,.\end{equation*}
+Because $p=0$ whenever $a$ is not visited, we have $q_a-q_b=\E[(1-p)\ind_{\{\text{visit }a\}}]\geq (c_0/m^2)\P(\text{visit }a,\ p<1-c_0/m^2)$, and hence
 \begin{equation}\label{bnd:eq:recur}
- q_a\le \frac{C}{m}+C m^2(q_a-q_b).
-\end{equation}
-Given $R\ge 8$ and $2\le m\le R/4$, pack $\lfloor(R-\lfloor R/2\rfloor)/m\rfloor\ge c'R/m$ disjoint blocks of length $m$ inside $[\lfloor R/2\rfloor,R]$. Summing \eqref{bnd:eq:recur} over these blocks, telescoping the differences $q_a-q_b$, dividing by the number of blocks, and using monotonicity of $q_x$ yields
-\[
- q_R\le \frac{C}{m}+C\frac{m^3}{R}q_{\lfloor R/2\rfloor}.
-\]
-Choosing $m=\lfloor\eps R^{1/3}\rfloor$ with $\eps>0$ small enough that $C\eps^3\le 1/4$ (and adjusting constants for bounded $R$), induction on $R$ proves Theorem~\ref{bnd:th:main}(1).
+ q_a\leq \frac{C}{m}+C m^2(q_a-q_b)\,.\end{equation}
+Given $R\geq 8$ and $2\leq m\leq R/4$, pack $\lfloor(R-\lfloor R/2\rfloor)/m\rfloor\geq c'R/m$ disjoint blocks of length $m$ inside $[\lfloor R/2\rfloor,R]$. Summing~\eqref{bnd:eq:recur} over these blocks, telescoping the differences $q_a-q_b$, dividing by the number of blocks, and using monotonicity of $q_x$ yields
+\begin{equation*}
+ q_R\leq \frac{C}{m}+C\frac{m^3}{R}q_{\lfloor R/2\rfloor}\,.\end{equation*}
+Choosing $m=\lfloor\eps R^{\nf{1}{3}}\rfloor$ with $\eps>0$ small enough that $C\eps^3\leq 1/4$ (and adjusting constants for bounded $R$), induction on $R$ proves Theorem~\ref{bnd:th:main}(1).
 
 \subsection{Extending the interval by one site}
 
-Condition the marked-stack environment on $[1,n]$ on $\G_{[1,n]}$ (law $\nu_n$). Let $F(k)$ denote the number of reverse exits to the left (site $0$) from the greatest reverse solution \eqref{r1d:eq:reverse} on $[1,n]$ with $k$ reverse inputs at site $1$. By Section~\ref{r1d:sec:rev}, $F(k)$ is nondecreasing and has the marginal law of the forward left-exit count from $k$ stationary additions at site $1$, with mean $\E F(k)=hk$ where $h=n/(n+1)$.
+Condition the marked-stack environment on $[1,n]$ on $\G_{[1,n]}$ (law $\nu_n$). Let $F(k)$ denote the number of reverse exits to the left (site $0$) from the greatest reverse solution~\eqref{r1d:eq:reverse} on $[1,n]$ with $k$ reverse inputs at site $1$. By Section~\ref{r1d:sec:rev}, $F(k)$ is nondecreasing and has the marginal law of the forward left-exit count from $k$ stationary additions at site $1$, with mean $\E F(k)=hk$ where $h=n/(n+1)$.
 
 \begin{lemma}\label{bnd:le:disp}
-Uniformly over all $n\ge 1$ and $k\ge 1$,
-\[
- \E|F(k)-hk|\le C k^{1/2}.
-\]
+Uniformly over all $n\geq 1$ and $k\geq 1$,
+\begin{equation*}
+ \E|F(k)-hk|\leq C k^{\nf{1}{2}}\,.\end{equation*}
 \end{lemma}
 
 \begin{proof}
-Work in the forward stationary process on $[1,n]$ with $k$ additions at site $1$. Set $B=\min(n+1,\lceil k^{1/2}\rceil)$ and assign each particle at position $x\in\{0,1,\dots,n+1\}$ the convex weight $w_x=(1-x/B)_+$, retaining exited particles at the sinks $0$ and $n+1$ for the accounting. At each jump from a site $x\in[1,n]$, the conditional expected change in weight given the past is $\frac{1}{2}(w_{x-1}+w_{x+1})-w_x\ge 0$ by convexity of $w$, and each jump from $x\in[1,B]$ changes $w$ by at most $1/B$ (while jumps from $x>B$ do not change $w$). Subtracting the conditional mean increments produces a martingale with terminal value $Z$ whose quadratic variation is bounded by $B^{-2}$ times the total number of jumps starting in $[1,B]$. Stopping at a deterministic step bound and using \eqref{r1d:eq:flux} (which bounds the expected jumps in $[1,B]$ by $2kB$) gives $\E Z^2\le 2k/B$. Since the initial added particles have total weight $k(1-1/B)$, the initial sleepers have nonnegative weight, and the final sleepers inside $[1,n]$ have total weight at most $B$, the number of left exits $F^{\mathrm{fwd}}(k)$ satisfies
-\[
- F^{\mathrm{fwd}}(k)\ge k(1-1/B)+Z-B.
-\]
-Note that $hk-k(1-1/B)$ equals $0$ if $B=n+1$ and is at most $k/B\le k^{1/2}$ if $B=\lceil k^{1/2}\rceil$. Thus $\E(hk-F(k))_+\le k^{1/2}+B+\E|Z|\le C k^{1/2}$. Since $\E[F(k)-hk]=0$, we have $\E|F(k)-hk|=2\E(hk-F(k))_+\le C k^{1/2}$.
+Work in the forward stationary process on $[1,n]$ with $k$ additions at site $1$. Set $B=\min(n+1,\lceil k^{\nf{1}{2}}\rceil)$ and assign each particle at position $x\in\{0,1,\dots,n+1\}$ the convex weight $w_x=(1-x/B)_+$, retaining exited particles at the sinks $0$ and $n+1$ for the accounting. At each jump from a site $x\in[1,n]$, the conditional expected change in weight given the past is $\frac{1}{2}(w_{x-1}+w_{x+1})-w_x\geq 0$ by convexity of $w$, and each jump from $x\in[1,B]$ changes $w$ by at most $1/B$ (while jumps from $x>B$ do not change $w$). Subtracting the conditional mean increments produces a martingale with terminal value $Z$ whose quadratic variation is bounded by $B^{-2}$ times the total number of jumps starting in $[1,B]$. Stopping at a deterministic step bound and using~\eqref{r1d:eq:flux} (which bounds the expected jumps in $[1,B]$ by $2kB$) gives $\E Z^2\leq 2k/B$. Since the initial added particles have total weight $k(1-1/B)$, the initial sleepers have nonnegative weight, and the final sleepers inside $[1,n]$ have total weight at most $B$, the number of left exits $F^{\mathrm{fwd}}(k)$ satisfies
+\begin{equation*}
+ F^{\mathrm{fwd}}(k)\geq k(1-1/B)+Z-B\,.\end{equation*}
+Note that $hk-k(1-1/B)$ equals $0$ if $B=n+1$ and is at most $k/B\leq k^{\nf{1}{2}}$ if $B=\lceil k^{\nf{1}{2}}\rceil$. Thus $\E(hk-F(k))_+\leq k^{\nf{1}{2}}+B+\E|Z|\leq C k^{\nf{1}{2}}$. Since $\E[F(k)-hk]=0$, we have $\E|F(k)-hk|=2\E(hk-F(k))_+\leq C k^{\nf{1}{2}}$.
 \end{proof}
 
-Now adjoin an independent unconditioned marked stack at site $0$ (whose left neighbor is a sink) to the $\nu_n$-distributed environment on $[1,n]$. Let $L(i)$ be the number of reverse outputs sent from site $0$ to site $1$ upon $i\ge 0$ reverse inputs at site $0$ (using directions $e_0(0),\dots,e_0(1-d_0^-(i))$). Put
-\[
- H_i=i-F(L(i)),\qquad p=1-\frac{h}{2}=\frac{n+2}{2(n+1)}\in\Bigl(\frac{1}{2},1\Bigr).
-\]
-A single site always passes its own reverse test $\G_{\{0\}}$, so by Proposition~\ref{r1d:pr:cut}, conditioning this independent pair on the event
-\[
- A_0=\{H_j>0\text{ for all }j\ge 1\}
-\]
+Now adjoin an independent unconditioned marked stack at site $0$ (whose left neighbor is a sink) to the $\nu_n$-distributed environment on $[1,n]$. Let $L(i)$ be the number of reverse outputs sent from site $0$ to site $1$ upon $i\geq 0$ reverse inputs at site $0$ (using directions $e_0(0),\dots,e_0(1-d_0^-(i))$). Let
+\begin{equation*}
+ H_i=i-F(L(i)),\qquad p=1-\frac{h}{2}=\frac{n+2}{2(n+1)}\in\Bigl(\frac{1}{2},1\Bigr)\,.\end{equation*}
+A single site always passes its own no-reverse-flow event $\G_{\{0\}}$, so by Proposition~\ref{r1d:pr:cut}, conditioning this independent pair on the event
+\begin{equation*}
+ A_0=\{H_j>0\text{ for all }j\geq 1\}\end{equation*}
 yields the conditional marked-stack law $\nu_{[0,n]}$ on $[0,n]$, and $\P(A_0)=(n+2)/(2(n+1))=p$. Conditional on the bit stack at $0$, $L(i)$ is $\mathrm{Binomial}(i+b_0(-i)-b_0(0),1/2)$, so independence and Lemma~\ref{bnd:le:disp} give
 \begin{equation}\label{bnd:eq:disp}
- \E|H_i-p i|\le C\sqrt{i}\qquad (i\ge 1).
-\end{equation}
+ \E|H_i-p i|\leq C\sqrt{i}\qquad (i\geq 1)\,.\end{equation}
 
-For each integer $i\ge 0$, define the transformation $T_i$ on the joint environment of site $0$ and $[1,n]$ by shifting site $0$ past its first $i$ reverse inputs (i.e., applying the reverse shift $\T_{-i}$ at site $0$) and applying the inverse stationary addition $\mathsf{U}_{-L(i)\delta_1}$ to the environment on $[1,n]$. Since the shift at site $0$ preserves its raw product law and, conditional on site $0$, $\mathsf{U}_{-L(i)\delta_1}$ preserves $\nu_n$, each $T_i$ preserves the joint law. By the cocycle identity \eqref{r1d:eq:cocycle} on both sides, $H_j\circ T_i=H_{i+j}-H_i$ for all $j\ge 0$. Hence the record events
-\[
- A_i=\{H_j>H_i\text{ for all }j>i\}=T_i^{-1}(A_0)
-\]
+For each integer $i\geq 0$, define the transformation $T_i$ on the joint environment of site $0$ and $[1,n]$ by shifting site $0$ past its first $i$ reverse inputs (that is, applying the reverse shift $\T_{-i}$ at site $0$) and applying the inverse stationary addition $\mathsf{U}_{-L(i)\delta_1}$ to the environment on $[1,n]$. Since the shift at site $0$ preserves its unconditioned product law and, conditional on site $0$, $\mathsf{U}_{-L(i)\delta_1}$ preserves $\nu_n$, each $T_i$ preserves the joint law. By the cocycle identity~\eqref{r1d:eq:cocycle} on both sides, $H_j\circ T_i=H_{i+j}-H_i$ for all $j\geq 0$. Hence the strict-minimum events
+\begin{equation*}
+ A_i=\{H_j>H_i\text{ for all }j>i\}=T_i^{-1}(A_0)\end{equation*}
 all have probability $p$.
 
 \begin{lemma}\label{bnd:le:time}
-For every integer $M\ge 1$,
-\[
- \E\biggl|\sum_{i=0}^{M-1}\ind_{A_i}-pM\biggr|\le C\sqrt{M}.
-\]
+For every integer $M\geq 1$,
+\begin{equation*}
+ \E\biggl|\sum_{i=0}^{M-1}\ind_{A_i}-pM\biggr|\leq C\sqrt{M}\,.\end{equation*}
 \end{lemma}
 
 \begin{proof}
-We first show $\P(\inf_{j\ge 0}H_j\le -u)\le C/\sqrt{u}$ for every integer $u\ge 1$. Because $H_{j+1}\le H_j+1$ for all $j\ge 0$, hitting $(-\infty,-u]$ at some $j\le u$ implies $H_u\le 0$, which has probability at most $C/\sqrt{u}$ by \eqref{bnd:eq:disp} and Markov's inequality. For any $t\ge u$, hitting $(-\infty,-u]$ at some $j\in[t,\lceil 4t/3\rceil]$ implies $H_{\lceil 4t/3\rceil}\le -u+\lceil 4t/3\rceil-t$, which lies at least $p\lceil 4t/3\rceil-(\lceil 4t/3\rceil-t)\ge t/3$ below its mean $p\lceil 4t/3\rceil$ since $p\ge 1/2$; by \eqref{bnd:eq:disp} this has probability at most $C/\sqrt{t}$. Summing over the geometric sequence $t_0=u$, $t_{r+1}=\lceil 4t_r/3\rceil$ yields $\P(\inf_{j\ge 0}H_j\le -u)\le C/\sqrt{u}$.
+We first show $\P(\inf_{j\geq 0}H_j\leq -u)\leq C/\sqrt{u}$ for every integer $u\geq 1$. Because $H_{j+1}\leq H_j+1$ for all $j\geq 0$, hitting $(-\infty,-u]$ at some $j\leq u$ implies $H_u\leq 0$, which has probability at most $C/\sqrt{u}$ by~\eqref{bnd:eq:disp} and Markov's inequality. For every $t\geq u$, hitting $(-\infty,-u]$ at some $j\in[t,\lceil 4t/3\rceil]$ implies $H_{\lceil 4t/3\rceil}\leq -u+\lceil 4t/3\rceil-t$, which lies at least $p\lceil 4t/3\rceil-(\lceil 4t/3\rceil-t)\geq t/3$ below its mean $p\lceil 4t/3\rceil$ since $p\geq 1/2$; by~\eqref{bnd:eq:disp} this has probability at most $C/\sqrt{t}$. Summing over the geometric sequence $t_0=u$, $t_{r+1}=\lceil 4t_r/3\rceil$ yields $\P(\inf_{j\geq 0}H_j\leq -u)\leq C/\sqrt{u}$.
 
-In particular, the infima $I_i=\inf_{j\ge i}H_j$ are finite almost surely. Since $H$ is integer-valued with upward increments at most $1$, we have $I_{i+1}-I_i=\ind_{A_i}$ for every $i\ge 0$. Setting $S=\sum_{i=0}^{M-1}\ind_{A_i}=I_M-I_0$, we obtain $S\le H_M-I_0$ and also $S\le M$, so
-\[
- (S-pM)_+\le (H_M-pM)_++\min(-I_0,M).
-\]
-By \eqref{bnd:eq:disp} and integrating the tail bound $\P(-I_0\ge u)\le C/\sqrt{u}$ from $u=1$ to $M$, the expectation of the right-hand side is at most $C\sqrt{M}$. Because $\E S=pM$, we get $\E|S-pM|=2\E(S-pM)_+\le C\sqrt{M}$.
+In particular, the infima $I_i=\inf_{j\geq i}H_j$ are finite almost surely. Since $H$ is integer-valued with upward increments at most $1$, we have $I_{i+1}-I_i=\ind_{A_i}$ for every $i\geq 0$. Setting $S=\sum_{i=0}^{M-1}\ind_{A_i}=I_M-I_0$, we obtain $S\leq H_M-I_0$ and also $S\leq M$, so
+\begin{equation*}
+ (S-pM)_+\leq (H_M-pM)_++\min(-I_0,M)\,.\end{equation*}
+By~\eqref{bnd:eq:disp} and integrating the tail bound $\P(-I_0\geq u)\leq C/\sqrt{u}$ from $u=1$ to $M$, the expectation of the right-hand side is at most $C\sqrt{M}$. Because $\E S=pM$, we get $\E|S-pM|=2\E(S-pM)_+\leq C\sqrt{M}$.
 \end{proof}
 
-Now let $f$ be any $[0,1]$-valued measurable function of the full marked stacks on $[R,n]$. Under $T_i$, the change to the environment on $[1,n]$ is the inverse addition $\mathsf{U}_{-L(i)\delta_1}$. Conditional on the data at site $0$, the shifted environment on $[1,n]$ has law $\nu_n$, and passing back from $T_i\omega$ to $\omega$ applies the forward stationary addition $\mathsf{U}_{L(i)\delta_1}$ with $L(i)\le i+1$ inputs at site $1$. If none of those $L(i)$ forward additions visits site $R$, then every site in $[R,n]$ has zero arrival count and zero departure count during the operation, so the entire two-sided marked stacks on $[R,n]$ are unchanged. By stationarity, a union bound over the $L(i)\le i+1$ steps, and Theorem~\ref{bnd:th:main}(1), we obtain
-\[
- \P(f\circ T_i\neq f)\le (i+1)q_R\le C(i+1)R^{-1/3}.
-\]
+Now let $f$ be a $[0,1]$-valued measurable function of the full marked stacks on $[R,n]$. Under $T_i$, the change to the environment on $[1,n]$ is the inverse addition $\mathsf{U}_{-L(i)\delta_1}$. Conditional on the data at site $0$, the shifted environment on $[1,n]$ has law $\nu_n$, and passing back from $T_i\omega$ to $\omega$ applies the forward stationary addition $\mathsf{U}_{L(i)\delta_1}$ with $L(i)\leq i+1$ inputs at site $1$. If none of those $L(i)$ forward additions visits site $R$, then every site in $[R,n]$ has zero arrival count and zero departure count during the operation, so the entire two-sided marked stacks on $[R,n]$ are unchanged. By stationarity, a union bound over the $L(i)\leq i+1$ steps, and Theorem~\ref{bnd:th:main}(1), we obtain
+\begin{equation*}
+ \P(f\circ T_i\neq f)\leq (i+1)q_R\leq C(i+1)R^{-\nf{1}{3}}\,.\end{equation*}
 Because $T_i$ preserves the joint law and $A_i=T_i^{-1}(A_0)$, we have $\E[\ind_{A_i}(f\circ T_i)]=\E[\ind_{A_0}f]=p\,\nu_{[0,n]}(f)$, and therefore
-\[
- \bigl|p\,\nu_{[0,n]}(f)-\E[\ind_{A_i}f]\bigr|=\bigl|\E[\ind_{A_i}(f\circ T_i-f)]\bigr|\le C(i+1)R^{-1/3}.
-\]
-Averaging over $0\le i<M$ and applying Lemma~\ref{bnd:le:time} gives
-\[
+\begin{equation*}
+ \bigl|p\,\nu_{[0,n]}(f)-\E[\ind_{A_i}f]\bigr|=\bigl|\E[\ind_{A_i}(f\circ T_i-f)]\bigr|\leq C(i+1)R^{-\nf{1}{3}}\,.\end{equation*}
+Averaging over $0\leq i<M$ and applying Lemma~\ref{bnd:le:time} gives
+\begin{equation*}
  p\bigl|\nu_{[0,n]}(f)-\nu_n(f)\bigr|
- \le \frac{1}{M}\sum_{i=0}^{M-1}\bigl|p\,\nu_{[0,n]}(f)-\E[\ind_{A_i}f]\bigr|
+ \leq \frac{1}{M}\sum_{i=0}^{M-1}\bigl|p\,\nu_{[0,n]}(f)-\E[\ind_{A_i}f]\bigr|
  +\frac{1}{M}\E\biggl|\sum_{i=0}^{M-1}\ind_{A_i}-pM\biggr|
- \le C\bigl(M R^{-1/3}+M^{-1/2}\bigr).
-\]
-Since $p\ge 1/2$, choosing $M=\lceil R^{2/9}\rceil$ yields $\bigl|\nu_{[0,n]}(f)-\nu_n(f)\bigr|\le C R^{-1/9}$ uniformly over all $[0,1]$-valued functions $f$ of the marked stacks on $[R,n]$, proving both inequalities in \eqref{bnd:eq:tv} and Theorem~\ref{bnd:th:main}(2).
+ \leq C\bigl(M R^{-\nf{1}{3}}+M^{-\nf{1}{2}}\bigr)\,.\end{equation*}
+Since $p\geq 1/2$, choosing $M=\lceil R^{\nf{2}{9}}\rceil$ yields $\bigl|\nu_{[0,n]}(f)-\nu_n(f)\bigr|\leq C R^{-\nf{1}{9}}$ uniformly over all $[0,1]$-valued functions $f$ of the marked stacks on $[R,n]$, proving both inequalities in~\eqref{bnd:eq:tv} and Theorem~\ref{bnd:th:main}(2).
 
 \subsection{Bulk one-site convergence and shift invariance}
 
-By heredity of the reverse test $\G_V$, independence before conditioning, and the probability formula \eqref{r1d:eq:interval}, for any block $I$ of length $m$ inside an interval of length $l+m+r$ with $l$ sites to its left and $r$ sites to its right, and any event $E$ on the marked stacks of $I$ (translated appropriately),
+By heredity of the no-reverse-flow event $\G_V$, independence before conditioning, and the probability formula~\eqref{r1d:eq:interval}, for every block $I$ of length $m$ inside an interval of length $l+m+r$ with $l$ sites to its left and $r$ sites to its right, and every event $E$ on the marked stacks of $I$ (translated appropriately),
 \begin{equation}\label{bnd:eq:restriction}
- \nu_{l+m+r}(E\text{ on }I)\le \frac{(l+1)(m+1)(r+1)}{l+m+r+1}\,\nu_m(E)
- \le \bigl(\min(l,r)+1\bigr)(m+1)\,\nu_m(E).
-\end{equation}
+ \nu_{l+m+r}(E\text{ on }I)\leq \frac{(l+1)(m+1)(r+1)}{l+m+r+1}\,\nu_m(E)
+ \leq \bigl(\min(l,r)+1\bigr)(m+1)\,\nu_m(E)\,.\end{equation}
 The same inequality holds for $\pi_n$ on bit events.
 
-Moreover, shifting a window $I$ by one step inside $[1,n]$ changes its marginal law under $\nu_n$ (and hence under $\pi_n$) by at most $C D^{-1/9}$ in total variation whenever both copies of $I$ have distance at least $D\ge 2$ to the sinks $\{0,n+1\}$: shifting the ambient interval in the opposite direction, comparing each of the two ambient intervals to their union via \eqref{bnd:eq:tv} and reflection symmetry, and applying the triangle inequality gives the bound $2C D^{-1/9}$.
+Moreover, shifting a window $I$ by one step inside $[1,n]$ changes its marginal law under $\nu_n$ (and hence under $\pi_n$) by at most $C D^{-\nf{1}{9}}$ in total variation whenever both copies of $I$ have distance at least $D\geq 2$ to the sinks $\{0,n+1\}$: shifting the ambient interval in the opposite direction, comparing each of the two ambient intervals to their union via~\eqref{bnd:eq:tv} and reflection symmetry, and applying the triangle inequality gives the bound $2C D^{-\nf{1}{9}}$.
 
-To prove \eqref{bnd:eq:site}, fix $i\in[1,n]$ at distance $D=\min(i,n+1-i)$ from the nearer sink, reflecting if necessary so that $i\le(n+1)/2$. Set $m=\lfloor D^{1/18}\rfloor$ and consider the block $I=[i,i+m-1]$. For sufficiently large $D$, every site in $I$ lies at distance at least $D/2$ from both sinks, so by the one-step shift bound the mean occupation $\pi_n(\eta_j=1)$ for every $j\in I$ differs from $\pi_n(\eta_i=1)$ by at most $C m D^{-1/9}=O(D^{-1/18})$. On the other hand, writing $N_I=\sum_{j\in I}\eta_j$, by \cite[Theorem 1.1 and Propositions 8.5 and 8.6]{HJJ24}, for every $\delta>0$ there exist $C_\delta,c_\delta>0$ depending only on $\lambda$ and $\delta$ such that
-\[
- \pi_m\bigl(|N_{[1,m]}/m-\rho_c|>\delta\bigr)\le C_\delta\ee^{-c_\delta m}.
-\]
-Applying \eqref{bnd:eq:restriction} gives $\pi_n(|N_I/m-\rho_c|>\delta)\le C_\delta D(m+1)\ee^{-c_\delta m}\to 0$ as $D\to\infty$. Hence $\E_{\pi_n}[N_I/m]\to\rho_c$, which implies $\pi_n(\eta_i=1)\to\rho_c$ and establishes \eqref{bnd:eq:site}.
+To prove~\eqref{bnd:eq:site}, fix $i\in[1,n]$ at distance $D=\min(i,n+1-i)$ from the nearer sink, reflecting if necessary so that $i\leq(n+1)/2$. Set $m=\lfloor D^{\nf{1}{18}}\rfloor$ and consider the block $I=[i,i+m-1]$. For sufficiently large $D$, every site in $I$ lies at distance at least $D/2$ from both sinks, so by the one-step shift bound the mean occupation $\pi_n(\eta_j=1)$ for every $j\in I$ differs from $\pi_n(\eta_i=1)$ by at most $C m D^{-\nf{1}{9}}=O(D^{-\nf{1}{18}})$. On the other hand, writing $N_I=\sum_{j\in I}\eta_j$, by~\citep[Theorem~1.1 and Propositions~8.5 and~8.6]{HJJ24}, for every $\delta>0$ there exist $C_\delta,c_\delta>0$ depending only on $\lambda$ and $\delta$ such that
+\begin{equation*}
+ \pi_m\bigl(|N_{[1,m]}/m-\rho_c|>\delta\bigr)\leq C_\delta\ee^{-c_\delta m}\,.\end{equation*}
+Applying~\eqref{bnd:eq:restriction} gives $\pi_n(|N_I/m-\rho_c|>\delta)\leq C_\delta D(m+1)\ee^{-c_\delta m}\to 0$ as $D\to\infty$. Hence $\E_{\pi_n}[N_I/m]\to\rho_c$, which implies $\pi_n(\eta_i=1)\to\rho_c$ and establishes~\eqref{bnd:eq:site}.
 
-Finally, for any finite domain $V\subset\Z$, disconnected components of $V$ have independent wired stationary laws and marked-stack laws. Along any exhaustion $V\uparrow\Z$, every fixed finite window eventually lies inside a single interval component of $V$ with distances to both endpoints diverging to infinity. Passing to the limit in the one-step shift bound and \eqref{bnd:eq:site} shows that every subsequential local limit of $\nu_V$ is shift invariant and every subsequential local limit of $\pi_V$ is shift invariant with one-site mean $\rho_c$. This completes the proof of Theorem~\ref{bnd:th:main}.
+Finally, for every finite domain $V\subset\Z$, disconnected components of $V$ have independent wired stationary laws and marked-stack laws. Along every exhaustion $V\uparrow\Z$, every fixed finite window eventually lies inside a single interval component of $V$ with distances to both endpoints diverging to infinity. Passing to the limit in the one-step shift bound and~\eqref{bnd:eq:site} shows that every subsequential local limit of $\nu_V$ is shift invariant and every subsequential local limit of $\pi_V$ is shift invariant with one-site mean $\rho_c$. This completes the proof of Theorem~\ref{bnd:th:main}.
 
-\section{Uniform block comparison, entropy, and incompressibility}\label{blk:sec:main}
+\section{Subinterval probabilities, relative entropy, and reductions}\label{blk:sec:main}
 
-We continue with simple symmetric nearest-neighbor activated random walk on integer intervals with fixed sleep rate $\lambda\in(0,\infty)$, writing $\pi_n$ for the wired stationary law on $[1,n]$ and $\nu_n$ for the full two-sided marked-stack law conditioned on $\G_{[1,n]}$. Throughout this section, $P_n$ denotes either $\pi_n$ for all $n\ge 1$ or $\nu_n$ for all $n\ge 1$, translating block events naturally across integer intervals. Constants may depend only on $\lambda$.
+In this section we prove Theorem~\ref{blk:th:comp}, establish the specific relative entropy characterization of bulk stack limits (Proposition~\ref{blk:pr:entropy}), and derive the finite-volume reductions for local convergence and hyperuniformity (Corollary~\ref{blk:co:reduction}). Throughout, $P_n$ denotes either $\pi_n$ for all $n\geq 1$ or $\nu_n$ for all $n\geq 1$, translating events naturally across integer intervals. Constants may depend only on $\lambda$.
 
-\begin{theorem}\label{blk:th:comp}
-Let $I\subset[1,n]$ be an integer interval of length $m\ge 1$, let $d=\min\{\min(i,n+1-i):i\in I\}$ be the minimum distance of its sites to the sinks $\{0,n+1\}$, and let $A$ be any measurable event on the coordinates (configurations or marked stacks) in $I$. Set $p=P_m(A)$. Then
-\begin{align}
- P_n(A\text{ on }I)&\le C m\bigl(\sqrt{p}+d^{-1/19}\bigr),\label{blk:eq:asym}\\
- P_n(A\text{ on }I)&\le C m p^{1/20}.\label{blk:eq:unif}
-\end{align}
-In particular, every subsequential local limit $P$ along an exhaustion of $\Z$ by finite domains satisfies, for every finite interval $I\subset\Z$ of length $m$,
-\begin{equation}\label{blk:eq:inf}
- P(A\text{ on }I)\le C m\sqrt{P_m(A)}.
-\end{equation}
-\end{theorem}
-
-\begin{proof}
-We combine two inputs established above. First, given any ordered partition of $[1,n]$ into subintervals of lengths $s_1,\dots,s_j\ge 0$, heredity of the reverse test $\G_{[1,n]}$, pre-conditioning independence across disjoint intervals, and the survival probability \eqref{r1d:eq:interval} yield the measure upper bound
+\begin{proof}[Proof of Theorem~\ref{blk:th:comp}]
+We combine two inputs established above. First, given an ordered partition of $[1,n]$ into subintervals of lengths $s_1,\dots,s_j\geq 0$, heredity of the no-reverse-flow event $\G_{[1,n]}$, pre-conditioning independence across disjoint intervals, and the survival probability~\eqref{r1d:eq:interval} yield the measure upper bound
 \begin{equation}\label{blk:eq:her}
- P_n\le \frac{\prod_{i=1}^j (s_i+1)}{n+1}\bigotimes_{i=1}^j P_{s_i},
-\end{equation}
-where empty pieces ($s_i=0$) contribute factor $1$ and do not affect the bound. In particular, partitioning $[1,n]$ around $I$ into left piece, $I$, and right piece (as in \eqref{bnd:eq:restriction}) gives
+ P_n\leq \frac{\prod_{i=1}^j (s_i+1)}{n+1}\bigotimes_{i=1}^j P_{s_i}\,,\end{equation}
+where empty pieces ($s_i=0$) contribute factor $1$ and do not affect the bound. In particular, partitioning $[1,n]$ around $I$ into left piece, $I$, and right piece (as in~\eqref{bnd:eq:restriction}) gives
 \begin{equation}\label{blk:eq:one}
- P_n(A\text{ on }I)\le d(m+1)p.
-\end{equation}
-Second, by Theorem~\ref{bnd:th:main}(2) (equation \eqref{bnd:eq:tv}) and the triangle inequality comparing two shifted intervals to their union, translating an interval by one step changes its marginal law under $P_n$ by at most $C d^{-1/9}$ in total variation whenever both copies lie at distance at least $d\ge 2$ from the sinks $\{0,n+1\}$.
+ P_n(A\text{ on }I)\leq d(m+1)p\,.\end{equation}
+Second, by Theorem~\ref{bnd:th:main}(2) (equation~\eqref{bnd:eq:tv}) and the triangle inequality comparing two shifted intervals to their union, translating an interval by one step changes its marginal law under $P_n$ by at most $C d^{-\nf{1}{9}}$ in total variation whenever both copies lie at distance at least $d\geq 2$ from the sinks $\{0,n+1\}$.
 
-By reflection symmetry, assume the closer sink to $I$ is $0$, so the left endpoint of $I$ is $d$ and its right endpoint is $d+m-1\le n+1-d$. Fix an integer $T\ge 1$ with $mT\le d/2$, and consider the $T$ disjoint consecutive copies $I_1,\dots,I_T$ of $I$ starting at $I_1=I$ and proceeding to the right in steps of $m$. For every $1\le r\le T$, the copy $I_r=[d+(r-1)m,d+rm-1]$ lies at distance at least $d$ from $0$ and at least $n+1-(d+rm-1)\ge d-(r-1)m\ge d/2$ from $n+1$. Each shift from $I_1$ to $I_r$ moves by $(r-1)m\le mT$ steps while keeping distance at least $d/2$ from both sinks, so its total variation distance from $I_1$ is at most $C mT d^{-1/9}$.
+By reflection symmetry, assume the closer sink to $I$ is $0$, so the left endpoint of $I$ is $d$ and its right endpoint is $d+m-1\leq n+1-d$. Fix an integer $T\geq 1$ with $mT\leq d/2$, and consider the $T$ disjoint consecutive copies $I_1,\dots,I_T$ of $I$ starting at $I_1=I$ and proceeding to the right in steps of $m$. For every $1\leq r\leq T$, the copy $I_r=[d+(r-1)m,d+rm-1]$ lies at distance at least $d$ from $0$ and at least $n+1-(d+rm-1)\geq d-(r-1)m\geq d/2$ from $n+1$. Each shift from $I_1$ to $I_r$ moves by $(r-1)m\leq mT$ steps while keeping distance at least $d/2$ from both sinks, so its total variation distance from $I_1$ is at most $C mT d^{-\nf{1}{9}}$.
 
 Let $Y=\sum_{r=1}^T \ind_{\{A\text{ holds on }I_r\}}$. Averaging the shift comparison over $r=1,\dots,T$ gives
 \begin{equation}\label{blk:eq:av}
- P_n(A\text{ on }I)\le \E(Y/T)+C m T d^{-1/9}.
-\end{equation}
-For any fixed subset of $k$ copies ($1\le k\le T$) among $I_1,\dots,I_T$, apply \eqref{blk:eq:her} cutting out \emph{only} those $k$ copies together with the $k-1$ internal gaps between them and the two outer intervals to the left of the first chosen copy and to the right of the last chosen copy. The left outer interval has length at most $d-1+mT\le 2d-1$, and the right outer interval has length at most $n$, so the product of the two outer factors divided by $n+1$ is at most $2d$. The $k-1$ internal gaps have lengths summing to at most $mT$, so by the arithmetic--geometric mean inequality the product of their $(s+1)$ factors is at most $(1+mT/(k-1))^{k-1}$ for $k\ge 2$ (and $1$ for $k=1$). Summing over all $\binom{T}{k}\le (eT/k)^k$ choices of $k$ copies yields, for $1\le k\le T$,
-\[
- P_n(Y\ge k)
- \le 2d\binom{T}{k}(m+1)^k p^k\Bigl(1+\frac{mT}{\max(1,k-1)}\Bigr)^{k-1}
- \le 2d\bigl(C_1 m^2 p(T/k)^2\bigr)^k
-\]
-for an absolute constant $C_1$. Choosing $C'=\sqrt{2C_1}$, whenever $k\ge C' m\sqrt{p}\,T$ we have $P_n(Y\ge k)\le 2d\,2^{-k}$. Capping each probability $P_n(Y\ge k)$ by $1$ and summing over $1\le k\le T$ gives
-\[
- \E(Y/T)=\frac{1}{T}\sum_{k=1}^T P_n(Y\ge k)\le C' m\sqrt{p}+\frac{C_2(1+\log d)}{T}.
-\]
-Take $T=\lceil d^{1/18}\rceil$. If $mT\le d/2$, substituting this into \eqref{blk:eq:av} bounds the sum of the two error terms by $C(m d^{-1/18}+(1+\log d)d^{-1/18})\le C m d^{-1/19}$. If instead $mT>d/2$, then since $T=\lceil d^{1/18}\rceil\le 2d^{1/18}$ we have $m d^{-1/19}\ge m d^{-1/18}>1/4$, so \eqref{blk:eq:asym} holds trivially upon choosing $C\ge 4$. This proves \eqref{blk:eq:asym}.
+ P_n(A\text{ on }I)\leq \E(Y/T)+C m T d^{-\nf{1}{9}}\,.\end{equation}
+For every fixed subset of $k$ copies ($1\leq k\leq T$) among $I_1,\dots,I_T$, apply~\eqref{blk:eq:her} cutting out only those $k$ copies together with the $k-1$ internal gaps between them and the two outer intervals to the left of the first chosen copy and to the right of the last chosen copy. The left outer interval has length at most $d-1+mT\leq 2d-1$, and the right outer interval has length at most $n$, so the product of the two outer factors divided by $n+1$ is at most $2d$. The $k-1$ internal gaps have lengths summing to at most $mT$, so by the arithmetic--geometric mean inequality the product of their $(s+1)$ factors is at most $(1+mT/(k-1))^{k-1}$ for $k\geq 2$ (and $1$ for $k=1$). Summing over all $\binom{T}{k}\leq (eT/k)^k$ choices of $k$ copies yields, for $1\leq k\leq T$,
+\begin{equation*}
+ P_n(Y\geq k)
+ \leq 2d\binom{T}{k}(m+1)^k p^k\Bigl(1+\frac{mT}{\max(1,k-1)}\Bigr)^{k-1}
+ \leq 2d\bigl(C_1 m^2 p(T/k)^2\bigr)^k\end{equation*}
+for an absolute constant $C_1$. Choosing $C'=\sqrt{2C_1}$, whenever $k\geq C' m\sqrt{p}\,T$ we have $P_n(Y\geq k)\leq 2d\,2^{-k}$. Capping each probability $P_n(Y\geq k)$ by $1$ and summing over $1\leq k\leq T$ gives
+\begin{equation*}
+ \E(Y/T)=\frac{1}{T}\sum_{k=1}^T P_n(Y\geq k)\leq C' m\sqrt{p}+\frac{C_2(1+\log d)}{T}\,.\end{equation*}
+Take $T=\lceil d^{\nf{1}{18}}\rceil$. If $mT\leq d/2$, substituting this into~\eqref{blk:eq:av} bounds the sum of the two error terms by $C(m d^{-\nf{1}{18}}+(1+\log d)d^{-\nf{1}{18}})\leq C m d^{-\nf{1}{19}}$. If instead $mT>d/2$, then since $T=\lceil d^{\nf{1}{18}}\rceil\leq 2d^{\nf{1}{18}}$ we have $m d^{-\nf{1}{19}}\geq m d^{-\nf{1}{18}}>1/4$, so~\eqref{blk:eq:asym} holds trivially upon choosing $C\geq 4$. This proves~\eqref{blk:eq:asym}.
 
-To deduce \eqref{blk:eq:unif}, note that if $p=0$ then $P_n(A\text{ on }I)=0$ by \eqref{blk:eq:one}. If $p>0$, apply \eqref{blk:eq:one} when $d\le p^{-19/20}$ (giving $d(m+1)p\le 2m p^{1/20}$) and apply \eqref{blk:eq:asym} when $d>p^{-19/20}$ (giving $C m(\sqrt{p}+p^{1/20})\le 2C m p^{1/20}$).
+To deduce~\eqref{blk:eq:unif}, note that if $p=0$ then $P_n(A\text{ on }I)=0$ by~\eqref{blk:eq:one}. If $p>0$, apply~\eqref{blk:eq:one} when $d\leq p^{-\nf{19}{20}}$ (giving $d(m+1)p\leq 2m p^{\nf{1}{20}}$) and apply~\eqref{blk:eq:asym} when $d>p^{-\nf{19}{20}}$ (giving $C m(\sqrt{p}+p^{\nf{1}{20}})\leq 2C m p^{\nf{1}{20}}$).
 
-Finally, along any exhaustion of $\Z$ by finite domains $V$, disconnected components are independent under the wired and marked-stack laws, and any fixed finite interval $I$ of length $m$ eventually lies inside a single interval component whose distances to both sinks diverge to infinity. Passing to a subsequential local limit in \eqref{blk:eq:asym} gives \eqref{blk:eq:inf} for every finite cylinder event on $I$. For the marked stacks, finite cylinder events on $I$ form an algebra generating the product $\sigma$-algebra on $I$, so \eqref{blk:eq:inf} extends to all measurable events on $I$ by the monotone class theorem.
+Finally, along every exhaustion of $\Z$ by finite domains $V$, disconnected components are independent under the wired and marked-stack laws, and every fixed finite interval $I$ of length $m$ eventually lies inside a single interval component whose distances to both sinks diverge to infinity. Passing to a subsequential local limit in~\eqref{blk:eq:asym} gives~\eqref{blk:eq:inf} for every finite cylinder event on $I$. For the marked stacks, finite cylinder events on $I$ form an algebra generating the product $\sigma$-algebra on $I$, so~\eqref{blk:eq:inf} extends to all measurable events on $I$ by the monotone class theorem.
 \end{proof}
 
 \subsection{An entropy characterization}
 
-Let $\mathcal{B}$ denote the independent product law of all two-sided marked stacks $(b_i,e_i)_{i\in\Z}$ on $\Z$, and let $\mathcal{B}_m$ be its marginal on $[1,m]$. For probability measures $P,Q$, denote by $\h(P\mid Q)=\int\log(dP/dQ)\,dP$ the relative entropy (with natural logarithms, equal to $+\infty$ if $P\not\ll Q$). Call a probability measure $\mu$ on the marked-stack space on $\Z$ \emph{admissible} if almost surely the reverse test $\G_I$ holds simultaneously for every finite integer interval $I\subset\Z$ (with sinks at the endpoints of $I$).
+Let $\mathcal{B}$ denote the independent product law of all two-sided marked stacks $(b_i,e_i)_{i\in\Z}$ on $\Z$, and let $\mathcal{B}_m$ be its marginal on $[1,m]$. For probability measures $P,Q$, denote by $\h(P\mid Q)=\int\log(dP/dQ)\,dP$ the relative entropy (with natural logarithms, equal to $+\infty$ if $P\not\ll Q$). Let $\G_\Z = \bigcap_{I} \G_I$ be the event that the no-reverse-flow event $\G_I$ holds simultaneously for every finite integer interval $I\subset\Z$ (with sinks at the endpoints of $I$).
 
 \begin{proposition}\label{blk:pr:entropy}
-Every subsequential local limit $\mu$ of $(\nu_n)_{n\ge 1}$ in the bulk is shift invariant, admissible, and satisfies
+Every subsequential local limit $\mu$ of $(\nu_n)_{n\geq 1}$ in the bulk is shift invariant, is supported on $\G_\Z$, and satisfies
 \begin{equation}\label{blk:eq:ent}
- 0\le \h(\mu_{[1,m]}\mid\nu_m)\le\log(m+1)\qquad (m\ge 1).
-\end{equation}
-Equivalently, its specific relative entropy $\lim_{m\to\infty}m^{-1}\h(\mu_{[1,m]}\mid\mathcal{B}_m)$ equals $\log 2$, which is the minimum possible value among all shift-invariant admissible laws. Conversely, every shift-invariant admissible law attaining specific relative entropy $\log 2$ obeys \eqref{blk:eq:inf} with $P_m=\nu_m$.
+ 0\leq \h(\mu_{[1,m]}\mid\nu_m)\leq\log(m+1)\qquad (m\geq 1)\,.\end{equation}
+Equivalently, its specific relative entropy $\lim_{m\to\infty}m^{-1}\h(\mu_{[1,m]}\mid\mathcal{B}_m)$ equals $\log 2$, which is the minimum possible value among all shift-invariant probability measures supported on $\G_\Z$. Conversely, every shift-invariant probability measure supported on $\G_\Z$ attaining specific relative entropy $\log 2$ obeys~\eqref{blk:eq:inf} with $P_m=\nu_m$.
 \end{proposition}
 
 \begin{proof}
-Shift invariance of $\mu$ follows from Theorem~\ref{bnd:th:main}. Failure of $\G_I$ for a fixed finite interval $I$ is certified by a nonzero vector $a\in\Z_{\ge 0}^I$ with $C_I^-(a)\ge a$, which depends on only finitely many stack coordinates (a countable union of cylinder events), so admissibility passes to local limits by heredity.
+Shift invariance of $\mu$ follows from Theorem~\ref{bnd:th:main}. Failure of $\G_I$ for a fixed finite interval $I$ is certified by a nonzero vector $a\in\Z_{\geq 0}^I$ with $C_I^-(a)\geq a$, which depends on only finitely many stack coordinates (a countable union of cylinder events), so support on $\G_\Z$ passes to local limits by heredity.
 
-Write $\mu_m=\mu_{[1,m]}$. By Theorem~\ref{blk:th:comp} (equation \eqref{blk:eq:inf}), $\mu_m\ll\nu_m$. Let $g=d\mu_m/d\nu_m$. For any $t>0$, applying \eqref{blk:eq:inf} to $E_t=\{g>t\}$ and using $\nu_m(E_t)\le\mu_m(E_t)/t$ yields $\mu_m(E_t)\le C m\sqrt{\mu_m(E_t)/t}$, hence
-\[
- \mu_m(g>t)\le\min\bigl(1,\,C^2 m^2/t\bigr).
-\]
-Integrating the tail of $(\log g)_+$ gives, for $C\ge 1$,
-\[
- \h(\mu_m\mid\nu_m)\le \int_0^\infty \mu_m(\log g>s)\,ds
- \le \int_0^{2\log(Cm)}1\,ds+\int_{2\log(Cm)}^\infty C^2 m^2\ee^{-s}\,ds
- =2\log(Cm)+1.
-\]
-On the other hand, for \emph{any} admissible law $\mu$, since $\mu_m$ is supported on $\G_{[1,m]}$ and $\nu_m(\cdot)=\mathcal{B}_m(\cdot\mid\G_{[1,m]})$ with $\mathcal{B}_m(\G_{[1,m]})=(m+1)2^{-m}$ by \eqref{r1d:eq:interval}, we have the exact identity
-\[
- \h(\mu_m\mid\mathcal{B}_m)=m\log 2-\log(m+1)+\h(\mu_m\mid\nu_m).
-\]
-Because $\mathcal{B}$ is a product measure, the chain rule for relative entropy implies that $m\mapsto\h(\mu_m\mid\mathcal{B}_m)$ is superadditive for every shift-invariant law $\mu$. Consequently, the specific relative entropy $h(\mu)=\lim_{m\to\infty}m^{-1}\h(\mu_m\mid\mathcal{B}_m)=\sup_{m\ge 1}m^{-1}\h(\mu_m\mid\mathcal{B}_m)$ exists and satisfies $h(\mu)\ge\log 2$ for every shift-invariant admissible $\mu$ (since $\h(\mu_m\mid\nu_m)\ge 0$). For a bulk limit $\mu$ of $\nu_n$, our bound $\h(\mu_m\mid\nu_m)\le 2\log(Cm)+1$ gives $h(\mu)=\log 2$. Hence $m^{-1}\h(\mu_m\mid\mathcal{B}_m)\le\log 2$ for every $m\ge 1$, which rearranges immediately to \eqref{blk:eq:ent}.
+Write $\mu_m=\mu_{[1,m]}$. By Theorem~\ref{blk:th:comp} (equation~\eqref{blk:eq:inf}), $\mu_m\ll\nu_m$. Let $g=d\mu_m/d\nu_m$. For every $t>0$, applying~\eqref{blk:eq:inf} to $E_t=\{g>t\}$ and using $\nu_m(E_t)\leq\mu_m(E_t)/t$ yields $\mu_m(E_t)\leq C m\sqrt{\mu_m(E_t)/t}$, hence
+\begin{equation*}
+ \mu_m(g>t)\leq\min\bigl(1,\,C^2 m^2/t\bigr)\,.\end{equation*}
+Integrating the tail of $(\log g)_+$ gives, for $C\geq 1$,
+\begin{equation*}
+ \h(\mu_m\mid\nu_m)\leq \int_0^\infty \mu_m(\log g>s)\,ds
+ \leq \int_0^{2\log(Cm)}1\,ds+\int_{2\log(Cm)}^\infty C^2 m^2\ee^{-s}\,ds
+ =2\log(Cm)+1\,.\end{equation*}
+On the other hand, for every probability measure $\mu$ supported on $\G_\Z$, since $\mu_m$ is supported on $\G_{[1,m]}$ and $\nu_m(\cdot)=\mathcal{B}_m(\cdot\mid\G_{[1,m]})$ with $\mathcal{B}_m(\G_{[1,m]})=(m+1)2^{-m}$ by~\eqref{r1d:eq:interval}, we have the exact identity
+\begin{equation*}
+ \h(\mu_m\mid\mathcal{B}_m)=m\log 2-\log(m+1)+\h(\mu_m\mid\nu_m)\,.\end{equation*}
+Because $\mathcal{B}$ is a product measure, the chain rule for relative entropy implies that $m\mapsto\h(\mu_m\mid\mathcal{B}_m)$ is superadditive for every shift-invariant law $\mu$. Consequently, the specific relative entropy $h(\mu)=\lim_{m\to\infty}m^{-1}\h(\mu_m\mid\mathcal{B}_m)=\sup_{m\geq 1}m^{-1}\h(\mu_m\mid\mathcal{B}_m)$ exists and satisfies $h(\mu)\geq\log 2$ for every shift-invariant probability measure $\mu$ supported on $\G_\Z$ (since $\h(\mu_m\mid\nu_m)\geq 0$). For a bulk limit $\mu$ of $\nu_n$, our bound $\h(\mu_m\mid\nu_m)\leq 2\log(Cm)+1$ gives $h(\mu)=\log 2$. Hence $m^{-1}\h(\mu_m\mid\mathcal{B}_m)\leq\log 2$ for every $m\geq 1$, which rearranges immediately to~\eqref{blk:eq:ent}.
 
-Conversely, suppose $\mu$ is any shift-invariant admissible law with $h(\mu)=\log 2$, so that $\h(\mu_N\mid\nu_N)\le\log(N+1)$ for all $N\ge 1$. Fix $m\ge 1$, an event $A$ on $[1,m]$ with $p=\nu_m(A)$, and an integer $T\ge 1$. Set $N=mT$ and partition $[1,N]$ into $T$ consecutive blocks of length $m$, letting $Y$ count how many of these blocks satisfy $A$. Exactly as in the proof of Theorem~\ref{blk:th:comp} (using \eqref{blk:eq:her} on the $k$ chosen blocks and internal gaps), for all $k\ge C' m\sqrt{p}\,T$ we have $\nu_N(Y\ge k)\le 2N\,2^{-k}$. Fix any $\alpha>C' m\sqrt{p}$ and put $E_T=\{Y\ge \alpha T\}$. By the data-processing inequality for binary relative entropy (or $\mu_N(E)\log\frac{1}{\nu_N(E)}\le \h(\mu_N\mid\nu_N)+\log 2$, since $x\log x+(1-x)\log(1-x)\ge -\log 2$),
-\[
- \mu_N(E_T)\log\frac{1}{\nu_N(E_T)}\le \h(\mu_N\mid\nu_N)+\log 2\le\log(mT+1)+\log 2.
-\]
-Since $\log(1/\nu_N(E_T))\ge (\alpha\log 2)T-\log(2mT)$, letting $T\to\infty$ forces $\mu_N(E_T)\to 0$. Because $\mu$ is shift invariant, $\mu_m(A)=\E_\mu[Y/T]\le \alpha+\mu_N(E_T)\to\alpha$. Letting $\alpha\downarrow C' m\sqrt{p}$ proves $\mu_m(A)\le C' m\sqrt{\nu_m(A)}$.
+Conversely, suppose $\mu$ is a shift-invariant probability measure supported on $\G_\Z$ with $h(\mu)=\log 2$, so that $\h(\mu_N\mid\nu_N)\leq\log(N+1)$ for all $N\geq 1$. Fix $m\geq 1$, an event $A$ on $[1,m]$ with $p=\nu_m(A)$, and an integer $T\geq 1$. Set $N=mT$ and partition $[1,N]$ into $T$ consecutive blocks of length $m$, letting $Y$ count how many of these blocks satisfy $A$. Exactly as in the proof of Theorem~\ref{blk:th:comp} (using~\eqref{blk:eq:her} on the $k$ chosen blocks and internal gaps), for all $k\geq C' m\sqrt{p}\,T$ we have $\nu_N(Y\geq k)\leq 2N\,2^{-k}$. Fix $\alpha>C' m\sqrt{p}$ and let $E_T=\{Y\geq \alpha T\}$. By the data-processing inequality for binary relative entropy (or $\mu_N(E)\log\frac{1}{\nu_N(E)}\leq \h(\mu_N\mid\nu_N)+\log 2$, since $x\log x+(1-x)\log(1-x)\geq -\log 2$),
+\begin{equation*}
+ \mu_N(E_T)\log\frac{1}{\nu_N(E_T)}\leq \h(\mu_N\mid\nu_N)+\log 2\leq\log(mT+1)+\log 2\,.\end{equation*}
+Since $\log(1/\nu_N(E_T))\geq (\alpha\log 2)T-\log(2mT)$, letting $T\to\infty$ forces $\mu_N(E_T)\to 0$. Because $\mu$ is shift invariant, $\mu_m(A)=\E_\mu[Y/T]\leq \alpha+\mu_N(E_T)\to\alpha$. Letting $\alpha\downarrow C' m\sqrt{p}$ proves $\mu_m(A)\leq C' m\sqrt{\nu_m(A)}$.
 \end{proof}
 
-\subsection{Density concentration and two reductions}
+\subsection{Finite-volume reductions for convergence and hyperuniformity}
 
-Let $N_I=\sum_{j\in I}\eta_j$ denote the number of sleepers on an interval $I\subset\Z$, and let $\rho_c\in(0,1)$ be the critical density \cite[Theorem 1.1]{HJJ24}. While \cite[Theorem 1.1]{JJM26} gives exponential lower-tail density bounds on subintervals with a prefactor polynomial in the ambient length $n$, Theorem~\ref{blk:th:comp} removes all dependence on $n$.
-
-\begin{corollary}\label{blk:co:exp}
-For every $\delta>0$, there exist constants $C_\delta,c_\delta>0$ depending only on $\lambda$ and $\delta$ such that for every ambient length $n\ge 1$ and every subinterval $I\subset[1,n]$ of length $m$,
-\[
- \pi_n\bigl(|N_I-\rho_c m|>\delta m\bigr)\le C_\delta\ee^{-c_\delta m}.
-\]
-The same bound holds for every subsequential local limit along an exhaustion of $\Z$ by finite domains, on every interval $I\subset\Z$ of length $m$.
-\end{corollary}
-
-\begin{proof}
-For $n=m$, the exponential bound $\pi_m(|N_{[1,m]}-\rho_c m|>\delta m)\le C'_\delta\ee^{-c'_\delta m}$ is given by \cite[Theorem 1.1 and Propositions 8.5 and 8.6]{HJJ24}. Applying \eqref{blk:eq:unif} of Theorem~\ref{blk:th:comp} yields $\pi_n(|N_I-\rho_c m|>\delta m)\le C m(C'_\delta\ee^{-c'_\delta m})^{1/20}$, and absorbing the linear factor $m$ into the exponential proves the bound uniformly in $n$ and hence in every subsequential local limit.
-\end{proof}
-
-In particular, Corollary~\ref{blk:co:exp} establishes the incompressibility conjecture of Levine and Silvestri \cite[Conjecture 20]{LS24} in dimension one for every subsequential bulk limit $\pi$: for any $\zeta>\rho_c$, taking $\delta=\zeta-\rho_c$ gives $\pi(N_I\ge\zeta m)\le C_\delta\ee^{-c_\delta m}$, and the prefactor $C_\delta$ may be removed by lowering the exponential rate for the finitely many small $m$ because $\pi(N_I\ge\zeta m)\le \E_\pi[N_I]/(\zeta m)=\rho_c/\zeta<1$ by Theorem~\ref{bnd:th:main}(3) and Markov's inequality. Moreover, by the Borel--Cantelli lemma, empirical densities $N_{I_m}/m$ converge almost surely to $\rho_c$ along any deterministic sequence of intervals of length $m$.
-
-Finally, Theorem~\ref{blk:th:comp} provides two finite-volume sufficient conditions for the infinite-volume limit conjecture \cite[Section 4]{LS24} and hyperuniformity conjecture \cite[Conjecture 26]{LS24} in dimension one.
+Theorem~\ref{blk:th:comp} also provides two finite-volume sufficient conditions for the infinite-volume limit conjecture~\citep[Section~4]{LS24} and hyperuniformity conjecture~\citep[Conjecture~26]{LS24} in dimension one.
 
 \begin{corollary}\label{blk:co:reduction}
 \leavevmode
 \begin{enumerate}
- \item Let $w\ge 1$ and let $f:\{0,1\}^w\to[0,1]$ be a fixed function of a finite word of length $w$. For $m\ge w$, put
- \[
-  F_m=\frac{1}{m-w+1}\sum_{j=1}^{m-w+1}f(\eta_j,\dots,\eta_{j+w-1}),\qquad b_m=\pi_m(F_m).
- \]
- Suppose that along some subsequence $m\to\infty$ (which may depend on $f$), for every $\eps>0$,
- \[
-  \pi_m\bigl(|F_m-b_m|>\eps\bigr)=o(m^{-2}).
- \]
- Then $\pi_V(f(\eta_{x},\dots,\eta_{x+w-1}))$ converges to a limit independent of the exhaustion $V\uparrow\Z$ and of the base site $x$. If this holds for all finite-word indicators, then $\pi_V$ has a unique infinite-volume local limit independent of the exhaustion.
- \item Suppose there exist real numbers $u_m$, exponents $0\le\beta<1/2$ and $p_*>0$, and constants $C,c>0$ such that
- \[
-  \pi_m\bigl(|N_{[1,m]}-u_m|\ge x m^\beta\bigr)\le C\exp(-c x^{p_*})\qquad (x\ge 1,\ m\ge 1).
- \]
- Then uniformly over all finite intervals $[1,n]$, all subintervals $I\subset[1,n]$ of length $m$, and every subsequential bulk limit,
- \[
-  \Var(N_I)\le C' m^{2\beta}\bigl(1+\log m\bigr)^{2/p_*}.
- \]
- In particular, this yields a sublinear variance bound $O(m^\alpha)$ with $\alpha<1$ as conjectured in \cite[Conjecture 26]{LS24}.
+\item Let $w\geq 1$ and let $f:\{0,1\}^w\to[0,1]$ be a fixed function of a finite word of length $w$. For $m\geq w$, let
+ \begin{equation*}
+  F_m=\frac{1}{m-w+1}\sum_{j=1}^{m-w+1}f(\eta_j,\dots,\eta_{j+w-1}),\qquad b_m=\pi_m(F_m)\,.
+ \end{equation*}
+Suppose that along some subsequence $m\to\infty$ (which may depend on $f$), for every $\eps>0$,
+ \begin{equation*}
+  \pi_m\bigl(|F_m-b_m|>\eps\bigr)=o(m^{-2})\,.
+ \end{equation*}
+Then $\pi_V(f(\eta_{x},\dots,\eta_{x+w-1}))$ converges to a limit independent of the exhaustion $V\uparrow\Z$ and of the base site $x$. If this holds for all finite-word indicators, then $\pi_V$ has a unique infinite-volume local limit independent of the exhaustion.
+\item Suppose there exist real numbers $u_m$, exponents $0\leq\beta<\nf{1}{2}$ and $p_*>0$, and constants $C,c>0$ such that
+ \begin{equation*}
+  \pi_m\bigl(|N_{[1,m]}-u_m|\geq x m^\beta\bigr)\leq C\exp(-c x^{p_*})\qquad (x\geq 1,\ m\geq 1)\,.
+ \end{equation*}
+Then uniformly over all finite intervals $[1,n]$, all subintervals $I\subset[1,n]$ of length $m$, and every subsequential bulk limit,
+ \begin{equation*}
+  \Var(N_I)\leq C' m^{2\beta}\bigl(1+\log m\bigr)^{\nf{2}{p_*}}\,.
+ \end{equation*}
+In particular, this yields a sublinear variance bound $O(m^\alpha)$ with $\alpha<1$ as conjectured in~\citep[Conjecture~26]{LS24}.
 \end{enumerate}
 \end{corollary}
 
 \begin{proof}
-For part 1, every subsequential local limit $\mu$ is shift invariant by Theorem~\ref{bnd:th:main}, so $\mu(f)=\mu(F_m)$ for every $m\ge w$. By \eqref{blk:eq:inf} of Theorem~\ref{blk:th:comp}, for every $\eps>0$,
-\[
- |\mu(f)-b_m|=|\mu(F_m-b_m)|\le \eps+\mu(|F_m-b_m|>\eps)\le \eps+C m\sqrt{\pi_m(|F_m-b_m|>\eps)}.
-\]
-Passing along the assumed subsequence shows that $|\mu(f)-\mu'(f)|\le 2\eps$ for any two subsequential limits $\mu,\mu'$. Since $\eps>0$ is arbitrary, $\mu(f)$ is independent of the subsequential limit, and compactness of $\{0,1\}^\Z$ gives convergence of the expectation of $f$ along every exhaustion.
+For part~1, every subsequential local limit $\mu$ is shift invariant by Theorem~\ref{bnd:th:main}, so $\mu(f)=\mu(F_m)$ for every $m\geq w$. By~\eqref{blk:eq:inf} of Theorem~\ref{blk:th:comp}, for every $\eps>0$,
+\begin{equation*}
+ |\mu(f)-b_m|=|\mu(F_m-b_m)|\leq \eps+\mu(|F_m-b_m|>\eps)\leq \eps+C m\sqrt{\pi_m(|F_m-b_m|>\eps)}\,.\end{equation*}
+Passing along the assumed subsequence shows that $|\mu(f)-\mu'(f)|\leq 2\eps$ for every two subsequential limits $\mu,\mu'$. Since $\eps>0$ is arbitrary, $\mu(f)$ is independent of the subsequential limit, and compactness of $\{0,1\}^\Z$ gives convergence of the expectation of $f$ along every exhaustion.
 
-For part 2, apply \eqref{blk:eq:unif} of Theorem~\ref{blk:th:comp} to obtain
-\[
- \pi_n\bigl(|N_I-u_m|\ge x m^\beta\bigr)\le \min\bigl(1,\,C_1 m\exp(-c_1 x^{p_*})\bigr)\qquad (x\ge 1),
-\]
+For part~2, apply~\eqref{blk:eq:unif} of Theorem~\ref{blk:th:comp} to obtain
+\begin{equation*}
+ \pi_n\bigl(|N_I-u_m|\geq x m^\beta\bigr)\leq \min\bigl(1,\,C_1 m\exp(-c_1 x^{p_*})\bigr)\qquad (x\geq 1)\,,\end{equation*}
 where $c_1=c/20$. Writing $Z=|N_I-u_m|/m^\beta$, we have
-\[
- \frac{\Var(N_I)}{m^{2\beta}}\le \E[Z^2]=\int_0^\infty 2x\,\P(Z\ge x)\,dx
- \le 1+\int_1^{x_0}2x\,dx+\int_{x_0}^\infty 2x\,C_1 m\exp(-c_1 x^{p_*})\,dx.
-\]
-Choosing $x_0=C_2(1+\log m)^{1/p_*}$ with $C_2$ sufficiently large so that $C_1 m\exp(-c_1 x^{p_*}/2)\le 1$ for $x\ge x_0$ bounds $\E[Z^2]$ by $C'(1+\log m)^{2/p_*}$, proving the variance bound uniformly in $n$ and hence in all subsequential limits.
+\begin{equation*}
+ \frac{\Var(N_I)}{m^{2\beta}}\leq \E[Z^2]=\int_0^\infty 2x\,\P(Z\geq x)\,dx
+ \leq 1+\int_1^{x_0}2x\,dx+\int_{x_0}^\infty 2x\,C_1 m\exp(-c_1 x^{p_*})\,dx\,.\end{equation*}
+Choosing $x_0=C_2(1+\log m)^{\nf{1}{p_*}}$ with $C_2$ sufficiently large so that $C_1 m\exp(-c_1 x^{p_*}/2)\leq 1$ for $x\geq x_0$ bounds $\E[Z^2]$ by $C'(1+\log m)^{\nf{2}{p_*}}$, proving the variance bound uniformly in $n$ and hence in all subsequential limits.
 \end{proof}
 
 \begin{thebibliography}{99}
-\bibitem{HJJ24} C.~Hoffman, T.~Johnson, and M.~Junge, \emph{The density conjecture for activated random walk}, \href{https://arxiv.org/abs/2406.01731}{arXiv:2406.01731v2}.
-\bibitem{HJJM25} C.~Hoffman, T.~Johnson, M.~Junge, and J.~Meisel, \emph{Cutoff for activated random walk}, \href{https://arxiv.org/abs/2501.17938}{arXiv:2501.17938v1}.
-\bibitem{JJM26} T.~Johnson, M.~Junge, and J.~Meisel, \emph{Stationary activated random walk: regularity, heavy tails, and remixing}, \href{https://arxiv.org/abs/2609.31843}{arXiv:2609.31843v1}.
-\bibitem{LL24} L.~Levine and F.~Liang, \emph{Exact sampling and fast mixing of activated random walk}, Electron.\ J.\ Probab.\ \textbf{29} (2024), Paper No.~184, 1--20 (\href{https://arxiv.org/abs/2110.14008}{arXiv:2110.14008}).
-\bibitem{LS24} L.~Levine and V.~Silvestri, \emph{Universality conjectures for activated random walk}, Probab.\ Surv.\ \textbf{21} (2024), 1--27 (\href{https://arxiv.org/abs/2306.01698}{arXiv:2306.01698}).
-\bibitem{Rolla20} L.~T.~Rolla, \emph{Activated random walks on $\mathbb{Z}^d$}, Probab.\ Surv.\ \textbf{17} (2020), 478--544 (\href{https://arxiv.org/abs/1906.05037}{arXiv:1906.05037}).
+\bibitem[Hoffman et~al.(2024)Hoffman, Johnson, and Junge]{HJJ24} C.~Hoffman, T.~Johnson, and M.~Junge, \emph{The density conjecture for activated random walk}, \href{https://arxiv.org/abs/2406.01731}{arXiv:2406.01731v2}, 2024.
+\bibitem[Hoffman et~al.(2025)Hoffman, Johnson, Junge, and Meisel]{HJJM25} C.~Hoffman, T.~Johnson, M.~Junge, and J.~Meisel, \emph{Cutoff for activated random walk}, \href{https://arxiv.org/abs/2501.17938}{arXiv:2501.17938v1}, 2025.
+\bibitem[Johnson et~al.(2026)Johnson, Junge, and Meisel]{JJM26} T.~Johnson, M.~Junge, and J.~Meisel, \emph{Stationary activated random walk: regularity, heavy tails, and remixing}, \href{https://arxiv.org/abs/2609.31843}{arXiv:2609.31843v1}, 2026.
+\bibitem[Levine and Liang(2024)]{LL24} L.~Levine and F.~Liang, \emph{Exact sampling and fast mixing of activated random walk}, Electron.\ J.\ Probab.\ \textbf{29} (2024), Paper No.~184, 1--20 (\href{https://arxiv.org/abs/2110.14008}{arXiv:2110.14008}).
+\bibitem[Levine and Silvestri(2024)]{LS24} L.~Levine and V.~Silvestri, \emph{Universality conjectures for activated random walk}, Probab.\ Surv.\ \textbf{21} (2024), 1--27 (\href{https://arxiv.org/abs/2306.01698}{arXiv:2306.01698}).
+\bibitem[Rolla(2020)]{Rolla20} L.~T.~Rolla, \emph{Activated random walks on $\mathbb{Z}^d$}, Probab.\ Surv.\ \textbf{17} (2020), 478--544, DOI~\href{https://doi.org/10.1214/19-PS339}{10.1214/19-PS339} (\href{https://arxiv.org/abs/1906.05037}{arXiv:1906.05037}).
 \end{thebibliography}
+
 \end{document}

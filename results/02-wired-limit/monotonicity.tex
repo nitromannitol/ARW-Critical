@@ -1,226 +1,226 @@
-\documentclass[11pt]{article}
+\documentclass[11pt]{amsart}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
-\usepackage[bookmarksnumbered,hidelinks]{hyperref}
+\usepackage[square]{natbib}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[citecolor=PineGreen,colorlinks=true,linkcolor=RoyalBlue,urlcolor=BrickRed]{hyperref}
+\usepackage{nicefrac}
 
-\newtheorem{theorem}{Theorem}
-\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\nf}{\nicefrac}
+
+\newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
 
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
 \newcommand{\E}{\mathbb{E}}
 \renewcommand{\P}{\mathbb{P}}
-\newcommand{\R}{\mathbb{R}}
 \newcommand{\ind}{\mathbf{1}}
 \newcommand{\id}{\mathrm{Id}}
 \newcommand{\st}{\preceq_{\mathrm{st}}}
 
-\title{Domain monotonicity and the wired limit for activated random walk}
-\author{}
+\title[Domain monotonicity for activated random walk]{Domain monotonicity and the infinite-volume limit for activated random walk}
 \date{}
 
 \begin{document}
-\maketitle
 
 \begin{abstract}
-We prove that the wired equilibrium configurations of activated random walk increase in stochastic order with the domain on any transient finite network with killing. Consequently, the infinite-volume local limit of the wired stationary measures conjectured by Levine and Silvestri exists in all dimensions and is independent of the exhaustion. We also prove stochastic monotonicity in the initial numbers of particles when all particles are initially active. The proof uses a family of projections corresponding to avoiding one vertex and a positivity condition preserved by imposing lower bounds on sink currents.
+We consider activated random walk on an arbitrary finite transient network with positive finite sleep rates and killing at a sink. We prove that the distribution of the terminal configuration obtained by stabilizing initially active particles increases in stochastic order both when particles are added to the initial configuration and when the network is enlarged. In particular, the stationary distribution of the driven-dissipative wired Markov chain increases in stochastic order with the domain. As a consequence, the infinite-volume local limit of the wired chain conjectured by Levine and Silvestri (2024) exists in every dimension and does not depend on the exhaustion. The proof introduces linear projections that discard realizations visiting a chosen vertex and tracks lower bounds on sink currents.
 \end{abstract}
 
-\section{Main results}
+\maketitle
 
-Let $V$ be a finite vertex set and let $P = (P_{ij})_{i,j \in V}$ be a nonnegative substochastic matrix on $V$ with zero diagonal and spectral radius strictly less than $1$. Introduce an absorbing sink $\partial$ with transition probabilities $P_{i\partial} = 1 - \sum_{j \in V} P_{ij}$ ($i \in V$). We allow the jump edges from $i$ to $\partial$ to carry distinct labels (for instance, to distinguish exits through different boundary edges). In continuous-time activated random walk (ARW) on $(V, P)$ with sleep rates $(\lambda_i)_{i \in V} \in (0, \infty)^V$, each active particle at $i \in V$ jumps at rate $1$ according to $(P_{ij})_{j \in V}$ and $P_{i\partial}$, and attempts to sleep at rate $\lambda_i$. A sleep attempt succeeds only when the particle is alone at $i$, an arrival of an active particle awakens a sleeping particle, and any jump to $\partial$ removes the particle. Set $s_i = \lambda_i / (1 + \lambda_i) \in (0, 1)$ and $a_i = (1 - s_i)/s_i = \lambda_i^{-1}$.
+\section{Introduction}
 
-Identify each stable configuration $\eta \in \{0,1\}^V$ with its occupied subset $\{i \in V : \eta_i = 1\} \subseteq V$, equipped with the coordinatewise partial order. For a measure $\mu$ and a real function $f$ on $\{0,1\}^V$, write $\langle f, \mu \rangle = \sum_{\eta \in \{0,1\}^V} f(\eta)\mu(\eta)$, $\|\mu\|_1 = \sum_\eta |\mu(\eta)|$, and $\|f\|_\infty = \max_\eta |f(\eta)|$. For two probability measures $\mu, \nu$ on $\{0,1\}^V$, write $\mu \st \nu$ ($\nu$ stochastically dominates $\mu$) if $\langle f, \mu \rangle \le \langle f, \nu \rangle$ for every coordinatewise nondecreasing function $f : \{0,1\}^V \to \R$.
+Let $V$ be a finite vertex set and let $P = (P_{ij})_{i,j \in V}$ be a nonnegative substochastic transition matrix on~$V$ with zero diagonal and spectral radius strictly less than~$1$. Attach an absorbing sink~$\partial$ with exit probability $P_{i\partial} = 1 - \sum_{j \in V} P_{ij}$ from each $i \in V$, allowing distinct directed edges from~$i$ to~$\partial$ to carry labels. In continuous-time \textbf{activated random walk} on $(V, P)$ with sleep rates $\lambda_i \in (0, \infty)$ ($i \in V$), each active particle at~$i$ jumps at rate~$1$ according to $(P_{ij})_{j \in V}$ and $P_{i\partial}$, and attempts to sleep at rate~$\lambda_i$. A sleep attempt succeeds only when the particle is alone at~$i$, every arrival of an active particle wakes a sleeping particle at the destination, and every jump to~$\partial$ removes the particle. Let
+\begin{equation*}
+ s_i = \frac{\lambda_i}{1 + \lambda_i} \in (0, 1) \qquad a_i = \frac{1 - s_i}{s_i} = \frac{1}{\lambda_i}\,.
+\end{equation*}
 
-Let $\N_0 = \{0, 1, 2, \ldots\}$. For a vector $h \in \N_0^V$, let $\mathcal{L}_V(h)$ denote the distribution on $\{0,1\}^V$ of the terminal stable configuration starting from $h_i$ active particles at each site $i \in V$ and no initial sleepers. Let $\ind_V$ be the all-ones vector on $V$, and write $\pi_V = \mathcal{L}_V(\ind_V)$. By the exact sampling theorem of Levine and Liang \cite{LL24} (see also Levine and Silvestri \cite[Section~4]{LS}), $\pi_V$ is the unique stationary distribution of the wired (driven-dissipative) ARW Markov chain on $V$. For any subset $U \subseteq V$, we equip $U$ with the restricted substochastic matrix $(P_{ij})_{i,j \in U}$, routing all jumps from $U$ into $V \setminus U$ to the sink; for a measure $\mu$ on $\{0,1\}^V$, let $\mu|_U$ denote its marginal on $\{0,1\}^U$.
+Identify each stable configuration $\eta \in \{0, 1\}^V$ with its occupied set $\{i \in V : \eta_i = 1\} \subseteq V$, ordered coordinatewise. For a signed measure~$\mu$ and a function $f\colon \{0, 1\}^V \to \R$, write $\langle f, \mu \rangle = \sum_{\eta \in \{0,1\}^V} f(\eta)\mu(\eta)$, $\|\mu\|_1 = \sum_\eta |\mu(\eta)|$, and $\|f\|_\infty = \max_\eta |f(\eta)|$. For probability measures~$\mu$ and~$\nu$ on $\{0, 1\}^V$, write $\mu \st \nu$ if $\langle f, \mu \rangle \leq \langle f, \nu \rangle$ for every coordinatewise nondecreasing $f\colon \{0, 1\}^V \to \R$.
+
+Let $\N_0 = \{0, 1, 2, \ldots\}$. For $h \in \N_0^V$, write $\mathcal{L}_V(h)$ for the distribution on $\{0, 1\}^V$ of the terminal configuration starting from $h_i$ active particles at each $i \in V$ and no initial sleepers. Let $\ind_V \in \N_0^V$ be the all-ones vector, and write $\pi_V = \mathcal{L}_V(\ind_V)$. By the exact sampling theorem of \citet*[Theorem~1]{LL24} (see also \citet*[Section~4]{LS}, and the short verification in Section~\ref{sec:algebra}), $\pi_V$ is the unique stationary distribution of the driven-dissipative \textbf{wired Markov chain} on $\{0, 1\}^V$. On a subset $U \subseteq V$, we equip~$U$ with the restricted substochastic matrix $(P_{ij})_{i,j \in U}$, routing all jumps from~$U$ into $V \setminus U$ to~$\partial$; for a measure~$\mu$ on $\{0, 1\}^V$, write $\mu|_U$ for its marginal on $\{0, 1\}^U$.
 
 \begin{theorem}\label{th:main}
-For every finite network $(V, P, (\lambda_i)_{i \in V})$ as above,
-\begin{align}
- h \le h' \quad &\Longrightarrow \quad \mathcal{L}_V(h) \st \mathcal{L}_V(h'), \label{eq:input}\\
- U \subseteq V \quad &\Longrightarrow \quad \mathcal{L}_U(h|_U) \st \mathcal{L}_V(h)|_U. \label{eq:domain}
-\end{align}
+Let $V$ be a finite vertex set, let $P$ be a nonnegative substochastic matrix on~$V$ with zero diagonal and spectral radius strictly less than~$1$, and let $\lambda_i \in (0, \infty)$ for each $i \in V$. Then for all $h_1, h_2 \in \N_0^V$ with $h_1 \leq h_2$ coordinatewise,
+\begin{equation}\label{eq:input}
+ \mathcal{L}_V(h_1) \st \mathcal{L}_V(h_2)\,,
+\end{equation}
+and for every $h \in \N_0^V$ and every subset $U \subseteq V$,
+\begin{equation}\label{eq:domain}
+ \mathcal{L}_U(h|_U) \st \mathcal{L}_V(h)|_U\,.
+\end{equation}
 In particular, $\pi_U \st \pi_V|_U$ whenever $U \subseteq V$.
 \end{theorem}
 
+Theorem~\ref{th:main} yields the infinite-volume local limit of the wired Markov chain in every dimension.
+
 \begin{corollary}\label{cor:limit}
-For simple symmetric random walk on $\Z^d$ ($d \ge 1$) and any fixed sleep rate $\lambda > 0$, the wired stationary distributions $\pi_V$ converge locally along every exhaustion $V \uparrow \Z^d$ by finite subsets to a single translation-invariant probability measure $\pi$ on $\{0,1\}^{\Z^d}$.
+For simple symmetric random walk on~$\Z^d$ ($d \geq 1$) and every fixed sleep rate $\lambda \in (0, \infty)$, the stationary distributions~$\pi_V$ of the wired Markov chain converge locally along every exhaustion $V \uparrow \Z^d$ by finite subsets to a single translation-invariant probability measure~$\pi$ on $\{0, 1\}^{\Z^d}$.
 \end{corollary}
 
-\begin{proof}
-For every finite $V \subset \Z^d$, the restricted simple random walk matrix has spectral radius strictly less than $1$ because every site has a path to $\Z^d \setminus V$. For any finite $T \subset \Z^d$, the function $\eta \mapsto \prod_{x \in T} \eta_x$ is nondecreasing, so by \eqref{eq:domain} applied to $h = \ind_V$, the occupancy probability $\pi_V(\eta_x = 1 \text{ for all } x \in T)$ is nondecreasing in $V$ (for $V \supseteq T$). Hence it converges along every exhaustion $V \uparrow \Z^d$ to its supremum over all finite supersets $V \supseteq T$. By finite inclusion--exclusion, every cylinder probability converges to a limit independent of the exhaustion. The resulting finite-dimensional distributions are consistent and therefore determine a unique probability measure $\pi$ on $\{0,1\}^{\Z^d}$ by Kolmogorov's extension theorem. Because the supremum over finite supersets commutes with translations, $\pi$ is translation-invariant.
+\begin{proof}[Proof of Corollary~\ref{cor:limit}, assuming Theorem~\ref{th:main}]
+For every finite $V \subset \Z^d$, the restricted simple random walk matrix has spectral radius strictly less than~$1$ because every site has a path to $\Z^d \setminus V$. For every finite $T \subset \Z^d$, the indicator $\eta \mapsto \prod_{x \in T} \eta_x$ is nondecreasing, so~\eqref{eq:domain} applied to $h = \ind_V$ implies that $\pi_V(\eta_x = 1 \text{ for all } x \in T)$ is nondecreasing in~$V$ for $V \supseteq T$ and converges along every exhaustion $V \uparrow \Z^d$ to its supremum over all finite supersets of~$T$. Finite inclusion--exclusion gives consistent, exhaustion-independent cylinder limits, defining a unique translation-invariant probability measure~$\pi$ on $\{0, 1\}^{\Z^d}$ by Kolmogorov's extension theorem.
 \end{proof}
 
-Corollary~\ref{cor:limit} establishes the infinite-volume wired-limit conjecture of Levine and Silvestri \cite[Section~4]{LS} in all dimensions without requiring any infinite-volume avalanche dynamics.
+Corollary~\ref{cor:limit} proves the infinite-volume existence conjecture for the wired chain formulated by \citet[Section~4]{LS} in all dimensions without constructing infinite-volume dynamics.
 
-Forien \cite[Lemma~7 and Section~3]{Forien} proved stochastic monotonicity of the total particle count with respect to the active input and a stochastic superadditivity theorem for particle counts on $\Z$, using the idea of modifying instructions at one vertex from infinity backwards. We adapt this backward-modification idea to compare full configurations on arbitrary finite networks by working with measures in a positivity cone (Section~\ref{sec:cone}) and tracking return counts to a single vertex (Section~\ref{sec:exits}), which eliminates any need for a spatial ordering of the other vertices.
+\subsection{Strategy of the proof}
 
+\citet*{Forien} proved stochastic monotonicity of the total particle count in the active input and a stochastic superadditivity theorem on~$\Z$ by modifying instructions at a single vertex from infinity backwards. We adapt that backward-modification idea to compare full configurations on arbitrary finite networks in three steps. In Section~\ref{sec:algebra}, we introduce exit-weighted addition operators and construct linear projections $q_D(z)$ that discard outcomes visiting a subset $D \subseteq V$. In Section~\ref{sec:cone}, we define the cone $\mathcal{K} = \{\mu \geq 0 : Q_i \mu \geq 0 \text{ for all } i \in V\}$ at $z = 1$, show that single-particle addition increases every nondecreasing test on~$\mathcal{K}$ by iterating a killed-walk recursion (Lemmas~\ref{le:preserve} and~\ref{le:diff}), and deduce~\eqref{eq:input}. In Section~\ref{sec:exits}, we prove that a tail-positivity condition on the exit-count polynomial $q_i(z)\mu(z)$ is preserved by particle additions and by lower thresholds on sink exits, without ever conditioning on an exact exit count. In Section~\ref{sec:modify}, we delete one vertex~$x$ by turning instructions from the $k$th onward at~$x$ into jumps to~$\partial$, verify that the unnormalized configuration on $V \setminus \{x\}$ just before the $k$th instruction lies in~$\mathcal{K}_{V \setminus \{x\}}$, and deduce~\eqref{eq:domain} by sending $k \to \infty$.
 
-\section{A projection for avoiding a site}\label{sec:algebra}
+\section{Addition operators and site-exclusion projections}\label{sec:algebra}
 
-We work in the sitewise instruction representation of ARW (see \cite[Section~2.1]{Rolla}): each site $i \in V$ carries an independent infinite stack of i.i.d.\ instructions, each of which is a sleep attempt with probability $s_i$ and a jump to $j \in V \cup \{\partial\}$ with probability $(1 - s_i) P_{ij}$. Toppling an active site $i$ executes the next unused instruction in its stack; a sleep attempt when at least two particles are present has no effect.
+In this section we establish the algebraic relations among exit-weighted addition operators on $(V, P)$ and construct the linear projections~$q_D(z)$ needed for the cone arguments of Sections~\ref{sec:cone} and~\ref{sec:exits}.
 
-We recall the abelian property, including counts of jumps across labeled sink edges. Suppose site $i \in V$ starts with $b \in \{0, 1\}$ sleeping particles and receives a total of $l \ge 1$ active arrivals (counting initial active particles). For $k \ge 0$, let $\beta_k \in \{0, 1\}$ indicate whether at least one sleep instruction appears in the stack at $i$ after its $k$th jump and before its $(k+1)$st jump. To reach local stability at $i$, the cumulative number of jumps executed from $i$ must equal $l + b - \beta_{l+b-1}$: the first $l + b - 1$ jumps are forced because at least two particles are present whenever fewer jumps have occurred, and once one particle remains it either sleeps ($\beta_{l+b-1} = 1$) or makes one last jump ($\beta_{l+b-1} = 0$). Setting the jump count to $0$ when $l = 0$, the required jump count is a nondecreasing function of $l$ for each fixed $b \in \{0, 1\}$. Consequently, no legal partial sequence of topplings can be the first to exceed the jump count of a complete stabilizing sequence at any site $i$, because up to that step every other site has used a prefix of the complete sequence's jump instructions, so the arrivals at $i$ are bounded above by those of the complete sequence. Thus the terminal configuration and all jump counts (including labeled sink exits) are independent of the order of legal topplings, and active inputs may be delayed. Stabilization terminates almost surely for any bounded initial mass: since the spectral radius of $P$ is strictly less than $1$, every vertex has a directed path of length at most $|V|$ to $\partial$, so with uniformly positive probability a bounded batch of instructions routes particles strictly closer to $\partial$ until the system stabilizes. After any legal stabilization, all unused instructions remain fresh with their original law, justifying successive additions with fresh stacks. The same facts hold when any subset $D \subseteq V$ is turned into an additional absorbing sink.
+We work in the sitewise instruction representation~\citep[Section~2.1]{Rolla}: each site $i \in V$ carries an independent infinite stack of i.i.d.\ instructions, each a sleep attempt with probability~$s_i$ and a jump to $j \in V \cup \{\partial\}$ with probability $(1 - s_i) P_{ij}$. Toppling an active site~$i$ executes its next unused instruction; a sleep attempt when at least two particles are present has no effect.
 
-Let $z$ be a formal indeterminate weighting one designated subset of edges to the sink $\partial$. Decompose $P_{i\partial} = p_i^0 + p_i^1$, where $p_i^1$ is the probability of jumping from $i$ along a designated sink edge and $p_i^0$ is the probability of jumping along an ordinary sink edge. Identify column vectors on $\{0,1\}^V$ with signed measures on $\{0,1\}^V$, with standard basis vectors $\delta_T$ (the point mass at $T \subseteq V$, and $\delta_\varnothing$ the empty configuration). For each $i \in V$, let $A_i = A_i(z)$ be the linear operator on measures obtained by adding one active particle at $i$ and stabilizing, multiplying each outcome by $z^k$ where $k$ is the number of particles exiting along designated sink edges during that stabilization. Because the number of exits is bounded by the total number of particles, each matrix $A_i(z)$ has polynomial entries in $z$ with nonnegative coefficients. For any subset $D \subseteq V$, let $A_j^D = A_j^D(z)$ ($j \in V \setminus D$) be the corresponding operator on measures on $\{0,1\}^{V \setminus D}$ in which any outcome with a jump into $D$ is given weight $0$, while designated sink exits elsewhere remain weighted by $z$; set $A_j^D = 0$ for $j \in D$. Define
-\[
- B_i^D = \sum_{j \in V} P_{ij} A_j^D + (p_i^0 + p_i^1 z)\id, \qquad
- R_i^D = s_i^{-1} A_i^D - a_i B_i^D \qquad (i \in V),
-\]
-omitting the superscript when $D = \varnothing$. Note that $B_i^D$ is defined for $i \in D$ as well. We have
+We recall the Abelian property, including counts of jumps across labeled sink edges. Suppose site $i \in V$ starts with $b \in \{0, 1\}$ sleeping particles and receives $\ell \geq 1$ active arrivals (counting initial active particles). Let $\beta_k \in \{0, 1\}$ ($k \geq 0$) indicate whether a sleep instruction appears in the stack at~$i$ between the $k$th and $(k + 1)$st jumps. Reaching local stability at~$i$ requires exactly $\ell + b - \beta_{\ell + b - 1}$ jumps from~$i$, with~$0$ jumps assigned when $\ell = 0$. Since this function is nondecreasing in~$\ell$, no legal partial sequence of topplings can be the first to exceed the jump count of a complete stabilizing sequence at some site~$i$: up to that step, every other site has used a prefix of the complete sequence's jumps, so the arrivals at~$i$ are bounded above by those of the complete sequence. Therefore the terminal configuration and all jump counts are independent of the legal toppling order, and active inputs may be delayed. Stabilization terminates almost surely from every finite initial configuration because every vertex has a directed path of length at most~$|V|$ to~$\partial$, giving uniformly positive probability in a bounded batch of instructions of routing particles along shortest paths to~$\partial$. Unused instructions remain fresh with their original law after stabilization. The same properties hold when a subset $D \subseteq V$ is turned into additional absorbing sinks.
+
+By this holding property, adding one active particle at every site of~$V$ to an arbitrary stable configuration $\eta \in \{0, 1\}^V$, holding one particle per site, and routing the excess~$\eta$ particles by compulsory jumps to~$\partial$ leaves fresh stacks that stabilize~$\ind_V$ to $\mathcal{L}_V(\ind_V)$. Thus the composition of all~$|V|$ single-site addition operators maps every probability law to $\pi_V = \mathcal{L}_V(\ind_V)$, which is therefore the unique stationary distribution of the wired chain on~$V$~\citep[Theorem~1]{LL24}.
+
+Designate a subset of directed edges from~$V$ to~$\partial$, writing $P_{i\partial} = p_i^0 + p_i^1$ where $p_i^1$ is the probability of a designated sink jump from~$i$, and introduce a formal indeterminate~$z$. Write $\mathcal{M}(V) = \R^{\{0,1\}^V}$ for the space of signed column measures on $\{0, 1\}^V$, with standard basis $\delta_T$ for $T \subseteq V$ ($\delta_\varnothing$ denoting the empty configuration). For each $i \in V$, define the linear operator $A_i = A_i(z)$ on $\mathcal{M}(V)$ by adding one active particle at~$i$, stabilizing, and weighting each outcome by~$z^k$, where~$k$ is the number of designated sink exits during that stabilization; each entry of~$A_i(z)$ is a polynomial in~$z$ with nonnegative coefficients. For $D \subseteq V$, define $A_j^D = A_j^D(z)$ on $\mathcal{M}(V \setminus D)$ for $j \in V \setminus D$ by giving weight~$0$ to every outcome with a jump into~$D$ while keeping the weight~$z$ on designated sink exits elsewhere; set $A_j^D = 0$ for $j \in D$. For all $i \in V$, define linear operators on $\mathcal{M}(V \setminus D)$ by
+\begin{equation*}
+ B_i^D = \sum_{j \in V} P_{ij} A_j^D + (p_i^0 + p_i^1 z)\id \quad\text{and}\quad R_i^D = s_i^{-1} A_i^D - a_i B_i^D\,,
+\end{equation*}
+omitting the superscript when $D = \varnothing$. By commutation, compulsory jumping of two particles at~$i$, and conditioning on the first instruction at a vacant site $i \notin D$ (which yields $A_i^D \delta_S = s_i \delta_{S \cup \{i\}} + (1 - s_i) B_i^D \delta_S$ for $i \notin S \subseteq V \setminus D$), we obtain
 \begin{equation}\label{eq:alg}
- A_i^D(A_i^D - B_i^D) = 0 \quad (i \in V), \qquad
- \prod_{i \in T} R_i^D \delta_\varnothing = \delta_T \quad (T \subseteq V \setminus D).
+ A_i^D(A_i^D - B_i^D) = 0 \quad (i \in V) \qquad\text{and}\qquad \prod_{i \in T} R_i^D \delta_\varnothing = \delta_T \quad (T \subseteq V \setminus D)\,.
 \end{equation}
-Indeed, all operators $A_j^D$ commute by the abelian property (including exit weights). Adding two active particles at $i \in V \setminus D$ forces at least one particle to jump from $i$, yielding $(A_i^D)^2 = A_i^D B_i^D$, while for $i \in D$ both sides vanish since $A_i^D = 0$. For the second identity, on any state $S \subseteq V \setminus D$ with $i \notin S$, adding an active particle at $i$ produces a sleeper at $i$ on its first instruction with probability $s_i$ (yielding $\delta_{S \cup \{i\}}$) and jumps on its first instruction with probability $1 - s_i$ (acting by $B_i^D$). Solving $A_i^D \delta_S = s_i \delta_{S \cup \{i\}} + (1 - s_i) B_i^D \delta_S$ for $\delta_{S \cup \{i\}}$ yields $R_i^D \delta_S = \delta_{S \cup \{i\}}$, and induction on $|T|$ gives \eqref{eq:alg}.
 
-We now identify measures with polynomials in $(A_i)_{i \in V}$ applied to $\delta_\varnothing$. Work over the field $\R(z)$ of rational functions of $z$ (or over $\R$ when $z = 1$). Let $\mathcal{A}_V$ be the commutative algebra over $\R(z)$ with generators $(A_i)_{i \in V}$ and relations $A_i^2 = A_i B_i$ ($i \in V$). We claim that the $2^{|V|}$ squarefree monomials $\prod_{i \in S} A_i$ ($S \subseteq V$) span $\mathcal{A}_V$. Fix any degree bound $m \ge 1$. For each non-squarefree monomial of degree at most $m$, choose an index $i$ with exponent at least $2$ and replace $A_i^2$ by $A_i B_i = \sum_{j \in V} P_{ij} A_i A_j + (p_i^0 + p_i^1 z) A_i$, moving one excess particle by a step of $P$ (or to the sink) without increasing the degree. Collecting these linear equations over all non-squarefree monomials of degree at most $m$ produces a finite linear system $(I - H(z)) u = v$, where $v$ is a linear combination of squarefree monomials and $H(1)$ is the substochastic transition matrix of one step of excess-particle routing among non-squarefree monomials of degree at most $m$. Since every excess particle eventually reaches $\partial$ with probability $1$, the matrix $H(1)$ has spectral radius strictly less than $1$, so $\det(I - H(1)) \ne 0$. Hence $\det(I - H(z))$ is a nonzero polynomial, $I - H(z)$ is invertible over $\R(z)$, and the squarefree monomials span $\mathcal{A}_V$. On the other hand, the second identity in \eqref{eq:alg} expresses all $2^{|V|}$ basis measures $\delta_T$ ($T \subseteq V$) in the image of the evaluation map $p(A) \mapsto p(A)\delta_\varnothing$. Therefore $\dim_{\R(z)} \mathcal{A}_V = 2^{|V|}$, the squarefree monomials form a basis of $\mathcal{A}_V$, and evaluation on $\delta_\varnothing$ is a vector-space isomorphism from $\mathcal{A}_V$ onto measures on $\{0,1\}^V$. The same argument applies on each reduced graph $V \setminus D$.
+Work over the field $\R(z)$ of rational functions of~$z$ (or over~$\R$ when $z = 1$), and let $\mathcal{A}_V$ be the commutative $\R(z)$-algebra generated by $(A_i)_{i \in V}$ subject to $A_i^2 = A_i B_i$ ($i \in V$). For each fixed degree bound $m \geq 1$, rewriting each non-squarefree monomial of degree at most~$m$ by replacing one factor~$A_i^2$ with~$A_i B_i$ produces a finite linear system $(I - H(z)) u = v$, where $v$ is a linear combination of squarefree monomials and $H(1)$ is the substochastic transition matrix of moving one excess particle until it becomes squarefree or exits to~$\partial$. Because every excess particle eventually exits with probability~$1$, $H(1)$ has spectral radius strictly less than~$1$, so $\det(I - H(1)) \ne 0$ and $I - H(z)$ is invertible over~$\R(z)$. Hence the $2^{|V|}$ squarefree monomials $\prod_{i \in S} A_i$ ($S \subseteq V$) span~$\mathcal{A}_V$. By the second identity in~\eqref{eq:alg}, evaluation on~$\delta_\varnothing$ maps~$\mathcal{A}_V$ onto the $2^{|V|}$-dimensional space $\mathcal{M}(V)$ over~$\R(z)$, so it is a vector-space isomorphism, and the same holds on every reduced network $V \setminus D$.
 
-Because $(A_j^D)_{j \in V}$ satisfies the defining relations $A_i^D(A_i^D - B_i^D) = 0$ of $\mathcal{A}_V$, substitution $A_j \mapsto A_j^D$ defines an algebra homomorphism $\mathcal{A}_V \to \mathcal{A}_{V \setminus D}$, and via the evaluation isomorphisms a linear map $q_D = q_D(z)$ from measures on $\{0,1\}^V$ to measures on $\{0,1\}^{V \setminus D}$ satisfying
-\[
- q_D\big(p(A)\delta_\varnothing\big) = p(A^D)\delta_\varnothing^{(V \setminus D)}.
-\]
-By \eqref{eq:alg}, $q_D(\delta_T) = \prod_{i \in T} R_i^D \delta_\varnothing^{(V \setminus D)}$ is a polynomial in $z$ for every $T \subseteq V$, so $q_D(z)$ has polynomial matrix entries in the standard bases and may be evaluated at $z = 1$. By construction, $q_D A_j = A_j^D q_D$ for all $j \in V$, and successive substitutions compose to the substitution for the union in either order: $q_{D_2}^{(V \setminus D_1)} q_{D_1} = q_{D_1 \cup D_2}$ for disjoint $D_1, D_2 \subseteq V$.
-
-Let $e_D$ embed measures on $\{0,1\}^{V \setminus D}$ into measures on $\{0,1\}^V$ with all sites of $D$ empty. By \eqref{eq:alg}, $q_D e_D = \id$. For singletons $D = \{i\}$, abbreviate $q_i = q_{\{i\}}$ and $Q_i = e_{\{i\}} q_i$. Since $R_i^{\{i\}} = -a_i B_i^{\{i\}}$, decomposing any measure $\mu$ on $\{0,1\}^V$ into its unnormalized slices $\mu_i^0, \mu_i^1$ on $\{0,1\}^{V \setminus \{i\}}$ according to $\eta_i = 0$ or $\eta_i = 1$ yields
+Because $(A_j^D)_{j \in V}$ satisfies the defining relations of~$\mathcal{A}_V$, substitution $A_j \mapsto A_j^D$ yields an algebra homomorphism $\mathcal{A}_V \to \mathcal{A}_{V \setminus D}$ and therefore a linear map $q_D = q_D(z)\colon \mathcal{M}(V) \to \mathcal{M}(V \setminus D)$ satisfying $q_D(p(A)\delta_\varnothing) = p(A^D)\delta_\varnothing^{(V \setminus D)}$. By~\eqref{eq:alg}, $q_D(\delta_T) = \prod_{i \in T} R_i^D \delta_\varnothing^{(V \setminus D)}$ has polynomial entries in~$z$, so $q_D(z)$ may be evaluated at $z = 1$. By construction, $q_D A_j = A_j^D q_D$ for all $j \in V$, and $q_{D_2}^{(V \setminus D_1)} q_{D_1} = q_{D_1 \cup D_2}$ for disjoint $D_1, D_2 \subseteq V$. Let $e_D\colon \mathcal{M}(V \setminus D) \to \mathcal{M}(V)$ embed measures with all sites of~$D$ empty; then $q_D e_D = \id$. For singletons $D = \{i\}$, write $q_i = q_{\{i\}}$ and $Q_i = e_{\{i\}} q_i$. Since $R_i^{\{i\}} = -a_i B_i^{\{i\}}$, decomposing $\mu \in \mathcal{M}(V)$ into its unnormalized slices $\mu_i^0, \mu_i^1 \in \mathcal{M}(V \setminus \{i\})$ at $\eta_i = 0$ and $\eta_i = 1$ yields
 \begin{equation}\label{eq:projection}
- q_i \mu = \mu_i^0 - a_i B_i^{\{i\}} \mu_i^1.
+ q_i \mu = \mu_i^0 - a_i B_i^{\{i\}} \mu_i^1\,,
 \end{equation}
-This formula holds inside each reduced graph $V \setminus D$ ($i \notin D$) as well. In particular, $Q_i$ has negative entries in general. However, on any active-addition product $\prod_{j \in V} A_j^{h_j} \delta_\varnothing$, the projection $q_i$ yields $\prod_{j \in V} (A_j^{\{i\}})^{h_j} \delta_\varnothing^{(V \setminus \{i\})}$, which is precisely the unnormalized exit-weighted terminal law on the event that site $i$ receives no input (neither initially nor by jumps).
+and the identical formula holds inside every reduced network $V \setminus D$ for $i \notin D$. On active-addition products $\prod_{j \in V} A_j^{h_j}\delta_\varnothing$, the projection~$q_i$ yields the unnormalized exit-weighted terminal law restricted to outcomes in which site~$i$ receives no particles.
 
+\section{Positivity and single-particle addition}\label{sec:cone}
 
-\section{Positivity and the effect of one more input}\label{sec:cone}
+In this section we set $z = 1$, introduce the cone~$\mathcal{K}$ of nonnegative measures whose site-exclusion projections are nonnegative, and prove input monotonicity~\eqref{eq:input} by iterating a killed-walk recursion (Lemmas~\ref{le:preserve} and~\ref{le:diff}).
 
-In this section we set $z = 1$. Define the cone of nonnegative measures
-\[
- \mathcal{K} = \big\{\mu \ge 0 : Q_i \mu \ge 0 \text{ for all } i \in V\big\},
-\]
-where all inequalities are entrywise in the standard basis $\{\delta_T : T \subseteq V\}$. By the probabilistic interpretation at the end of Section~\ref{sec:algebra}, $\mathcal{L}_V(h) \in \mathcal{K}$ for every $h \in \N_0^V$.
+Define
+\begin{equation*}
+ \mathcal{K} = \big\{\mu \in \mathcal{M}(V) : \mu \geq 0 \text{ and } Q_i \mu \geq 0 \text{ for all } i \in V\big\}\,,
+\end{equation*}
+with entrywise inequalities in the standard basis. By the probabilistic interpretation at the end of Section~\ref{sec:algebra}, $\mathcal{L}_V(h) \in \mathcal{K}$ for every $h \in \N_0^V$.
 
 \begin{lemma}\label{le:preserve}
-For every $\mu \in \mathcal{K}$ and all $i, j \in V$,
-\[
- Q_i Q_j \mu \le Q_i \mu.
-\]
-Consequently, $M_j = \id - s_j Q_j$ maps $\mathcal{K}$ into $\mathcal{K}$ without increasing total mass ($\|M_j \mu\|_1 \le \|\mu\|_1$).
+For every $\mu \in \mathcal{K}$ and all $i, j \in V$, we have $Q_i Q_j \mu \leq Q_i \mu$. Consequently, the operator $M_j = \id - s_j Q_j$ maps~$\mathcal{K}$ into~$\mathcal{K}$ with $\|M_j \mu\|_1 \leq \|\mu\|_1$.
 \end{lemma}
 
 \begin{proof}
-The case $i = j$ holds by idempotence ($Q_i^2 = Q_i$). Suppose $i \ne j$, and put $\nu = q_j \mu \ge 0$ on $\{0,1\}^{V \setminus \{j\}}$. Applying \eqref{eq:projection} at $i$ to $Q_j \mu = e_{\{j\}} \nu$ gives
-\[
- q_i Q_j \mu = (e_{\{j\}} \nu)_i^0 - a_i B_i^{\{i\}} (e_{\{j\}} \nu)_i^1.
-\]
-Since $(e_{\{j\}} \nu)_i^1 \ge 0$ and the matrix $B_i^{\{i\}}$ has nonnegative entries whose outcomes avoiding $j$ form precisely $e_{\{j\}}^{(V \setminus \{i\})} B_i^{\{i,j\}}$, discarding all other outcomes of $B_i^{\{i\}} (e_{\{j\}} \nu)_i^1$ gives an upper bound equal to the projection at $i$ in the reduced graph $V \setminus \{j\}$, embedded with $j$ empty. Embedding with $i$ empty gives
-\[
- Q_i Q_j \mu \le e_{\{i,j\}} q_{\{i,j\}} \mu.
-\]
-Conversely, compute $q_{\{i,j\}} \mu$ by first projecting off $i$ to obtain $q_i \mu \ge 0$, and then projecting off $j$ in $V \setminus \{i\}$ via \eqref{eq:projection}:
-\[
- q_{\{i,j\}} \mu = (q_i \mu)_j^0 - a_j B_j^{\{i,j\}} (q_i \mu)_j^1 \le (q_i \mu)_j^0.
-\]
-Embedding with $i, j$ empty gives $e_{\{i,j\}} q_{\{i,j\}} \mu \le Q_i \mu$, proving $Q_i Q_j \mu \le Q_i \mu$.
+If $i = j$, then $Q_i^2 = Q_i$ because $q_i e_{\{i\}} = \id$. Suppose $i \ne j$, and let $\nu = q_j \mu \geq 0$ on $\{0, 1\}^{V \setminus \{j\}}$. Applying~\eqref{eq:projection} at~$i$ to $Q_j \mu = e_{\{j\}}\nu$ gives $q_i Q_j \mu = (e_{\{j\}}\nu)_i^0 - a_i B_i^{\{i\}}(e_{\{j\}}\nu)_i^1$. Since $(e_{\{j\}}\nu)_i^1 \geq 0$, discarding from the subtracted term all outcomes that visit~$j$ gives an upper bound equal to the projection at~$i$ in $V \setminus \{j\}$ embedded with~$j$ empty; embedding with~$i$ empty gives $Q_i Q_j \mu \leq e_{\{i,j\}} q_{\{i,j\}}\mu$. Conversely, projecting off~$i$ first and then off~$j$ in $V \setminus \{i\}$ via~\eqref{eq:projection} yields $q_{\{i,j\}}\mu = (q_i \mu)_j^0 - a_j B_j^{\{i,j\}}(q_i \mu)_j^1 \leq (q_i \mu)_j^0$ (since $q_i \mu \geq 0$), and embedding with $i, j$ empty gives $e_{\{i,j\}} q_{\{i,j\}}\mu \leq Q_i \mu$.
 
-By \eqref{eq:projection}, $0 \le Q_j \mu \le e_{\{j\}} \mu_j^0 \le \mu$, so $M_j \mu = \mu - s_j Q_j \mu \ge (1 - s_j)\mu \ge 0$, $\|M_j \mu\|_1 \le \|\mu\|_1$, and
-\[
- Q_i M_j \mu = Q_i \mu - s_j Q_i Q_j \mu \ge (1 - s_j) Q_i \mu \ge 0 \qquad (i \in V).
-\]
-Thus $M_j \mu \in \mathcal{K}$.
+By~\eqref{eq:projection}, $0 \leq Q_j \mu \leq e_{\{j\}}\mu_j^0 \leq \mu$. Hence $M_j \mu = \mu - s_j Q_j \mu \geq (1 - s_j)\mu \geq 0$, $\|M_j \mu\|_1 \leq \|\mu\|_1$, and $Q_i M_j \mu = Q_i \mu - s_j Q_i Q_j \mu \geq (1 - s_j) Q_i \mu \geq 0$ for all $i \in V$.
 \end{proof}
 
 \begin{lemma}\label{le:diff}
-If $\mu \in \mathcal{K}$ and $f : \{0,1\}^V \to \R$ is coordinatewise nondecreasing, then $\langle f, (A_i - \id)\mu \rangle \ge 0$ for every $i \in V$.
+If $\mu \in \mathcal{K}$ and $f\colon \{0, 1\}^V \to \R$ is coordinatewise nondecreasing, then $\langle f, (A_i - \id)\mu \rangle \geq 0$ for every $i \in V$.
 \end{lemma}
 
 \begin{proof}
-Under the isomorphism of Section~\ref{sec:algebra}, the $2^{|V|-1}$ squarefree monomials containing $A_i$ lie in $\ker q_i$, while the remaining $2^{|V|-1}$ squarefree monomials map under $q_i$ to a basis of measures on $\{0,1\}^{V \setminus \{i\}}$. Hence $\ker q_i = \operatorname{im}(\id - Q_i)$ is spanned by $\{A_i \nu : \nu \in \R^{\{0,1\}^V}\}$. By \eqref{eq:alg}, $(A_i - B_i) A_i = 0$, so $(A_i - B_i)(\id - Q_i) = 0$. Using $s_i R_i = A_i - (1 - s_i) B_i$ and $B_i = \sum_{j \in V} P_{ij} A_j + P_{i\partial} \id$, we obtain the exact recursion
+Under the isomorphism of Section~\ref{sec:algebra}, the $2^{|V|-1}$ squarefree monomials containing~$A_i$ lie in $\ker q_i$, while the remaining $2^{|V|-1}$ squarefree monomials map under~$q_i$ to a basis of $\mathcal{M}(V \setminus \{i\})$. Thus $\ker q_i = \operatorname{im}(\id - Q_i)$ is spanned by $\{A_i \nu : \nu \in \mathcal{M}(V)\}$, so~\eqref{eq:alg} gives $(A_i - B_i)(\id - Q_i) = 0$. Using $s_i R_i = A_i - (1 - s_i) B_i$ and $B_i = \sum_{j \in V} P_{ij} A_j + P_{i\partial}\id$, we obtain the exact recursion
 \begin{equation}\label{eq:diff}
- (A_i - \id)\mu = s_i (R_i - \id) Q_i \mu + \sum_{j \in V} P_{ij} (A_j - \id) M_i \mu.
+ (A_i - \id)\mu = s_i(R_i - \id) Q_i \mu + \sum_{j \in V} P_{ij}(A_j - \id) M_i \mu\,,
 \end{equation}
-Indeed, the sum on the right equals $(B_i - \id)(\mu - s_i Q_i \mu)$, so the right-hand side equals $(A_i - B_i) Q_i \mu + (B_i - \id)\mu = (A_i - \id)\mu$.
+because the sum equals $(B_i - \id)(\mu - s_i Q_i \mu)$ and collecting terms leaves $(A_i - B_i) Q_i \mu + (B_i - \id)\mu = (A_i - \id)\mu$.
 
-Because $Q_i \mu \ge 0$ is supported on configurations with site $i$ empty and $R_i$ inserts a sleeper at $i$ on every such configuration, monotonicity of $f$ yields $\langle f, s_i(R_i - \id) Q_i \mu \rangle \ge 0$. Iterating \eqref{eq:diff} $l$ times along the killed random walk with transition matrix $P$, updating the current measure $\nu \in \mathcal{K}$ to $M_k \nu \in \mathcal{K}$ before each jump out of $k$, every intermediate first term pairs nonnegatively with $f$ by Lemma~\ref{le:preserve}. After $l$ iterations, the remaining pairing has absolute value at most $2 \|f\|_\infty \|\mu\|_1 \sum_{j \in V} (P^l)_{ij}$, which tends to $0$ as $l \to \infty$ because $P$ has spectral radius strictly less than $1$.
+Since $Q_i \mu \geq 0$ is supported on configurations with~$i$ empty and~$R_i$ inserts a sleeper at~$i$, monotonicity of~$f$ gives $\langle f, s_i(R_i - \id) Q_i \mu \rangle \geq 0$. Iterating~\eqref{eq:diff} $\ell$ times along the killed walk~$P$, applying~$M_k$ before each jump out of~$k$, keeps every intermediate measure in~$\mathcal{K}$ with $\ell^1$-norm at most $\|\mu\|_1$ by Lemma~\ref{le:preserve}. Every first term pairs nonnegatively with~$f$, and the remaining tail has absolute value at most $2 \|f\|_\infty \|\mu\|_1 \sum_{j \in V} (P^\ell)_{ij} \to 0$ as $\ell \to \infty$ since~$P$ has spectral radius strictly less than~$1$.
 \end{proof}
 
-Applying Lemma~\ref{le:diff} to $\mathcal{L}_V(h) \in \mathcal{K}$ and iterating one particle at a time proves \eqref{eq:input}.
+Applying Lemma~\ref{le:diff} to $\mathcal{L}_V(h) \in \mathcal{K}$ and iterating one particle at a time proves~\eqref{eq:input}.
 
+\section{Lower thresholds on sink exits}\label{sec:exits}
 
-\section{Keeping track of exits}\label{sec:exits}
+In this section we restore the formal indeterminate~$z$ tracking designated sink exits and verify that tail positivity of $q_i(z)\mu(z)$ is preserved by particle additions and by lower thresholds on the exit count.
 
-Restore the formal weight $z$ for designated exits to the sink. For a measure-valued polynomial $g(z) = \sum_{k \ge 0} z^k g_k$ and any integer $r \in \Z$, define its tail sum $T_r g = \sum_{k \ge \max(r, 0)} g_k$. Consider polynomials $\mu(z) = \sum_{k \ge 0} z^k \mu_k$ with nonnegative coefficients $\mu_k \ge 0$ satisfying
+For a measure-valued polynomial $g(z) = \sum_{k \geq 0} z^k g_k$ and an integer $r \in \Z$, define the tail sum $T_r g = \sum_{k \geq \max(r, 0)} g_k$. Consider polynomials $\mu(z) = \sum_{k \geq 0} z^k \mu_k$ with nonnegative coefficient measures $\mu_k \geq 0$ satisfying
 \begin{equation}\label{eq:tails}
- T_r\big(q_i(z)\mu(z)\big) \ge 0 \qquad (i \in V,\ r \in \Z).
+ T_r\big(q_i(z)\mu(z)\big) \geq 0 \qquad \text{for all } i \in V \text{ and } r \in \Z\,.
 \end{equation}
-The empty state $\delta_\varnothing$ satisfies \eqref{eq:tails}. We show that \eqref{eq:tails} is preserved under two operations:
+
+\begin{lemma}\label{le:tails}
+The empty state $\delta_\varnothing$ satisfies~\eqref{eq:tails}, and~\eqref{eq:tails} is preserved by the following two operations:
 \begin{enumerate}
-\item multiplying by $A_j(z)$ for a specified $j \in V$ (adding an active particle at $j$, stabilizing, and adding the new designated exits to the count);
-\item truncating below a specified integer $b \ge 0$, replacing $\mu(z)$ by $\nu(z) = \sum_{k \ge b} z^k \mu_k$ (discarding outcomes with current exit count strictly less than $b$).
+ \item[(1)] multiplying $\mu(z)$ by $A_j(z)$ for a fixed $j \in V$;
+ \item[(2)] truncating $\mu(z)$ below a fixed integer $b \geq 0$, replacing $\mu(z)$ by $\nu(z) = \sum_{k \geq b} z^k \mu_k$.
 \end{enumerate}
+In particular, after a finite sequence of operations~(1) and~(2) starting from~$\delta_\varnothing$, evaluating at $z = 1$ yields $\mu(1) \in \mathcal{K}$.
+\end{lemma}
 
-For operation~1, intertwining gives $q_i(z) A_j(z) \mu(z) = A_j^{\{i\}}(z) q_i(z) \mu(z)$. Writing $A_j^{\{i\}}(z) = \sum_{m \ge 0} z^m C_m$ with entrywise nonnegative matrices $C_m$, we have
-\[
- T_r\big(A_j^{\{i\}}(z) q_i(z) \mu(z)\big) = \sum_{m \ge 0} C_m T_{r-m}\big(q_i(z)\mu(z)\big) \ge 0.
-\]
-For operation~2, write $B_i^{\{i\}}(z) = \sum_{m \ge 0} z^m D_m$ with entrywise nonnegative matrices $D_m$. By \eqref{eq:projection}, for $r \ge b$,
+\begin{proof}
+Condition~\eqref{eq:tails} is immediate for $\delta_\varnothing$. For operation~(1), write $A_j^{\{i\}}(z) = \sum_{m \geq 0} z^m C_m$ with entrywise nonnegative matrices~$C_m$. Intertwining gives
+\begin{equation*}
+ T_r\big(q_i(z) A_j(z)\mu(z)\big) = T_r\big(A_j^{\{i\}}(z) q_i(z)\mu(z)\big) = \sum_{m \geq 0} C_m T_{r - m}\big(q_i(z)\mu(z)\big) \geq 0\,.
+\end{equation*}
+For operation~(2), write $B_i^{\{i\}}(z) = \sum_{m \geq 0} z^m D_m$ with entrywise nonnegative matrices~$D_m$. By~\eqref{eq:projection}, for every $r \geq b$,
 \begin{align*}
- T_r\big(q_i(z)\nu(z)\big) &= \sum_{k \ge r} (\mu_k)_i^0 - a_i \sum_{m \ge 0} D_m \sum_{k \ge \max(b,\, r-m)} (\mu_k)_i^1 \\
- &\ge \sum_{k \ge r} (\mu_k)_i^0 - a_i \sum_{m \ge 0} D_m \sum_{k \ge r-m} (\mu_k)_i^1
- = T_r\big(q_i(z)\mu(z)\big) \ge 0,
+ T_r\big(q_i(z)\nu(z)\big)
+ &= \sum_{k \geq r} (\mu_k)_i^0 - a_i \sum_{m \geq 0} D_m \sum_{k \geq \max(b,\, r - m)} (\mu_k)_i^1 \\
+ &\geq \sum_{k \geq r} (\mu_k)_i^0 - a_i \sum_{m \geq 0} D_m \sum_{k \geq r - m} (\mu_k)_i^1
+ = T_r\big(q_i(z)\mu(z)\big) \geq 0\,,
 \end{align*}
-since $\mu_k \ge 0$ and each $D_m$ is entrywise nonnegative. For $r < b$, since $\nu(z)$ has no terms of degree below $b$ and $B_i^{\{i\}}(z)$ has only nonnegative powers of $z$, we have $T_r(q_i(z)\nu(z)) = T_b(q_i(z)\nu(z)) \ge 0$.
+since $\mu_k \geq 0$ and each~$D_m$ is entrywise nonnegative. For $r < b$, we have $T_r(q_i(z)\nu(z)) = T_b(q_i(z)\nu(z)) \geq 0$ because $\nu(z)$ has no powers below~$z^b$. Evaluating at $z = 1$ gives $q_i(1)\mu(1) = T_0(q_i(z)\mu(z)) \geq 0$ for all $i \in V$, so $\mu(1) \in \mathcal{K}$.
+\end{proof}
 
-In particular, after any finite sequence of operations~1 and~2 starting from $\delta_\varnothing$, evaluating at $z = 1$ gives $q_i(1)\mu(1) = T_0(q_i(z)\mu(z)) \ge 0$ for all $i \in V$, hence $\mu(1) \in \mathcal{K}$. Note that this argument never conditions on an exact exit count, only on lower thresholds.
+\section{Changing the instructions at one site}\label{sec:modify}
 
+In this section we complete the proof of Theorem~\ref{th:main} by proving domain monotonicity~\eqref{eq:domain}.
 
-\section{Changing the instructions at one site}
+\begin{proof}[Proof of~\eqref{eq:domain} in Theorem~\ref{th:main}]
+Removing vertices one at a time, it suffices to consider $U = V \setminus \{x\}$ for a single $x \in V$. Fix $h \in \N_0^V$. For each integer $k \geq 1$, modify the stack at~$x$ by replacing the $k$th and all subsequent instructions at~$x$ with jumps to~$\partial$, leaving the first $k - 1$ instructions at~$x$ and all stacks on~$U$ unchanged. Let $\xi_k \in \{0, 1\}^V$ be the resulting terminal configuration from~$h$, and let $\xi_\infty \in \{0, 1\}^V$ be the terminal configuration under the unmodified stacks.
 
-We now prove \eqref{eq:domain}. By removing vertices one at a time, it suffices to consider $U = V \setminus \{x\}$ for a single $x \in V$. Fix $h \in \N_0^V$. For each integer $k \ge 1$, modify the stack at $x$ by replacing the $k$th and all subsequent instructions at $x$ by jumps to $\partial$, leaving the first $k - 1$ instructions at $x$ and all stacks on $U$ unchanged. Let $\xi_k \in \{0,1\}^V$ be the resulting terminal configuration from $h$, and let $\xi_\infty \in \{0,1\}^V$ be the terminal configuration under the unmodified stacks.
+Execute the following legal toppling order: first stabilize~$U$ completely while keeping~$x$ frozen; thereafter, whenever~$x$ is active, execute the next instruction at~$x$ and stabilize~$U$ completely again. Under this order,
+\begin{equation*}
+ \mathcal{L}(\xi_1)|_U = \mathcal{L}_U(h|_U) \qquad \text{and} \qquad \xi_k \longrightarrow \xi_\infty \quad \text{almost surely as } k \to \infty\,,
+\end{equation*}
+because for $k = 1$ every particle at~$x$ exits immediately to~$\partial$, and almost surely the unmodified stabilization executes finitely many instructions at~$x$.
 
-Use the following legal toppling order: first stabilize $U$ completely while holding $x$ frozen; then, whenever $x$ is active, execute the next instruction at $x$ and stabilize $U$ completely again. Stabilization finishes as soon as both $U$ and $x$ are stable. Under this order,
-\[
- \mathcal{L}(\xi_1)|_U = \mathcal{L}_U(h|_U), \qquad \xi_k \longrightarrow \xi_\infty \quad \text{almost surely as } k \to \infty,
-\]
-since for $k = 1$ all particles at $x$ are ejected directly to $\partial$, and almost surely the unmodified stabilization executes only finitely many instructions at $x$.
-
-Fix $k \ge 1$ and condition on any deterministic realization of the first $k - 1$ unmodified instructions at $x$. Let $\nu$ be the unnormalized distribution on $\{0,1\}^U$ of the stable configuration on $U$ immediately before the $k$th instruction at $x$ is reached, assigning weight $0$ to realizations that terminate before reaching the $k$th instruction. We claim that $\nu \in \mathcal{K}_U$ (the cone of Section~\ref{sec:cone} for the network $U$).
-
-To prove this claim, apply Section~\ref{sec:exits} on $U$ with jumps from $U$ to $x$ as the designated $z$-weighted sink edges. Start from $\delta_\varnothing^{(U)}$ and apply operation~1 for each initial active particle in $h|_U$. Let $D$ track the deterministic number of jump instructions among the prefix of the first $k - 1$ instructions at $x$ processed so far (initially $D = 0$). If $r$ particles have jumped from $U$ to $x$ so far and stabilization has not terminated, then the number of particles currently at $x$ is $h_x + r - D$. Process the fixed instructions $1, \ldots, k - 1$ at $x$ in order:
+Fix $k \geq 1$ and condition on a deterministic realization of the first $k - 1$ unmodified instructions at~$x$. Let $\nu$ be the unnormalized distribution on $\{0, 1\}^U$ of the stable configuration on~$U$ immediately before the $k$th instruction at~$x$ is executed, assigning weight~$0$ to outcomes that stabilize before reaching the $k$th instruction. We show that $\nu$ lies in the cone~$\mathcal{K}_U$ of Section~\ref{sec:cone} for the network~$U$. Apply Lemma~\ref{le:tails} on~$U$, designating all jumps from~$U$ to~$x$ as the $z$-weighted sink edges. Starting from $\delta_\varnothing^{(U)}$, apply operation~(1) for each initial active particle in $h|_U$. Track the deterministic number~$D$ of jump instructions among the prefix of the first $k - 1$ instructions at~$x$ processed so far (initially $D = 0$). Whenever~$r$ particles have jumped from~$U$ to~$x$ and stabilization has not terminated, site~$x$ holds $h_x + r - D$ particles. Process the fixed instructions $1, \ldots, k - 1$ at~$x$ sequentially:
 \begin{itemize}
-\item For each jump instruction (to some $j \in U \cup \{\partial\}$), impose that $h_x + r - D \ge 1$ by applying operation~2 with threshold $b = \max(0, D + 1 - h_x)$, increment $D$ by $1$, and if $j \in U$ apply operation~1 (operator $A_j(z)$) to add the jumping particle at $j$ and stabilize $U$.
-\item For each sleep-attempt instruction, impose that $h_x + r - D \ge 2$ by applying operation~2 with threshold $b = \max(0, D + 2 - h_x)$: indeed, if $x$ held only one particle, it would fall asleep and finish the stabilization immediately because $U$ is already stable.
+ \item For a jump instruction to $j \in U \cup \{\partial\}$, impose $h_x + r - D \geq 1$ by operation~(2) with $b = \max(0, D + 1 - h_x)$, increment~$D$ by~$1$, and if $j \in U$ apply operation~(1) with $A_j(z)$ to add the jumping particle at~$j$ and stabilize~$U$.
+ \item For a sleep-attempt instruction, impose $h_x + r - D \geq 2$ by operation~(2) with $b = \max(0, D + 2 - h_x)$, because if~$x$ held only one particle then it would fall asleep and finish the stabilization immediately since~$U$ is stable.
 \end{itemize}
-Finally, apply operation~2 with threshold $b = \max(0, D + 1 - h_x)$ to ensure at least one particle is at $x$ to reach the $k$th instruction. Evaluating at $z = 1$ produces $\nu$, so $\nu \in \mathcal{K}_U$ by Section~\ref{sec:exits}.
+Finally, apply operation~(2) with $b = \max(0, D + 1 - h_x)$ to ensure at least one particle is at~$x$ to reach the $k$th instruction. Evaluating at $z = 1$ yields $\nu \in \mathcal{K}_U$ by Lemma~\ref{le:tails}.
 
-Now couple $\xi_k$ and $\xi_{k+1}$ using the same stacks on $U$ and the same first $k - 1$ instructions at $x$, and expose the $k$th unmodified instruction at $x$ independently. On the event that the $k$th instruction is never reached, $\xi_k = \xi_{k+1}$. Otherwise, for $\xi_k$, all particles at $x$ are immediately ejected to $\partial$, leaving $x$ empty and $U$ in its current configuration (unnormalized law $\nu$). For $\xi_{k+1}$, all instructions at $x$ after the $k$th are sink jumps:
+Now couple $\xi_k$ and $\xi_{k+1}$ using the same stacks on~$U$ and the same first $k - 1$ instructions at~$x$, and reveal the $k$th unmodified instruction at~$x$ independently. On the event that the $k$th instruction is never reached, $\xi_k = \xi_{k+1}$. Otherwise, in~$\xi_k$ site~$x$ empties to~$\partial$ while~$U$ keeps its current configuration (unnormalized law~$\nu$). In~$\xi_{k+1}$, all instructions at~$x$ after the $k$th are jumps to~$\partial$:
 \begin{itemize}
-\item If the $k$th instruction is a sleep attempt, $U$ is unchanged and $x$ either retains a sleeper or becomes empty, so $\xi_k \le \xi_{k+1}$ pointwise.
-\item If the $k$th instruction is a jump to $\partial$, then $\xi_k = \xi_{k+1}$ pointwise.
-\item If the $k$th instruction is a jump to $j \in U$, then all remaining particles at $x$ (and any later arrivals at $x$) are ejected to $\partial$, so $\xi_{k+1}$ has $x$ empty and its configuration on $U$ is obtained by applying $A_j^{(U)}$ to the fresh unused stacks on $U$, giving unnormalized law $A_j^{(U)} \nu$.
+ \item if the $k$th instruction is a sleep attempt, then~$U$ is unchanged and~$x$ either retains a sleeper or becomes empty, so $\xi_k \leq \xi_{k+1}$ pointwise;
+ \item if the $k$th instruction is a jump to~$\partial$, then $\xi_k = \xi_{k+1}$ pointwise;
+ \item if the $k$th instruction is a jump to $j \in U$, then all remaining particles at~$x$ and all later arrivals at~$x$ are ejected to~$\partial$, so $\xi_{k+1}$ has~$x$ empty and its restriction to~$U$ is obtained by applying $A_j^{(U)}$ to the fresh unused stacks on~$U$, yielding unnormalized law $A_j^{(U)}\nu$.
 \end{itemize}
-For any coordinatewise nondecreasing function $f : \{0,1\}^V \to \R$, letting $f_0(\sigma) = f(\sigma, 0)$, Lemma~\ref{le:diff} applied to $\nu \in \mathcal{K}_U$ gives $\langle f_0, (A_j^{(U)} - \id)\nu \rangle \ge 0$. Averaging over the first $k - 1$ instructions and the $k$th instruction at $x$ gives $\mathcal{L}(\xi_k) \st \mathcal{L}(\xi_{k+1})$. Letting $k \to \infty$ gives $\mathcal{L}(\xi_1) \st \mathcal{L}(\xi_\infty)$, and restricting to $U$ yields $\mathcal{L}_U(h|_U) \st \mathcal{L}_V(h)|_U$. Removing vertices one by one yields \eqref{eq:domain} for any $U \subseteq V$, completing the proof of Theorem~\ref{th:main}.
+For every coordinatewise nondecreasing $f\colon \{0, 1\}^V \to \R$, letting $f_0(\sigma) = f(\sigma, 0)$, Lemma~\ref{le:diff} applied to $\nu \in \mathcal{K}_U$ gives $\langle f_0, (A_j^{(U)} - \id)\nu \rangle \geq 0$. Averaging over the first~$k$ instructions at~$x$ yields $\mathcal{L}(\xi_k) \st \mathcal{L}(\xi_{k+1})$. Letting $k \to \infty$ gives $\mathcal{L}(\xi_1) \st \mathcal{L}(\xi_\infty)$, and restricting to~$U$ yields $\mathcal{L}_U(h|_U) \st \mathcal{L}_V(h)|_U$. Iterating over vertices establishes~\eqref{eq:domain}.
+\end{proof}
+
+The backward-modification strategy in this section adapts the argument of \citet[Lemma~7 and Section~3]{Forien}, which compared total particle counts on~$\Z$.
 
 \begin{thebibliography}{9}
-\bibitem{Forien}
+\bibitem[Forien(2025)]{Forien}
 N.~Forien,
 \emph{A new proof of superadditivity and of the density conjecture for Activated Random Walks on the line},
-\href{https://arxiv.org/abs/2502.02579}{arXiv:2502.02579}.
+\href{https://arxiv.org/abs/2502.02579}{arXiv:2502.02579}, 2025.
 
-\bibitem{LL24}
+\bibitem[Levine and Liang(2024)]{LL24}
 L.~Levine and F.~Liang,
 \emph{Exact sampling and fast mixing of activated random walk},
 Electron.\ J.\ Probab.\ 29 (2024), Paper No.~1, 1--20,
 \href{https://arxiv.org/abs/2110.14008}{arXiv:2110.14008}.
 
-\bibitem{LS}
+\bibitem[Levine and Silvestri(2024)]{LS}
 L.~Levine and V.~Silvestri,
 \emph{Universality conjectures for activated random walk},
 Probab.\ Surv.\ 21 (2024), 1--27,
 \href{https://arxiv.org/abs/2306.01698}{arXiv:2306.01698}.
 
-\bibitem{Rolla}
+\bibitem[Rolla(2020)]{Rolla}
 L.~T.~Rolla,
-\emph{Activated random walks on $\Z^d$},
+\emph{Activated random walks on $\mathbb{Z}^d$},
 Probab.\ Surv.\ 17 (2020), 478--544,
 \href{https://arxiv.org/abs/1906.05037}{arXiv:1906.05037}.
 \end{thebibliography}
