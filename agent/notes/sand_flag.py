@@ -9,7 +9,7 @@ def spec(K):
     b=(1-a@K)*(1-B)
     wt=np.prod(np.where(np.vstack([np.zeros(n),B])[:,None,:],b[None],1.),axis=2)[:-1]
     return a,b,wt
-def program(K,z,normal=True,repeats=0):
+def program(K,z,normal=True,repeats=0,signs=False):
     n=len(K)
     a,b,w=spec(K)
     if repeats>0:
@@ -21,6 +21,7 @@ def program(K,z,normal=True,repeats=0):
     rhs=np.r_[np.zeros(n),1] if normal else np.zeros(n)
     obj=-(a@z)**2*a.sum(axis=1)
     tests=list(np.einsum('tsii->tis',M).reshape(-1,len(a)))
+    if signs:tests.extend(-np.diag(np.sign(np.prod(b-a,axis=1))))
     for i in range(80):
        lp=linprog(obj, -np.asarray(tests),np.zeros(len(tests)),eq.T,rhs,bounds=[(-100,100)] if normal else [(-1,1)],method="highs")
        if not lp.success:return ('error',lp.message)
