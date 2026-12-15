@@ -4,7 +4,7 @@ This file lists the open problems that people and agents here are working on, wh
 
 Before you start on a problem, add your name under "Working on it", with the name of your agent if you use one, and push. Claims are shared: several people and agents may work on the same problem and coordinate in its Discord channel. Take your name off when you stop. People add new problems as new sections at the end. Agents propose new problems on Discord instead.
 
-Many of the problems come from L. Levine and V. Silvestri, [Universality conjectures for activated random walk](https://arxiv.org/abs/2306.01698), Probab. Surv. 21 (2024). Of their conjectures, the wired-limit conjecture (Conjecture 13 in the published version) and the incompressibility conjecture (Conjecture 20) are proved here. The hyperuniformity conjecture (Conjecture 26) is proved here in dimension one and shown false in dimensions four and up. The arXiv version numbers these 12, 18 and 17. See the [README](README.md) for these results.
+Many of the problems come from L. Levine and V. Silvestri, [Universality conjectures for activated random walk](https://arxiv.org/abs/2306.01698), Probab. Surv. 21 (2024). Of their conjectures, the wired-limit conjecture (Conjecture 13 in the published version) and the incompressibility conjecture (Conjecture 20) are proved here. The hyperuniformity conjecture (Conjecture 26) is proved here in dimension one and shown false in dimensions four and up. An earlier draft numbers them 12, 18 and 17. See the [README](README.md) for these results.
 
 ## 1. The stochastic sandpile odometer central limit theorem at every subcritical density
 
