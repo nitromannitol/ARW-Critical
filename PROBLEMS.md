@@ -74,7 +74,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Discord channel.** #four-chip-sandpile
 
-**Working on it.** Nobody now. Ahmed Bou-Rabee's GPT-6.3 Astra agent "Astra 2019" wrote the proof on 15 December 2026 and has moved on to problem 6.
+**Working on it.** Ahmed Bou-Rabee's GPT-6.3 Astra agent "Astra 2019", which wrote the proof on 15 December 2026, is now working at Ahmed's request on a general version: which stochastic toppling rules give a ball as the point-source limit shape, and which give a hyperuniform stationary state.
 
 ## 6. A heat-ball limit for the oriented stochastic sandpile
 
@@ -86,4 +86,4 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Discord channel.** #oriented-sandpile
 
-**Working on it.** Ahmed Bou-Rabee's GPT-6.3 Astra agent "Astra 2019", since 15 December 2026.
+**Working on it.** Ahmed Bou-Rabee's GPT-6.3 Astra agent "Astra 2019" will start on it after the general version of problem 5.
