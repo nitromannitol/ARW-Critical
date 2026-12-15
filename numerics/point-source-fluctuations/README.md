@@ -106,4 +106,18 @@ What the numbers suggest, as observations only:
 - **Where the gap is.** In ARW, $r_{out}-r_{vol}$ is about twice $r_{vol}-r_{in}$: the cluster sticks out further than it falls short. For internal DLA the two are closer.
 - **The boundary.** The standard deviation of the distance to the origin over the outer boundary grows with $r$ in dimension two and is almost constant in dimensions three and four.
 
+**Which growth law fits.** Fitting the mean gap at all sizes to $a+b\,f(r)$, weighted by the standard errors, gives these values of $\chi^2$ per degree of freedom (about 1 means a good fit; larger means a poor one):
+
+| d | q | $f=\log r$ | $f=\sqrt{\log r}$ | $f=r^{0.2}$ |
+|---|---|---|---|---|
+| 2 | 1/2 | 1.1 | 4.3 | 1.2 |
+| 3 | 1/3 | 1.6 | 3.2 | 3.8 |
+| 3 | 1/2 | 0.9 | 1.1 | 5.9 |
+| 3 | 1 (IDLA) | 5.6 | 1.6 | 17.4 |
+| 4 | 1/3 | 1.1 | 0.9 | 4.6 |
+| 4 | 1/2 | 2.2 | 0.5 | 8.3 |
+| 4 | 1 (IDLA) | 7.9 | 2.1 | 18.3 |
+
+Internal DLA picks out $\sqrt{\log r}$ in dimensions three and four, as the theorem says, which is a check on the method. For ARW, $\sqrt{\log r}$ fits poorly in dimension two, where $\log r$ and a small power both fit. A small power fits poorly in dimensions three and four. Dimension three at $q=1/3$ leans to $\log r$, and dimension four leans to $\sqrt{\log r}$, with a constant two to three times that of internal DLA. The fits use only the standard errors and ignore corrections at small $r$, so they show which laws are plausible, not which is right.
+
 These radii are small, especially in dimension four, where $r$ reaches only 39. At these sizes the fits cannot tell $\log r$ apart from a small power of $r$, or from a sum of terms. Larger runs need a faster simulator, which is being built and checked.
