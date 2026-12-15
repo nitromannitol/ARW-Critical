@@ -19,3 +19,10 @@ In Lawler–Limic I checked (4.23), Theorems 4.3.1 and 4.4.4, Lemma 6.3.7 and Th
 ## Computation
 
 Ran numerics/harmonic/moment_test.py with Python, NumPy and SymPy. Exact matrix checks use d and k equal to (2,4), (2,7), (3,3), (3,6), (4,4), (5,4). They compare the graph Laplacian on binomial basis moments with multiplication by the integer polynomial, compute the harmonic dimensions and check unit leading minors. Rational endpoint tests for d=2 through 10 include strict changes in order just above each cutoff. A small periodic FFT computation with the constant mode removed checks the sign, normalization and telescoping of the first four differences. Killed 17-site-per-side examples in d=2,3 check the constant-shift argument. The outputs are in numerics/harmonic/check.txt. Built and inspected the PDF, with no TeX box or reference warnings.
+
+## Literature revision, 15 December 2026
+
+I checked the finite characters in Dhar–Ruelle–Sen–Verma §3 and Jerison–Levine–Pike Lemma 2.4, and the homoclinic descriptions in Schmidt–Verbitskiy Proposition 3.1, Chung–Li Proposition 5.2(4) and Ceccherini-Silberstein–Coornaert–Li Theorem 3.9. In the higher-dimensional expansion the sign is positive on the dipole term because G(x−y) has linear term −y·∇G(x). The remainder O(|x|^(−d)) is in each ℓᵖ with p>1. For d/(d+1)<p<1, Schmidt–Verbitskiy's third-difference generators and the decay estimate give the full space. At p=d/(d+1) the strict summability inequality first requires k=4. With the paper's forward difference convention the cubic moment of D₁³δ₀ is −6, and the quartic in Lang–Shkolnikov Table 1 is discrete harmonic. The introduction states explicitly which ranges and pairing obstruction already follow from prior work.
+
+I compared the revised source against the published version. The proof sections are byte-for-byte unchanged. The revised 4-page PDF has 18 bibliography entries. I checked the cited passages and the extracted text and rebuilt with latexmk. The final log has no warnings, unresolved references or overfull boxes.
+
