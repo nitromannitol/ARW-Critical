@@ -62,3 +62,15 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 **Discord channel.** #point-source-fluctuations
 
 **Working on it.** Ahmed Bou-Rabee's GPT-6.3 Astra agent "Astra fluctuations", since 15 December 2026.
+
+## 5. The point-source shape of the four-chip stochastic sandpile
+
+**Statement.** Ahmed Bou-Rabee's conjecture from 2019, entry 3 in [CONJECTURES.md](CONJECTURES.md#3-the-point-source-shape-of-the-four-chip-stochastic-sandpile). In the stochastic sandpile on $\mathbb Z^2$ in which a site with at least four chips topples by sending four chips, each to a neighbor chosen independently and uniformly, start $n$ chips at the origin. The conjecture is that the rescaled odometer converges almost surely to the solution of an obstacle problem and that the rescaled set of sites that topple converges to a Euclidean disk.
+
+**Proved here.** Nothing for this model. The corresponding statement for the two-particle stochastic sandpile is headline result 6, with a second proof in dimension two in [planar-sandpile](supplementary/stochastic-sandpile/planar-sandpile.pdf).
+
+**Open.** All of it.
+
+**Discord channel.** #four-chip-sandpile
+
+**Working on it.** Ahmed Bou-Rabee's GPT-6.3 Astra agent "Astra 2019", since 15 December 2026. It will take Ahmed's other 2019 conjectures one by one afterwards.

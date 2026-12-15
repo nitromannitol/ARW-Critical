@@ -179,6 +179,7 @@ A longer list, from Ahmed Bou-Rabee's notes and projects since 2019 (including a
 - The stochastic sandpile odometer central limit theorem at every subcritical density, in each fixed dimension two and higher.
 - The hyperuniformity conjecture of Levine and Silvestri in dimensions two and three, and the right statement about the variance of particle counts in each dimension.
 - The order of the fluctuations of the point-source shape in each dimension two and higher.
+- The point-source shape of the four-chip stochastic sandpile in the plane.
 - The exponents of the seeded model in the dimensions above four not covered by [seed](supplementary/seeded-arw/seed.pdf), with logarithmic corrections in dimension four, and the long-range exponents at larger fixed tail exponents.
 
 ## Credits
