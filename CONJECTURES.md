@@ -17,3 +17,39 @@ Each entry gives the statement, who posed it and when, the evidence, and its sta
 **Evidence.** Simulations are running; see [numerics/point-source-fluctuations](numerics/point-source-fluctuations/README.md).
 
 **Status.** Open.
+
+## 2. Extremal inputs on an interval
+
+**Posed by** Ahmed Bou-Rabee, 13 February 2025, in a personal note.
+
+**Setting.** Run activated random walk on the interval $\{1,\dots,n\}$ with particles killed when they leave it, using one fixed set of instruction stacks. Let $X_n$ be the least number $k$ such that some initial configuration of $k$ active particles visits every site of the interval. Let $Y_n$ be the greatest number $k$ such that some initial configuration of $k$ active particles never visits either endpoint.
+
+**Question.** Do $X_n/n$ and $Y_n/n$ both converge to the stationary density of activated random walk? The note also asks about other boundary conditions and higher dimensions.
+
+**Evidence.** The note proves by gluing two blocks that $X$ is subadditive and $Y$ is superadditive. The conventions (whether an initial particle counts as a visit, and how the stacks are shared between blocks) still need to be fixed.
+
+**Status.** Open.
+
+## 3. The point-source shape of the four-chip stochastic sandpile
+
+**Posed by** Ahmed Bou-Rabee, July 2019, in an unfinished draft.
+
+**Setting.** In the stochastic Abelian sandpile on $\mathbb Z^2$, a site with at least four chips topples by sending four chips, each to a neighbor chosen independently and uniformly. Start with $n$ chips at the origin.
+
+**Question.** Does the rescaled odometer converge almost surely to a deterministic limit, the solution of an obstacle problem, and is the rescaled set of sites that topple a Euclidean disk? This would put the model in the same class as the divisible sandpile, rotor-router aggregation and internal DLA.
+
+**Evidence.** The draft outlines an approach by stochastic homogenization: regularity of the odometer by comparison with the Laplacian, a subadditive quantity built from contact sets with quadratic backgrounds, and a density identification. Headline result 6 proves the corresponding statement for the two-particle sandpile, which is a different model.
+
+**Status.** Open.
+
+## 4. A heat-ball limit for the oriented stochastic sandpile
+
+**Posed by** Ahmed Bou-Rabee, October 2019, in a short note.
+
+**Setting.** On $\mathbb Z_{\ge0}\times\mathbb Z$, where the first coordinate plays the role of time, a site with at least three chips sends three chips forward, each to one of three sites in the next layer chosen independently and uniformly. Start with $n$ chips at the origin.
+
+**Question.** Is the rescaled set of sites that topple almost surely a heat ball, the parabolic analogue of a Euclidean ball?
+
+**Evidence.** The note shows a simulation with $10^6$ chips. No proof is written.
+
+**Status.** Open.

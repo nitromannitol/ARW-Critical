@@ -160,6 +160,9 @@ Found on 13 December 2026. Its papers cite Junge, Kaufman and Meisel (2026); Lev
 [CONJECTURES.md](CONJECTURES.md) collects conjectures and questions posed by people in the group, with the evidence for each.
 
 1. [Fluctuations of the point-source shape](CONJECTURES.md#1-fluctuations-of-the-point-source-shape) (Ahmed Bou-Rabee, 14 December 2026): how large are the fluctuations of the visited set around the ball, and how do they depend on the dimension? Simulations are in [numerics/point-source-fluctuations](numerics/point-source-fluctuations/README.md).
+2. [Extremal inputs on an interval](CONJECTURES.md#2-extremal-inputs-on-an-interval) (Ahmed Bou-Rabee, 2025): on an interval with killing, do the least number of particles that can visit every site and the greatest number that can avoid both endpoints, divided by the length, both converge to the stationary density?
+3. [The point-source shape of the four-chip stochastic sandpile](CONJECTURES.md#3-the-point-source-shape-of-the-four-chip-stochastic-sandpile) (Ahmed Bou-Rabee, 2019): is the limit shape a disk, with an obstacle-problem limit for the odometer?
+4. [A heat-ball limit for the oriented stochastic sandpile](CONJECTURES.md#4-a-heat-ball-limit-for-the-oriented-stochastic-sandpile) (Ahmed Bou-Rabee, 2019): is the rescaled point-source cluster a heat ball?
 
 ## Open questions
 
