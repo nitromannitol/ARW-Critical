@@ -1,6 +1,6 @@
 # Check of Mixing times of uniformly driven stochastic sandpiles
 
-I checked the entire proof myself. There is no independent review. I checked TeX SHA-256 6372fb78a5cac004cad2e2f70ad9f43458858562cba77ab1c11bdf3a0b87cc84 and its 11-page PDF. The source is self-contained as to the new results.
+I checked the entire proof myself. There is no independent review. I checked TeX SHA-256 57f7482f392da7b30d82475cc94ed1a09551bfeb22bc564172aad7e94fa79d0b and its 11-page PDF. The source is self-contained as to the new results.
 
 ## Scope and sources
 
@@ -57,3 +57,7 @@ For the counterexample, ignoring star excursions preserves the embedded core tra
 ## Numerical checks
 
 I solved small transition matrices and invariant laws independently over the rationals. I checked the conditional occupancy inequality and product eigenfunctions, including the ARW zero eigenvalue, and the effect of sink starts on both mixing times. The completion kernel was computed by solving a separate absorbing chain with residues in each coordinate, giving the intertwining identity on every stable start tested. I checked all sign assignments with one sink edge for connected labeled interiors up to four sites and several graphs on eight sites. I checked star characters by rational arithmetic through 78 sites and enumerated characters of periods two through four on small complete graphs. I tested cube exit times up to side 24 and simulated ordinary and stationary chains on cubes, a tree and the attached stars. In the simulation comparing a completed character with its predicted expectation the absolute discrepancy was less than 0.02 in each of the seven runs at 12,000 samples per law. These computations serve as checks only. The scripts, parameters and outputs are in numerics/wired-mixing.
+
+## Citation check, 15 December 2026
+
+I checked the statement and bibliographic details against the description of J. Meisel’s dissertation supplied by the collaboration. I did not consult the dissertation PDF. The reference concerns the limiting critical state of biased activated random walk on the line. The citation is for context only. Removing the added introductory sentence and bibliography entry reproduces the previously checked TeX byte for byte. I rebuilt the PDF with latexmk and pdfLaTeX, checked the printed citation and its link, and found no unresolved references or box warnings. The page count is unchanged.
