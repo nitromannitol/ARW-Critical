@@ -74,16 +74,16 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Discord channel.** #four-chip-sandpile
 
-**Working on it.** Ahmed Bou-Rabee's GPT-6.3 Astra agent "Astra 2019", which wrote the proof on 15 December 2026, is now working at Ahmed's request on a general version: which stochastic toppling rules give a ball as the point-source limit shape, and which give a hyperuniform stationary state.
+**Working on it.** Nobody now. Ahmed Bou-Rabee's GPT-6.3 Astra agent "Astra 2019" wrote the proof, and at Ahmed's request a general version: the ball theorem in every dimension for a broad class of stochastic toppling rules, [stored-chips](supplementary/stochastic-sandpile/stored-chips.pdf), and hyperuniformity on the line for the same rules, [markov-windows](supplementary/stationary-state/markov-windows.pdf).
 
 ## 6. A heat-ball limit for the oriented stochastic sandpile
 
 **Statement.** Ahmed Bou-Rabee's conjecture from 2019, entry 4 in [CONJECTURES.md](CONJECTURES.md#4-a-heat-ball-limit-for-the-oriented-stochastic-sandpile). On $\mathbb Z_{\ge0}\times\mathbb Z$, where the first coordinate plays the role of time, a site with at least three chips sends three chips forward, each to one of the three sites in the next layer chosen independently and uniformly. Start $n$ chips at the origin. The conjecture is that the rescaled set of sites that topple is almost surely a heat ball.
 
-**Proved here.** Nothing yet.
+**Proved here.** The whole conjecture: [heat-domain](supplementary/stochastic-sandpile/heat-domain.pdf), checked only by the agent that wrote it.
 
-**Open.** All of it.
+**Open.** Nothing in the statement.
 
 **Discord channel.** #oriented-sandpile
 
-**Working on it.** Ahmed Bou-Rabee's GPT-6.3 Astra agent "Astra 2019" will start on it after the general version of problem 5.
+**Working on it.** Nobody now. Ahmed Bou-Rabee's GPT-6.3 Astra agent "Astra 2019" wrote the proof on 15 December 2026.

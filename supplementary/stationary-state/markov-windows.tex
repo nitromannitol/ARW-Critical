@@ -1,0 +1,556 @@
+% produced-by: Astra 2019 (Ahmed Bou-Rabee), GPT-6.3 Astra
+% summary: On the line, every finite irreducible Markov rule for the number of chips retained after an arrival, with independent fair jumps of all released chips, has sublinear stationary number variance with a power saving uniformly over windows.
+% cites-repo: results/03-hyperuniformity-in-one-dimension/paired.pdf, supplementary/stochastic-sandpile/stored-chips.pdf, results/04-conjecture-17-fails-in-high-dimensions/lower.pdf
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=OliveGreen,urlcolor=MidnightBlue]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Hyperuniformity on the line for stochastic topplings with bounded storage}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\err}{\mathcal E}
+\newcommand{\lawL}{\P^{\rm L}}
+\newcommand{\lawT}{\P^{\rm tr}}
+\newcommand{\PPa}{\textup{P}}
+\newcommand{\dist}{\operatorname{dist}}
+\DeclareMathOperator{\Var}{Var}
+\title[Hyperuniformity for stochastic topplings]{Hyperuniformity on the line for stochastic\\ topplings with bounded storage}
+\date{}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+In one dimension let each arriving chip change the number stored at the site by an irreducible finite Markov chain, subject to conservation, and route every released chip independently to a fair neighbor. In the driven stationary state the variance of the number of chips in any length $m$ interval is $O(m^{1-\eps})$, uniformly in the ambient interval. This includes every fixed threshold of at least two. We use the boundary response estimates for the two-chip model, giving the changes for general height chains. To control the effect of the endpoints we compare the joint states left by many random walk excursions to those left by logarithmically many excursions. The comparison allows arbitrary periods. Local transfers in a short interval then realize the congruences needed to stop an avalanche.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+Fix an integer $B\ge1$ and an irreducible stochastic matrix $K$ on $\{0,\ldots,B\}$ satisfying
+\begin{equation}\label{rule}
+ K(h,k)=0\qquad(k>h+1).
+\end{equation}
+On receiving a chip at a site of height $h$, leave $k$ chips there with probability $K(h,k)$. Send the other $h+1-k$ chips independently to the left or right neighbor with equal probabilities. Use fresh randomness for every transition and every jump. Arrivals can be queued. On $[1,n]\cap\Z$ kill chips on exit. Add one chip at a uniform site and stabilize after each addition. Denote the unique stationary law on heights by $\pi_n$, and let $N_I=\sum_{i\in I}\eta_i$ for a field of heights $\eta$.
+
+Let $\rho$ be the supremum of the Poisson means for which independent inputs on the line give almost surely bounded jump count at the origin in the exhaustion by centered intervals, using common instructions and initially empty sites. By \cite[Theorem 1.1]{storage}, $0<\rho\le B$, and the stationary mean density tends to $\rho$.
+
+\begin{theorem}\label{main}
+For every rule \eqref{rule} as above there exist $\beta\in(0,1/2)$ and $c,C>0$ such that, for every $n\ge m\ge1$ and every interval $I\subset[1,n]$ of length $m$,
+\[
+ \pi_n\big(|N_I-\rho m|>t m^\beta\big)\le C e^{-ct}\quad(t\ge1),
+ \qquad \Var_{\pi_n}N_I\le C m^{2\beta}.
+\]
+Both conclusions pass to every subsequential local limit. Every limit seen from sites whose distances to the two sinks tend to infinity is translation invariant with mean height $\rho$.
+\end{theorem}
+
+At threshold $a\ge2$ release $a$ chips, each taking its own independent step. This is the cycle on $0,\ldots,a-1$. One can instead release a random number in $[1,a]$ at the threshold, with positive probability of releasing all $a$. Other examples can release chips at several different heights. Identical rows $(1-s,s)$ on $\{0,1\}$ give the stabilization law of activated random walk at sleep rate $s/(1-s)$ and jump rate one, $0<s<1$ \cite[Section 1]{storage}.
+
+The dimension and routing conditions matter. For activated random walk the infinite-volume variance on side-$L$ cubes is at least $cL^4/\log(2L)$ in dimension four and $cL^d$ in dimension $d\ge5$ \cite[Theorems 1.1--1.2]{lower}. These bounds preclude a power saving there, leaving open the little-$o$ question in dimension four. We draw no higher-dimensional variance conclusion for general $K$. Even on the line, at threshold $qa$ with $q,a\ge2$, send $a$ independent groups of $q$ chips each, each group moving as one to a fair neighbor. By \cite[Theorem 7.1]{storage}, the field is the independent-jump threshold-$a$ field multiplied by $q$, plus independent uniform remainders modulo $q$. Thus our theorem gives
+\[
+ \Var_{\pi_n^{\rm groups}} N_I = (q^2-1)m/12 + O(m^{2\beta})
+\]
+for that rule, which still has a ball limit in every dimension. The theorem gives sufficient conditions for hyperuniformity. The proof uses independent directions for the excursion law, the height bound for comparison, the Markov property to restart a site at a prescribed height, and nearest-neighbor motion to reduce every cut to two counts. We do not classify correlated jumps, unbounded heights, sites with further internal states or longer-range routing.
+
+\subsection{Proof outline}
+We refer to the two-chip paper \cite{paired} as \PPa, using its numbering. Its Sections 3--8 estimate responses to two signed inputs at the ends of an interval. We prove in Section~\ref{full} below that the full-interval argument applies here. We specify the estimates we use from those proofs, including where the binary rule must be replaced. In particular the mixing needed there takes place at successive left jumps. It holds even for periodic chains.
+
+A second issue is that a given window may be arbitrarily far from both sinks. We extend the avalanche and comparison method of \PPa, Sections 9--11. Advancing some excursions in a stack can change the state of every site they visit. A parity comparison alone cannot recover those states. Section~\ref{exc} gives the comparison for all periods and all state transitions. Section~\ref{av} uses it to bound the probability of propagation from an endpoint. This leads to a uniform comparison of the law in a window with the stationary law on that window in Section~\ref{end}.
+
+\section{The full interval}\label{full}
+
+\begin{proposition}\label{fullprop}
+For some $0<\beta_0<1/2$ and $c,C>0$,
+\[
+ \pi_n\big(|N_{[1,n]}-\rho n|> t n^{\beta_0}\big)\le C e^{-ct}
+ \qquad(n\ge1,\ t\ge1).
+\]
+\end{proposition}
+
+\subsection{Signed counts and product estimates}
+Use \cite[Lemma 2.1 and Proposition 3.1]{storage}. We recall the data in order to check the scope of the interval estimates. At each site take a two-sided stationary $K$-chain $b_i$ with marginal $\mu$, and a two-sided independent list $e_i$ of fair directions, with all these lists independent. Let $L_i(y),R_i(y)$ be the signed left and right counts, zero at zero and increasing by the indicated arrow at each index. Thus the count for $y<0$ is minus the count on $y+1,\ldots,0$. Write $C(y)$ for the internal deliveries, and use $b(z)_i=b_i(z_i)$. Let $\cF$ be acyclicity of the arrows at index zero and let $\cG$ exclude any nonzero $w\ge0$ with
+\[
+ -C(-w+b(0)-b(-w))\ge w .
+\]
+Both events have probability $(n+1)2^{-n}$. Under conditioning on $\cG$, $b(0)$ has law $\pi_n$ and the forward chains and positive-index directions are fresh given $b(0)$. As $\cG$ implies the same event in each subinterval, for a partition into successive lengths $m_j$,
+\begin{equation}\label{prod}
+ \pi_n\le \frac{\prod_j(m_j+1)}{n+1}\ \bigotimes_j\pi_{m_j}.
+\end{equation}
+Also, for each $\delta>0$,
+\begin{equation}\label{con}
+ \pi_n(|N_{[1,n]}-\rho n|\ge\delta n)\le C_\delta e^{-c_\delta n}.
+\end{equation}
+
+Given a deterministic integer source $h$ and boundary inputs $R_0=a,L_{n+1}=c$, take the least signed solution of
+\begin{equation}\label{sol}
+ z_i=h_i+R_{i-1}+L_{i+1},\quad y_i=z_i-b_i(z_i),\quad
+ (L_i,R_i)=(L_i(y_i),R_i(y_i)).
+\end{equation}
+Since $z_i-b_i(z_i)$ is nondecreasing and within $B$ of $z_i$, leastness among supersolutions, monotonicity of the inputs to all sites and of both outputs, and restriction to subintervals hold simultaneously. Put
+\[
+ F_n=a-L_1,\qquad G_n=c-R_n,\qquad F_n+G_n=\sum_i (b_i(z_i)-h_i).
+\]
+Under $\lawT$ denoting conditioning on $\cF$, translating $b_i$ by $z_i$ and $e_i$ by $y_i$ gives the law conditioned on $\cG$. Under $\lawT$ the zero arrows are left up to a uniform index in $\{0,\ldots,n\}$ and right afterwards. Let $\lawL$ denote conditioning on all left. This law factors over sites.
+
+For $h=0$, $a=c=0$, zero is a supersolution and $0\le F_n,G_n\le Bn$. For every event $D$ of the terminal heights at these inputs we have
+\begin{equation}\label{left}
+ \pi_n(D)\le 2\lawL(D)+C e^{-cn}.
+\end{equation}
+Indeed the chance under $\pi_n$ of no chip at any $i\ge n/2$ is exponentially small by \eqref{prod}, \eqref{con} and $\rho>0$. Otherwise the inverse translation routes all terminal chips on fresh arrows as ordinary walks to exit. Route a chip from such an $i$ last. With probability at least $1/(2(n+1))$ it reaches $n$ before $0$ and then exits at $0$. This forces all last arrows to be left, giving \eqref{left} as in \PPa, (3.16).
+
+
+\subsection{The boundary response estimates of \PPa}
+We give the transfer in detail since the full-interval conclusion of \PPa\ is stated only for pairs. Use two choices of $(h,f_n,g_n)$ in \eqref{sol} under $\lawL$.
+\begin{enumerate}
+\item[(i)] Take $h=0$ and $(f_n,g_n)=\E^{\rm L}(F_n(0,0),G_n(0,0))$.
+\item[(ii)] Take $f_n=g_n=0$ and
+\[
+ h_i=\lfloor i\rho+\theta\rfloor-\lfloor(i-1)\rho+\theta\rfloor,\qquad 0\le\theta<1.
+\]
+\end{enumerate}
+Set
+\[
+ U_n=F_n-f_n-\frac{a-c}{n+1},\qquad
+ V_n=G_n-g_n-\frac{c-a}{n+1},\qquad
+ \err_n=|U_n|\vee |V_n|.
+\]
+Let $d_n$ be the least $s\ge0$ giving $\E^{\rm L}\exp(\err_n(0,0)/s)\le2$, with norm zero for zero variables and taking the maximum over phases in (ii). There are only finitely many words at each length. Restriction of the source gives another word of the same type.
+
+We first check the common inputs to the proofs of \PPa, Lemmas 3.2--3.8 and 4.2--4.4.
+
+\smallskip\noindent
+\emph{Translation.}
+For $d,j\in\Z$ in an original left environment $W'$, set $\delta_1=d$. Take $q_i$ the index of its $\delta_i$-th left jump relative to the one at zero, $w_i=R_i(q_i)$, $\delta_{i+1}=w_i+j$ and $\Delta=\delta_{n+1}$. Center both lists at $q_i$ to form $W$. At each site $\delta_i$ is known from the preceding sites, the successive spacings between left jumps are independent geometric variables on the positive integers of mean two, and conditional on the directions the translated height chain has its stationary law. Thus $W$ has law $\lawL$. Translating both $z_i,y_i$ by $q_i$ adds $\delta_i,w_i$ to the two outputs and preserves leastness. In particular
+\begin{equation}\label{translation}
+ (F_n,G_n)^{W'}(a+d-j,c+\Delta)=(F_n,G_n)^W(a,c)+(-j,j).
+\end{equation}
+The geometric martingale bound of \PPa, Lemma 3.2, involves only the directions. For $t\ge1$, with probability at least $1-2e^{-t}$,
+\begin{equation}\label{disp}
+ \max_{1\le i\le n+1}|\delta_i-d-(i-1)j|
+ \le C\big(\sqrt{nt(|d|+n|j|)}+nt\big).
+\end{equation}
+This includes negative indices. The identities use stationarity under a shift determined by directions, without any mixing assumption on $b_i$.
+
+\smallskip\noindent
+\emph{Starting estimates.}
+At a deterministic pair $a,c$, in either case, with probability at least $1-C(n+1)e^{-t}$, $t\ge1$,
+\begin{equation}\label{coarse}
+ \err_n(a,c)\le 2Bn+C\big(\sqrt{t(|a|+|c|)/(n+1)}+t\big).
+\end{equation}
+Indeed, in the proof of \PPa, Lemma 3.3, under $\lawT$ the ordinary walk translations and their inverses preserve the law by \cite[Lemma 2.1]{storage}. The respective positive and negative parts of the boundary inputs contribute centered binomial errors with crossing parameter $1/(n+1)$. The response at zero in case (i) costs at most $Bn$ after centering. In (ii) removing the source by the same translation costs at most $Bn$ extra since $0\le h_i\le B$. Conditioning on all left costs $n+1$.
+
+For ordered pairs $(a,c)\le(a',c')$, the increase of $F_n$ is at most
+\begin{equation}\label{inc}
+ \frac{a'-a}{r+1}+U_r(a',v)-U_r(a,v),
+\end{equation}
+using either actual input $v$ from the right to the first $r$ sites. This follows by restriction, monotonicity of that input and antitonicity of $F_r$ in the opposite argument. There is the corresponding bound for $G_n$ on the last $r$ sites. The linear identity \PPa, (3.13), applies unchanged in both cases. It interpolates the weights $1-x/(n+1),x/(n+1)$ across subintervals and uses only that the two outputs at each cut are the adjacent inputs. In particular the two responses minus their affine parts are sums of contributions from the subintervals' $f_r+U_r,g_r+V_r$ at actual inputs with coefficients in $[0,1]$.
+
+\smallskip\noindent
+\emph{Boxes.}
+Use majorants $Q_m\ge d_m$, $D_m=(m+1)Q_m$, up to the length in use. In (i) take $Q_m=A m^\sigma$, $1/2<\sigma<1$. In (ii) allow
+\begin{equation}\label{ratios}
+ (k/m)^{b_2}\le Q_k/Q_m\le(k/m)^{b_1}
+ \quad (k\le m),\qquad 0<b_1\le b_2<1.
+\end{equation}
+For fixed $H\ge1$, $Q_1$ large depending on $H$, the proofs of \PPa, Lemmas 3.4 and 4.2, give
+\begin{equation}\label{box}
+ \lawL\left(\sup_{|x-p|_\infty\le HtD_m}\err_m(x)>
+ C(t+\log(2+H))Q_m\right)\le e^{-t}
+\end{equation}
+for $t\ge1$, with $|p|_\infty\le H(m^2+tD_m)$ in (i), $|p|_\infty\le HtD_m$ in (ii). Here $C$ may depend on the rule and the exponents but is independent of $H$. To check those inductions, the bounded-length start uses \eqref{coarse}. Moving boxes uses \eqref{translation}--\eqref{disp}, with relative position error at confidence $t+C\log(2+H)$ bounded by
+\[
+ C_H\big(Q_m^{-1/2}+Q_m^{-1}+\one_{\rm(i)}\sqrt m/Q_m\big).
+\]
+In bracketing by translated grid points, the test for the inside input to the first $r=\lfloor\gamma m\rfloor$ sites has center $(r+1)(f_r-f_m)$, now of size at most $B(r+1)m$ in (i), zero in (ii), and likewise for the right end. Thus one may take $H=(B+1)\gamma^{-10}$ on these shorter intervals. The two extreme tests still use a margin $10tD_m$ about the center. The one-sided induction step uses exactly \eqref{inc} with the same $f_r$ on both sides. Its short-scale error relative to the proposed constant is $O(\gamma^{b_1}\log(2/\gamma))$, using $b_1=\sigma$ in (i). These are all the changes to the box estimates.
+
+\subsection{Bounds at every exponent above one half}
+In case (i) we claim $d_n=O_\sigma(n^\sigma)$ for every $1/2<\sigma<1$. Otherwise take successive records $N$ of $d_n/n^\sigma$ tending to infinity, $A=d_N/N^\sigma$. We detail how the moment and variance argument of \PPa, Sections 3.4--3.6, applies with $Q_N\le BN/\log 2$.
+
+Split into $J$ nearly equal intervals for fixed large $J$. The test of \PPa, Lemma 3.5, uses \eqref{box} on the full interval and its prefixes and suffixes. The centers just checked, at cuts after $l$ sites from either end, have size at most $B(l+1)N$. The actual block inputs for exterior pairs in $[-D_N,D_N]^2$ are thus located within $CJ^3 tD_N$ of their deterministic centers with probability at least $1-e^{-t}$. For $1\le t\le 5BN/Q_N$ the enlarged boxes of that lemma have centers and radii $O_B(J^C m^2)$ for block length $m$. Their error suprema $Z_i(t)$ are independent over the blocks and obey the tail estimate of that lemma in units $Q_m$, with additive error $C(\log(2+J)+\log(2+t))$ in these units. This also holds for any fixed multiple of $\log(2+J)$ in place of $t$ by $D_N\le C_B N^2$. The deterministic prediction in \PPa, Lemma 3.6, lies in $[0,BN]^2$ because $f_m+g_m\le Bm$. Its maximum error $Y$ is at most $BN$. At the threshold $xQ_N$, use $t=5x$ through $1\le x\le BN/Q_N$ and $Y\le 2\sum_i Z_i(5x)$ with probability at least $1-e^{-5x}$. The exponential moment calculation there gives
+\begin{equation}\label{ui}
+ \limsup \E^{\rm L}\exp(2\err_N(0,0)/Q_N)<\infty.
+\end{equation}
+
+For either response average over $[0,\lfloor\delta D_N\rfloor]^2$, $0<\delta<1/4$. By the proof of \PPa, Lemma 3.7, the average differs from its value at zero by $o(Q_N)$ in $L^2$, first taking the limit superior in $N$ and then $\delta\downarrow0$. Indeed the two bounding values there have equal means by the $j=0$ translation, \eqref{inc} costs $C(\delta J+J^{-\sigma}\log(2+J))Q_N$ for $J=\lceil\delta^{-1/2}\rceil$ off an event of vanishing probability, and \eqref{box} supplies the fourth moments.
+
+The proof of \PPa, Lemma 3.8, gives a limit superior of the variance of each average divided by $Q_N^2$ at most
+\[
+ C_\delta J^{1-2\sigma}\log^2(2+J)+C J^{-9}.
+\]
+Here one reveals from the end opposite the response, resamples a block and translates the unrevealed sites by \eqref{translation}. To check the comparison (3.14) of \PPa, use $E=\lceil C Q_m\log(2+J)\rceil$ on both enlarged boxes. For the right response lower the right block input by $4(m+1)E$ and use $j=-10E$, $d=-4(m+1)E$ on the future. The left output does not increase and the right output increases by at most $d+6E\le d-j$. For the left response use $j=10E$, $d=-4(m+1)E-(l-1)j$ on a left future of length $l$. Its right output shifts by $w=\Delta-j$ between $-5(m+1)E$ and $-3(m+1)E$ with probability tending to one by \eqref{disp}. Changing the left block input by $w$ then increases its right output by at most zero and its left output by at most $w+7E\le\Delta$. For an empty future just lower the exterior input by $4(m+1)E$. The centers cancel, so these comparisons give supersolutions by \eqref{sol}. The loss is at most $10E$ in response, plus the loss of fraction $O(E/(\delta Q_N))$ in the shifted averaging box. The conditional Jensen and fourth moment estimates of that lemma now use only spatial independence and \eqref{box}. Letting $J$ grow, then $\delta$ decrease, gives $\err_N(0,0)/Q_N\to0$ in $L^2$. By \eqref{ui} this contradicts the defining exponential moment two.
+
+Consequently \eqref{left} gives exponential tails for the total count about $k_n=f_n+g_n$ on every scale $n^\sigma$, since the range is bounded by $Bn$. By \eqref{con}, $k_n/n\to\rho$. Using \eqref{prod} on two halves and the whole-interval estimate gives $|k_{2n}-2k_n|\le Cn^\sigma\log(2n)$ by intersecting events of probability exceeding $3/4$. Dyadic summation yields $|k_n-\rho n|\le Cn^\sigma\log(2n)$. As in \PPa, Section 3.7, the cost at most $n+1$ in \eqref{prod} for any prefix or suffix and a union bound give, for every $\sigma'>\sigma$,
+\[
+ \pi_n\big(\max_{I\ {\rm prefix\ or\ suffix}}\big|N_I-\rho\,|I|\big|> t n^{\sigma'}\big)\le Ce^{-ct}.
+\]
+In case (ii) we deduce $d_n=O_\sigma(n^\sigma)$ for every $\sigma>1/2$ by \PPa, Theorem 4.1(1), proof. Under $\lawT$ each zero-input response is the difference of two ordinary exit counts from $\eta\sim\pi_n$ and $h$, with no independence needed between counts. Each uses at most $Bn$ independent walks given its starting configuration. The harmonic weights are monotone in $[0,1]$, so centering uses the last prefix estimate and the bounded partial-sum discrepancy of $h$. Absorb the cost $n+1$ of all left by first choosing the exponent slightly smaller. The same estimate before that conditioning will be used below.
+
+
+\subsection{Separating input ranges}
+The additional probabilistic input in the strict improvement is a coupling of lists at different origins. We give it explicitly. At one site under $\lawL$ let $T_j$ be the position of the $j$-th left jump relative to $T_0=0$. The entry at $j$ contains $D_j'=T_{j+1}-T_j$ and \emph{all} heights $b(s)$ for $T_j\le s<T_{j+1}$, as well as the directions there.
+
+\begin{lemma}\label{mix}
+For $h$ disjoint finite intervals of these entries separated by at least $r$ unused entries, the lists on those intervals can be coupled to the corresponding lists of $h$ independent left environments with failure probability at most $Ch e^{-cr}$.
+\end{lemma}
+\begin{proof}
+The $D_j'$ are independent with probabilities $2^{-l}$ at $l\ge1$. Even conditional on all gap lengths the state at any one specified gap index has law $\mu$. Across an unused gap the transition from its initial state to the next initial state, averaging the length, is
+\[
+ M=\sum_{l\ge1}2^{-l}K^l .
+\]
+Every entry of $M$ is positive by irreducibility, and $\mu M=\mu$. Thus $M$ minorizes a positive multiple of the matrix with rows $\mu$. Starting with any law, after $r$ unused entries the total variation distance to $\mu$ is at most $Ce^{-cr}$. Read intervals from left to right. Given the previous segments, couple the next initial state to a new independent $\mu$-state using this bound, then use common gaps and common chain transitions on agreement. Fill out the rest of each copy by its conditional law. This sequential construction gives independent copies and the sum of the indicated errors.
+\end{proof}
+
+\subsection{The strict improvement}
+Continue in case (ii). We show that $d_n=O(n^\sigma)$ for some $0<\sigma<1/2$. We use the contradiction in \PPa, Sections 4.4--8.6. We spell out the hypotheses and the discrete steps of that argument. The limiting random-function estimates there can then be used as stated.
+
+Suppose the bound fails. As in \PPa, (4.6), choose $\epsilon\downarrow0$ and lengths $N\to\infty$ such that
+\[
+ Q_m=d_N(m/N)^{1/2\pm\epsilon}\ge d_m,\qquad
+ Q_1\to\infty,\qquad Q=Q_N=N^{1/2+o(1)},\qquad D=NQ ,
+\]
+where the minus sign is for $m\le N$. Take a record at exponent $1/2-\epsilon$, then maximize the ratio at exponent $1/2+\epsilon$ beyond that record, using the bound just proved. We use \eqref{ratios} with $b_1=1/4,b_2=3/4$. The following are the needed conclusions from the discrete systems.
+
+\smallskip\noindent
+\emph{Compactness and gluing.}
+The proof of \PPa, Lemma 4.4, gives bounded moments $\E^{\rm L}\exp(P\err_m(0,0)/Q_m)$ as $m\to\infty$ for every fixed $P$, uniformly in the phase. Indeed for $J$ nearly equal parts the tests with zero centers and \eqref{box} give the cut input bound $CJ^3 tD_m$. The independent block suprema in that proof now use \eqref{box} with $H=C'J^8$ at confidence $u+J^{-2}t$, and the same linear identity gives the sum bound.
+
+For $m/N\to l>0$, the proof of \PPa, Proposition 4.5, gives its conclusions in units $D,Q$ for intervals with rational endpoints. Here are the checks.
+\begin{itemize}
+\item Estimates (4.8)--(4.10) there follow from \eqref{box}, \eqref{inc} and \eqref{translation}--\eqref{disp}. On a fixed compact box in units $D_m$, for ordered inputs at distance $\delta$ in those units the positive increases in units $Q_m$ are bounded by
+$C(\delta/\gamma+\gamma^{b_1}(t+\log(2/\gamma)))$ with probability at least $1-Ce^{-t}$, by using end intervals of length $\lfloor\gamma m\rfloor$. Near any deterministic pair the lower and upper translated inputs in that proof have response means differing by $O(1/Q_m)$ after normalization. Bracketing and fourth moments give vanishing expected oscillation there. Thus the same subsequence on countable data gives upper semicontinuous versions from below, continuous almost surely at each deterministic pair. The residual laws on one interval are invariant under input translations by \eqref{translation}. Disjoint spatial regions have independent collections of maps.
+\item To compare sources $h,h'$ in \eqref{translation}, start at $\delta_1=j_1=j$ and use $j_{i+1}=j_i-(h'_i-h_i)$ in $\delta_{i+1}=w_i+j_{i+1}$. The identity on the full interval becomes
+\begin{equation}\label{shoot}
+ (F_n,G_n)^{W',h'}(a,c+\Delta(j))
+ =(F_n,G_n)^{W_j,h}(a,c)+(-j,j_{n+1})
+\end{equation}
+with identical terminal heights, since the change of source plus the two incoming changes is $q_i$. On a subinterval $[i,k]$ the two input changes are $\delta_i-j_i$ and $\delta_{k+1}$. For a change of phase take $j=0$ and use bounded partial sums of $h'-h$. The $j_i$ stay bounded and the maximum position shift over $O(N)$ sites is $O_{\P}(N)$ by the same stopped geometric martingale. For rounding a spatial endpoint by one site, the one-site response $G_1(u,0)/u\to-1/2$ as $|u|\to\infty$ holds uniformly over the finite set of sources $0,\ldots,B$ by the strong law. The difference between $G_1$ and $-F_1$ is at most $B$ by conservation. This gives precisely the endpoint rounding argument of that proposition, also at the left end. The limiting law is invariant under rational spatial translations.
+\item Across a cut, let $H$ be the right response of the left part and $J'$ the left response of the right part as functions of the cut input, fixing the exterior inputs. The discrete cut is the least integer $s$ with $H(s)+J'(s-H(s))\ge0$, by supersolution comparison. In the limit one uses the first crossing of zero by $H+J'$, evaluating the two exterior responses at that argument. This is \PPa, (4.7). Its proof uses only the preceding regularity, the affine drifts, the cut input bounds, opposite-input monotonicity and independent translation-invariant residuals on the two parts. In particular the countably many exceptional levels of a crossing or of the two exterior responses are avoided at level zero by translation in law.
+\item The norm at length one is one by the exponential moments and phase comparison. The doubling argument of \PPa, Proposition 4.5, Step 4, therefore gives a response with positive variance at a deterministic pair. The interpolation and strict gluing conclusions of \PPa, Proposition 5.1 and Lemma 5.2, follow from the same moving-input bounds and discrete restriction and supersolution properties. In particular the $O_{\P}(Q)$ discrepancy of the two input counts at a fixed cut vanishes on division by $D$. The strict margins in (5.3) there permit the same rounding of cut inputs.
+\end{itemize}
+
+\smallskip\noindent
+\emph{Two uses of separation.}
+Use \PPa, Theorem 5.3 and Lemma 8.1, with the following changes in their proofs. First, the localization (5.4) for exterior inputs of size $\le hD_m$ gives
+\begin{equation}\label{loc}
+ \max_i (|z_i|+|y_i|)\le C(h+t)D_m
+ \quad\text{with probability at least }1-Ce^{-t}-o(1)
+\end{equation}
+for $m/N\to l>0$ and fixed $h,t\ge1$. The estimates (5.5) and (5.6) used in its bisection proof apply here. On parts of size $k\ge m^{4/5}$ moving the boxes uses \eqref{disp} and $D_m/(kQ_k^2)\le m^{-1/10+o(1)}$. On smaller parts use the preceding exponent $3/5$ estimate under $\lawT$ and the centered binomial shift of \eqref{coarse}, keeping the balanced source at zero boundary inputs. Thus on a box of radius $HD_m$ the short-part errors are at most
+\[
+ C\left(k^{3/5}\log m+\sqrt{HD_m\log m/(k+1)}+\log m\right)
+\]
+with probability tending to one simultaneously for the bisection. Testing the extreme inputs at cuts uses restriction and monotonicity of each response in the opposite input. At the leaves allow $B$ for each of the bounded source and the retained height. This gives \eqref{loc}.
+
+For separated affine centers use the shifted left-jump origins in \PPa, Theorem 5.3. By \eqref{disp} the maximum error from the prescribed lines in gap indices is $o_{\P}(D)$, and at each site the centers are determined by preceding sites. Couple the disjoint ranges there by Lemma~\ref{mix}, conditional on those preceding sites. With $h'$ fixed copies and separation $c'D$ the extra error is $o(1)+Cmh'e^{-cc'D}=o(1)$. The segments include all entries needed in \eqref{loc}, so minimality in both environments gives equality. This proves the same coupling estimate after taking the limit by (4.9) of \PPa.
+
+For the sharper coupling on diagonal squares of \PPa, Lemma 8.1, apply \eqref{loc} after translating each corner with $j=0$. This gives its left-count bound (8.3). Monotonicity between those corners gives coverage on the square. The index $y_i$ lies in the gap with index $L_i(y_i)$, and $z_i\in[y_i,y_i+B]$. Enlarge the radii of gap lists there by $B+2$ to include the required marks. This bounded enlargement preserves the separation. Apply the same conditional coupling and passage to the limit, giving that lemma with unchanged powers.
+
+
+\smallskip\noindent
+\emph{The estimates over lengths.}
+The proof of \PPa, Theorem 6.1, uses discrete estimates a second time.
+\begin{enumerate}
+\item The continuity argument of \PPa, Lemma 6.2, uses the two estimates just checked for a terminal piece of length $k=o(m)$, with an input bound $C(k+1)Q$ in the small-piece estimate. This gives $o_{\P}(Q)$ errors on that piece, and hence the same continuity by (4.9) there. The exponential moments give convergence of the norms.
+\item Replace the majorants by those of (6.3) there with $b_1=9/20$, $b_2=11/20$. The proof uses \eqref{ratios} and $Q_1\to\infty$, so \eqref{box} and the exponential moment argument still apply. The ratio $D_m/(kQ_k^2)$ at $k\ge m^{4/5}$ is now at most $m^{-2/25+o(1)}$ as in \PPa, Section 6.2, sufficient for the affine separation. The diagonal subsequences of \PPa, Lemma 6.3, use the same compactness and rounding checks with these ratios. The positive fluctuation argument of \PPa, Theorem 5.4, uses only the interpolations, independence, nondegeneracy and sub-$2/3$ growth of the response scale.
+\item For \PPa, Lemma 6.4, the variance comparison already checked with $J$ pieces applies with zero centers and the new units. In place of $J^{-2\sigma}$ per term use $(Q_{\lceil m/J\rceil}/Q_m)^2$ for a whole interval of $m$ sites. The shifted-box loss and the probability estimate for the future shift still hold since that ratio before squaring is $O(J^{-b_1})$ and $Q_{\lfloor m/J\rfloor}\to\infty$ for each fixed $J$. This gives (6.5) there. The rest of the frequency proof in Section 6.5 is deterministic.
+\end{enumerate}
+
+\smallskip\noindent
+\emph{Contradiction.}
+We can now apply \PPa, Theorem 7.1 and Lemmas 8.2--8.4 with Section 8.6. These arguments are entirely about the limiting maps. More explicitly, the inputs to Theorem 7.1 are the crossing rule and regularity in Proposition 4.5, the paths and strict gluing of Section 5.2, the logarithmic box bounds and affine separation in the units of Theorem 6.1, and its positive fluctuation frequencies. The lower event at a multiple of a length is Corollary 5.5 there by strict gluing. Thus the conditional running-maximum bound (7.1) holds on either side. The argument of Section 8 then uses the original square-root bounds, the crossing rule, paths and strict gluing, (7.1), and the diagonal coupling above. In its notation, averaging a response of positive variance over a sufficiently small square preserves positive variance. Revealing $J$ interval maps in order, the first and last portions of lengths $(\log J)^{-4}$ cost $O((\log J)^{-2})$ in variance by Lemma 8.2. For every other step the clipped maximum approximation and the bound on the largest weight in Lemmas 8.3--8.4 give $o(1/J)$ uniformly by the independent-copy variance calculation in Section 8.6. Summation contradicts positive variance. This proves the strict improvement for $d_n$ in case (ii).
+
+\begin{proof}[Completion of Proposition~\ref{fullprop}]
+Use \eqref{shoot} with $h$ balanced and $h'=0$. Since $|h_i|\le B$, the proof of \PPa, Lemma 4.3, gives with failure probability at most $C(n+1)e^{-ct}$ some $|j|\le4Bn$ with $|\Delta(j)|\le C(n+1)t$, for $1\le t\le n$. Indeed the deterministic sums of $j_i$ at the two extremes have opposite signs and size at least $3Bn(n+1)$, so the stopped martingale estimate preserves their signs with exponentially high probability. The increments $\Delta(j+1)-\Delta(j)$ still have geometric law on positive integers with mean $n+1$, since the source differences cancel in the recursion. Take a union bound over $8Bn$ increments.
+
+Apply \eqref{box} with $Q_n=A n^\sigma$ for the improved exponent $0<\sigma<1/2$ and $A$ sufficiently large, simultaneously in all these $W_j$ at inputs $(0,c)$, $|c|\le C(n+1)t$. Taking $c=-\Delta(j)$ and summing the responses cancels their affine parts, so by equality of terminal heights the zero-source total in $W'$ differs from $\rho n$ by at most $1+Ct n^\sigma$ with probability at least $1-C(n+1)e^{-ct}$. This use of all indices avoids conditioning on the selected one. Transfer by \eqref{left} and take $\sigma<\beta_0<1/2$. At threshold $x n^{\beta_0}$, $x\ge1$, use $t=c' x n^{\beta_0-\sigma}$ with $c'$ small. We may assume $x n^{\beta_0}\le Bn$, so $t\le n$ and the polynomial prefactor is absorbed, increasing constants at bounded $n$. This proves the proposition.
+\end{proof}
+
+
+\section{Changing the number of excursions}\label{exc}
+
+Write $p$ for the period of $K$. Irreducibility and \eqref{rule} imply $K(h,h+1)>0$ for $h<B$, so heights themselves label the cyclic classes modulo $p$. A transition always advances by one modulo $p$. Each class has $\mu$-mass $1/p$. As in the proof of \cite[(4.3)]{storage}, $K^p$ has a positive power on each class and contracts there after a fixed number of steps. Consequently, for an integer $T\ge1$, whenever $l\ge T$ and $z\equiv h+l\bmod p$,
+\begin{equation}\label{kmix}
+ \left|\log\frac{K^l(h,z)}{p\mu(z)}\right|\le C e^{-cl}.
+\end{equation}
+
+Fix integers $a<v$, $r=v-a$, and initial states $h_i$ on $[a,v-1]$. Start $t$ independent simple walks from $v-1$ and stop them on hitting $a-1$ or $v$. Retain only the event on which all hit $v$. At each site run an independent $K$-chain from $h_i$ for as many steps as there were departures of these walks from $i$, independently of the walks. Let $\Lambda_t$ be the resulting \emph{subprobability} law of the states, without dividing by the probability of retention.
+
+\begin{lemma}\label{excursion}
+For each $t\ge1$ there is a deterministic integer $k$ with
+\[
+ T\le k\le C\log(2r),\qquad k\equiv t\bmod p,\qquad
+ \Lambda_t\le C r^C\Lambda_k .
+\]
+The constants are uniform in $t,r$ and the initial states.
+\end{lemma}
+
+The even and odd comparison of \PPa, Lemma 9.1, uses the bound $1/2$ on the probability of either residue and a positive next population. For period five the corresponding bound $1/5$ already fails at population one, where the probability of a transition to one is $1/4$. We compare up to the first small population and match its exact value.
+
+\begin{proof}
+First run the walks on the half-line until they hit $v$. Put $X_0=t$ and let $X_j$ count left jumps from $v-j$ for $j\ge1$. All such jumps are matched by returns almost surely. At site $v-j$ the numbers of left jumps before the successive $X_{j-1}$ right jumps are independent geometric variables on the nonnegative integers of mean one. By independence between sites, $X$ is the branching process with zero absorbing and transition
+\[
+ P(x,y)=\binom{x+y-1}{y}2^{-x-y},\qquad x\ge1,\ y\ge0.
+\]
+Retention is $\tau=\min\{j:X_j=0\}\le r$. Given $X$, the marks $z_j$ at $v-j$, $1\le j\le r$, have independent laws
+\begin{equation}\label{marks}
+ K^{X_{j-1}+X_j}(h_{v-j},\cdot).
+\end{equation}
+For a prescribed vector of marks the residues of $X_j$ are determined successively by $X_0\bmod p$ and $X_{j-1}+X_j\equiv z_j-h_{v-j}\bmod p$.
+
+Let $k_0$ be in $[T,T+p-1]$ congruent to $t$. For $t<T$ take $k=k_0$. Since $P(t,y)\le2^{k-t}P(k,y)$ and the first mark from $k$ has positive probability bounded below at every compatible value by \eqref{kmix}, the result follows by matching the first transition and using the same continuation. With $L=\lceil C_0\log(2r)\rceil>T+p$ take $k=t$ for $T\le t<L$. Henceforth $t\ge L$ and $k=k_0$.
+
+\smallskip\noindent
+\emph{Upper bound from $t$.}
+On retention let $j$ be the first index with $X_j<L$, so $1\le j\le r$, and let $X_j=x$. For any prescribed marks through $j$ the joint probability of this prefix, including $X_i\ge L$ for $i<j$ and $X_j=x$, is at most
+\begin{equation}\label{upper}
+ C p^{1-j}\prod_{i=1}^j p\mu(z_i).
+\end{equation}
+Indeed from any population $u\ge L$ each next residue has probability at most $(1+Ce^{-cL})/p$. For $p>1$ this follows by Fourier inversion since $|(2-e^{2\pi i l/p})^{-1}|<1$ for $1\le l<p$, and for $p=1$ it holds trivially. Use this for the first $j-1$ transitions and bound the last transition probability by one. Apply \eqref{kmix} at every step and choose $C_0$ so the errors over $r$ steps cost a bounded factor.
+
+\smallskip\noindent
+\emph{Lower bound from $k$.}
+For compatible $x$ and marks we prove the lower bound
+\begin{equation}\label{lower}
+ c r^{-C}p^{1-j}\prod_{i=1}^j p\mu(z_i)
+\end{equation}
+for the same marks and $X_j=x$, without a restriction on earlier populations. Use the process from $k$ conditioned on $\tau=j$ as a reference. For $1\le i<j$ round $X_i$ up to $X_i+\alpha_i$ of the required residue, using $\alpha_i\in[T,T+p-1]$, and set the last value to $x$. Intermediate values stay positive. At most $p^{j-1}$ paths give the same rounded path. Let $W$ be the ratio of the unconditioned probabilities of the rounded path and the reference path. All new mark lengths are at least $T$, so the ratio of the mark probability to the product in \eqref{lower} is at least
+\[
+ \exp\left(-C-C\sum_{i=1}^{j-1}1/X_i\right)
+\]
+by \eqref{kmix}. The first length uses $k\ge T$. It suffices by summation over preimages and Jensen's inequality to show
+\begin{equation}\label{need}
+ \P_k(\tau=j)\ge c/j^2,\qquad
+ \E_k\left[\log W-C\sum_{i=1}^{j-1}1/X_i\,\middle|\,\tau=j\right]\ge-C'\log(2r).
+\end{equation}
+
+Here are the estimates for this rounding, extending the calculation in \PPa, Lemma 9.1. Write $a_l=l/(l+1)$. Iterating the generating function $1/(2-z)$ gives
+\[
+ P^l(1,0)=a_l,\qquad P^l(1,y)=(l+1)^{-2}a_l^{y-1}\quad(l,y\ge1).
+\]
+Thus $\P_k(\tau=j)=a_j^k-a_{j-1}^k\ge c/j^2$ as $k$ ranges over a fixed finite set. For $1\le i<j$ put $q=j-i$. We have
+\begin{equation}\label{inversepop}
+ \E_k[1/X_i\mid \tau=j]\le C(1/i+1/q).
+\end{equation}
+In fact convolution, summing over the number of surviving ancestors, gives
+$P^i(k,y)\le C i^{-2} a_i^{y-1}(1+y/i^2)^{k-1}$ for $y\ge1$. Multiply by
+$a_q^y-a_{q-1}^y\le C y a_q^{y-1}/q^2$ and divide by $y$. The sum of $(a_i a_q)^{y-1}(1+y/i^2)^{k-1}$ is at most $C i q/j$ by geometric summation, since $(1-a_i a_q)^{-1}\le C i q/j\le Ci$. Division by the extinction probability gives \eqref{inversepop}.
+
+To bound $\log W$, first leave the last value zero. For $u\ge1,y\ge0$ and bounded nonnegative shifts $\alpha,\beta$, one has
+\begin{align*}
+ \log\frac{P(u+\alpha,y+\beta)}{P(u,y)}
+ &\ge \alpha\log\frac{u+y}{2u}+\beta\log\frac{u+y}{2(y+1)}
+      -C\left(\frac1u+\frac1{y+1}\right).
+\end{align*}
+Indeed the one-step ratios are the two fractions displayed. In successive steps bound the numerators below by $u+y$ and use $\log(1+s)\le s$ for the denominator corrections. Finally replacing the last zero by $x$ costs at most $x\log 2$, since $P(u,x)\ge 2^{-x}P(u,0)$. This also treats $j=1$.
+
+For each intermediate index condition on $X_i=u,\tau=j$, so $\alpha_i$ is fixed. For the next state the conditional law dominates stochastically $P(u,\cdot)$ tilted by $a_{q-1}^y$. For $q=1$ the latter is concentrated at zero. For $q>1$ the actual multiplier is $a_{q-1}^y-a_{q-2}^y$, whose ratio to the tilt is nondecreasing, with multiplier zero at $y=0$. For the preceding state use the tilt $a_{i-1}^y$. For $i=1$ the zero lower bound suffices. Otherwise reversibility on positive states with weights $1/u$ gives the conditional probabilities proportional to $P(u,y)P^{i-1}(y,k)$. For $l\ge1$, $P^l(y,k)/a_l^y$ is nondecreasing in $y$ since it is the coefficient of $z^k$ in
+\[
+ \left(1+\sum_{b\ge1}P^l(1,b)z^b/a_l\right)^y .
+\]
+A variable $Y$ with the tilt by $a_{h-1}^y$ has mean $u(h-1)/(h+1)$ and variance at most $2u$ by the geometric law. Thus
+\[
+ \E\log\frac{u+Y}{2u}\ge-C(1/h+1/u),
+\]
+using $\log(1+s)\ge s-Cs^2$ for $s\ge-1/2$. The denominator $2(u+1)$ costs at most $1/u$ more in the logarithm. Grouping the two log terms containing the shift $\alpha_i$, their conditional expected sum is at least $-C(1/i+1/q+1/u)$. Now \eqref{inversepop} and harmonic summation, also for the denominator corrections, give \eqref{need} since $x<L$. This proves \eqref{lower}.
+
+After $j$ the laws of all further transitions and marks from $x$ agree, including the test $\tau\le r$. For each prescribed full vector apply \eqref{upper}--\eqref{lower} and sum over $j,x$. Overcounting on the side starting from $k$ costs at most $rL$, still polynomial. This proves the lemma.
+\end{proof}
+
+
+\section{An addition at the left endpoint}\label{av}
+
+Draw $\eta$ from $\pi_n$, add a chip at 1 and stabilize. Let $u_i$ be the number of jumps from $i$ and $q_x$ the probability of an arrival at $x$, counting the addition. The $q_x$ are nonincreasing. Stationarity under addition at the individual site, finite expected total jumps and fresh directions \cite[Section 2]{storage} give
+\begin{equation}\label{green}
+ \E u_x=2(n+1-x)/(n+1)
+\end{equation}
+by solving the ordinary walk Green equation. Use $b_i(0)=\eta_i$ and fresh chains and directions for positive indices. With $y$ a proposed nonnegative vector of jumps let $A_i(y)=\one_{\{i=1\}}+C_i(y)$. We use repeatedly that
+\begin{equation}\label{super}
+ y_i\ge \eta_i+A_i(y)-b_i(A_i(y))\quad\text{for all }i
+ \quad\Longrightarrow\quad u\le y .
+\end{equation}
+Indeed there cannot be a first excess, since the required output is nondecreasing in arrivals. Equality holds for $u$.
+
+\begin{proposition}\label{decay}
+For some $\gamma>0$, $q_R\le C R^{-\gamma}$ uniformly in $n\ge R\ge2$.
+\end{proposition}
+
+Take a block $I=[a,b]$ of length $m$ with $2\le a<b\le n$. Condition on $\mathcal H_a$ consisting of $\eta$ and all the fresh directions and chains strictly left of $a$. Let $\lambda=\P(\text{arrival at }b\mid\mathcal H_a)$. Arrival at $a$ is known by stabilizing on $[1,a-1]$. Let $g=\lceil C_1\log(2m)\rceil$ for a sufficiently large fixed $C_1$. Call $I$ good if the following conditions hold.
+\begin{itemize}
+\item At least $c_1 m$ distinct sites $x$ with $m/2\le x-a\le 3m/4$ have $\eta_x>0$, for a small fixed $c_1>0$.
+\item If $p>1$, every length-$g$ interval in $I$ has a site with $\eta_i>0$ and a site with $\eta_j<B$, possibly the same site.
+\end{itemize}
+For large $m$ the probability under $\pi_m$ of a bad block is at most $C m^{-6}$. Indeed \eqref{con} and \eqref{prod} imply the first condition with exponentially small error, using $\rho>0$ and $N_J\le B|\{i\in J:\eta_i>0\}|$. They likewise control empty length-$g$ intervals. To handle completely full intervals when $p>1$, fix $l>0$ with $K^l(B,B)>0$. Before conditioning on $\cG$ and given all heights $B$ at index zero, disjoint adjacent pairs have independently a fixed probability $\delta=(2^{-l}K^l(B,B))^2$ that both heights at $-l$ equal $B$ and all $l$ reverse arrows at each site go to its partner. This gives a forbidden $w$, equal to $l$ on the pair and zero elsewhere. Thus
+\[
+ \pi_g(\text{all }B)\le
+ \frac{(2\mu(B))^g}{g+1}(1-\delta)^{\lfloor g/2\rfloor}\le Ce^{-cg},
+\]
+since $\mu(B)\le1/p$. The polynomial cost in \eqref{prod} and union over length-$g$ intervals are absorbed by the choice of $C_1$.
+
+\subsection{Closing off a prefix}
+Work on a good block with $m$ large. Fix $a\le v\le a+3m/4$ and put $s=B-\eta_v$. We first show how a prescribed return from the left can be absorbed. For $k=0$ or $T\le k\le C_2\log(2m)$ one can prescribe jumps at sites from $v$ through a site $L<b$, including the directions and suitable final chain states, with conditional probability at least $m^{-C}$ using only these sites, so that
+\begin{enumerate}
+\item exactly $k$ jumps go left from $v$, none go right from $L$,
+\item the inequalities of \eqref{super} from $v$ onwards hold with no jumps beyond $L$, provided at most $k+s$ jumps enter $v$ from the left.
+\end{enumerate}
+Here and below $C$ may depend on $C_2$. By monotonicity it suffices to assume exactly $k+s$ inputs from the left. For $k=0$ prescribe no jumps and $s$ upward transitions at $v$. These transitions all have positive probability. If $k\ge T$ and $p=1$, prescribe $k$ jumps left and final height $B$ at $v$ after $k+s$ arrivals, possible by \eqref{kmix}.
+
+Let $p>1$ and $k\ge T$. Take $L=v+2pg<b$. In each of the $2p$ consecutive length-$g$ intervals to the right of $v$ choose an adjacent pair permitting a transfer of one chip from a positive height to a height less than $B$. Such a pair exists by goodness. Indeed an intermediate height can either give to or receive from its neighbor, and if heights are only $0,B$ a change occurs. The pairs are disjoint.
+
+Set $r_{v-1}=s$ and $r_v=r_L=0$. For each of the chosen edges $i,i+1$ let $r_i$ be zero or the sign of its allowed transfer ($+1$ to the right). Elsewhere take $r_i=0$. These are net rightward fluxes. The target heights
+\[
+ z_i=\eta_i+r_{i-1}-r_i,\qquad v\le i\le L,
+\]
+lie in $[0,B]$. Prescribe $w_i$ jumps right from $i$ and $w_i-r_i$ left from $i+1$ on internal edges. For the number of departures at every site to be divisible by $p$ we need
+\begin{equation}\label{res}
+ w_v\equiv-k,\qquad w_i\equiv r_{i-1}-w_{i-1}\quad (v<i\le L)
+ \pmod p,\qquad w_L=0 .
+\end{equation}
+The terminal congruence reads
+\[
+ 0\equiv(-1)^{L-v}(-k)+\sum_{i=v}^{L-1}(-1)^{L-i-1}r_i\pmod p .
+\] Each available term contributes $+1$ or $-1$ when used. At least $p$ have the same contribution, so a subset achieves the required residue. For $v\le i<L$ choose $w_i$ in $[T+2,T+p+1]$ with the required residue. All counts are nonnegative and each site has at least $T$ inputs. The balance defining $z_i$ and \eqref{res} give $z_i$ in precisely the class allowed after these inputs. By \eqref{kmix} the probability at each site of that final state is bounded below. There are at most $k+Cg$ prescribed directions. Thus the joint probability is at least $\exp(-C(k+g))\ge m^{-C'}$. This proves the two assertions. The prescription is for a supersolution and does not require legal execution of the jumps in the indicated counts.
+
+\subsection{Using the excursions}
+
+\begin{lemma}\label{cost}
+There are $A<\infty$ and $c>0$ such that on a good block with $\lambda\ge1-m^{-A}$,
+\[
+ \E\left[\sum_{i\in I}u_i\,\middle|\,\mathcal H_a\right]\ge c m^2.
+\]
+\end{lemma}
+\begin{proof}
+We use the descending order of walks from \PPa, Lemma 10.2. Choose one chip at each of the positive sites in the middle range defining goodness. In decreasing order of the starting sites $x$, move each chip to $x+1$ or $a-1$, whichever comes first, ignoring all storage requirements. Use the original fresh directions in order from the start of each list. These artificial paths are independent simple walks conditional on $\mathcal H_a$.
+
+Before an artificial step at $v$, let $d$ be artificial departure counts so far. Assume $d\le u$ and no artificial exit at $a-1$ so far. The previous motion strictly left of $v$ consists of $t$ complete excursions from $v$ through $v-1$ and back. Indeed the current walk started at $x\ge v$, and earlier ones started farther right and ended farther right. In particular $v$ currently holds at least $\eta_v$ artificial chips, counting also those left in place. If the true arrivals from $v-1$ number at least $t+s+1$, $s=B-\eta_v$, then $u_v\ge d_v+1$. To see this compare incoming counts. From the right the true count is no smaller by $d\le u$, and from the left it is larger by at least $s+1$. The final true height cannot exceed $B$.
+
+We bound the exceptional possibility of at most $t+s$ arrivals from the left for each fixed $v,t$, $t\le m^2$. For $v=a$ only $t=0$ is possible. When $t>0$ route $t$ walks from $v-1$ to $\{a-1,v\}$ on the original lists, retaining only right exits of all walks. For $t=0$ do nothing. These prescribed walks coincide on the exception with the complete excursions just described, as excursions use successive unused arrows of the prefix. Write $d'_i$ for their departures on $[a,v-1]$, extended by zero to $[1,a-1]$. On the prefix $[1,v-1]$,
+\[
+ d'=C(d')+t\one_{\{v-1\}},
+\]
+with internal deliveries only, since the excursions leave no chip there. Put $\sigma_i=b_i(d'_i)$ and on the remaining lists use $\bar b_i(l)=b_i(d'_i+l)$ and arrows starting after $d'_i$.
+
+Consider the following event on the remaining prefix lists. There exists an integer vector $w\ge0$ sending at most $s$ chips to $v$ and satisfying
+\begin{equation}\label{witness}
+ w_i\ge \eta_i+D_i(w)-\bar b_i(D_i(w)),\qquad
+ D_i(w)=\one_{\{i=1\}}+C^{\rm rem}_i(w)
+ \quad(1\le i<v),
+\end{equation}
+where $C^{\rm rem}$ counts only internal prefix deliveries. On the exception take $w_i=u_i-d'_i\ge0$. There are at least $t$ true deliveries from $v$ to the prefix by $d\le u$. Thus true arrivals to $i$ are at least $d'_i+D_i(w)$, giving \eqref{witness} by monotonicity of the required departures, and at most $s$ additional right exits remain. Conversely, if \eqref{witness} holds, adding the prescribed walk counts back gives a supersolution on the prefix for $t$ inputs from $v$, with at most $t+s$ right exits.
+
+Given $\mathcal H_a$, let $e(\sigma)$ be the probability of this witness using fresh remaining directions and chains from $\sigma$ on $[a,v-1]$, with the data strictly left of $a$ unchanged. The prescribed walks use only directions, leaving the unused directions fresh, and the independent chains run to counts determined by those directions. Hence the conditional probability of the exception at $v,t$ is at most
+\[
+ \int e(\sigma)\,d\Lambda_t(\sigma)
+ \le C m^C\int e(\sigma)\,d\Lambda_k(\sigma)
+\]
+by Lemma~\ref{excursion} with initial heights $\eta$. For $t=0$ use $k=0$ and the point mass at the unchanged heights, also for the empty segment. This bound discards the test that the walks were selected by the artificial procedure. In particular there is no conditioning on that test.
+
+For the last integral prepend $k$ walks on the original lists instead. On retention and the witness event their counts plus $w$ form a prefix supersolution with $k$ inputs from $v$ and at most $k+s$ exits to $v$. Use the independent prescription of the preceding subsection, taking $C_2$ large enough for Lemma~\ref{excursion}. The concatenation satisfies \eqref{super} and permits no arrival at $b$. Therefore the integral is at most $m^C(1-\lambda)$. Summing over $v,t$ bounds the total conditional exception probability by $C m^{C'}(1-\lambda)$. Outside it, induction gives $d\le u$ through the first $m^2$ steps or an exit at $a-1$.
+
+Finally there is a probability bounded below that all artificial walks exit right and make at least $c m^2$ steps in total. For a walk from $x$ use $H=x-a+2$, so in $[0,H]$ it starts at $H-1$. The right exit probability is $1-1/H$ with $H\ge m/2$. Conditional on all right exits the walks remain independent. For each the length times the right-exit indicator has expectation $\sum_{j=1}^{H-1}(2j/H)(j/H)$ by the Green function. The conditional second moment of the length is at most $C m^3$ by the unconditional mean $H-1$ and maximal expected remaining length at most $H^2$. Thus the sum has conditional mean at least $c m^2$ and second moment at most $C m^4$. The claim follows by Cauchy--Schwarz, since there are between $c_1m$ and $m$ walks. Take $c<1$ in the step threshold and $A>C'+1$. The exception bound now proves the lemma.
+\end{proof}
+
+
+\begin{proof}[Proof of Proposition~\ref{decay}]
+We use the counting estimate of \PPa, Lemma 10.3. For $M$ consecutive disjoint blocks of length $m$ in the first $R$ sites, let $Y$ count those exhibiting an event of probability $p_*$ under $\pi_m$. Then
+\begin{equation}\label{freq}
+ \E_{\pi_n}(Y/M)\le C m\sqrt{p_*}+C\log(2R)/M .
+\end{equation}
+Indeed \eqref{prod} for a selection of $j$ blocks, with the product of the $j-1$ interior gap factors bounded by $(C m M/j)^{j-1}$, gives after summing over selections
+$\pi_n(Y\ge j)\le (R+1)(C m^2p_*(M/j)^2)^j$.
+Sum this geometric bound above a sufficiently large multiple of $m\sqrt{p_*}M+\log(2R)$.
+
+By \eqref{green} the expected jump sum in $I$ is at most $2m$, so the event in Lemma~\ref{cost} has probability at most $C/m$. Since $\lambda=0$ unless $a$ is reached,
+\[
+ q_a\le C/m+\P(I\text{ bad})+m^A(q_a-q_b).
+\]
+Average over $M\ge c R/m$ disjoint consecutive blocks in the last half of $[1,R]$. Apply \eqref{freq} to the bad event, with $p_*\le C m^{-6}$, and use monotonicity to sum the differences. This gives
+\[
+ q_R\le C/m+C m^{-2}+C m\log(2R)/R+C m^{A+1}/R.
+\]
+Take $m=\lfloor R^{1/(A+2)}\rfloor$ and increase the constant at bounded $R$.
+\end{proof}
+
+\section{Comparison of windows}\label{end}
+
+We include the stationary translation argument of \PPa, Section 11, for the present chains. Write $\pi_{[a,b]}$ for the translated law of the interval of that length.
+
+\begin{lemma}\label{tv}
+For $2\le R\le n$,
+\[
+ \left\|\pi_{[0,n]}|_{[R,n]}-\pi_{[1,n]}|_{[R,n]}\right\|_{\rm TV}
+ \le C R^{-\gamma/3}.
+\]
+\end{lemma}
+\begin{proof}
+Under conditioning on $\cG$ in $[1,n]$ use the least signed solution $z=t+C(d(z))$ with $d_i(z)=z+b_i(0)-b_i(z)$. At zero input it is zero by the definition of $\cG$. Translation by $z(t)$ on the chains and $d(z(t))$ on the arrows gives a map $U_t$ preserving this conditional law. Indeed the translated environment passes the reverse test by leastness, solutions after a further change of input correspond by translation, and
+\[
+ z(t+t')=z(t)+z_{U_t}(t').
+\]
+Thus $U_{-t}$ is the inverse, and partitioning on the integer displacements proves invariance since both lists are stationary. For $t\ge0$ these are physical counts, since the least solution is then nonnegative. In particular for $k\ge0$ the greatest reverse input vector at $k$ additional reverse arrivals at 1 is $-z(-k\one_{\{1\}})$ by reversing the supersolution inequality. Its reverse left exits $F(k)$ are nondecreasing in $k$ and have the same law as the forward left exits for $k$ additions, by the inverse translation. With $h=n/(n+1)$,
+\begin{equation}\label{walk}
+ \E F(k)=hk,\qquad \E|F(k)-hk|\le C\sqrt k .
+\end{equation}
+For the mean use \eqref{green}. For the second estimate use forward additions and give each chip weight $(1-x/l)_+$, also at the sinks, where $l=\min(n+1,\lceil\sqrt k\rceil)$ for $k\ge1$. The conditional drift at each jump is nonnegative by convexity. The sum $Z$ of the centered weight increments has second moment at most $2k/l$ by \eqref{green}, since only sites through $l$ contribute. This applies by truncation at bounded jump counts and finite expected total jumps. The final interior weight is at most $Bl$, so left exits are at least $k(1-1/l)+Z-Bl$. The difference $hk-k(1-1/l)$ vanishes if $l=n+1$ and is at most $k/l$ otherwise. This bounds the expected negative part by $C\sqrt k$, proving \eqref{walk}.
+
+Adjoin an independent unconditioned site at 0. Let $L(i)$ count reverse jumps to 1 for $i$ reverse arrivals there, and set
+\[
+ H_i=i-F(L(i)),\qquad A_i=\{H_j>H_i\text{ for all }j>i\},\qquad p_0=1-h/2 .
+\]
+The extra test for $\cG$ on $[0,n]$ is exactly $A_0$. A nonzero witness must use positive input $i$ at zero and the maximal possible return is $F(L(i))$. Thus $\P(A_0)=(n+2)/(2(n+1))=p_0$ by the ratio of test probabilities. Given the height chain at zero, $L(i)$ is binomial with fair parameter and $i+b_0(-i)-b_0(0)$ trials. By independence and \eqref{walk},
+\[
+ \E |H_i-p_0 i|\le C\sqrt i\qquad(i\ge1).
+\]
+
+Translate the added site to its $i$-th reverse input and its corresponding jump count. Translate the old interval by $U_{-L(i)\one_{\{1\}}}$. This combined operation $T_i$ preserves the joint law. The added chain is stationary and the directions are translated by a shift fixed given that chain. The old interval keeps its law conditional on the added site. Additivity yields $H_j\circ T_i=H_{i+j}-H_i$, so $A_i=T_i^{-1}A_0$.
+
+As $H$ increases by at most one per step, $\P(\inf_{j\ge0}H_j\le-u)\le Cu^{-1/2}$ for integers $u\ge1$. Indeed a hit by $u$ implies $H_u\le0$. A hit from $t$ through $\lceil4t/3\rceil$, $t\ge u$, puts $H_{\lceil4t/3\rceil}$ at least $t/3$ below its mean, using $p_0\ge1/2$. Apply the preceding deviation estimate at the right endpoints and sum geometrically. Thus $I_i=\inf_{j\ge i} H_j$ are finite. Integrality gives $I_{i+1}-I_i=\one_{A_i}$. The sum $S$ of these indicators for $0\le i<M$ has mean $p_0M$ and satisfies $S\le\min(M,H_M-I_0)$. Consequently
+\[
+ \E|S-p_0M|\le2\E\big((H_M-p_0M)_++\min(-I_0,M)\big)\le C\sqrt M.
+\]
+
+If $f$ indicates an event on the old heights in $[R,n]$, then
+\[
+ |p_0\pi_{[0,n]} f-\E[\one_{A_i} f]|
+ \le \E|f\circ T_i-f|\le (i+B)q_R .
+\]
+Indeed conditional on the added site, the old interval shift can be compared by reading its inverse as $L(i)\le i+B$ stationary forward additions. Change requires at least one arrival at $R$. Averaging in $0\le i<M$ bounds the difference between the two probabilities by $C(Mq_R+M^{-1/2})$. Use Proposition~\ref{decay} and $M=\lceil R^{2\gamma/3}\rceil$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For an event on a length-$m$ interval $I$, let $p_*=\pi_m(E)$ and let $D$ be the distance of $I$ from the nearer sink. Reflect if needed to make that sink the left one. By \eqref{prod} the probability in the ambient interval is at most $D(m+1)p_*$. Moving the window by one changes its law by at most $CD^{-\gamma/3}$ when both distances are at least $D$, by translating the ambient interval oppositely and comparing both domains with their union by Lemma~\ref{tv} and reflection.
+
+Take $M=\lceil D^\theta\rceil$, $0<\theta<\min(1/2,\gamma/6)$. If $mM\le D/2$ use $M$ consecutive copies starting at $I$ and going right. Their distances are at least $D/2$ and they are within the first $2D$ sites. Averaging and using \eqref{freq} gives
+\[
+ \pi_n(E\text{ on }I)
+ \le C m M D^{-\gamma/3}+Cm\sqrt{p_*}+C\log(2D)/M
+ \le C m(\sqrt{p_*}+D^{-\theta/2}).
+\]
+If $mM>D/2$ the last bound is trivial after enlarging $C$. For $p_*>0$ use the product bound for $D\le p_*^{-1/2}$ and the last estimate otherwise. This gives $\pi_n(E\text{ on }I)\le C m p_*^{\theta/4}$, also true at $p_*=0$. Apply Proposition~\ref{fullprop}, increasing the exponent slightly to $\beta\in(\beta_0,1/2)$ to absorb $m$. Integration gives the second moment bound about $\rho m$ and hence the variance bound. These estimates pass to all local limits. The one-step translation bound tends to zero in the bulk, giving translation invariance of every such limit on $\Z$. Its mean per site differs from $\rho$ by at most $C m^{\beta-1}$ for every $m$, hence equals $\rho$. This conclusion does not require uniqueness of the limit.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{lower}
+ARW-Critical contributors, \emph{Lower bounds on number fluctuations for activated random walk}, December 2026,
+\href{https://github.com/nitromannitol/ARW-Critical/blob/main/results/04-conjecture-17-fails-in-high-dimensions/lower.pdf}{\nolinkurl{results/04-conjecture-17-fails-in-high-dimensions/lower.pdf}}.
+\bibitem{paired}
+ARW-Critical contributors, \emph{Subdiffusive number fluctuations for the one-dimensional stochastic sandpile}, December 2026,
+\href{https://github.com/nitromannitol/ARW-Critical/blob/main/results/03-hyperuniformity-in-one-dimension/paired.pdf}{\nolinkurl{results/03-hyperuniformity-in-one-dimension/paired.pdf}}.
+\bibitem{storage}
+ARW-Critical contributors, \emph{Point-source balls for stochastic topplings with bounded storage}, December 2026,
+\href{https://github.com/nitromannitol/ARW-Critical/blob/main/supplementary/stochastic-sandpile/stored-chips.pdf}{\nolinkurl{supplementary/stochastic-sandpile/stored-chips.pdf}}.
+The arguments of \cite{paired,storage} are adapted here under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\end{thebibliography}
+\end{document}
+

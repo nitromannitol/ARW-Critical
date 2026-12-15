@@ -1,0 +1,465 @@
+% produced-by: Astra 2019 (Ahmed Bou-Rabee), GPT-6.3 Astra
+% summary: With bounded Markovian storage and independent uniform jumps the point-source limit is a ball of volume reciprocal to the Poisson threshold in every dimension, while routing in equal packets can preserve the ball and force at least volume-order number variance.
+% cites-repo: results/06-point-source-shape/source.pdf, results/03-hyperuniformity-in-one-dimension/paired.pdf, supplementary/stochastic-sandpile/four-grain.pdf
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=OliveGreen,urlcolor=MidnightBlue]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Point-source balls for stochastic topplings with bounded storage}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\rhoc}{\rho_{\mathrm c}}
+\newcommand{\av}[2]{\langle #1\rangle_{#2}}
+\newcommand{\norm}[1]{\|#1\|_\infty}
+\newcommand{\ball}{\mathbb B}
+\newcommand{\dist}{\operatorname{dist}}
+\DeclareMathOperator{\Var}{Var}
+\title[Point-source balls for stochastic topplings]{Point-source balls for stochastic topplings\\ with bounded storage}
+\date{}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+A site presented with a chip chooses how much to keep by a finite irreducible Markov chain on heights. It sends every released chip independently to a uniform neighbor. This includes every fixed threshold of at least two with independent jumps and the stabilization law of activated random walk. On $\Z^d$, $d\ge1$, we prove an almost sure point-source ball theorem and a Laplacian obstacle limit for the jump count. The same constant gives the density in the ball, the driven stationary density on large cubes and the Poisson fixation threshold. We treat periodic height chains by a Fourier estimate on random-walk visit counts. Finally we give correlated topplings with the same ball geometry and a contribution proportional to volume in the stationary number variance. When chips travel in pairs the ball density, fixation threshold and stationary density are strictly ordered.
+\end{abstract}
+\maketitle
+
+\section{A rule specified by its response to one chip}
+
+Fix $d\ge1$, $B\ge1$ integers, and an irreducible stochastic matrix $K$ on $\{0,\ldots,B\}$ with
+\begin{equation}\label{kernel}
+ K(h,k)=0\quad\text{if }k>h+1.
+\end{equation}
+Start with height zero. Present chips one at a time, processing arrivals at each site of $\Z^d$ in their local order. At height $h$, a chip leaves height $k$ with probability $K(h,k)$ and releases $h+1-k$ chips. Each released chip takes one step to an independent uniform nearest neighbor, producing a new arrival. Use fresh randomness for each transition and each step. Inputs can be queued. We call a site \emph{emitting} if at least one chip leaves it, and count initial placement as a visit. On finite sets $V$ kill chips on exit. The driven chain adds one chip at a uniform site of $V$ and stabilizes at each step. Denote its stationary law by $\pi_V$.
+
+The following examples explain the choice of hypothesis.
+\begin{itemize}
+\item At threshold $a\ge2$, send $a$ independently routed chips whenever possible. Then $B=a-1$ and the chain cycles deterministically through $0,\ldots,a-1$. More generally one can wait for $a$ and send a random number in $[1,a]$ with positive probability of sending all $a$. One can also choose whether and how many to release at smaller heights subject to \eqref{kernel} and irreducibility.
+\item At $B=1$ take both rows equal to $(1-s,s)$, $0<s<1$. This gives the stable heights and individual jump counts of activated random walk with sleep rate $s/(1-s)$ and jump rate one. Indeed at a newly occupied or reactivated site, first make the compulsory jumps until a single active particle remains, then let it sleep with probability $s$ or jump with probability $1-s$. After this step later arrivals use fresh instructions. This legal order realizes the rule even when other arrivals are being held. Equivalently, with $z>0$ total inputs at an empty site, its final height is the indicator of a sleep instruction between the $(z-1)$st and $z$th jumps, with the initial interval used for $z=1$. These indicators are independent Bernoulli variables independent of the jump directions.
+\end{itemize}
+
+Write $U_V$ for the number of individual jumps out of each site during stabilization in $V$. For independent Poisson input of mean $p$ per site, define $\rhoc$ to be the supremum of $p$ for which $U_V(0)$ stays bounded almost surely as centered cubes exhaust the lattice, using common stacks. Let $\omega_d$ be the volume of the Euclidean unit ball, and $\ball_t$ the open Euclidean ball of radius $t$ centered at zero, intersected with the lattice for discrete inclusions.
+
+\begin{theorem}\label{main}
+For every rule \eqref{kernel} as above, $\rhoc\in(0,B]$. For every $\delta>0$ and cube $Q$ of side $m$,
+\begin{equation}\label{concentration}
+ \pi_Q\left(\left|\av{\eta}{Q}-\rhoc\right|>\delta\right)
+ \le C_\delta\exp(-c_\delta m^d),
+ \qquad \av{f}{Q}=|Q|^{-1}\sum_{i\in Q} f_i ,
+\end{equation}
+where $\eta$ is the height field. Start $n$ chips at zero and set $R=n^{1/d}$, $r=(\omega_d\rhoc)^{-1/d}$. Almost surely every such pile stabilizes with finite range. Write $U_n$ for the jump count, $A_n$ for the emitting sites, $V_n$ for the visited sites and $\eta_n$ for the final heights. Almost surely, for every $0<\eps<r$, eventually
+\[
+ \ball_{(r-\eps)R}\subset A_n\subset V_n\subset\ball_{(r+\eps)R}.
+\]
+Almost surely $R^{-2}U_n(\lfloor R x\rfloor)$ converges in $L^1(\R^d)$ and locally uniformly off zero to
+\begin{equation}\label{profile}
+ F(x)=\frac{2}{\omega_d}\int_{|x|}^r (t^{1-d}-t r^{-d})\,dt\quad (|x|<r),
+ \qquad F=0\quad (|x|\ge r).
+\end{equation}
+In dimension one convergence is uniform including zero. Moreover $n^{-1}\sum_i\eta_n(i)\delta_{i/R}$ converges weakly almost surely to $\rhoc\one_{\ball_r}\,dx$.
+\end{theorem}
+
+Here $F$ is the least nonnegative supersolution of $-\Delta F/(2d)\ge\delta_0-\rhoc$, with equality on the ball. In particular for threshold $a$ the toppling count divided by $R^2$ tends to $F/a$. At a periodic site there is no assumption of mixing after a deterministic number of arrivals.
+
+The starting points are the two-sided stacks and concentration argument of \cite[Sections 2--5]{source} and \cite[Section 2]{paired}, and the boundary comparison of \cite[Section 5]{four}. We give the extension, including the tests of the stationary measure, since the hypotheses on the local dynamics matter. For the scaling limit we use two counts of ordinary walks, one completed from the input and the other started from the terminal chips. Section~\ref{packets} treats a different routing rule that separates the shape question from hyperuniformity.
+
+\section{Stabilization and the stationary measure}\label{signed}
+
+Write $P$ for the simple walk kernel, $P_V$ for its restriction and $\cL_V=I-P_V$, $G_V=\cL_V^{-1}$, $p_V=\cL_V\one$. The exterior boundary $\partial V$ consists of the neighbors outside $V$. We use $\cL=I-P$ on the whole lattice, and extend killed functions by zero. For a cube of side $m$,
+\begin{equation}\label{green}
+ G_V\one\le C m^2,\qquad
+ 0\le G_V(i,j)\le G_V(j,j)\le g_m,\qquad
+ g_m=\begin{cases}2m&d=1,\\ C_d\log(2m)&d\ge2.\end{cases}
+\end{equation}
+These bounds hold for subsets as well, by the interval Green formula and \cite[Lemma 2.1]{source}. The expected lifetime $\tau_Q=G_Q\one$ is at least $l^2$ at the center of $Q=Q_l(x)=\{y:\norm{y-x}<l\}$ and at most $d l^2$ there by stopping the squared displacement minus time. Constants below may depend on the rule and dimension.
+
+Give each site $i$ a chain $b_i$ starting at zero and an independent list $e_i$ of uniform neighbors, all independent over sites. After $z$ arrivals including input, the required number of jumps from $i$ is $z-b_i(z)$. This is nondecreasing in $z$ by \eqref{kernel}. A single departure using the next arrow may be made whenever fewer than the required number have been made. Thus pending chips can be held during arrivals. In particular one can always send a chip when the number present exceeds $B$, without inspecting the chain. From a stable initial height $b_i(0)$ start the chain there and use $z+b_i(0)-b_i(z)$ instead.
+
+A legal sequence cannot first exceed any prescribed nonnegative jump vector whose deliveries require at most that vector. Indeed at the first excess all other lists have contributed at most their prescribed deliveries. This proves uniqueness, monotonicity in inputs and domains, and restriction to a subset with actual incoming jumps included as extra inputs. With killing on a finite set the expected total number of jumps is finite. The sum of the remaining mean walk lifetimes of all chips drops by one in conditional expectation at every jump. One may equivalently assign the moves to labeled particles using independent paths, pausing them as needed. Any unused directions have their fresh law, and further height transitions after stabilization use $K$ from the terminal heights, by revealing only the entries needed at successive arrivals. Irreducibility and \eqref{kernel} give $K(h,h+1)>0$ whenever $h<B$. Thus the state identically $B$ is accessible from any stable state by additions without jumps. There is a unique stationary measure.
+
+\subsection{Signed equations}
+We give the needed form of the change of variables in \cite[Lemmas 3.1--3.2]{source}. For this construction use independent \emph{two-sided stationary} $K$-chains $b_i$, independent of two-sided arrow lists with the same independent entries as above. Let $\mu$ be the invariant probability of $K$. Write $Q_{ij}(k)$ for the number of arrows $i\to j$ at indices $1,\ldots,k$ if $k\ge0$, and minus their number at indices $k+1,\ldots,0$ if $k<0$. Set $C_e(y)_j=\sum_{i\in V}Q_{ij}(y_i)$ on $V$ and $b(z)_i=b_i(z_i)$. For fixed integer data $t$ look for the least signed solution
+\begin{equation}\label{signedsys}
+ z=t+C_e(y),\qquad y=z-b(z),\qquad \eta=b(z).
+\end{equation}
+The ordinary equation has $b\equiv0$. Let $\cF_V$ mean that the arrows at index zero have no directed cycle in $V$. Let $\cG_V$ mean that there is no $0\ne w\in\Z_{\ge0}^V$ with
+\[
+ -C_e\big(-w+b(0)-b(-w)\big)\ge w .
+\]
+
+\begin{lemma}\label{shift}
+Almost surely \eqref{signedsys} has a least solution simultaneously for all $t$, increasing in $t$, with the restriction property including signed exterior deliveries. Shifting the arrows by $y$ and the chains by $z$ takes the product law conditioned on $\cF_V$ to the product law conditioned on $\cG_V$. The two events have probability $\det\cL_V$, and $\cG_V\subset\cG_A$ for $A\subset V$. Under the first conditional law $\eta\sim\pi_V$ for every $t$, and
+\begin{equation}\label{mean}
+ \E[y(t)\mid\cF_V]=G_V(t-\E_{\pi_V}\eta).
+\end{equation}
+In particular one can sample $\pi_V$ by starting with $B$ chips at each site, independently choosing its retained height from $\mu$, and routing the pending excess, using fresh transitions on subsequent arrivals.
+\end{lemma}
+\begin{proof}
+For the increasing right hand side $T(z)=t+C_e(z-b(z))$, the strong law on each list gives $z-T(z)=\cL_V z+o(\norm z)$ at infinity. Large rounded multiples of $G_V\one$ are supersolutions. Supersolutions are closed under minimum and those below one fixed supersolution are bounded below. Otherwise normalization gives a nonzero $v\le0$ with $\cL_V v\ge0$, impossible by $G_V\ge0$. Their least member is a fixed point, by applying $T$ once. Monotonicity follows, and substitution of a smaller local least solution would give a smaller global supersolution.
+
+Use primes for lists after the indicated shifts. At a solution the absence of a smaller supersolution $z-w$ is exactly $\cG_V$ on the shifted lists. For the ordinary equation this test is $\cF_V$, since summing a reverse inequality forces every arrow counted from the support of $w$ to stay there, and a cycle itself supplies a witness. Inclusion-exclusion over disjoint cycles gives $\P(\cF_V)=\det\cL_V$. Extending witnesses by zero gives heredity of $\cG_V$.
+
+For lists in $\cF_V$ the inverse change of variables solves the ordinary equation
+\begin{equation}\label{inverse}
+ q=b'(0)-t+C_{e'}(q)
+\end{equation}
+by its least solution $q=-y$, since shifting back restores acyclicity. Conversely on $\cG_V$ take this least $q$ and translate the primed arrows by $q$ and chains by $q-b'(0)$. This recovers lists in $\cF_V$ with least solution $(b'(0)-q,-q)$ by the same test. Partitioning by the integer shifts gives a measure-preserving bijection, as deterministic translations preserve the product law. The test $\cG_V$ uses only nonpositive entries, so in particular the positive shifted arrows are fresh even given the terminal heights.
+
+The terminal law is independent of $t$. For $t\ge B\one$ on $\cF_V$, the least solution has $z\ge B\one$. Indeed $w=(B\one-z)_+$ gives $y\ge-w$ and hence $-C_e(-w)\ge w$, forcing $w=0$. Now $y\ge0$ and the solution is physical with $B$ initial chips and first retained heights $b_i(B)$, plus inputs $t-B\one$. Only positive arrows are used. By delaying these inputs, the law from the sampler in the statement is invariant under addition at each site. Uniqueness identifies it.
+
+At $t=0$ the zero vector is a supersolution for $z$, so $-y\ge0$ and \eqref{inverse} routes the terminal chips as ordinary independent walks to exit. This proves \eqref{mean} at zero. On $\cF_V$ route $v\ge0$ ordinary chips instead on the original lists, writing $a$ for their jumps. The ordinary shift by $a$ preserves the conditioned arrow law by the same bijection, and translating the independent chains by $a$ preserves their law. Subtracting $a$ from both variables takes least solutions at $t+v$ to least solutions at $t$ on the translated lists. Since $\E a=G_Vv$, connecting $t$ and zero through a common larger input proves integrability and \eqref{mean}.
+\end{proof}
+
+Individual addition invariance implies
+$\pi_V(\eta_i=1)\ge K(0,1)\pi_V(\eta_i=0)$ by adding at $i$. In particular $\E_{\pi_V}\eta_i\ge K(0,1)/(1+K(0,1))$.
+
+\subsection{Two comparisons}
+We record explicitly how we use \cite[Lemmas 3.3--3.4]{source} and \cite[Lemma 2.2]{paired}. For $V$ inside a cube of side $N$ we couple unconditioned lists to lists conditioned on $\cF_V$, denoted by hats, so that for nonnegative counts $\kappa$ independent of the latter,
+\begin{align}
+ \P(\kappa_i\ge k)&=(1-1/G_V(i,i))^k\quad(k\ge1),\notag\\
+ \hat y(t)\le0&\ \Longrightarrow\
+ y(t)=\hat y(t)-\kappa,\quad
+ |Q_{ij}(y_i)-\widehat Q_{ij}(\hat y_i)|\le\kappa_i . \label{pop}
+\end{align}
+Indeed the cycle deletion in \cite[Lemma 3.3, Steps 1--2]{source} acts only on arrows. Delete cycles backwards from index zero, translating site $i$ by minus its deletion count $\kappa_i$ and replacing the positive arrows after translation by fresh ones. The formula for the deletion count law there holds in every dimension, from multiplying one row of $P_V$ by a variable and taking the determinant ratio. Translate the whole chain at $i$ by $-\kappa_i$. This still has its stationary law independently of the arrows and counts. The deleted arrows have $C_e(-\kappa)=-\kappa$, so subtracting $\kappa$ from the two variables undoes the translation. If $\hat y\le0$ the positive arrows are irrelevant for the solution and for every smaller candidate, proving \eqref{pop}.
+
+Given any fixed terminal $\eta$ under the hatted law, put $h=G_V(\eta-t)$. If $H/2\le h_i\le 2H$ for all $i$, $v\ge1$ and $D=C(\sqrt{H g_N v}+g_N v)\le H/4$, then except with conditional probability $C |V|e^{-v}$,
+\begin{equation}\label{invbound}
+ \norm{\hat y+h}\le D,\qquad
+ \max_{i,j\sim i}|\widehat Q_{ij}(\hat y_i)-\hat y_i/(2d)|\le D .
+\end{equation}
+This is the ordinary walk estimate in \cite[Lemma 3.4]{source} or \cite[Lemma 2.2]{paired}. In detail, given $\eta$ take the fresh positive arrows in \eqref{inverse} and increment $q$ starting at zero while strictly below its right hand side at the chosen site. Stop also if a count hits $\lceil4H\rceil$. At the stop, $\norm{Z}\le D$ for $Z=G_V(C_{e'}(q)-P_Vq)$, and the centered edge counts are bounded by $D$, with the stated error. For coordinate $x$ of $Z$ the martingale increments are bounded by $g_N$, and the variance sum is at most $2\lceil4H\rceil G_V(x,x)$ by summing squared gradients of $G_V(\cdot,x)$ extended by zero. Apply \cite[Theorem 1.1]{Tropp}, also to the edge counts. On success $q-h-Z$ is subharmonic where $q>0$ and negative where $q=0$. Thus the cap was never reached, so the reverse inequality follows at termination by $G_V\ge0$, yielding $q=h+Z>0$. The last arrows are acyclic since their internal destinations must increment later. This proves leastness and \eqref{invbound}, without a restriction on the values of $\eta$ beyond the stated potential bounds.
+
+\section{Concentration of stationary heights}\label{density}
+
+\begin{proposition}\label{rho}
+There is $\rho\in[K(0,1)/(1+K(0,1)),B]$ for which \eqref{concentration} holds with $\rho$ in place of $\rhoc$.
+\end{proposition}
+
+This is the bounded-height form of \cite[Theorem 4.5]{source} and \cite[Proposition 2.3]{paired}. We present a common proof. For a cube $A$ of side $l$ use the notation
+\[
+ D_A(f)=l^{-2}\av{|G_A f|}{A},\qquad
+ D_A^\pm(f)=l^{-2}\av{(\pm G_A f)_+}{A}.
+\]
+If $A\subset V$, $G_A(f|_A)$ is $G_V f$ on $A$ minus the harmonic extension from $\partial A$ of $G_V f$. We use this also to subtract polynomials, whose $\cL$ is constant for degree at most two.
+
+\begin{lemma}\label{tests}
+Let $V=[1,N]^d\cap\Z^d$ and let $\mathcal A$ be a family of disjoint $l$-cubes in $V$. Fix $\xi\in\{0,\ldots,B\}^V$ and small $\eps>0$. Suppose that on an event $E$ of terminal heights
+\[
+ |G_V(\eta-\xi)|\le \eps l^2\quad\text{on all } (A\cup\partial A)\cap V,\quad A\in\mathcal A .
+\]
+Assume $N/l$ stays bounded, or that this estimate is valid everywhere in $V$ and
+\[
+ N\le N_*(l)=\begin{cases}
+ l\lfloor\sqrt l\rfloor& d=1,\\ l^{d+2}&d\ge2.
+ \end{cases}
+\]
+Then $\pi_V(E)\le2\prod_{A\in\mathcal A}\alpha_A$ where for $\zeta\sim\pi_A$,
+\begin{align}
+ \alpha_A&\le\P\{D_A^\pm(\xi|_A-\zeta)\le C\eps\}+o(1) \quad\text{for either sign},\label{one}\\
+ \alpha_A&\le\P\{D_A(\xi|_A-\zeta)\le b\}+C\eps/b+o(1)\quad(0<b\le1).\label{two}
+\end{align}
+The errors vanish uniformly as $l\to\infty$ at fixed $\eps$ and fixed ratio bound in the first case.
+\end{lemma}
+
+\begin{proof}
+Take $H$ a sufficiently large constant times $N^2$ in the first case and times $l^2$ in the second, rounded up to a multiple of $2d$. On the hatted lists choose $t=\xi-Hp_V$. For $\eta\in E$, $h=H\one+G_V(\eta-\xi)$ is between $H/2$ and $2H$. In \eqref{invbound} choose $v=(2d+5)\log(2N)$. Here $D=o(l^2)$, since $H=O(l^2)$ and $g_N\log(2N)=o(l^2)$. By \eqref{pop} the maximum deletion count exceeds $\eps l^2$ with probability $o(1)$ even given $\eta$. Therefore, given any such $\eta$ of positive probability, with probability at least $1/2$ on the coupled unconditioned lists we have
+\[
+ |y_i(t)+H|\le 3\eps l^2,\qquad
+ |Q_{ij}(y_i(t))+H/(2d)|\le4\eps l^2
+\]
+at the indicated sites and all outgoing edges.
+
+Let $a$ be $10d\eps l^2$ rounded up to a multiple of $2d$. On each $A$ solve \eqref{signedsys} on unconditioned lists with inputs $\xi|_A-(H\mp a)p_A$. Write $y^\pm$ for the two solutions. By restriction, the last display bounds each external contribution between $-(H+a)/(2d)$ and $-(H-a)/(2d)$, including the exact $-H/(2d)$ from an edge exiting $V$. Thus the display implies on every $A$
+\[
+ y^-\le(-H+3\eps l^2)\one,\qquad y^+\ge(-H-3\eps l^2)\one.
+\]
+Take $\alpha_A$ to be the probability of these two tests. They use disjoint lists across cubes, proving the product bound.
+
+On $A$ make a fresh coupling \eqref{pop} for both inputs on common lists. By \eqref{invbound} with probability $1-o(1)$, the local deletion counts are at most $\eps l^2$ and
+\[
+ \hat y^\pm=-(H\mp a)\one+G_A(\xi|_A-\zeta^\pm)+O(\eps l^2),
+ \qquad \hat y^\pm\le0,\qquad \zeta^\pm\sim\pi_A.
+\]
+Here $H$ is chosen large compared to $B\max_A\tau_A$ and $a\le H/4$. On success of the tests, \eqref{pop} now gives $G_A(\xi|_A-\zeta^-)\le C\eps l^2$ and $G_A(\xi|_A-\zeta^+)\ge -C\eps l^2$, proving \eqref{one}. The absolute value of the first potential is bounded by $C\eps l^2+(\hat y^+-\hat y^-)$. The difference is nonnegative with mean $2a\one$ by \eqref{mean}. Averaging and applying Markov's inequality proves \eqref{two}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{rho}]
+Use the following deterministic estimates from \cite[Lemmas 4.2 and 4.3]{source}, with the interval proof in \cite[Proposition 2.3, Step 2]{paired}.
+\begin{enumerate}
+\item The fields $G_V\eta$ admit a sup norm net at accuracy $\eps l^2$ of size at most $\exp(C_\eps(N/l)^d)$, with representatives from the same family.
+\item Given $\tau>0$, some $J$ works for every sufficiently large dyadic $N$ and every $\eta$. At one of the first $J$ dyadic scales $M=N2^{-j}$, $0\le j<J$, at least half of the partition cubes of side $M$ admit quadratic approximations to $G_V\eta$ with error at most $\tau M^2$ on their concentric halves.
+\end{enumerate}
+For the first assertion one may sum nets of accuracy $\eps l^2/B$ for the $B$ indicators $\one_{\eta\ge i}$. For the second, the cited argument applies to $G_V\eta/B$ since the odd periodic extension has $|\cL G_V\eta|/B\le1$. Explicitly, the squared $\ell^2$ errors of the best quadratic approximations on partition cubes, summed with weights $M^{-4}$ over scales, are at most $C N^d$ after division of the field by $B$. This follows by the Fourier split at frequency $1/M$ and Parseval in Step 1 of the cited Lemma 4.3. The upgrade from $\ell^2$ to uniform approximation on the half cube uses only bounded forcing and harmonic estimates, so applies with tolerance $\tau/B$. In dimension one harmonic interpolation is linear.
+
+First, there is a sequence $l_j\to\infty$ with $D_{C_{l_j}}(\eta-\rho\one)\to0$ in probability under $\pi_{C_{l_j}}$ for some $\rho\in[0,B]$, writing $C_m=[1,m]^d\cap\Z^d$. Indeed, suppose for some $b,p\in(0,1)$ that for all large $l$ and all constants $c$ the probability of $D_{C_l}(\eta-c\one)\le 2b$ is at most $1-p$. Take $\eps<b$ with $C\eps/b<p/4$ in \eqref{two}, a large dyadic $K_0$, and $\tau=\eps/(16K_0^2)$. At each scale in assertion 2 set $l=M/K_0$. Classify configurations by that scale, a net representative at accuracy $M^2$, the subset of good cubes and, on each good cube, the approximating polynomial to accuracy $\eps l^2/8$ on its concentric half. For the last record the possible polynomials are within $2M^2$ of the common net representative. Differences from one such polynomial lie in a fixed dimensional normed space in a ball of radius $4M^2$, so at most $(C K_0^2/\eps)^C$ choices suffice per cube by volume comparison. The total class count at this scale is at most
+\[
+ \exp\{C\log(C K_0/\eps)(N/M)^d\}.
+\]
+Choose a representative $\xi$ in each class. Use all partition $l$-cubes $A$ with their collars in the good half cubes. There are at least $c K_0^d(N/M)^d$ such cubes. The class satisfies the fit hypothesis in Lemma~\ref{tests} and $N/l\le K_0 2^J$. Subtracting the representative's polynomial $q$ on the parent of each $A$ gives $D_A(\xi|_A-(\cL q)\one)\le2\tau M^2/l^2<b$. Thus \eqref{two} gives $\alpha_A\le1-p/2$ for large $N$. Multiplying by the class counts and summing the bounds over scales gives at most
+$2\sum_{j\ge0}\exp(-c' p K_0^d 2^{jd})<1$
+for large enough $K_0$, independently of $J$. This contradiction gives arbitrarily large scales with the desired concentration about some constant for any $b,p$. Letting both decrease to zero gives the sequence by extraction, since $D_{C_l}(\one)$ is bounded above and away from zero by the exit time estimates.
+
+To amplify, for $|v|\le B$ and each $\gamma>0$ we have on large $l$-cubes
+\begin{equation}\label{detect}
+ \av v A\ge\gamma\ \Longrightarrow\ D_A^+(v)\ge c_\gamma>0 .
+\end{equation}
+Take $\phi$ the product of one-dimensional cutoffs equal to one except within distance $m=\lfloor c\gamma l/B\rfloor$ of a killing face, and equal there to $1-(1-s/m)^2$ at distance $s$ from the face. Then $B\av{1-\phi}A\le\gamma/2$ for $c$ small, $0\le\cL_A\phi\le C_\gamma l^{-2}$, and $\av{\phi v}A=\av{(\cL_A\phi)G_Av}A$ gives \eqref{detect}. Apply this also to $-v$.
+
+For $l=l_j$ set $N=N_*(l)$, $H_0=(N/l)^d$. A density excess $\delta$ on $C_N$ forces an excess at least $\delta/2$ on at least $\delta H_0/(2B)$ of its $l$-cubes. Group by a net at accuracy $\eps l^2$. On those cubes the net representative $\xi$ satisfies $D_A^+(\xi|_A-\rho\one)\ge c_{\delta/2}-2\eps$, by restriction. Use the deterministic collection satisfying this last bound for each $\xi$. By \eqref{one}, taking $(C+2)\eps<c_{\delta/2}/2$, each factor is at most
+$\pi_{C_l}(D_{C_l}(\eta-\rho\one)\ge c_{\delta/2}/2)+o(1)=o(1)$.
+The product beats the $\exp(C_\eps H_0)$ net cost. Including the lower tail gives a two-sided probability at most $\exp(-H_0)$ for large $j$.
+
+Finally fix such an $l$ with tolerance $\delta/2$. In $C_n$ keep $m^d$ disjoint $N$-cubes separated by single layers, $m=\lfloor n/(N+1)\rfloor$. For their union $U$, heredity bounds the probability of any event there by its independent product probability times $\det\cL_U/\det\cL_{C_n}$. Each vertex deletion multiplies this ratio by the current diagonal Green function by cofactors. For $d\ge2$ peel the outer strips then each separating hyperplane from an exposed edge, at cost at most $2d$ per site since a neighbor is missing. For $d=1$ remove outer sites, then successive separators from the left, at cost at most $2(N+1)$ each by the interval formula. Thus the log cost is at most
+$C(n^d/N+N n^{d-1})\log(2N)$.
+For $l$ and then $n$ sufficiently large, a deviation $\delta$ forces at least $\delta m^d/(4B)$ bad retained cubes. Their negative log probability before the cost is at least $\delta m^d H_0/(4B)-m^d\log2$. This dominates the cost with a positive margin of order $n^d/l^d$ since $l^d\log(2N)/N\to0$. This proves the exponential bound and the lower bound on $\rho$ follows from Lemma~\ref{shift} and individual addition invariance.
+\end{proof}
+
+\section{From independent walks to large jump counts}\label{highsection}
+
+For independent walks killed outside a cube $Q$ of side $m$, with deterministic starting counts $h$, total visits $Z_i$ (including starting positions) and $w=G_Q h$,
+\begin{equation}\label{walk}
+ \P(|Z_i-w_i|>s)\le2\exp\left(-\frac{c s^2}{g_m(w_i+s)}\right).
+\end{equation}
+See \cite[Lemma 2.4]{source} and \cite[Lemma 2.5]{paired}. The estimate also holds when starts are independent Poisson numbers, or independent trials each giving at most one start, or a sum of these types, using the mean $h$. In fact the number of visits to $i$ on a successful hit has geometric law of mean $G_Q(i,i)$. Thus the moment of order $k\ge2$ per trial is at most $k!(C g_m)^{k-1}$ times the mean. The exponential series and $1+x\le e^x$ give the same log moment generating function bound $C\theta^2 g_m w_i$ after centering for $|\theta|\le c/g_m$, using the compound Poisson formula for Poisson numbers. Optimization gives \eqref{walk}.
+
+\begin{lemma}\label{mix}
+Let $a$ be a positive integer. For deterministic starts with $\min G_Q h\ge b$, every prescribed vector of residues of $Z$ modulo $a$ has probability at most
+\[
+ a^{-|Q|}\big(a+a^{|Q|}e^{-c_a b/g_m}\big).
+\]
+\end{lemma}
+\begin{proof}
+The case $a=1$ is immediate. For $a>1$, at each $i\in Q$ choose an $a$th root of unity $\sigma_i$. Let $v_i$ be the expected product of the $\sigma$'s seen by one walk from $i$ before exit, with $v=1$ outside. Then $v_i=\sigma_i(Pv)_i$ in $Q$. With $s=P|v|^2-|Pv|^2$ on $Q$,
+\[
+ 1-|v|^2=G_Q s,\qquad
+ \left|\E\prod_i\sigma_i^{Z_i}\right|
+ =\prod_i |v_i|^{h_i}\le \exp\left(-\tfrac b2\sum_{i\in Q}s_i\right).
+\]
+If $\sum s_i<c_a'/g_m$, then $|v_i|\ge1/2$ throughout and $|v_i-\sigma_i v_j|\le (2d s_i)^{1/2}$ for every neighbor $j$. Applying this in both directions on internal edges forces $\sigma_i\sigma_j=1$ by the separation of distinct roots, for $c_a'$ sufficiently small. Connectivity leaves at most $a$ choices for the entire character. Fourier inversion gives the result. This is the extension to arbitrary periods of the sign estimate in \cite[Lemma 2.5]{source}.
+\end{proof}
+
+\begin{proposition}\label{high}
+For deterministic inputs $h\ge0$ on initially empty $Q$, every event $E$ of the final heights and $k\ge C(m^2+g_m m^d)$,
+\begin{equation}\label{large}
+ \P\{\min_Q U_Q\ge k,\ \eta\in E\}\le C\pi_Q(E)+C m^d e^{-ck/g_m}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Complete the paths of retained chips to exit. The resulting independent walk visit counts dominate $U_Q$, so \eqref{walk} proves the claim if $\min G_Q h<k/2$. Otherwise divide the inputs into $\lfloor h/2\rfloor$ and the remainder. Both halves have mean visits at least $k/8$ everywhere by \eqref{green}. Route the first half one chip at a time until exit or reaching a site holding fewer than $B$, where the chip stays. All jumps are legal without inspecting the chains. Except with probability $C m^d e^{-ck/g_m}$ every site has $B$ chips at the end. Indeed completed walks exceed $k/16$ visits everywhere with this error. The independent continuations from the held chips have conditional means at most $B\max\tau_Q\le k/32$ and contribute fewer than $k/16$ visits everywhere with the same error. Every site must have sent a chip and thus be full.
+
+Route the second half to exit above the $B$ chips, still without consulting the chains. Its visit counts $Z$ are independent of the first stage. With the same error $\min Z\ge k/16$. At this time if $l_i$ is the total number of arrivals at $i$ in the two stages, the pending output is $B-b_i(l_i)$. Given the walk histories, these heights are independent with laws $K^{l_i}(0,\cdot)$.
+
+Let $a$ be the period of $K$ and $\mathcal C_0,\ldots,\mathcal C_{a-1}$ its cyclic classes, with $0\in\mathcal C_0$. Then
+\begin{equation}\label{cyclic}
+ K^t(0,j)\le (1+Ce^{-ct})a\mu_j\one_{\{j\in\mathcal C_{t\bmod a}\}} .
+\end{equation}
+Indeed each class has invariant mass $1/a$, and $K^a$ restricted to each class has a strictly positive power, which contracts total variation by a fixed factor by removing a common part from its rows. For clarity, the classes come from path lengths from zero modulo the gcd of positive return lengths. Paths to the same site have congruent lengths by appending a path back. A finite set of return lengths already has this gcd. After division by it their nonnegative sums contain every sufficiently large integer, by taking one representative sum in every residue class modulo the first generator and adding copies of that generator. Inserting such loops at zero gives the stated positivity.
+
+Given the first stage, the residue vector of $l$ is a fixed translate of that of $Z$. By Lemma~\ref{mix} each vector has probability at most $(a+1)a^{-|Q|}$ for the stated $k$. Intersecting with the lower bound on $Z$ can only decrease this probability. For each specified height vector, \eqref{cyclic} permits only one residue vector and costs at most $a^{|Q|}(1+Ce^{-ck})^{|Q|}$ times the independent $\mu$ probabilities. Thus the subprobability of retained heights on success is bounded by $C\mu^{\otimes Q}$. The remaining instructions use fresh arrows and the original transition law from those heights. The sampler of Lemma~\ref{shift} proves \eqref{large}.
+\end{proof}
+
+Call a failure probability \emph{negligible in $L$} if it is $O_N(L^{-N})$ for every $N$. We will use the following consequence of Propositions~\ref{rho} and~\ref{high}. In a domain of diameter $O(L)$, consider every contained cube of side
+\[
+ m=\lfloor L^{1/(2d)}\rfloor .
+\]
+Local inputs may be fixed or random independent of the stacks. With negligible failure probability, in every such cube with minimum jump count at least $\delta L^2$ the mean terminal height differs from $\rho$ by at most $\delta$, provided the exterior sends at most $L^C$ chips per site into it. Here $\delta>0$ and $C$ are arbitrary fixed constants. Indeed for each cube, condition only on its initial inputs. Sum \eqref{large} over deterministic extra inputs on the inner boundary, at most $\exp(O(m^{d-1}\log L))$ choices. This cost and the polynomial number of cubes are absorbed by $\exp(-c_\delta m^d)$ and $\exp(-c_\delta L^2/g_m)$. Restriction then gives the assertion for the actual random boundary. Extra boundary inputs independent of the interior lists can also be included among the initial inputs. In particular, any weak limit of bounded terminal fields equals $\rho$ on open sets where the rescaled jump counts have a strictly positive continuous limit, by tiling compact subboxes and taking $\delta$ arbitrarily small.
+
+\section{Boundary tests and the Poisson threshold}\label{threshold}
+
+We use compactness of bounded Green potentials in the following elementary form. On cubes $Q$ converging after scaling by $L^{-1}$ to a fixed open cube, let $|f_L|\le C$. View fields on cells of mesh $L^{-1}$. Then $L^{-2}G_Q f_L$ is precompact uniformly up to the boundary. Indeed the bound is uniform by \eqref{green}. Near a killing face at lattice distance $s$ the bound is $C' s/L$, by stopping the corresponding walk coordinate at either face. In a cube of side $\lfloor\delta L\rfloor$ replace the potential by its harmonic extension at cost $C'\delta^2$. In the concentric half the oscillation of the extension between sites at distance $h$ is at most $C'h/(\delta L)$ by \cite[Lemma 2.3]{source}, or linear interpolation for $d=1$. First choosing $\delta$ and then the scaled distance proves the assertion. If $f_L$ converges weakly-* to $f$ the limit $W$ satisfies
+\begin{equation}\label{cont}
+ -\Delta W/(2d)=f,\qquad W|_{\partial Q_{\rm lim}}=0,
+\end{equation}
+by summation against smooth interior tests, symmetry and Taylor expansion. This identifies the limit by uniqueness. In using distributional comparison below, a continuous function with nonnegative distributional Laplacian satisfies the sub-mean inequality by local convolution and passage to the limit.
+
+For $Q=Q_L(x)$ prescribe deterministic integer counts $b(y)\ge0$ at $y\in\partial Q$, using the first $b(y)$ arrows there to deliver chips into $Q$. Inside start with independent Poisson input of fixed mean $p\ge0$. Denote the discrete harmonic extension of $b$ by $\mathcal H_Q b$. For any fixed $C_0$ suppose $\max b\le C_0 L^2$. For each fixed tolerance $\delta>0$, except with negligible probability in $L$, the resulting odometer satisfies
+\begin{equation}\label{raw}
+ U=\mathcal H_Q b+p\tau_Q-G_Q\eta+O(\delta L^2)
+\end{equation}
+uniformly. In fact the completed walks have means $\mathcal H_Q b+p\tau_Q$ by symmetry of $P$, and conditional on stabilization, walks continuing the terminal chips have means $G_Q\eta$. Their count difference is exactly $U$. Both means are $O(L^2)$ and \eqref{walk} applies separately.
+
+For a sufficiently large constant $C_1$ depending only on $d,B$, if $\min b\ge C_1L^2$ then, with negligible failure probability,
+\begin{equation}\label{response}
+ \norm{U-\mathcal H_Q b-(p-\rho)\tau_Q}\le\delta L^2.
+\end{equation}
+Indeed \eqref{raw} at small tolerance puts every count between $L^2$ and $C L^2$. The end of Section~\ref{highsection} gives weak limit $\rho$ and hence $L^{-2}\norm{G_Q(\eta-\rho\one)}\to0$. Here and below, this compactness argument gives the asserted probability estimate at each fixed tolerance. Otherwise one could find counterexamples at arbitrarily large sizes on events satisfying successively the first $j$ estimates at tolerances $1/i$, $i\le j$, since the union of each fixed finite list of failures is negligible. Weak-* subsequence extraction and \eqref{cont} would contradict the fixed discrepancy. All bounds are uniform over individual choices of the deterministic data in the stated range.
+
+The tests are coupled to the original pile using the same lists. If a larger stabilization has no more exterior jumps than $b$ and the same or smaller local inputs, its restriction is bounded above by this test. This remains valid across a killing boundary by retaining the old legal order and delaying jumps in the added region. With the cube and its collar inside the larger domain, reversed inequalities give the lower test. Neither test conditions on exterior counts of the original pile.
+
+\begin{proposition}\label{ident}
+The number $\rho$ of Proposition~\ref{rho} equals $\rhoc$.
+\end{proposition}
+\begin{proof}
+We use the expansion argument of \cite[Section 5]{four}. Fix $p<\rho$, $p\ge0$, take $D>C_1+1$ and for large integer $M$ put
+\[
+ L=\lfloor\sqrt{M/D}\rfloor,\qquad
+ b=\lceil M+(\rho-p)L^2/4\rceil .
+\]
+Outside an event negligible in $M$ the constant exterior test \eqref{response} with tolerance $(\rho-p)/4$ gives $U(x)<M$ at the center. Consequently, for the original odometer $U'$ extended by zero from any finite killing domain, on success
+\begin{equation}\label{grow}
+ U'(x)=M\quad\Longrightarrow\quad
+ \max_{\partial Q_L(x)} U' > b\ge(1+\kappa)M
+\end{equation}
+for fixed $\kappa>0$. This needs the specified initial inputs only inside the cube where the original domain is present. From zero iterate this implication. Through a site of value $M$ the total length including the next displacement is at most $C_\kappa\sqrt M$ by geometric summation. Almost surely all tests for sufficiently large $M$ at sites within this distance of zero succeed, by summability over $O_\kappa(M^{d/2})$ centers per $M$. Above that random threshold an initial value would force unbounded growth within a finite domain. This proves fixation.
+
+For $p>\rho$ suppose fixation holds almost surely. Translation and domain monotonicity give finite limits everywhere. This remains true after any deterministic finite addition by absolute continuity of the modified Poisson law. For the resulting limit $U'$ use lower tests with the original inputs, as the integer counts on each fixed cube and collar eventually equal their limits. Put
+\[
+ a=(p-\rho)/2,\qquad w_R(x)=a(R^2-|x|^2)_+
+\]
+for positive integers $R$. Except with negligible probability in $R$ the tests force $U'\ge w_R$ to imply $U'\ge w_{R+1}$. We give the details. Fix small $\theta>0$ and then $\beta>0$ as below. For $|x|\le(1-\beta)R$ take $L=\lfloor\nu R\rfloor$ with $\sqrt d\,\nu<\beta/2$ and $C_1\nu^2<a\beta/4$. Then on this cube and its collar $w_R$ is untruncated and at least $a\beta R^2/2$. Since $\cL w_R=a$ there, the lower test with exterior $\lfloor w_R\rfloor$ and \eqref{response} gives
+\[
+ U'(x)\ge w_R(x)+(p-\rho-a)\tau_Q(x)-1-aL^2/2
+ \ge w_R(x)+aL^2/2-1 .
+\]
+For $(1-\beta)R<|x|\le R+1$ take $L=\lfloor\theta R\rfloor$. The exit displacement $Y$ from the center satisfies $|Y|\le\sqrt d L$. For $e=x/|x|$, symmetry gives $\E(e\cdot Y)^2=\tau_Q(x)/d\ge L^2/d$, so $\E(-e\cdot Y)_+\ge L/(2d^{3/2})$. Convexity of the positive part, or its Lipschitz bound applied to the expansion of $|x+Y|^2$, gives
+\[
+ \mathcal H_Q w_R(x)\ge a\big(2|x|\E(-e\cdot Y)_+-3\beta R^2-d L^2\big)
+\]
+for large $R$. Now \eqref{raw} with error at most $L^2$ gives $U'(x)\ge\mathcal H_Q w_R(x)-1-(Bd+1)L^2$. Since $w_R(x)\le2a\beta R^2$, the gain is at least
+\[
+ \big[a\theta/(4d^{3/2})-5a\beta-(ad+Bd+1)\theta^2\big]R^2-1,
+\]
+positive of order $R^2$ for $\theta$ sufficiently small and then $\beta$ sufficiently small. Both gains exceed $a(2R+1)$ eventually, proving the implication by a union bound over $O(R^d)$ centers.
+
+All tests for all $R\ge R_0$ succeed together with positive probability for some deterministic $R_0$. Add $\lceil aR_0^2\rceil+B$ chips at every site of $\ball_{R_0}$. The height bound initiates the expansion, contradicting finiteness at zero. Finally, unbounded jump count at one site forces it at each neighbor by the strong law of the arrows and the height bound. Finiteness everywhere is translation invariant, so ergodicity gives probability zero of fixation for $p>\rho$.
+\end{proof}
+
+\begin{proposition}\label{iid}
+With independent identically distributed nonnegative integer inputs having full support, a finite exponential moment and mean $p$, fixation holds almost surely for $p<\rho$ and fails almost surely for $p>\rho$.
+\end{proposition}
+\begin{proof}
+Only two properties of Poisson input were used. Full support ensures absolute continuity after finite deterministic additions. For \eqref{raw}, fix a target site $j$ in the test cube, and put $M_i(\theta)=\E e^{\theta Y_i}$ for the visits from one walk starting at $i$. For $|\theta|\le c/g_{2L}$ the geometric estimate in \eqref{walk} gives
+\[
+ M_i(\theta)=1+\theta G_Q(i,j)+O\big(\theta^2g_{2L}G_Q(i,j)\big).
+\]
+For the number $X$ of inputs at $i$, $\log\E(1+z)^X=pz+O(z^2)$ near zero. Apply this with $z=M_i(\theta)-1$, decreasing $c$ as necessary. Since $G_Q(i,j)\le g_{2L}$, the sum of centered log moment generating functions over $i$ is at most $C\theta^2g_{2L}\tau_Q(j)$. This gives negligible failure at each fixed tolerance times $L^2$. The exterior trials and the continuations are unchanged. All uses of local independence, ergodicity and the fixed-input bound \eqref{large} remain valid.
+\end{proof}
+
+\section{The point source and the free boundary}
+
+\subsection{The killed potential}
+Take $V=Q_{\lceil JR\rceil}(0)$ with a fixed integer $J>2r+4$. Let $\Omega=(-J,J)^d$. Write
+\[
+ S_R(i)=nR^{-2}G_V(0,i).
+\]
+As a field on cells of mesh $R^{-1}$ it converges in $L^1$ and locally uniformly away from zero, up to the killing boundary, to the Dirichlet Green function $S$ of $-\Delta/(2d)$ in $\Omega$ with pole at zero. For $d=1$, $G_V(0,i)=(\lceil JR\rceil-|i|)_+$ and convergence is uniform. For $d\ge2$, \cite[Lemma 2.2]{source} gives, with $s=(1+|i|)/R$,
+\[
+ S_R(i)\le C_J\begin{cases}1+\log_+(1/s)& d=2,\\ s^{2-d}&d>2.\end{cases}
+\]
+Summing over shells of unit lattice thickness shows that the integral over $|x|\le b$ has limit superior at most $C_J b^2(1+|\log b|)$ as $R\to\infty$, for $0<b<1$. Away from zero take harmonic differences as in \eqref{cont}. Near each face, comparison in the outer half slab with a linear function vanishing at the face gives a bound proportional to scaled distance to that face. Testing the discrete equation gives $-\Delta S/(2d)=\delta_0$ since $n=R^d$. These facts give the claimed convergence and uniqueness. In particular a difference of such limits is distributionally harmonic across zero, thus harmonic by the mean-value property applied after mollification.
+
+\begin{proposition}\label{killed}
+For the point source killed outside $V$, almost surely $U_V/R^2$ converges to \eqref{profile} in the modes just stated, and the terminal heights converge weakly-* to $\rho\one_{\ball_r}$.
+\end{proposition}
+\begin{proof}
+Apply \eqref{walk} to the completed walks, with error tolerance $\eps(n G_V(0,i)+R^2)$ at each site, and conditionally to the continuations with tolerance $\eps R^2$. Both failures summed over the sites are negligible in $R$, since $R^2/g_{2\lceil JR\rceil}$ grows at least linearly. Borel--Cantelli at countably many tolerances gives
+\begin{equation}\label{pot}
+ R^{-2}U_V(i)=S_R(i)-R^{-2}(G_V\eta)_i+o(1)(1+S_R(i))
+\end{equation}
+uniformly in $i$. This also gives a polynomial bound on all counts. Intersect with the almost sure events from Section~\ref{highsection} at countably many positive tolerances tending to zero.
+
+Along any weak-* subsequence of the heights with limit $f$, \eqref{cont} and \eqref{pot} give convergence of the scaled jumps to $u=S-W\ge0$, where $-\Delta W/(2d)=f$ with zero boundary values. On $\{u>0\}$ off zero the local density consequence of \eqref{large} gives $f=\rho$ almost everywhere. On $\{u=0\}$ off zero, $f=0$ almost everywhere. To see this, $W$ has local $L^2$ second derivatives. Indeed, oddly extend the discrete potentials $R^{-2}G_V\eta$ periodically as in Section~\ref{density}. On a period, each second difference multiplied by $R^2$ has bounded mean square by Parseval, since the symbol of a second difference is bounded by $C$ times the symbol of $\cL$. Weak $L^2$ compactness and testing give the assertion. The first differences scaled by $R$ obey the corresponding bound by Cauchy--Schwarz. On almost every line parallel to each coordinate axis the function and its first derivative along that line are locally absolutely continuous off zero, by the one-dimensional fundamental theorem applied to the weak derivatives and Fubini. A derivative vanishes almost everywhere on a level set, by differentiability and density points. Applying this twice gives $\Delta u=0$ almost everywhere on the zero set.
+
+It follows that
+\[
+ -\Delta u/(2d)=\delta_0-\rho\one_{\{u>0\}}\quad\text{on }\Omega.
+\]
+The nonnegative function $F$ in \eqref{profile} satisfies the same equation. Its radial derivative vanishes at $r$ and its singular flux for $-\Delta/(2d)$ at zero is one. The difference $u-F$ extends continuously through zero since $S-F$ has bounded distributional Laplacian. Indeed subtract a continuous potential obtained as in \eqref{cont} for that bounded right hand side and the remainder is harmonic by mollification. On $\{u-F>0\}$ the difference is subharmonic, including through zero if present, and it vanishes at the outer boundary. The maximum principle rules out a positive value, and interchanging $u,F$ proves equality. Uniqueness proves convergence of the whole sequence. The obstacle assertion follows as well. In $\ball_r$ the difference of any nonnegative supersolution and $F$ has nonpositive Laplacian including at zero and nonnegative boundary lower limits, so is nonnegative there. Equivalently, for locally integrable distributional supersolutions compare after mollification on $\ball_{r-\delta}$ using the lower bound by minus the mollified $F$ on that boundary, then let the mollification radius and $\delta$ decrease to zero. Outside the ball $F$ is zero.
+\end{proof}
+
+\subsection{A bound for small counts}
+The following adaptation of \cite[Lemma 7.1]{source} uses one specific entry of $K$.
+Freeze a site after $k$ jumps, retaining every later chip there. This replaces the local required output by its minimum with $k$, so comparison still holds. For this process on $Q_L(x)$ with arbitrary deterministic input supported on the inner boundary, let $m_i$ and $s_i$ be expected jumps and expected final number present, including frozen excess. At any neighboring pair $i,j$ in the cube,
+\begin{equation}\label{trap}
+ s_i+s_j\ge c\,\P\{\text{the pair is visited}\}\ge c\,m_i/k,\qquad
+ c=K(0,1)/(2d).
+\end{equation}
+Indeed stabilize the complement before each individual jump from the pair. Reveal height transitions on arrival. If a visited pair ends empty, it must once hold a single chip eligible to jump while the complement is stable. At the first such occasion, conditional on the past, with probability $1/(2d)$ the chip jumps to the other site. That site is empty, with current retained height zero. If frozen it keeps the chip, and otherwise its next transition keeps it with probability $K(0,1)$. In either successful case stabilization ends. This proves \eqref{trap}.
+
+Expected balance gives $s=Pm-m$ off the input. Adding the balance at an interior site to its neighbor average yields
+\[
+ P^2 m\ge(1+c/k)m
+\]
+where the site and its neighbors are off the boundary layer. Consequently
+\begin{equation}\label{cap}
+ m_x\le C k\exp(-c' L/\sqrt{k}).
+\end{equation}
+Indeed the function $C_0 k\sum_{j=1}^d\cosh(\alpha(y_j-x_j)/\sqrt k)/\cosh(\alpha L/\sqrt k)$ dominates $k$ on the outer three layers for large $C_0$. Its $P^2$ multiplier is $(1+(\cosh(\alpha/\sqrt k)-1)/d)^2\le1+c/k$ for sufficiently small $\alpha$. Comparison at a positive maximum of the difference proves the bound.
+
+\subsection{The inclusions}
+Fix $0<\eps<\min(1,r)$. In the annulus
+\[
+ r+\eps/4\le |x|/R\le r+3\eps/4
+\]
+the killed jump counts are uniformly $o(R^2)$ almost surely. The growth implication \eqref{grow} with $p=0$ holds eventually at every center there and for every $M\ge k=\lceil R^{1/8}\rceil$ for which the test cube avoids the pole. This follows by summing the negligible errors over $M$, centers and $n$. Thus on the smaller annulus with distances between $(r+\eps/3)R$ and $(r+2\eps/3)R$ every jump count is below $k$ eventually. Otherwise the increasing chain of \eqref{grow}, through its last center in the larger annulus, would have total length $o(R)$ including the next step, so could never leave. All its test cubes avoid zero for the same reason.
+
+Now apply \eqref{cap} in cubes of radius $L=\lfloor\eps R/(100\sqrt d)\rfloor$ centered at sites with $r+5\eps/12\le |x|/R\le r+7\eps/12$, using deterministic input $2dk$ at each inner boundary site. The cubes with collars fit inside the smaller annulus. By restriction and comparison the original jump count at the center is bounded by the frozen test, since no actual site there or in the collar reaches $k$. The probability that any such test has a positive central count is summable over $n$, by \eqref{cap}. Hence a full annulus of width tending to infinity has no emissions. Every visit is reached from the source along a path of emissions up to its last vertex. This proves the outer inclusion and makes the killed stabilization a whole-lattice one. On common lists the finite stabilization for all sufficiently large $n$ also implies finite stabilization for each smaller input by comparison. Thus for any coupling, each fixed input stabilizes almost surely.
+
+The inner inclusion follows from positivity and uniform convergence on compact sets off the pole. For $d\ge2$ the bound $R^{-2}\norm{G_V\eta}\le C$ and \eqref{pot} suffice at and near zero, because $S_R$ is superharmonic and hence bounded below in a small centered cube by its minimum on the collar, where the limiting $S=F+W$ becomes uniformly large as the cube shrinks. For $d=1$ uniform convergence suffices throughout. Taking countably many $\eps$ proves Theorem~\ref{main}, including the final measure limit by the mesh cell volume $1/n$.
+
+
+\section{Correlated departures and stationary variance}\label{packets}
+
+For integers $q,a\ge2$, at threshold $qa$ send $a$ groups of $q$ chips, each group to an independently sampled uniform neighbor, every chip in the same group going together. Write $\pi_V^{(a)}$ and $\rho_a$ for the stationary law and Poisson threshold in the usual independent threshold-$a$ model.
+
+\begin{theorem}\label{packet}
+For these correlated topplings, the point-source conclusions of Theorem~\ref{main} hold with the coefficient $q\rho_a$ replacing $\rhoc$ in the radius, profile and height measure. On every finite domain the stationary height field under single-chip drive is
+\[
+ q\eta+\xi,\qquad \eta\sim\pi_V^{(a)},\qquad
+ \xi_i\text{ independent uniform in }\{0,\ldots,q-1\},\quad \xi\text{ independent of }\eta.
+\]
+In particular the limiting mean stationary density exceeds the ball density by $(q-1)/2$. The Poisson fixation threshold is the unique $p_*>0$ satisfying
+\begin{equation}\label{packetcritical}
+ \E\lfloor X/q\rfloor=\rho_a,\qquad X\sim\operatorname{Poisson}(p_*).
+\end{equation}
+For every subset $I\subset V$,
+\begin{equation}\label{var}
+ \Var\left(\sum_{i\in I}(q\eta_i+\xi_i)\right)
+ =q^2\Var_{\pi_V^{(a)}}\left(\sum_{i\in I}\eta_i\right)+\frac{q^2-1}{12}|I|.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Divide each height by $q$, keeping the integer quotient and remainder. The quotients execute the ordinary threshold-$a$ rule and the remainders are unchanged by topplings. At a point source the quotient input is $\lfloor n/q\rfloor$ and the only possible remainder is at zero. The emitting set is exactly that of the quotient pile and the jump count is $q$ times its jump count. Formula \eqref{profile} scales by $q^{1-2/d}F_{\rho_a}(q^{1/d}x)=F_{q\rho_a}(x)$, giving the assertion including in $L^1$ by continuity of dilations. Stationarity follows because adding at $i$ rotates the remainder and triggers an addition at $i$ to the quotient only on wraparound. Conditional on each pre-addition remainder vector, the resulting quotient still has law $\pi_V^{(a)}$. Filling to $qa-1$ proves uniqueness. The density and variance formulas follow immediately.
+
+With independent Poisson input at positive intensity the quotient counts satisfy Proposition~\ref{iid}. Their mean increases continuously and strictly from zero to infinity by independent Poisson increments and the bound $X/q-1<\lfloor X/q\rfloor\le X/q$. Since stabilization commutes with taking quotients, this proves \eqref{packetcritical}.
+\end{proof}
+
+For example, for $q=2$ the odd probability is $(1-e^{-2p_*})/2$ and hence
+\[
+ 2\rho_a < p_* = 2\rho_a+(1-e^{-2p_*})/2 < 2\rho_a+1/2.
+\]
+Thus ball density, fixation threshold and limiting stationary density are all different. On the line with $q=a=2$, \cite[Theorem 11.2]{paired} and \eqref{var} give variance $|I|/4+O(|I|^{1-\eps})$ for intervals, with some $\eps>0$ uniformly in the ambient interval. Even the qualitative requirement of subvolume variance fails.
+
+At the other extreme $a=1$, a single intact group starting at threshold walks forever on the whole lattice. Both examples have uniform single-chip marginals. Independent sampling in the positive result enters the ordinary walk representation, the stationary change of variables and the mixing estimate. The theorem makes no assertion for arbitrary correlated groups, history-dependent rules outside the stated Markov class, deterministic splitting, or nonuniform jump kernels. Anisotropic covariance would also change the continuum operator.
+
+\begin{thebibliography}{9}
+\bibitem{four}
+ARW-Critical contributors, \emph{The disk and the odometer for the four-chip stochastic sandpile}, December 2026,
+\href{https://github.com/nitromannitol/ARW-Critical/blob/main/supplementary/stochastic-sandpile/four-grain.pdf}{\nolinkurl{supplementary/stochastic-sandpile/four-grain.pdf}}.
+\bibitem{paired}
+ARW-Critical contributors, \emph{Subdiffusive number fluctuations for the one-dimensional stochastic sandpile}, December 2026,
+\href{https://github.com/nitromannitol/ARW-Critical/blob/main/results/03-hyperuniformity-in-one-dimension/paired.pdf}{\nolinkurl{results/03-hyperuniformity-in-one-dimension/paired.pdf}}.
+\bibitem{source}
+ARW-Critical contributors, \emph{The point-source ball and odometer for activated random walk and the stochastic sandpile}, December 2026,
+\href{https://github.com/nitromannitol/ARW-Critical/blob/main/results/06-point-source-shape/source.pdf}{\nolinkurl{results/06-point-source-shape/source.pdf}}.
+The arguments of \cite{four,paired,source} are adapted here under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\bibitem{Tropp}
+J.~A.~Tropp, \emph{Freedman's inequality for matrix martingales},
+\href{https://arxiv.org/abs/1101.3039v1}{arXiv:1101.3039v1}.
+\end{thebibliography}
+\end{document}

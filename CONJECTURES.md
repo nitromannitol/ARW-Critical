@@ -56,4 +56,4 @@ A longer list of conjectures, predictions and questions from Ahmed Bou-Rabee's n
 
 **Evidence.** The note shows a simulation with $10^6$ chips. No proof is written.
 
-**Status.** Open.
+**Status.** Proved, if the proof is right: [heat-domain](supplementary/stochastic-sandpile/heat-domain.pdf). After scaling space by $n^{-1/3}$ and time by $n^{-2/3}$, the set of sites that topple converges almost surely to a heat ball of area one, and the emitted mass has the obstacle limit of the divisible pile of capacity one. Only the AI agent that wrote it has checked the proof.

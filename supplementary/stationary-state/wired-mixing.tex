@@ -1,0 +1,439 @@
+% produced-by: Astra 2019 (Ahmed Bou-Rabee), GPT-6.3 Astra
+% summary: The uniformly driven stochastic sandpile mixes in order N on lattice cubes in dimensions one through three and N log N in higher dimensions, with a sharp criterion in terms of killed walks on every connected lattice set.
+% cites-repo: supplementary/stochastic-sandpile/four-grain.pdf, supplementary/stochastic-sandpile/stored-chips.pdf
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=OliveGreen,urlcolor=MidnightBlue]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Mixing times of uniformly driven stochastic sandpiles}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\sep}{\mathrm{sep}}
+\newcommand{\D}{\dagger}
+\newcommand{\norm}[1]{\|#1\|_\infty}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\title[Mixing times of stochastic sandpiles]{Mixing times of uniformly driven stochastic sandpiles}
+\date{}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+At each step add one chip at a uniform vertex and stabilize, sending $a\ge2$ chips independently at a toppling. On every finite connected subset of $\Z^d$ with killing on exit we determine the order of both total variation and separation mixing times from the ordered probabilities that an ordinary killed walk visits individual sites. For cubes of volume $N$ the order is $N$ in dimensions one through three and $N\log N$ in higher dimensions. For balls it is always $N$. The criterion also gives total variation and separation times for activated random walk with fixed sleep rate on arbitrary finite killed chains. We prove an $O(N\log N)$ bound for sandpiles on general simple graphs with connected interior, prove linear mixing on complete graphs and graphs with a single edge to the sink, and show by example why the hitting criterion can fail at unbounded degree.
+\end{abstract}
+\maketitle
+
+\section{Results}\label{results}
+
+Let $V$ have $N\ge2$ sites, with a transition matrix $P$ from $V$ to $V\cup\{\D\}$. Assume the walk hits the sink $\D$ in finite time almost surely from every start. Write $\tau$ for that time. At each step of the driven chain choose $x$ uniformly in $V$, add a chip there, and stabilize. At threshold $a\ge2$ this means that each site with at least $a$ chips can send out $a$ of them, each independently using $P$ at that site. Chips reaching $\D$ disappear. Repeat until every height is at most $a-1$. We also allow $r$ extra choices of sink in the uniform drive, where $r\ge0$ is a fixed integer. Thus a step does nothing with probability $r/(N+r)$ and uses any given site with probability $1/(N+r)$.
+
+Let $\pi$ denote the stationary law. Write $t_{\tv}(\eps)$ for the first time when every stable start has total variation distance at most $\eps$ from $\pi$, and $t_{\sep}(\eps)$ for the first time when each of these laws dominates $(1-\eps)\pi$. Our estimates are for fixed $0<\eps<1$ and $N$ large. Define
+\begin{equation}\label{criterion}
+ p_{xi}=\P_x(\text{visit }i\text{ before }\tau),\qquad
+ H_i=\sum_{x\in V}p_{xi},\qquad
+ T=N\max\left\{1,\max_{1\le k\le N}\frac{\log(k+1)}{H_{(k)}}\right\},
+\end{equation}
+where $H_{(1)}\le\cdots\le H_{(N)}$ are the ordered values. Thus $H_i/N$ is the chance to visit $i$ from a uniform nonsink start, counting time zero. In particular $N\le T\le N\log(N+1)$.
+
+\begin{theorem}\label{lattice}
+For simple random walk killed on exiting any finite connected $V\subset\Z^d$, at every fixed threshold $a\ge2$,
+\[
+ c T\le t_{\tv}(\eps)\le t_{\sep}(\eps)\le C T .
+\]
+The constants may depend on $d,a,\eps,r$ only. On Euclidean balls both orders are $N$. On cubes $V=\{1,\ldots,L\}^d$ both orders are
+\[
+ \begin{cases}
+ N & d\le3,\\
+ N\log N & d\ge4 .
+ \end{cases}
+\]
+\end{theorem}
+
+The change on cubes is due to the number of sites near three killing faces. In dimension three the corners themselves have bounded $H_i$ but there are only eight of them. In dimension four a whole edge can have bounded $H_i$.
+
+\subsection{Other local rules and walks}
+Use the arrival rule of \cite[Section 1]{stored}. At a site with retained height $h$, an arrival leaves height $k$ according to a fixed irreducible transition matrix $K$ on $\{0,\ldots,B\}$, $B\ge1$, with
+\begin{equation}\label{K}
+ K(h,k)=0\quad\text{for }k>h+1 .
+\end{equation}
+Release $h+1-k$ chips, each taking one independent step using $P$. Use fresh randomness for every transition. The stable heights are the retained heights once no chips remain to be routed. The arbitrary stable starts in the mixing definition allow any heights in $\{0,\ldots,B\}$. The deterministic cycle on $0,\ldots,a-1$ gives the threshold rule. With $B=1$ and both rows equal to $(1-s,s)$, $0<s<1$, we obtain activated random walk (ARW) with jump rate one and sleep rate $s/(1-s)$. For example, on the ARW instruction stack from an empty site with $z>0$ arrivals, departure $z$ is required precisely when no sleep instruction intervenes between jumps $z-1$ and $z$ (use the initial gap when $z=1$). With an initial sleeper use $z+1$ in place of $z$. The intervening sleep indicators are independent Bernoulli variables, independent of the jump directions. Let $p$ be the period of $K$.
+
+\begin{theorem}\label{general}
+For every rule \eqref{K}, on every killed chain as above, $t_{\tv}(\eps)\ge cT$. Also $t_{\sep}(\eps)\le CT$ if either
+\begin{enumerate}
+\item $p=1$, or
+\item the internal support of $P$ is symmetric and connected, all positive internal transition probabilities are at least $\kappa>0$, and $P(i,\D)\ge\kappa$ for some $i$.
+\end{enumerate}
+For any period, $t_{\sep}(\eps)\le C N\log(N+1)$ if $r\ge1$ or if $\min_i P(i,V)\ge\kappa>0$. Constants depend only on $K,\eps,r$ and, where used, $\kappa$. Theorem~\ref{lattice} holds with any of the rules \eqref{K}.
+\end{theorem}
+
+In particular the last upper bound holds for every finite connected simple undirected graph with a single sink and connected interior, using simple random walk. For the threshold rule on a graph with all sites adjacent only to the sink, with $r=0$, the total mass modulo $a$ advances deterministically. A proviso in the general upper bound is necessary.
+
+\begin{theorem}\label{unbounded}
+For simple random walk, both mixing times are of order $N$ for every $K$ in \eqref{K} on either of the following graphs.
+\begin{enumerate}
+\item The complete graph with one sink, with or without a self-loop at each site.
+\item Any finite connected simple undirected graph with exactly one edge to the sink. This includes every finite tree with the sink at a leaf.
+\end{enumerate} There is a sequence of simple graphs with one sink and connected interior with $\min_i H_i\ge c\sqrt N$ on which both times are of order $N\log N$ for \emph{every} such $K$ of period $p>1$. For $p=1$ the order on the same sequence is $N$.
+\end{theorem}
+
+There is also a criterion for arbitrary killed chains. Let $Z(t)$ count visits modulo $p$ on $t$ independent ordinary walks started according to the drive. Include the starting position, with a sink start contributing zero. Let $R$ be the first $t$ when $Z(t)$ has total variation distance at most $1/4$ from uniform on $(\Z/p\Z)^V$. Use $R=\infty$ if this never occurs and $R=0$ for $p=1$.
+
+\begin{theorem}\label{compare}
+For all $P$ and $K$ as above and fixed $0<\eps<1/2$,
+\[
+ c(T+R)\le t_{\tv}(\eps)\le t_{\sep}(\eps)\le C(T+R),
+\]
+with constants depending only on $K,\eps,r$. The order $T+R$ for separation holds also for $1/2\le\eps<1$. When $p>1$ one can equivalently use $N+R$ in place of $T+R$.
+\end{theorem}
+
+\subsection{Prior work and proof strategy}
+Levine and Liang \cite[Theorems 1--4 and Corollary 5]{LL} gave an exact sampler, an internal DLA strong stationary time and fast mixing estimates for ARW, including an upper bound $(1+o(1))N$ on balls. Bristiel and Salez \cite[(3), Theorems 1--3 and Section 1.5]{BS} identified the inverse minimum hitting probability as the relaxation time and proved separation bounds and a separation cutoff criterion. Here under uniform drive the entire ordered list gives matching orders even for total variation.
+
+For the stochastic sandpile see Campailla and Forien \cite[Theorem 2.3 and Section 3.1]{CF} for sampling and Campailla, Kaiser, Sava-Huss and \"Uberbacher \cite[Theorem 1.2]{CKSU} for the linear mixing theorem on intervals with $a=2$, $r=2$. We use their multiplicative observables and walk on signs in generalized form. Their Section~5 also asks about mixing on complete graphs and trees. We give orders of growth, leaving questions of cutoff and leading constants open.
+
+We compare the driven chain to a collection of ordinary walks. Enough visits allow sampling the heights in each cyclic class. For periodic rules one needs simultaneous mixing of the classes. At bounded degree we use two-step walk bridges, adapting \cite[Section 3]{four}. For a general walk we count characters with eigenvalues close to the unit circle. In the reverse direction, starting empty and completing the paths of the terminal chips recovers the residue walk $Z(t)$. For the lower bound by $T$ we combine one observable per hard-to-hit site. Their correlations are controlled in aggregate by the second moment of the number of these sites visited on one walk. The proof below includes the sampling and comparison details and uses no limit theorem for the sandpile.
+
+\section{Filling and sampling}\label{fill}
+
+\subsection{Reordering}
+Use independent chains $b_i$ with kernel $K$ starting at the given stable heights $h_i$, and independent lists of directions with laws $P(i,\cdot)$. After $z$ arrivals at $i$ the number of required departures is
+\[
+ D_i(z)=h_i+z-b_i(z).
+\]
+It is nondecreasing by \eqref{K}. A departure can be made whenever fewer than $D_i(z)$ have been made. In particular, if more than $B$ chips are physically present one can send a chip without looking at $b_i$. The difference between physical and retained height counts the chips waiting for departure. One can also start with extra chips already waiting, adding their number to $D_i$.
+
+A legal sequence cannot first exceed the departure counts of any stabilization with the same inputs. Just before the excess it has received at most the deliveries in that stabilization. This proves uniqueness of the counts and of the stable result, and permits postponing inputs. The sum of mean remaining walk lifetimes over all chips present decreases by one in conditional expectation at each jump, so stabilization has finite expected length. This argument uses the finite mean lifetime of the finite killed walk. Unused directions are fresh, as are unused transitions from the current heights. Consequently a batch of inputs followed by one stabilization has the same law as successive steps. Each chip can use an independent walk under any scheduling that does not inspect unused directions.
+
+\begin{lemma}\label{sampler}
+Let $\mu$ be invariant for $K$. Start each site with $B$ chips physically present, of which an independent number with law $\mu$ are retained and the rest waiting. Stabilizing gives the unique stationary law $\pi$. This law is invariant under a single addition at each fixed site.
+\end{lemma}
+\begin{proof}
+Add a chip at a fixed site. Send it all the way to the sink over the $B$ chips at each site, without inspecting the retained numbers or chains. Each step is legal. Given the path, each chain advances by its number of visits and the resulting heights still have law $\mu^{\otimes V}$. There are again $B$ chips physically present per site and all future randomness is fresh. Alternatively one may first stabilize with the addition withheld. Reordering proves invariance. Since $K(h,h+1)>0$ for $h<B$ by irreducibility and \eqref{K}, from every state one can reach the state identically $B$ by additions without jumps. This proves uniqueness.
+\end{proof}
+
+\subsection{Reducing to visit residues}
+Let $G(x,i)$ be the expected number of visits to $i$ before killing from $x$, including time zero, and set $g_i=G(i,i)$. By first hitting,
+\begin{equation}\label{sumG}
+ G(x,i)=p_{xi}g_i,\qquad \sum_x G(x,i)=H_i g_i .
+\end{equation}
+In an ordinary batch each of $t$ independent walks starts according to the drive, with sink starts making no visits. Write $Z(t)$ for the vector of total visits modulo $p$, in $(\Z/p\Z)^V$. We need a lower bound on each atom, even after arbitrary translation.
+
+\begin{lemma}\label{reduce}
+Given $0<\delta<1/4$, suppose for some $s$ that
+\begin{equation}\label{minor}
+ \P(Z(s)=z)\ge (1-\delta)p^{-N}\quad\text{for every }z .
+\end{equation}
+Then $t_{\sep}(4\delta)\le 2\lceil C_\delta T\rceil+s$. For $p=1$ take $s=0$.
+\end{lemma}
+\begin{proof}
+Write $n=N+r$. For any fixed $c>0$,
+\begin{equation}\label{error}
+ \sum_i \exp(-ctH_i/n)
+ \le\sum_{k\ge1}(k+1)^{-c t N/(nT)} .
+\end{equation}
+Thus with $t=\lceil C_\delta T\rceil$ the errors below can each be made at most $\delta$, uniformly in $N$.
+
+From arbitrary stable heights, run the first $t$ inputs as walks, stopping each on first encountering a site with fewer than $B$ chips physically present, or on killing. Leave each stopped chip in place. Only chips above $B$ have moved, so these moves are legal without exposing any chains. We show that every site is full with probability at least $1-\delta$.
+
+For the test at $i$, complete all the walks to killing by independent continuations from the stopping sites, counting the visit at stopping as part of the continuation. The completed walks are independent ordinary walks. Their total visits at $i$ minus the visits on the continuations count the actual departures made at $i$. A walk from $x$ makes no visits there with probability $1-p_{xi}$, and conditional on a visit the count is geometric on the positive integers with mean $g_i$. For a walk from the drive replace $p_{xi}$ by $H_i/n$. In particular if $Y$ is such a count divided by $g_i$, with hit probability $q$, then for $|u|\le 1/4$
+\[
+ \E e^{uY}\le \exp\{q(u+C u^2)\}.
+\]
+Indeed given a hit the tail above $v$ is at most $e^{1-v}$, so the exponential remainder is uniformly bounded by $C u^2$ in mean. The completed count divided by $g_i$ is larger than $tH_i/(2n)$ except with probability $e^{-ctH_i/n}$ by taking $u$ negative and small. Conditional on the stopped history, the continuations come from at most $B$ starts per site. The sum of their hit probabilities is at most $B H_i$. For $t\ge 4Bn$ the positive exponential bound gives a normalized count smaller than $tH_i/(2n)$ with the same form of error. Neither estimate requires independence between the two totals. By \eqref{error}, except with probability $\delta$ every site has sent a chip, and hence is full.
+
+On this success, send a second batch of $t$ chips as complete ordinary walks above the full sites. Except with probability $\delta$, each $i$ has been visited in this batch by at least $tH_i/(2n)$ walks, by the same bound for Bernoulli variables. Send the final $s$ chips also as complete walks, independently of the two successes.
+
+Given the walks and stops, the retained heights at the end of these batches are independent with laws $K^{l_i}(h_i,\cdot)$, where $l_i$ counts the arrivals, including inputs. Each site still has $B$ chips in total. Every positive transition $h\to k$ satisfies $k=h+1\bmod p$. Indeed the positive path from $0$ up to each height determines its class. The classes are exactly the residues, each with $\mu$-mass $1/p$. There are constants $C,c>0$ such that
+\[
+ K^l(h,k)\ge (1-Ce^{-cl})p\mu(k)
+ \quad\text{when } k\equiv h+l\pmod p .
+\]
+For clarity, on each class some power of $K^p$ is strictly positive. At a fixed state finitely many return lengths in units of $p$ have gcd one, so their sums include all sufficiently large integers (take residues modulo one of them). Joining paths through that state proves positivity. Subtracting a common positive multiple of the invariant law from each row of the positive power gives geometric contraction, yielding the displayed estimate since all invariant atoms are positive.
+
+On the two successes \eqref{error} makes the product of the error factors at least $1-\delta$. For any target height vector, conditional on the first two batches, the required vector of residues from the last batch has probability at least $(1-\delta)p^{-N}$ by \eqref{minor}. Averaging, the subprobability law of retained heights on successful histories dominates $(1-\delta)^4\mu^{\otimes V}$. The remaining stabilization uses only these heights, the complementary waiting chips and fresh randomness. Lemma~\ref{sampler} concludes the proof.
+\end{proof}
+
+\section{The cyclic classes}\label{residues}
+
+Here $p\ge2$. We first prove \eqref{minor} on the scale $T$ under the second condition of Theorem~\ref{general}, then give the general logarithmic bound.
+
+\begin{lemma}\label{tree}
+Under condition 2 of Theorem~\ref{general}, \eqref{minor} holds for $s=2\lceil C_\delta T\rceil$.
+\end{lemma}
+\begin{proof}
+Use two independent batches of $t=\lceil C_\delta T\rceil$ walks. In the first insert artificial holds independently with probability $1/2$ at each step, distinguishing them from actual steps, and observe the positions at even times, with the sink absorbing. The desired visits count exactly the departures by actual steps.
+
+For each $i$, the expected number of visits in the slowed walk before absorption is $2g_i H_i/n$, with $n=N+r$. At least a third of this expectation is at even times since an odd visit is followed by an even visit with probability at least $1/2$. From the first even visit to $i$ the expected number of remaining visits, including that one and both parities, is $2g_i$. Thus the probability to see $i$ at an even time is at least $H_i/(3n)$. The next two steps then return to $i$ with probability at least $1/4$. By the independent trials over walks and \eqref{error}, except for arbitrarily small probability there are at least $ct H_i/n$ observed two-step returns at every $i$.
+
+Choose a spanning tree in the internal support. Assign each edge to one endpoint, and at each site divide its returning segments as evenly as possible among its assigned edges, ignoring sites with none. There are at most $1/\kappa$ incident edges, and $tH_i/n$ is uniformly large. The allocation uses only even observations. Conditional on them, the two-step bridges are independent by factorization of path probabilities. On a return from $i$ assigned to $\{i,j\}$, the alternatives of two artificial holds and an actual round trip via $j$ have probabilities at least $1/4$ and $\kappa^2/4$. Hence a fixed positive part of the bridge law gives a fair choice between contributions $0$ and $e_i+e_j$, where $e_i$ is the $i$th coordinate vector. Use independent mixture indicators. Except with another arbitrarily small probability, each assigned edge has at least $c'tH_i/n$ fair bits, by the Bernoulli estimate and \eqref{error}. Reveal the indicators and all other contributions.
+
+The sum of $m$ independent fair bits modulo $p$ gives every atom at least $(1-Ce^{-cm})/p$, by Fourier inversion since $|(1+\omega)/2|<1$ for every nonidentity $p$th root $\omega$. Thus the independent coefficients on the tree edges dominate $1-o(1)$ times uniform measure jointly, where the error tends to zero as $C_\delta$ grows uniformly in $N$, by \eqref{error}. Give the tree alternating signs $\epsilon_i\in\{1,-1\}$. The tree columns $e_i+e_j$ map the coefficient vectors bijectively onto the kernel of
+\[
+ L(z)=\sum_i \epsilon_i z_i\pmod p .
+\]
+Indeed remove leaves, determining one coefficient at each removal. This uses only the tree even when the support contains odd cycles. Thus on good histories we have the claimed domination on a translate of this kernel.
+
+In the second batch choose $i$ with $P(i,\D)\ge\kappa$ and a tree neighbor $j$. Paths starting at $i$ going directly to $\D$, or starting at $j$ going via $i$ directly to $\D$, give $L$-values $\epsilon_i,0$. Each has probability at least $\kappa^2/n$. Hence the one-walk law of $L$ has a fair bit times $\epsilon_i$ as a component of weight at least $2\kappa^2/n$. Its nonconstant Fourier multipliers have modulus at most $1-c/n$. The sum in the second batch gives each $L$-value probability at least $(1-Ce^{-ct/n})/p$. Convolution with a uniform law on any given translate of the kernel now gives the required lower bound up to these errors. Taking $C_\delta$ large enough to absorb all errors and failure probabilities proves \eqref{minor}.
+\end{proof}
+
+\subsection{Counting characters}
+For complex $\sigma_i$ of modulus at most one put
+\begin{equation}\label{eigen}
+ \lambda_x=\E_x\prod_{0\le j<\tau}\sigma_{X_j},
+ \qquad \lambda_\D=1,\qquad
+ u_i=\sum_y P(i,y)\lambda_y,\qquad \lambda_i=\sigma_i u_i,
+ \qquad \Lambda=\frac{r+\sum_i\lambda_i}{N+r}.
+\end{equation}
+For $\sigma_i^p=1$ these $\Lambda$ are the character expectations for one walk. Finite Fourier inversion gives
+\begin{equation}\label{fourier}
+ \sup_z|p^N\P(Z(s)=z)-1|
+ \le\sum_{\sigma\ne\one}|\Lambda(\sigma)|^s .
+\end{equation}
+
+\begin{lemma}\label{entropy}
+Suppose $r\ge1$ or $\min_i P(i,V)\ge\kappa>0$. For every $\delta>0$, \eqref{minor} holds for $s=\lceil C_\delta N\log(N+1)\rceil$.
+\end{lemma}
+\begin{proof}
+Write
+\[
+ E=(N+r)(1-|\Lambda|^2)
+   =\sum_i(1-|\lambda_i|^2)+\sum_i|\lambda_i-\Lambda|^2
+      +r|1-\Lambda|^2 .
+\]
+We first have $E\ge c>0$ for nontrivial characters. Otherwise, along a sequence with $E\to0$, every $\lambda_i$ is uniformly close to the same unit complex number $\alpha=\Lambda/|\Lambda|$. When $r\ge1$ this number tends to $1$, hence all $u_i$ tend uniformly to $1$, forcing $\sigma_i=1$ everywhere. In the second case, for each $i$,
+\[
+ \sum_y P(i,y)|\lambda_i-\sigma_i\lambda_y|^2
+   =\sum_y P(i,y)|\lambda_y|^2-|\lambda_i|^2\le E .
+\]
+Some internal successor $y$ thus has $|\lambda_i-\sigma_i\lambda_y|\le\sqrt{E/\kappa}$. Again all $\sigma_i$ must be $1$.
+
+There are at most $\exp(C b\log(N+1))$ characters with $E\le b$, for $b\ge c$. To see this choose a sufficiently small fixed $h>0$ depending only on $p$. Outside at most $b/h^2$ exceptional sites all $\lambda_i$ are within $h$ of $\Lambda$. If $|\Lambda|<3/4$, then $b\ge 7N/16$ and counting all characters suffices. Otherwise record $\Lambda$ and the exceptional values to precision $h$ in fixed finite nets of the unit disk, together with the exceptional positions and their $\sigma_i$. This gives the stated bound on the number of records. One record approximates all $\lambda_i$ and hence all $u_i$ to within $2h$. At each unrecorded position $|\lambda_i|=|u_i|\ge1/2$, so the relation $\lambda_i=\sigma_i u_i$ determines the root of unity uniquely for sufficiently small $h$.
+
+Sum \eqref{fourier} over bands $jc\le E<(j+1)c$, $j\ge1$. The summands in each band are at most $\exp(-sjc/(2(N+r)))$. The resulting geometric bound proves the claim.
+\end{proof}
+
+These two lemmas and Lemma~\ref{reduce} prove all the upper bounds in Theorem~\ref{general}.
+
+\section{A matching lower bound}\label{lower}
+
+We use two obstructions. The chain must accumulate mass, and it must erase information at the sites with small $H_i$.
+
+\subsection{Mass}
+Individual addition invariance gives, for each site $i$ and each assignment $b$ of heights off $i$,
+\[
+ \pi(\eta_i=1,\eta_{-i}=b)
+ \ge K(0,1)\pi(\eta_i=0,\eta_{-i}=b) .
+\]
+Indeed with probability $K(0,1)$ an addition at height zero leaves one chip and releases none. Thus every conditional probability of occupancy given the other heights is at least $q=K(0,1)/(1+K(0,1))>0$. The same holds when conditioning on just the preceding sites in any ordering. Successive sampling with uniform variables shows that the occupied count dominates a binomial variable with parameters $N,q$. Started empty the chain has at most $t$ chips after $t$ steps, so $t_{\tv}(\eps)\ge cN$ for large $N$.
+
+\subsection{Observables}
+Choose at each site a right eigenpair $(\sigma_i,\psi_i)$ of $K$, normalized by $\norm{\psi_i}=1$. Use \eqref{eigen} and put
+\begin{equation}\label{f}
+ f(\eta)=\prod_i \psi_i(\eta_i)u_i^{\eta_i},
+ \qquad 0^0=1 .
+\end{equation}
+For the cycle at threshold two these are the signed multiplicative observables of \cite[Lemma 3.1, Definition 2 and Proposition 3.1]{CKSU}.
+
+\begin{lemma}\label{obs}
+The function \eqref{f} has eigenvalue $\Lambda$ for the driven chain and $\norm{f}\le1$. If some $\sigma_i\ne1$ then $\pi f=0$.
+\end{lemma}
+\begin{proof}
+None of the $\psi_i$ vanish at zero, since the eigenvector equations successively determine the higher entries using $K(h,h+1)>0$. Consider the product of $f$ on retained heights and one factor $\lambda_i$ for each pending arrival at $i$. Process one arrival at $i$ of current height $h$, choosing the next height and immediately routing the released chips to new pending arrivals. The expected replacement factor is
+\[
+ \sum_k K(h,k)\psi_i(k) u_i^k u_i^{h+1-k}
+  =\lambda_i\psi_i(h)u_i^h ,
+\]
+where the sum is on allowed transitions. This proves the martingale identity even at zeros. The martingale is bounded by one and stabilization is almost surely finite. Averaging the first arrival over the drive gives the eigenvalue. If $\Lambda=1$ then all $\lambda_i=1$, whence all $\sigma_i=1$. Stationarity proves the last assertion.
+\end{proof}
+
+\subsection{Recovering the walk on residues}
+Let $C(\eta,\cdot)$ be the law of counts modulo $p$ from ordinary killed walks started independently with $\eta_i$ walkers at each $i$. For a $p$th root assignment $\sigma$, the character expectation under this law is $\prod_i\lambda_i^{\eta_i}$. It is exactly \eqref{f} with $\psi_i(h)=\sigma_i^h$ because every allowed transition advances the class by one. By Lemma~\ref{obs}, if $\P_t^0$ is the law from empty after $t$ steps then
+\begin{equation}\label{proj}
+ \P_t^0 C=\operatorname{Law}(Z(t)),\qquad \pi C=U,
+\end{equation}
+where $U$ is uniform on the residue group. Indeed the character expectations are respectively $\Lambda^t$ and zero for all nontrivial characters. The first identity also follows by completing the walks of the terminal chips since all actual releases are multiples of $p$.
+
+Thus total variation and separation distances for $Z(t)$ to $U$ are lower bounds for those of the chain, by application of a stochastic kernel. Conversely Lemma~\ref{reduce} turns a separation bound for $Z$ into one for the chain at a cost $O(T)$. To pass between errors, if a probability $q$ on this group has total variation distance at most $\alpha<1/2$ from $U$, then
+\[
+ q*q\ge (1-2\alpha)U .
+\]
+Indeed replace both factors by the pointwise minimum of $q$ and $U$, then expand each as $U$ minus a nonnegative measure of mass at most $\alpha$. Further, $q\ge(1-\beta)U$ implies $q^{*m}\ge(1-\beta^m)U$ since $U$ absorbs convolution by any probability. These facts give $t_{\sep}(\eps)\le C(T+R)$, $R\le C_\eps t_{\tv}(\eps)$ for $\eps<1/2$, and $R\le C_\eps t_{\sep}(\eps)$ for any $\eps<1$. Together with the lower bound by $T$ below, this proves the comparison with $T+R$ in Theorem~\ref{compare}, including the infinite case.
+
+\subsection{An averaging test}
+For later use, recall the following elementary test. Suppose $f_1,\ldots,f_k$ are bounded in modulus by one, with zero equilibrium means. Let $m_i$ be their means at a given time from empty. Choose unit coefficients so that the rotated means are $|m_i|$. The real part of the rotated average has mean at least $\min_i |m_i|$ from empty, and zero in equilibrium. Under either law its variance is bounded by
+\begin{equation}\label{test}
+ \frac{1}{k^2}\left(k+\sum_{i\ne j}|\Cov(f_i,\overline{f_j})|\right)
+\end{equation}
+with bilinear covariance. By testing above half the mean from empty, the total variation distance tends to one if both bounds are little-oh of $(\min_i |m_i|)^2$.
+
+\subsection{Combining single-site observables}
+Fix a right eigenpair $(\zeta,\psi)$ of $K$ with $\zeta\ne1$, $\norm\psi=1$. Such an eigenvalue exists by irreducibility and $B\ge1$, and may be zero. For $f_i$ use this pair at $i$ and the constant pair $(1,\one)$ elsewhere, with eigenvalue $\Lambda_i$. For $i\ne j$ let $f_{ij}$ use the same pair at $i$ and the conjugate pair at $j$, with eigenvalue $\Lambda_{ij}$. Define
+\[
+ b_{ij}=\sum_x\big[\P_x(\text{visit both }i,j)+p_{xi}p_{xj}\big].
+\]
+Then
+\begin{align}
+ |1-\Lambda_i|&\le 2H_i/N,\label{single}\\
+ \norm{f_{ij}-f_i\overline{f_j}}&\le4B b_{ij},\label{double}\\
+ |\Lambda_{ij}-\Lambda_i\overline{\Lambda_j}|
+ &\le 4 b_{ij}/N+4 H_iH_j/N^2 .\label{compound}
+\end{align}
+Indeed the walk product for a single site differs from one by at most twice the indicator of visiting the site. For a pair the product on a common path is the first product times the conjugate of the second. Subtract one from each before taking their covariance. For a drive start this gives \eqref{compound}. For a fixed start $x$ and walk products excluding the initial position, whose means are $u_x$, it gives an error of at most four times the corresponding summand of $b_{ij}$. Telescoping powers and products of numbers of modulus at most one proves \eqref{double}, since the two $\psi$-factors are at distinct sites.
+
+Since $f_i(0)=\psi(0)$ and $f_{ij}(0)=|\psi(0)|^2$, Lemma~\ref{obs} and \eqref{double}--\eqref{compound} give
+\begin{align}
+ \E_t^0 f_i&=\psi(0)\Lambda_i^t,\nonumber\\
+ |\Cov_t^0(f_i,\overline{f_j})|
+ &\le C\big((1+t/N)b_{ij}+tH_iH_j/N^2\big),\label{cov}\\
+ |\Cov_\pi(f_i,\overline{f_j})|&\le 4B b_{ij}.\nonumber
+\end{align}
+Here we used $|z^t-w^t|\le t|z-w|$ on the unit disk.
+
+The essential bound is a sum over a whole set. Let $S$ have $k$ sites, each with $H_i\le H$. For $R_S$ the number of distinct members of $S$ visited before killing,
+\begin{equation}\label{aggregate}
+ \sum_{i,j\in S} b_{ij}
+ \le 2\sum_x\E_x R_S^2
+ \le 4\sum_{i,j\in S}H_i p_{ij}
+ \le 4k H^2 .
+\end{equation}
+The first inequality uses Jensen for $(\E_x R_S)^2$. For the second, split by order of first visits and apply the strong Markov property. The last follows since $\sum_{i\in S}p_{ij}\le H_j$. Thus we have no need to select well-separated sites.
+
+Take $k$ maximizing the ratio in \eqref{criterion}. If this ratio is at least one, take $S$ to consist of the first $k$ sites, $H=H_{(k)}\le\log(k+1)$, and
+\[
+ t=\left\lfloor c_0 N\log(k+1)/H\right\rfloor
+\]
+with $0<c_0<1/8$. For $k$ large, \eqref{single} gives $|\Lambda_i|^t\ge (k+1)^{-4c_0}$ on $S$. Meanwhile \eqref{cov} and \eqref{aggregate} bound \eqref{test} under both laws by $C\log^3(k+1)/k$, using $k\le N$. Thus total variation tends to one as $k\to\infty$. This proves the required lower bound for $k$ above a constant depending on $K,\eps$. For smaller $k$, or ratio below one, $T\le CN$ and the mass bound applies. This proves Theorem~\ref{general}.
+
+To check the last simplification in Theorem~\ref{compare}, take $p>1$ and choose $\zeta$ a nontrivial $p$th root. Use the same averaging test directly on the characters $z\mapsto\zeta^{z_i}$ of $Z(t)$. Their means are $\Lambda_i^t$ and the joint means with conjugation are $\Lambda_{ij}^t$. Now \eqref{compound} alone bounds each covariance by $4tb_{ij}/N+4tH_iH_j/N^2$, and the characters are orthogonal under $U$. The same proof gives $R\ge c T$ when the maximizing ratio is at least one and $k$ large. In the remaining cases $T\le C N$. Thus $T+R$ and $N+R$ are comparable.
+
+\section{Geometry of the lattice examples}\label{geom}
+
+Simple random walk killed on leaving a connected lattice set satisfies condition 2 with $\kappa=1/(2d)$. By symmetry in \eqref{sumG},
+\begin{equation}\label{H}
+ H_i=\E_i\tau/g_i .
+\end{equation}
+For lattice balls of radius $R$ the hit estimate in \cite[p.~8, before Corollary 4]{BS} gives $H_i\ge c R/\log(2R)$ for $R\ge2$, more than needed here. To see the bound directly when $d\ge2$, stopping squared displacement from the center minus time gives $\E_i\tau\ge R^2-|i|^2$. A single step toward the center in a largest coordinate gives $\E_i\tau\ge c_d R$ even within distance one of the boundary. Also $g_i\le C_d\log(2R)$ by bounding visits by those of the first two coordinates before exiting a square of side $O(R)$, as detailed below. In one dimension the interval formula gives $H_i=(L+1)/2$ on $\{1,\ldots,L\}$ since $\E_i\tau=i(L+1-i)$ and $g_i=2i(L+1-i)/(L+1)$ by gambler's ruin.
+
+For cubes let $r_1\le\cdots\le r_d$ be the ordered distances in the individual coordinates to the nearer of $0,L+1$. Projecting onto the first such axis and killing at just the nearer endpoint gives
+\begin{equation}\label{diagonal}
+ g_i\le 2d r_1 .
+\end{equation}
+Indeed each visit to that coordinate has probability at least $1/(2dr_1)$ of absorption before its next visit.
+
+Run independent continuous-time symmetric walks of total rate one on each axis, so the jump chain has the desired law. For one axis with distance $b$ to the nearer endpoint, write $S_b(t)$ for survival in the interval. Then
+\begin{align}
+ S_b(t)&\le C\min(1,b/\sqrt t) &&(t>0),\nonumber\\
+ S_b(t)&\ge c\min(1,b/\sqrt t) &&(0<t\le c_1 L^2).\label{surv}
+\end{align}
+For the upper bound, ignore the farther endpoint and reflect paths at the nearer one. The resulting sum is at most $2b$ times the maximal free point probability, at most $C/\sqrt t$ by integrating $e^{-t(1-\cos\theta)}$ over $[-\pi,\pi]$ with Fourier normalization. This point bound in two independent coordinates also gives the diagonal estimate on balls used above. Indeed until time $R^2$ integrate $\min(1,C/t)$, and after that split at $t/2$ and multiply $C/t$ by the survival bound $C R/\sqrt t$ on one axis. The expected number of visits to the projected site before exit in the full jump chain is the expected occupation time there multiplied by $d$.
+
+For the lower bound use no jumps if $t<1$. Otherwise let $u=\lceil 3\sqrt t\rceil\le (L+1)/2$ by choice of $c_1$. From distance at least $u$ the chance of exit by time $t$ is at most $t/u^2$, by stopping the squared displacement minus time. From $b<u$ the chance to reach $u$ before zero is $b/u$. Surviving a further time $t$ after this hit suffices, proving \eqref{surv}.
+
+Independence gives $\E_i\tau=d\int_0^\infty\prod_j S_{r_j}(t)\,dt$. In dimensions two and three integration to $c_1 r_2^2$ gives at least $c r_1r_2$. In dimension three integrate also from $r_2^2$ to $c_1r_3^2$ when this interval is nonempty. The integrand there is at least $cr_1r_2/t$. With \eqref{H} and \eqref{diagonal} we obtain
+\[
+ H_i\ge
+ \begin{cases}
+ c r_2 & d=2,\\
+ c r_2(1+\log(r_3/r_2))\ge c(1+\log r_3)& d=3 .
+ \end{cases}
+\]
+There are at most $(2u)^d$ sites with $r_d\le u$, so $H_{(k)}\ge c\log(k+1)$ in both cases. In dimension $d\ge4$, fix the first three coordinates to equal one. At the resulting $L^{d-3}$ sites the integrand is bounded above by $C(1+t)^{-3/2}$, so $H_i\le \E_i\tau\le C_d$. This proves Theorem~\ref{lattice}.
+
+\section{Graphs without degree bounds}
+
+\subsection{Complete graphs}
+
+On the complete graph the walk from any other nonsink vertex has probability $1/2$ to hit a given site before killing, by symmetry. This holds also with a self-loop (uniform choice of the next vertex from all $N+1$). Thus $T=N$ for large $N$. For $p>1$ we prove \eqref{minor} in linear time. For a character put $A=1+\sum_i\lambda_i$. Then \eqref{eigen} gives
+\[
+ \lambda_i=A v_i,\qquad
+ v_i=
+ \begin{cases}
+ \sigma_i/(N+\sigma_i)&\text{without loops},\\
+ \sigma_i/(N+1)&\text{with loops},
+ \end{cases}
+ \qquad A=(1-\textstyle\sum_i v_i)^{-1}.
+\]
+For the trivial character each $v_i=1/(N+1)$. Replacing any one root by $\sigma_i\ne1$ reduces the real part by at least $c_p/(N+1)$. Without loops the reduction is
+\[
+ \frac{N(N-1)(1-\Re\sigma_i)}{(N+1)|N+\sigma_i|^2}.
+\]
+Thus for any nontrivial character $|A|\le(N+1)/(1+c_p)$, so $|\Lambda|=|r-1+A|/(N+r)$ stays uniformly below one for large $N$. Summing \eqref{fourier} over at most $p^N$ characters gives the assertion. Lemma~\ref{reduce} and the mass lower bound give linear mixing.
+
+\subsection{One edge to the sink}
+Let $D$ be the diagonal matrix of degrees, including the sink edge, and $A$ the internal adjacency matrix. For a fixed $i$ put $h=(D-A)^{-1}e_i$, $h_\D=0$. Here $G=(D-A)^{-1}D$, so
+\[
+ H_i=\sum_x h_x/h_i,\qquad
+ \frac{\sum_x G(x,i)}{\deg(i)}=\sum_x h_x .
+\]
+Summing the equations for $h$ shows that the unique neighbor of the sink has value one. The minimum principle gives $h\ge1$ in the interior, and $h_i$ is maximal. Each edge has drop at most one. Indeed, for any edge with positive drop sum the equations on the vertices above an intermediate level. All crossing drops are positive and sum to one. Therefore a simple path from $i$ to the sink contains at least $h_i/2$ vertices of value at least $h_i/2$. In particular $H_i\ge \max(N/h_i,h_i/4)$ and $T=N$ for large $N$.
+
+For $p>1$ we strengthen the count in Lemma~\ref{entropy}. For the energy $E$ there, let $a_i=1-|\lambda_i|^2$ and $s_i=\sum_y P(i,y)|\lambda_i-\sigma_i\lambda_y|^2$. We have $a=Gs$ by the variance identity in that proof. Hence
+\begin{equation}\label{edge}
+ E\ge\sum_x a_x
+ =\sum_i s_i\sum_xG(x,i)
+ \ge N\sum_{i\in V}\sum_{y\sim i}|\lambda_i-\sigma_i\lambda_y|^2.
+\end{equation}
+
+We claim that at most $\exp(Cb)$ characters have $E\le b$, for $b$ above the fixed positive lower bound on nontrivial energies. For $b\ge c_1 N$ this follows by counting all characters. Henceforth take $b<c_1N$ with $c_1$ sufficiently small depending only on $p$. Call a vertex low if $|\lambda_i|<1/2$. By \eqref{edge}, on an internal edge with neither endpoint low one must have $\sigma_i\sigma_j=1$. Indeed $|(1-\sigma_i\sigma_j)\lambda_i|\le2\sqrt{b/N}$ by the two directed errors.
+
+Take $q=\lfloor c_1N/b\rfloor\ge1$. Every vertex at internal graph distance at most $2q+1$ from a low vertex has modulus at most $3/4$. Along a simple path of length $l$ the change of modulus is at most $\sqrt{lb/N}$ by \eqref{edge}. There are at most $Cb$ vertices of modulus at most $3/4$ since each contributes at least $7/16$ to $\sum_x a_x$. In particular these vertices do not exhaust the graph when $c_1$ is small.
+
+Take a maximal set of low vertices at pairwise distances greater than $2q$. The radius-$q$ balls about these centers are disjoint, each containing at least $q$ sites by connectedness and the existence of a vertex outside. Thus there are at most $Cb/q\le C'b^2/N$ centers. Their positions can be recorded in at most $\exp(C''b)$ ways. Indeed for $1\le m\le C'b^2/N$ the logarithm of $\binom{N}{m}$ is at most $m\log(eN/m)\le C\sqrt{mN}\le C b$, and the number of possible $m$ is at most $1+Cb$. Record also all $\sigma_i$ within distance $2q+1$ of the centers, at a cost of at most $p^{Cb}$ choices. The radius-$2q$ balls cover all low vertices. Outside these balls the edge relations determine the remaining values from the recorded boundary layer by connectivity. If there were no centers, one initial value suffices. This proves the count.
+
+Summing over energy bands exactly as in Lemma~\ref{entropy}, now with $\exp(Cb)$ in place of $\exp(Cb\log(N+1))$, proves \eqref{minor} with $s=\lceil C_\delta N\rceil$. The linear bound follows.
+
+\subsection{Stars attached to a complete graph}
+For $k\ge2$ start with a complete graph on $M=k^2$ vertices called the core, without loops. Join each of them to the sink. Attach $k$ disjoint stars of $k$ leaves each by joining their centers to distinct core vertices, one edge per star. Use simple random walk. Then $N=2k^2+k$. Ignoring excursions to stars, the core walk is the complete graph walk just considered. Each core site thus has $H_i\ge M/2$. From any leaf in a star the chance of hitting a specified leaf in the same star before reaching the core is at least $1/2$, by symmetry between that leaf and the exit at each visit to the center. The center itself must be visited. Thus $\min_i H_i\ge k/2$, and $T=N$ for large $k$.
+
+Suppose $p>1$ and take a nontrivial $p$th root $\zeta$. For each star $i$ set $\sigma=\zeta$ at its center and $\sigma=\zeta^{-1}$ at each of its leaves, with $\sigma=1$ elsewhere. Denote the resulting character on the residue group by $\chi_i$ and its expectation after one walk by $\Lambda_i$. For distinct stars $i,j$ let $\Lambda_{ij}$ be the expectation of $\chi_i\overline{\chi_j}$, with the combined assignment for $i$ and the conjugate assignment for $j$.
+
+In either assignment let $z_v$ be the root used at the center attached to core vertex $v$, or $1$ if there is no star there. By \eqref{eigen}, for each star the value $\lambda$ on its leaves equals $\lambda_v$, and at its center it equals $z_v\lambda_v$. Indeed the leaf equation makes the leaf value $z_v^{-1}$ times the center value and substitution at the center gives the claim. The core equations now give
+\begin{equation}\label{explicit}
+ d_v=\frac{1-z_v}{M+1+1-z_v},\qquad
+ \lambda_v=\frac{1-d_v}{1+\sum_{w\ {\rm in\ core}}d_w} .
+\end{equation}
+To verify this, multiply the core equation by the degree and rearrange to get $(M+1+1-z_v)\lambda_v=1+\sum_{w\ {\rm in\ core}}\lambda_w$, then sum.
+
+At most two $d_v$ are nonzero and each is $O(1/M)$. For a single star the values differ from one by $O(1/M)$ except at its own center. For a pair, the combined $\lambda_x$ differs pointwise from $\lambda_x^i\overline{\lambda_x^j}$ by $O(1/M^2)$, where superscripts index the single-star assignments. Indeed the numerators of \eqref{explicit} multiply exactly, the denominators differ from the product by just a cross term, and the center factors also multiply exactly. Consequently,
+\[
+ |1-\Lambda_i|\le C/N,\qquad
+ |\Lambda_{ij}-\Lambda_i\overline{\Lambda_j}|\le C/N^2 .
+\]
+For the second estimate observe that in averaging over the drive, the covariance of the two single-star values is $O(N^{-2})$ since their exceptional centers are different. This follows by subtracting one from both values before multiplying.
+
+At $t=\lfloor cN\log k\rfloor$ the means of the characters at $Z(t)$ are $\Lambda_i^t$, of modulus at least $k^{-C'c}$. Their pairwise covariances with conjugation are $\Lambda_{ij}^t-\Lambda_i^t\overline{\Lambda_j^t}$, of modulus at most $C(\log k)/N$. Under $U$ the means and pairwise covariances vanish by orthogonality. The test \eqref{test} and the projection \eqref{proj} give total variation tending to one from empty for sufficiently small fixed $c>0$. Since $\log k$ is comparable to $\log N$, Theorem~\ref{general} supplies the matching upper bound as well as the linear assertion for $p=1$. This finishes Theorem~\ref{unbounded}.
+
+\begin{thebibliography}{9}
+\bibitem{four}
+ARW-Critical contributors, \emph{The disk and the odometer for the four-chip stochastic sandpile}, December 2026,
+\href{https://github.com/nitromannitol/ARW-Critical/blob/main/supplementary/stochastic-sandpile/four-grain.pdf}{\nolinkurl{supplementary/stochastic-sandpile/four-grain.pdf}}.
+\bibitem{stored}
+ARW-Critical contributors, \emph{Point-source balls for stochastic topplings with bounded storage}, December 2026,
+\href{https://github.com/nitromannitol/ARW-Critical/blob/main/supplementary/stochastic-sandpile/stored-chips.pdf}{\nolinkurl{supplementary/stochastic-sandpile/stored-chips.pdf}}.
+We adapt the model, sampling argument and bridge method from \cite{stored,four} under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\bibitem{BS}
+A.~Bristiel and J.~Salez, \emph{Separation cutoff for activated random walks},
+\href{https://arxiv.org/abs/2209.03274v1}{arXiv:2209.03274v1}.
+\bibitem{CF}
+C.~Campailla and N.~Forien, \emph{Stochastic Sandpile Model: exact sampling and complete graph},
+\href{https://arxiv.org/abs/2507.01572v2}{arXiv:2507.01572v2}.
+\bibitem{CKSU}
+C.~Campailla, R.~Kaiser, E.~Sava-Huss and J.~\"Uberbacher, \emph{Stochastic sandpile on $\mathbb Z$ mixes in linear time},
+\href{https://arxiv.org/abs/2612.07571v1}{arXiv:2612.07571v1}.
+\bibitem{LL}
+L.~Levine and F.~Liang, \emph{Exact sampling and fast mixing of activated random walk},
+\href{https://arxiv.org/abs/2110.14008v3}{arXiv:2110.14008v3}.
+\end{thebibliography}
+\end{document}
