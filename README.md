@@ -91,6 +91,8 @@ For symmetric nearest-neighbor ARW at every finite positive sleep rate, the hype
 
 Found on 13 December 2026. Its papers cite Forien (2025); Lawler and Limic (2010); Levine and Liang (2024); Levine and Silvestri (2024). An earlier form of its positivity argument, a site-deletion operator with a positivity cone, appears in Section 5.1 of *Activated random walk: AI-generated results and proofs* (8 November 2026), a collection from the research program of Jacob Richey, on [his web page](https://jfrichey.github.io/ai.html) ([PDF](https://jfrichey.github.io/pagedocs/ai/arw-monotonicity.pdf)).
 
+In dimensions five and up the variance is of order exactly $L^d$, and in dimension four it is $L^4$ up to a factor $\log L$: [volume](supplementary/stationary-state/volume.pdf).
+
 - [lower](results/04-conjecture-17-fails-in-high-dimensions/lower.pdf). (found 13 December 2026 · **self-contained** · [TeX](results/04-conjecture-17-fails-in-high-dimensions/lower.tex))
 
 ### 5. Incompressibility
@@ -239,8 +241,9 @@ Lemmas, partial results and work toward the open questions, sorted by topic, new
 - [curvature](supplementary/stochastic-sandpile/curvature.pdf). For the nearest-neighbor stochastic sandpile with paired independent jumps and subcritical homogeneous Poisson initial counts on the integer lattice, we analyze the gradient and Hessian of the expected odometer at the origin with respect to site input intensities. (found 13 December 2026 · **self-contained** · [TeX](supplementary/stochastic-sandpile/curvature.tex))
 - [components](supplementary/stochastic-sandpile/components.pdf). For the nearest-neighbor stochastic sandpile on the integer lattice with independent Poisson initial counts, we prove a subcritical odometer central limit theorem throughout a positive density interval independent of the dimension. (found 13 December 2026 · **self-contained** · [TeX](supplementary/stochastic-sandpile/components.tex))
 
-### The stationary state, number fluctuations and the critical wired chain (43)
+### The stationary state, number fluctuations and the critical wired chain (44)
 
+- [volume](supplementary/stationary-state/volume.pdf). For symmetric nearest-neighbor ARW at a fixed finite positive sleep rate, under the infinite wired stationary law, the variance of the number of particles in a cube of side $L$ is between $cL^d$ and $CL^d$ in dimensions five and up, and between $cL^4/\log L$ and $CL^4\log L$ in dimension four. It is at least $cL^2$ in dimension three. (found 14 December 2026 · **self-contained** · [TeX](supplementary/stationary-state/volume.tex) · [check](supplementary/stationary-state/volume-check.md))
 - [after](supplementary/stationary-state/after.pdf). In activated random walk on finite boxes of $\Z^d$ with wired boundary conditions, active particles perform simple random walks and fall asleep at a positive rate, while sleeping particles awaken upon contact with active ones. (found 13 December 2026 · **self-contained** · [TeX](supplementary/stationary-state/after.tex))
 - [conditional](supplementary/stationary-state/conditional.pdf). In activated random walk on finite boxes of $\Z^d$ with wired boundary conditions, active particles perform simple symmetric random walks and fall asleep at a positive rate, while sleeping particles awaken on contact with active ones. (found 13 December 2026 · **self-contained** · [TeX](supplementary/stationary-state/conditional.tex))
 - [branches](supplementary/stationary-state/branches.pdf). In activated random walk on finite boxes of $\Z^d$ with wired boundary conditions, active particles perform simple symmetric random walks and fall asleep at a positive rate, while sleeping particles awaken on contact with active ones. (found 13 December 2026 · **self-contained** · [TeX](supplementary/stationary-state/branches.tex))

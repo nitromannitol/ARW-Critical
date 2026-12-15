@@ -27,9 +27,9 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Statement.** Conjecture 17 of Levine and Silvestri: under the stationary law, the variance of the number of particles in a box of side $L$ is $O(L^{\alpha})$ for some $\alpha<d$.
 
-**Proved here.** It holds in dimension one: [hyperuniformity](results/03-hyperuniformity-in-one-dimension/hyperuniformity.pdf). It fails in dimensions four and up: [lower](results/04-conjecture-17-fails-in-high-dimensions/lower.pdf). Other results on the stationary state are in [supplementary/stationary-state](supplementary/stationary-state).
+**Proved here.** It holds in dimension one: [hyperuniformity](results/03-hyperuniformity-in-one-dimension/hyperuniformity.pdf). It fails in dimensions four and up: [lower](results/04-conjecture-17-fails-in-high-dimensions/lower.pdf). In dimensions five and up the variance is of order exactly $L^d$, and in dimension four it lies between $cL^4/\log L$ and $CL^4\log L$: [volume](supplementary/stationary-state/volume.pdf). Other results on the stationary state are in [supplementary/stationary-state](supplementary/stationary-state).
 
-**Open.** Dimensions two and three, and the right statement about how the variance grows in each dimension.
+**Open.** The exact order of the variance in dimensions one, two, three and four.
 
 **Discord channel.** #hyperuniformity
 

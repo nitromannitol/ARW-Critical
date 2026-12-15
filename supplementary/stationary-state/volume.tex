@@ -1,0 +1,501 @@
+% produced-by: Astra hyperuniformity (Ahmed Bou-Rabee), GPT-6.3 Astra
+% summary: Proves volume-order count variance for the infinite wired stationary law of activated random walk in d at least five and bounds it within logarithmic factors of volume in dimension four.
+% cites-repo: none
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\mass}{\operatorname{mass}}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\good}{\mathcal G}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\st}{\preceq_{\mathrm{st}}}
+\newcommand{\kon}{\mathcal K}
+\title[Volume-order fluctuations for activated random walk]{Volume-order fluctuations for wired activated random walk above dimension four}
+\hypersetup{pdftitle={Volume-order fluctuations for wired activated random walk above dimension four}}
+\date{}
+\begin{document}
+\begin{abstract}
+We determine the order of the variance of the number of particles in a cube of side $L$ under the infinite-volume wired stationary distribution of simple symmetric activated random walk in dimensions $d\ge5$. It is bounded above and below by positive multiples of $L^d$. In dimension four the bounds are $c L^4/\log(2L)$ and $C L^4\log(2L)$. The upper bound uses a comparison between the number of returns to a temporarily transparent vertex and its opportunities to sleep. It bounds a covariance with one terminal bit by a sum involving the square of the random walk Green function. Averaging over translates before estimating a discrete Laplacian gives the result for sharp cubes.
+\end{abstract}
+\maketitle
+
+\section{Statement and ideas}
+Consider continuous-time activated random walk on $\Z^d$ with unit jump rate, uniform nearest-neighbor jumps and fixed sleep rate $0<\lambda<\infty$. A particle can sleep only when alone and an arrival wakes a sleeper. In a finite set $V$ we kill particles on exit. The driven chain adds an active particle at a uniformly chosen vertex and stabilizes, that is, runs until all particles sleep. Write $\pi_V$ for its stationary law, with $\eta_i\in\{0,1\}$ the number of sleepers at $i$. We prove local convergence along every exhaustion to a translation-invariant law $\pi$. Put $B_L=\{1,\ldots,L\}^d$ and $N_B=\sum_{i\in B}\eta_i$.
+
+\begin{theorem}\label{main}
+There are positive constants depending only on $d,\lambda$ such that for $L\ge2$
+\begin{align*}
+ c L^d \le \Var_\pi N_{B_L} &\le C L^d &&(d\ge5),\\
+ c L^4/\log(2L) \le \Var_\pi N_{B_L} &\le C L^4\log(2L) &&(d=4).
+\end{align*}
+In $d=3$ we also obtain $\Var_\pi N_{B_L}\ge c L^2$.
+\end{theorem}
+
+In particular the power saving in the wired hyperuniformity conjecture of Levine and Silvestri \cite{LS} fails for all $d\ge4$. In $d=4$ the logarithm of the variance divided by $\log L$ tends to four. These estimates leave open whether $\Var_\pi N_{B_L}/L^4$ tends to zero. In $d\ge5$ they exclude that form of hyperuniformity as well.
+
+The order of limits matters in comparing this conclusion with physics. For instance, in the Gaussian theory of random organization, Ma, Pausch, Pruessner and Cates \cite[Eq.~(20) and the following paragraph]{MPPC} find a contribution to the equal-time structure factor proportional to $(q\xi)^2/(1+(q\xi)^2)$, with correlation length $\xi$ diverging at the transition. Taking $\xi$ to infinity at fixed nonzero wave number leaves a positive constant. Setting just the value at the origin to zero cannot change the variance of an observation window computed by integrating against that density. This is consistent with volume-order fluctuations. We take the infinite-volume limit first, at fixed window, and make no assumption of equivalence of ensembles or universality classes.
+
+Here is the central comparison. For a finite loopless walk with Green matrix $G$, start one active particle per site, and let $W$ be the total of a nonnegative edge reward over all jumps in stabilization. Let $p_x$ be the mean reward of a single ordinary walk from $x$ up to killing. We show
+\begin{equation}\label{core}
+ 0\le -\Cov(W,\eta_i)\le p_i+\sum_{j\ne i}G_{ij}G_{ji}p_j .
+\end{equation}
+Hold a particle at $i$ and stabilize the rest by immediately routing other arrivals through $i$. The held particle can then be released. Let $n$ count returns in this release if $i$ stays transparent, and $H$ be the probability of a final sleeper at $i$ given the instructions except for sleep tests at $i$. On increasing the starting configuration off $i$, the difference $n-H$ increases. This observation allows us to use a covariance sign even though the number of opportunities to sleep can decrease.
+
+To apply \eqref{core} to a translated cube $f=\one_{B_L+z}$, we use a drive from stationarity long enough to decorrelate its endpoints. We separate a martingale from the departure reward $(I-P)f$, where $P$ is the walk matrix. The signs in this reward are essential. Summing over $z$ turns the weight into the Laplacian of the overlap of two cubes. Its positive part lies on coordinate hyperplanes. A Green function summed on a piece of such a hyperplane of diameter $L$ costs only $O(L)$.
+
+\paragraph{Provenance.}
+The finite addition and reward calculus, trace construction, reversed-stack argument and sleep-trial lower bound here adapt work on the stationary state by the \href{https://github.com/nitromannitol/ARW-Critical}{ARW-Critical contributors} (\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}). In particular the lower bounds in Theorem~\ref{main} are prior claims of that collaboration. We include proofs of all these ingredients. The comparison of $H$ with $n$ in \eqref{core} and the use of the signed overlap for the upper bound are central to the present result.
+
+\section{Finite addition and reward calculus}\label{finite}
+
+\subsection{Stacks and saturation}
+We use a finite set $V$ with substochastic jump matrix $P$ of spectral radius less than one. Jumps may have parallel labels, self-loops and a sink $\partial$. Write $P_e$ for the probability of an edge $e$, and $G=(I-P)^{-1}$. Set $s_i=\lambda_i/(1+\lambda_i)$, $u_i=1-s_i$, and $a_i=u_i/s_i$ for arbitrary positive finite sleep rates.
+
+At an active site one instruction attempts sleep with probability $s_i$ and otherwise jumps according to the walk. A sleep instruction is ineffective with two or more active particles. All stacks are independent with independent entries. This realizes the process by choosing active sites according to their event rates. In these stacks the gap after $m$ jumps at $i$ and before jump $m+1$ contains a sleep attempt with an independent Bernoulli indicator $\beta_i(m)$ of mean $s_i$. These indicators are independent of the direction lists. For an initial stable bit $b$ and a total of $l\ge1$ active inputs at $i$, including incoming jumps, local stabilization needs exactly
+\[
+ l+b-\beta_i(l+b-1)
+\]
+jumps. The first $l+b-1$ jumps are necessary, and the indicated gap decides the last particle. With zero arrivals the jump count is zero. This rule is nondecreasing in $l$. No legal order can first exceed the jump counts of a completed order since up to that point no site has more input than in the completed order. Thus jump counts, edge counts and terminal bits are order independent. One can also delay external inputs. With a fixed bound on particle number the stabilization length has a geometric tail in bounded batches, by the positive probability to use only jumps decreasing distance to the sink. The bounds are locally uniform under small changes of the transition probabilities preserving paths to the sink.
+
+We will often process one pending arrival at a time. Equivalently the cumulative departure count after $l$ arrivals at $i$ is
+\begin{equation}\label{arrival}
+ d_i(l)=l+b_i(0)-b_i(l),\quad l\ge0,
+\end{equation}
+where $b_i(0)$ is the initial bit and the positive-index bits are independent Bernoulli variables of mean $s_i$. Indeed the gap indices for successive arrivals are distinct. Stabilizing after each single arrival locally gives this rule, using fresh directions in order and queuing new arrivals. If $C(l)$ counts internal deliveries made by the first $d_i(l_i)$ directions at each site, the final arrival vector for input $h$ is the least nonnegative solution of $l=h+C(l)$ and is bounded by every nonnegative supersolution, by the same first-excess argument. With the positive-index lists fixed all jump counts are nondecreasing in the initial bits and external inputs. The claim concerns counts of jumps, without any such assertion about terminal bits.
+
+Let $A_i$ act on column measures by adding at $i$ and stabilizing. Write $A_h=\prod_i A_i^{h_i}$ for integral $h\ge0$. These operators commute. In the product $A_{\one}$ hold one active particle at every site and route any excess by compulsory jumps to the sink. The remaining instructions are fresh. Thus $A_{\one}$ sends every probability to the law $\pi_V$ of stabilizing one active per vertex from empty, called saturation below. This is the exact sampling observation of Levine and Liang \cite[Theorem~1 in the preprint]{LL}. Commutation shows that each $A_i$ fixes $\pi_V$. The uniform-input chain has a unique stationary law since a prescribed list visiting every site has positive probability and erases the initial law.
+
+\subsection{A one-site projection}
+We give the algebra also for edge weights $z_e\in[0,1]$, multiplying by $z_e$ for every use of edge $e$. Use the same notation for the resulting weighted matrices in this subsection. Put $A_\partial=I$ and
+\[
+ B_i=\sum_{e=(i,j)}P_e z_e A_j,\qquad R_i=(A_i-u_i B_i)/s_i .
+\]
+Thus $B_i$ starts by sending an extra particle on one jump. These weighted operators commute by order independence of edge counts. We have $A_i^2=A_i B_i$ by compulsory jumping. Also $R_i$ on vacant $i$ inserts a sleeper by the first instruction rule.
+
+On deleting a set $D$ discard trajectories entering $D$, using superscript $D$ on the operators, with $A_j^D=0$ for $j\in D$. Substitution $A_j\mapsto A_j^D$ defines a map $\mathfrak q_D$ from columns to columns off $D$, by making this substitution in a polynomial in the $A_j$ applied to the empty state. To justify this, in the abstract commutative algebra with relations $A_i^2=A_i B_i$ the squarefree monomials span. Indeed, up to any fixed degree the reduction of repeated factors is a finite linear system. Its matrix for transitions between nonsquarefree monomials is dominated by that for routing excess particles until they exit or find unoccupied sites. The latter chain is transient. With positive probability each routed particle follows a distance-decreasing step, bringing the sum of distances to the sink strictly down each time until the monomial is squarefree. Thus the system is invertible. Evaluation on the empty state gives all stable point masses via products of distinct $R_j$, so is an isomorphism by dimension. The deleted operators satisfy the same relations, which proves the assertion. Deleting in stages gives the same substitution.
+
+For $D=\{i\}$ write $\mathfrak q_i=\mathfrak q_D$, let $e_i$ embed with $i$ vacant, and put $Q_i=e_i \mathfrak q_i$. For columns with slices $\mu_i^0,\mu_i^1$ the substitution in the $R$ basis gives
+\begin{equation}\label{proj}
+ \mathfrak q_i\mu=\mu_i^0-a_i C_i\mu_i^1,\quad C_i=B_i^{\{i\}},\quad
+ \mathfrak q_i A_j=A_j^{\{i\}}\mathfrak q_i,\quad (A_i-B_i)(I-Q_i)=0 .
+\end{equation}
+Here $C_i$ sends one jump from $i$ and stabilizes off $i$ without a return, discarding returns. For the last identity, $\mathfrak q_i e_i=I$ and the kernel of $\mathfrak q_i$ is spanned by squarefree monomials containing $A_i$.
+
+Let $\kon$ consist of columns $\mu\ge0$ with all $Q_i\mu\ge0$, and put $M_j=I-s_j Q_j$. Each $A_j$ preserves $\kon$ by \eqref{proj}. So does $M_j$, with $0\le M_j\mu\le\mu$ there. Indeed $0\le Q_j\mu\le\mu$ and $Q_i Q_j\mu\le Q_i\mu$. For the latter, equality holds for $i=j$. Otherwise, in projecting $Q_j\mu$ at $i$ discard from the subtracted term all paths through $j$, giving an upper bound by $\mathfrak q_{\{i,j\}}\mu$ embedded with both sites vacant. Projecting first at $i$ then at $j$ shows this is at most $Q_i\mu$.
+
+At unit weights any increasing test $f$ satisfies
+\begin{equation}\label{increase}
+ \la f,(A_i-I)\mu\ra\ge0\qquad(\mu\in\kon).
+\end{equation}
+Indeed at general weights \eqref{proj} yields $A_i=s_iR_i Q_i+B_i M_i$. At unit weights subtracting $I$ gives
+\[
+ A_i-I=s_i(R_i-I)Q_i+\sum_j P_{ij}(A_j-I)M_i .
+\]
+The first term fills a vacancy in a nonnegative measure. Iterate the other along the killed walk. All intermediate measures lie in $\kon$ with bounded mass and the remainder tends to zero by transience.
+
+\subsection{Rewards}
+Return to unit weights. Fix a nonnegative edge reward $w$. Let $W$ be its total in saturation, let $\eta_*$ be the final bits, and write
+\[
+ \nu_w(\zeta)=\E[W\one_{\{\eta_*=\zeta\}}],\qquad
+ p_x=\E_x\sum_{e\text{ on the walk}}w(e).
+\]
+In a stationary drive $h$, start at $\xi\sim\pi_V$ and write $J_h^w,\eta$ for reward and final bits. The mean arrival and departure vectors are both $G^{\mathsf T}h$, by conservation, stationarity and fresh directions. In particular $\E J_h^w=h\cdot p$. Define
+\[
+ T_f(w)=-\Cov(W,f(\eta_*)),\qquad
+ T_f^h(w)=-\Cov(J_h^w,f(\eta)).
+\]
+All moments used below are finite by the termination bound.
+
+\begin{lemma}\label{reward}
+For increasing $f$ and $0\le h\le h'$,
+\begin{equation}\label{order}
+ 0\le T_f^h(w)=\la f,(A_h-I)\nu_w\ra
+ \le T_f^{h'}(w)\le T_f(w).
+\end{equation}
+Equality with the last quantity holds at $h'=\one$.
+\end{lemma}
+\begin{proof}
+Use weights $z_e=\exp(-t w(e))$. With these weights the saturation column is killed by $\mathfrak q_i(t)$ for every $i$ by \eqref{proj}. Differentiating at zero gives
+\begin{equation}\label{qnu}
+ \mathfrak q_i\nu_w=a_i C_{i,w}\,(\pi_V)_i^1,\qquad C_{i,w}=-C_i'(0),
+\end{equation}
+where $C_{i,w}$ weights the no-return experiment by its reward, including the first jump. Thus $\nu_w\in\kon$. Saturate and then drive by $h$, or first route $h$ as excess over one active at each site and then saturate. Comparing the terminal columns weighted by the combined rewards gives
+\[
+ A_h\nu_w+\E[J_h^w\one_{\{\eta=\cdot\}}]=\nu_w+(h\cdot p)\pi_V .
+\]
+This proves the identity. Apply \eqref{increase} repeatedly and use $A_{\one}$ to finish.
+\end{proof}
+
+Write $F_q(\eta)=\sum_j q_j\eta_j$ for a vector $q$. Let $v\ge0$ be another edge reward, with walk mean $q$. Let $\ell_i^v(\zeta)$ be the expected $v$-reward of the operation $B_i$ on stable $\zeta$. This is nonnegative and increasing by \eqref{arrival}. With potential zero at the sink, $q_i-(Pq)_i$ equals the mean reward of one jump at $i$. Conservation therefore gives
+\begin{equation}\label{charge}
+ \la F_q,(A_i-B_i)\mu\ra=s_i\la\ell_i^v,Q_i\mu\ra .
+\end{equation}
+Indeed by \eqref{proj} we may work on vacant $i$, where filling gives potential gain $q_i$ and sending one jump gives mean gain $q_i-\ell_i^v$.
+
+\begin{lemma}\label{pair}
+For $x\in V$ and an input of one particle $\delta_x$,
+\begin{equation}\label{pairineq}
+ 0\le D_x:=\la F_q,(A_x-I)\nu_w\ra
+ \le\sum_j G_{xj}u_j p_j q_j .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{charge} and \eqref{qnu},
+\[
+ ((I-P)D)_j=u_j\la\ell_j^v,e_j C_{j,w}(\pi_V)_j^1\ra .
+\]
+The pairing is between zero and $p_j q_j$. For the upper bound, on the no-return event leave the required initial sleeper at $j$ in place, which preserves the first reward and can only increase the test. Drop the two restrictions of a sleeper and no return. We are left with the mean product of the reward of $B_j$ from stationarity and $\ell_j^v$ of the output. Given the first edge, the remainder is a stationary addition or nothing. Its reward has nonpositive covariance with the increasing test by Lemma~\ref{reward}. The conditional mean of the test is $q_j$ in every case and the reward has unconditional mean $p_j$. Multiply by $G$.
+\end{proof}
+
+\subsection{Changing the network}\label{changes}
+For $P\le P'$ entrywise with killing adjusted, both transient, one has
+\begin{equation}\label{dom}
+ \pi_P\st\pi_{P'},\qquad
+ 0\le\E_{\pi_{P'}} N_V-\E_{\pi_P} N_V\le\tr(G'-G).
+\end{equation}
+Here $\st$ means comparison on every increasing test. To see this, interpolate linearly. At an interior parameter redirect a portion of a sink edge of probability $b>0$ at $j$ to $k\in V$. Per unit probability the derivative of the saturation law is $(A_k-I)\nu_w$ with $w$ equal to $1/b$ on this edge and zero elsewhere. Indeed, differentiate by replacing a single occurrence of that sink jump in a history, queuing the redirected particle until the old stabilization has finished. All other instructions have their original law. One can equivalently sum over the possible prefixes ending in that jump and use the Abelian property for the continuations. The geometric termination bound justifies differentiation and endpoint continuity. The sign follows from Lemma~\ref{reward}. For $F_{\one}=N_V$ take $v$ to mark all sink edges. Then $q=\one$ and $p_i=G_{ij}$, so \eqref{pairineq} bounds the derivative by $\sum_iG_{ki}G_{ij}$, the derivative of $\tr G$ by the inverse matrix rule. Integrating proves \eqref{dom}.
+
+Cutting all transitions between a domain and its complement now shows stochastic domain monotonicity. For increasing finite cylinder events their probabilities tend to their supremum over finite domains. Taking events that specified sites are all occupied determines every cylinder probability by inclusion-exclusion. The consistent limits define the translation-invariant wired law $\pi$ on $\Z^d$.
+
+\section{The covariance with one bit}\label{bitsec}
+\begin{proposition}\label{bit}
+For a vertex $i$ without a self-loop, inequality \eqref{core} holds on every finite network described above.
+\end{proposition}
+\begin{proof}
+Put $U=V\setminus\{i\}$. Hold one particle at $i$ in saturation, immediately sending all other particles that reach $i$ on fresh jumps. On $U$ this is saturation for the trace walk, with transition matrix $\widetilde P_{jk}=P_{jk}+P_{ji}P_{ik}$ on $U$ and the corresponding sink probabilities. Retain the labels of two-step transitions, awarding both rewards. The trace walk is transient, with Green matrix $\widetilde G=G|_{U\times U}$ by counting visits. Write $\xi$ for its stationary output and $W_0$ for the reward so far. The remaining instructions are fresh. All steps below also apply when $U$ is empty by omitting operations there.
+
+First imagine that the held particle is released with sleep disabled at $i$. For fixed positive-index arrival lists on $U$ and fixed outgoing directions at $i$, send the first $k$ jumps from $i$ as external inputs and stabilize on $U$ with returns to $i$ absorbed. Write $F(k)$ for their total number of returns. It increases weakly in $k$ and in the starting bits $\xi$. The transparent release sends
+\[
+ K=\min\{k\ge1:F(k)<k\}
+\]
+jumps from $i$, and has $n=F(K)=K-1$ returns. Indeed one can stabilize $U$ after each jump from $i$, leaving $1+F(k)-k$ particles at $i$ after $k$ jumps up to $K$. The transparent release terminates by transience and finite stabilization on the trace. In the actual release a lone test is made exactly at the indices $0\le k\le n$ with $F(k)=k$, up to the first success. Thus the conditional probability of ending occupied given these lists and $\xi$ is
+\begin{equation}\label{testcount}
+ H=1-u_i^{\,\#\{0\le k\le n:F(k)=k\}} .
+\end{equation}
+
+If $\xi$ is increased, so is $n$. For every old index $k\le n$ we already had $F(k)\ge k$. Increasing $F(k)$ cannot create an equality there. Hence an increase in the number of tests available is at most the increase in $n$, and the same bound holds for the increase in $H$. Consequently $\E[n-H\mid\xi]$ is increasing. Applying Lemma~\ref{reward} to $W_0$ on the trace and using independence of the fresh lists yields
+\[
+ -\Cov(W_0,\eta_i)=-\Cov(W_0,H)\le -\Cov(W_0,n).
+\]
+The reward $W-W_0$ is nonnegative and bounded pathwise by the reward of the transparent release. The latter has mean $p_i$, since it is a first jump from $i$ and a stationary trace addition at its destination if internal. Thus $-\Cov(W-W_0,\eta_i)\le p_i$.
+
+To bound $-\Cov(W_0,n)$, mark each trace jump via $i$ by one unit. Its walk potential on $U$ is $r_j=G_{ji}$. The $w$-potential of the trace walk is $p_j$ at $j\in U$. Given an initial jump to $x\in U$, the expected $n$ given $\xi$ is
+\[
+ r_x+F_r(\xi)-(\widetilde A_x^* F_r)(\xi)
+\]
+by conservation of the potential in expectation. The corresponding negative covariance is precisely $D_x$ of Lemma~\ref{pair} on the trace, since $\widetilde A_x$ fixes its stationary law. A first jump to the sink contributes zero. Averaging, and using $\sum_{x\in U}P_{ix}\widetilde G_{xj}=G_{ij}$ for $j\in U$, gives the upper bound in \eqref{core}. The lower bound is Lemma~\ref{reward}.
+\end{proof}
+
+For example, taking the sink count as $W=|V|-N_V$ proves at once
+\[
+ 0\le\Cov_{\pi_V}(N_V,\eta_i)\le1+\sum_{j\ne i}G_{ij}G_{ji}.
+\]
+The observation window in Theorem~\ref{main} requires additional work since its boundary is inside the system.
+
+\section{A drive that reaches the sites}\label{miss}
+We give the coverage estimate needed to compare two widely separated observations in the chain. Mark a subset of the sink edges and let $p_x$ be the probability that a walk from $x$ uses one of them. Write $L_h$ for their total uses in a stationary drive and $S_h(z)=\E z^{L_h}$.
+
+\begin{lemma}\label{mark}
+If $p_x>0$, $0<\theta\le1/2$ and $z=1-\theta$, then
+\begin{equation}\label{ratio}
+ \theta p_x\exp\left(-\frac{4\theta}{p_x}\sum_j G_{xj}p_j^2\right)
+ \le 1-\frac{S_{h+\delta_x}(z)}{S_h(z)}
+ \le\theta p_x .
+\end{equation}
+For $p_x=0$ the ratio is one.
+\end{lemma}
+
+Use weights $z$ on marked edges, one elsewhere. The unweighted stationary column $\pi_V$ lies in the weighted cone since $C_i(z)\le C_i(1)$ in \eqref{proj}. For a walk from $x$ let $\gamma=(i_1,\ldots,i_m)$ list all vertices before absorption, including repeats. Put $M_\gamma=M_{i_m}\cdots M_{i_1}$. Taking masses in $A_i=s_iR_iQ_i+B_iM_i$ and iterating gives
+\begin{equation}\label{path}
+ S_h(z)-S_{h+\delta_x}(z)
+ =\theta\,\E_x\left[\one_{\{\text{marked exit}\}}\mass M_\gamma(z) A_h(z)\pi_V\right].
+\end{equation}
+Indeed the mass loss at a step on column $\mu$ is $\theta$ times the one-step marked probability times $\mass M_i\mu$, plus the expected loss starting at the next internal vertex on $M_i\mu$. The masses along this recursion are at most $S_h(z)$ by the cone properties. This proves the upper bound and controls the remainder by the walk survival probability.
+
+We establish the lower bound by proving, for $D$ the set of vertices in the list,
+\begin{equation}\label{masspath}
+ \mass M_\gamma(z)A_h(z)\pi_V\ \ge\ S_{h+2\one_D}(z).
+\end{equation}
+
+\subsection{A probability space for reading instructions backwards}
+Take independent two-sided lists of bits $b_i(k)$ and directions $e_i(k)$ with the usual laws, indexed by all $k\in\Z$. Positive indices serve \eqref{arrival}. Directions at indices $0,-1,\ldots$ in that order are used in reverse. For $l\ge0$ put
+\[
+ d_i^-(l)=l+b_i(-l)-b_i(0).
+\]
+For an integral vector $a\ge0$ let $C^-(a)$ count internal deliveries made by the first $d_i^-(a_i)$ reverse directions at each $i$. For each input $g\ge0$ there is a greatest nonnegative integral vector
+\begin{equation}\label{great}
+ r=r(g)\quad\text{with}\quad r\le g+C^-(r).
+\end{equation}
+Indeed the set is closed under maximum by monotonicity. It is bounded almost surely by the strong law, since an unbounded sequence divided by its maximum norm would yield a subsequential limit $v\ge0$ of norm one with $v\le P^{\mathsf T}v$, impossible by transience. The greatest vector has equality by applying $g+C^-$ once. These assertions hold simultaneously under all fixed integer shifts of the lists.
+
+Let $\good$ be the event $r(0)=0$. Shifting the bit and direction origins back by $r_i(g)$ and $d_i^-(r_i(g))$ gives lists in $\good$. A nonzero subsolution at zero on the shifted lists could be concatenated to $r(g)$ in \eqref{great} since the departure counts telescope. Taking $g=0$ shows $\P(\good)>0$ because countably many shifts of this event cover almost the whole space and every fixed shift preserves product measure.
+
+Condition on $\good$. The past consists of all entries up to and including zero and the future is still independent with its original law. Stabilize $g$ forward from $b(0)$ and shift the origins forward by the arrival and jump counts $l_i,d_i(l_i)$. At the new origin the greatest reverse vector for $g$ equals $l$. Indeed $l$ solves the equations there, and any greater solution would, upon subtracting $l$, contradict $\good$ at the old origin. The new origin passes $\good$ too. Any reverse subsolution at zero is at most $l$, and subtracting it from $l$ gives a forward supersolution for $g$ at the old origin. By least action the subtraction must be zero.
+
+Thus the forward map on $\good$ is injective, its inverse on the image being the backward shift just described. On the partition by arrival and jump counts it acts by fixed shifts. It preserves measure and is onto modulo null sets. Consequently the bits at zero have a law invariant under every addition and therefore have law $\pi_V$. Reading the past backwards using \eqref{great} realizes the time reversal of $A_g$ with all edge counts. Conditional on the new bits after reversal, the resulting past has its stationary conditional law even given the preceding bits and counts of the reversed operation. Indeed in the forward description these observations use only the starting bits and independent future lists.
+
+\subsection{Reversing a projection step}
+In the block order vacant, occupied at $i$,
+\[
+ M_i(z)=
+ \begin{pmatrix}u_i I & u_i C_i(z)\\0&I\end{pmatrix},
+ \qquad M_i(1)\pi_V=\pi_V .
+\]
+Although its columns need not have mass one, reversal with respect to $\pi_V$ gives a probability transition with marks. Explicitly for any matrix $K$ fixing $\pi_V$ at one this reversal from $\eta$ gives $(\xi,l)$ probability
+\[
+ \frac{\pi_V(\xi)}{\pi_V(\eta)}[z^l]K(z)_{\eta,\xi}
+\]
+on the support, for the nonnegative coefficients used here.
+
+For $M_i$ do nothing at a one. At a zero do nothing with probability $u_i$. With probability $s_i$ perform the following operation. Send the single reverse direction $e_i(0)$ and apply \eqref{great} on $U=V\setminus\{i\}$ to its input there, treating $i$ as an extra sink. The restricted past passes $\good_U$ by extension of subsolutions by zero. There is no return to $i$, since a return would give a subsolution at zero on $V$ with component one at $i$, using $d_i^-(1)\ge1$. Shift back on $U$ by this response, move the direction origin back one at $i$ and change its current bit from zero to one without moving its bit origin.
+
+We first check that the result passes $\good_V$. It passes $\good_U$ by construction, so a nonzero reverse subsolution would need $k\ge1$ at $i$. Prepend to it the consumed response on $U$ and the single direction at $i$. At $i$ the original reverse length for $k$ equals one plus the new length for $k$. Off $i$ the lengths telescope. Thus the concatenation is a nonzero subsolution at zero for the original lists. This is impossible. The operation is injective modulo null sets, with inverse forcing the sleeper at $i$ to jump and stabilizing on $U$ without return. This follows from the forward and backward maps on $U$ already proved, applicable since restriction to $\good_V$ is absolutely continuous relative to conditioning on $\good_U$.
+
+Each piece of this map, specified by the consumed counts, multiplies product measure by $s_i/u_i$ from the bit flip. The same ratio holds on $\good_V$. Its image therefore has mass $(s_i/u_i)\pi_V(\eta_i=0)$, exactly the mass of the occupied slice followed by a forced jump without return by \eqref{proj} and $\mathfrak q_i\pi_V=0$. This identifies the image modulo null sets. Hence reversal with probability $s_i$ gives forward weight $u_i$ on the off-diagonal block with all marks counted. As before the untouched past conditional on the new bits has its stationary conditional law since the inverse experiment uses only those bits and fresh future lists.
+
+\begin{proof}[Completion of Lemma~\ref{mark}]
+Start with the conditioned lists. Reverse the $M_i$ steps in reverse order, then reverse $A_h$. The preceding conditional law statements allow composition. Thus the left side of \eqref{masspath} is the expectation of $z$ to the number of marked exits read. Let $a_j,r_j$ now count the total backward movement of the bit and direction origins, and let $\eta_j,\xi_j$ be the original and final bits. By construction
+\[
+ r_j=a_j+\xi_j-\eta_j,\qquad
+ a=h+\text{internal deliveries from the first $r_j$ reverse directions at each $j$}.
+\]
+There is no change of directions. Off $D$, $r_j=d_j^-(a_j)$, and on $D$, $r_j\le a_j+1-\eta_j\le d_j^-(a_j+2)$. Thus $a+2\one_D$ is a subsolution in \eqref{great} with $g=h+2\one_D$. That reverse operation reads all the directions just consumed, hence at least as many marks. Its marks have the stationary forward law. This proves \eqref{masspath}.
+
+By the upper bound in \eqref{ratio},
+\[
+ \frac{S_{h+2\one_D}(z)}{S_h(z)}
+ \ge \prod_{j\in D}(1-\theta p_j)^2
+ \ge \exp\left(-4\theta\sum_{l=1}^m p_{i_l}\right).
+\]
+Conditionally on a marked walk exit the expected sum is $\sum_jG_{xj}p_j^2/p_x$, by the Markov property at each visit. Apply Jensen's inequality in \eqref{path}.
+\end{proof}
+
+\section{Upper bound for a sharp cube}\label{upper}
+
+Here $d\ge4$, $V=B_R$ with $R\ge2$, $P$ is simple random walk killed on leaving $V$, and
+\[
+ b_d(R)=\begin{cases}\log(2R)&d=4,\\1&d\ge5.\end{cases}
+\]
+Write $|x|$ for the maximum norm. We use the free Green estimate \cite[Theorem~4.3.1]{Lawler}
+\begin{equation}\label{free}
+ c(1+|x-y|)^{2-d}\le g(x,y)\le C(1+|x-y|)^{2-d}\qquad(d\ge3).
+\end{equation}
+Consequently $G_{ij}\le g(i,j)$, $\sum_j G_{ij}\le CR^2$ and $\sum_j G_{ij}^2\le C b_d(R)$. Constants may change at each occurrence.
+
+\subsection{A boundary drive}
+Put $\kappa=(I-P)\one$. Choose independent Poisson inputs $h_x$ with means $t\kappa_x$, independently of $\xi\sim\pi_V$ and the stacks. Since $P$ is symmetric, the expected number of arrivals and also of jumps at each site is $t$. For every $A>0$ take
+\begin{equation}\label{drive}
+ t=C_A b_d(R)\log(2R)
+\end{equation}
+with $C_A$ sufficiently large. Then the probability of no arrival at a given $i$ is at most $R^{-A}$.
+
+Indeed, suppress activity at $i$ and mark all jumps into $i$ from $U=V\setminus\{i\}$. The count of marks increases with the initial bits on $U$ by \eqref{arrival}. Missing $i$ requires this count to vanish. By \eqref{dom} we can upper bound the miss probability by using $\pi_U$ there, requiring also $h_i=0$. For $x\in U$, let
+\[
+ p_x=G_{xi}/G_{ii},\qquad H_x=\sum_{j\in U} G^U_{xj} p_j^2/p_x
+\]
+where $G^U$ is the killed Green matrix on $U$ and $H_x=0$ when $p_x=0$. Here $p_x$ is the walk probability of a marked exit by the Markov property at $i$. The identities and bounds
+\[
+ \kappa_i+\sum_{x\in U}\kappa_x p_x=1/G_{ii}\ge c,\qquad
+ \sum_{x\in U}\kappa_x p_x H_x\le \sum_{j\in U}p_j^2\le C b_d(R)
+\]
+follow from $\kappa^{\mathsf T}G=\one^{\mathsf T}$ and $G^U\le G$ on $U$. Bound the probability of zero marks by the generating function, iterate \eqref{ratio} with $\theta=c_1/b_d(R)$ and use $\E a^{h_x}=\exp(t\kappa_x(a-1))$ for $0\le a\le1$. The miss probability is at most
+\[
+ \exp\left[-t\left(\kappa_i+\theta\sum_{x\in U}\kappa_x p_x e^{-4\theta H_x}\right)\right]
+ \le \exp(-c_2 t/b_d(R)).
+\]
+For the second inequality take $c_1>0$ sufficiently small and use $e^{-v}\ge1-v$. This proves the claim.
+
+\begin{lemma}\label{decorrelation}
+With $A=10d+20$ in \eqref{drive}, for every $f:V\to[0,1]$ the initial and terminal bits of the boundary drive satisfy
+\[
+ |\Cov(F_f(\xi),F_f(\eta))|\le C R^{-2}.
+\]
+\end{lemma}
+\begin{proof}
+First condition on $h$. For the gradient reward $w(e)=f_i-f_j$ on $e=(i,j)$, extending $f$ by zero at the sink,
+\[
+ \Cov(F_f(\xi),F_f(\eta)\mid h)=T_{F_f}(w)-T_{F_f}^h(w).
+\]
+This follows by conservation in saturation and in the drive, using linearity for signed rewards. By \eqref{order}, the absolute value is at most $T_{N_V}(\mathbf e)-T_{N_V}^h(\mathbf e)$, where $\mathbf e$ gives one unit to every jump. Indeed $|w|\le\mathbf e$ and both $F_f$ and $N_V-F_f$ are increasing.
+
+Let $\nu=\nu_{\mathbf e}$, with $J$ the total number of jumps in saturation. For each $i$ and every deterministic further drive $g$,
+\begin{align*}
+ 0\le\mass \mathfrak q_i A_{h+g}\nu
+ &\le \mass A_h^{\{i\}}\mathfrak q_i\nu\\
+ &\le \E[J\,\P_{\eta_*}(\text{no arrival at $i$ in drive $h$})\mid h].
+\end{align*}
+This uses intertwining and $0\le \mathfrak q_i\nu\le\nu_i^0$. On averaging over $h$ the last line is at most $C R^{d+2-A/2}$ by Cauchy--Schwarz. Indeed $\E J^2\le C R^{2d+4}$, since one can assign each initial particle an independent walk, following its initial segment up to permanent sleep or exit. Walk lifetimes have mean at most $C R^2$ uniformly and second moment at most $C R^4$ by the Markov property, for example by iterating the mean bound on intervals of length $2CR^2$.
+
+Compute $T_{N_V}(\mathbf e)-T_{N_V}^h(\mathbf e)$ by adding one particle at each site after $h$. The increment at $x$ after preceding further inputs $g$ is
+\[
+ \la N_V,(A_x-I)A_{h+g}\nu\ra
+ =\sum_i G_{xi}s_i\la\ell_i^v,Q_i A_{h+g}\nu\ra
+\]
+by \eqref{charge}, with $v$ marking sink jumps. The test is at most $1+|V|$. Summing over $x$ and averaging gives at most $C R^{3d+4-A/2}$. The conditional endpoint laws are $\pi_V$ for every $h$, so there is no additional covariance from $h$.
+\end{proof}
+
+\subsection{Summing the signed rewards}
+For $z\in\Z^d$ put $f_z(i)=\one_{z+B_L}(i)$ on $V$ and zero at the sink. Denote its departure reward by
+\[
+ w_z(i,j)=((I-P)f_z)_i .
+\]
+For each jump the difference between $w_z(i,j)$ and $f_z(i)-f_z(j)$ is $f_z(j)-(Pf_z)_i$, centered before sampling the direction. Summed over the drive this gives a martingale terminal value $M_z$ and
+\[
+ J_h^{w_z}=h\cdot f_z+F_{f_z}(\xi)-F_{f_z}(\eta)+M_z .
+\]
+Write $V_z=\Var_{\pi_V} F_{f_z}$. Taking covariance with $F_{f_z}(\eta)$, using independence of the terminal law from $h$, Lemma~\ref{decorrelation}, and $|\E M_z(F_{f_z}(\eta)-\E F_{f_z}(\eta))|\le (V_z+\E M_z^2)/2$, gives
+\begin{equation}\label{varz}
+ V_z\le 2\E_h T_{F_{f_z}}^h(w_z)+\E M_z^2+C R^{-2}.
+\end{equation}
+We sum over the at most $(R+L)^d$ translates meeting $V$, with $R\ge2L$.
+
+Orthogonality and the mean number of visits yield
+\begin{equation}\label{mart}
+ \sum_z\E M_z^2
+ \le t\sum_{i\in V}\sum_{e=(i,j)} P_e\sum_z(f_z(i)-f_z(j))^2
+ \le C t \big(R^d L^{d-1}+R^{d-1}L^d\big).
+\end{equation}
+The last sum over translates is $2L^{d-1}$ across an internal edge and $L^d$ across a sink edge.
+
+For the first term in \eqref{varz} use $w^{(j)}$ paying one per departure from $j$ and put $U_{ij}=\E_h T_{\eta_i}^h(w^{(j)})$. By \eqref{order} and \eqref{core},
+\begin{equation}\label{U}
+ 0\le U_{ij}\le G_{ij}+\sum_k G_{ik}^2 G_{kj}.
+\end{equation}
+Let $K(x)=\prod_{a=1}^d (L-|x_a|)_+$. Since $\sum_z f_z(i)f_z(j)=K(i-j)$ for $i,j\in V$,
+\begin{equation}\label{overlap}
+ \sum_z\E_h T_{F_{f_z}}^h(w_z)
+ =\sum_{i,j\in V} U_{ij}\left(K(i-j)-\sum_{k\in V}P_{jk}K(i-k)\right).
+\end{equation}
+This identity retains cancellations that would be lost by taking absolute values before the sum over translates.
+
+For full lattice averaging in the parentheses the positive part is bounded by
+\[
+ C L^{d-1}\sum_{a=1}^d\one_{\{i_a=j_a,\ |i-j|\le L\}},
+\]
+since in one dimension the second difference with the sign of $I-P$ of $(L-|n|)_+$ has positive part supported at zero. Omitting exterior neighbors adds at most $L^d\one_{\{\kappa_j>0,\ |i-j|\le L+1\}}$. The sum of $G_{kj}$ in $j$ on a coordinate hyperplane patch of diameter $O(L)$ is at most $C L$ uniformly in $k$. In a ball of radius $O(L)$ it is at most $C L^2$. Both follow by summing \eqref{free} in dyadic shells about $k$, using the total number of points beyond radius $L$. Thus the full lattice contribution is bounded by $C R^d L^d b_d(R)$ using \eqref{U}. For the missing neighbors use \eqref{U} with $i$ fixed within distance $L+1$ of the exterior, of which there are at most $C R^{d-1}L$. Their contribution is at most $C R^{d-1}L^{d+3}b_d(R)$.
+
+Take $R=L^{d+1}$. Then $t\le C L b_d(R)$, so \eqref{varz}--\eqref{overlap} give
+\begin{equation}\label{average}
+ R^{-d}\sum_z V_z\le C L^d b_d(L).
+\end{equation}
+
+\subsection{Removing the outer boundary}
+Set $\rho=\E_\pi\eta_0$. We need only the averaged estimate
+\begin{equation}\label{deficit}
+ 0\le\sum_{i\in V}(\rho-\E_{\pi_V}\eta_i)
+ \le \sum_{i\in V}\big(g(i,i)-G_{ii}\big)\le C R^{d-1}.
+\end{equation}
+Tile $B_{mR}$ by translates of $V$ and apply \eqref{dom} to cut and uncut walks. Bound the uncut Green diagonals by the free ones, divide by $m^d$ and let $m\to\infty$. The uncut mean density tends to $\rho$, since sites far from the boundary dominate the center of any fixed smaller box and are dominated by $\pi$. For the last bound in \eqref{deficit}, the strong Markov property at exit and \eqref{free} bound each summand by $C r^{2-d}$ at distance $r$ from the exterior, summable over layers for $d\ge4$.
+
+On each of the $(R-L+1)^d$ translates contained in $V$ compare the first and second moments of $N=N_{z+B_L}$ under $\pi_V$ and $\pi$. Both $N$ and $2L^d N-N^2$ are increasing. Thus
+\[
+ \Var_\pi N\le V_z+2 L^d(\E_\pi N-\E_{\pi_V}N).
+\]
+Average, using translation invariance, \eqref{average} and \eqref{deficit}. The added term is at most $C L^{2d}/R\le C L^d$. This proves both upper bounds of Theorem~\ref{main}.
+
+\section{A lower bound from the sleep trials}\label{lower}
+We now use $d\ge3$, extending the definition by $b_3(L)=L$. The argument needs a bound on the effect of a site missed by a drive, weighted by the possible size of a future avalanche.
+
+\subsection{Two finite-network estimates}
+For the stationary drive $h$ let $n_i$ be the arrival count, including external inputs, and let
+\[
+ Z_B=\sum_{i\in B}\sum_{l=1}^{n_i}(b_i(l)-s_i).
+\]
+At its terminal state $\eta$, if $\eta_i=1$ force that sleeper to jump and stabilize with fresh instructions, writing $\eta^{(i)}$ for the result. If $\eta_i=0$ make no change. Write $W_{ij}$ for the number of jumps from $j$ in this operation, including the forced jump.
+
+\begin{lemma}\label{trial}
+For every test $F$ of the terminal bits,
+\begin{align}
+ \E Z_B=0,\qquad
+ \E Z_B^2&=\sum_{i\in B}s_i u_i\sum_x h_xG_{xi}, \label{trialvar}\\
+ \E[Z_B F(\eta)]&=\sum_{i\in B}u_i \E[\one_{\{n_i>0\}}(F(\eta)-F(\eta^{(i)}))]. \label{trialcov}
+\end{align}
+On a network without self-loops at $i$,
+\begin{equation}\label{forcing}
+ s_i G_{ij}/G_{ii}\le\E W_{ij}\le G_{ij}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The used centered bits are martingale differences under sequential exposure. The mean numbers of arrivals give \eqref{trialvar}. To check \eqref{trialcov}, vary just $b_i(l)$ holding all other entries fixed. Whether this trial is used is independent of its value. The low choice zero has at least the cumulative departures of the high choice one at every arrival count. Thus its final arrival vector is at least that of the high choice. If the high count at $i$ differs from $l$, its vector also solves the low equations and nothing changes. If it equals $l$, the low rule at that vector empties $i$ and sends one extra jump. Its solution is obtained from the high terminal state by just this forced jump and stabilization. Indeed subtracting the high counts leaves the additional departure rule at $i$ equal to one at zero extra arrivals, and $1+m-b_i(l+m)$ at $m>0$ extra arrivals. The other sites have their usual fresh rules. The least low solution above the high vector is exactly the least solution of these additional equations.
+
+The covariance contribution of the bit is $s_i u_i$ times the expected high minus low difference on use. Equivalently it is $u_i\E[\one_{\{n_i=l\}}(F(\eta)-F(\eta^{(i)}))]$, since the difference vanishes at a vacant site and the unused lists at the high terminal state are fresh by sequential exposure. Summing proves \eqref{trialcov}, with absolute integrability by finite mean arrival counts.
+
+For the upper bound in \eqref{forcing} compare with an active addition at $i$ when there is a sleeper there. After the compulsory jump the remaining active particle at $i$ can be treated as a delayed input, by the Abelian property. The completed addition has mean $G_{ij}$ jumps at $j$ after averaging over $\pi_V$. For the lower bound, in the held-particle construction of Proposition~\ref{bit} keep only immediate sleep on the first lone test. This gives mass $s_i$ times the trace stationary law off $i$, dominating $s_i\pi_U$ on nonnegative increasing tests by \eqref{dom}. Count the first jump and the jumps it causes off $i$ with returns absorbed. The mean of this count given the other bits increases with them by \eqref{arrival}. Starting at $\pi_U$, its mean at $j$ is the ordinary expected number of visits at $j$ from $i$ before return or exit, including the starting visit. This is $G_{ij}/G_{ii}$ by the Markov property.
+\end{proof}
+
+Write $R_x^v(\eta)$ for the expected reward in one active addition at $x$ starting from $\eta$, for nonnegative reward $v$ with walk mean $q$. For any other nonnegative reward $w$ with walk mean $p$, $t\ge0$ and $x\in A\subseteq V$ we have
+\begin{equation}\label{penalty}
+ \E[e^{-t J_h^w}R_x^v(\eta)]
+ \le q_x \E e^{-tJ_h^w}+\E_x q_{X_{\tau_A}}
+     +t\sum_{j\in A} G^A_{xj}u_j p_j q_j .
+\end{equation}
+Here $\tau_A$ is first exit, with $q_\partial=0$. To prove it let $\mu$ be the terminal column of the drive weighted by $e^{-tJ_h^w}$. Then $\mu\le\pi_V$, and $\mu$ belongs to the weighted cone since $\pi_V$ does. Thus the unweighted projection satisfies
+\[
+ \mathfrak q_j\mu\ge-a_j(C_j-C_j(t))\mu_j^1
+ \ge-t a_j C_{j,w}(\pi_V)_j^1.
+\]
+Put $D_x=\la F_q,(A_x-I)\mu\ra=q_x\mass\mu-\E[e^{-tJ_h^w}R_x^v(\eta)]$, which is at least $-q_x$ by stationarity. By \eqref{charge} and the product bound in the proof of Lemma~\ref{pair}, $((I-P)D)_j\ge-t u_j p_j q_j$. Apply $G^A$ with the exterior lower bound on $D$ to obtain \eqref{penalty}.
+
+\subsection{A localized drive}
+Set $B=B_L$, $x=(4L,0,\ldots,0)$, and take $V$ to contain a sufficiently large fixed multiple of $[-L,L]^d$. For $y\in B$ let $v^y$ pay $L^{-2}$ on departures from $B+y$ and zero elsewhere, with walk mean $q^y$. Uniformly in $V$, $q_j^y\le C$ by \eqref{free}. For a sufficiently large fixed $M$, in $V_0=[-ML,ML]^d\cap\Z^d$ we have
+\begin{equation}\label{free2}
+ G^{V_0}_{ij}\ge c L^{2-d}\qquad (|i|,|j|\le5L)
+\end{equation}
+by subtracting the expected free Green function at exit from $g(i,j)$ using \eqref{free}.
+
+For any $\eps>0$ we can choose $C_\eps$ so that the drive $h=k\delta_x$ with $k=\lceil C_\eps L^{d-2}b_d(L)\rceil$ satisfies, for $i,y\in B$,
+\begin{equation}\label{small}
+ \E n_i\le C'_\eps b_d(L),\qquad
+ \E[\one_{\{n_i=0\}} R_i^{v^y}(\eta)]\le\eps .
+\end{equation}
+The first follows from $k G_{xi}$. For the second, mark jumps into $i$ as $w$, so $n_i=J_h^w$ and $p_j\le G_{ji}$. To bound its Laplace transform suppress all activity at $i$ and outside $V_0$. Holding those arrivals can only reduce the number of jumps into $i$. By \eqref{dom} and \eqref{arrival} the resulting transform is bounded above by starting from stationarity on $U=V_0\setminus\{i\}$. There jumps to $i$ are marked sink edges, with walk probabilities $p'_j=G^{V_0}_{ji}/G^{V_0}_{ii}$. We have $p'_x\ge c L^{2-d}$ and
+\[
+ \frac{1}{p'_x}\sum_{j\in U}G^U_{xj}(p'_j)^2\le C_M b_d(L).
+\]
+Indeed for $|i-j|\le L$ the factor $G^U_{xj}/p'_x$ is bounded and we sum the Green square. Elsewhere $(p'_j)^2\le C L^{4-2d}$ and the Green row sums to $O_M(L^2)$. By Lemma~\ref{mark} with $\theta=1-e^{-t}$,
+\[
+ \E e^{-t n_i}\le\exp\{-c kt L^{2-d}\exp(-C t b_d(L))\}
+ \qquad(0<t\le1/2).
+\]
+Now in \eqref{penalty} use $v=v^y$ and $A=[-K_0 L,K_0 L]^d\cap\Z^d$. The exit term is at most $C K_0^{2-d}$ for $K_0\ge10$ and the sum without $t$ is at most $C_{K_0} b_d(L)$ by \eqref{free}. Choose $K_0$ large, then $t=c_\eps/b_d(L)$ with $c_\eps$ small, then $C_\eps$ large, to make each term at most $\eps/3$. This proves \eqref{small} provided $V$ contains these boxes.
+
+\subsection{Testing the count}
+Fix a large integer $K\ge10$, put $D=[-KL,KL]^d\cap\Z^d$, and extend $\phi=L^{-2}G^D\one_B$ by zero outside $D$. Set $f=|B|^{-1}\sum_{y\in B}\phi(\cdot-y)$. We take $V$ to contain all these translated boxes and their neighbors. Then
+\begin{equation}\label{translates}
+ F_f=L^{-d}\sum_{a\in D}\phi(a)N_{a+B},\qquad
+ \phi\ge0,\qquad L^{-d}\sum_a\phi(a)\le C_K .
+\end{equation}
+The Laplacian $I-P$ of a translate of $\phi$ by $y$ has positive part $L^{-2}\one_{B+y}$ and negative part supported just outside $D+y$ of total mass $L^{d-2}$, by summing the Laplacian on the lattice.
+
+For any fixed weights $r$, conservation and fresh directions in the forced operation give
+\[
+ \E[F_r(\eta)-F_r(\eta^{(i)})]
+ =\sum_j \E W_{ij}\,((I-P)r)_j,
+\]
+also conditionally on the drive history with the corresponding conditional expectations. For each $i\in B$ and each translate above, the positive contribution is at least $c_0>0$ by \eqref{forcing} and \eqref{free2}, uniformly in $K$. The negative contribution in absolute value is at most $C L^{d-2}(KL)^{2-d}$ by \eqref{forcing} and \eqref{free}. Fix $K$ so large that the latter bound is at most $c_0/2$. On the missed event $n_i=0$ the conditional mean difference for this translate is at most $R_i^{v^y}(\eta)$, by retaining just its positive Laplacian and comparing the forced jumps to an addition as in Lemma~\ref{trial}. Thus \eqref{small} with $\eps=c_0/4$ and averaging give
+\[
+ \E[\one_{\{n_i>0\}}(F_f(\eta)-F_f(\eta^{(i)}))]\ge c_0/4 .
+\]
+Equations \eqref{trialvar} and \eqref{trialcov} yield $\E Z_B^2\le C L^d b_d(L)$ and $\E[Z_B F_f(\eta)]\ge c L^d$. Cauchy--Schwarz gives $\Var_{\pi_V} F_f\ge c L^d/b_d(L)$. First pass to the local limit at fixed $L$. Then apply the triangle inequality for centered $L^2$ norms to \eqref{translates} and use translation invariance. This proves the lower bounds in Theorem~\ref{main}.
+
+\begin{thebibliography}{9}
+\bibitem{Lawler} G.~F.~Lawler and V.~Limic, \emph{Random Walk: A Modern Introduction}, Cambridge University Press, 2010.
+\bibitem{LL} L.~Levine and F.~Liang, \emph{Exact sampling and fast mixing of activated random walk}, Electron. J. Probab. \textbf{29} (2024), 1--20. \href{https://doi.org/10.1214/24-EJP1220}{doi:10.1214/24-EJP1220}. Preprint \href{https://arxiv.org/abs/2110.14008v3}{arXiv:2110.14008v3}, Theorem~1.
+\bibitem{LS} L.~Levine and V.~Silvestri, \emph{Universality conjectures for activated random walk}, Probab. Surv. \textbf{21} (2024), 1--27. \href{https://doi.org/10.1214/24-PS25}{doi:10.1214/24-PS25}. Wired power conjecture, \href{https://arxiv.org/abs/2306.01698v2}{arXiv:2306.01698v2}, \S8.1, Conjecture~26.
+\bibitem{MPPC} X.~Ma, J.~Pausch, G.~Pruessner and M.~E.~Cates, \emph{Hyperuniformity at the absorbing state transition: Perturbative renormalization group for random organization}, \href{https://doi.org/10.1103/8fxp-hd3t}{doi:10.1103/8fxp-hd3t} (2026). Equation numbering from \href{https://arxiv.org/abs/2507.07793v2}{arXiv:2507.07793v2}.
+\end{thebibliography}
+\end{document}
