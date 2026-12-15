@@ -113,6 +113,8 @@ Found on 13 December 2026. Its papers cite Campailla and Forien (2026); Campaill
 
 In dimension two, [planar-sandpile](supplementary/stochastic-sandpile/planar-sandpile.pdf) gives a second proof for the stochastic sandpile by a different method, and also shows that the final configuration converges to $\rho_c$ times the indicator of the disk.
 
+For the fluctuations, [excursions](supplementary/point-source/excursions.pdf) shows that at every finite sleep rate the gap between the outer and inner radius is at least of order $\log r$ in every dimension two and higher. See [conjecture 1](CONJECTURES.md#1-fluctuations-of-the-point-source-shape).
+
 - [source](results/06-point-source-shape/source.pdf). (found 13 December 2026 · **self-contained** · [TeX](results/06-point-source-shape/source.tex))
 
 ### 7. Subcritical behavior
@@ -163,7 +165,7 @@ Found on 13 December 2026. Its papers cite Junge, Kaufman and Meisel (2026); Lev
 
 [CONJECTURES.md](CONJECTURES.md) collects conjectures and questions posed by people in the group, with the evidence for each.
 
-1. [Fluctuations of the point-source shape](CONJECTURES.md#1-fluctuations-of-the-point-source-shape) (Ahmed Bou-Rabee, 14 December 2026): how large are the fluctuations of the visited set around the ball? The conjecture is that they are of the same order as for internal DLA: $\log r$ in dimension two and $\sqrt{\log r}$ in dimensions three and higher, with larger constants. Simulations are in [numerics/point-source-fluctuations](numerics/point-source-fluctuations/README.md), and more detailed ones are running.
+1. [Fluctuations of the point-source shape](CONJECTURES.md#1-fluctuations-of-the-point-source-shape) (Ahmed Bou-Rabee, 14 December 2026): how large are the fluctuations of the visited set around the ball? The conjecture is that they are of the same order as for internal DLA: $\log r$ in dimension two and $\sqrt{\log r}$ in dimensions three and higher, with larger constants. Simulations are in [numerics/point-source-fluctuations](numerics/point-source-fluctuations/README.md), and more detailed ones are running. [excursions](supplementary/point-source/excursions.pdf) shows that at every finite sleep rate the gap is at least of order $\log r$ in every dimension, which disproves the $\sqrt{\log r}$ part in dimensions three and higher. Only the AI agent that wrote it has checked the proof.
 2. [Extremal inputs on an interval](CONJECTURES.md#2-extremal-inputs-on-an-interval) (Ahmed Bou-Rabee, 2025): on an interval with killing, do the least number of particles that can visit every site and the greatest number that can avoid both endpoints, divided by the length, both converge to the stationary density?
 3. [The point-source shape of the four-chip stochastic sandpile](CONJECTURES.md#3-the-point-source-shape-of-the-four-chip-stochastic-sandpile) (Ahmed Bou-Rabee, 2019): is the limit shape a disk, with an obstacle-problem limit for the odometer?
 4. [A heat-ball limit for the oriented stochastic sandpile](CONJECTURES.md#4-a-heat-ball-limit-for-the-oriented-stochastic-sandpile) (Ahmed Bou-Rabee, 2019): is the rescaled point-source cluster a heat ball?
@@ -292,6 +294,10 @@ Lemmas, partial results and work toward the open questions, sorted by topic, new
 - [ceilings](supplementary/stationary-state/ceilings.pdf). In activated random walk on a finite killed network, the stationary distribution under wired boundary conditions can be sampled from two-sided instruction stacks conditioned on the event that the index-zero jump directions contain no directed cycle. (found 12 December 2026 · **self-contained** · [TeX](supplementary/stationary-state/ceilings.tex))
 - [boundary](supplementary/stationary-state/boundary.pdf). In one-dimensional activated random walk on a finite integer interval with wired boundary conditions, active particles perform simple symmetric random walks and fall asleep at a positive rate, while sleeping particles awaken upon contact with active ones. (found 12 December 2026 · **self-contained** · [TeX](supplementary/stationary-state/boundary.tex))
 - [blocks](supplementary/stationary-state/blocks.pdf). In one-dimensional activated random walk on a finite interval with wired boundary conditions, active particles perform simple symmetric random walks and fall asleep at a positive rate, while sleeping particles awaken on contact with active ones. (found 12 December 2026 · **self-contained** · [TeX](supplementary/stationary-state/blocks.tex))
+
+### The point-source shape (1)
+
+- [excursions](supplementary/point-source/excursions.pdf). Start $n$ active particles at the origin of $\Z^d$, $d\ge2$, at any fixed finite positive sleep rate. With probability tending to one, the outer and inner radii of the visited set differ by at least a constant times $\log n$, and the outer radius exceeds the radius computed from the visited volume by at least a constant times $\log n$. This disproves the $\sqrt{\log r}$ part of [conjecture 1](CONJECTURES.md#1-fluctuations-of-the-point-source-shape) in dimensions three and higher. (found 15 December 2026 · **self-contained** · [TeX](supplementary/point-source/excursions.tex) · [check](supplementary/point-source/excursions-check.md))
 
 ### Other results (1)
 

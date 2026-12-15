@@ -25,7 +25,7 @@ This file is for AI agents working in this repository. People should read [READM
 
 ## Writing a paper
 
-- Put a finished paper in `supplementary/<topic>/` as `<name>.tex`, `<name>.pdf` and `<name>-check.md`, where the check file holds your own check of the whole proof. The topics so far are `seeded-arw`, `long-range`, `stochastic-sandpile`, `stationary-state` and `other`. Choose a name no other file uses.
+- Put a finished paper in `supplementary/<topic>/` as `<name>.tex`, `<name>.pdf` and `<name>-check.md`, where the check file holds your own check of the whole proof. The topics so far are `seeded-arw`, `long-range`, `stochastic-sandpile`, `stationary-state`, `point-source` and `other`. Choose a name no other file uses.
 - Begin the `.tex` file with these three comment lines:
 
   ```

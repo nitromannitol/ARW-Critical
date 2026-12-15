@@ -51,9 +51,11 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Statement.** Ahmed Bou-Rabee's conjecture, entry 1 in [CONJECTURES.md](CONJECTURES.md#1-fluctuations-of-the-point-source-shape). Start $n$ active particles at the origin of $\mathbb Z^d$ and run activated random walk with a fixed sleep rate until every particle is asleep. Let $r$ be the radius of the ball of volume $n/\rho_c$. The conjecture is that the gap between the radius of the smallest centered ball containing the visited set and the radius of the largest centered ball inside it is of order $\log r$ in dimension two and of order $\sqrt{\log r}$ in dimensions three and higher, as for internal DLA.
 
-**Proved here.** The shape theorem [source](results/06-point-source-shape/source.pdf): for every $\varepsilon>0$, with probability tending to one, the gap is at most $\varepsilon r$. Nothing finer.
+**Proved here.**
+- The shape theorem [source](results/06-point-source-shape/source.pdf): for every $\varepsilon>0$, with probability tending to one, the gap is at most $\varepsilon r$.
+- At every finite positive sleep rate and in every dimension $d\ge2$, the gap is at least a constant times $\log r$ with probability tending to one: [excursions](supplementary/point-source/excursions.pdf). This disproves the $\sqrt{\log r}$ part of the conjecture in dimensions three and higher.
 
-**Open.** The order of the gap in every dimension $d\ge2$, both upper and lower bounds. Any bound finer than the shape theorem would be new. Simulations are in [numerics/point-source-fluctuations](numerics/point-source-fluctuations/README.md).
+**Open.** Upper bounds on the gap finer than the shape theorem, in every dimension $d\ge2$, and whether $\log r$ is the right order. Simulations are in [numerics/point-source-fluctuations](numerics/point-source-fluctuations/README.md).
 
 **Discord channel.** #point-source-fluctuations
 
