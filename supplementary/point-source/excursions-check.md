@@ -13,7 +13,7 @@ The exterior inradius is at least the literal inradius. The volume radius after 
 - Rolla, *Activated Random Walks on \(\mathbb Z^d\)*, Probability Surveys 17 (2020), [arXiv:1906.05037v2](https://arxiv.org/abs/1906.05037v2), Sections 2.2–2.3 give independent raw instructions, with failed sleep attempts retained. Lemmas 2.1 and 2.4 give least action and abelianness on finite sets. Section 11.2, pp. 531–532, describes the finite-particle clock construction and states finite stabilization after finitely many topplings in its discussion of (11.2). Theorem 7.1 and Corollary 10.2 give the needed critical density bounds. These locators refer to the published survey, not the earlier 2015 lecture notes.
 - Levine and Silvestri, [arXiv:2306.01698v2](https://arxiv.org/abs/2306.01698v2), Section 2.1, Conjecture 1, uses the whole visited set. Section 2.2, footnote 1, also records finite-particle stabilization.
 - Jerison, Levine and Sheffield, Theorem 1 in [arXiv:1010.2483v2](https://arxiv.org/abs/1010.2483v2) and Theorem 1 in [arXiv:1012.3453v2](https://arxiv.org/abs/1012.3453v2), concern upper bounds for internal DLA. See also Asselah and Gaudillière, [arXiv:1011.4592v4](https://arxiv.org/abs/1011.4592v4), Proposition 1.1 and Remark 1.2. The comparison construction is in [arXiv:1111.4233v1](https://arxiv.org/abs/1111.4233v1), Section 3, Step 2, p. 7. It prescribes successively longer walks with a total of order \(h^2\) steps. It does not give the finite-rate bound here.
-- No other collaboration result, in particular no point-source shape theorem or assertion about the interior density, is used.
+- The proof uses no other collaboration result. In particular, the point-source shape theorem in the introduction supplies background only.
 
 ## Probability argument
 
@@ -47,3 +47,11 @@ A separate finite-step recurrence for projections of killed walks passed 300 tes
 | 4 | 1/3 | 2.520 | 1.702 |
 
 The comparison is descriptive. The error term and exceptional probability matter, and a fit over these finite radii cannot settle the limiting exponent. The probability argument uses ideal independent instructions. The computational checks use deterministic pseudorandom stacks.
+
+## Prior work checked on 15 December 2026
+
+I checked the original question in Ahmed Bou-Rabee's entry 1, the collaboration's simulation definitions and the relevant theorem statements in the cited editions. The search included the classical sources, arXiv listings through 2026, Crossref, DataCite and recent Zenodo preprints. The ARW-Critical shape paper, Theorem 1.1(1), and Yitzchak Shmalo's [Theorem 2](https://doi.org/10.5281/zenodo.25160414) both use fixed relative errors. The hypothesis (C) in the latter paper is the stationary part of [Theorem 1](https://doi.org/10.5281/zenodo.25160335) in his cube paper. This is a comparison of the published statements. I did not independently check all of those proofs or establish priority.
+
+I found no earlier proof of the finite-rate logarithmic lower bound, of its persistence after filling holes, or of the bound relative to either volume radius. I compared the first-site definition in Friedrich and Levine §§6.2–6.3 with the exterior definition under *What is measured* in the study. Asselah and Gaudillière §3, Step 2 uses successive particles for an internal DLA protrusion. Our bound uses one excursion before a sleep attempt and holds at each sufficiently large mass. The cited ball inclusions are background only. The final questions record what this argument left open. Entry 1 of the collaboration's conjectures now records later answers in dimensions three and higher.
+
+I compared the revised source with the public version. The theorem statements and everything from the start of Section 2 through the end of the argument match byte for byte. I rebuilt the PDF twice and checked all 19 bibliography entries against the citations, the repository paths, the embedded links against their source URLs and the internal PDF destinations. The final build had no warnings.
