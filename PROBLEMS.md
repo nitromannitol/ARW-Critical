@@ -54,8 +54,9 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 **Proved here.**
 - The shape theorem [source](results/06-point-source-shape/source.pdf): for every $\varepsilon>0$, with probability tending to one, the gap is at most $\varepsilon r$.
 - At every finite positive sleep rate and in every dimension $d\ge2$, the gap is at least a constant times $\log r$ with probability tending to one: [excursions](supplementary/point-source/excursions.pdf). This disproves the $\sqrt{\log r}$ part of the conjecture in dimensions three and higher.
+- In dimensions three and higher the visited set lies between the balls of radii $r-C\log r$ and $r+C\log r$, so the gap is of order $\log r$; in dimensions four and higher the inward fluctuation is at most $C_\varepsilon(\log r)^{1/2+\varepsilon}$; in dimension two the gap is at most $C_\varepsilon r^{1/2+\varepsilon}$: [annulus](supplementary/point-source/annulus.pdf).
 
-**Open.** Upper bounds on the gap finer than the shape theorem, in every dimension $d\ge2$, and whether $\log r$ is the right order. Simulations are in [numerics/point-source-fluctuations](numerics/point-source-fluctuations/README.md).
+**Open.** The upper bound of order $\log r$ in dimension two, and how the gap splits between the inside and the outside of the ball in dimensions two and three. Simulations are in [numerics/point-source-fluctuations](numerics/point-source-fluctuations/README.md).
 
 **Discord channel.** #point-source-fluctuations
 
