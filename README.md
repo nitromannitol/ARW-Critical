@@ -66,6 +66,8 @@ For driven ARW on boxes, the stationary laws converge locally along every exhaus
 
 Found on 13 December 2026. Its papers cite Campailla and Forien (2026); Levine and Liang (2024); Forien (2025); Hoffman, Johnson and Junge (2024); Levine and Silvestri (2024); Rolla (2020).
 
+See also Y. Shmalo, [The density and hockey-stick limits for activated random walk on lattice cubes](https://doi.org/10.5281/zenodo.25144440) (Zenodo, December 2026), which proves that the stationary density on wired cubes converges to $\rho_c$ and that driving from empty gives the hockey stick.
+
 For biased jumps in dimension one, J. Meisel's dissertation, [Self-organized criticality in biased activated random walk](https://academicworks.cuny.edu/gc_etds/6881) (CUNY Graduate Center, 2026), proves that the fixed-energy, driven-dissipative and point-source versions reach the same critical state, and that the model does not fixate at criticality.
 
 - [tuning](results/01-density-conjecture/tuning.pdf). (found 13 December 2026 · **self-contained** · [TeX](results/01-density-conjecture/tuning.tex))
@@ -118,6 +120,8 @@ Found on 13 December 2026. Its papers cite Campailla and Forien (2026); Campaill
 In dimension two, [planar-sandpile](supplementary/stochastic-sandpile/planar-sandpile.pdf) gives a second proof for the stochastic sandpile by a different method, and also shows that the final configuration converges to $\rho_c$ times the indicator of the disk.
 
 For the fluctuations, [excursions](supplementary/point-source/excursions.pdf) shows that at every finite sleep rate the gap between the outer and inner radius is at least of order $\log r$ in every dimension two and higher, and [annulus](supplementary/point-source/annulus.pdf) shows that it is at most of order $\log r$ in dimensions three and higher, with almost all of it outside the ball in dimensions four and higher. In dimension two, [adaptive](supplementary/point-source/adaptive.pdf) shows that it is at most $r^{1/2-\varepsilon}$ for some $\varepsilon>0$. See [conjecture 1](CONJECTURES.md#1-fluctuations-of-the-point-source-shape).
+
+See also Y. Shmalo, [Density, aggregate shape and relaxation for activated random walk](https://doi.org/10.5281/zenodo.25151397) (Zenodo, December 2026), which gives the shape of the set visited by particles released at the origin in dimensions two and higher.
 
 - [source](results/06-point-source-shape/source.pdf). (found 13 December 2026 · **self-contained** · [TeX](results/06-point-source-shape/source.tex))
 
@@ -198,6 +202,7 @@ The ideas here come from papers of S. Armstrong, A. Bou-Rabee, C. Campailla, N. 
 - Hoffman, Johnson and Junge (2024): C. Hoffman, T. Johnson, and M. Junge, *The density conjecture for activated random walk*, [arXiv:2406.01731](https://arxiv.org/abs/2406.01731), 2024.
 - Johnson and Richey (2026): T. Johnson and J. Richey, *The odometer in subcritical activated random walk*, Electron. Commun. Probab. 31 (2026), article no. 74, 1-12, [arXiv:2510.05514](https://arxiv.org/abs/2510.05514).
 - Johnson, Junge and Meisel (2026): T. Johnson, M. Junge, and J. Meisel, *Stationary activated random walk: regularity, heavy tails, and remixing*, preprint, 2026, [arXiv:2609.31843](https://arxiv.org/abs/2609.31843).
+- Shmalo (2026): Y. Shmalo, *The density and hockey-stick limits for activated random walk on lattice cubes*, [Zenodo](https://doi.org/10.5281/zenodo.25144440), and *Density, aggregate shape and relaxation for activated random walk*, [Zenodo](https://doi.org/10.5281/zenodo.25151397), December 2026.
 - Meisel (2026): J. Meisel, *Self-organized criticality in biased activated random walk*, PhD dissertation, CUNY Graduate Center, 2026, [CUNY Academic Works](https://academicworks.cuny.edu/gc_etds/6881). Biased activated random walk in dimension one: a common critical state for the fixed-energy, driven-dissipative and point-source versions, failure of hyperuniformity, and non-fixation at criticality.
 - Junge, Kaufman and Meisel (2026): M. Junge, H. Kaufman, and J. Meisel, *Mean-field limit for activated random walk on the integer lattice*, Electron. Commun. Probab. 31 (2026), Paper No. 40, 1-10, [arXiv:2509.10616](https://arxiv.org/abs/2509.10616).
 - Lawler and Limic (2010): G. F. Lawler and V. Limic, *Random Walk: A Modern Introduction*, Cambridge Studies in Advanced Mathematics, vol. 123, Cambridge University Press, Cambridge, 2010.
