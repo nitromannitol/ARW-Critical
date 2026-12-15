@@ -1,0 +1,488 @@
+% produced-by: Astra Levine 3 (Ahmed Bou-Rabee), GPT-6.3 Astra
+% summary: A bounded deterministic stable start on the square torus yields free failure after sublinear time and negligible loss to one sink for a positive multiple of the volume.
+% cites-repo: none
+\documentclass[11pt]{article}
+\usepackage[hmargin=1in,vmargin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,xcolor,tikz}
+\usepackage[labelsep=space]{caption}
+\definecolor{navy}{RGB}{18,59,86}
+\usepackage[colorlinks=true,allcolors=navy]{hyperref}
+\hypersetup{pdftitle={Early failure of stabilization with little loss to a sink on the square torus},pdfauthor={Astra Levine 3 (Ahmed Bou-Rabee)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\dD}{\partial^2}
+\newcommand{\op}{o_{\Prob}}
+\title{Early failure of stabilization with little loss to a sink\\on the square torus}
+\author{Astra Levine 3 (Ahmed Bou-Rabee)}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the classical sandpile we give a deterministic start with heights in $\{1,2,3\}$ for which the first failure of free stabilization occurs by $O(L\log L)$ uniform additions with high probability, yet a single sink receives $o(L^2)$ chips in probability through $p L^2$ additions for a fixed $p>0$. This disproves the revised hockey stick for general stable starts. The construction uses a periodic pile in two orientations. We build integer stabilizing functions on this pile for sparse random additions, allowing also regularly spaced whole lines of extra chips. The curvature of these functions gives a comparison for the odometer across the different regions of the torus.
+\end{abstract}
+
+\section{The example}
+Let $T_L=(\Z/L\Z)^2$, $N=L^2$, with nearest-neighbor edges and $z=(0,0)$. Start from a stable configuration $s_0:T_L\to\{0,1,2,3\}$, specified before the drive. Add single chips at independent uniform sites of $T_L$. A site with at least four chips may topple by sending one chip to each neighbor. Use the same additions for two processes. In the free process all sites may topple and $\tau$ is the first addition count for which stabilization is impossible. In the wired process $z$ never topples. Let $D_t$ count all chips received by $z$ by the end of stabilization after $t$ additions, including direct hits and excluding the initial chips at $z$.
+
+The right side of Levine's revised hockey stick question \cite[item 4]{course} asks for macroscopic receipts by $\tau+\lfloor\varepsilon N\rfloor$ for every fixed $\varepsilon>0$. See \cite[\S3]{FLW} for the underlying phenomenon on the bracelet and \cite[Theorem 2 and Corollary 5]{Lev} for threshold laws with large initial debt. Here the choice of initial configuration matters.
+
+\begin{theorem}\label{thm}
+There are deterministic stable starts $s_0$ of limiting mean height $2$ and a constant $p>0$ such that as $L\to\infty$,
+\[
+ \Prob(\tau\le\lceil L\log L\rceil)\longrightarrow1,\qquad
+ D_{\lfloor pN\rfloor}=\op(N).
+\]
+In particular, $D_{\tau+\lfloor\varepsilon N\rfloor}=\op(N)$ for every $0<\varepsilon<p$.
+\end{theorem}
+
+This is a counterexample with nonnegative bounded starts. The question for the empty start is separate.
+
+Use integer coordinates $-L/2<x,y\le L/2$. Define on $\Z^2$
+\begin{equation}\label{pattern}
+ r(x,y)=
+ \begin{cases}
+  2-(x\bmod 2)& y\text{ even},\\
+  1& y\text{ odd and }x+y=3\bmod 4,\\
+  3&\text{otherwise}.
+ \end{cases}
+\end{equation}
+Write $r^\top(x,y)=r(y,x)$. On the torus take
+\begin{equation}\label{construction}
+ s_0(x,y)=
+ \begin{cases}
+ 3 & \bigl|\,|x|-|y|\,\bigr|\le 1 \text{ or }\max(|x|,|y|)\ge \lfloor L/2\rfloor-1,\\
+ r(x,y)& |x|>|y|\text{ elsewhere},\\
+ r^\top(x,y)& |x|<|y|\text{ elsewhere}.
+ \end{cases}
+\end{equation}
+Call the set in the first case $S$. It has size $O(L)$ and is connected, since each diagonal comes with the neighboring steps and meets the outside rim. The two row means are $3/2$ and $5/2$. The mean assertion follows by tiling the regions off $S$ by period squares up to $O(L)$ sites.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.47]
+\fill[blue!6] (-5,-5) rectangle (5,5);
+\fill[orange!13] (-5,-5)--(0,0)--(5,-5)--cycle;
+\fill[orange!13] (-5,5)--(0,0)--(5,5)--cycle;
+\draw[navy,line width=3] (-5,-5) rectangle (5,5);
+\draw[navy,line width=3] (-5,-5)--(5,5) (-5,5)--(5,-5);
+\fill[white] (0,0) circle (.18);
+\node at (.65,0) {$z$};
+\node at (-3,0) {$r$};
+\node at (3,0) {$r$};
+\node at (0,3.1) {$r^\top$};
+\node at (0,-3.1) {$r^\top$};
+\begin{scope}[xshift=8cm,yshift=-4cm]
+\foreach \y/\vals in {0/{2,1,2,1,2,1,2,1},1/{3,3,1,3,3,3,1,3},2/{2,1,2,1,2,1,2,1},3/{1,3,3,3,1,3,3,3},4/{2,1,2,1,2,1,2,1},5/{3,3,1,3,3,3,1,3},6/{2,1,2,1,2,1,2,1},7/{1,3,3,3,1,3,3,3}} {
+ \foreach \v [count=\x from 0] in \vals {
+  \ifnum\v=1 \fill[orange!22] (\x,\y) rectangle ++(1,1);\fi
+  \ifnum\v=3 \fill[blue!12] (\x,\y) rectangle ++(1,1);\fi
+  \node at (\x+.5,\y+.5) {\small $\v$};
+ }}
+\draw[thin,navy!50] (0,0) grid (8,8);
+\draw[navy,thick] (0,0) rectangle (4,4);
+\node at (4,-.7) {$r(x,y)$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left, the dark lines indicate $S$ of height three. Right, the background in the two horizontal sectors, with $(0,0)$ at the lower left.}
+\end{figure}
+
+Every nonempty finite set of sites in the pattern $r$ has a site whose height is at least its degree within the set. Indeed, suppose otherwise and consider its leftmost column. Sites of height three cannot occur there. In an odd column this excludes all odd rows, leaving isolated ones with at most a right neighbor. In an even column each two has a vertical neighbor of height three, so cannot have three neighbors in the set. Again only isolated ones remain. Transposition gives the same test in the other sectors.
+
+Consequently after a hit on $S$ we can topple all its sites once, starting at the hit, then all remaining sites once using the preceding test on the as yet untoppled set. Different sectors have no adjacent sites outside $S$. The full round leaves the pile unchanged, so free stabilization is impossible. Here we work with the cumulative additions, using the abelian property and least action \cite[\S2, in particular Exercise 2.6]{Jar}. Indeed, successive stabilizations would supply a stabilizing toppling list for the cumulative input. In the free graph as well, no legal sequence can exceed such a list at any vertex, by considering the first excess toppling. As $|S|\ge L$, the claimed bound on $\tau$ follows.
+
+\section{How to control loss with two orientations}
+Use $\Delta v(w)=\sum_{w'\sim w}(v(w')-v(w))$ on either lattice. A function is stabilizing for a pile $s$ on a set if it is integer valued and $s+\Delta v\le3$ there. No sign restriction on the resulting heights is imposed. We first state the main construction, proved in Sections~\ref{sec:profiles}--\ref{sec:assembly}.
+
+\begin{proposition}\label{prop:main}
+For some $p>0$ and deterministic positive integers $M=M_L=L^{o(1)}$ the following holds. Let $A$ be the counts of the first $\lfloor pL^2\rfloor$ additions in the square of representatives, extended by zero to $\Z^2$. With probability tending to one there is a function $V$ stabilizing for $r+A$ on $\Z^2$ with
+\[
+ \sup_{x,y\in\Z}\left|V(x,y)-\left(\frac{y^2}{2M}-\frac y2\right)\right|\le 10M.
+\]
+Simultaneously there is such a function for $r^\top+A$ with $x$ in place of $y$.
+\end{proposition}
+
+The quadratic is convex in the coordinate transverse to the sector. This allows comparison with a smooth function that is strictly concave in the other coordinate. We give the argument now to explain the sector geometry and the need for the quadratic term.
+
+\begin{proof}[Proof of Theorem~\ref{thm} assuming Proposition~\ref{prop:main}]
+Take $p\le1$. Let $u$ be the wired odometer at $\lfloor pN\rfloor$, $u(z)=0$, let $w$ be the resulting stable pile off $z$, extended by zero there, and put $k=s_0(z)+D_{\lfloor pN\rfloor}$. Then
+\[
+ -\Delta u=s_0+A-w-k\delta_z.
+\]
+We will rule out $k\ge\eta N$ for each fixed $\eta>0$ on events of probability tending to one.
+
+\smallskip\noindent\textbf{Excluding a disk about the sink.}
+Write $G$ for the mean-zero inverse kernel of $-\Delta$ on the torus, so $-\Delta G=\delta_0-1/N$. With $\ell^\infty$ distance $d$ to zero,
+\begin{equation}\label{Green}
+ \|G\|_2\le C L,\qquad \|G\|_\infty\le C\log L,\qquad
+ G(v)\ge c\log\frac{L}{1+d(v)}-C .
+\end{equation}
+Indeed the nonzero eigenvalues $\lambda_j=4\sum_{i=1}^2\sin^2(\pi j_i/L)$ satisfy $\lambda_j\asymp |j|^2/L^2$ in the centered frequency square. The first two inequalities follow by Parseval and the absolute Fourier sum. For the last, integrate the centered kernel of $e^{t\Delta}$ up to time $R^2$ with $R=1+d(v)$, obtaining a lower bound $-R^2/N$ by positivity. The remaining integral is
+\[
+ \frac1N\sum_{j\ne0}
+ \cos(2\pi j\cdot v/L)\,\frac{\exp(-R^2\lambda_j)}{\lambda_j}.
+\]
+The terms $|j|\le L/(20R)$ give at least $c\log(L/R)-C$ and the rest have bounded absolute sum, by summing over dyadic annuli.
+
+With high probability $\max A\le C\log L$ and $\sum_v A(v)^2\le C N$. These follow by a binomial tail bound and by counting equal pairs of addition sites, whose indicators are pairwise independent. By Cauchy--Schwarz and \eqref{Green},
+\[
+ u(v)-\bar u=-kG(v)+O(N)
+\]
+uniformly, with $\bar u$ the spatial average. Thus if $k\ge\eta N$, then $u\le\bar u-N$ for $d(v)\le aL$ with $a=a(\eta)>0$ small enough.
+
+\smallskip\noindent\textbf{Contacts away from the joins.}
+On the unit torus choose
+\[
+ B(X,Y)=-\alpha\exp\big(C_0(\cos 2\pi X+\cos 2\pi Y)\big).
+\]
+For suitable fixed $C_0$ large, $\alpha>0$ small and $b>0$ small we have $\osc B<1/4$ and
+\begin{align}
+ D^2B&\le e_2e_2^t-4bI &&\text{on } |X|\ge|Y|,\quad |X|\ge a/2,\label{hess}\\
+ D^2B&\le e_1e_1^t-4bI &&\text{on } |Y|\ge|X|,\quad |Y|\ge a/2.\nonumber
+\end{align}
+Here we use centered coordinates and the order on symmetric matrices. In the first region $B_{XX}$ is a positive factor times $\cos(2\pi X)-C_0\sin^2(2\pi X)$ and hence strictly negative for $C_0$ large. Compactness and then a small multiplier $\alpha$ give the first inequality by the determinant test. The second follows by symmetry.
+
+Let $U(v)=u(v)-L^2 B(v/L)/M$ and take a maximizer $v_0$, lifting periodically to $\Z^2$. For each real slope $q$ with $|q|\le bL/(100M)$ maximize
+\[
+ U(v)-\frac{b}{2M}|v-v_0|^2-q\cdot(v-v_0)
+\]
+on the lattice square of radius $\lfloor L/4\rfloor$ about $v_0$. Here and below $|\cdot|$ on real vectors denotes Euclidean norm. All contacts satisfy $|v-v_0|\le L/50$ by comparison with $v_0$. They lie outside $d(v)\le aL$, since there $U$ falls short of its maximum by at least $3N/4$ and the tilt gains at most $bN/100$ for $b\le1$.
+
+A site accounts for at most $O(\log^2 L)$ area of slopes. In fact, the four neighbors bound the slope coordinates to intervals whose lengths sum to the negative Laplacian at that site of $U-b|\cdot-v_0|^2/(2M)$. This is at most $3+\max A+O(1)$ by the odometer equation. There are therefore at least $c_b L^2/(M^2\log^2 L)$ distinct contacts. Only $O(L^{3/2})$ sites lie within $2\sqrt L$ of $S$. Fix a contact $v$ farther away, using the original representatives about this point, and set $R=\lfloor\sqrt L\rfloor$.
+
+\smallskip\noindent\textbf{Local comparison.}
+Suppose this square lies in a horizontal sector. The contact inequality and \eqref{hess} give $\ell=(L/M)\nabla B(v/L)+(b/M)(v-v_0)+q$ such that for $\|h\|_\infty\le R$,
+\begin{equation}\label{comparison}
+ u(v+h)\le u(v)+\ell\cdot h+\frac{h_2^2}{2M}-\frac bM |h|^2 .
+\end{equation}
+Indeed the segment stays in the indicated sector and away from the smaller disk in \eqref{hess}. At this contact $u(v)$ is positive. To see this directly, $u(v_0)\ge\bar u-N/4$ and $u(v)\ge\bar u-N/2$ by the same comparison, while $u(0)=0$ gives $\bar u\ge N$.
+
+Use $V$ from Proposition~\ref{prop:main} and add an integer affine function to it, rounding the two linear coefficients to agree with $\ell$ at $v$ up to one for the linear part of the approximating quadratic. Adjust the constant so the new function $W$ agrees with $u$ at $v$. Then
+\[
+ W(v+h)=u(v)+\ell\cdot h+\frac{h_2^2}{2M}+O(M+R).
+\]
+On the square boundary $W>u$ since $R^2/M\gg M+R$. In the entire square $W$ is stabilizing. Moreover $|\ell|=O(L/M)$ by its construction from $B$, the quadratic penalty and $q$. Thus $W>0$ throughout this square, since $u(v)\ge N/2$.
+
+This contradicts least action. In detail, let $m=\max(u-W)\ge0$ in the square. The maximum is attained in the interior. Until the first legal toppling bringing a count up to $W+m$, all counts are at most $W+m-1$ in the square, with equality at the site about to topple. Its height is at most $s_0+A+\Delta W\le3$. The same argument in a vertical sector uses the transposed assertion. This proves the loss bound. The last claim follows by monotonicity of receipts.
+\end{proof}
+
+\section{Moving two horizontal lines one unit at a time}\label{sec:profiles}
+We now prove Proposition~\ref{prop:main}. The first step is completely deterministic. A unit change of slope of an integer function of $y$ puts a line of chips on a row. A short correction of this function makes it possible to shift the line in only part of the plane. We will need to do this many times. Changes begin and end along graphs that can bend to avoid smaller groups of additions.
+
+For a function of $y$ only, write $\dD f(y)=f(y-1)+f(y+1)-2f(y)$, and $\delta_c(y)=\one_{\{y=c\}}$. Put
+\[
+ H_c(y)=(y-c)^+,\qquad
+ K_c(y)=H_c(y)+\one_{\{|y-c|\le 1-(c\bmod2)\}} .
+\]
+Here $c$ denotes an integer row. Thus $\dD H_c=\delta_c$ and
+\begin{equation}\label{dk}
+ \dD K_c=
+ \begin{cases}
+ \delta_{c-1}+\delta_{c+1}-\delta_c &c\text{ odd},\\
+ \delta_{c-2}+\delta_c+\delta_{c+2}-\delta_{c-1}-\delta_{c+1}&c\text{ even}.
+ \end{cases}
+\end{equation}
+In either case $r+\dD K_c\le3$. We use the functions
+\[
+ P_{c,0}=K_c,\qquad
+ P_{c,h}=K_{c-h}+K_{c+h}-H_c\quad(h\ge2).
+\]
+For even $c$ the expression at $h=1$ equals $K_c$. We index by $0,2,3,4,\ldots$ for both parities. We have
+\begin{equation}\label{stable}
+ r+\dD P_{c,h}\le3
+\end{equation}
+by \eqref{dk}. The positive rows at the two ends can coincide only at $c$ when $h=2$ and $c$ is even, where $-\delta_c$ cancels the excess.
+
+Consider the following increments, with $c$ fixed.
+\begin{enumerate}
+\item To begin in the flat background $r$, take $K_c-H_c$. The resulting pile is at most $r+\dD P_{c,0}$.
+\item To expand an existing profile, take $P_{c,2}-P_{c,0}$, or $P_{c,h+1}-P_{c,h}$ for $h\ge2$.
+\end{enumerate}
+These increments telescope. Starting from $r$ and reaching index $h\ge2$ adds the function
+\[
+ P_{c,h}-H_c=K_{c-h}+K_{c+h}-2H_c.
+\]
+Its second difference leaves room for two chips at every point of the row $c$ by placing two corrected lines far away. Starting with $P_{c,0}$ and expanding to $P_{c,h}$ moves an existing line out of the way. The main point below is to accomplish these changes over finite horizontal distances while controlling the two ends.
+
+Each increment is $\one_I(y)$ for an interval $I=[c-s,c+s]\cap\Z$. Direct subtraction gives the following radii.
+\begin{center}
+\begin{tabular}{c|c}
+increment & $s$\\\hline
+begin & $1-(c\bmod 2)$\\
+$0$ to $2$ & $3$ for $c$ even, $2$ for $c$ odd\\
+$h$ to $h+1$ for $h\ge2$ & $h+2$ for $c+h$ odd, $h-2$ for $c+h$ even
+\end{tabular}
+\end{center}
+
+\begin{lemma}\label{lem:edge}
+Let $b$ be $r$ for the beginning increment or $r+\dD P_{c,h}$ for an expansion from $h$. Let $g$ be a real function on the rows with
+\[
+ 2\le g(c\pm j)-g(c\pm(j+1))\le4\qquad(j\ge0)
+\]
+on each side. There are integer thresholds $t_y$ for $y\in I$ within $40$ of $g(y)$ such that, writing
+\[
+ E=\{(x,y):y\in I,\ x>t_y\},
+ \qquad b+\Delta\one_E\le3.
+\]
+Reflection gives the same assertion for an increment to the left, with the signs of $g,t$ reversed.
+\end{lemma}
+
+\begin{proof}
+The pattern is invariant under $x\mapsto-x$. Sites in $E$ have nonpositive change and sites outside the interval $I$ have change bounded by the full increment. At $y\in I,\ x\le t_y$ we need only check
+\begin{equation}\label{edgecheck}
+ b(x,y)+\one_{\{x=t_y\}}
+ +\sum_{\substack{y'\in I\\|y'-y|=1}}\one_{\{x>t_{y'}\}}\le3 .
+\end{equation}
+The short cases below give $t$ in order of increasing $y$, using representatives $c=0,1$.
+\begin{center}
+\begin{tabular}{c|c|l}
+increment & $c$ & thresholds\\\hline
+begin & 0 & $0,1,2$\\
+begin & 1 & $2$\\
+$0$ to $2$ & 0 & $2,1,1,1,2,-1,0$\\
+$0$ to $2$ & 1 & $0,-1,-1,-1,0$\\
+$2$ to $3$ & 0 & $1$
+\end{tabular}
+\end{center}
+For $c$ increased by $2j$ subtract $2j$ from these thresholds, since $(x,y)\mapsto(x-2j,y+2j)$ preserves $r$. A common multiple of four can then be added to place the center within two of $g(c)$. The entries satisfy \eqref{edgecheck} by \eqref{pattern} and \eqref{dk}. For instance in the seven-row case the three even rows have $b=3,2,3,2$ modulo four and odd thresholds, with neither neighbor below the threshold. At row $1$ the threshold is $2$ with $b(2,1)=0$ and both neighboring thresholds smaller. At $x=0,1$ only the upper neighbor contributes. At row $-1$ both neighbors have the same threshold as that row. The two outer rows end at sites of height one with one lower neighboring threshold.
+
+For the remaining expansions put
+\[
+ n=\begin{cases}h-2&c+h\text{ odd},\\h-3&c+h\text{ even}.\end{cases}
+\]
+Then $n\ge0$, and $c\pm n$ are odd. For an odd row $y$ call the residue $3-y\bmod 4$ the position of height one in that row of $r$.
+\begin{itemize}
+\item For $c$ odd choose $t_c$ in the indicated residue closest to $g(c)$. For $c$ even choose an odd $t_c$ closest to $g(c)$ and take on each adjacent odd row the largest integer strictly below $t_c$ in its indicated residue. These two thresholds are $t_c-1,t_c-3$ in some order.
+\item On each arm, going out to distance $n$, at each subsequent odd row $y$ choose the nearest integer to $g(y)$ in its indicated residue, capped at the preceding odd threshold minus two. The cap has the required residue. Set the intervening even threshold to the preceding odd threshold minus one.
+\item On each arm write $t_*$ for the threshold at distance $n$. If $s=n+1$ append $t_*-1$. If $s=n+4$ append $t_*-1,t_*-1,t_*-1,t_*$ in order of increasing distance.
+\end{itemize}
+All these thresholds are within $40$ of $g$. The first odd thresholds are within five. On advancing by two rows the target drops by at least four, so the cap cannot increase that error bound. The intervening rows and the final four rows cost less than twenty further units.
+
+For \eqref{edgecheck}, each odd row out to distance $n$, except the center, has height one at its threshold. Its inner neighbor has larger threshold and its outer neighbor has threshold exactly one lower. An intervening even row has odd threshold with height one there. At other sites to its left it has height at most two and at most one contributing neighbor. At the center the subtraction of $\delta_c$ gives height zero at the threshold and height at most two elsewhere. At most one neighbor contributes strictly to its left, since one threshold is just one lower. When $n=0$ both are just one lower. At the end of an arm with $s=n+1$ the last row is even, with height two at the odd threshold and no lower neighbor. For $s=n+4$ the first and third appended rows are of this same form with no lower neighbor, the middle row has height at most two and equal neighboring thresholds, and the endpoint is an odd row of height one at its threshold with its sole neighbor one lower. This checks all sites. Figure~\ref{fig:edge} shows an example.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.34]
+\begin{scope}[xshift=0cm]
+\foreach \v [count=\x from 0] in {2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1} \node at (\x+.5,0.5) {\scriptsize $\v$};
+\fill[blue!12] (9,1) rectangle (18,2);
+\foreach \v [count=\x from 0] in {1,3,3,3,1,3,3,3,1,3,3,3,1,3,3,3,1,3} \node at (\x+.5,1.5) {\scriptsize $\v$};
+\fill[blue!12] (8,2) rectangle (18,3);
+\foreach \v [count=\x from 0] in {3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2} \node at (\x+.5,2.5) {\scriptsize $\v$};
+\fill[blue!12] (8,3) rectangle (18,4);
+\foreach \v [count=\x from 0] in {2,2,0,2,2,2,0,2,2,2,0,2,2,2,0,2,2,2} \node at (\x+.5,3.5) {\scriptsize $\v$};
+\fill[blue!12] (8,4) rectangle (18,5);
+\foreach \v [count=\x from 0] in {3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2} \node at (\x+.5,4.5) {\scriptsize $\v$};
+\fill[blue!12] (9,5) rectangle (18,6);
+\foreach \v [count=\x from 0] in {1,3,3,3,1,3,3,3,1,3,3,3,1,3,3,3,1,3} \node at (\x+.5,5.5) {\scriptsize $\v$};
+\fill[blue!12] (14,6) rectangle (18,7);
+\foreach \v [count=\x from 0] in {2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1} \node at (\x+.5,6.5) {\scriptsize $\v$};
+\fill[blue!12] (15,7) rectangle (18,8);
+\foreach \v [count=\x from 0] in {2,2,0,2,2,2,0,2,2,2,0,2,2,2,0,2,2,2} \node at (\x+.5,7.5) {\scriptsize $\v$};
+\fill[blue!12] (14,8) rectangle (18,9);
+\foreach \v [count=\x from 0] in {2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1} \node at (\x+.5,8.5) {\scriptsize $\v$};
+\fill[blue!12] (5,9) rectangle (18,10);
+\foreach \v [count=\x from 0] in {1,3,3,3,1,3,3,3,1,3,3,3,1,3,3,3,1,3} \node at (\x+.5,9.5) {\scriptsize $\v$};
+\fill[blue!12] (4,10) rectangle (18,11);
+\foreach \v [count=\x from 0] in {3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2} \node at (\x+.5,10.5) {\scriptsize $\v$};
+\fill[blue!12] (4,11) rectangle (18,12);
+\foreach \v [count=\x from 0] in {2,2,0,2,2,2,0,2,2,2,0,2,2,2,0,2,2,2} \node at (\x+.5,11.5) {\scriptsize $\v$};
+\fill[blue!12] (4,12) rectangle (18,13);
+\foreach \v [count=\x from 0] in {3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2,3,2} \node at (\x+.5,12.5) {\scriptsize $\v$};
+\fill[blue!12] (5,13) rectangle (18,14);
+\foreach \v [count=\x from 0] in {1,3,3,3,1,3,3,3,1,3,3,3,1,3,3,3,1,3} \node at (\x+.5,13.5) {\scriptsize $\v$};
+\foreach \v [count=\x from 0] in {2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1} \node at (\x+.5,14.5) {\scriptsize $\v$};
+\draw[thin,navy!40] (0,0) grid (18,15);
+\node at (9,-1) {$b$};
+\end{scope}
+\begin{scope}[xshift=21cm]
+\foreach \v [count=\x from 0] in {2,1,2,1,2,1,2,1,2,2,3,2,3,2,3,2,3,2} \node at (\x+.5,0.5) {\scriptsize $\v$};
+\fill[blue!12] (9,1) rectangle (18,2);
+\foreach \v [count=\x from 0] in {1,3,3,3,1,3,3,3,3,1,2,2,0,2,2,2,0,2} \node at (\x+.5,1.5) {\scriptsize $\v$};
+\fill[blue!12] (8,2) rectangle (18,3);
+\foreach \v [count=\x from 0] in {3,2,3,2,3,2,3,3,1,2,3,2,3,2,3,2,3,2} \node at (\x+.5,2.5) {\scriptsize $\v$};
+\fill[blue!12] (8,3) rectangle (18,4);
+\foreach \v [count=\x from 0] in {2,2,0,2,2,2,0,3,1,2,0,2,2,2,0,2,2,2} \node at (\x+.5,3.5) {\scriptsize $\v$};
+\fill[blue!12] (8,4) rectangle (18,5);
+\foreach \v [count=\x from 0] in {3,2,3,2,3,2,3,3,1,2,3,2,3,2,3,2,3,2} \node at (\x+.5,4.5) {\scriptsize $\v$};
+\fill[blue!12] (9,5) rectangle (18,6);
+\foreach \v [count=\x from 0] in {1,3,3,3,1,3,3,3,3,1,2,2,0,2,3,3,1,3} \node at (\x+.5,5.5) {\scriptsize $\v$};
+\fill[blue!12] (14,6) rectangle (18,7);
+\foreach \v [count=\x from 0] in {2,1,2,1,2,1,2,1,2,2,3,2,3,3,0,1,2,1} \node at (\x+.5,6.5) {\scriptsize $\v$};
+\fill[blue!12] (15,7) rectangle (18,8);
+\foreach \v [count=\x from 0] in {2,2,0,2,2,2,0,2,2,2,0,2,2,2,3,1,2,2} \node at (\x+.5,7.5) {\scriptsize $\v$};
+\fill[blue!12] (14,8) rectangle (18,9);
+\foreach \v [count=\x from 0] in {2,1,2,1,2,2,3,2,3,2,3,2,3,3,0,1,2,1} \node at (\x+.5,8.5) {\scriptsize $\v$};
+\fill[blue!12] (5,9) rectangle (18,10);
+\foreach \v [count=\x from 0] in {1,3,3,3,3,1,2,2,0,2,2,2,0,2,3,3,1,3} \node at (\x+.5,9.5) {\scriptsize $\v$};
+\fill[blue!12] (4,10) rectangle (18,11);
+\foreach \v [count=\x from 0] in {3,2,3,3,1,2,3,2,3,2,3,2,3,2,3,2,3,2} \node at (\x+.5,10.5) {\scriptsize $\v$};
+\fill[blue!12] (4,11) rectangle (18,12);
+\foreach \v [count=\x from 0] in {2,2,0,3,1,2,0,2,2,2,0,2,2,2,0,2,2,2} \node at (\x+.5,11.5) {\scriptsize $\v$};
+\fill[blue!12] (4,12) rectangle (18,13);
+\foreach \v [count=\x from 0] in {3,2,3,3,1,2,3,2,3,2,3,2,3,2,3,2,3,2} \node at (\x+.5,12.5) {\scriptsize $\v$};
+\fill[blue!12] (5,13) rectangle (18,14);
+\foreach \v [count=\x from 0] in {1,3,3,3,3,1,2,2,0,2,2,2,0,2,2,2,0,2} \node at (\x+.5,13.5) {\scriptsize $\v$};
+\foreach \v [count=\x from 0] in {2,1,2,1,2,2,3,2,3,2,3,2,3,2,3,2,3,2} \node at (\x+.5,14.5) {\scriptsize $\v$};
+\draw[thin,navy!40] (0,0) grid (18,15);
+\node at (9,-1) {$b+\Delta\one_E$};
+\end{scope}
+\end{tikzpicture}
+\caption{One increment from $h=4$ to $5$ at $c=1$, on $-12\le x\le5$, $-6\le y\le8$. The shaded set $E$ continues to the right. Each shaded site contributes one toppling. On the right of the edge this moves the two corrected lines apart.}
+\label{fig:edge}
+\end{figure}
+
+\section{Grouping the additions}\label{sec:group}
+We give the details allowing the random field to have arbitrarily high local piles. All spatial distances and square radii in this construction are in $\ell^\infty$. Fix a sufficiently large integer $R_0$ and set
+\[
+ R_i=R_0^{3^i},\qquad d_i=10^{10}2^i R_i,\qquad d_{-1}=1,\quad R_{-1}=0
+ \qquad (i\ge0).
+\]
+We use the following grouping of a finite multiset of addition sites. At stage zero each chip is a separate group represented by its position. At stage $i$ make a graph on the current groups, joining two if their representatives are at distance at most $d_i$.
+\begin{itemize}
+\item Finalize each component of size at most seven, retaining its list of representatives. It will be handled at scale $i$.
+\item In each larger component, choose a maximal disjoint collection of sets of eight representatives of diameter at most $14d_i$. Regard representatives as labeled even if they coincide. In the graph induced by those left over every component has size at most seven, since any connected eight would have diameter at most $7d_i$. Assign each leftover component to a chosen set next to it in the original graph.
+\item Combine each chosen set with its assigned groups into one group for stage $i+1$. Use as representative one of the eight originally chosen there.
+\end{itemize}
+A new representative is within $21d_i$ of each of its constituents' representatives. There are at most $10^4$ constituents. Indeed, a square of radius $21d_i$ is covered by at most $25$ squares of diameter $14d_i$ and each contains at most seven leftovers by maximality. Thus a stage $i$ group has at most $10^{4i}$ chips, all within $100d_{i-1}$ of its representative. Representatives from distinct components finalized at $i$ are separated by more than $d_i$.
+
+\begin{lemma}\label{lem:tail}
+For sufficiently small fixed $p>0$, with probability tending to one all groups have been finalized by stage $J$, where $J$ is the first nonnegative integer with $8^{J+1}\ge 10\log L$. In particular $R_J=L^{o(1)}$.
+\end{lemma}
+\begin{proof}
+A group entering stage $i$ contains a rooted tree of choices of height $i$, keeping just the eight originally chosen children at each combination. Put the child carrying the parent's representative first. The $8^i$ leaves are distinct additions. The number of possible ordered position trees with root in the square of representatives is at most
+\[
+ N\prod_{j=0}^{i-1}(C d_j^2)^{7\cdot8^{i-1-j}} .
+\]
+For each prescribed list of $m$ leaf positions the expected number of assignments to distinct additions is at most $(\lfloor pN\rfloor/N)^m\le p^m$. This applies also to repeated positions. Since $\sum_{j\ge0}8^{-j}\log(Cd_j^2)<\infty$, we can choose $p$ so the probability of a group entering stage $i$ is at most $N\exp(-8^i)$. Take $i=J+1$. Finally $\log R_J=O((\log L)^{\log_8 3})$.
+\end{proof}
+
+The next feature of this grouping is that every step in Lemma~\ref{lem:edge} at scale $i$ can avoid all the smaller squares. We give a quantitative version.
+
+\begin{lemma}\label{lem:avoid}
+Fix a row $c$, a horizontal position $X$, and a scale $i$. There is a function $g$ as in Lemma~\ref{lem:edge} such that
+\[
+ |g(y)-(X-3|y-c|)|\le 10^5 R_{i-1}
+\]
+with zero error if $i=0$. For every representative $(x_0,y_0)$ finalized at scale $j<i$,
+\begin{equation}\label{avoid}
+ |g(y)-x_0|>100R_j\qquad(|y-y_0|\le 5R_j).
+\end{equation}
+The reflected assertion follows by applying the same construction after reflecting all the representatives.
+\end{lemma}
+\begin{proof}
+Start with the indicated graph and process scales $j=i-1,\ldots,0$. The cumulative Lipschitz constant of the changes will be at most $\sum_{j\ge0}2^{-j-2}=1/2$. Write $f$ for the current function, of Lipschitz constant at most four. Take the representatives at scale $j$ with $|f(y_0)-x_0|\le 10^5 R_j$. In each finalized component choose a common shift $s\in[0,10^4 R_j]$ so
+\[
+ |f(y_0)+s-x_0|>300R_j
+\]
+for each of its selected representatives. At most seven intervals of length $600R_j$ are forbidden. Apply this shift on the union of the intervals $|y-y_0|\le 5R_j$ for that component and decrease the shift linearly with distance from the union, at rate $2^{-j-2}$, down to zero. Supports from different components are disjoint. Indeed, their overlap would place two selected representatives within $10^6 2^j R_j$ vertically and hence within $10^7 2^j R_j$ horizontally, violating separation. The combined change is $2^{-j-2}$-Lipschitz. Nonselected representatives have ample clearance even after the change. The total subsequent change is at most $10^4\sum_{q<j}R_q<R_j$ for $R_0$ large. This proves \eqref{avoid} and the claimed bounds.
+\end{proof}
+
+In particular, after applying Lemma~\ref{lem:edge} the step is either the full increment $\one_I$ or zero throughout the square of radius $2R_j$ around any such representative and its nearest neighbors. Indeed, over the relevant rows the graph stays to one side by \eqref{avoid} and its Lipschitz bound, and rounding by $40$ cannot change this. This is the only avoidance we require. The horizontal portions of the profiles may run through these squares.
+
+\section{Assembling the stabilizing function}\label{sec:assembly}
+
+Here is the reason for using two different dimensions of a rectangle in the construction. To move a row by $H$ takes $O(H)$ increments. At each end we can use $O(H)$ horizontal space per increment, for a cost of order $H^2$ in width but only order $H$ in height. When dealing with up to seven nearby groups we separate them in these two coordinates independently.
+
+Put $m_i=10^{4(i+1)}$, an upper bound on the number of chips in a component finalized at stage $i$. For definite slack in the estimates set
+\[
+ F_i=10^{50}m_i^{10},\quad A_i=10^{10}d_{i-1},\quad Y_i=F_i^{22} A_i,
+ \qquad B_i=F_i^2Y_i^2 .
+\]
+Choose $R_0$ so large that for all $i\ge0$
+\begin{equation}\label{scales}
+ F_i^{22} B_i<R_i/1000.
+\end{equation}
+This is possible since the left side for $i\ge1$ is at most $\exp(C(i+1))R_{i-1}^2$, whereas $R_i=R_{i-1}^3$.
+
+In one component finalized at scale $i$, choose $A_i\le A\le Y_i$ such that each pair of representative row coordinates has distance either at most $A$ or greater than $F_i A$. There are at most $21$ distances, so one of the $22$ disjoint intervals
+$(F_i^j A_i,F_i^{j+1}A_i]$, $0\le j\le21$, contains none. Likewise choose $B_i\le B\le F_i^{22}B_i$ for the horizontal coordinates. Group the representatives when they are close in both coordinates. This is an equivalence relation since twice either short bound is still smaller than its long bound. For each class fix a representative $(X,Y)$ in it. All its chips lie within
+\begin{equation}\label{core}
+ |x-X|\le2B,\qquad |y-Y|\le2A.
+\end{equation}
+Different classes of this component are separated in at least one of the coordinates by more than $F_i B$ or $F_i A$, respectively, between their chosen representatives.
+
+\begin{lemma}\label{lem:local}
+Consider one such class, with $m\le m_i$ chips, and write $a$ for its chip counts. Suppose a current height function $s$ satisfies $s\le3$ and on the square of radius $2R_i$ about $(X,Y)$ satisfies one of
+\begin{equation}\label{state}
+ s\le r,\qquad s\le r+\dD P_{c,h}
+\end{equation}
+for some $c$ and $h\in\{0,2,3,\ldots\}$. There is a nonnegative integer function $v$ of supremum at most $R_i$ with $s+a+\Delta v\le3$. The supports of $v,\Delta v,a$ lie within
+\begin{equation}\label{rectangle}
+ |x-X|\le 3B,\qquad |y-Y|\le F_i A/10.
+\end{equation}
+For any representative finalized at a smaller scale $j<i$, if its square of radius $2R_j$ meets this rectangle, then on that square the resulting height satisfies one of \eqref{state}, possibly with new parameters.
+\end{lemma}
+
+\begin{proof}
+We describe first a finite sequence of full horizontal increments, regarded as functions of $y$ alone. Then we make them local in $x$. Put
+\[
+ T=1000(m+1)A .
+\]
+We work relative to row $Y$. In describing the profiles below an end of $P_{c,h}$ means $c-h$ or $c+h$, or just $c$ for $h=0$. All positive terms of $\dD P_{c,h}$ are within two of the ends.
+
+\smallskip\noindent\textbf{Moving old ends away.}
+If \eqref{state} uses $r$ alone or has no end within $2T$ of $Y$, we may use $r$ as an upper bound in $|y-Y|\le T$ and do no preliminary expansion. Otherwise the following cases suffice.
+\begin{itemize}
+\item If there is just one end, or the other end is farther than $100T$ from $Y$, use the bound $r+\dD K_e$ in $|y-Y|\le 80T$, with $e$ the near end. For two ends this follows by dropping $-\delta_c$ and observing that the other corrected line has zero second difference here. Expand from $P_{e,0}$ to $P_{e,10T}$.
+\item If both ends are within $100T$ of $Y$, expand the given profile to $P_{c,200T}$. Here $h\le100T$ and $|c-Y|\le100T$.
+\end{itemize}
+All expansions are by the unit increments of Section~\ref{sec:profiles}. In the first case the changes and their nearest neighbors stay in $|y-Y|\le 13T$, and in the second within $301T$. When done, any positive terms from the old profile in use are at distance at least $8T-2$ from $Y$. In particular the height in $|y-Y|\le T$ is now bounded by $r$. Inequalities are pointwise, so any discarded negative terms can only help.
+
+\smallskip\noindent\textbf{Making room for the new chips.}
+List their row coordinates, with repetitions, as $c_1,\ldots,c_m$. For $\ell=1,\ldots,m$ in that order, begin at $c_\ell$ and expand to
+\[
+ h_\ell=50(m-\ell+1)A.
+\]
+The total function added in this part for that chip is
+\[
+ P_{c_\ell,h_\ell}-H_{c_\ell}
+   =K_{c_\ell-h_\ell}+K_{c_\ell+h_\ell}-2H_{c_\ell}.
+\]
+Its second difference has $-2\delta_{c_\ell}$ in addition to the two corrected lines. One chip anywhere on the row therefore leaves the contribution bounded above by $\dD P_{c_\ell,h_\ell}$. We have room even if row coordinates repeat.
+
+To check the intermediate bounds, the increments of this part and their nearest neighbors are within $|y-Y|\le T/2$. Throughout the expansion for chip $\ell$ both moving ends stay between $c_\ell-h_\ell$ and $c_\ell+h_\ell$. All ends left from earlier chips are farther out by at least $46A$, since $|c_k-Y|\le 2A$. Thus in the rows of an increment and their neighbors the previous contributions, apart from the profile being changed, are nonpositive. Equations \eqref{dk} and \eqref{stable} apply at each stage. Until all increments are complete we are checking heights without the new chips. After completion all new chips are allowed.
+
+\smallskip\noindent\textbf{Restricting the increments to a rectangle.}
+There are at most $(201+m)T$ increments. For each increment with interval $I$ and center $c'$ choose a left and a right edge by Lemmas~\ref{lem:avoid} and~\ref{lem:edge}, reflected at the right. More explicitly, for the left edge use the graph close to $X'-3|y-c'|$ with $X'$ a position to be specified. At the right use its reflected form with a separate position. All thresholds at either edge are within $2000T$ of the specified position, since $s$ in the radius table is at most $200T+2$ and $A\ge 10^{10}d_{i-1}$. Use the indicator of the intersection of the two resulting sets. At each edge this is exactly the one-sided step of Lemma~\ref{lem:edge}.
+
+Choose the positions on each side at successive spacings $10^4 T$, with the first increment outermost and the last innermost, starting the innermost positions at $X\pm(2B+10^4T)$. Thus the edge bands, of half-width $2000T$ about the chosen positions, are disjoint vertical strips. All changes fit inside \eqref{rectangle} with room for neighbors since
+\[
+ 10^4(203+m)T^2 < B,\qquad 302T < F_i A/10 .
+\]
+The first follows from $B\ge F_i^2 Y_i^2$ and $A\le Y_i$. Sum these indicators to form $v$. Its maximum is at most the number of increments, hence less than $R_i$. The entire rectangle and its enlargement by $5R_{i-1}$ when $i>0$ lie in the assumed square by \eqref{scales}.
+
+Moving from either side toward the middle, each site and its neighbors thus see either a prefix of the full increments or a prefix followed by a single step of Lemma~\ref{lem:edge}. On the interval of that step and the two adjacent rows the other profiles have no positive contributions, as checked above. Elsewhere the prefix already suffices. In \eqref{core} all increments apply fully, including at nearest neighbors. This proves the stability inequality.
+
+\smallskip\noindent\textbf{Bounds for smaller squares.}
+Let $Q$ be one of the smaller squares in the assertion. Its enlargement by one site is too narrow to meet two edge bands of width $4000T$. If it meets one, the conclusion following Lemma~\ref{lem:avoid} shows that the corresponding step agrees on the enlargement with the full increment or with zero. Consequently on $Q$ we can use a single prefix of the full increments. If $Q$ meets the new chips this prefix is the whole list.
+
+For clarity, during preliminary expansion the resulting upper bound on $Q$ is just the moving profile, or the original bound if the changes are far from $Q$. In the case of a discarded distant end the changes stay within $13T$ and the replacement bound holds to $80T$. Without preliminary expansion the analogous distances are $T/2$ and $T$. Thus a square on which a replacement is needed always lies within its range of validity. During the later expansions the positive rows of different profiles are separated by at least $46A-4$, much greater than the side of $Q$. All terms other than the one profile with positive rows meeting $Q$ can be dropped there, including their nonpositive contributions after allowing the chips in \eqref{core}. When a profile is just beginning, $\dD(K_c-H_c)\le\dD P_{c,0}$. This proves \eqref{state} on $Q$ in every case.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:main}]
+Take $J$ from Lemma~\ref{lem:tail} and $M=100R_J$. Begin with the integer function of $y$
+\[
+ f(y)=\frac{M j(j-1)}2+jt\qquad (y=jM+t,\ 0\le t<M).
+\]
+It has $\dD f=\sum_{c\in M\Z}\delta_c$ and differs from $y^2/(2M)-y/2$ by $t(M-t)/(2M)$. Add to $f$ the indicators correcting $H_c$ to $K_c$ at the multiples of $M$, obtaining $f_0$. They have disjoint supports. Thus $r+\Delta f_0\le3$ and each square of radius $2R_i$, $0\le i\le J$, has an upper bound of the form \eqref{state} for this pile.
+
+On the event in Lemma~\ref{lem:tail}, process the finalized components in \emph{decreasing} order of scale. At each scale use Lemma~\ref{lem:local} for each class, adding its chips and the Laplacian of the corresponding function. We are adding functions, with no legality requirement on topplings. At the same scale the rectangles for different classes are disjoint, even with the enlargement by $5R_{i-1}$ for $i>0$. For distinct components this follows from separation by $d_i$ and \eqref{scales}. Within a component it follows from the two coordinate gaps. Thus at a given scale we apply the lemma to the same current pile for every class and combine the changes. Each smaller square under consideration meets at most one such rectangle, so \eqref{state} persists on all required squares. Induction proves stability at the end.
+
+Take $V=f_0+\sum v$, summing the functions of the classes. At any point the correction to $f_0$ is at most $\sum_{i=0}^J R_i\le2R_J$. This proves the claimed approximation. Applying the construction to the transposed multiset gives the second assertion on an event also having probability tending to one.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{FLW} A. Fey, L. Levine and D. B. Wilson, \emph{The approach to criticality in sandpiles}, \href{https://arxiv.org/abs/1001.3401}{arXiv:1001.3401}.
+\bibitem{Jar} A. A. J\'arai, \emph{Sandpile models}, \href{https://arxiv.org/abs/1401.0354v3}{arXiv:1401.0354v3}.
+\bibitem{Lev} L. Levine, \emph{Threshold state and a conjecture of Poghosyan, Poghosyan, Priezzhev and Ruelle}, \href{https://arxiv.org/abs/1402.3283v2}{arXiv:1402.3283v2}.
+\bibitem{course} L. Levine, \href{https://math7710.wordpress.com/2020/10/13/october-13-student-research-projects/}{\emph{October 13: Student Research Projects!}}, Cornell MATH 7710, 2020.
+\end{thebibliography}
+\end{document}
