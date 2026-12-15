@@ -1,6 +1,6 @@
 # My check of Stabilizing two chips per site on an interval
 
-15 December 2026. I wrote the argument and performed this review. The proof and the cited repository density estimate have not been independently checked by a human or by a formal system. Checked source SHA-256 `95b358f39f9ac2c764fbb20d7dcf22a2969c2b2342ad447a8aed599c1038d81a`.
+15 December 2026. I wrote the argument and performed this review. The proof and the cited repository density estimate have not been independently checked by a human or by a formal system. Checked source SHA-256 `5cff38ad143779a1b6a911a6100fd84135ef413a31e13e242987a2b77f0c000e`.
 
 ## Scope
 
@@ -22,4 +22,10 @@ The July 25, 2019 code burning_algorithm_line.jl in the archive matches the vers
 
 ## Computation and presentation
 
-The small exact tests in numerics/boundary-line solve by ordinary topplings independently of the walk computation. The 20 cases at N=1 to 4 agreed in every probability. I checked the inequalities for all sign vectors through N=16. At N=16, for all twos, the sum of absolute discarded Fourier coefficients was about 0.000727. Direct simulations using batches of independent paired jumps at ten lengths up to 128 checked masses, parities and heights before and after prescribed endpoint additions. For instance at length 127 the two mean heights for all twos and after N² more chips at the left were 0.90989 and 0.90551 over 36 runs. These are finite-length checks. I reran both programs with byte-identical output. Latexmk with pdfLaTeX built the two-page PDF without box warnings or unresolved references. I checked the compiled theorem, comparisons, numbers and bibliography.
+The small exact tests in numerics/boundary-line solve by ordinary topplings independently of the walk computation. The 20 cases at N=1 to 4 agreed in every probability. I checked the inequalities for all sign vectors through N=16. At N=16, for all twos, the sum of absolute discarded Fourier coefficients was about 0.000727. Direct simulations using batches of independent paired jumps at ten lengths up to 128 checked masses, parities and heights before and after prescribed endpoint additions. For instance at length 127 the two mean heights for all twos and after N² more chips at the left were 0.90989 and 0.90551 over 36 runs. These are finite-length checks. I reran both programs with byte-identical output. Latexmk with pdfLaTeX built the 3-page PDF without box warnings or unresolved references. I checked the compiled theorem, comparisons, numbers and bibliography.
+
+## Prior work review, 15 December 2026
+
+I checked the non-lazy routing and the all-twos endpoint block in burning_algorithm_line.jl and distinguished the other trials in E03. The classical recurrence statement is in Dhar §4.2 and Holroyd et al. Lemma 4.1. Dhar’s stochastic invariant calculation in §4 uses another redistribution rule. I compared the signed equations in Sadhu–Dhar (13)–(14) and checked the half-toppling references and Beck-Tiefenbach–Kaiser Theorem 1.1. Campailla et al. use the same kernel in Proposition 4.2, with uniform random starts for their mixing theorem. Here one prescribed walk or more from each site gives the product estimate. The general deterministic-start bound in stored-chips Lemma 4.1 alone does not give exponentially small relative errors at those starting counts. The density corollary follows directly from this relative comparison and stored-chips Theorem 1.1.
+
+I compared the revised source against the published TeX. The title, abstract, all sections from the second through the end of the proofs and the text after the bibliography agree byte for byte. I updated the source hash above. The rebuilt PDF has 3 pages and 11 references. I checked the revised passages in the PDF text and the build log. There were no unresolved references or box warnings. This is still the author’s own check.

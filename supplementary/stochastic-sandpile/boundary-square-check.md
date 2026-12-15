@@ -1,6 +1,6 @@
 # My check of Boundary additions in the four-chip stochastic sandpile
 
-15 December 2026. I wrote the paper and checked it myself. There is no independent human or formal verification. The cited repository paper was also written and checked by AI. Source SHA-256 `b0903e97bbd14a24fe10bab5009a1f8ed4f4d8d4add4a302cabdd883589d7b96`.
+15 December 2026. I wrote the paper and checked it myself. There is no independent human or formal verification. The cited repository paper was also written and checked by AI. Source SHA-256 `2d2589f1b35593a336c9dddd6a5bf475899a87eeaae35c4ebed3f48866597ea0`.
 
 ## Statement and normalization
 
@@ -16,4 +16,10 @@ I compared the theorem with A4 and the actual two-round block of burning_algorit
 
 ## Tests and build
 
-I ran the C++17 tests in numerics/boundary-square twice with identical output. For 810 small instances the height vectors, toppling vectors and total loss agreed across the two schedules and the combined-input check. Fourteen additional runs through side 128 passed the stability and conservation checks. At side 128 the two densities were 2.04296875 and 2.04217529 and the second toppling counts divided by N² ranged from 0.96716309 to 1.02648926. These values are compatible with the historical observations S-N1 and S-N2 and are not used in the proof. The two-page PDF built with latexmk and pdfLaTeX without warnings. I checked the theorem, equation, bibliography and embedded links in the compiled file.
+I ran the C++17 tests in numerics/boundary-square twice with identical output. For 810 small instances the height vectors, toppling vectors and total loss agreed across the two schedules and the combined-input check. Fourteen additional runs through side 128 passed the stability and conservation checks. At side 128 the two densities were 2.04296875 and 2.04217529 and the second toppling counts divided by N² ranged from 0.96716309 to 1.02648926. These values are compatible with the historical observations S-N1 and S-N2 and are not used in the proof. The 3-page PDF built with latexmk and pdfLaTeX without warnings. I checked the theorem, equation, bibliography and embedded links in the compiled file.
+
+## Prior work review, 15 December 2026
+
+This is an application of stored-chips, equation (4.1), the consequence following Proposition 4.2 and the compactness at (5.1). I rechecked the jump and toppling units against lines 44–67 of burning_algorithm.jl. I copied the summary statistics from S-N2 with its warning about the missing run log. For Dhar’s original paper I used the published abstract and checked the burning statement in his review §4.2 and Holroyd et al., Lemma 4.1. The attribution of the bijection is from Járai §4.1. Kaiser’s Theorem 1.1 is about the classical identity. The stochastic forbidden configurations in Dhar §5 and Choure §§3–5 concern other rules, and Campailla–Forien §3.1 gives a stationary sampler. The short calculation here verifies the size of the minimum jump count and subtracts the two asymptotics for the particular boundary inputs.
+
+I compared the revised source against the published TeX. The title, abstract, all sections from the second through the end of the proofs and the text after the bibliography agree byte for byte. I updated the source hash above. The rebuilt PDF has 3 pages and 11 references. I checked the revised passages in the PDF text and the build log. There were no unresolved references or box warnings. This is still the author’s own check.
