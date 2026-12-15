@@ -10,3 +10,10 @@ This is an AI self-check. The counterexample has a fixed nondegenerate gap law. 
 6. **Numerics and files.** The integer trials in numerics/ricepile/rational.cpp check order, the contact estimate, stability, mass balance and containment. In the 4096-unit trials at q=0.01 the counts of exceptional sites were 139, 144 and 146. At q=0.0001 they were 1, 2 and 0. These observations carry no asymptotic inference. I built nondisk.tex, checked the extracted text and corrected the final constants and reference layout. No warning remains in the build log.
 
 The all-dimensional order bound uses the same first comparison with D replacing 4. The residual integer height is at most DB−1, so subtracting D(B−1) in the lower comparison yields a height at most D−1. The noninteger part of the initial grains cannot change any integer threshold test. The two hole depths both satisfy the hypotheses of Theorem 4.1. The inclusion uses actual topplings for the smaller set. Checked the new build.
+
+## Literature revision, 15 December 2026
+
+I checked Le Borgne and Rossin's diamond and square sandwich against Theorem 2 in §2.2 of the French manuscript on HAL. The section and theorem numbers there differ from the journal citations. I compared the signs of the two hole depths with Levine–Peres, Theorem 4.1. Both are nonnegative, where the correction discussed by Fey–Levine–Peres, §3.1, causes no issue. I checked the convergence statements of Pegden–Smart and Bou-Rabee, the scope of Aleksanyan–Shahgholian's boundary result, and the examples of contacts in the proof of Pegden–Smart, Theorem 10. Shmalo's corner result is credited through Kalinin's discussion on page 2. Only Kalinin's Theorem 1 is used for deterministic noncircularity. The introduction distinguishes that theorem from the estimate for fixed positive renewal probabilities.
+
+I compared the revised source against the published version. The proof sections are byte-for-byte unchanged. The revised 4-page PDF has 15 bibliography entries. I checked the cited passages and the extracted text and rebuilt with latexmk. The final log has no warnings, unresolved references or overfull boxes.
+
