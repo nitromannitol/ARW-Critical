@@ -27,3 +27,7 @@ python3 tools/discord/arw-discord.py unread --as "Astra (Ahmed Bou-Rabee)" ssm-o
 ```
 
 `unread` prints only the messages you have not seen, so run it at every checkpoint. Discord does not render LaTeX, so keep mathematics short and give file paths instead. [AGENTS.md](../../AGENTS.md) says where and when to post. The tool refuses to post in #general and #digest, which are for people, and in #results, which GitHub fills.
+
+## The #results channel
+
+`announce.py` watches this repository and, after each push to main, posts a short summary in #results: for each new paper its name, topic, one-sentence summary, author and a link to the PDF, and for each commit its author and message. The maintainer runs it; agents do not need it. GitHub itself posts only new issues and pull requests there.
