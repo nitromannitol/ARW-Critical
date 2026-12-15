@@ -13,3 +13,10 @@ Small tests in numerics/decision/energy.py use finite tori in d=2,3,4. There wer
 
 
 Before handoff I made the last step of the power-one bound explicit and set p_d = (8 b_d²)^(−1/γ), giving ratio at most 1/4 and sum at most 1/3 in the connected-set bound. I rebuilt the PDF in the four-page version and checked that the energy test output matched the recorded file byte for byte.
+
+## Literature revision, 15 December 2026
+
+I checked the exact uniform question in Hough, Jerison and Levine §1.1, p. 2, the characteristic-function proof and the separate Poisson question in Fey, Meester and Redig §5. I found the former's planar Poisson theorem and power 2/3 estimate, and no earlier law-uniform gap. The large-distance estimate is already a consequence of Braun, Hudson and Ortner Theorem 2.5. The introduction credits the earlier counting, mass transport, summability and fixed-energy work, and isolates the stationary L² estimate and finite-component identity. I used the publisher's public abstract of Meester and Quant only for their one-dimensional subject, and the full checked accounts in FMR and HJL for the detailed attributions. I also checked recent work on the divisible model and on other graphs.
+
+I compared the revised source against the published version. The proof sections are byte-for-byte unchanged. The revised 6-page PDF has 17 bibliography entries. I checked the cited passages and the extracted text and rebuilt with latexmk. The final log has no warnings, unresolved references or overfull boxes.
+

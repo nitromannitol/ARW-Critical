@@ -35,3 +35,9 @@ This is an AI check by the author only. The result is a negative answer for a pa
 
 I read the six-page output and checked the build log. In numerics/decision/cuts.py I tested all 1,250 neighbor patterns and changes of index in the star argument, the color cover, all subset slopes, the forcing edit on 20 fully fired cores, the three slope intervals including endpoints, and the finite seed rule. A preliminary side-10 test sometimes lacked a fully fired core. The stated edit is conditional on full firing, so the final test uses sides 20 and 26 and asserts that condition. No infinite-volume inference is drawn from these runs.
 
+## Literature revision, 15 December 2026
+
+I checked the integer-fraction question in Levine, Murugan, Peres and Uğurcan §1.2 and the earlier examples with equal means in Hough, Jerison and Levine §1.1. Only the public abstract of Meester and Quant was available to me. The detailed attribution is via FMR and HJL. The introduction identifies the edge estimate in FMR Lemma 4.3, the bootstrap growth argument in Holroyd §1, the supporting-slope bound in Bou-Rabee Lemma 5.4 and the precedents for pivotal comparisons in Balister, Bollobás and Riordan §2 and Taggi Theorems 1.2 and 5.4. I checked the distinction from periodic input in Cairns §1.6 and Theorems 2–4 and Lupercio Corollary 1.2. Markov's lemma in Rauzy Lemma 5.29 applies to the real perturbation parameter z with u_n = ρ 2^(−n), x = 0. The proof needs uniform programs only for z in this set. It supplies them by the strict slope and algebraic avoidance construction. The result leaves open the problem with a table of integer fractions.
+
+I compared the revised source against the published version. The proof sections are byte-for-byte unchanged. The revised 8-page PDF has 22 bibliography entries. I checked the cited passages and the extracted text and rebuilt with latexmk. The final log has no warnings, unresolved references or overfull boxes.
+
