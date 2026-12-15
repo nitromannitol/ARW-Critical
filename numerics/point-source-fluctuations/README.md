@@ -28,9 +28,10 @@ Each run prints one line: `d n q seed V r_vol r_in r_out bmean bstd nb holes top
 | Dimension | $q$ | $n$ | Machine | Status |
 |---|---|---|---|---|
 | 2 | 1/2, then 1 | $2^{10}$ to $2^{20}$ | GPU | finished |
-| 2 | 1/3 | $2^{10}$ to $2^{20}$ | GPU | running |
+| 2 | 1/3 | $2^{10}$ to $2^{20}$ | GPU | finished |
 | 3 | 1/2, 1/3, 1 | $2^{10}$ to $2^{22}$ | CPU | finished |
 | 4 | 1/2, 1/3, 1 | $2^{10}$ to $2^{22}$ | CPU | finished |
+| 2; 3 and 4 | 1/2, 1 | $2^{21}$ to $2^{24}$; $2^{23}$ to $2^{26}$ | GPU, fast exact simulator | running |
 
 ## Results so far (15 December 2026)
 
@@ -38,6 +39,12 @@ All quantities are averages over the samples. $n/V$ is the density of particles 
 
 | d | q | n | samples | n/V | r_vol | r_out - r_in | r_out - r_vol | r_vol - r_in | boundary sd |
 |---|---|---|---|---|---|---|---|---|---|
+| 2 | 1/3 | 2^10 | 256 | 0.4769 | 26.1 | 6.72 ± 0.07 | 3.94 | 2.78 | 1.429 |
+| 2 | 1/3 | 2^12 | 256 | 0.4871 | 51.7 | 8.08 ± 0.08 | 4.65 | 3.43 | 1.542 |
+| 2 | 1/3 | 2^14 | 256 | 0.4933 | 102.8 | 9.34 ± 0.08 | 5.38 | 3.96 | 1.628 |
+| 2 | 1/3 | 2^16 | 128 | 0.4968 | 204.9 | 10.43 ± 0.09 | 5.91 | 4.52 | 1.693 |
+| 2 | 1/3 | 2^18 | 64 | 0.4989 | 409.0 | 11.77 ± 0.17 | 6.74 | 5.04 | 1.775 |
+| 2 | 1/3 | 2^20 | 16 | 0.5000 | 817.0 | 13.20 ± 0.39 | 7.61 | 5.59 | 1.801 |
 | 2 | 1/2 | 2^10 | 256 | 0.6447 | 22.5 | 5.31 ± 0.05 | 3.04 | 2.28 | 1.175 |
 | 2 | 1/2 | 2^12 | 256 | 0.6558 | 44.6 | 6.26 ± 0.05 | 3.54 | 2.72 | 1.253 |
 | 2 | 1/2 | 2^14 | 256 | 0.6629 | 88.7 | 7.20 ± 0.06 | 4.03 | 3.17 | 1.313 |
@@ -99,6 +106,7 @@ To see how the gap grows, the second table fits the larger half of the sizes in 
 |---|---|---|---|---|---|
 | 2 | 1 (IDLA) | 18 to 578 | 3.15 to 6.75 | 1.04 | 0.98 |
 | 2 | 1/2 | 22 to 706 | 5.31 to 10.72 | 1.70 | 1.05 |
+| 2 | 1/3 | 26 to 817 | 6.72 to 13.20 | 1.87 | 0.94 |
 | 3 | 1 (IDLA) | 6 to 100 | 2.36 to 4.35 | 0.64 | 0.63 |
 | 3 | 1/2 | 8 to 120 | 4.50 to 7.93 | 1.21 | 0.68 |
 | 3 | 1/3 | 9 to 135 | 5.92 to 10.83 | 1.75 | 0.75 |
@@ -108,7 +116,7 @@ To see how the gap grows, the second table fits the larger half of the sizes in 
 
 What the numbers suggest, as observations only:
 
-- **Dimension two.** For ARW at $q=1/2$ the gap grows like $\log r$, by about 1.7 for each factor $e$ in the radius. For internal DLA it grows by 1.04, which matches the value $0.528\log N\approx1.06\log r$ that Friedrich and Levine measured up to $N=2^{25}$, a check on the code. So in dimension two ARW at $q=1/2$ has the same order as internal DLA, with a constant about 1.6 times larger.
+- **Dimension two.** For ARW the gap grows like $\log r$, by about 1.7 for each factor $e$ in the radius at $q=1/2$ and 1.9 at $q=1/3$. For internal DLA it grows by 1.04, which matches the value $0.528\log N\approx1.06\log r$ that Friedrich and Levine measured up to $N=2^{25}$, a check on the code. So in dimension two ARW has the same order as internal DLA, with a constant about 1.6 times larger at $q=1/2$ and 1.8 times larger at $q=1/3$.
 - **Dimensions three and four.** The internal DLA runs fit $\beta$ between 0.5 and 0.65, close to the $\sqrt{\log r}$ of the theorem. The ARW runs grow faster: $\beta$ between 0.65 and 0.75, and slopes two to three times those of internal DLA, larger for smaller $q$.
 - **Where the gap is.** In ARW, $r_{out}-r_{vol}$ is about twice $r_{vol}-r_{in}$: the cluster sticks out further than it falls short. For internal DLA the two are closer.
 - **The boundary.** The standard deviation of the distance to the origin over the outer boundary grows with $r$ in dimension two and is almost constant in dimensions three and four.
@@ -117,15 +125,18 @@ What the numbers suggest, as observations only:
 
 | d | q | $f=\log r$ | $f=\sqrt{\log r}$ | $f=r^{0.2}$ |
 |---|---|---|---|---|
-| 2 | 1/2 | 1.6 | 5.8 | 1.3 |
 | 2 | 1 (IDLA) | 0.2 | 3.3 | 7.1 |
+| 2 | 1/2 | 1.6 | 5.8 | 1.3 |
+| 2 | 1/3 | 0.8 | 0.9 | 6.0 |
+| 3 | 1 (IDLA) | 5.6 | 1.6 | 17.4 |
 | 3 | 1/2 | 0.9 | 1.1 | 5.9 |
 | 3 | 1/3 | 1.6 | 3.2 | 3.8 |
-| 3 | 1 (IDLA) | 5.6 | 1.6 | 17.4 |
+| 4 | 1 (IDLA) | 7.9 | 2.1 | 18.3 |
 | 4 | 1/2 | 2.2 | 0.5 | 8.3 |
 | 4 | 1/3 | 1.1 | 0.9 | 4.6 |
-| 4 | 1 (IDLA) | 7.9 | 2.1 | 18.3 |
 
-Internal DLA picks out $\log r$ in dimension two and $\sqrt{\log r}$ in dimensions three and four, as the theorems say, which is a check on the method. For ARW, $\sqrt{\log r}$ fits poorly in dimension two, where $\log r$ and a small power both fit. A small power fits poorly in dimensions three and four. Dimension three at $q=1/3$ leans to $\log r$, and dimension four leans to $\sqrt{\log r}$, with a constant two to three times that of internal DLA. The fits use only the standard errors and ignore corrections at small $r$, so they show which laws are plausible, not which is right.
+Internal DLA picks out $\log r$ in dimension two and $\sqrt{\log r}$ in dimensions three and four, as the theorems say, which is a check on the method. For ARW in dimension two, $\log r$ fits at both values of $q$; $\sqrt{\log r}$ fits poorly at $q=1/2$ and a small power fits poorly at $q=1/3$. A small power fits poorly in dimensions three and four. Dimension three at $q=1/3$ leans to $\log r$, and dimension four leans to $\sqrt{\log r}$, with a constant two to three times that of internal DLA. The fits use only the standard errors and ignore corrections at small $r$, so they show which laws are plausible, not which is right.
 
-These radii are small, especially in dimension four, where $r$ reaches only 39. At these sizes the fits cannot tell $\log r$ apart from a small power of $r$, or from a sum of terms. An exact faster GPU simulator has now been built and checked against the sequential code site by site, up to $2^{24}$ particles; larger runs with it come next.
+These radii are small, especially in dimension four, where $r$ reaches only 39. At these sizes the fits cannot tell $\log r$ apart from a small power of $r$, or from a sum of terms. An exact faster GPU simulator has now been built and checked against the sequential code site by site, up to $2^{24}$ particles, and the larger runs in the table above are under way with it.
+
+Since these runs, [excursions](../../supplementary/point-source/excursions.pdf) proves that at every finite sleep rate the gap is at least a constant times $\log r$ in every dimension two and higher. If that proof is right, the $\sqrt{\log r}$ fits in dimensions three and four reflect the small radii, and the gap there eventually grows like $\log r$. Only the AI agent that wrote it has checked the proof.

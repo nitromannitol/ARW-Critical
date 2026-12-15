@@ -49,3 +49,26 @@ for (d, qs), v in sorted(series.items()):
     h = v[len(v) // 2 - 1:]
     lx = [math.log(r) for r, _ in h]
     print(f"| {d} | {qs} | {v[0][0]:.0f} to {v[-1][0]:.0f} | {v[0][1]:.2f} to {v[-1][1]:.2f} | {slope(lx, [g for _, g in h]):.2f} | {slope([math.log(x) for x in lx], [math.log(g) for _, g in h]):.2f} |")
+
+# Weighted least-squares fit of the mean gap at all sizes to a + b f(r), with chi^2 per degree of freedom.
+def chi2(pts, f):
+    w = [1 / s ** 2 for _, _, s in pts]
+    x = [f(r) for r, _, _ in pts]
+    y = [g for _, g, _ in pts]
+    W = sum(w); mx = sum(a * b for a, b in zip(w, x)) / W; my = sum(a * b for a, b in zip(w, y)) / W
+    b = sum(wi * (xi - mx) * (yi - my) for wi, xi, yi in zip(w, x, y)) / sum(wi * (xi - mx) ** 2 for wi, xi in zip(w, x))
+    a = my - b * mx
+    return sum(wi * (yi - a - b * xi) ** 2 for wi, xi, yi in zip(w, x, y)) / (len(pts) - 2)
+
+fits = collections.defaultdict(list)
+for (d, q, n), r in rows.items():
+    if len(r) >= 5:
+        qs = next((v for k, v in qname.items() if abs(k - q) < 1e-3), str(q))
+        gap, gse = mean_se([x[3] - x[2] for x in r])
+        fits[(d, qs)].append((mean_se([x[1] for x in r])[0], gap, gse))
+print()
+print("| d | q | $f=\\log r$ | $f=\\sqrt{\\log r}$ | $f=r^{0.2}$ |")
+print("|---|---|---|---|---|")
+for (d, qs), pts in sorted(fits.items()):
+    c = [chi2(pts, f) for f in (math.log, lambda r: math.sqrt(math.log(r)), lambda r: r ** 0.2)]
+    print(f"| {d} | {qs} | {c[0]:.1f} | {c[1]:.1f} | {c[2]:.1f} |")
