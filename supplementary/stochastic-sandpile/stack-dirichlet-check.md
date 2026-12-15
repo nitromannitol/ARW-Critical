@@ -1,6 +1,6 @@
 # Check of The signed stack Dirichlet problem with grouped arrows
 
-I checked the entire argument. This is my own check, with no human or independent review. The TeX source has SHA-256 e02e915bdfa58051a37ef06f5079df414f41e5fc534f71708603e41da8cdcfb0. The compiled PDF has five pages.
+I checked the entire argument. This is my own check, with no human or independent review. The TeX source has SHA-256 26bddc4fb36d9699f749535eb68d9c387cb9e8deb94248c3712fb9b7b3166aa6. The compiled PDF has 5 pages.
 
 ## Question and conventions
 
@@ -31,3 +31,9 @@ For a half-line solution with s zero the right counts alternate sign modulo a an
 ## Computations
 
 I checked the iteration and exact return criterion by exhaustive comparison with ordered tuples for five size and group choices. I checked 700 truncated binomial rows and computed exact finite-cap probabilities through length eight with all branches at a vertex using the same stack. I also tested mixed signs and the middle gluing inequality over all single-group counts for the two- and three-arrow rules. In 4,000 simulations at length 100 and boundary values 0,1 there were 1,466 instances with solutions. I witnessed distinct alternatives by just the disjoint fresh pairs in 1,409 of these. None of the 1,960 trials with exactly one inward arrow had a solution. The theorem permits solutions on this even length, so this last observation alone would not decide existence. All scripts, parameters and outputs are in numerics/stack-dirichlet.
+
+## Prior work review, 15 December 2026
+
+I checked the signed convention against lines 1–80 and parameters against lines 88–116 of harmonic_homogenization.jl, and read the inversion question at NQ5. Friedrich–Levine (3), Theorem 1 and Lemma 2 treat a nonnegative aggregation odometer. Rolla–Sidoravicius Lemmas 1 and 6 and Corollary 7 and Campailla–Forien §§2.3 and 3.1 apply to legal topplings. I checked the two-sided current comparison in Hoffman–Johnson–Junge §4.1 and the signed barrier proof in source. For individual arrows the unrestricted existence assertion is immediate from Tarski’s Theorem 1 after constructing barriers. For grouped arrows the rounded fixed point is only a supersolution, so exact solvability and the exponential current and multiplicity estimates require additional arguments.
+
+I compared the revised source against the published TeX. The title, abstract, all sections from the second through the end of the proofs and the text after the bibliography agree byte for byte. I updated the source hash above. The rebuilt PDF has 5 pages and 9 references. I checked the revised passages in the PDF text and the build log. There were no unresolved references or box warnings. This is still the author’s own check.

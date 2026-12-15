@@ -1,6 +1,6 @@
 # Check of Mixing times of uniformly driven stochastic sandpiles
 
-I checked the entire proof myself. There is no independent review. I checked TeX SHA-256 57f7482f392da7b30d82475cc94ed1a09551bfeb22bc564172aad7e94fa79d0b and its 11-page PDF. The source is self-contained as to the new results.
+I checked the entire proof myself. There is no independent review. I checked TeX SHA-256 bd6b767b592a930c57a6fd6bb029b020e27f2bc5423d8229fb5bd29343833ec5 and its 12-page PDF. The source is self-contained as to the new results.
 
 ## Scope and sources
 
@@ -60,4 +60,10 @@ I solved small transition matrices and invariant laws independently over the rat
 
 ## Citation check, 15 December 2026
 
-I checked the statement and bibliographic details against the description of J. Meisel’s dissertation supplied by the collaboration. I did not consult the dissertation PDF. The reference concerns the limiting critical state of biased activated random walk on the line. The citation is for context only. Removing the added introductory sentence and bibliography entry reproduces the previously checked TeX byte for byte. I rebuilt the PDF with latexmk and pdfLaTeX, checked the printed citation and its link, and found no unresolved references or box warnings. The page count is unchanged.
+I checked the bibliographic details against the description of J. Meisel’s dissertation supplied by the collaboration. I did not consult the dissertation PDF. The reference concerns the limiting critical state of biased activated random walk on the line. The citation is for context only. At that stage I compared the TeX against the previously checked version. I rebuilt the PDF with latexmk and pdfLaTeX, checked the printed citation and its link, and found no unresolved references or box warnings. That citation change alone left the page count unchanged.
+
+## Prior work review, 15 December 2026
+
+The ARW separation estimate at the ordered hitting scale already follows from Bristiel–Salez. I checked the arbitrary subset inequality inside the proof of Lemma 7 on p. 17 and the uncollapsed site sum in the proof of Lemma 8 on p. 18. With uniform drive their parameter R is N. Sorting the former and summing the latter gives the two bounds. Proposition 1 and Lemmas 2–3 compare filling and separation. With r additional sink choices the law is the binomial mixture over the number of interior additions. The same transition from the empty state to the completely sleeping state witnesses equality in Proposition 1 for all times, so thinning preserves that identity. This deduction supplies the separation result for ARW, while the TV lower bound and comparison for periodic chains require the other arguments. I checked the historical NQ3, the ARW cutoff questions, Hoffman–Johnson–Junge–Meisel Theorems 1.1–1.2, Johnson–Junge–Meisel Theorem 1.3, the deterministic cutoff statements, and the signed harmonic equations of Sadhu–Dhar §4 and Campailla et al. §§3–4. The approved dissertation reference remains as in the published source.
+
+I compared the revised source against the published TeX. The title, abstract, all sections from the second through the end of the proofs and the text after the bibliography agree byte for byte. I updated the source hash above. The rebuilt PDF has 12 pages and 16 references. I checked the revised passages in the PDF text and the build log. There were no unresolved references or box warnings. This is still the author’s own check.

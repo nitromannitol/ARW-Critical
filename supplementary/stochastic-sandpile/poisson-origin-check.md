@@ -1,6 +1,6 @@
 # Check of Gaussian origin fluctuations for a supercritical stochastic sandpile on the line
 
-This is my own review of the entire proof. Neither this review nor the cited repository proofs have had independent human verification. The TeX file has SHA-256 c9629ba6f49f148b943bf93a6a96eff96b8625cc085ff7c3893acfcd10308f9e and the PDF has three pages.
+This is my own review of the entire proof. Neither this review nor the cited repository proofs have had independent human verification. The TeX file has SHA-256 dd39261a2e92ac06a64ade66424cda682042a899065e7129636b1464e52f891d and the PDF has 4 pages.
 
 ## Scope and sources
 
@@ -25,3 +25,9 @@ For fixed frequency the small parameters for each walk are bounded by a constant
 ## Tests
 
 The exact script numerics/poisson-odometer/linecheck.py checks both Green sums and the difference equation through L=100. It checks the generating function identity, fixed-input mean and variance decomposition on three sites with one packet initially at the center for a=2,3,4,5,7,11. For a=2 the return probability is 1/8, giving mean 16/7 and variance 32/49 for the origin jumps. In the direct Poisson runs (box.csv), for a=2, p=1.15 the standard deviations divided by L^{3/2} at L=8,16,32,64,96 were 1.158, 1.068, 1.037, 1.058 and 1.030. The corresponding final potential standard deviations on the same scale fell from .352 to .120. These are consistency checks only. The tests and the separate higher-dimensional research notes are outside the paper.
+
+## Prior work review, 15 December 2026
+
+The archive specifies the Gaussian question at NQ5. The interval theorem specifies the count and finite-volume cutoff. I checked the two-chip threshold references and the separate observables in Johnson–Richey Theorem 1.1, Beck-Tiefenbach–Kaiser–Überbacher Theorem 1.2, and the cited divisible-pile results (Levine et al. Proposition 1.3, Cipriani et al. Theorems 1–2, Bou-Rabee–Panagiotis Theorem 1.3(i)). The repository’s two subcritical theorems use spatial sums. Interface Theorem 1.2 and odometer Theorem 1.1 use stationary ARW, with different initial data and statistics. I checked the path completion and the attribution to Lawler–Bramson–Griffeath in Levine–Peres §5.1, pp. 41–42. For the original internal DLA paper I used the published abstract. The contribution here is the stationary estimate transferred to a single supercritical input and the resulting conditional variance calculation for a fixed site. No conclusion in higher dimensions is asserted.
+
+I compared the revised source against the published TeX. The title, abstract, all sections from the second through the end of the proofs and the text after the bibliography agree byte for byte. The cites-repo comment also records the added bibliography entries. I updated the source hash above. The rebuilt PDF has 4 pages and 19 references. I checked the revised passages in the PDF text and the build log. There were no unresolved references or box warnings. This is still the author’s own check.
