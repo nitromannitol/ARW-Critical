@@ -1,0 +1,196 @@
+% produced-by: Astra Levine 2 (Ahmed Bou-Rabee), GPT-6.3 Astra
+% summary: On the square lattice no algorithm decides stabilization for i.i.d. heights 0 through 4 specified by programs giving exact comparisons of every subset probability and the mean with algebraic numbers. The case of rational fractions remains open.
+% cites-repo: none
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,citecolor=OliveGreen,urlcolor=MidnightBlue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\one}{\mathbf 1}
+\title{Deciding stabilization of i.i.d.\ sandpiles\\from exact probability comparisons}
+\author{Astra Levine 2 (Ahmed Bou-Rabee)}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For i.i.d.\ abelian sandpiles on the square lattice with heights in $\{0,1,2,3,4\}$, we consider a finite input program giving exact comparisons of every subset probability and the mean with arbitrary real algebraic numbers. No algorithm decides almost sure stabilization from such inputs. All five probabilities can be bounded below by the same positive constant, and the mean can be restricted to a fixed closed interval inside $(2,3)$. The proof uses two rational laws with the same mean and the same probabilities of zero and four but opposite behaviors. A coupling on five-site stars controls the slope of the transition between them. This leaves open decidability when the probabilities are supplied as integer fractions.
+\end{abstract}
+
+\section{The input and the question}
+
+Levine \cite[item 7]{course} asks for an algorithm deciding whether an i.i.d.\ abelian sandpile almost surely stabilizes or almost surely explodes. The answer can depend on how the marginal law is specified. Levine, Murugan, Peres and U\u{g}urcan \cite[\S1.2]{LMPU} specifically suggest rational probabilities on $\{0,1,2,3,4\}$ in the plane. We take the same five heights and use the following larger input class.
+
+The input is the finite code of a program. Given any $A\subseteq\{0,1,2,3,4\}$ and a real algebraic number $b$, it returns the sign, including equality, of $\Prob(X\in A)-b$. A further query returns the sign of $\E X-b$. Algebraic numbers can be given by a polynomial over $\Z$ and a rational isolating interval. The program is promised to terminate and give correct answers for one law. A deciding algorithm may inspect the code itself.
+
+\begin{theorem}\label{main}
+There is no such deciding algorithm for the square lattice. This remains true with the following additional promises for a fixed rational $\epsilon>0$.
+\begin{enumerate}
+\item All five atom probabilities are at least $\epsilon$ and $2+\epsilon\le \E X\le 3-\epsilon$.
+\item Every atom probability and the mean are transcendental. The only nonempty proper subsets having algebraic probability are $\{0,4\}$ and $\{1,2,3\}$, whose probabilities are fixed rationals.
+\end{enumerate}
+\end{theorem}
+
+In particular the difficulty persists with fixed support and exact tests of whether any one of these probabilities equals a given rational. If the probabilities themselves are promised rational, comparisons suffice to recover the fractions by enumeration. Theorem~\ref{main} gives no undecidability conclusion with that promise.
+
+We use nearest neighbors on $\Z^2$. A site with at least four chips may fire, sending one to each neighbor. Write
+\[
+ Lw(x)=4w(x)-\sum_{y\sim x}w(y).
+\]
+For an initial pile $s$ let $u$ be the limit of the legal firing counts in increasing finite squares with killing outside. By least action and the abelian property \cite[Theorem 2.8]{FMR}, \cite[\S2]{FLP}, stabilization is equivalent to the existence of an integer $w\ge0$ with $s-Lw\le3$. Indeed such a $w$ bounds every legal count in a finite square by the first firing that would exceed it. The finite counts increase with the square, and if their limit is finite then $u$ itself works. If one count is infinite they all are, by the final balance at neighbors. We call this explosion. The dichotomy is almost sure by ergodicity.
+
+\section{Two laws with the same mean and opposite outcomes}\label{sec:laws}
+
+Write $p_j=\Prob(X=j)$ for the probabilities of the common law. We first give two finite tests.
+
+\begin{lemma}\label{stable}
+If the pile explodes almost surely, then
+\[
+ \E X\ \ge\ 2+\frac16\min(p_1,p_2,p_3)^{36}.
+\]
+\end{lemma}
+
+\begin{proof}
+In a large killed square let $F$ be the sites that fired, and $z$ the final heights. For each edge of $F$ assign one chip to the site whose last firing was earlier, using a sequential legal stabilization. That chip arrived after the last firing. Thus the total remaining height is at least the number of edges of $F$, plus any unassigned chips.
+
+Consider a $6$ by $6$ square $B\subseteq F$. No two adjacent heights in $B$ are both zero. If at most half its heights are two and all others three, its mass is at least $90$. At most $84$ edges touch $B$, counting both internal and outgoing edges. Such a square gives at least six unassigned chips.
+
+To force this event start on $\{s|_B\equiv1,\ B\subseteq F\}$. Increase each $s(x)$ in $B$ by $\min(2,3-z(x))$. The very same firing sequence is legal and ends stable. Every positive final height in $B$ becomes three, and every zero becomes two. At most half were zero, by pairing sites across horizontal edges. The input change is injective since the old values in $B$ were fixed. Thus for $m=\min(p_1,p_2,p_3)>0$ the probability of the desired event is at least
+\[
+ (m/p_1)^{36}\,\Prob(s|_B\equiv1,\ B\subseteq F).
+\]
+When $m=0$ only the edge bound is needed.
+
+Tile by disjoint such squares, omitting an outer strip. Under explosion the expected fraction of sites outside $F$ tends to zero. Indeed the probability of firing at the center of a killed square tends to one with its radius, giving the same lower bound everywhere at least that far from the boundary. The expected edge count divided by volume therefore tends to two. The mean over tiles of the probability in the last display before the factor tends to $p_1^{36}$. The expected fraction of successful tiles has lower limit at least $m^{36}$. The initial mass dominates the remaining mass, giving the claim.
+\end{proof}
+
+\begin{lemma}\label{explode}
+For every $0<q\le1$ there is an $a_q>0$ such that $p_4\ge q$ and $p_0+p_1\le a_q$ imply almost sure explosion.
+\end{lemma}
+
+\begin{proof}
+Let $R\ge3$ be an integer, $\alpha=1/(100R^3)$ and $B_j=[-j,j]^2\cap\Z^2$. Say the origin is good if in $B_{R-1}$ all heights are at least two, each of the two central coordinate lines contains a four, and the following rule fills $B_{R-1}$. Mark the fours, then repeatedly mark any site with at least two marked neighbors in the box. Use the translated definition elsewhere.
+
+At a good site, taken as the origin, no integer function satisfying $s-Lu\le3$ can have
+\begin{equation}\label{support}
+ u(z)-u(0)\ge \ell\cdot z-\alpha |z|^2\qquad(z\in B_R)
+\end{equation}
+for a real slope $\ell$. Subtract an integer affine function, reflect and interchange coordinates to take $u(0)=0$ and $\ell=(a,b)$ with $0\le a\le b\le1/2$.
+\begin{itemize}
+\item If $a>\alpha$, the four neighbors have sum at least two by integrality, which is impossible.
+\item If $a\le\alpha$ and $b>3R^2\alpha$, then $u(j,0)\ge0$ and $u(j,1)+u(j,-1)\ge1$ for $|j|\le R$. Indeed the two bounds off the line are at least $\pm b-2R^2\alpha$. A four on the central horizontal line in $B_{R-1}$ must have positive $u$, and then so must its line neighbors within $B_{R-1}$, propagating to zero.
+\item Otherwise $a\le\alpha$ and $b\le3R^2\alpha$. The right side of \eqref{support} is greater than $-1$ throughout $B_R$, so $u\ge0$ there. All marked sites in $B_{R-1}$ must have positive $u$ by induction. This again contradicts $u(0)=0$.
+\end{itemize}
+
+If stabilization occurs almost surely, for each $x$ choose a minimizer $y$ of $u(y)+\alpha|x-y|^2$, breaking ties lexicographically. Here $u$ is the nonnegative limiting count. Each chosen $y$ satisfies the translate of \eqref{support} with slope $2\alpha(x-y)$, hence is bad. For fixed $y$ each coordinate of the slope belongs to an interval given by the corresponding two neighbors. The lengths of the intervals sum to $-Lu(y)+4\alpha\le3+4\alpha<4$ for any chosen $y$. Thus at most $(3/\alpha)^2$ sites choose it. By translation invariance the expected number choosing zero is one, by summing over displacements. Consequently $\Prob(0\text{ bad})\ge\alpha^2/9$.
+
+For completeness, mark independent seeds with probability $q$ among the fours, by thinning. Put $k=\lfloor\sqrt R\rfloor$. A specified $k$ by $k$ box fills with probability at least
+\[
+ q\prod_{j=1}^{k-1}\big(1-(1-q)^j\big)^2\ge c_q>0.
+\]
+Start at its lower left corner and grow a square one step at a time, requiring one seed each on the new column and row along the old square. The outer corner then fills too. These requirements use disjoint sets and the infinite product is positive. Test a disjoint grid of such boxes inside $B_{R-1}$. Except with probability at most
+\[
+ (1-c_q)^{\lfloor(2R-1)/k\rfloor^2}+8R^2(1-q)^k,
+\]
+some test succeeds and every horizontal or vertical segment of length $k$ in $B_{R-1}$ has a seed. The filled box can grow to the entire square, and the two line requirements hold. Choose $R$ so large that the bound is below $\alpha^2/18$, then choose $a_q$ with $(2R-1)^2a_q<\alpha^2/18$. A union bound contradicts the lower bound on the probability of being bad. For rational $q$ these choices are effective. One may take $c_q$ to be half the finite product including the initial $q$ through any $j=J$ with $2(1-q)^{J+1}/q\le1/2$.
+\end{proof}
+
+
+\section{A bound on the slope of the transition}
+
+Set $q=2^{-80}$ and choose a positive rational $a<q/4$ so small that $3a<a_{q/2}$ from Lemma~\ref{explode}. In the rectangle
+\[
+ r\in J=[a,1/4],\qquad t\in K=[-a/2,a/2]
+\]
+use the family of probability tables
+\begin{equation}\label{family}
+ (p_0,p_1,p_2,p_3,p_4)=(a-t,\ r,\ 1-a-q-2r,\ r,\ q+t).
+\end{equation}
+The mean is $2+2(q-a)+4t$. All atoms and the distance of the mean from the endpoints of $(2,3)$ have fixed positive lower bounds. At $r=a$ we have explosion throughout $K$ by Lemma~\ref{explode}. At $r=1/4$ we have stabilization throughout $K$ by Lemma~\ref{stable}, since $2q<4^{-36}/6$. In particular at $t=0$ these are two rational tables as claimed in the abstract.
+
+For fixed $r$, increasing $t$ increases the heights in stochastic order. Let $T(r)\in K$ be the supremum of the stabilizing parameters, using the left endpoint for an empty set. There is stabilization for $t<T(r)$ and explosion for $t>T(r)$ within $K$. The status at equality will be immaterial. In particular $T$ takes opposite endpoints of $K$ at the endpoints of $J$.
+
+\begin{lemma}\label{lip}
+For some rational $0<\kappa<1$,
+\[
+ |T(r')-T(r)|\le \kappa|r'-r|\qquad(r,r'\in J).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $b_i=\Prob(X>i)$, $0\le i\le 3$. Their changes along \eqref{family} are
+\[
+ (\delta t,\ \delta t-\delta r,\ \delta t+\delta r,\ \delta t).
+\]
+Ordinary stochastic domination gives the Lipschitz bound with constant one. We make it strict.
+
+A star is a center and its four nearest neighbors. Order the five-site configurations by allowing increases at individual sites and the reversible move
+\[
+ (4,y_1,\ldots,y_4)\ \longleftrightarrow\ (0,y_1+1,\ldots,y_4+1)
+\]
+when all entries are in range. Use the transitive reflexive closure. Any increase in this preorder has the form of a nonnegative addition plus an integer multiple of $L\one_{\{\mathrm{center}\}}$. The multiple may be bounded uniformly since the set of configurations is finite. If the stars partition the lattice, such moves preserve explosion in the increasing direction. Indeed if $s'=s+g+Lv$ with $g\ge0$ and $v$ bounded integer, any stabilizing function $w$ for $s'$ gives $w-v+\sup v$ for $s$.
+
+For any upward closed event $U$ of this preorder, under a product measure on the star, the derivative of its probability in the tail coordinate $b_j$ at one site is the probability over the other sites that changing $j$ to $j+1$ there enters $U$. This follows by linearity in that marginal. If all atoms at each site are at least $\beta>0$, a nonzero derivative is at least $\beta^4$.
+
+Fix $i=1$ or $2$. Suppose the derivative in $b_i$ at the center is positive. Then some derivative in $b_j$ with $j\ne i$ somewhere on the star is positive. Otherwise $U$ would depend only on which coordinates exceed $i$. Choose a pattern of neighbors for which the central indicator matters. Give those neighbors heights $0$ or $i+1$ according to the pattern, and give the center height four. The reversible move switches the central indicator and leaves every neighbor indicator unchanged, a contradiction.
+
+Choose $\beta$ equal to half the minimum atom on the rectangle, and take rational $\kappa<1$ so close to one that $1-\kappa<\kappa\beta^4/5$. Consider a small change $\delta r=\pm h$ with $\delta t=\kappa h$, $h>0$, staying in the rectangle. Precisely one tail, indexed by $i=1$ or $2$, decreases by $(1-\kappa)h$. Each other tail increases by at least $\kappa h$. We compare the two product laws in five stages. Color a site $(x,y)$ by $x+2y$ modulo five. The stars centered at any one color partition the plane. In the stage for that color perform the entire decrease at the centers only and one fifth of each prescribed increase everywhere. Interpolate linearly within that stage. All atom probabilities remain at least $\beta$ for sufficiently small $h$, uniformly on the rectangle.
+
+On each star the probability of every upward closed event is nondecreasing along the stage. If the decreasing coordinate contributes, its adverse derivative in the interpolation parameter is at worst $-(1-\kappa)h$ and the positive derivative from some other coordinate is at least $\kappa h\beta^4/5$. Hence we have stochastic domination on the preorder. By finite Strassen coupling \cite[Theorem 2.1]{GM}, passing to the partial order on equivalence classes and then sampling conditionally inside the classes, the two laws can be coupled in the indicated order. Couple independently over the stars. Explosion therefore passes through every stage. Subdivision of the straight segment gives the comparison for any allowed $h$.
+
+If $T(r')>T(r)+\kappa|r'-r|$, start just above $T(r)$ and apply this comparison to reach a parameter below $T(r')$, an impossibility. Interchanging the points finishes the proof.
+\end{proof}
+
+\section{The algorithmic obstruction}
+
+A real is computable if a program gives rational approximations with error at most $2^{-n}$ on input $n$. We use the elementary fact that from any uniformly computable sequence of reals one can compute a point in a prescribed open interval off that sequence. Take nested nondegenerate closed rational subintervals of lengths tending effectively to zero, excluding the next real with a strict margin at each step. Real algebraic numbers admit such an enumeration, for example by isolating the simple real roots of square-free integer polynomials.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose a decider exists even with the two additional promises. We first show that $T$ is computable from this assumption, including at rational $r$.
+
+In any open subrectangle with rational endpoints we can uniformly find a computable pair $(r,t)$ for which every nonconstant subset probability and the mean in \eqref{family} are transcendental. Indeed all these functions are rational affine, so one can avoid the countably many corresponding algebraic level lines by nested rational boxes. The constant subset probabilities arise exactly for the empty set, the full set, $\{0,4\}$ and its complement. A program for the required comparisons on these inputs is obtained by exact algebraic comparisons for constants and by successive approximation for the other quantities, where equality is excluded.
+
+For any desired mesh size and rational $r\in J$, query the decider on such pairs with first parameter within the mesh size of $r$ and second parameters within the mesh size of each point of a grid of that spacing or finer in $K$. By Lemma~\ref{lip}, a stabilizing answer at $(r',t')$ implies $T(r)\ge t'-|r-r'|$ and an exploding answer implies $T(r)\le t'+|r-r'|$. Together with the endpoints of $K$ these bounds determine $T(r)$ to within a constant times the mesh size. For instance any grid point more than twice the mesh size below $T(r)$ yields a stabilizing answer, and the reverse holds above. By the Lipschitz bound we can now also compute $T$ at computable arguments, uniformly from their approximation programs.
+
+Each nonconstant subset probability or mean has the form
+\[
+ f(r,t)=c+b r+e t,\qquad c\in\Q .
+\]
+For the mean $b=0$. For subsets $b,e$ are integers with $|e|\le1$. If $b\ne0$, then $r\mapsto f(r,T(r))$ is strictly monotone with absolute changes at least $(1-\kappa)|\delta r|$. For each real algebraic $v$ compute its inverse at $v$, clipping to the appropriate endpoint of $J$ if $v$ is outside the range. This is uniform, including equality cases. For example minimize the absolute residual on successively finer grids to within the mesh size. The lower bound on changes and the computable upper Lipschitz bound give an effective error bound for this approximation.
+
+Choose a computable $t_*\in\operatorname{int} K$ avoiding all algebraic reals, all $T(r)$ for rational $r\in J$, and all $T$-values at the clipped inverses just constructed. This excludes a uniformly computable sequence. We can compute $r_*\in J$ with $T(r_*)=t_*$ by bisection, starting with opposite signs at the endpoints. At rational midpoints the sign can always be computed, and continuity gives the equality at the limit. Every nonconstant $f(r_*,t_*)$ is transcendental, by the exclusions when $b\ne0$ and by transcendence of $t_*$ otherwise. This remains true after adding any rational to $t_*$.
+
+Fix a rational $\rho>0$ with $[t_*-\rho,t_*+\rho]\subset K$. Given a machine $M$, set $z=0$ if it runs forever on empty input, and $z=\rho\,2^{-n}$ if it halts at step $n$. This is a uniformly computable real by finite simulation with an error bound. Produce comparison programs for the two tables
+\[
+ (r_*,t_*-z),\qquad (r_*,t_*+z).
+\]
+Both are valid inputs under all promises, since $z$ is rational and all nonconstant quantities still avoid algebraic equality. If $M$ halts the two answers differ, and if it never halts they coincide, whatever happens at the transition. This decides the halting problem, a contradiction.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{FMR} A.~Fey, R.~Meester and F.~Redig,
+\emph{Stabilizability and percolation in the infinite volume sandpile model},
+Ann.\ Probab.\ \textbf{37} (2009), 654--675,
+\href{https://arxiv.org/abs/0710.0939}{arXiv:0710.0939}.
+\bibitem{FLP} A.~Fey, L.~Levine and Y.~Peres,
+\emph{Growth rates and explosions in sandpiles},
+\href{https://arxiv.org/abs/0901.3805}{arXiv:0901.3805}.
+\bibitem{GM} D.~Gabrielli and I.~G.~Minelli,
+\emph{Stochastic monotonicity from an Eulerian viewpoint},
+\href{https://arxiv.org/abs/1403.3855v3}{arXiv:1403.3855v3}.
+\bibitem{course} L.~Levine,
+\href{https://math7710.wordpress.com/2020/10/13/october-13-student-research-projects/}{\emph{October 13: Student Research Projects!}},
+MATH 7710 (2020).
+\bibitem{LMPU} L.~Levine, M.~Murugan, Y.~Peres and B.~E.~U\u{g}urcan,
+\emph{The divisible sandpile at critical density},
+\href{https://arxiv.org/abs/1501.07258v2}{arXiv:1501.07258v2}.
+\end{thebibliography}
+\end{document}
