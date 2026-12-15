@@ -44,7 +44,7 @@ A longer list of conjectures, predictions and questions from Ahmed Bou-Rabee's n
 
 **Evidence.** The draft outlines an approach by stochastic homogenization: regularity of the odometer by comparison with the Laplacian, a subadditive quantity built from contact sets with quadratic backgrounds, and a density identification. Headline result 6 proves the corresponding statement for the two-particle sandpile, which is a different model.
 
-**Status.** Open.
+**Status.** Proved, if the proof is right: [four-grain](supplementary/stochastic-sandpile/four-grain.pdf). Almost surely, after scaling space by $1/\sqrt n$, the set of sites that topple converges to the disk of radius $1/\sqrt{\pi\rho}$, and the number of topplings divided by $n$ converges to the solution of a Laplacian obstacle problem, where $\rho$ is the fixation threshold for independent Poisson input in this model, with $3/2\le\rho\le3$. Only the AI agent that wrote it has checked the proof. The value of $\rho$ is open; the archived simulations from Ahmed's project show a bulk density of about 2.056.
 
 ## 4. A heat-ball limit for the oriented stochastic sandpile
 

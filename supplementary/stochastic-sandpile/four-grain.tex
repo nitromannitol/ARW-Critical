@@ -1,0 +1,496 @@
+% produced-by: Astra 2019 (Ahmed Bou-Rabee), GPT-6.3 Astra
+% summary: In the planar four-chip stochastic sandpile the point-source odometer converges almost surely to a Laplacian obstacle solution and the toppled set to the disk of area reciprocal to the Poisson fixation threshold.
+% cites-repo: supplementary/stochastic-sandpile/planar-sandpile.pdf
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[margin=1.05in,headheight=15pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=OliveGreen,urlcolor=MidnightBlue]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={The disk and the odometer for the four-chip stochastic sandpile}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rd}{\mathrm{d}}
+\newcommand{\rhoc}{\rho_{\mathrm c}}
+\newcommand{\ts}{\mathsf t}
+\title[The four-chip stochastic sandpile]{The disk and the odometer for the\\ four-chip stochastic sandpile}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+Start $n$ chips at the origin of the square lattice. A site with at least four chips sends four of them to independently chosen uniform neighbors. We prove an almost sure disk theorem, including inner and outer bounds for the sites that topple. The scaled toppling count converges to the solution of a Laplacian obstacle problem. The limiting height in the disk, in the sense of weak convergence, equals the fixation threshold for independent Poisson input. A key step uses random walks to mix departure counts modulo four before stabilizing a square. The last degree of freedom is an alternating sum over the two lattice classes.
+\end{abstract}
+\maketitle
+
+\section{Statement and method}
+
+Give every site of $\Z^2$ an infinite stack of directions, all independent and uniform on the four coordinate directions. A legal toppling at a site holding at least four chips removes four and sends each along the next available direction there, using four entries. Write $T_n$ for the number of topplings at each site, $U_n=4T_n$ for the number of departures, $\eta_n$ for the final heights, $A_n=\{T_n>0\}$ and $V_n$ for the sites ever holding a chip. The initial state is $n\ind_{\{0\}}$.
+
+For iid Poisson initial counts of mean $p$, independent of the stacks, use growing centered squares with chips killed on exit. Define $\rhoc$ as the supremum of the $p$ for which the numbers of topplings at the origin stay bounded almost surely. We prove the threshold characterization below in these stack terms. Write $B_a=\{x\in\R^2:|x|<a\}$ for a Euclidean disk.
+
+\begin{theorem}\label{main}
+We have $3/2\le\rhoc\le3$. Put $R=\sqrt n$ and $r=(\pi\rhoc)^{-1/2}$. Almost surely on the common stack space every finite point source stabilizes in finitely many moves, and the following conclusions hold as $n\to\infty$.
+\begin{enumerate}
+\item The rescaled toppling counts $T_n(\lfloor Rz\rfloor)/n$ converge locally uniformly off $0$ and in $L^1(\R^2)$ to
+\begin{equation}\label{profile}
+ v(z)=
+ \begin{cases}
+ \displaystyle\frac{1}{2\pi}\log\frac{r}{|z|}
+           +\frac{\rhoc}{4}(|z|^2-r^2),&0<|z|<r,\\[3pt]
+ 0,& |z|\ge r .
+ \end{cases}
+\end{equation}
+Here $v(0)=+\infty$. With $g(z)=\rhoc |z|^2/4-(2\pi)^{-1}\log|z|$, the continuous extension of $v-g$ is the least superharmonic majorant of $-g$. In distributions,
+\[
+ v\ge0,\qquad -\Delta v\ge\delta_0-\rhoc,\qquad
+ -\Delta v=\delta_0-\rhoc\quad\text{on }\{v>0\}.
+\]
+\item The finite measures $n^{-1}\sum_x\eta_n(x)\delta_{x/R}$ converge weakly to $\rhoc\ind_{B_r}\,\rd z$.
+\item For every $0<\eps<r$, eventually
+\[
+ B_{(r-\eps)R}\cap\Z^2\ \subseteq\ A_n\ \subseteq\ V_n\
+                  \subseteq\ B_{(r+\eps)R}\cap\Z^2 .
+\]
+\end{enumerate}
+\end{theorem}
+
+This answers the point-source question of Bou-Rabee \cite{draft}. His random-background result \cite[Theorem 9.2]{AB} concerns deterministic redistribution. With independent routing, even the curvature in the interior requires a probabilistic argument. Every toppling has the right \emph{mean} effect for the Laplacian. The missing information is the height left behind when toppling stops.
+
+We adapt the square comparison and concentration argument of the two-chip paper \cite[Sections 2--8]{planar}, giving the details for this model. The reference experiment is the general-threshold sampler of Campailla and Forien \cite[Theorem 2.3 and Section 3.1]{CF}. At each site start with three chips and an independent uniform phase in the first group of four departures. We show how to realize this experiment inside a square with sufficiently large prescribed exterior departure counts. We mix the residues along a spanning tree, then use exit-time parity to mix the remaining coordinate. We also derive a lower bound for the density directly from the sampler. We use no shape or threshold theorem for a different number of chips.
+
+Sections~\ref{sq} and~\ref{mixsec} reduce the problem to concentration of one random variable per scale. Section~\ref{consec} proves this by comparing a large square with many disjoint smaller ones. All independence assertions concern tests with \emph{prescribed} data. The true exterior counts may depend on every stack inside a test square. Section~\ref{critsec} identifies the density, and Sections~\ref{killed} and~\ref{remove} give the point-source limit and rule out distant topplings.
+
+\section{Comparison on a square}\label{sq}
+
+\subsection{Individual steps}
+A site with phase $h\in\{0,1,2,3\}$ can send one chip when its height is at least $4-h$. The step consumes one stack entry and increases $h$ by one modulo four. Thus stability at a site means height at most $3-h$. Starting at phase zero, one may perform each toppling in four consecutive legal steps. Along a legal sequence starting with three chips and arbitrary phase, or with any number and phase zero, a site of positive phase $h$ always has at least $4-h$ chips. This follows by induction over steps. Thus every legal stabilization of these data ends with all phases zero.
+
+In any fixed stacks a vector of nonnegative departure counts which leaves all sites stable bounds the departure counts of every legal sequence from the same data. Just before a first violation at a site, its phase is the comparison phase and it has received at most the comparison arrivals. This precludes the step. In particular the comparison vector may come from moves ignoring the threshold. Two legal stabilizations coincide in counts and final state. Increasing initial heights at fixed phases, or enlarging a killing domain, preserves legality of the old steps and can only increase the odometer.
+
+At each step a procedure choosing its next departure site from the history so far and any independent auxiliary randomness sees a fresh uniform direction. The remaining tails have product law independent of this history, also at finite stopping times by splitting according to the stopping time. In a finite square the sum over present chips of the mean walk exit time from their locations has drift $-1$ at each move of a chip, including any move ignoring the threshold. Stopping at bounded times gives a finite expected number of steps for stabilization from any fixed finite input.
+
+Write $Q_l(x)=\{y\in\Z^2:\|y-x\|_\infty<l\}$, $Q_l=Q_l(0)$, for integers $l\ge2$. For $Q=Q_l(x)$ write $\partial Q$ for its exterior nearest-neighbor boundary, $\bar Q=Q\cup\partial Q$, and $d_Q(y)$ for the number of missing neighbors at $y\in Q$. For a nonnegative real function $b$ on $\partial Q$, take the first $\lfloor b(z)\rfloor$ directions at each $z\in\partial Q$ and add all arrivals into $Q$ to the initial data there. Denote by $W_Q(b)$ the individual departure counts in the resulting stabilization killed on exit. We can also round upward when specified. For a larger stabilization with departure counts $U$ using the same stacks and the same original heights and phases in $Q$,
+\begin{equation}\label{bracket}
+ b_-\le U\le b_+\ \text{on }\partial Q
+ \quad\Longrightarrow\quad W_Q(b_-)\le U\le W_Q(b_+)\ \text{in } Q
+\end{equation}
+with outward rounding. Indeed with all actual arrivals added initially the restricted sequence is legal with the same stable endpoint. Each bound works separately. For an upper comparison the square may even cross the killing boundary, taking $U=0$ outside and extending the initial data by any nonnegative heights. The restricted steps are then a legal partial sequence. For deterministic choices of $b$, experiments on disjoint $\bar Q$ are independent whenever their initial data are independent and independent of the stacks.
+
+\subsection{The transport error}
+Let $P$ be simple random walk averaging, $P_Q$ its killed version, $G_Q=(I-P_Q)^{-1}$, $H_Q$ harmonic extension from $\partial Q$ and $\tau_Q=G_Q\ind_Q$. Write $\ts_l=\tau_Q(x)$ at the center. We use
+\begin{align}
+ J-H_QJ&=G_Q\big(((I-P)J)|_Q\big),\qquad G_Qd_Q=4\ind_Q,\label{identity}\\
+ l^2\le \ts_l&\le 2l^2,\qquad
+ \tau_Q(y)\le2(l^2-\|y-x\|_\infty^2),\qquad
+ 0\le G_Q(y,z)\le C\log l .\label{green}
+\end{align}
+The first line follows by applying $I-P_Q$ to zero-boundary functions. The time bounds follow by stopping squared displacement minus time and the square of a coordinate relative to $x$ minus half the time. The last bound follows from the potential kernel formula and asymptotics in \cite[Proposition 4.6.2(b), Theorem 4.4.4]{LL}.
+
+Below, constants $C,c>0$ can change between bounds. A probability is \emph{negligible} at scale $l$ if it is $O_N(l^{-N})$ for every $N$. For the preliminary estimates we give the stronger bound $C\exp(-l^a)$ for some absolute $a>0$, decreasing $a$ as necessary.
+
+\begin{lemma}\label{transport}
+Start with heights $\xi\ge0$ in $Q$ with $\|G_Q\xi\|_\infty\le l^{5/2}/2$, independent of the interior directions. For a fixed procedure moving available chips with fresh directions and killing on exit, let $D$ and $\zeta$ be the current departure counts and heights. Except with probability at most $C\exp(-l^a)$, throughout the procedure
+\begin{equation}\label{mart}
+ \|D-G_Q(\xi-\zeta)\|_\infty\le l^{3/2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Stop on reaching $\lceil l^{5/2}\rceil$ departures anywhere. For the component at $z$ take $f=G_Q(z,\cdot)$, extended by zero. A move from $y$ to $Y$ changes that component of the difference by $f(Y)-Pf(y)$. This centered increment is bounded by $C\log l$. The predictable quadratic variation is at most
+\[
+ \lceil l^{5/2}\rceil\sum_{y\in\Z^2}\frac14\sum_{w\sim y}(f(w)-f(y))^2
+ =2\lceil l^{5/2}\rceil G_Q(z,z).
+\]
+The equality is summation by parts. Freedman's inequality \cite[Theorem 1.1]{Tropp} in both signs gives a bound $2\exp(-c l^{1/2}/\log l)$ per component. Sum over $z$. On the event of \eqref{mart} the stopping cap cannot be reached for large $l$ since $G_Q\zeta\ge0$.
+\end{proof}
+
+We use either three chips everywhere ($p=3$), or independent Poisson counts of mean $0\le p\le4$ (including the empty state). For the former take iid uniform phases independent of the directions. For the latter use zero phases and counts independent of the directions. For each deterministic $0\le b\le l^{9/4}$ and either rounding, except with probability $C\exp(-l^a)$,
+\begin{equation}\label{approx}
+ W_Q(b)=H_Qb+G_Q(p-\eta)+O(l^{3/2})
+\end{equation}
+uniformly in $Q$, where $\eta$ is the final field. To see this, the potential of the interior input differs from $p\tau_Q$ by at most $l^{3/2}$ with the stated error probability. For the Poisson case a Green row $w$ satisfies $\sum w_i^2\le C l^2\log l$, and the log moment generating function of the centered sum is at most $C\lambda^2\sum w_i^2$ for $|\lambda|\max w_i\le1$. Take $|\lambda|=c/(\sqrt l\log l)$. The arrivals $F$ from the exterior are sums of at most $2(l^{9/4}+1)$ indicators per inner boundary site. Their errors from their means are at most $l^{3/2}$ per site by the same martingale inequality. Since $G_Q\E F$ is the harmonic extension of the rounded $b$, \eqref{identity} gives $\|G_QF-H_Qb\|_\infty\le 4l^{3/2}+1$. The combined input potential is therefore at most $l^{9/4}+8l^2+O(l^{3/2})$, within the cap for large $l$. Now apply Lemma~\ref{transport} conditionally on the input. All probability bounds are uniform for individual prescribed tests.
+
+\section{The response to large boundary values}\label{mixsec}
+
+On $Q_l$, start with three chips at every site and iid uniform phases, independent of the stacks. Use no exterior input. Write $S_l$ for the departure counts and set
+\[
+ Z_l=S_l(0)/\ts_l .
+\]
+By \eqref{approx}, $0\le Z_l\le3+C l^{-1/2}$ except with probability $C\exp(-l^a)$.
+
+\begin{lemma}\label{invariant}
+For the terminal heights $\eta$ of this experiment, $\E\eta(y)\ge3/2$ at every site. In particular $\E Z_l\le3/2$.
+\end{lemma}
+\begin{proof}
+Use the addition argument of \cite[Sections 3.1 and 4]{CF}. Add one chip at a fixed $y$. It can walk all the way to exit above the threes, ignoring phases. Conditional on that path, the modified phases are still independent uniform residues, and the remaining directions are fresh. Alternatively one may stabilize first and then add the chip, because the first stabilization can be performed while withholding it. All final phases of the first stabilization are zero. Thus the final law is invariant under ordinary addition at $y$ followed by stabilization. For $j=0,1,2$, if the old height at $y$ was $j$ the new one is $j+1$. Hence $\PP(\eta(y)=j+1)\ge\PP(\eta(y)=j)$, giving the claimed mean. Expected mass balance gives $\E S_l=G_{Q_l}(3-\E\eta)$. Each revealed step has the prescribed mean and the expected total number is finite, as shown in Section~\ref{sq}.
+\end{proof}
+
+The next lemma concerns counts \emph{before} stabilizing the threes. Uniformity of these counts does not imply uniform terminal heights. For the sign walk on an interval see \cite[Section 4, Definition 4]{CKSU}. We extend the two-step bridge argument of \cite[Lemma 3.2]{planar} to residues modulo four.
+
+\begin{lemma}\label{mix}
+Launch a finite deterministic list of independent walks in $Q=Q_l(x)$, with at least $l^2d_Q(y)$ starts at each $y$. Kill them on exit. The sum of their departure vectors modulo four has total variation distance at most $C\exp(-l^a)$ from the uniform distribution on $(\Z/4\Z)^Q$.
+\end{lemma}
+\begin{proof}
+Reserve two groups of $\lfloor l^2/3\rfloor d_Q(y)$ walks per site. Extra independent walks can only decrease the distance to uniform. In the first group insert independent holds with probability $1/2$ per unit of time, leaving the original jumps in order. Holds are never counted. Observe the lazy walks at even times, with exterior sites absorbing.
+
+For each $z\in Q$ the expected total visits there before killing, at all times, are
+$2\lfloor l^2/3\rfloor(G_Qd_Q)(z)$ by symmetry. At least a third in expectation are at even times since an odd visit is followed by a hold with probability $1/2$. From the first even observation at $z$ a walk makes at most $2G_Q(z,z)$ further observations there in expectation, including that one. Thus the sum of probabilities of an even observation at $z$ over the walks is at least $c l^2/\log l$. At the first such observation the probability of returning two steps later is at least $1/4$. Independence across walks and a lower-tail bound for independent indicators (also \cite[Theorem 1.1]{Tropp}) give at least $c l^2/\log l$ observed two-step segments from $z$ to $z$ simultaneously for every $z$, with failure probability at most $C l^2\exp(-c l^2/\log l)$.
+
+Fix a spanning tree of $Q$ and assign each edge to one endpoint. Partition enough of the returning segments at each vertex among its assigned edges to give each edge at least $c l^2/\log l$ segments. The assignments depend only on the observed paths. Conditional on these paths, intermediate states are independent bridges. On a segment assigned to $\{z,w\}$ at $z$, the alternatives of two holds and a round trip via $w$ have respective probabilities at least $1/4$ and $1/64$, by their probabilities before conditioning on return. Their contributions are $0$ and $e_z+e_w$, with $e_z$ a coordinate vector. Thus each bridge law contains a mixture component of weight $1/32$ which makes this choice by a fair coin. Use independent mixture indicators. With the same type of failure bound there are at least $c l^2/\log l$ such coins per tree edge. Condition further on the indicators and all other bridge outcomes.
+
+A sum of $m$ fair bits modulo four is within $C2^{-m/2}$ of uniform by the four-term Fourier inversion formula, since the nontrivial Fourier multipliers are $(1\pm i)/2$ and $0$. The independent edge coefficients are therefore jointly within $C l^2\exp(-c l^2/\log l)$ of uniform, by summing the distances. The tree columns $e_z+e_w$ give a bijection from these edge residues onto the kernel of
+\[
+ \Lambda(v)=\sum_{z\in Q}(-1)^{z_1+z_2}v_z\pmod 4.
+\]
+Indeed, remove a leaf after matching its coordinate with the unique incident column. The equation $\Lambda=0$ forces the last coordinate. This works over $\Z/4\Z$ without division. The first group's sum is therefore close to uniform on a translate of this kernel, with the translate allowed to depend on the conditioning.
+
+For a walk starting at $y$, $\Lambda$ of its contribution is zero for even exit time and $(-1)^{y_1+y_2}$ for odd exit time, by alternation. At an inner boundary site the probabilities of exit in one and in two steps are at least $1/4$ and $1/16$, respectively, the second by moving along a side before exiting. Each nonconstant character of $\Z/4\Z$ distinguishes $0$ from both $1$ and $-1$, so its value on this contribution has expectation of modulus at most $1-c$. Multiplying over the independent second group makes $\Lambda$ uniform up to $C\exp(-c l^2)$ in total variation. Convolution with this group and averaging the conditioning proves the result.
+\end{proof}
+
+\begin{proposition}\label{high}
+For either type of interior data in \eqref{approx} and any deterministic exterior data
+\begin{equation}\label{range}
+ 32l^2\le b\le l^{9/4},
+\end{equation}
+one may couple the experiment with a translated copy $S'_l$ of $S_l$ so that, with failure probability at most $C\exp(-l^a)$,
+\begin{equation}\label{couple}
+ W_Q(b)=H_Qb+(p-3)\tau_Q+S'_l+O(l^{3/2})
+\end{equation}
+uniformly on $Q$. Either rounding is allowed.
+\end{proposition}
+\begin{proof}
+For the initial field of threes with independent uniform phases, route each arrival to exit over the threes. As in Lemma~\ref{invariant}, the remaining odometer has law $S_l$. By \eqref{mart} and the bound for $G_QF$, the walks contribute $H_Qb+O(l^{3/2})$. This case also holds for $0\le b\le l^{9/4}$.
+
+For the Poisson field, withhold $F-\lfloor F/2\rfloor$ at the boundary and first move chips only at heights at least four, one step at a time, ignoring phase, until the heights are at most three. The moves are legal, also if the withheld chips are left motionless. By the arrival estimate following \eqref{approx}, except with the stated error, $F(y)\ge6l^2d_Q(y)$ and $G_Q\lfloor F/2\rfloor\ge16l^2-O(l^{3/2})$. Here rounding on the inner boundary costs at most $4$ in potential. The terminal potential of this stage is at most $3\tau_Q\le6l^2$. Lemma~\ref{transport} thus gives positive departure counts throughout $Q$. Each site which sent a chip retains at least three, so all heights are three.
+
+Now let the withheld arrivals walk individually to exit. Whenever the square has filled and the withheld counts meet the lower bound of Lemma~\ref{mix}, the walks are legal and independent in law given this history. Apply Lemma~\ref{mix}. The previous phases are fixed in that history. By maximal coupling the new phases can be matched to a vector with uniform product law conditional on the pre-walk history, with the stated error. This coupling uses only the walks, past data and auxiliary randomness. Consequently the remaining tails are independent of the coupled residues. Stabilize the threes on those tails with the coupled uniform phases to obtain $S'_l$. On histories where the preparation for the walks failed, instead sample $S'_l$ independently. This gives the required marginal law on the entire probability space.
+
+Up to the end of the walks, counting withheld chips as present from the start, \eqref{mart} gives the contribution $H_Qb+(p-3)\tau_Q+O(l^{3/2})$ on success, using the same input estimates as in \eqref{approx}. This bound is applied to the procedure before conditioning on any of its successes. Taking the union of the error events gives \eqref{couple}.
+\end{proof}
+
+\section{Concentration of the central departure count}\label{consec}
+
+We give the scale argument since this is where dependence on the exterior is most consequential. The full initial field is useful for two reasons. Its response differs from $S_l$ just by an almost harmonic term, and on restricting to smaller squares one again has the same initial law. The argument in this section follows \cite[Sections 4 and 5]{planar}.
+
+\subsection{Deterministic approximation}
+We record the estimates of \cite[Section 4.1 and Lemma 4.2]{planar} with their justification. For $|f|\le C_0$ on $Q_L$, interpolate the values
+\[
+  L^{-2}(G_{Q_L}f)(y)\quad\text{at }y/L
+\]
+on the torus $\mathbb T=(\R/4\Z)^2$ by reflecting oddly across the sides, with zero values on the sides, and using trigonometric interpolation. The extensions still solve the Poisson equation with the oddly extended forcing, by cancellation at the reflection lines. The multiplier of $I-P$ at frequency $k\in[-2L,2L)^2\cap\Z^2$ is
+\[
+ 1-\tfrac12\big(\cos(\pi k_1/(2L))+\cos(\pi k_2/(2L))\big)
+ \asymp |k|^2/L^2 .
+\]
+Parseval and \eqref{green} give a uniform $H^2(\mathbb T)$ bound for the interpolants, taking real parts if needed. An $H^2$ ball here is compact in the uniform topology. Indeed it is closed by the Fourier coefficient bound in weighted $\ell^2$ and Fatou's lemma, and uniformly $1/2$-H\"older by Cauchy--Schwarz and $\sum_k(1+|k|)/(1+|k|^4)<\infty$.
+
+For any square $D$ of side $s$, one has
+\begin{equation}\label{aff}
+ \inf_{\ell\ \mathrm{affine}}\|w-\ell\|_{L^\infty(D)}
+ \le C s\|D^2w\|_{L^2(D)} .
+\end{equation}
+On the unit square subtract the affine part making the means of the function and its gradient zero, then apply Poincar\'e twice and the $H^2$ supremum bound, and rescale. The unit-square supremum bound also follows by applying $|g(x)|\le\int_0^1(|g|+|g'|)$ in the two coordinates successively to smooth functions, then using density. At almost every point $z$ of an $H^2$ function, the mean square of $D^2w-D^2w(z)$ on shrinking squares containing $z$ tends to zero, by Lebesgue differentiation. Subtracting a quadratic of Hessian $D^2w(z)$ in \eqref{aff} gives a quadratic approximation on such squares with that Hessian and uniform error $o(s^2)$.
+
+\begin{lemma}\label{list}
+Fix an $H^2(\mathbb T)$ ball about zero, an integer $k\ge2$ and $0<\delta<1$. Divide $[-1/2,1/2]^2$ into $t^2$ squares of side $s=1/t$ for even $t\ge4$. Put $\lambda=s/(4k)$. There are lists of assignments of a polynomial to each square with log cardinalities at most
+\[
+ C t^2\log(Ck/\delta)+C t\log(Ctk/\delta)
+\]
+where $C$ depends only on the ball. For each $t_0\ge4$ there exists finite $t_1$ such that every function in the ball is approximated for some even $t\in[t_0,t_1]$ by an assignment in the list to uniform error less than $\delta\lambda^2$ on at least half its squares.
+\end{lemma}
+\begin{proof}
+Use tensor quadratic interpolation on the stencil $z+s\{-1,0,1\}^2$ about the lower left corner $z$ of each square. It reproduces quadratics and has bounded supremum norm as an operator on the samples. The preceding approximation applied to the square containing the stencil gives error $o(s^2)$ on the tile of almost every point for each fixed function. Thus the fraction of tiles with error below $\delta\lambda^2/2$ tends to one. The strict condition for at least half the tiles is open in the uniform topology, so a finite subcover gives $t_1$. Rounding all samples to multiples of $h=c\delta\lambda^2$ preserves the desired accuracy for small $c$.
+
+To count rounded grids, store the first two entries in each row, including the extra stencil margins, and all horizontal second differences. The unrounded differences have total absolute value bounded by $C$. Indeed \eqref{aff} bounds each by $Cs$ times a local Hessian $L^2$ norm on a square of side $2s$, so use bounded overlap and Cauchy--Schwarz. In units of $h$, the rounded second differences are $O(t^2)$ integers with absolute sum at most $C t^2 k^2/\delta$. Counting weak compositions and signs gives log cardinality at most $Ct^2\log(Ck/\delta)$. The starting entries have magnitude $O(1/h)$ in those units, giving the second term.
+\end{proof}
+
+\subsection{A starting scale}
+For $m\in[0,3]$ write $q_l(m,d)=\PP(|Z_l-m|>d)$. For a large parent square $Q_L$ take the full initial field with independent uniform phases and constant exterior counts $100L^2$. Put $W=W_{Q_L}(100L^2)$ and
+\[
+ W^0=100L^2+G_{Q_L}(3-\eta)
+\]
+with constant boundary values $100L^2$. Equations \eqref{approx} and \eqref{couple} give, on a coupling with a copy $Z'_L$ of $Z_L$,
+\begin{equation}\label{parent}
+ \|W-W^0\|_{\infty,Q_L}+|W(0)-100L^2-\ts_L Z'_L|
+ \le C L^{3/2}
+\end{equation}
+except with probability $C\exp(-L^a)$. After scaling, $W^0/L^2$ belongs on the grid to the fixed compact family of Lemma~\ref{list}, taking the ball large enough to include the added constant.
+
+\begin{lemma}\label{start}
+For each $0<d,q<1/4$, arbitrarily large $l$ admit $m\in[0,3]$ with $q_l(m,d)\le q$.
+\end{lemma}
+\begin{proof}
+If this fails, for all large $l$ and every $u\in\R$ at least one of
+\[
+ \PP(Z_l>u+d/2),\qquad \PP(Z_l<u-d/2)
+\]
+is at least $q/3$. Indeed project $u$ and $Z_l$ onto $[0,3]$, using the negligible tail of $Z_l$ above $3+d/2$.
+
+Take $\delta=d/100$ in Lemma~\ref{list}. Choose $k$ large, then $t_0$ large, as specified below, and obtain $t_1$. Take $L$ tending to infinity through multiples of every $4kt$ in this finite range. For each candidate $t$ let $l=L/(4kt)$. In each tile place $k^2$ squares $Q_l(x)$ at the centers of its $k^2$ subdivisions of lattice side $4l$. Their closures are disjoint, including across tiles, and none receives any direct injection from the parent boundary.
+
+On \eqref{parent} some assignment, with its polynomials rescaled as $J(y)=L^2 P_D(y/L)$ on tile $D$, satisfies
+\begin{equation}\label{tile}
+ |W-J|\le2\delta l^2
+\end{equation}
+on all lattice sites of at least half the tiles. Indeed $\lambda=l/L$, and $CL^{3/2}\le\delta l^2$ for large $L$ because $L/l$ ranges over a fixed finite set. Now fix the assignment and the proposed good tiles. For each child $Q=Q_l(x)$ of a proposed good tile use the two deterministic exterior functions $J\pm3\delta l^2$, rounded outward. Discard candidates violating \eqref{range}, since $100L^2\le W^0\le106L^2$ and \eqref{parent}, \eqref{tile} put both functions between $90L^2$ and $120L^2$, within \eqref{range} for large $L$. Each child uses the actual initial threes and phases there. By \eqref{bracket} the lower test must give at most $J(x)+2\delta l^2$ and the upper test at least $J(x)-2\delta l^2$.
+
+Set $u=(J(x)-H_QJ(x))/\ts_l$. If the upper tail at $u+d/2$ is at least $q/3$, the lower test violates its bound with probability at least $q/4$. Indeed on that tail in \eqref{couple}, outside the error event, the test gives at least
+$J(x)-3\delta l^2+(d/2)\ts_l-C l^{3/2}$. The other tail gives the same conclusion for the upper test by reversing the signs. This chooses one deterministic test per child. All these tests on disjoint closures are independent.
+
+Consequently the probability of \eqref{parent} is bounded by the sum over the candidate $t$ of
+\[
+ \exp\big(Ct^2\log(Ck/\delta)+Ct\log(Ctk/\delta)
+                 +t^2\log 2-q k^2t^2/8\big),
+\]
+including the choices of good tiles. Choose $k$ so the negative quadratic term dominates the other quadratic terms by at least $2t^2$, and then $t_0$ so the sum even to infinity is below $1/2$. This contradicts \eqref{parent}.
+\end{proof}
+
+\subsection{Propagation}
+\begin{lemma}\label{step}
+There are constants $A,B,C,a>0$ such that for $m\in[0,3]$, $0<d<1/2$, $0<\gamma<1/4$, $K=L/l$ and
+\begin{equation}\label{ratios}
+ l\ge A,\qquad K\ge A/\gamma,\qquad
+ \max(K,\gamma^{-1})\le l^{1/32},
+\end{equation}
+we have
+\begin{equation}\label{iteration}
+ q_L(m,d+\gamma)\le C(K/\gamma)^B
+            \big(q_l(m,d)^2+\exp(-l^a)\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Suppose \eqref{parent} holds and $\sigma(Z'_L-m)>d+\gamma$ for a sign $\sigma=\pm1$. Set
+\[
+ b_0=m+\sigma(d+\gamma/2),\qquad
+ F=100L^2+b_0\tau_{Q_L},\qquad D=\sigma(W^0-F).
+\]
+Then $D$ vanishes on the exterior boundary, $|(I-P)D|\le5$ in $Q_L$, $|D|\le5\tau_{Q_L}$ and $D(0)\ge\gamma L^2/3$ for large $A$.
+
+Take $\theta=\gamma/32$ and maximize $D_\alpha(y)=D(y)-\alpha L y_1$ on $\bar Q_L$ for $\alpha=0,\theta$. Each maximizer $x_\alpha$ has $D(x_\alpha)\ge\gamma L^2/4$, so is at distance at least $\gamma L/80$ from the boundary by \eqref{green}. The two maximizers are separated by at least $c\gamma L$ in maximum norm. In fact put $h=\lfloor\theta L/200\rfloor$. If they were within $h/2$, on the left side of $\partial Q_h(x_0)$ maximality for $\theta$ would give
+\[
+ D(y)\le D(x_\theta)+\theta L(y_1-(x_\theta)_1)
+       \le D(x_0)-\theta Lh/2.
+\]
+On the other sides $D\le D(x_0)$. The exit probability from the center through the left side is $1/4$. This forces a deficit $D(x_0)-H_{Q_h(x_0)}D(x_0)\ge\theta Lh/8$, impossible since it is at most $5\ts_h\le10h^2$.
+
+Put $e=\gamma l^2/100$. By the uniform H\"older bound above,
+\[
+ |D_\alpha(y)-D_\alpha(z)|\le C L^2(\|y-z\|_\infty/L)^{1/2}.
+\]
+Thus each maximizer can be replaced by a point $x$ on a deterministic grid of mesh $\lfloor cL\gamma^2/K^4\rfloor$, losing at most $e$ in value. This mesh tends to infinity uniformly under \eqref{ratios} and there are at most $CK^8\gamma^{-4}$ grid choices. The maxima themselves can be approximated within $e$ by numbers $M$ from a mesh $e$ in $[-12L^2,12L^2]$, with $CK^2/\gamma$ choices. The two selected $\bar Q_l(x)$ are disjoint and strictly inside $Q_L$, since $l\le\gamma L/A$ and the displacement to the grid is at most $cL\gamma^2/K^4$. Take $A$ large relative to the separation constant.
+
+For each choice form the deterministic comparison
+\[
+ J(y)=F(y)+\sigma(\alpha L y_1+M),\qquad Q=Q_l(x).
+\]
+The parent error $CL^{3/2}$ is at most $e$ for large $A$, since $L^{3/2}/e=100K^{3/2}\gamma^{-1}l^{-1/2}\le100l^{-27/64}$. For the selected choices we have $\sigma(W-J)\le2e$ on $\partial Q$ and $\sigma(W(x)-J(x))\ge-3e$. Hence the child test with data $b=J+3\sigma e$ (round up for $+$, down for $-$) must satisfy
+\begin{equation}\label{necessary}
+ \sigma(W_Q(b)(x)-J(x))\ge-3e .
+\end{equation}
+These data are between $70L^2$ and $130L^2$, within \eqref{range} for large $A$. Since $(I-P)J=b_0$ on $Q$, the left side of \eqref{necessary} for a fixed test equals, by \eqref{couple},
+\[
+ 3e+\big(\sigma(Z'_l-m)-d-\gamma/2\big)\ts_l+O(l^{3/2})
+\]
+up to the exceptional event. On $|Z'_l-m|\le d$ this is at most $4e-\gamma l^2/2<-3e$. Using the same exit time in the parent comparison and in each child avoids any loss in the coefficient of $d$.
+
+So a fixed test succeeds in \eqref{necessary} with probability at most $q_l(m,d)+C\exp(-l^a)$. Multiply the bounds for each fixed pair with disjoint closures, then sum over all pairs and signs, including the error of \eqref{parent} separately. This gives \eqref{iteration}. The couplings only bound marginal probabilities of the actual tests.
+\end{proof}
+
+\begin{proposition}\label{response}
+There is $\rho\in[3/2,3]$ such that $Z_l\to 3-\rho$ with negligible probability of an error exceeding any fixed positive tolerance. For every fixed $\delta>0$ the estimate
+\begin{equation}\label{resp}
+ |W_{Q_l(x)}(b)(x)-H_{Q_l(x)}b(x)-(p-\rho)\ts_l|
+       \le\delta l^2
+\end{equation}
+holds with negligible failure probability for either type of input and individual prescribed data satisfying \eqref{range}, uniformly in those choices.
+\end{proposition}
+\begin{proof}
+Fix $0<\eps<1/8$. Use $d_0=\eps$, $\gamma_j=\eps 2^{-j-1}$, $d_{j+1}=d_j+\gamma_j$ and $l_{j+1}=K_j l_j$ where $K_j=\lceil A/\gamma_j\rceil$. For every $L\in[l_{j+1},l_{j+2}]$ the step from $l_j$ with $\gamma_j$ satisfies \eqref{ratios} if $l_0$ is sufficiently large. Indeed $L/l_j\le K_jK_{j+1}$ grows at most exponentially in $j$ and $\log(l_j/l_0)$ grows quadratically. The prefactor in \eqref{iteration} is at most $\exp(C_\eps(j+1))$.
+Choose $H$ large and then the lower bound on $l_0$ large so that for all $j\ge0$
+\[
+ 2\exp(C_\eps(j+1)-2H(3/2)^j)\le\exp(-H(3/2)^{j+1}),
+ \qquad l_j^a\ge2H(3/2)^j .
+\]
+Lemma~\ref{start} supplies such an $l_0$ and $m_\eps$ with $q_{l_0}(m_\eps,\eps)\le e^{-H}$. By induction
+$q_L(m_\eps,d_{j+1})\le \exp(-H(3/2)^{j+1})$ throughout each stated interval, its left endpoint giving the next hypothesis. This is negligible for tolerance $2\eps$ at all large scales. The intervals $[m_\eps-2\eps,m_\eps+2\eps]$ must pairwise intersect by testing two bounds at the same sufficiently large scale. Thus $m_\eps$ converges to some $m_*$ as $\eps\downarrow0$ and $|m_\eps-m_*|\le2\eps$.
+
+Since $Z_l\ge0$ and $\E Z_l\le3/2$ by Lemma~\ref{invariant}, we have $0\le m_*\le3/2$ by Fatou applied along a subsequence with almost sure convergence. Set $\rho=3-m_*$. Now \eqref{resp} follows from \eqref{couple} and $\ts_l\le 2l^2$.
+\end{proof}
+
+\section{The density and the Poisson threshold}\label{critsec}
+
+First we derive a growth property, needed also for the outer shape bound. Fix $0\le p<\rho$. For each sufficiently large integer $M$ put
+\[
+ l=\lfloor\sqrt{M/64}\rfloor,\qquad b=M+(\rho-p)l^2/4 .
+\]
+At each $x$ there is an event determined by the Poisson data and stacks of $\bar Q_l(x)$ with negligible failure probability in $M$ on which
+\begin{equation}\label{grow}
+ U(x)=M\quad\Longrightarrow\quad
+ \max_{\partial Q_l(x)} U>b\ge (1+\kappa)M
+\end{equation}
+for $\kappa=(\rho-p)/1024$. Here $U$ is the departure count in any finite killing domain containing $x$, extended by zero. It suffices that in the portion of $Q_l(x)$ in that domain the initial configuration be as prescribed, with arbitrary inputs elsewhere. Indeed the event is \eqref{resp} for the constant $b$ rounded up and $\delta=(\rho-p)/4$. Here $64l^2\le M\le256l^2$ for large $M$, ensuring \eqref{range}. The center of the test has at most $M-(\rho-p)l^2/2$ departures. Apply the upper comparison, also across a killing boundary. The lower bound on $b$ uses $l^2\ge M/256$.
+
+\begin{proposition}\label{threshold}
+The number $\rho$ in Proposition~\ref{response} is $\rhoc$.
+\end{proposition}
+\begin{proof}
+For $p<\rho$, iterate \eqref{grow} starting at 0. Through a site with value $M$, the length of this chain, including the next step, is at most $C_\kappa\sqrt M$, by summing a geometric progression. Almost surely the events for \eqref{grow} hold for every sufficiently large $M$ and all $x$ within that distance of 0. Indeed there are $O_\kappa(M)$ tests per $M$, with summable total error. Above this random cutoff a starting value would force an infinite strictly increasing chain in a finite domain. This proves fixation in the stated sense.
+
+Now fix $\rho<p\le4$. Suppose the origin odometers stay bounded almost surely. By translation, inclusion of boxes and countability, their increasing limit is finite at all sites. This remains true after any fixed finite addition to the initial configuration. Such a modification of a product Poisson law is absolutely continuous with respect to that law since $p>0$. For the limiting departure count $U$ after the addition we may use lower comparisons on any fixed square with the \emph{original} input there. Integer counts on its closure eventually equal their finite limits, and omitting extra particles only decreases the test.
+
+Set $a=(p-\rho)/2$ and $w_R(x)=a(R^2-|x|^2)_+$ for positive integers $R$. We show, on events for the original data of negligible failure probability in $R$, that
+\begin{equation}\label{expand}
+ U\ge w_R\quad\Longrightarrow\quad U\ge w_{R+1}.
+\end{equation}
+Take $\theta=a/1000$, $\beta=\theta/1000$. For $|x|\le(1-\beta)R$ take $Q=Q_l(x)$ with $l=\lfloor\nu R\rfloor$ for fixed $\nu>0$ so small that $\sqrt2\nu\le\beta/2$ and $32\nu^2\le a\beta/2$. On $\bar Q$, $w_R$ is untruncated, at least $a\beta R^2/2$, and $(I-P)w_R=a$ in $Q$. The boundary data $w_R$ meet \eqref{range} for large $R$. The lower comparison and \eqref{resp} with $\delta=a/2$ give
+\[
+ U(x)\ge w_R(x)+(p-\rho-a)\ts_l-(a/2)l^2
+       \ge w_R(x)+(a/2)l^2.
+\]
+
+For $(1-\beta)R<|x|\le R+1$, take $l=\lfloor\theta R\rfloor$ and let $Y$ be the exit displacement from the center of $Q=Q_l(x)$. With $e=x/|x|$, symmetry gives $\E(e\cdot Y)^2=\ts_l/2\ge l^2/2$ and hence $\E(-e\cdot Y)_+\ge l/(4\sqrt2)$ since $|Y|\le\sqrt2 l$. Thus, for all large $R$,
+\[
+ H_Q w_R(x)\ge a\big(2|x|\E(-e\cdot Y)_+
+       -|R^2-|x|^2|-2l^2\big)\ge a\theta R^2/8 .
+\]
+Here $l\ge\theta R/2$ and $|R^2-|x|^2|\le 3\beta R^2$. The exterior values can vanish, so apply \eqref{approx} with $\eta\le3$, valid since $w_R\le l^{9/4}$ for large $R$. It gives
+\[
+ U(x)\ge a\theta R^2/8-6\theta^2R^2-O(l^{3/2})
+       \ge w_R(x)+a\theta R^2/16 ,
+\]
+using $w_R(x)\le2a\beta R^2$. Both gains exceed $a(2R+1)$ for large $R$. A union bound over the $O(R^2)$ deterministic tests proves \eqref{expand}.
+
+Choose a deterministic $R_0$ so the events for all $R\ge R_0$ have positive probability of simultaneous occurrence. Add $\lceil aR_0^2\rceil+3$ chips at each site of $B_{R_0}\cap\Z^2$. The stable height bound forces $U\ge w_{R_0}$, and iteration contradicts finiteness at 0. This excludes almost sure fixation above $\rho$ through $p=4$, and all higher intensities follow by coupling. In fact unboundedness at one site propagates to all its neighbors almost surely, since infinitely many stack entries point in each direction and the final heights are bounded. Hence the event of finiteness at the origin agrees up to null sets with finiteness everywhere, which is translation invariant and has probability zero or one by ergodicity of the iid data.
+\end{proof}
+
+\section{The limit with a distant killing boundary}\label{killed}
+
+Return to $R=\sqrt n$. Fix $B>r+3$, $L=\lceil BR\rceil$, $\Omega=(-B,B)^2$. For now stabilize $n$ chips at $0$ in $Q_L$ with killing and phase zero. Denote the departure and terminal height fields by $\widehat U_n,\widehat\eta_n$. By \eqref{green}, $n\max G_{Q_L}(\cdot,0)=O_B(L^2\log L)$, within the cap of Lemma~\ref{transport}. Thus almost surely eventually, uniformly on $Q_L$,
+\begin{equation}\label{decomp}
+ \frac{\widehat U_n(y)}n=G_{Q_L}(y,0)
+              -\frac{G_{Q_L}\widehat\eta_n(y)}{n}+O_B(L^{-1/2}).
+\end{equation}
+All uses of almost sure eventual estimates below follow by summing the error bounds over $n$. They require no independence between experiments of different sizes.
+
+\subsection{The singular part}
+The second potential is uniformly bounded and precompact on the scaled closed square by the interpolation argument of Section~\ref{consec}. It has zero boundary data. We spell out precompactness of the first term to include the normalization at the pole.
+
+Let $a_0$ be the simple walk potential kernel with $a_0(0)=0$. By \cite[Proposition 4.6.2(b), Theorem 4.4.4]{LL},
+\[
+ G_{Q_L}(y,0)=H_{Q_L}a_0(y)-a_0(y),\qquad
+ a_0(y)=(2/\pi)\log|y|+c_0+O(|y|^{-2})\quad(y\ne0).
+\]
+Subtract $(2/\pi)\log L+c_0$ from $a_0$ in both terms. On the exterior boundary the shifted function agrees to $O(L^{-2})$ with $\phi(y/L)$ for a fixed smooth function $\phi$ equal to $(2/\pi)\log|z|$ near the sides of $[-1,1]^2$. Its harmonic extension differs by $O(L^{-2})$ from
+\[
+ \phi(\cdot/L)-G_{Q_L}\big((I-P)\phi(\cdot/L)\big).
+\]
+The forcing is $O(L^{-2})$, so these extensions are uniformly precompact with $H^2$ limits by Section~\ref{consec}. The shifted free kernel converges locally uniformly away from zero in scaled coordinates. Moreover
+\begin{equation}\label{logbound}
+ 0\le G_{Q_L}(y,0)\le C+(2/\pi)\log\frac{L}{1+|y|}.
+\end{equation}
+The constant can be increased at distant corners. In particular the grid mean squares are bounded, by summing in dyadic annuli.
+
+Take any subsequence on the event of \eqref{decomp}. Passing further, the two potentials converge locally uniformly off zero, up to the sides, at lattice sites in coordinates $y/R$ (using $L/R\to B$). Their difference converges to some $u\ge0$ vanishing on the sides. It belongs to $H^2$ locally away from the pole and $u+(2/\pi)\log|z|$ is $H^2$ and continuous across the pole. Extend lattice fields by constants on the cells $y/R+[0,1/R)^2$ and by zero outside. The convergence of $\widehat U_n/n$ is also in $L^1(\R^2)$, by the mean-square bound, bounded support and Cauchy--Schwarz near zero. The heights can be taken to converge weak-* in $L^\infty$ to $0\le f\le3$, vanishing outside $\bar\Omega$.
+
+Testing the exact difference of potentials in \eqref{decomp} against $(I-P)\psi(\cdot/R)$, for $\psi\in C^\infty_c(\Omega)$, gives $\psi(0)-n^{-1}\sum_y\widehat\eta_n(y)\psi(y/R)$ by symmetry. Since $(I-P)\psi(\cdot/R)=-(4n)^{-1}\Delta\psi(\cdot/R)+O_\psi(n^{-2})$, the limit gives
+\begin{equation}\label{weak}
+ -\tfrac14\Delta u=\delta_0-f\quad\text{in }\Omega.
+\end{equation}
+Here the Taylor remainder sums to $O_{\psi,B}(1/n)$ by the mean-square bound.
+
+\subsection{The density on and off the positive set}
+For every fixed positive rational $h,\delta$ and quadratic polynomial $J$ with rational coefficients (including lower degrees), consider $l=\lfloor hR\rfloor$ and all centers $x$ in $Q_L$. Use \eqref{resp} for empty initial data, both roundings and boundary values $nJ(y/R)$, retaining tests satisfying \eqref{range}. The negligible error bound allows the union over $O_B(n)$ centers and summation over $n$. Intersect these probability-one events over the countably many parameter choices. We may now choose tests for any particular subsequential limit.
+
+Let $z\ne0$ be an interior point with $u(z)>0$ where the mean-square differentiation used in \eqref{aff} holds. For arbitrarily small rational $\delta>0$, choose a sufficiently small rational $h>0$ and a rational quadratic $J$ with
+\begin{equation}\label{quadratic}
+ |u-J|<\delta h^2,\qquad
+ |\Delta J-\Delta u(z)|<\delta,\qquad J-3\delta h^2>32h^2
+\end{equation}
+on $z+[-2h,2h]^2\subset\Omega\setminus\{0\}$. This follows from \eqref{aff}, continuity and approximation of coefficients. For $x=\lfloor Rz\rfloor$ the square $Q=Q_l(x)$ is source-free, and the true exterior values are bracketed along the subsequence by $n(J(y/R)\pm3\delta h^2)$. These tests meet \eqref{range} eventually since the lower bound follows from \eqref{quadratic} and $n= o(l^{9/4})$ for fixed $h$. With $J_n(y)=nJ(y/R)$ we have $(I-P)J_n=-\Delta J/4$ exactly. By \eqref{bracket}, \eqref{identity} and \eqref{resp},
+\[
+ \left|\frac{\widehat U_n(x)}n-J(x/R)
+       -\left(\frac{\Delta J}{4}-\rho\right)\frac{\ts_l}{n}\right|
+ \le3\delta h^2+\delta l^2/n .
+\]
+Using $\ts_l\ge l^2$ and \eqref{quadratic} gives $|\Delta J/4-\rho|\le5\delta$ on taking the limit. Thus $\Delta u/4=\rho$ almost everywhere on the positive set away from 0.
+
+At almost every point of the zero set the Hessian vanishes. Indeed take a density point there satisfying the same quadratic approximation, rescale the square of side $s$ about it to unit size, and divide the approximating polynomial by $s^2$. Its Hessian is fixed and it is $o(1)$ on a set of relative area tending to one. Its coefficients must tend to zero, since otherwise division by the maximum coefficient modulus and passage to a subsequence would give a nonzero polynomial vanishing almost everywhere. Combining with \eqref{weak},
+\begin{equation}\label{identified}
+ f=\rho\ind_{\{u>0\}}\quad\text{a.e.},\qquad
+ -\Delta u/4=\delta_0-\rho\ind_{\{u>0\}} .
+\end{equation}
+
+\subsection{Uniqueness}
+The function $4v$ from \eqref{profile} solves the same equation. Indeed $\Delta\log|z|=2\pi\delta_0$, the radial derivative of $v$ is negative inside the disk off 0, and both $v$ and its radial derivative vanish at $r$. Thus no measure on the circle occurs. The logarithms cancel in $w=u-4v$, so $w\in H^1_0(\Omega)$. Testing the difference by $w$ gives
+\[
+ \tfrac14\int_\Omega|\nabla w|^2
+   =-\rho\int_\Omega w(\ind_{\{u>0\}}-\ind_{\{4v>0\}})\le0.
+\]
+Hence $u=4v$, proving convergence along the full sequence. The height measures have the asserted limit since changing cells of area $1/n$ to masses at their lower left corners preserves weak convergence. Bounded cell densities rule out boundary mass. Finally $v-g$ is superharmonic, constant inside the disk and equal to $-g$ outside. Every superharmonic majorant of $-g$ dominates this constant in the disk by the minimum principle. This proves the obstacle characterization.
+
+\section{Exclusion of distant visits}\label{remove}
+
+Small departure counts at many sites could still form long paths. The following comparison deals with them, adapting \cite[Lemma 8.1]{planar} to the four phases.
+
+\begin{lemma}\label{thin}
+In $Q_l$ with killing, phase zero and $4\lceil l^{1/4}\rceil$ chips at every site with $d_Q>0$ and no others, the probability that the center topples is negligible.
+\end{lemma}
+\begin{proof}
+Construct a stable comparison using individual moves, allowed to ignore the threshold. Throughout, read only fresh directions. First walk every chip until exit or entry to $Q_{\lfloor l/2\rfloor}$. The chance of entry from each start is at most $C/l$, by stopping the coordinate starting one step from an outer side on reaching that side or the nearer parallel side of the inner square. The walks are independent in law. There are $O(l^{5/4})$ starts, so except with negligible probability at most $l^{1/3}$ chips remain by the independent-indicator bound in \cite[Theorem 1.1]{Tropp}. All remaining chips are on the inner rim of the smaller square, at maximum-norm distance $\lfloor l/2\rfloor-1$ from the center.
+
+Let $J=\lceil(\log l)^2\rceil$. Walk the survivors in rounds of $l$ steps each, stopping after the first round ending with pairwise distances greater than $4J$, or failing after $J$ rounds. Also fail if any displacement from the start of this stage exceeds $l/8$. The displacement failure is negligible by the maximal bounded-increment bound of \cite[Theorem 1.1]{Tropp} on each coordinate for $lJ$ steps. For unrestricted walks from arbitrary current positions, conditional on the past the chance that some pair finishes a round too close is at most
+\[
+ C l^{2/3}(1+J)^2/l=o(1)
+\]
+by the planar walk point bound \cite[Theorem 2.1.3]{LL}. Thus the probability of $J$ such unsuccessful rounds is at most $2^{-J}$ for large $l$. These unrestricted path bounds apply up to the displacement failure by stopping, without revealing any future steps on success.
+
+Finally walk each separated chip at most $J$ more steps, stopping as soon as a lone chip is stable at its site. It is unstable only at phase three. Its departure then resets that site to phase zero. If it has not yet stopped, an immediate return to that site with probability $1/4$ lets it stop. The neighborhoods of radius $J$ are disjoint and, under the displacement bound, lie inside $Q_l$ and avoid the center for large $l$. Hence the chance some chip has not stopped is at most $l^{1/3}(3/4)^{\lfloor J/2\rfloor}$. On success all occupied sites are stable, empty sites are stable in every phase, and no move was made from the center. Least action proves the claim.
+\end{proof}
+
+The same construction without the first stage works on the plane from any fixed finite pile. Take $l$ tending to infinity with the number of chips fixed, using just separation and final stopping, without any restriction on displacement. The probability of a finite stabilizing comparison tends to one, so such a vector exists almost surely. Its total bounds every legal sequence. This proves simultaneous finite stabilization for all integer source masses by countability.
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+Fix $0<b<1$. By the killed limit, almost surely $\widehat U_n=o(R^2)$ uniformly on the annulus
+\[
+       b/6\le |x|/R-r\le 5b/6 .
+\]
+For all its sites and integer $M\ge R^{1/8}$, the events in \eqref{grow} at $p=0$ hold eventually almost surely, by summing $O_N(M^{-N})$ over these $M$, the $O_B(R^2)$ sites and $n$. On the middle annulus of offsets $[b/3,2b/3]$ the departure counts must therefore be below $R^{1/8}$. Otherwise start the increasing chain of \eqref{grow}. While it stays in the first annulus, its test squares are source-free and inside $Q_L$ since their radii are $o(R)$. The chain has length through any step, including a possible first step out, at most $C\sqrt M=o(R)$ for $M$ the value at the start of that step. This precludes leaving the first annulus, and infinite growth there is impossible.
+
+For every center in the annulus of offsets $[5b/12,7b/12]$ take $l=\lfloor bR/100\rfloor$. Its closed square lies in the middle annulus. The actual number of exterior arrivals per inner boundary site is at most $4R^{1/8}\le4\lceil l^{1/4}\rceil$ for large $R$. By the pathwise upper comparison and Lemma~\ref{thin}, a summable union bound over all centers excludes every toppling in this last annulus eventually almost surely. Each non-source toppling site is connected to the source by earlier topplings, and every visited site lies within one step of a toppled site for $n\ge4$. Hence all visits are inside $B_{(r+b)R}$ and no chip is killed. The killed stabilization is then a stabilization on the plane, proving the outer bound and extending the odometer and measure limits to the plane.
+
+For the inner bound compact annuli in $0<|z|<r$ follow from strict positivity and local uniform convergence. The second potential in \eqref{decomp} is bounded by $C_B$ everywhere. Choose $s>0$ with $4v(z)>C_B+2$ for $0<|z|\le2s$. On $\partial Q_{\lfloor sR\rfloor}$, \eqref{decomp} and the convergence imply $G_{Q_L}(\cdot,0)>C_B+1$ eventually. Superharmonicity gives the same bound throughout that square. Equation~\eqref{decomp} now forces a positive departure count there. Taking a countable sequence of widths decreasing to zero proves the simultaneous assertions.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{draft}
+A.~Bou-Rabee, \emph{Scaling Limit of the Stochastic Abelian Sandpile}, unfinished draft, July 2019, abstract and Section 1.
+\bibitem{AB}
+A.~Bou-Rabee, \emph{Convergence of the random Abelian sandpile},
+\href{https://arxiv.org/abs/1909.07849v2}{arXiv:1909.07849v2}.
+\bibitem{CF}
+C.~Campailla and N.~Forien, \emph{Stochastic Sandpile Model: exact sampling and complete graph},
+\href{https://arxiv.org/abs/2507.01572v2}{arXiv:2507.01572v2}.
+\bibitem{CKSU}
+C.~Campailla, R.~Kaiser, E.~Sava-Huss and J.~\"Uberbacher,
+\emph{Stochastic sandpile on $\Z$ mixes in linear time},
+\href{https://arxiv.org/abs/2612.07571v1}{arXiv:2612.07571v1}.
+\bibitem{LL}
+G.~F.~Lawler and V.~Limic, \emph{Random Walk: A Modern Introduction},
+Cambridge University Press, 2010.
+\bibitem{planar}
+ARW-Critical contributors, \emph{The planar two-particle stochastic sandpile from a point source}, December 2026,
+\href{https://github.com/nitromannitol/ARW-Critical/blob/main/supplementary/stochastic-sandpile/planar-sandpile.pdf}{\nolinkurl{supplementary/stochastic-sandpile/planar-sandpile.pdf}}.
+The square argument is adapted here under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\bibitem{Tropp}
+J.~A.~Tropp, \emph{Freedman's inequality for matrix martingales},
+\href{https://arxiv.org/abs/1101.3039v1}{arXiv:1101.3039v1}.
+\end{thebibliography}
+\end{document}

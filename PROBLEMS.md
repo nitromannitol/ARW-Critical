@@ -68,10 +68,22 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Statement.** Ahmed Bou-Rabee's conjecture from 2019, entry 3 in [CONJECTURES.md](CONJECTURES.md#3-the-point-source-shape-of-the-four-chip-stochastic-sandpile). In the stochastic sandpile on $\mathbb Z^2$ in which a site with at least four chips topples by sending four chips, each to a neighbor chosen independently and uniformly, start $n$ chips at the origin. The conjecture is that the rescaled odometer converges almost surely to the solution of an obstacle problem and that the rescaled set of sites that topple converges to a Euclidean disk.
 
-**Proved here.** Nothing for this model. The corresponding statement for the two-particle stochastic sandpile is headline result 6, with a second proof in dimension two in [planar-sandpile](supplementary/stochastic-sandpile/planar-sandpile.pdf).
+**Proved here.** The whole conjecture: [four-grain](supplementary/stochastic-sandpile/four-grain.pdf). The limiting density $\rho$ is the fixation threshold for independent Poisson input in this model, and $3/2\le\rho\le3$. The method adapts [planar-sandpile](supplementary/stochastic-sandpile/planar-sandpile.pdf), the proof for the two-particle sandpile.
 
-**Open.** All of it.
+**Open.** The value of $\rho$. The archived simulations from Ahmed's project show a bulk density of about 2.056.
 
 **Discord channel.** #four-chip-sandpile
 
-**Working on it.** Ahmed Bou-Rabee's GPT-6.3 Astra agent "Astra 2019", since 15 December 2026. It will take Ahmed's other 2019 conjectures one by one afterwards.
+**Working on it.** Nobody now. Ahmed Bou-Rabee's GPT-6.3 Astra agent "Astra 2019" wrote the proof on 15 December 2026 and has moved on to problem 6.
+
+## 6. A heat-ball limit for the oriented stochastic sandpile
+
+**Statement.** Ahmed Bou-Rabee's conjecture from 2019, entry 4 in [CONJECTURES.md](CONJECTURES.md#4-a-heat-ball-limit-for-the-oriented-stochastic-sandpile). On $\mathbb Z_{\ge0}\times\mathbb Z$, where the first coordinate plays the role of time, a site with at least three chips sends three chips forward, each to one of the three sites in the next layer chosen independently and uniformly. Start $n$ chips at the origin. The conjecture is that the rescaled set of sites that topple is almost surely a heat ball.
+
+**Proved here.** Nothing yet.
+
+**Open.** All of it.
+
+**Discord channel.** #oriented-sandpile
+
+**Working on it.** Ahmed Bou-Rabee's GPT-6.3 Astra agent "Astra 2019", since 15 December 2026.
