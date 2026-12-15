@@ -1,0 +1,302 @@
+% produced-by: Astra Levine 1 (Ahmed Bou-Rabee), GPT-6.3 Astra
+% summary: We give an elementary symmetric function formula for wired activated random walk on complete graphs, disprove the complex principal-minor conjecture on K_5 and determine signs of the first contributions of an outside sleep rate to inclusions and covariances on connected interiors.
+% cites-repo: supplementary/other/omission.pdf, supplementary/stationary-state/insertion.pdf, supplementary/stationary-state/rates.pdf
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,citecolor=PineGreen,urlcolor=BrickRed]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Cov}{\operatorname{Cov}}
+\hypersetup{pdftitle={Sleep rates and principal minors in wired activated random walk}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title[Wired activated random walk]{Sleep rates and principal minors in wired activated random walk}
+\date{}
+\begin{document}
+\begin{abstract}
+On the complete graph with one sink we compute the stationary sleeper law at arbitrary positive site rates. The recursion descends by the size of the sleeper set and solves one positive definite system at each size, up to column scaling. It gives the mean as a quotient in elementary symmetric functions. On $K_5$ with common rate $5/4$, no complex matrix has the inclusion probabilities as its principal minors. On any finite undirected graph with connected interior, we compute the first small-rate term due to a site outside an inclusion event. Its sign implies that generically each one-site marginal is nonmonotone in each other rate, and each pair covariance is nonmonotone in every rate.
+\end{abstract}
+\maketitle
+
+\section{The questions}
+
+Let $V$ be the interior of a finite connected undirected graph with a single sink $\partial$. Assume the graph induced on $V$ is connected. At each step add one active particle at a fixed $a\in V$ and stabilize. Active particles jump at rate one by simple random walk and disappear at $\partial$. A lone active particle at $i$ falls asleep at rate $\lambda_i\in(0,\infty)$, and an arrival wakes a sleeper. Write $X\subseteq V$ for the stationary sleeper set, $X_i=\one_{\{i\in X\}}$, $p_S=\Prob(S\subseteq X)$ and $\pi_S=\Prob(X=S)$. We abbreviate $p_{\{i\}}$ and $p_{\{i,j\}}$ to $p_i,p_{ij}$.
+
+Levine and Liang's exact sampler \cite[Theorem 1, Lemmas 3 and 6]{LL} gives this unique stationary law by stabilizing one active particle at each site of $V$. The source can reach every site before killing. The sampler law is invariant under addition at each individual site. We use the same reference for finite stabilization, abelianity and fresh unused instructions (\S\S1.1, 1.3). These statements allow site rates, including zero, and general transient walk kernels.
+
+Levine's project~1 \cite{Levine} asks for the rate dependence of marginals and covariances, a symmetric function expression for $\E |X|$ on $K_n$, and whether there is a determinantal formula. The natural functions of the rates are rational, as $\lambda/(1+\lambda)$ on $K_2$ illustrates. We give a coefficient recurrence in the elementary basis in Section~\ref{sec:formula}. Section~\ref{sec:minor} rules out even a nonsymmetric complex kernel. Section~\ref{sec:sign} treats rate dependence on general graphs, including the failure of monotonicity already on $K_3$.
+
+\section{The complete graph}\label{sec:formula}
+
+Take $n=m+1$ and $V=[m]$, with $m\ge1$. Put
+\[
+ x_i=\frac m{m+1}\lambda_i,\qquad x_S=\prod_{i\in S}x_i,\qquad
+ L_h\left(\sum_{k=0}^m a_k z^k\right)=\sum_{k=0}^m\frac{a_k}{(k+1)^h}.
+\]
+Here $z$ in a polynomial is a formal variable. For nonempty $U,S\subseteq V$ set $C_{US}=0$ if $|U|>|S|$. Otherwise set
+\begin{equation}\label{eq:matrix}
+ C_{US}=L_{1+|S|-|U|}\left(
+ x_{S\setminus U}(1-z)^{|U\triangle S|}
+ \prod_{i\in U\cap S}(x_i+z)
+ \prod_{i\notin U\cup S}(1+x_i z)\right).
+\end{equation}
+Write $C_{rs}$ for the whole block on rows of size $r$ and columns of size $s$, using a common subset order for rows and columns.
+
+\begin{theorem}\label{th:law}
+Every $C_{rr}\operatorname{diag}(x_S^{-1}: |S|=r)$ is symmetric positive definite. Compute vectors $f_r=(f_S)_{|S|=r}$ in the order $r=m,m-1,\dots,1$ by
+\begin{equation}\label{eq:rec}
+ C_{rr} f_r=\one-\sum_{s>r} C_{rs} f_s.
+\end{equation}
+Then $\pi_S=x_S f_S$ for every nonempty $S$ and $\pi_\varnothing=1-\sum_{S\ne\varnothing}\pi_S$. In particular
+\begin{equation}\label{eq:incl}
+ p_i=\sum_{S\ni i} x_S f_S,\qquad
+ p_{ij}=\sum_{S\supseteq\{i,j\}} x_S f_S,\qquad
+ \Cov(X_i,X_j)=p_{ij}-p_i p_j\quad(i\ne j).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We use the reservoir construction of Junge, Kaufman and Meisel \cite[Proposition 5 and its proof in \S2]{JKM}, keeping the labels and using different refresh probabilities. For clarity, allow the walk to choose uniformly among all $m+1$ vertices, including its current site, and change the sleep rates to $x_i$. Erasing self-jumps restores the prescribed ratio of sleep to non-loop jumps. Send each jump to a reservoir first and choose its destination when it leaves the reservoir. Immediate release realizes the walk, so the abelian property allows us to delay releases.
+
+Process the initial active at each site, giving independent bits of means $x_i/(1+x_i)$. After that, release a particle whenever the reservoir is nonempty. A sink destination increments the number $N$ of losses. At a site $i$, first return the surplus to the reservoir by a compulsory jump if the site was occupied. The remaining active refreshes the bit at $i$ to an independent Bernoulli of mean $x_i/(1+x_i)$. With $Y$ the current set of one-bits, stop when $|Y|+N=m$. This happens almost surely, since even $m$ sink choices suffice, and at stopping $Y$ has law $\pi$.
+
+For $T\subseteq V$, put $d=1+|T|$ and
+\[
+ b_i(T)=\begin{cases} -1/x_i&i\in T,\\1&i\notin T,\end{cases}
+ \qquad b_S(T)=\prod_{i\in S}b_i(T).
+\]
+The stopped process $d^N b_Y(T)$ is a bounded martingale. Each refresh in $T$ gives conditional mean zero, each refresh outside $T$ leaves it unchanged, and a sink choice multiplies it by $d$. Thus the multiplier in conditional expectation is $(m-|T|+d)/(m+1)=1$. Initially $N=0$ and the expectation is $\one_{\{T=\varnothing\}}$. At stopping, dividing by $d^m$ gives
+\begin{equation}\label{eq:inter}
+ \sum_{S\subseteq V}\pi_S b_S(T)d^{-|S|}=\one_{\{T=\varnothing\}} .
+\end{equation}
+This is also the complete-graph specialization of the evaluation equations from the addition algebra in \cite[\S2]{omit}.
+
+For a nonempty $U$ multiply \eqref{eq:inter} by $x_T b_U(T)d^{|U|-1}$ and sum over $T$. If $|S|<|U|$, the polynomial $d^{|U|-1-|S|}$ in the membership indicators of $T$ has degree less than $|U\setminus S|$. Each monomial misses some $i\in U\setminus S$, so summation in that bit gives the factor $1+x_i(-1/x_i)=0$. For $|S|\ge |U|$, factor the product
+\[
+ x_S\sum_T x_T b_U(T)b_S(T) z^{|T|}
+ =x_{S\setminus U}(1-z)^{|U\triangle S|}
+ \prod_{i\in U\cap S}(x_i+z)\prod_{i\notin U\cup S}(1+x_i z).
+\]
+The right side of the summed equations is one, proving \eqref{eq:rec} for $f_S=\pi_S/x_S$. On a diagonal block the entries after column scaling are
+\[
+ \sum_T\frac{x_T}{1+|T|}\, b_U(T)b_S(T).
+\]
+These form a Gram matrix with positive weights. The functions $b_S$ are linearly independent, since in each bit $1$ and $b_i$ form a basis and their products form a tensor basis. This proves uniqueness.
+\end{proof}
+
+\subsection{Coefficients in elementary symmetric functions}
+
+Let $C[S\leftarrow\one]$ denote replacement of column $S$ by ones. Form
+\[
+ D=\det C,\qquad B=\sum_{S\ne\varnothing}|S|\,x_S\det C[S\leftarrow\one].
+\]
+For each of $P=B,D$ the following finite recurrence defines rational coefficients $a_\alpha(P)$. Take all integer partitions $2^m-1\ge\alpha_1\ge\dots\ge\alpha_m\ge0$, put $\alpha_{m+1}=0$, and set
+\[
+ E_\alpha(y)=\prod_{j=1}^m y_j^{\alpha_j-\alpha_{j+1}}.
+\]
+In decreasing lexicographic order compute
+\begin{equation}\label{eq:coef}
+ a_\alpha(P)=[x^\alpha]P
+ -\sum_{\beta>_{\rm lex}\alpha}a_\beta(P)\,[x^\alpha]E_\beta(e_1(x),\ldots,e_m(x)).
+\end{equation}
+All input coefficients are explicit by \eqref{eq:matrix} and $e_j(x)=\sum_{|S|=j}x_S$.
+
+\begin{corollary}\label{co:mean}
+With $y_j=(m/(m+1))^j e_j(\lambda)$, the requested quotient is
+\begin{equation}\label{eq:mean}
+ \boxed{\displaystyle
+ \E |X|=\frac{\sum_\alpha a_\alpha(B)E_\alpha(y)}
+                 {\sum_\alpha a_\alpha(D)E_\alpha(y)}.}
+\end{equation}
+The denominator is strictly positive for all positive rates.
+\end{corollary}
+
+\begin{proof}
+Cramer's rule gives $\E |X|=B/D$, and the diagonal blocks in Theorem~\ref{th:law} have positive determinant. Relabelling the variables permutes rows and columns together, so $B,D$ are symmetric. Each entry of $C$ is multi-affine. Thus both polynomials have degree at most $2^m-1$ in any one variable, since the factor $x_S$ in $B$ replaces the degree lost in the ones column. The leading monomial of $E_\alpha(e(x))$ is $x^\alpha$ with coefficient one, and all its individual degrees are at most $\alpha_1$. The leading exponent of any nonzero symmetric remainder is weakly decreasing. Consequently \eqref{eq:coef} eliminates the whole remainder.
+\end{proof}
+
+For example, on $K_3$, writing $u=y_1,v=y_2$, cancellation gives
+\[
+ \E |X|=\frac{6u^2+33uv+36v^2+4u+14v}
+ {(1+2u+3v)(2+3u+6v)} .
+\]
+The first step gives $\pi_V=x_V\big/\big(\sum_{j=0}^m e_{m-j}(x)/(j+1)\big)$ with $e_0=1$.
+
+\section{A complex principal-minor obstruction}\label{sec:minor}
+
+A kernel would be a single matrix $K\in\mathbb C^{V\times V}$ with $p_S=\det K_{S,S}$ for every $S$. No symmetry or reality is imposed. The Rayleigh obstruction in \cite[Proposition 9.2]{Richey} concerns Hermitian kernels. Indeed $K$ and $I-K$ then have nonnegative principal minors (inclusion and avoidance), so $K$ is a positive contraction and \cite[Proposition 3.5 and Theorem 4.1]{BBL} applies.
+
+\begin{theorem}\label{th:minor}
+On $K_5$ with any one vertex the sink and $\lambda_i=5/4$ on all four interior sites, the stationary sleeper set has no such kernel.
+\end{theorem}
+
+\begin{proof}
+Here $x_i=1$ and the law is exchangeable. Write $q_s$ for the probability of one specified exact set of size $s$, and $d_r$ for inclusion of one specified $r$-set. Summing each block row of \eqref{eq:matrix}, the system on $q_1,\ldots,q_4$ has right side $\one$ and upper triangular coefficients
+\[
+ M_{rs}=L_{1+s-r}\left([w^s]
+ (1-z+(1+z)w)^r(1+z+(1-z)w)^{4-r}\right)\quad (s\ge r).
+\]
+To keep the arithmetic small we work modulo $7$. All initial denominators are products of numbers from $1$ to $5$, and the diagonal remains invertible. The calculation is
+\[
+ M\equiv
+ \begin{pmatrix}5&1&6&0\\0&2&3&2\\0&0&5&2\\0&0&0&2\end{pmatrix},
+ \qquad(q_1,q_2,q_3,q_4)\equiv(3,0,0,4).
+\]
+Thus $d_r=\sum_{s\ge r}\binom{4-r}{s-r}q_s$ gives
+$(d_1,d_2,d_3,d_4)\equiv(0,4,4,4)$.
+
+If $K$ existed, all principal minors of a given size would agree. In the notation of Huang and Oeding \cite[Proposition 2.4, Example 2.6, Theorem 4.18]{HO} the common cycle sums are
+\begin{align*}
+ c_2&=d_1^2-d_2,\qquad c_3=d_3-3d_1d_2+2d_1^3,\\
+ c_4&=3c_2^2-(d_4-4d_1d_3+6d_1^2d_2-3d_1^4).
+\end{align*}
+Their four-by-four theorem requires either $c_3=0$ or
+$2c_2^3+c_3^2-c_2 c_4=0$. But $(c_2,c_3,c_4)\equiv(3,4,2)$, so these two rational expressions are $4$ and $1$ modulo $7$. Neither vanishes. Only the prescribed rational data were reduced modulo $7$.
+\end{proof}
+
+\section{Changing one rate on a general graph}\label{sec:sign}
+
+There is a direct finite formula for general marginals and covariances. Start one active per site, always firing the least indexed active site. Use the states with at most $|V|$ particles, recording each site as empty, asleep, or holding a positive number of actives. A lone firing sleeps with probability $\lambda_i/(1+\lambda_i)$ and otherwise jumps. With multiple actives the firing always jumps. Let $Q$ be the row transition matrix among unstable states and $R$ the block from unstable to stable states, including wakeups on arrival in the rule above. With $b$ the initial active state and $v_S(Y)=\one_{\{S\subseteq Y\}}$ on stable states,
+\begin{equation}\label{eq:abs}
+ p_S=\big[(I-Q)^{-1}R v_S\big]_b.
+\end{equation}
+Indeed the chain is absorbing by finite stabilization, so the formula follows by conditioning on the first firing. In particular all the functions of the rates here are rational and analytic at every finite nonnegative rate vector, including zero. Formula \eqref{eq:incl} for covariance then applies with these inclusions. For identities involving log-rate derivatives and reactivation see also \cite[\S2]{rates}.
+
+\begin{theorem}\label{th:nonmono}
+On every such graph $p_i$ is strictly increasing in $\lambda_i$. Fix $i$. Outside a proper algebraic subset of the other positive rates, each of the following statistics is neither nondecreasing nor nonincreasing as a function of $\lambda_i$.
+\begin{enumerate}
+\item the inclusion probability $p_S$ for any nonempty $S\subseteq V\setminus\{i\}$,
+\item the covariance $\Cov(X_j,X_k)$ for $j\ne k$, whether or not $i\in\{j,k\}$.
+\end{enumerate}
+\end{theorem}
+
+For an explicit instance, take $K_3$ with $\lambda_2=1$. Equations \eqref{eq:matrix}--\eqref{eq:incl} give
+\[
+ \begin{array}{c|ccc}
+ \lambda_1&3/8&3/4&3/2\\\hline
+ p_2&13/23&22/39&118/209 .
+ \end{array}
+\]
+The middle value is strictly smaller than either neighbor.
+
+\subsection{The two endpoints}
+
+Write $P$ for the walk restricted to $V$ and $G=(I-P)^{-1}$. Fix $i$, and trace the walk on $U=V\setminus\{i\}$, skipping visits to $i$ but keeping any resulting self-jumps. Let $\nu$ be the saturated law on this trace with the other rates unchanged, and $A$ the operation on $U$ that sends one particle from $i$ by a single ordinary jump and stabilizes in the trace (doing nothing on a sink jump). Write $A f$ for the mean output test given the input.
+
+In the saturated experiment hold one active at $i$ and pass all excess arrivals there straight through until $U$ is stable. The law on $U$ is then $\nu$. Test the lone active at $i$ only when $U$ is stable. After a failed test, jump, retain the first return if any, and again route all excess through $i$ until $U$ is stable. In a run with all tests failed, the number $L\ge1$ of lone tests is finite almost surely, by stabilization at rate zero there. Tossing independent sleep coins at those tests shows that
+\[
+ p_i=1-\E (1+\lambda_i)^{-L}.
+\]
+This proves strict increase. As $\lambda_i\to\infty$, the first test succeeds with probability tending to one. At $\lambda_i=0$ the full exterior law is also $\nu$, since the additional jump from $i$ preserves $\nu$ by stationarity on the trace.
+
+If a test succeeds, we can complete the all-failure run by replacing that success by a jump and using fresh instructions, now with $i$ transparent. This gives the trace identity of \cite[Lemma 1.1 and its proof]{insert}, in test notation,
+\begin{equation}\label{eq:trace}
+ \E f(X\cap U)-\nu f=\E\big[X_i(f-A f)(X\cap U)\big].
+\end{equation}
+In particular, every exterior statistic has the same two endpoint limits, while covariance with $X_i$ has limit zero at both ends.
+
+\subsection{The first term from an outside site}
+
+Let $G^B$ denote the Green matrix with additional killing on $B$, and $g_i(B)=G^B_{ii}$ for $i\notin B$. Write $D_S=\det G_{S,S}$, $D_\varnothing=1$. The Schur complement gives
+\begin{equation}\label{eq:green}
+ D_{B\cup\{j\}}=D_B g_j(B)\quad (j\notin B).
+\end{equation}
+Indeed, the Schur complement of $G_{B,B}$ in $G$ has inverse $(I-P)_{V\setminus B,V\setminus B}$. For $i\notin S$ and $j\in S$ let $h_{ij}(S)$ be the probability from $i$ of hitting $S$ before $\partial$ and doing so first at $j$. Put
+\[
+ H_i(S)=\sum_{j\in S}h_{ij}(S)
+        \big[g_i(S\setminus\{j\})-g_i(S)\big].
+\]
+This is strictly positive for $S\ne\varnothing$. Indeed a simple interior path from $i$ to its first vertex $j\in S$, followed by its reverse, contributes both to the hitting probability and to a strictly positive difference of expected visit counts.
+
+Scale all rates as $\lambda_j=t\alpha_j$ with fixed $\alpha_j>0$, and write $\alpha_S=\prod_{j\in S}\alpha_j$. Let $p_S^{(-i)}$ denote the inclusion under $\nu$ at the corresponding rates on $U$.
+
+\begin{lemma}\label{le:outside}
+For $\varnothing\ne S\subseteq U$ and $r=|S|$, as $t\downarrow0$,
+\begin{equation}\label{eq:outside}
+ p_S-p_S^{(-i)}
+ =-t^{r+1}\alpha_i\alpha_S D_S H_i(S)+O(t^{r+2}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We use the leading coefficient of the rare-sleep expansion \cite[Lemma 3.2]{Richey},
+\begin{equation}\label{eq:rare}
+ \pi_B=t^{|B|}\alpha_B D_B+O(t^{|B|+1}).
+\end{equation}
+Here is the short justification and the error estimate we need. From bounded mass the probability of at least $l$ successful sleeps is $O(t^l)$ for each fixed $l$. Up to the first sleep use the rate-zero process, whose mean number of firings is bounded uniformly over the finite set of input states. Thus a first sleep has probability $O(t)$, and restarting gives the bound. The same argument applies on the trace. Starting a single walk, the probability that its first sleep occurs at $j$ before hitting a forbidden set $B$ is $t\alpha_j$ times its expected visits to $j$ before killing, up to $O(t^2)$. The error follows from the finite second moment of the killed walk length by expanding the probability of no earlier sleep.
+
+For \eqref{eq:rare}, start with $\pi_\varnothing=1+O(t)$ and use invariance under addition at $j\in B$. To finish at $B$ to order $t^{|B|}$ requires the initial set $B\setminus\{j\}$ and one sleep at $j$ without waking that set. Smaller initial counts lack mass. Other sets of size $|B|-1$ require two sleeps since they either miss two sites or have a sleeper woken at $j$. Sets of size at least $|B|$ require at least one sleep at $j$ and already have probability $O(t^{|B|})$. Induction now gives \eqref{eq:rare} by \eqref{eq:green}. The same leading term holds for inclusion by summing over supersets.
+
+Apply \eqref{eq:trace} to $f=v_S$. If $X\cap U=W$ the weight on the right is $\pi_{W\cup\{i\}}$. A set $W$ containing a site outside $S$ gives order at least $t^{r+2}$ because filling $S$ requires at least $|S\setminus W|$ new sleeps. A subset of $S$ of size below $r-1$ lacks mass. Two possibilities remain.
+\begin{itemize}
+\item At $W=S$, $f-Af$ is $\sum_{j\in S}h_{ij}(S)+O(t)$. With no new sleep a hit on $S$ destroys the inclusion.
+\item At $W=S\setminus\{j\}$, $f=0$ and
+\[
+ Af(W)=t\alpha_j h_{ij}(S)g_j(W)+O(t^2).
+\]
+Indeed the first hit on $S$ must be at $j$ if only one sleep is to suffice. From then until hitting $W$ or the sink the expected number of visits to $j$ is $g_j(W)$. Skipping visits to $i$ preserves all these visits and first hits.
+\end{itemize}
+By \eqref{eq:green}, $D_{S\cup\{i\}}=D_S g_i(S)$ and $D_{W\cup\{i\}}g_j(W)=D_S g_i(W)$ in the respective terms. Their sum gives \eqref{eq:outside}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:nonmono}]
+The two endpoints and Lemma~\ref{le:outside} prove nonconstancy for some choices of the other rates in the first assertion about exterior statistics. For covariance with a participating site the endpoint values are zero, whereas \eqref{eq:rare} gives
+\[
+ \Cov(X_j,X_k)=-t^2\alpha_j\alpha_k G_{jk}G_{kj}+O(t^3),
+\]
+with strictly negative leading coefficient by interior connectivity.
+
+For $S=\{j,k\}$ disjoint from $i$, subtract the trace covariance. By \eqref{eq:outside} and \eqref{eq:rare}, the result is
+\[
+ t^3\alpha_i\alpha_j\alpha_k
+ \left(G_{jj}G_{kk}\big[H_i(\{j\})+H_i(\{k\})\big]-D_S H_i(S)\right)+O(t^4).
+\]
+The coefficient is strictly positive. Indeed $D_S<G_{jj}G_{kk}$ and $H_i(S)\le H_i(\{j\})+H_i(\{k\})$. To see the latter bound term by term, $h_{ij}(S)\le h_{ij}(\{j\})$ and $g_i(\{k\})-g_i(S)$ counts in expectation visits to $i$ after hitting $j$ and before hitting $k$ or the sink. Dropping the restriction at $k$ only increases this count. The same argument works with $j,k$ interchanged.
+
+In each case choose one positive value of $\lambda_i$ and some other positive rates witnessing a difference from the endpoint at zero. Fix that value of $\lambda_i$. By \eqref{eq:abs} this difference is a rational function of the remaining rates with nonzero numerator polynomial. Outside its zero set the statistic is nonconstant with equal endpoint limits. Taking the product of the finitely many numerator polynomials gives the assertion simultaneously.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{BBL}
+J.~Borcea, P.~Br\"and\'en and T.~M.~Liggett,
+\emph{Negative dependence and the geometry of polynomials},
+\arx{0707.2340v2}.
+\bibitem{HO}
+H.~Huang and L.~Oeding,
+\emph{Symmetrization of principal minors and cycle-sums},
+Linear Multilinear Algebra \textbf{65} (2017), 1194--1219,
+\arx{1510.02515v2}.
+\bibitem{JKM}
+M.~Junge, H.~Kaufman and J.~Meisel,
+\emph{Scaling limit and density conjecture for activated random walk on the complete graph},
+\arx{2604.04747v2} (2026).
+\bibitem{Levine}
+L.~Levine,
+\href{https://math7710.wordpress.com/2020/10/13/october-13-student-research-projects/}{\emph{October 13: Student Research Projects!}},
+MATH 7710, Cornell University, 2020.
+\bibitem{LL}
+L.~Levine and F.~Liang,
+\emph{Exact sampling and fast mixing of activated random walk},
+Electron. J. Probab. \textbf{29} (2024), 1--20.
+Numbering from \arx{2110.14008v3}.
+\bibitem{Richey}
+J.~Richey research collection,
+\href{https://jfrichey.github.io/pagedocs/ai/arw-negative-association.pdf}{\emph{Negative dependence in activated random walk}},
+AI-generated note, 14 November 2026.
+\bibitem{omit}
+ARW-Critical, \emph{Spectral mixtures and occupation probabilities with one site omitted},
+\path{supplementary/other/omission.pdf}.
+\bibitem{insert}
+ARW-Critical, \emph{Inserting one vertex into the traced walk network of activated random walk},
+\path{supplementary/stationary-state/insertion.pdf}.
+\bibitem{rates}
+ARW-Critical, \emph{Changing sleep rates, variance integrals, and return counts in the wired Markov chain},
+\path{supplementary/stationary-state/rates.pdf}.
+\end{thebibliography}
+\end{document}
