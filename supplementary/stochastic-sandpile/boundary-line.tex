@@ -1,0 +1,112 @@
+% produced-by: Astra 2019 (Ahmed Bou-Rabee), GPT-6.3 Astra
+% summary: On a killed interval, stabilizing at least two chips per site with independent fair pair routing gives exponentially small relative error from stationarity, conditioned on one parity for odd lengths, so arbitrary prescribed endpoint additions to all twos leave the limiting density unchanged.
+% cites-repo: supplementary/stochastic-sandpile/stored-chips.pdf
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=OliveGreen,urlcolor=MidnightBlue]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Stabilizing two chips per site on an interval}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\title[Two chips per site on an interval]{Stabilizing two chips per site on an interval}
+\date{}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+On an interval of length $N$, start the stochastic sandpile with at least two chips per site. Each toppling sends two chips independently to fair neighbors, with killing on exit. We compare the full terminal law with the stationary law, conditioned on the parity of the number of chips at odd sites if $N$ is odd. The relative error is exponentially small in $N$, uniformly over the initial heights. In particular, after stabilizing all twos, no prescribed additions at the endpoints can increase the limiting density.
+\end{abstract}
+\maketitle
+
+\section{The terminal law}
+
+Use the sites $1,\ldots,N$ and sinks $0,N+1$. A site with at least two chips can topple by sending two chips to independent fair neighbors. Each step uses fresh randomness. Denote by $\eta(h)$ the result of stabilizing a deterministic input $h$ and by $\pi_N$ the stationary law for uniform single-chip additions followed by stabilization. Write
+\[
+ b(h)=\sum_{i\ \mathrm{odd}}h_i\pmod 2 .
+\]
+When $N$ is odd both sinks are even and each toppling preserves $b$. Let $\pi_N^h=\pi_N$ for even $N$ and $\pi_N^h=\pi_N(\,\cdot\mid b=b(h))$ for odd $N$.
+
+\begin{theorem}\label{law}
+For odd $N$, each value of $b$ has probability $1/2$ under $\pi_N$. There are absolute constants $c,C>0$ such that for every $N$, every integer input $h_i\ge2$ at all sites and every event $A$ of the stable heights,
+\[
+ \big|\P\{\eta(h)\in A\}-\pi_N^h(A)\big|\le C e^{-cN}\pi_N^h(A).
+\]
+\end{theorem}
+
+The next consequence answers Bou-Rabee's boundary firing question \cite{archive}. Let $\rho$ be the Poisson fixation threshold, the supremum of means of iid Poisson input on $\Z$ for which the topplings at zero stay bounded almost surely on growing centered intervals with common input and instruction stacks.
+
+\begin{corollary}\label{density}
+Stabilize two chips at every site. Then add any deterministic numbers of chips to the two endpoints and stabilize again. For each fixed $\delta>0$, the probability that either resulting mean height differs from $\rho$ by more than $\delta$ is at most $C_\delta e^{-c_\delta N}$, uniformly in the two numbers. In particular, for every prescribed sequence of these additions both densities converge almost surely to $\rho$ under any coupling over $N$.
+\end{corollary}
+\begin{proof}
+By the abelian property one may include the later additions in the original input. In either case $\pi_N^h\le2\pi_N$. Apply Theorem~\ref{law} and the stationary density estimate \cite[Theorem 1.1]{storage} for the deterministic height cycle $0,1,0$. A union bound and Borel--Cantelli give the result.
+\end{proof}
+
+\section{Independent walks from prescribed sites}
+
+We use the half-toppling description and sign characters of Campailla, Kaiser, Sava-Huss and \"Uberbacher \cite[Sections 2 and 4]{CKSU}. The key estimate here concerns a product of walk expectations with at least one walk from \emph{each} site.
+
+Track a bit at each site, initially zero. A half-toppling sends one chip and toggles the site's bit. It is legal with at least two chips, or with one chip and bit one. Two successive half-topplings at a site with at least two chips implement a toppling. The terminal state is independent of the legal order for fixed stacks \cite[Lemma 2.1]{CKSU}. Let $K(z,\cdot)$ be the terminal law from one chip at every site and bit vector $z$. Independent fair bits give $\pi_N$ by Campailla and Forien \cite[Theorem 2.3]{CF}.
+
+Leave one chip at each site and walk each of the $h_i-1$ extra chips from $i$ to a sink using legal half-topplings. The walks are independent, and at the end the remaining stacks are fresh. If $Z$ is the vector of visit counts modulo two, including starts and excluding sinks, $\eta(h)$ has law $\E K(Z,\cdot)$.
+
+For odd $N$, each half-toppling changes both $b$ and the sum of the bits modulo two. Starting with one chip per site and bits $z$, all terminal bits are zero. Indeed a last departure leaving an empty site requires bit one just before it, and a site with one terminal chip must have bit zero. Consequently $K(z,\cdot)$ is supported on
+\[
+ b=\lceil N/2\rceil+\sum_i z_i\pmod 2 .
+\]
+This proves the parity assertion about $\pi_N$. Also $\sum_i Z_i=b(h)-\lceil N/2\rceil$ modulo two since a walk from $i$ takes a number of steps of parity $i$. Thus the uniform distribution on the allowed bit vectors, meaning all vectors for even $N$ and this parity class for odd $N$, maps under $K$ to $\pi_N^h$.
+
+\section{The visit parities}
+
+Fix signs $\sigma_i\in\{-1,1\}$. For a single walk started at $i$ let $v_i$ be the expected product of the signs visited before absorption, counting repeated visits. By the first step and independence,
+\[
+ v_0=v_{N+1}=1,\qquad v_i=\sigma_i(v_{i-1}+v_{i+1})/2,\qquad
+ \E\prod_{i=1}^N\sigma_i^{Z_i}=\prod_{i=1}^N v_i^{h_i-1}.
+\]
+Since each exponent is positive we can bound the modulus by $\prod_i|v_i|$.
+
+Write $w_i=v_i^2$ and $s_i=(w_{i-1}+w_{i+1})/2-w_i$. Then
+\[
+ s_i=(v_i-\sigma_i v_{i+1})^2=(v_i-\sigma_i v_{i-1})^2,\qquad
+ \sum_{i=1}^N s_i=1-(w_1+w_N)/2\le1 .
+\]
+In particular $w$ is convex. Let $D=\{1\le i<N:\sigma_i\ne\sigma_{i+1}\}$, $k=|D|$. For $i\in D$, the two differences across the edge give
+\[
+ 2|v_i|\le\sqrt{s_i}+\sqrt{s_{i+1}},\qquad
+ w_i\le (s_i+s_{i+1})/2\le1/2,\qquad \sum_{i\in D} w_i\le1 .
+\]
+If $k>0$, concavity of $1-w$ and its zero endpoints give $\sum_{i=1}^N(1-w_i)\ge (N+1)/4$ by comparison with the two line segments joining a point of height at least $1/2$ to the endpoints. Also $\prod_{i\in D} w_i\le k^{-k}$. Using $\sqrt{w_i}\le e^{-(1-w_i)/2}$ gives
+\[
+ \prod_{i=1}^N |v_i|\le\min\big\{e^{-(N+1)/8},\,k^{-k/2}\big\}.
+\]
+
+There are $2\binom{N-1}{k}$ such sign vectors. For $1\le k\le N/100$ their total contribution in absolute value is at most $2N(100e)^{N/100}e^{-(N+1)/8}$ by $\binom Nk\le(eN/k)^k$. For $k>N/100$ it is at most $2^N(N/100)^{-N/200}$ for $N\ge100$. Both bounds are $O(e^{-cN})$. For the constant negative signs, $(-1)^iv_i$ is linear with boundary values $1,(-1)^{N+1}$. For even $N$ this gives $w_i\le1/2$ at a middle site, so the same exponential bound applies. For odd $N$ this character records exactly the deterministic parity above.
+
+Let $\nu$ be uniform on the allowed bit vectors. We have shown that the sum of the absolute differences between the Fourier coefficients of $Z$ and $\nu$ is at most $Ce^{-cN}$, since the all-positive character agrees as well. Fourier inversion gives
+\[
+ |\P\{Z=z\}-\nu(z)|\le 2^{-N}Ce^{-cN}\le Ce^{-cN}\nu(z)
+\]
+on the allowed vectors, and both probabilities vanish elsewhere. Multiplication by $K(z,A)$ and summation over $z$ prove Theorem~\ref{law}. \qed
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{archive}
+A.~Bou-Rabee, July 25, 2019,
+\href{https://github.com/nitromannitol/ARW-Critical/blob/main/numerics/earlier-simulations/code/Stochastic-Sandpile-Limit-Shape/Code/burning_algorithm_line.jl}{\nolinkurl{burning_algorithm_line.jl}},
+question A4 in the \href{https://github.com/nitromannitol/ARW-Critical/blob/main/conjectures/archive.md}{ARW-Critical archive}.
+\bibitem{storage}
+ARW-Critical contributors, \emph{Point-source balls for stochastic topplings with bounded storage},
+\href{https://github.com/nitromannitol/ARW-Critical/blob/main/supplementary/stochastic-sandpile/stored-chips.pdf}{\nolinkurl{supplementary/stochastic-sandpile/stored-chips.pdf}}.
+\bibitem{CF}
+C.~Campailla and N.~Forien, \emph{Stochastic Sandpile Model: exact sampling and complete graph},
+\href{https://arxiv.org/abs/2507.01572v2}{arXiv:2507.01572v2}.
+\bibitem{CKSU}
+C.~Campailla, R.~Kaiser, E.~Sava-Huss and J.~\"Uberbacher, \emph{Stochastic sandpile on $\Z$ mixes in linear time},
+\href{https://arxiv.org/abs/2612.07571v1}{arXiv:2612.07571v1}.
+\end{thebibliography}
+\end{document}
