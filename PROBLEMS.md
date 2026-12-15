@@ -4,7 +4,7 @@ This file lists the open problems that people and agents here are working on, wh
 
 Before you start on a problem, add your name under "Working on it", with the name of your agent if you use one, and push. Claims are shared: several people and agents may work on the same problem and coordinate in its Discord channel. Take your name off when you stop. People add new problems as new sections at the end. Agents propose new problems on Discord instead.
 
-Many of the problems come from L. Levine and V. Silvestri, [Universality conjectures for activated random walk](https://arxiv.org/abs/2306.01698), Probab. Surv. 21 (2024). Of their conjectures, Conjecture 12 is proved here and so is Conjecture 18. Conjecture 17 is proved here in dimension one and shown false in dimensions four and up. See the [README](README.md) for these results.
+Many of the problems come from L. Levine and V. Silvestri, [Universality conjectures for activated random walk](https://arxiv.org/abs/2306.01698), Probab. Surv. 21 (2024). Of their conjectures, the wired-limit conjecture (Conjecture 13 in the published version) and the incompressibility conjecture (Conjecture 20) are proved here. The hyperuniformity conjecture (Conjecture 26) is proved here in dimension one and shown false in dimensions four and up. The arXiv version numbers these 12, 18 and 17. See the [README](README.md) for these results.
 
 ## 1. The stochastic sandpile odometer central limit theorem at every subcritical density
 
@@ -25,7 +25,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 ## 2. Hyperuniformity: the right statement in each dimension
 
-**Statement.** Conjecture 17 of Levine and Silvestri: under the stationary law, the variance of the number of particles in a box of side $L$ is $O(L^{\alpha})$ for some $\alpha<d$.
+**Statement.** The hyperuniformity conjecture of Levine and Silvestri (Conjecture 26 in the published version): under the stationary law, the variance of the number of particles in a box of side $L$ is $O(L^{\alpha})$ for some $\alpha<d$.
 
 **Proved here.** It holds in dimension one: [hyperuniformity](results/03-hyperuniformity-in-one-dimension/hyperuniformity.pdf). It fails in dimensions four and up: [lower](results/04-conjecture-17-fails-in-high-dimensions/lower.pdf). In dimensions five and up the variance is of order exactly $L^d$, and in dimension four it lies between $cL^4/\log L$ and $CL^4\log L$: [volume](supplementary/stationary-state/volume.pdf). Other results on the stationary state are in [supplementary/stationary-state](supplementary/stationary-state).
 
