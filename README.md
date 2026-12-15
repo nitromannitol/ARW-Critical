@@ -66,6 +66,8 @@ For driven ARW on boxes, the stationary laws converge locally along every exhaus
 
 Found on 13 December 2026. Its papers cite Campailla and Forien (2026); Levine and Liang (2024); Forien (2025); Hoffman, Johnson and Junge (2024); Levine and Silvestri (2024); Rolla (2020).
 
+For biased jumps in dimension one, J. Meisel's dissertation, [Self-organized criticality in biased activated random walk](https://academicworks.cuny.edu/gc_etds/6881) (CUNY Graduate Center, 2026), proves that the fixed-energy, driven-dissipative and point-source versions reach the same critical state, and that the model does not fixate at criticality.
+
 - [tuning](results/01-density-conjecture/tuning.pdf). (found 13 December 2026 · **self-contained** · [TeX](results/01-density-conjecture/tuning.tex))
 - [thermodynamic](results/01-density-conjecture/thermodynamic.pdf). (found 13 December 2026 · **self-contained** · [TeX](results/01-density-conjecture/thermodynamic.tex))
 
@@ -83,6 +85,8 @@ Found on 12 December 2026. Its papers cite Forien (2025); Levine and Liang (2024
 In dimension one, at every positive sleep rate, the number of ARW particles in a window of length $n$ has variance $O(n^{1-\varepsilon})$, uniformly in the ambient domain. This proves the hyperuniformity conjecture of Levine and Silvestri in dimension one. The same power saving holds for the SSM with paired jumps.
 
 Found from 12 December 2026 to 13 December 2026. Its papers cite Armstrong and Bou-Rabee (2026); Forien (2025); Hoffman, Johnson and Junge (2024); Levine and Liang (2024); Levine and Silvestri (2024); Campailla and Forien (2026); Campailla, Forien and Taggi (2024); Rolla and Sidoravicius (2012).
+
+For activated random walk with biased jumps in dimension one, J. Meisel's dissertation, [Self-organized criticality in biased activated random walk](https://academicworks.cuny.edu/gc_etds/6881) (CUNY Graduate Center, 2026), proves that hyperuniformity fails, by a central limit theorem, and that the fixed-energy, driven-dissipative and point-source versions reach the same critical state.
 
 - [hyperuniformity](results/03-hyperuniformity-in-one-dimension/hyperuniformity.pdf). (found 12 December 2026 · **self-contained** · [TeX](results/03-hyperuniformity-in-one-dimension/hyperuniformity.tex))
 - [paired](results/03-hyperuniformity-in-one-dimension/paired.pdf). (found 13 December 2026 · **self-contained** · [TeX](results/03-hyperuniformity-in-one-dimension/paired.tex))
@@ -194,6 +198,7 @@ The ideas here come from papers of S. Armstrong, A. Bou-Rabee, C. Campailla, N. 
 - Hoffman, Johnson and Junge (2024): C. Hoffman, T. Johnson, and M. Junge, *The density conjecture for activated random walk*, [arXiv:2406.01731](https://arxiv.org/abs/2406.01731), 2024.
 - Johnson and Richey (2026): T. Johnson and J. Richey, *The odometer in subcritical activated random walk*, Electron. Commun. Probab. 31 (2026), article no. 74, 1-12, [arXiv:2510.05514](https://arxiv.org/abs/2510.05514).
 - Johnson, Junge and Meisel (2026): T. Johnson, M. Junge, and J. Meisel, *Stationary activated random walk: regularity, heavy tails, and remixing*, preprint, 2026, [arXiv:2609.31843](https://arxiv.org/abs/2609.31843).
+- Meisel (2026): J. Meisel, *Self-organized criticality in biased activated random walk*, PhD dissertation, CUNY Graduate Center, 2026, [CUNY Academic Works](https://academicworks.cuny.edu/gc_etds/6881). Biased activated random walk in dimension one: a common critical state for the fixed-energy, driven-dissipative and point-source versions, failure of hyperuniformity, and non-fixation at criticality.
 - Junge, Kaufman and Meisel (2026): M. Junge, H. Kaufman, and J. Meisel, *Mean-field limit for activated random walk on the integer lattice*, Electron. Commun. Probab. 31 (2026), Paper No. 40, 1-10, [arXiv:2509.10616](https://arxiv.org/abs/2509.10616).
 - Lawler and Limic (2010): G. F. Lawler and V. Limic, *Random Walk: A Modern Introduction*, Cambridge Studies in Advanced Mathematics, vol. 123, Cambridge University Press, Cambridge, 2010.
 - Levine and Liang (2024): L. Levine and F. Liang, *Exact sampling and fast mixing of activated random walk*, Electron. J. Probab. 29 (2024), Paper No. 1, 1-20, [arXiv:2110.14008](https://arxiv.org/abs/2110.14008).
