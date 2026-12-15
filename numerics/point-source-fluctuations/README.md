@@ -1,6 +1,6 @@
 # Fluctuations of the point-source shape: simulations
 
-These simulations test [conjecture 1](../../CONJECTURES.md#1-fluctuations-of-the-point-source-shape): how much the set of sites visited by activated random walk from a point source fluctuates around a ball, in dimensions 2, 3 and 4. They were started on 14 December 2026. Results will be added here as the runs finish.
+These simulations test [conjecture 1](../../CONJECTURES.md#1-fluctuations-of-the-point-source-shape): how much the set of sites visited by activated random walk from a point source fluctuates around a ball, in dimensions 2, 3 and 4. They were started on 14 December 2026. The results so far are below; the runs in dimension two are still going.
 
 ## The model and the code
 
@@ -10,6 +10,7 @@ $n$ active particles start at the origin of $\mathbb Z^d$. In the sitewise repre
 - `arw_ps_gpu.cu`: the GPU simulator (CUDA). It works in rounds: a site with one active particle uses one instruction, a site with $k\ge2$ particles sends $k-1$ of them, and all sleeps of a round are taken before all its jumps. This is a legal order of topplings, so by the abelian property the final configuration has the same law as in the sequential simulator. The two agree within statistical error over 64 samples each at $n=2^{14}$, $q=1/2$.
 - `measure.h`: the measurements, shared by both.
 - `run_d2.sh`, `run_cpu.sh`: the runs below. `watchdog.sh` pauses the GPU runs if the machine gets hot.
+- `data/`: one file per dimension and $q$, one line per run. `analyze.py` makes the tables below from it: `python3 analyze.py data/*.txt`.
 
 Build with `cc -O3 -march=native -o arw_ps arw_ps.c -lm` and `nvcc -O3 -arch=sm_75 -o arw_ps_gpu arw_ps_gpu.cu`. Run `./arw_ps d n q seed` or `./arw_ps_gpu d n q seed batch`.
 
@@ -24,9 +25,85 @@ Each run prints one line: `d n q seed V r_vol r_in r_out bmean bstd nb holes top
 
 ## Runs
 
-| Dimension | $q$ | $n$ | Machine |
-|---|---|---|---|
-| 2 | 1/2, then 1 | $2^{10}$ to $2^{20}$ | GPU |
-| 2 | 1/3 | $2^{10}$ to $2^{20}$ | GPU, after the above |
-| 3 | 1/2, 1/3, 1 | $2^{10}$ to $2^{22}$ | CPU |
-| 4 | 1/2, 1/3, 1 | $2^{10}$ to $2^{22}$ | CPU |
+| Dimension | $q$ | $n$ | Machine | Status |
+|---|---|---|---|---|
+| 2 | 1/2, then 1 | $2^{10}$ to $2^{20}$ | GPU | $q=1/2$ is at $2^{20}$ |
+| 2 | 1/3 | $2^{10}$ to $2^{20}$ | GPU, after the above | not started |
+| 3 | 1/2, 1/3, 1 | $2^{10}$ to $2^{22}$ | CPU | finished |
+| 4 | 1/2, 1/3, 1 | $2^{10}$ to $2^{22}$ | CPU | finished |
+
+## Results so far (14 December 2026)
+
+All quantities are averages over the samples. $n/V$ is the density of particles in the cluster, which tends to the critical density. The gap $r_{out}-r_{in}$ is shown with its standard error.
+
+| d | q | n | samples | n/V | r_vol | r_out - r_in | r_out - r_vol | r_vol - r_in | boundary sd |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 | 1/2 | 2^10 | 256 | 0.6447 | 22.5 | 5.31 ± 0.05 | 3.04 | 2.28 | 1.175 |
+| 2 | 1/2 | 2^12 | 256 | 0.6558 | 44.6 | 6.26 ± 0.05 | 3.54 | 2.72 | 1.253 |
+| 2 | 1/2 | 2^14 | 256 | 0.6629 | 88.7 | 7.20 ± 0.06 | 4.03 | 3.17 | 1.313 |
+| 2 | 1/2 | 2^16 | 128 | 0.6668 | 176.9 | 8.21 ± 0.08 | 4.58 | 3.63 | 1.390 |
+| 2 | 1/2 | 2^18 | 64 | 0.6690 | 353.2 | 9.41 ± 0.11 | 5.28 | 4.12 | 1.458 |
+| 2 | 1/2 | 2^20 | 5 | 0.6702 | 705.7 | 10.64 ± 0.46 | 5.95 | 4.69 | 1.524 |
+| 3 | 1/3 | 2^10 | 200 | 0.3934 | 8.5 | 5.92 ± 0.06 | 3.99 | 1.94 | 0.977 |
+| 3 | 1/3 | 2^12 | 200 | 0.3986 | 13.5 | 6.58 ± 0.06 | 4.38 | 2.20 | 0.988 |
+| 3 | 1/3 | 2^14 | 200 | 0.4028 | 21.3 | 7.59 ± 0.06 | 5.14 | 2.45 | 1.003 |
+| 3 | 1/3 | 2^16 | 200 | 0.4054 | 33.8 | 8.27 ± 0.06 | 5.63 | 2.64 | 1.006 |
+| 3 | 1/3 | 2^18 | 100 | 0.4074 | 53.6 | 9.22 ± 0.10 | 6.34 | 2.88 | 1.010 |
+| 3 | 1/3 | 2^20 | 40 | 0.4087 | 84.9 | 9.84 ± 0.14 | 6.82 | 3.03 | 1.013 |
+| 3 | 1/3 | 2^22 | 16 | 0.4096 | 134.7 | 10.83 ± 0.30 | 7.67 | 3.15 | 1.016 |
+| 3 | 1/2 | 2^10 | 200 | 0.5608 | 7.6 | 4.50 ± 0.05 | 2.96 | 1.55 | 0.800 |
+| 3 | 1/2 | 2^12 | 200 | 0.5676 | 12.0 | 5.15 ± 0.05 | 3.35 | 1.81 | 0.810 |
+| 3 | 1/2 | 2^14 | 200 | 0.5723 | 19.0 | 5.73 ± 0.04 | 3.71 | 2.02 | 0.816 |
+| 3 | 1/2 | 2^16 | 200 | 0.5758 | 30.1 | 6.36 ± 0.04 | 4.16 | 2.20 | 0.823 |
+| 3 | 1/2 | 2^18 | 100 | 0.5783 | 47.7 | 7.01 ± 0.07 | 4.63 | 2.38 | 0.827 |
+| 3 | 1/2 | 2^20 | 40 | 0.5798 | 75.6 | 7.52 ± 0.11 | 5.01 | 2.51 | 0.830 |
+| 3 | 1/2 | 2^22 | 16 | 0.5809 | 119.9 | 7.93 ± 0.14 | 5.27 | 2.66 | 0.833 |
+| 3 | 1 (IDLA) | 2^10 | 200 | 1.0000 | 6.3 | 2.36 ± 0.02 | 1.30 | 1.06 | 0.547 |
+| 3 | 1 (IDLA) | 2^12 | 200 | 1.0000 | 9.9 | 2.77 ± 0.02 | 1.50 | 1.27 | 0.557 |
+| 3 | 1 (IDLA) | 2^14 | 200 | 1.0000 | 15.8 | 3.13 ± 0.02 | 1.70 | 1.43 | 0.565 |
+| 3 | 1 (IDLA) | 2^16 | 200 | 1.0000 | 25.0 | 3.40 ± 0.02 | 1.83 | 1.57 | 0.571 |
+| 3 | 1 (IDLA) | 2^18 | 100 | 1.0000 | 39.7 | 3.73 ± 0.03 | 2.02 | 1.71 | 0.576 |
+| 3 | 1 (IDLA) | 2^20 | 40 | 1.0000 | 63.0 | 3.95 ± 0.03 | 2.13 | 1.82 | 0.578 |
+| 3 | 1 (IDLA) | 2^22 | 16 | 1.0000 | 100.0 | 4.35 ± 0.07 | 2.41 | 1.93 | 0.581 |
+| 4 | 1/3 | 2^10 | 200 | 0.3667 | 4.9 | 5.41 ± 0.06 | 3.96 | 1.45 | 0.840 |
+| 4 | 1/3 | 2^12 | 200 | 0.3698 | 6.9 | 6.10 ± 0.05 | 4.41 | 1.70 | 0.832 |
+| 4 | 1/3 | 2^14 | 200 | 0.3721 | 9.7 | 6.92 ± 0.05 | 5.02 | 1.91 | 0.835 |
+| 4 | 1/3 | 2^16 | 200 | 0.3735 | 13.7 | 7.66 ± 0.05 | 5.57 | 2.09 | 0.834 |
+| 4 | 1/3 | 2^18 | 100 | 0.3750 | 19.4 | 8.26 ± 0.06 | 6.01 | 2.25 | 0.833 |
+| 4 | 1/3 | 2^20 | 40 | 0.3760 | 27.4 | 8.97 ± 0.10 | 6.56 | 2.41 | 0.832 |
+| 4 | 1/3 | 2^22 | 16 | 0.3768 | 38.8 | 9.64 ± 0.16 | 7.13 | 2.52 | 0.832 |
+| 4 | 1/2 | 2^10 | 200 | 0.5347 | 4.4 | 4.07 ± 0.04 | 2.86 | 1.21 | 0.677 |
+| 4 | 1/2 | 2^12 | 200 | 0.5380 | 6.3 | 4.67 ± 0.04 | 3.28 | 1.39 | 0.679 |
+| 4 | 1/2 | 2^14 | 200 | 0.5405 | 8.9 | 5.30 ± 0.04 | 3.69 | 1.61 | 0.682 |
+| 4 | 1/2 | 2^16 | 200 | 0.5427 | 12.5 | 5.84 ± 0.04 | 4.10 | 1.74 | 0.682 |
+| 4 | 1/2 | 2^18 | 100 | 0.5443 | 17.7 | 6.38 ± 0.06 | 4.50 | 1.88 | 0.684 |
+| 4 | 1/2 | 2^20 | 40 | 0.5458 | 25.0 | 6.78 ± 0.07 | 4.77 | 2.01 | 0.684 |
+| 4 | 1/2 | 2^22 | 16 | 0.5468 | 35.3 | 7.38 ± 0.10 | 5.27 | 2.11 | 0.684 |
+| 4 | 1 (IDLA) | 2^10 | 200 | 1.0000 | 3.8 | 2.11 ± 0.02 | 1.30 | 0.81 | 0.459 |
+| 4 | 1 (IDLA) | 2^12 | 200 | 1.0000 | 5.4 | 2.41 ± 0.02 | 1.42 | 1.00 | 0.469 |
+| 4 | 1 (IDLA) | 2^14 | 200 | 1.0000 | 7.6 | 2.76 ± 0.01 | 1.62 | 1.14 | 0.474 |
+| 4 | 1 (IDLA) | 2^16 | 200 | 1.0000 | 10.7 | 2.98 ± 0.01 | 1.72 | 1.26 | 0.476 |
+| 4 | 1 (IDLA) | 2^18 | 100 | 1.0000 | 15.2 | 3.20 ± 0.02 | 1.85 | 1.35 | 0.480 |
+| 4 | 1 (IDLA) | 2^20 | 40 | 1.0000 | 21.5 | 3.46 ± 0.03 | 2.00 | 1.46 | 0.482 |
+| 4 | 1 (IDLA) | 2^22 | 16 | 1.0000 | 30.4 | 3.62 ± 0.06 | 2.10 | 1.53 | 0.483 |
+
+To see how the gap grows, the second table fits the larger half of the sizes in each row in two ways: the slope of the gap against $\log r$, where $r$ is `r_vol`, and the exponent $\beta$ in gap $\approx C(\log r)^\beta$. The theorems for internal DLA predict $\beta=1$ in dimension two and $\beta=1/2$ in dimensions three and up, as upper bounds.
+
+| d | q | radius range | gap range | d(gap)/d(log r), larger half of sizes | beta in gap ~ (log r)^beta, larger half |
+|---|---|---|---|---|---|
+| 2 | 1/2 | 22 to 706 | 5.31 to 10.64 | 1.66 | 1.03 |
+| 3 | 1 (IDLA) | 6 to 100 | 2.36 to 4.35 | 0.64 | 0.63 |
+| 3 | 1/2 | 8 to 120 | 4.50 to 7.93 | 1.21 | 0.68 |
+| 3 | 1/3 | 9 to 135 | 5.92 to 10.83 | 1.75 | 0.75 |
+| 4 | 1 (IDLA) | 4 to 30 | 2.11 to 3.62 | 0.64 | 0.53 |
+| 4 | 1/2 | 4 to 35 | 4.07 to 7.38 | 1.48 | 0.66 |
+| 4 | 1/3 | 5 to 39 | 5.41 to 9.64 | 1.95 | 0.69 |
+
+What the numbers suggest, as observations only:
+
+- **Dimension two.** For ARW at $q=1/2$ the gap grows like $\log r$, by about 1.7 for each factor $e$ in the radius. This is the same order as for internal DLA in the plane. The internal DLA runs in dimension two have not started yet.
+- **Dimensions three and four.** The internal DLA runs fit $\beta$ between 0.5 and 0.65, close to the $\sqrt{\log r}$ of the theorem. The ARW runs grow faster: $\beta$ between 0.65 and 0.75, and slopes two to three times those of internal DLA, larger for smaller $q$.
+- **Where the gap is.** In ARW, $r_{out}-r_{vol}$ is about twice $r_{vol}-r_{in}$: the cluster sticks out further than it falls short. For internal DLA the two are closer.
+- **The boundary.** The standard deviation of the distance to the origin over the outer boundary grows with $r$ in dimension two and is almost constant in dimensions three and four.
+
+These radii are small, especially in dimension four, where $r$ reaches only 39. At these sizes the fits cannot tell $\log r$ apart from a small power of $r$, or from a sum of terms. Larger runs need a faster simulator, which is being built and checked.

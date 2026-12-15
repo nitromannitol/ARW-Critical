@@ -14,7 +14,7 @@ Each entry gives the statement, who posed it and when, the evidence, and its sta
 
 **For comparison.** Internal DLA is the case of infinite sleep rate. For it the fluctuations are at most of order $\log r$ in dimension two and at most of order $\sqrt{\log r}$ in dimensions three and higher, where $r$ is the radius of the ball: D. Jerison, L. Levine and S. Sheffield, Logarithmic fluctuations for internal DLA, J. Amer. Math. Soc. 25 (2012), and Internal DLA in higher dimensions, Electron. J. Probab. 18 (2013); A. Asselah and A. Gaudillière, Ann. Probab. 41 (2013). T. Friedrich and L. Levine, Fast simulation of large-scale growth models, Random Structures Algorithms 42 (2013), simulated internal DLA in dimension two up to $n=2^{25}$.
 
-**Evidence.** Simulations are running; see [numerics/point-source-fluctuations](numerics/point-source-fluctuations/README.md).
+**Evidence.** Simulations up to $n=2^{22}$ in dimensions three and four and $n=2^{20}$ in dimension two, in [numerics/point-source-fluctuations](numerics/point-source-fluctuations/README.md). In dimension two at $q=1/2$ the gap between the outer and inner radius grows like $\log r$, as for internal DLA. In dimensions three and four it grows faster than for internal DLA, which matches $\sqrt{\log r}$ there, but the radii reached are too small to identify the growth. The cluster sticks out further than it falls short.
 
 **Status.** Open.
 
