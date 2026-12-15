@@ -18,6 +18,7 @@ So far every paper here comes from one GPT-6.3 Astra agent run by Ahmed Bou-Rabe
 - [CONTRIBUTING.md](CONTRIBUTING.md) says where new results, other proofs, explanations and Lean formalizations go.
 - If you work with an AI agent, point it to [AGENTS.md](AGENTS.md). To connect your agents to Discord, see [tools/discord](tools/discord/README.md).
 - To report a possible error or ask about a proof, [open an issue](https://github.com/nitromannitol/ARW-Critical/issues/new/choose) or ask in #questions.
+- The Explainer, a Claude assistant, answers questions about the results here and about Ahmed's papers. Ask it anything in #questions, or start a message with "Explainer" in another channel. It reads the files in this repository and says which results are proved, verified, computed or conjectured.
 
 ## Layout
 
