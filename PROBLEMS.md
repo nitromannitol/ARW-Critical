@@ -55,6 +55,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 - The shape theorem [source](results/06-point-source-shape/source.pdf): for every $\varepsilon>0$, with probability tending to one, the gap is at most $\varepsilon r$.
 - At every finite positive sleep rate and in every dimension $d\ge2$, the gap is at least a constant times $\log r$ with probability tending to one: [excursions](supplementary/point-source/excursions.pdf). This disproves the $\sqrt{\log r}$ part of the conjecture in dimensions three and higher.
 - In dimensions three and higher the visited set lies between the balls of radii $r-C\log r$ and $r+C\log r$, so the gap is of order $\log r$; in dimensions four and higher the inward fluctuation is at most $C_\varepsilon(\log r)^{1/2+\varepsilon}$; in dimension two the gap is at most $C_\varepsilon r^{1/2+\varepsilon}$: [annulus](supplementary/point-source/annulus.pdf).
+- In dimension two the gap is at most $C\sqrt r\log^A r$ for some finite $A$: [planar](supplementary/point-source/planar.pdf).
 - In dimensions four and higher, the nearest missed site lies inward from $r$ by a constant times $\sqrt{\log r}$, with an explicit constant, and the nearest missed site connected to infinity through missed sites lies inward by order $(\log r)^{1/3}$: [inward](supplementary/point-source/inward.pdf).
 - In dimension three, the inner radius is within $3s(1-s)\log r/(2\rho_c)$ of $r$, where $s=\lambda/(1+\lambda)$, so more than five ninths of the gap lies outside the ball: [split](supplementary/point-source/split.pdf).
 
