@@ -27,12 +27,12 @@ Each run prints one line: `d n q seed V r_vol r_in r_out bmean bstd nb holes top
 
 | Dimension | $q$ | $n$ | Machine | Status |
 |---|---|---|---|---|
-| 2 | 1/2, then 1 | $2^{10}$ to $2^{20}$ | GPU | $q=1/2$ is at $2^{20}$ |
-| 2 | 1/3 | $2^{10}$ to $2^{20}$ | GPU, after the above | not started |
+| 2 | 1/2, then 1 | $2^{10}$ to $2^{20}$ | GPU | finished |
+| 2 | 1/3 | $2^{10}$ to $2^{20}$ | GPU | running |
 | 3 | 1/2, 1/3, 1 | $2^{10}$ to $2^{22}$ | CPU | finished |
 | 4 | 1/2, 1/3, 1 | $2^{10}$ to $2^{22}$ | CPU | finished |
 
-## Results so far (14 December 2026)
+## Results so far (15 December 2026)
 
 All quantities are averages over the samples. $n/V$ is the density of particles in the cluster, which tends to the critical density. The gap $r_{out}-r_{in}$ is shown with its standard error.
 
@@ -43,7 +43,13 @@ All quantities are averages over the samples. $n/V$ is the density of particles 
 | 2 | 1/2 | 2^14 | 256 | 0.6629 | 88.7 | 7.20 ± 0.06 | 4.03 | 3.17 | 1.313 |
 | 2 | 1/2 | 2^16 | 128 | 0.6668 | 176.9 | 8.21 ± 0.08 | 4.58 | 3.63 | 1.390 |
 | 2 | 1/2 | 2^18 | 64 | 0.6690 | 353.2 | 9.41 ± 0.11 | 5.28 | 4.12 | 1.458 |
-| 2 | 1/2 | 2^20 | 5 | 0.6702 | 705.7 | 10.64 ± 0.46 | 5.95 | 4.69 | 1.524 |
+| 2 | 1/2 | 2^20 | 16 | 0.6703 | 705.7 | 10.72 ± 0.26 | 5.97 | 4.75 | 1.542 |
+| 2 | 1 (IDLA) | 2^10 | 256 | 1.0000 | 18.1 | 3.15 ± 0.04 | 1.61 | 1.54 | 0.817 |
+| 2 | 1 (IDLA) | 2^12 | 256 | 1.0000 | 36.1 | 3.86 ± 0.03 | 1.97 | 1.89 | 0.871 |
+| 2 | 1 (IDLA) | 2^14 | 256 | 1.0000 | 72.2 | 4.56 ± 0.03 | 2.34 | 2.22 | 0.934 |
+| 2 | 1 (IDLA) | 2^16 | 128 | 1.0000 | 144.4 | 5.33 ± 0.05 | 2.69 | 2.64 | 1.006 |
+| 2 | 1 (IDLA) | 2^18 | 64 | 1.0000 | 288.9 | 6.00 ± 0.08 | 2.99 | 3.01 | 1.045 |
+| 2 | 1 (IDLA) | 2^20 | 16 | 1.0000 | 577.7 | 6.75 ± 0.12 | 3.47 | 3.28 | 1.096 |
 | 3 | 1/3 | 2^10 | 200 | 0.3934 | 8.5 | 5.92 ± 0.06 | 3.99 | 1.94 | 0.977 |
 | 3 | 1/3 | 2^12 | 200 | 0.3986 | 13.5 | 6.58 ± 0.06 | 4.38 | 2.20 | 0.988 |
 | 3 | 1/3 | 2^14 | 200 | 0.4028 | 21.3 | 7.59 ± 0.06 | 5.14 | 2.45 | 1.003 |
@@ -91,7 +97,8 @@ To see how the gap grows, the second table fits the larger half of the sizes in 
 
 | d | q | radius range | gap range | d(gap)/d(log r), larger half of sizes | beta in gap ~ (log r)^beta, larger half |
 |---|---|---|---|---|---|
-| 2 | 1/2 | 22 to 706 | 5.31 to 10.64 | 1.66 | 1.03 |
+| 2 | 1 (IDLA) | 18 to 578 | 3.15 to 6.75 | 1.04 | 0.98 |
+| 2 | 1/2 | 22 to 706 | 5.31 to 10.72 | 1.70 | 1.05 |
 | 3 | 1 (IDLA) | 6 to 100 | 2.36 to 4.35 | 0.64 | 0.63 |
 | 3 | 1/2 | 8 to 120 | 4.50 to 7.93 | 1.21 | 0.68 |
 | 3 | 1/3 | 9 to 135 | 5.92 to 10.83 | 1.75 | 0.75 |
@@ -101,7 +108,7 @@ To see how the gap grows, the second table fits the larger half of the sizes in 
 
 What the numbers suggest, as observations only:
 
-- **Dimension two.** For ARW at $q=1/2$ the gap grows like $\log r$, by about 1.7 for each factor $e$ in the radius. This is the same order as for internal DLA in the plane. The internal DLA runs in dimension two have not started yet.
+- **Dimension two.** For ARW at $q=1/2$ the gap grows like $\log r$, by about 1.7 for each factor $e$ in the radius. For internal DLA it grows by 1.04, which matches the value $0.528\log N\approx1.06\log r$ that Friedrich and Levine measured up to $N=2^{25}$, a check on the code. So in dimension two ARW at $q=1/2$ has the same order as internal DLA, with a constant about 1.6 times larger.
 - **Dimensions three and four.** The internal DLA runs fit $\beta$ between 0.5 and 0.65, close to the $\sqrt{\log r}$ of the theorem. The ARW runs grow faster: $\beta$ between 0.65 and 0.75, and slopes two to three times those of internal DLA, larger for smaller $q$.
 - **Where the gap is.** In ARW, $r_{out}-r_{vol}$ is about twice $r_{vol}-r_{in}$: the cluster sticks out further than it falls short. For internal DLA the two are closer.
 - **The boundary.** The standard deviation of the distance to the origin over the outer boundary grows with $r$ in dimension two and is almost constant in dimensions three and four.
@@ -110,14 +117,15 @@ What the numbers suggest, as observations only:
 
 | d | q | $f=\log r$ | $f=\sqrt{\log r}$ | $f=r^{0.2}$ |
 |---|---|---|---|---|
-| 2 | 1/2 | 1.1 | 4.3 | 1.2 |
-| 3 | 1/3 | 1.6 | 3.2 | 3.8 |
+| 2 | 1/2 | 1.6 | 5.8 | 1.3 |
+| 2 | 1 (IDLA) | 0.2 | 3.3 | 7.1 |
 | 3 | 1/2 | 0.9 | 1.1 | 5.9 |
+| 3 | 1/3 | 1.6 | 3.2 | 3.8 |
 | 3 | 1 (IDLA) | 5.6 | 1.6 | 17.4 |
-| 4 | 1/3 | 1.1 | 0.9 | 4.6 |
 | 4 | 1/2 | 2.2 | 0.5 | 8.3 |
+| 4 | 1/3 | 1.1 | 0.9 | 4.6 |
 | 4 | 1 (IDLA) | 7.9 | 2.1 | 18.3 |
 
-Internal DLA picks out $\sqrt{\log r}$ in dimensions three and four, as the theorem says, which is a check on the method. For ARW, $\sqrt{\log r}$ fits poorly in dimension two, where $\log r$ and a small power both fit. A small power fits poorly in dimensions three and four. Dimension three at $q=1/3$ leans to $\log r$, and dimension four leans to $\sqrt{\log r}$, with a constant two to three times that of internal DLA. The fits use only the standard errors and ignore corrections at small $r$, so they show which laws are plausible, not which is right.
+Internal DLA picks out $\log r$ in dimension two and $\sqrt{\log r}$ in dimensions three and four, as the theorems say, which is a check on the method. For ARW, $\sqrt{\log r}$ fits poorly in dimension two, where $\log r$ and a small power both fit. A small power fits poorly in dimensions three and four. Dimension three at $q=1/3$ leans to $\log r$, and dimension four leans to $\sqrt{\log r}$, with a constant two to three times that of internal DLA. The fits use only the standard errors and ignore corrections at small $r$, so they show which laws are plausible, not which is right.
 
-These radii are small, especially in dimension four, where $r$ reaches only 39. At these sizes the fits cannot tell $\log r$ apart from a small power of $r$, or from a sum of terms. Larger runs need a faster simulator, which is being built and checked.
+These radii are small, especially in dimension four, where $r$ reaches only 39. At these sizes the fits cannot tell $\log r$ apart from a small power of $r$, or from a sum of terms. An exact faster GPU simulator has now been built and checked against the sequential code site by site, up to $2^{24}$ particles; larger runs with it come next.
