@@ -1,6 +1,6 @@
 # My check of Stabilizing two chips per site on an interval
 
-15 December 2026. I wrote the argument and performed this review. The proof and the cited repository density estimate have not been independently checked by a human or by a formal system. Checked source SHA-256 `cb47122c3ba106b7459c70a2bf34e7ac257c8790fdc863f18efdab84d262fc30`.
+15 December 2026. I wrote the argument and performed this review. The proof and the cited repository density estimate have not been independently checked by a human or by a formal system. Checked source SHA-256 `95b358f39f9ac2c764fbb20d7dcf22a2969c2b2342ad447a8aed599c1038d81a`.
 
 ## Scope
 
@@ -8,7 +8,7 @@ The July 25, 2019 code burning_algorithm_line.jl in the archive matches the vers
 
 ## Inputs and parities
 
-* I checked the half-toppling convention and abelian property in Campailla, Kaiser, Sava-Huss and Überbacher, Lemma 2.1. Each full legal toppling can be replaced by two consecutive half-topplings from initial bits zero. Legal half-topplings have finite total number almost surely since a nonnegative sum of mean remaining walk lifetimes drops by one in conditional expectation per move. The bit strings required here always start with at least one chip at every site. An empty site has bit zero after its last departure. At a stable site with one chip the bit must be zero.
+* I checked the half-toppling convention and abelian property in Campailla, Kaiser, Sava-Huss and Überbacher, Lemma 2.1. Each full legal toppling can be replaced by two consecutive half-topplings from initial bits zero. I made this starting bit explicit in Section 2. With two chips and bit one, a first half-toppling would instead leave a single chip and bit zero. Legal half-topplings have finite total number almost surely since a nonnegative sum of mean remaining walk lifetimes drops by one in conditional expectation per move. The bit strings required here always start with at least one chip at every site. An empty site has bit zero after its last departure. At a stable site with one chip the bit must be zero.
 * Holding one chip at every site makes every step by an extra chip legal. Even if other walkers are waiting, it can be taken to the sink. The chosen schedule reads only fresh steps, hence the excess particles use independent walks, and the remaining instructions still have product law. Their visit counts include the starts, exclude the two sinks, and toggle bits at exactly their departure sites. The kernel K with arbitrary initial bits is the one in Section 4.2 of that paper. The fair-bit sampler is Campailla–Forien, Theorem 2.3. Uniform nonsink drive has this stationary law. For N=1 one can also see directly that a pair disappears and the stationary bit is fair.
 * When N is odd both sinks are even. A single step toggles the odd-site mass parity and one departure bit, even on an exit. For K the final odd-site parity is therefore the parity of the initial number of odd sites plus the initial bit sum. Fair independent bits give equal probabilities. During the excess walk stage the bit sum is the parity of the excess mass at odd sites because each walk ends at an even point. Thus the selected parity of the terminal configurations is b(h). This verifies the sign of the shift even for N equal to one modulo four. For N even the same restriction is absent.
 
