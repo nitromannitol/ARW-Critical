@@ -31,7 +31,7 @@ Each run prints one line: `d n q seed V r_vol r_in r_out bmean bstd nb holes top
 | 2 | 1/3 | $2^{10}$ to $2^{20}$ | GPU | finished |
 | 3 | 1/2, 1/3, 1 | $2^{10}$ to $2^{22}$ | CPU | finished |
 | 4 | 1/2, 1/3, 1 | $2^{10}$ to $2^{22}$ | CPU | finished |
-| 2; 3 and 4 | 1/2, 1 | $2^{21}$ to $2^{24}$; $2^{23}$ to $2^{26}$ | GPU, fast exact simulator | running; $2^{21}$ in dimension two finished (files `fast-*.txt`) |
+| 2; 3 and 4 | 1/2, 1 | $2^{21}$ to $2^{24}$; $2^{23}$ to $2^{26}$ | GPU, fast exact simulator | running; $2^{21}$ and $2^{22}$ in dimension two finished (files `fast-*.txt`) |
 
 ## Results so far (15 December 2026)
 
@@ -52,6 +52,7 @@ All quantities are averages over the samples. $n/V$ is the density of particles 
 | 2 | 1/2 | 2^18 | 64 | 0.6690 | 353.2 | 9.41 ± 0.11 | 5.28 | 4.12 | 1.458 |
 | 2 | 1/2 | 2^20 | 16 | 0.6703 | 705.7 | 10.72 ± 0.26 | 5.97 | 4.75 | 1.542 |
 | 2 | 1/2 | 2^21 | 16 | 0.6707 | 997.7 | 10.89 ± 0.21 | 6.15 | 4.74 | 1.523 |
+| 2 | 1/2 | 2^22 | 16 | 0.6710 | 1410.6 | 10.87 ± 0.12 | 5.90 | 4.97 | 1.589 |
 | 2 | 1 (IDLA) | 2^10 | 256 | 1.0000 | 18.1 | 3.15 ± 0.04 | 1.61 | 1.54 | 0.817 |
 | 2 | 1 (IDLA) | 2^12 | 256 | 1.0000 | 36.1 | 3.86 ± 0.03 | 1.97 | 1.89 | 0.871 |
 | 2 | 1 (IDLA) | 2^14 | 256 | 1.0000 | 72.2 | 4.56 ± 0.03 | 2.34 | 2.22 | 0.934 |
@@ -59,6 +60,7 @@ All quantities are averages over the samples. $n/V$ is the density of particles 
 | 2 | 1 (IDLA) | 2^18 | 64 | 1.0000 | 288.9 | 6.00 ± 0.08 | 2.99 | 3.01 | 1.045 |
 | 2 | 1 (IDLA) | 2^20 | 16 | 1.0000 | 577.7 | 6.75 ± 0.12 | 3.47 | 3.28 | 1.096 |
 | 2 | 1 (IDLA) | 2^21 | 16 | 1.0000 | 817.0 | 7.08 ± 0.11 | 3.46 | 3.62 | 1.144 |
+| 2 | 1 (IDLA) | 2^22 | 16 | 1.0000 | 1155.5 | 7.43 ± 0.15 | 3.70 | 3.73 | 1.135 |
 | 3 | 1/3 | 2^10 | 200 | 0.3934 | 8.5 | 5.92 ± 0.06 | 3.99 | 1.94 | 0.977 |
 | 3 | 1/3 | 2^12 | 200 | 0.3986 | 13.5 | 6.58 ± 0.06 | 4.38 | 2.20 | 0.988 |
 | 3 | 1/3 | 2^14 | 200 | 0.4028 | 21.3 | 7.59 ± 0.06 | 5.14 | 2.45 | 1.003 |
@@ -106,8 +108,8 @@ To see how the gap grows, the second table fits the larger half of the sizes in 
 
 | d | q | radius range | gap range | d(gap)/d(log r), larger half of sizes | beta in gap ~ (log r)^beta, larger half |
 |---|---|---|---|---|---|
-| 2 | 1 (IDLA) | 18 to 817 | 3.15 to 7.08 | 1.04 | 0.98 |
-| 2 | 1/2 | 22 to 998 | 5.31 to 10.89 | 1.60 | 1.00 |
+| 2 | 1 (IDLA) | 18 to 1155 | 3.15 to 7.43 | 1.02 | 0.96 |
+| 2 | 1/2 | 22 to 1411 | 5.31 to 10.87 | 1.38 | 0.89 |
 | 2 | 1/3 | 26 to 817 | 6.72 to 13.20 | 1.87 | 0.94 |
 | 3 | 1 (IDLA) | 6 to 100 | 2.36 to 4.35 | 0.64 | 0.63 |
 | 3 | 1/2 | 8 to 120 | 4.50 to 7.93 | 1.21 | 0.68 |
@@ -118,7 +120,7 @@ To see how the gap grows, the second table fits the larger half of the sizes in 
 
 What the numbers suggest, as observations only:
 
-- **Dimension two.** For ARW the gap grows like $\log r$, by about 1.6 for each factor $e$ in the radius at $q=1/2$ and 1.9 at $q=1/3$. For internal DLA it grows by 1.04, which matches the value $0.528\log N\approx1.06\log r$ that Friedrich and Levine measured up to $N=2^{25}$, a check on the code. So in dimension two ARW has the same order as internal DLA, with a constant about 1.5 times larger at $q=1/2$ and 1.8 times larger at $q=1/3$.
+- **Dimension two.** For ARW the gap grows like $\log r$, by about 1.4 for each factor $e$ in the radius at $q=1/2$ and 1.9 at $q=1/3$. At $q=1/2$ the slope was 1.6 before the runs at $2^{22}$ were added; the mean gap at $2^{22}$ (10.87 ± 0.12) is about the same as at $2^{21}$ (10.89 ± 0.21), so more sizes are needed. For internal DLA it grows by 1.02, which matches the value $0.528\log N\approx1.06\log r$ that Friedrich and Levine measured up to $N=2^{25}$, a check on the code. So in dimension two ARW has the same order as internal DLA, with a constant about 1.4 times larger at $q=1/2$ and 1.8 times larger at $q=1/3$.
 - **Dimensions three and four.** The internal DLA runs fit $\beta$ between 0.5 and 0.65, close to the $\sqrt{\log r}$ of the theorem. The ARW runs grow faster: $\beta$ between 0.65 and 0.75, and slopes two to three times those of internal DLA, larger for smaller $q$.
 - **Where the gap is.** In ARW, $r_{out}-r_{vol}$ is about twice $r_{vol}-r_{in}$: the cluster sticks out further than it falls short. For internal DLA the two are closer.
 - **The boundary.** The standard deviation of the distance to the origin over the outer boundary grows with $r$ in dimension two and is almost constant in dimensions three and four.
@@ -127,8 +129,8 @@ What the numbers suggest, as observations only:
 
 | d | q | $f=\log r$ | $f=\sqrt{\log r}$ | $f=r^{0.2}$ |
 |---|---|---|---|---|
-| 2 | 1 (IDLA) | 0.2 | 3.6 | 9.6 |
-| 2 | 1/2 | 1.3 | 5.6 | 3.3 |
+| 2 | 1 (IDLA) | 0.2 | 3.6 | 10.6 |
+| 2 | 1/2 | 2.5 | 4.7 | 14.8 |
 | 2 | 1/3 | 0.8 | 0.9 | 6.0 |
 | 3 | 1 (IDLA) | 5.6 | 1.6 | 17.4 |
 | 3 | 1/2 | 0.9 | 1.1 | 5.9 |
