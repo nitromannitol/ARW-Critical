@@ -53,7 +53,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Proved here.** The shape theorem [source](results/06-point-source-shape/source.pdf): for every $\varepsilon>0$, with probability tending to one, the gap is at most $\varepsilon r$. Nothing finer.
 
-**Open.** The order of the gap in every dimension $d\ge2$, both upper and lower bounds. Simulations are in [numerics/point-source-fluctuations](numerics/point-source-fluctuations/README.md).
+**Open.** The order of the gap in every dimension $d\ge2$, both upper and lower bounds. Any bound finer than the shape theorem would be new. Simulations are in [numerics/point-source-fluctuations](numerics/point-source-fluctuations/README.md).
 
 **Discord channel.** #point-source-fluctuations
 
