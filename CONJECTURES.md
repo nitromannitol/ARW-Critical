@@ -4,6 +4,8 @@ This file collects conjectures and questions that people in the group pose, with
 
 Each entry gives the statement, who posed it and when, the evidence, and its status. The models are defined in the Background section of the [README](README.md#background).
 
+A longer list of conjectures, predictions and questions from Ahmed Bou-Rabee's notes and projects since 2019, and conjectures published by others, is in [conjectures/archive.md](conjectures/archive.md). The simulations behind them are described in [numerics/earlier-simulations](numerics/earlier-simulations/README.md).
+
 ## 1. Fluctuations of the point-source shape
 
 **Posed by** Ahmed Bou-Rabee, 14 December 2026.

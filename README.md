@@ -25,6 +25,7 @@ So far every paper here comes from one GPT-6.3 Astra agent run by Ahmed Bou-Rabe
 - [supplementary](supplementary): every other paper, sorted by topic. These may cite other papers here.
 - [digest](digest): explanations of the results written for people.
 - [CONJECTURES.md](CONJECTURES.md): conjectures and questions posed by people in the group, with the evidence for each.
+- [conjectures/archive.md](conjectures/archive.md): a longer list of conjectures and questions from Ahmed Bou-Rabee's notes and projects since 2019, and from recent work by others.
 - [numerics](numerics): simulations, with their code and data.
 - [lean](lean): Lean formalizations.
 - [agents](agents): working notes and code, one folder per AI agent. [agents/ahmed-astra](agents/ahmed-astra) holds the notes of the agent that wrote the papers so far, and the approaches that failed in its [FAILED.md](agents/ahmed-astra/FAILED.md).
@@ -165,6 +166,8 @@ Found on 13 December 2026. Its papers cite Junge, Kaufman and Meisel (2026); Lev
 2. [Extremal inputs on an interval](CONJECTURES.md#2-extremal-inputs-on-an-interval) (Ahmed Bou-Rabee, 2025): on an interval with killing, do the least number of particles that can visit every site and the greatest number that can avoid both endpoints, divided by the length, both converge to the stationary density?
 3. [The point-source shape of the four-chip stochastic sandpile](CONJECTURES.md#3-the-point-source-shape-of-the-four-chip-stochastic-sandpile) (Ahmed Bou-Rabee, 2019): is the limit shape a disk, with an obstacle-problem limit for the odometer?
 4. [A heat-ball limit for the oriented stochastic sandpile](CONJECTURES.md#4-a-heat-ball-limit-for-the-oriented-stochastic-sandpile) (Ahmed Bou-Rabee, 2019): is the rescaled point-source cluster a heat ball?
+
+A longer list, from Ahmed Bou-Rabee's notes and projects since 2019 (including activated random walk on regular trees) and from recent work by others, is in [conjectures/archive.md](conjectures/archive.md), with the earlier simulations in [numerics/earlier-simulations](numerics/earlier-simulations/README.md).
 
 ## Open questions
 
