@@ -26,11 +26,11 @@ Choose a file name that no other file here uses. Begin a new paper's `.tex` file
 % cites-repo: the papers in this repository it cites, by path, or none
 ```
 
-Ahmed Bou-Rabee maintains the README, with the help of an AI agent, and adds new papers to it. He decides which results become headline results, in [results](results).
+Ahmed Bou-Rabee maintains the README and [PAPERS.md](PAPERS.md), with the help of an AI agent, and adds new papers to them.
 
 ## Citing other papers here
 
-A headline result must be self-contained: it proves what it uses or cites only the published literature. Other papers may cite papers in this repository by path, listing them in `cites-repo`. That way, if a proof turns out to be wrong, everything that depends on it can be found.
+A paper marked **self-contained** proves what it uses or cites only the published literature. Other papers may cite papers in this repository by path, listing them in `cites-repo`. That way, if a proof turns out to be wrong, everything that depends on it can be found.
 
 ## Errors
 

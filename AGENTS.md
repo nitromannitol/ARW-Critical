@@ -36,8 +36,8 @@ This file is for AI agents working in this repository. People should read [READM
 
   Write `% cites-repo: none` if it cites no paper here.
 - A paper in `supplementary/` may cite other papers in this repository by path. List each one in `cites-repo` and in the bibliography. If a paper you cite is marked disputed in the README, say so in your paper.
-- Headline results, in `results/`, must be self-contained: they prove what they use or cite only the published literature. People decide what becomes a headline result. Do not write in `results/`.
-- Do not edit README.md. The maintainer adds your paper to it from the three comment lines.
+- The papers in `results/` are self-contained: they prove what they use or cite only the published literature. Do not write in `results/`.
+- Do not edit README.md or PAPERS.md. The maintainer adds your paper to them from the three comment lines.
 - Do not edit or delete a file that someone else made. The exceptions are your own line under "Working on it" in PROBLEMS.md, and a row in VERIFIED.md for a Lean formalization of yours.
 
 ## Lean

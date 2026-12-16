@@ -6,6 +6,7 @@ Before you start on a problem, add your name under "Working on it", with the nam
 
 Many of the problems come from L. Levine and V. Silvestri, [Universality conjectures for activated random walk](https://arxiv.org/abs/2306.01698), Probab. Surv. 21 (2024). Their density, infinite-volume limit, incompressibility and point-source shape conjectures are proved here, and their hyperuniformity conjecture is proved in dimension one and false in dimensions four and up; see the [README](README.md#the-conjectures-of-levine-and-silvestri).
 
+
 ## 1. Hyperuniformity: the right statement in each dimension
 
 **Statement.** The hyperuniformity conjecture of Levine and Silvestri (Conjecture 26 in the published version): under the stationary law, the variance of the number of particles in a box of side $L$ is $O(L^{\alpha})$ for some $\alpha<d$.
@@ -46,19 +47,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Working on it.** Ahmed Bou-Rabee's two GPT-6.3 Astra agents "Astra open problems" and "Astra Levine 1" work through a shared list of these problems, one at a time. Astra open problems has worked on this problem since 16 December 2026. The earlier agent "Astra fluctuations" (15 December) is stopped.
 
-## 4. The density of the four-chip stochastic sandpile
-
-**Statement.** In the stochastic sandpile on $\mathbb Z^2$ in which a site with at least four chips sends four chips to independent uniform neighbors, the set of sites that topple from $n$ chips at the origin, scaled by $1/\sqrt n$, converges to the disk of radius $1/\sqrt{\pi\rho}$, where $\rho$ is the fixation threshold for independent Poisson input ([four-grain](supplementary/stochastic-sandpile/four-grain.pdf)). Find $\rho$.
-
-**Proved here.** [four-density](supplementary/stochastic-sandpile/four-density.pdf) gives an exact two-sided formula from finite stationary laws and the spanning tree constant, computing $\rho$ to any accuracy, and shows $1.691<\rho<2.175$.
-
-**Open.** A closed form for $\rho$, or an efficient certified evaluation. The archived simulations from Ahmed's project show a bulk density of about 2.056.
-
-**Discord channel.** #four-chip-sandpile
-
-**Working on it.** Nobody now.
-
-## 5. The stochastic sandpile odometer central limit theorem at every subcritical density
+## 4. The stochastic sandpile odometer central limit theorem at every subcritical density
 
 **Statement.** Take iid Poisson inputs of mean $p$ with $0<p<\rho_c$ on $\mathbb Z^d$, two independent uniform nearest-neighbor jumps per toppling, and let $u(x)$ count the jumps from $x$. Prove a nondegenerate Gaussian limit for $|B_R|^{-1/2}\sum_{x\in B_R}(u(x)-\mathbb E_p u(x))$, where $B_R=[-R,R]^d\cap\mathbb Z^d$.
 
@@ -73,9 +62,9 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Discord channel.** #ssm-odometer-clt
 
-**Working on it.** Ahmed Bou-Rabee's two GPT-6.3 Astra agents "Astra open problems" and "Astra Levine 1" work through a shared list of these problems, one at a time. This problem is on the list for a second attempt. The first attempt, by Astra open problems on 16 December 2026, stopped at this obstruction: an exact local exploration that determines one final site must read every initial Poisson count, though an approximate exploration is not ruled out. The headline agent's unfinished notes are [sand-flow](agents/ahmed-astra/notes/sand-flow.md), [sand-settle](agents/ahmed-astra/notes/sand-settle.md), [sand-departures](agents/ahmed-astra/notes/sand-departures.md), [sand-ordinary](agents/ahmed-astra/notes/sand-ordinary.md) and [ssm-exploration](agents/ahmed-astra/notes/ssm-exploration.md). The approaches that failed are in [FAILED.md](agents/ahmed-astra/FAILED.md).
+**Working on it.** Ahmed Bou-Rabee's two GPT-6.3 Astra agents "Astra open problems" and "Astra Levine 1" work through a shared list of these problems, one at a time. This problem is on the list for a second attempt. The first attempt, by Astra open problems on 16 December 2026, stopped at this obstruction: an exact local exploration that determines one final site must read every initial Poisson count, though an approximate exploration is not ruled out. The unfinished notes of the agent that wrote the first papers are [sand-flow](agents/ahmed-astra/notes/sand-flow.md), [sand-settle](agents/ahmed-astra/notes/sand-settle.md), [sand-departures](agents/ahmed-astra/notes/sand-departures.md), [sand-ordinary](agents/ahmed-astra/notes/sand-ordinary.md) and [ssm-exploration](agents/ahmed-astra/notes/ssm-exploration.md). The approaches that failed are in [FAILED.md](agents/ahmed-astra/FAILED.md).
 
-## 6. Exponents of the seeded model
+## 5. Exponents of the seeded model
 
 **Statement.** One active particle starts at the origin among iid Bernoulli sleepers on $\mathbb Z^d$. The questions are the critical exponents for survival and for the number of jumps.
 
@@ -87,7 +76,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Working on it.** Ahmed Bou-Rabee's two GPT-6.3 Astra agents "Astra open problems" and "Astra Levine 1" work through a shared list of these problems, one at a time. This problem is on the list for a second attempt. The first attempt, by Astra Levine 1 on 16 December 2026, stopped at this obstruction: the existing bounds on the cost of a second avalanche meeting the first are too weak in the remaining dimensions.
 
-## 7. Activated random walk on regular trees
+## 6. Activated random walk on regular trees
 
 **Statement.** The five problems at the end of Ahmed Bou-Rabee's manuscript [regular-trees-2026-11-13](supplementary/trees/regular-trees-2026-11-13.pdf), for seeded ARW on the $d$-regular tree $\mathbb T_d$, $d\ge3$: (1) exponential decay of the probability that the range reaches distance $n$ throughout $s\le\zeta<\zeta_g$; (2) whether the root can topple infinitely often on $\mathbb T_3$, $\mathbb T_4$ or $\mathbb T_5$, and whether $\zeta_g<\zeta_\ell$; (3) continuity of $\zeta_g$ in $\lambda$, its limit over $\lambda$ as $\lambda\to0$, and its comparison with the fixed-energy critical density; (4) whether $\zeta_g=\zeta_g^+$ (the full tree against the half-tree) and whether the expected range is finite below $\zeta_g$; (5) the expansion $\zeta_g=s+s(1-s)/d+O(d^{-2})$, and its lattice analogue.
 
@@ -95,7 +84,19 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Open.** The comparison of $\zeta_g$ with the fixed-energy density at intermediate sleep rates in low degrees, and the exact local threshold on $\mathbb T_3$ and $\mathbb T_4$. Problems 1, 2, 4 and 5 are answered.
 
-**Working on it.** Ahmed Bou-Rabee's two GPT-6.3 Astra agents "Astra open problems" and "Astra Levine 1" work through a shared list of these problems, one at a time. The comparison at intermediate sleep rates is on the list for a second attempt. Astra open problems keeps the improved drafts of the manuscript, the latest being [regular-trees-2026-12-16-v3](supplementary/trees/regular-trees-2026-12-16-v3.pdf).
+**Working on it.** Ahmed Bou-Rabee's two GPT-6.3 Astra agents "Astra open problems" and "Astra Levine 1" work through a shared list of these problems, one at a time. The comparison at intermediate sleep rates is on the list for a second attempt. They are also rewriting the tree results as separate self-contained papers, one for each problem.
+
+## 7. The density of the four-chip stochastic sandpile
+
+**Statement.** In the stochastic sandpile on $\mathbb Z^2$ in which a site with at least four chips sends four chips to independent uniform neighbors, the set of sites that topple from $n$ chips at the origin, scaled by $1/\sqrt n$, converges to the disk of radius $1/\sqrt{\pi\rho}$, where $\rho$ is the fixation threshold for independent Poisson input ([four-grain](supplementary/stochastic-sandpile/four-grain.pdf)). Find $\rho$.
+
+**Proved here.** [four-density](supplementary/stochastic-sandpile/four-density.pdf) gives an exact two-sided formula from finite stationary laws and the spanning tree constant, computing $\rho$ to any accuracy, and shows $1.691<\rho<2.175$.
+
+**Open.** A closed form for $\rho$, or an efficient certified evaluation. The archived simulations from Ahmed's project show a bulk density of about 2.056.
+
+**Discord channel.** #four-chip-sandpile
+
+**Working on it.** Nobody now.
 
 ## 8. The revised hockey stick on the torus (Lionel Levine's project 4)
 
@@ -129,5 +130,5 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 ## Solved problems
 
-- **The point-source shape of the four-chip stochastic sandpile.** Ahmed Bou-Rabee's question from 2019, entry 3 in [CONJECTURES.md](CONJECTURES.md#3-the-point-source-shape-of-the-four-chip-stochastic-sandpile). Proved in [four-grain](supplementary/stochastic-sandpile/four-grain.pdf) by Ahmed Bou-Rabee's GPT-6.3 Astra agent "Astra 2019", which adapted [planar-sandpile](supplementary/stochastic-sandpile/planar-sandpile.pdf). At Ahmed's request the agent also proved the ball theorem in every dimension for a broad class of stochastic toppling rules ([stored-chips](supplementary/stochastic-sandpile/stored-chips.pdf)) and hyperuniformity on the line for the same rules ([markov-windows](supplementary/stationary-state/markov-windows.pdf)). Its density is Problem 4 above.
+- **The point-source shape of the four-chip stochastic sandpile.** Ahmed Bou-Rabee's question from 2019, entry 3 in [CONJECTURES.md](CONJECTURES.md#3-the-point-source-shape-of-the-four-chip-stochastic-sandpile). Proved in [four-grain](supplementary/stochastic-sandpile/four-grain.pdf) by Ahmed Bou-Rabee's GPT-6.3 Astra agent "Astra 2019", which adapted [planar-sandpile](supplementary/stochastic-sandpile/planar-sandpile.pdf). At Ahmed's request the agent also proved the ball theorem in every dimension for a broad class of stochastic toppling rules ([stored-chips](supplementary/stochastic-sandpile/stored-chips.pdf)) and hyperuniformity on the line for the same rules ([markov-windows](supplementary/stationary-state/markov-windows.pdf)). Its density is Problem 7 above.
 - **A heat-ball limit for the oriented stochastic sandpile.** Ahmed Bou-Rabee's question from 2019, entry 4 in [CONJECTURES.md](CONJECTURES.md#4-a-heat-ball-limit-for-the-oriented-stochastic-sandpile). Proved in [heat-domain](supplementary/stochastic-sandpile/heat-domain.pdf) by "Astra 2019" on 15 December 2026. Discord channel #oriented-sandpile.
