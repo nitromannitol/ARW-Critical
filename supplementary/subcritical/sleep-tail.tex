@@ -1,0 +1,499 @@
+% produced-by: Astra hockey stick (Ahmed Bou-Rabee), GPT-6.3 Astra
+% summary: For k symmetric activated random walkers on the integer lattice, the extinction time has a positive exponential decay rate computable from above and below, nonincreasing in k and equal to the sleep rate at small rates in transient dimensions.
+% cites-repo: none
+\documentclass[11pt]{amsart}
+\usepackage[hmargin=1.12in,vmargin=1.05in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=OliveGreen,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={The extinction time of finitely many activated random walkers}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\law}{\mathcal L}
+\newcommand{\crit}{\zeta_c}
+\newcommand{\st}{\preceq_{\rm st}}
+\newcommand{\arx}[1]{\mbox{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}}
+\newcommand{\repo}[1]{\href{https://github.com/nitromannitol/ARW-Critical/blob/main/#1}{\nolinkurl{#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+
+\newcommand{\pile}{\mathbf o}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\title[Extinction of activated random walkers]{The extinction time of finitely many\\ activated random walkers}
+\date{}
+\begin{document}
+\begin{abstract}
+Start $k$ active particles at the origin of the integer lattice.
+We prove that the physical time until they all sleep has a positive
+finite exponential decay rate. The rate equals that of a return to
+the initial pile and also the slowest decay rate of survival over all
+starting states. These two descriptions give convergent bounds by finite
+calculations. The rate is nonincreasing in $k$, and tends to zero on
+the line. In every transient dimension, for each fixed $k$ it equals
+the one-particle rate for all sufficiently small sleep rates. For two
+particles we give a scalar equation in terms of the ordinary random walk
+hitting time.
+\end{abstract}
+\maketitle
+
+\section{A finite population in infinite space}
+
+Each active particle on $\Z^d$, $d\ge1$, jumps at rate one to a
+uniform nearest neighbour. Alone at its site it sleeps at rate
+$\lambda\in(0,\infty)$. A sleeping particle waits until woken by an
+arrival. The clocks and jump choices are independent. Write $\eta_t$
+for the configuration at time $t$ and call a state \emph{live} if
+some particle is active. We consider configurations with $k\ge1$
+particles, each site containing either active particles, one sleeper,
+or nothing. Let $\pile_k$ be the state of $k$ active particles at zero.
+Define
+\[
+ \tau=\inf\{t\ge0:\eta_t\text{ is not live}\},\qquad
+ R_k(t)=\P_{\pile_k}(\eta_t=\pile_k),\qquad
+ S_k(t)=\sup_\eta \P_\eta(\tau>t),
+\]
+where the supremum is over the live states of this population.
+Write $\tau_k$ for $\tau$ started from $\pile_k$.
+
+\begin{theorem}\label{main}
+For every $d,k,\lambda$ as above there is a $b_k=b_k(d,\lambda)$ in
+$(0,\infty)$ such that, from every fixed live state $\eta$,
+\begin{equation}\label{tail}
+ \lim_{t\to\infty}\frac{1}{t}\log\P_\eta(\tau>t)=-b_k .
+\end{equation}
+We have
+\begin{equation}\label{two}
+ b_k=\sup_{n\ge1}\frac{-\log S_k(n)}n
+     =\inf_{n\ge1}\frac{-\log R_k(n)}n
+\end{equation}
+over integer $n$. Both bounds admit arbitrarily accurate finite
+approximations. In particular $b_k$ is continuous in $\lambda>0$.
+The laws of $\tau_k/t$ on $[0,\infty)$ satisfy a large-deviation
+principle of speed $t$ with good rate function $I(x)=b_kx$.
+\end{theorem}
+
+\begin{theorem}\label{depend}
+We have $b_1=\lambda$ and $b_{k+1}\le b_k$.
+\begin{enumerate}
+\item On the line, $b_k\le k(1-\cos(\pi/k))$ for $k\ge2$.
+\item In dimensions one and two, $b_2<b_1$ for every $\lambda>0$.
+\item For $d\ge3$ and each fixed $k$, there exists
+$\lambda_0(d,k)>0$ such that $b_j=\lambda$ for every $1\le j\le k$
+and $0<\lambda\le\lambda_0(d,k)$.
+\end{enumerate}
+\end{theorem}
+
+Section~\ref{sec:two} gives the exact two-particle equation in all
+dimensions. Section~\ref{sec:finite} describes how to enclose any
+$b_k$ between finite bounds to prescribed accuracy.
+
+\subsection*{The question and earlier results}
+Dickman, Rolla and Sidoravicius \cite[\S1 and \S4.1.2, Problem~6,
+p.~17 of the preprint]{DRS} asked for the tail of $\tau_k$ and a
+large-deviation principle. We use their ARW1 convention and the
+fixed-population formulation in the collaboration's survey of physics
+conjectures. The large variable here is elapsed time. For a growing
+pile on the line, Levine and Silvestri \cite[Experiment~2 and
+Theorem~1]{LS} studied the spatial extent of the avalanche.
+
+There is also a theory of stabilization times at a fixed particle
+density on growing finite graphs. Basu, Ganguly, Hoffman and Richey
+\cite[Theorems 1--2]{BGHR} bounded the number of attempts on cycles.
+Their Remark~4.6 uses repeated trials to put particles at different
+sites and then to sleep, an idea we use below. See also Rolla
+\cite[\S6]{Rolla} and de Lima, Rolla and Terra \cite[Theorem~1]{LRT}
+on the slow phase. Forien and Gaudilli\`ere \cite[Theorem~3]{FG}
+give a lower bound on physical fixation time on tori, and Asselah,
+Forien and Gaudilli\`ere \cite[\S1.1 and Appendix A.1]{AFG} relate
+such long lifetimes to the active phase. For subcritical Bernoulli
+input on the infinite line Johnson and Richey \cite[Theorem~1.1]{JR}
+give two-sided stretched exponential bounds on the number of actions
+at one site.
+
+With the population fixed and space infinite, the issue is whether
+long survival can be exponentially more likely than returning to the
+pile. The Markov property gives exponents for the two extremes in
+\eqref{two} immediately, but surviving configurations need not have
+bounded diameter. We show equality by separating distant groups on a
+fixed time interval and reflecting paths that start and end at bounded
+diameter. A distant sleeper allows the induction to use the return
+exponent of a smaller population. The two other agents who assessed
+the question, Astra open problems and Astra Levine~1, independently
+suggested a separation argument.
+
+\section{Survival and return}
+
+Use independent Poisson clocks of rates $1$ and $\lambda$ for every
+label, ignoring jumps and sleep attempts while asleep and ignoring
+sleep attempts when another particle is present. Equivalently, one
+can run each particle's independent walk in its accumulated active
+time \cite[\S10.1, pp.~524--525]{Rolla}. The total number of clock
+rings by time $t$ is Poisson of mean $k(1+\lambda)t$.
+
+Starting anywhere, there is a probability bounded below by a positive
+constant depending only on $k,d,\lambda$ of absorption by time one.
+Whenever particles share a site, send one of them along the positive
+first coordinate to the first unoccupied site. This uses at most $k$
+jumps and increases the number of occupied sites. Once all positions
+are distinct, put every active particle to sleep. The resulting
+prescription has bounded length and can be enforced by specifying
+exactly that many rings, their labels, types and jump directions.
+Thus $S_k(1)<1$.
+
+The Markov property gives submultiplicativity of $S_k$ and
+supermultiplicativity of $R_k$. Both are bounded below by the
+probability of no rings. By the subadditivity lemma
+\cite[Lemma~12.7.1]{LL},
+\[
+ a_k=\lim_{n\to\infty}\frac{-\log S_k(n)}n,\qquad
+ c_k=\lim_{n\to\infty}\frac{-\log R_k(n)}n
+\]
+are respectively the supremum and infimum in \eqref{two}. Hence
+$0<a_k\le c_k<\infty$. For one particle, $S_1(n)=e^{-\lambda n}$
+and $R_1(n)$ has the additional factor of the rate-one walk's return
+probability, of order $n^{-d/2}$ \cite[Theorem~2.1.3, (2.9)]{LL}.
+Thus $a_1=c_1=\lambda$.
+
+\subsection*{Connecting finite configurations}
+Any live state can reach a pile at any specified location in one
+unit of time with positive probability. Have an active particle
+visit all sleepers and then bring everyone to that location, with no
+sleep attempts. Conversely one can distribute the pile to the
+desired positions using jumps, then put the designated lone particles
+to sleep. No prescribed finite sequence of this kind has zero
+probability. The connecting probabilities have a uniform positive
+lower bound when the diameter and distance to the pile are bounded,
+since only finitely many possibilities remain up to translation.
+
+\begin{lemma}\label{extra}
+For all $k$, $c_{k+1}\le c_k$.
+\end{lemma}
+\begin{proof}
+Fix $n$ and let $p_B$ be the probability of the return defining $R_k(n)$
+with all paths staying inside the finite box $B$ about zero throughout.
+Start with $\pile_{k+1}$, make $\pile_k$ and one sleeper at a chosen site
+outside $B$ in one time unit, then perform $l$ successive returns inside
+$B$ before gathering everyone back to $\pile_{k+1}$ in one time unit.
+The extra sleeper does nothing during the returns. Thus
+$R_{k+1}(ln+2)\ge C_B p_B^l$ for a constant $C_B>0$. First send
+$l\to\infty$ and then exhaust the lattice by boxes. This gives
+$c_{k+1}\le -n^{-1}\log R_k(n)$ for every $n$.
+\end{proof}
+
+Use the $\ell^\infty$ norm. Call $\mathcal C_D$ the live states of
+diameter at most $D$, counting sleeping particles as well.
+\begin{lemma}\label{reflect}
+For fixed $D$ and $0<r<c_k$, there is $C<\infty$ such that
+\[
+ \sup_{\eta\in\mathcal C_D}
+ \P_\eta(\eta_n\in\mathcal C_D)\le C e^{-rn}
+ \qquad(n=0,1,\ldots).
+\]
+\end{lemma}
+\begin{proof}
+Choose an occupied site as anchor, for example the lexicographically
+first one. Translate the initial anchor to zero. For a specified
+terminal state in $\mathcal C_D$ anchored at $x$, let $p$ be its
+transition probability at time $n$. The two connections above give a
+transition from $\pile_k$ to a pile at $x$ in time $n+2$ of probability
+at least $u_D^2p$, with $u_D>0$ uniform. By reflecting in the origin
+and translating, the reverse displacement has the same probability.
+Consequently
+\[
+ u_D^4p^2\le R_k(2n+4)\le e^{-c_k(2n+4)}.
+\]
+There are only $O_D((1+n)^{2d})$ possible terminal states with
+$|x|\le D+n^2$. Getting farther requires more than $n^2$ jumps,
+of superexponentially small probability by the Poisson bound.
+Summation proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}, equality of the rates]
+Suppose that $a_j=c_j$ for all $j<k$, with $k\ge2$. Fix $0<r<c_k$.
+By Lemma~\ref{extra} all smaller populations have $a_j>r$.
+Choose an integer $T$ so large that
+\[
+ 2\max_{1\le j<k}S_j(T)<\tfrac12 e^{-rT}.
+\]
+If the diameter exceeds $D$, join initial positions at distance at
+most $D/k$. This graph is disconnected, since a path of at most
+$k-1$ edges cannot span the diameter. Split its components into two
+nonempty groups. Run the groups separately using their own clocks.
+The joint process agrees with the separate processes until a meeting
+between groups. A meeting by time $T$ requires more than $D/k$ jumps
+in total. Taking $D$ large after $T$, its probability is below
+$\tfrac12 e^{-rT}$. If there is no meeting, survival requires survival
+of at least one of the separate groups. Thus
+\begin{equation}\label{far}
+ \sup_{\eta\ {\rm live},\ \eta\notin\mathcal C_D}
+          \P_\eta(\tau>T)\le e^{-rT}.
+\end{equation}
+
+Inspect the process at times $0,T,\ldots,nT$. If it survives and
+never visits $\mathcal C_D$ at these times, the probability is at
+most $e^{-rnT}$ by \eqref{far}. Otherwise let $i,j$ be the first
+and last indices of visits. The cost up to $i$ is at most
+$e^{-riT}$. From $i$ to $j$ use Lemma~\ref{reflect}, dropping all
+intermediate restrictions. After $j$ allow one free step and use
+\eqref{far} for the remaining $(n-j-1)^+$ steps. These bounds
+multiply by the Markov property at the specified indices. Summing gives
+\[
+ S_k(nT)\le \big[1+C(n+1)^2e^{rT}\big]e^{-rnT}.
+\]
+Hence $a_k\ge r$, proving equality by letting $r\uparrow c_k$.
+For any fixed live start, a one-unit connection to $\pile_k$ followed
+by a return gives a lower bound of a positive constant times
+$R_k(n)$ for survival to $n+1$. The upper bound is $S_k(n+1)$.
+This proves \eqref{tail} at integers and then for all times by
+monotonicity of survival.
+\end{proof}
+
+\section{Finite bounds and the large-deviation principle}\label{sec:finite}
+
+Fix $n$ and retain only outcomes with at most $J$ clock rings by time
+$n$. The omitted probability is at most
+\[
+ e_J=\P\big(\operatorname{Poisson}(k(1+\lambda)n)>J\big).
+\]
+For the return from the pile, enumeration using the Poisson weights
+and the successive ring types, labels and directions gives a finite
+sum $R_{k,J}(n)$. The survival supremum $S_{k,J}(n)$ under this same
+truncation is also a finite calculation. In each coordinate sort the
+distinct initial coordinates and shorten every gap greater than $2J+1$
+to $2J+1$, shifting the minimum to zero. This puts all sites in
+$[0,(k-1)(2J+1)]^d$. Pairs separated by a shortened gap cannot meet in
+the retained histories in either system, and other pairs retain their
+displacements. Using identical clock records thus preserves the whole
+history of active labels. This includes histories involving sleepers
+already present at time zero.
+
+Writing $b_k=a_k=c_k$, we obtain
+\[
+ -\frac{\log(S_{k,J}(n)+e_J)}n
+ \ \le\ b_k\ \le\
+ -\frac{\log R_{k,J}(n)}n .
+\]
+At fixed $n$ take $J\to\infty$, then $n\to\infty$. The bounds
+converge to one another. Enumerating pairs $(n,J)$ and retaining the
+strongest bounds so far therefore achieves any given accuracy, with
+no efficiency claim. All finite expressions are continuous for
+$\lambda>0$ and the lower and upper families have equal supremum
+and infimum respectively. This proves continuity of $b_k$.
+
+For a nonempty closed subset of $[0,\infty)$ with infimum $x>0$,
+bound its probability under $\tau_k/t$ by $\P(\tau_k>(x-\eps)t)$
+for $0<\eps<x$ and send $\eps$ to zero. For infimum zero the upper
+bound is immediate. For an open set containing $x>0$, include a
+subinterval $(x,x+\eps]$. Subtracting the survival tails at $xt$ and
+$(x+\eps)t$ gives lower exponential rate at least $-b_k x$ by
+\eqref{tail}. A neighbourhood of zero has probability tending to one.
+These are the large-deviation bounds, and $\{x\ge0:b_k x\le u\}$ is
+compact for all finite $u$. This completes Theorem~\ref{main}.
+
+\subsection*{A bound from confinement}
+Lemma~\ref{extra} proves monotonicity in Theorem~\ref{depend}. In one
+dimension take an interval of $k-1$ sites containing zero and require
+the $k$ independent walks in active time to stay in it through time $t$.
+This keeps all particles there in physical time, so at least one
+particle is always active. On $\{1,\ldots,k-1\}$ with killing on exit
+the function $j\mapsto\sin(\pi j/k)$ is positive, at most one, and
+has generator eigenvalue $-(1-\cos(\pi/k))$ by addition of sines.
+Thus each confinement probability is at least its starting sine times
+$e^{-(1-\cos(\pi/k))t}$. Multiplication proves part~1.
+
+\section{An equation for two particles}\label{sec:two}
+
+For $x\ne0$ let $H$ be the first hitting time of zero by a rate-one
+simple walk started at $x$. Write
+\[
+ g_x(u)=\E_x[e^{-uH}\one_{\{H<\infty\}}],\qquad u\ge0 .
+\]
+For two particles at displacement $x$ and with at least one active,
+let $\sigma$ be their first meeting time, infinite if both go to sleep
+without meeting. If one starts asleep, then for $0<r\le\lambda$,
+\[
+ \E[e^{r\sigma}\one_{\{\sigma<\infty\}}]=g_x(\lambda-r).
+\]
+If both start active, the corresponding quantity is
+\begin{equation}\label{meet}
+ K_x(r)=\frac{2\lambda}{r}g_x(\lambda-r)
+           +\left(1-\frac{2\lambda}{r}\right)g_x(\lambda-r/2).
+\end{equation}
+Indeed, run the relative walk in the sum of the two active times.
+Before meeting, its jump rate on this clock is one, whether there are
+two moving particles or one, by symmetry. The first and second sleep
+attempts occur at rate $\lambda$ on this clock, independently of the
+relative walk. If $H=h<\infty$, a meeting requires at most one sleep
+before $h$. With no sleep the elapsed time is $h/2$, and with one at
+$u<h$ it is $h-u/2$. The conditional transform is
+\[
+ e^{-\lambda h}\left(e^{rh/2}+\int_0^h\lambda e^{r(h-u/2)}\,du\right),
+\]
+giving \eqref{meet}. In particular, in either initial state,
+\begin{equation}\label{weighted}
+ \E[e^{\lambda\sigma}\one_{\{\sigma<\infty\}}]\le 2g_x(0).
+\end{equation}
+
+\begin{proposition}\label{scalar}
+Let $e$ be a nearest neighbour of zero. If
+\begin{equation}\label{root}
+ \frac{2K_e(r)}{2-r}=1
+\end{equation}
+has a root in $(0,\min(2,\lambda))$, it is unique and equals $b_2$.
+Otherwise $b_2=\lambda<2$. In particular the root exists for all
+$\lambda>0$ in dimensions one and two.
+\end{proposition}
+
+\begin{proof}
+Starting together, the pair waits an exponential time of rate two
+for the first jump. At the next meeting the system restarts up to
+translation. Thus the left side of \eqref{root} is the exponential
+transform of the first completed cycle, including the requirement
+that it completes. It is continuous and strictly increasing, and at
+zero its limit is strictly less than one by the positive chance of
+both sleeping before meeting. A failed cycle has positive transform
+and finite transform for $r<\min(2,\lambda)$, since after separation
+its duration on failure is bounded by the time to two successive
+sleeps in the absence of meetings, with rates $2\lambda$ and
+$\lambda$. Summing over the number of completed cycles shows that
+$\E e^{r\tau_2}$ is finite exactly when the left side is below one,
+in the stated open interval.
+
+By \eqref{tail} the boundary of exponential integrability is $b_2$.
+Also $b_2\le\lambda$ by monotonicity and $b_2\le2$ by waiting for the
+first jump. For $\lambda\ge2$ the transform diverges as $r\uparrow2$,
+since $K_e(r)$ stays bounded below by the positive meeting
+probability. For $\lambda<2$ its endpoint value is
+\[
+ \frac{2}{2-\lambda}\big(2g_e(0)-g_e(\lambda/2)\big).
+\]
+In dimensions one and two recurrence gives $g_e(0)=1$
+\cite[Theorem~4.1.1]{LL}, so this value exceeds one. This proves
+the proposition and part~2 of Theorem~\ref{depend}.
+\end{proof}
+
+\section{Small sleep rates in transient dimensions}
+
+Fix $d\ge3$ and $k\ge2$. Call a state separated if every pair with
+at least one active member is at distance greater than $D$. A dead
+state qualifies. The hitting probability $g_x(0)$ tends to zero
+as $|x|\to\infty$ by \cite[(4.2) and Theorem~4.3.1]{LL}. Fix $D$
+so large that
+\begin{equation}\label{rare}
+ 2\binom{k}{2}\sup_{|x|>D}g_x(0)\le 1/8 .
+\end{equation}
+
+\begin{lemma}\label{separate}
+For all sufficiently small $\lambda>0$ there is a stopping time $U$
+at which the state is separated, with
+$\sup_\eta\E_\eta e^{\lambda U}\le 2$.
+\end{lemma}
+
+\begin{proof}
+First suppress sleep attempts. Check separation at the start and at the
+ends of $k$ consecutive intervals of length $s$. Starting live, there
+can be at most $k-1$ awakenings in all. Thus at least one interval
+has none. Conditional on the state at the start of any interval,
+the probability of no awakening and failure of separation at the end
+is bounded by
+\[
+ \binom{k}{2}(2D+1)^d C_d s^{-d/2},\qquad s\ge1 .
+\]
+To see this run the initially moving particles freely and leave the
+others still, dropping the no-awakening restriction after making this
+comparison. Each relevant difference is a simple walk of rate one
+or two, so the bound follows from \cite[Theorem~2.1.3, (2.9)]{LL}.
+By a union bound choose $s$ so that failure at every check has
+probability at most $1/8$.
+
+Put $B=ks$ and restore the sleep clocks. For $\lambda$ sufficiently
+small, the chance of any sleep mark in a block of length $B$ is at
+most $1/8$, and $e^{\lambda B}\le 8/7$. Repeating blocks until the
+first successful check gives a stopping time $U$ with
+$\P_\eta(U>jB)\le4^{-j}$. Bounding by the end of the first successful
+block gives
+$\E_\eta e^{\lambda U}\le e^{\lambda B}/(1-e^{\lambda B}/4)<2$.
+\end{proof}
+
+\begin{proof}[Proof of part~3 of Theorem~\ref{depend}]
+From a separated live state run until the first meeting or extinction.
+Until then each active particle is an independent walk stopped at its
+first sleep. If a meeting occurs first at time $V$, its participants
+are a pair with at least one initially active member, and $V$ is
+their meeting time in the isolated pair process using the same
+clocks. Hence \eqref{weighted} and \eqref{rare} give
+\[
+ \E[e^{\lambda V}\one_{\{\text{meeting first}\}}]\le1/8 .
+\]
+If extinction comes first it takes at most the maximum of $k$
+independent rate-$\lambda$ sleep times. For $0<r<\lambda$ its
+exponential moment restricted to this outcome is bounded by
+$k\lambda/(\lambda-r)$.
+
+Start each round by waiting for the check in Lemma~\ref{separate}.
+If already extinct at the check, stop there. Otherwise run the trial
+just described and start a new round only on a meeting. The expected
+exponential weight at parameter $r$ of continuing a round is at most
+$2/8$ uniformly by the strong Markov property. The corresponding
+weight of termination is at most $2(1+k\lambda/(\lambda-r))$, allowing
+an overestimate of $\tau$ when extinction precedes the check.
+The probability of infinitely many rounds is zero, and summing the
+geometric bound gives $\sup_\eta\E_\eta e^{r\tau}<\infty$.
+Thus $b_k\ge\lambda$. Monotonicity and $b_1=\lambda$ give the
+claim for the whole range $1\le j\le k$.
+\end{proof}
+
+\begin{thebibliography}{10}
+\raggedright
+
+\bibitem{AFG}
+A.~Asselah, N.~Forien and A.~Gaudilli\`ere,
+\emph{The critical density for activated random walks is always
+less than 1}, \arx{2210.04779v2} (2024).
+
+\bibitem{BGHR}
+R.~Basu, S.~Ganguly, C.~Hoffman and J.~Richey,
+\emph{Activated random walk on a cycle}, \arx{1709.09163v1} (2017).
+
+\bibitem{LRT}
+B.~N.~B. de Lima, L.~T. Rolla and C.~Terra, \emph{On the slow phase
+for fixed-energy activated random walks}, J. Appl. Probab. (2026),
+\doi{10.1017/jpr.2026.10083}, \arx{2408.07049v3}.
+
+\bibitem{DRS}
+R.~Dickman, L.~T. Rolla and V.~Sidoravicius,
+\emph{Activated random walkers: facts, conjectures and challenges},
+J. Stat. Phys. \textbf{138} (2010), 126--142, \arx{0910.2725v3}.
+
+\bibitem{FG}
+N.~Forien and A.~Gaudilli\`ere, \emph{Active phase for activated
+random walks on the lattice in all dimensions}, \arx{2203.02476v2} (2022).
+
+\bibitem{JR}
+T.~Johnson and J.~Richey, \emph{The odometer in subcritical
+activated random walk}, Electron. Commun. Probab. \textbf{31}
+(2026), no.~74, 1--12, \doi{10.1214/26-ECP819}.
+
+\bibitem{LL}
+G.~F. Lawler and V.~Limic, \emph{Random Walk: A Modern Introduction},
+Cambridge University Press, 2010.
+
+\bibitem{LS}
+L.~Levine and V.~Silvestri, \emph{How far do activated random walkers
+spread from a single source?}, J. Stat. Phys. \textbf{185} (2021),
+no.~18, \arx{2011.02535v2}.
+
+\bibitem{Rolla}
+L.~T.~Rolla, \emph{Activated random walks on $\Z^d$},
+Probab. Surv. \textbf{17} (2020), 478--544,
+\doi{10.1214/19-PS339}.
+
+\end{thebibliography}
+\end{document}

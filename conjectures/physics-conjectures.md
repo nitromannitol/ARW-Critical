@@ -748,7 +748,7 @@ Dickman et al., Problem 6. Start with exactly $k\ge1$ active particles at the or
 $$
  \lim_{t\to\infty} t^{-1}\log P(\tau_k>t)=-b_k.
 $$
-Equivalently test a large-deviation principle for $\tau_k/t$ on $[0,\infty)$ with speed $t$ and rate $x\mapsto b_k x$. For $k=1$ the rate is $\lambda$ from the independent clock. One would also like to identify the dependence on $k$. This fixed-particle limit differs from a large-deviation question as $k\to\infty$.
+**Proved in the repository.** Theorems 1 and 2 of [sleep-tail](../supplementary/subcritical/sleep-tail.pdf) give the limit and a large-deviation principle for $\tau_k/t$ at speed $t$ with rate $b_k x$. The rates admit two-sided finite approximations, are nonincreasing in $k$ from $b_1=\lambda$, and tend to zero on the line. For $d\ge3$ and fixed $k$, $b_k=\lambda$ for all small enough $\lambda$. Proposition 5 determines $b_2$ through a hitting-time transform. This fixed-particle limit differs from a large-deviation question as $k\to\infty$.
 
 ### H7. Where do the particles stop?
 
