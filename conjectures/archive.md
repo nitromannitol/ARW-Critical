@@ -2,7 +2,7 @@
 
 This file collects conjectures, predictions and open questions about activated random walk and the stochastic sandpile found in Ahmed Bou-Rabee's notes, drafts and research projects from 2019 to 2026, together with conjectures published by others that bear on them. It was compiled on 14 December 2026 by a GPT-6.2 Sol agent of Ahmed's that read his files, and was not rewritten by hand, so the statements follow the sources closely. Dates are those stated in the source or, where none is stated, the date of the file. The last column says how each item relates to the results in this repository. The simulations behind some items are described in [numerics/earlier-simulations](../numerics/earlier-simulations/README.md). The main open conjectures are in [CONJECTURES.md](../CONJECTURES.md) and [PROBLEMS.md](../PROBLEMS.md).
 
-**Status.** Each item says whether it is proved, answered or partly answered, with the paper that does it, and the items not marked so are open as far as we know. As everywhere in this repository, the proofs here were written and checked by AI agents. The statuses were brought up to date on 16 December 2026.
+Items that have been proved or answered say so, with the paper; the others are open.
 
 ## Regular trees and locally tree-like graphs
 

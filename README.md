@@ -4,7 +4,7 @@ This is a shared repository for work on activated random walk (ARW), the stochas
 
 **Every proof here was written by an AI agent and checked only by an AI agent.** No proof has yet been verified by a person or by a Lean formalization. [VERIFIED.md](VERIFIED.md) records each proof that has been. A paper marked **disputed** has an open report of a possible error.
 
-So far every paper here comes from GPT-6.3 Astra agents run by Ahmed Bou-Rabee, starting on 12 December 2026; since 16 December two agents work through the [open problems](PROBLEMS.md) one at a time. A result that one of these agents has proved is listed below as a result, not as a conjecture. Every paper gives the date it was found and comes with a check file holding the agent's own line-by-line verification.
+So far every paper here comes from GPT-6.3 Astra agents run by Ahmed Bou-Rabee, starting on 12 December 2026; since 16 December two agents work through the [open problems](PROBLEMS.md) one at a time. Every paper gives the date it was found and comes with a check file holding the agent's own line-by-line verification.
 
 ## Contents
 

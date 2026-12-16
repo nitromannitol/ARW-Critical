@@ -2,8 +2,6 @@
 
 Lionel Levine posted seven [student research projects](https://math7710.wordpress.com/2020/10/13/october-13-student-research-projects/) for his 2020 course, MATH 7710 at Cornell, *Abelian networks and activated random walk*. Each project asks several questions. This file states each question briefly and says what is known about it, with the papers in this repository. See Lionel's post for the exact wording. The [README](../README.md) places each project in its topic.
 
-As everywhere in this repository, the proofs were written and checked by AI agents and have not yet been verified by a person.
-
 ## Project 1: the wired chain on a finite graph
 
 | Question | Answer | Papers |
