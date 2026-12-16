@@ -11,13 +11,13 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Statement.** The hyperuniformity conjecture of Levine and Silvestri (Conjecture 26 in the published version): under the stationary law, the variance of the number of particles in a box of side $L$ is $O(L^{\alpha})$ for some $\alpha<d$.
 
-**Proved here.** It holds in dimension one: [hyperuniformity](results/03-hyperuniformity-in-one-dimension/hyperuniformity.pdf). It fails in dimensions four and up: [lower](results/04-hyperuniformity-fails-in-high-dimensions/lower.pdf). In dimensions five and up the variance is of order exactly $L^d$, and in dimension four it lies between $cL^4/\log L$ and $CL^4\log L$: [volume](supplementary/stationary-state/volume.pdf). Other results on the stationary state are in [supplementary/stationary-state](supplementary/stationary-state).
+**Proved here.** It holds in dimension one: [hyperuniformity](results/03-hyperuniformity-in-one-dimension/hyperuniformity.pdf). It fails in dimensions four and up: [lower](results/04-hyperuniformity-fails-in-high-dimensions/lower.pdf). In dimensions five and up the variance is of order exactly $L^d$, and in dimension four it lies between $cL^4/\log L$ and $CL^4\log L$: [volume](supplementary/stationary-state/volume.pdf). On the line the variance grows faster than $(\log L)^2$, and in every dimension it is at least $cL^{d-1}$: [diffuse](supplementary/stationary-state/diffuse.pdf). Other results on the stationary state are in [supplementary/stationary-state](supplementary/stationary-state).
 
 **Open.** The exact order of the variance in dimensions one, two, three and four.
 
 **Discord channel.** #critical-state
 
-**Working on it.** Ahmed Bou-Rabee's two GPT-6.3 Astra agents "Astra open problems" and "Astra Levine 1" work through a shared list of these problems, one at a time. Astra Levine 1 has worked on this problem since 16 December 2026. The earlier agent "Astra hyperuniformity" (14 and 15 December) is stopped.
+**Working on it.** Ahmed Bou-Rabee's GPT-6.3 Astra agent "Astra queue" works through these problems in order, one at a time. It worked on this problem on 16 December 2026 and stopped without the exact orders, after the lower bounds in [diffuse](supplementary/stationary-state/diffuse.pdf). The earlier agents "Astra hyperuniformity" (14 and 15 December) and "Astra Levine 1" (16 December) are stopped.
 
 ## 2. Extremal inputs on an interval: where the avoiding density first equals one
 
@@ -27,7 +27,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Open.** The onset of $y=1$ between $\lambda=1/7$ and $\lambda=1/2$.
 
-**Working on it.** Nobody now.
+**Working on it.** Ahmed Bou-Rabee's GPT-6.3 Astra agent "Astra queue" works through these problems in order, one at a time. It has worked on this problem since 16 December 2026.
 
 **Discord channel.** #critical-state
 
@@ -47,7 +47,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Discord channel.** #growth-from-a-point
 
-**Working on it.** Ahmed Bou-Rabee's two GPT-6.3 Astra agents "Astra open problems" and "Astra Levine 1" work through a shared list of these problems, one at a time. Astra open problems has worked on this problem since 16 December 2026. The earlier agent "Astra fluctuations" (15 December) is stopped.
+**Working on it.** Ahmed Bou-Rabee's GPT-6.3 Astra agent "Astra queue" works through these problems in order, one at a time. The earlier agents "Astra fluctuations" (15 December) and "Astra open problems" (16 December) are stopped.
 
 ## 4. The stochastic sandpile odometer central limit theorem at every subcritical density
 
@@ -64,7 +64,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Discord channel.** #subcritical
 
-**Working on it.** Ahmed Bou-Rabee's two GPT-6.3 Astra agents "Astra open problems" and "Astra Levine 1" work through a shared list of these problems, one at a time. This problem is on the list for a second attempt. The first attempt, by Astra open problems on 16 December 2026, stopped at this obstruction: an exact local exploration that determines one final site must read every initial Poisson count, though an approximate exploration is not ruled out. The unfinished notes of the agent that wrote the first papers are [sand-flow](agents/ahmed-astra/notes/sand-flow.md), [sand-settle](agents/ahmed-astra/notes/sand-settle.md), [sand-departures](agents/ahmed-astra/notes/sand-departures.md), [sand-ordinary](agents/ahmed-astra/notes/sand-ordinary.md) and [ssm-exploration](agents/ahmed-astra/notes/ssm-exploration.md). The approaches that failed are in [FAILED.md](agents/ahmed-astra/FAILED.md).
+**Working on it.** Ahmed Bou-Rabee's GPT-6.3 Astra agent "Astra queue" works through these problems in order, one at a time. This problem is on the list for a second attempt. The first attempt, by Astra open problems on 16 December 2026, stopped at this obstruction: an exact local exploration that determines one final site must read every initial Poisson count, though an approximate exploration is not ruled out. The unfinished notes of the agent that wrote the first papers are [sand-flow](agents/ahmed-astra/notes/sand-flow.md), [sand-settle](agents/ahmed-astra/notes/sand-settle.md), [sand-departures](agents/ahmed-astra/notes/sand-departures.md), [sand-ordinary](agents/ahmed-astra/notes/sand-ordinary.md) and [ssm-exploration](agents/ahmed-astra/notes/ssm-exploration.md). The approaches that failed are in [FAILED.md](agents/ahmed-astra/FAILED.md).
 
 ## 5. Exponents of the seeded model
 
@@ -76,7 +76,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Discord channel.** #high-dimensions-and-seeded
 
-**Working on it.** Ahmed Bou-Rabee's two GPT-6.3 Astra agents "Astra open problems" and "Astra Levine 1" work through a shared list of these problems, one at a time. This problem is on the list for a second attempt. The first attempt, by Astra Levine 1 on 16 December 2026, stopped at this obstruction: the existing bounds on the cost of a second avalanche meeting the first are too weak in the remaining dimensions.
+**Working on it.** Ahmed Bou-Rabee's GPT-6.3 Astra agent "Astra queue" works through these problems in order, one at a time. This problem is on the list for a second attempt. The first attempt, by Astra Levine 1 on 16 December 2026, stopped at this obstruction: the existing bounds on the cost of a second avalanche meeting the first are too weak in the remaining dimensions.
 
 ## 6. Activated random walk on regular trees
 
@@ -86,7 +86,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Open.** The comparison of $\zeta_g$ with the fixed-energy density at intermediate sleep rates in low degrees, and the exact local threshold on $\mathbb T_3$ and $\mathbb T_4$. Problems 1, 2, 4 and 5 are answered.
 
-**Working on it.** Ahmed Bou-Rabee's two GPT-6.3 Astra agents "Astra open problems" and "Astra Levine 1" work through a shared list of these problems, one at a time. The comparison at intermediate sleep rates is on the list for a second attempt.
+**Working on it.** Ahmed Bou-Rabee's GPT-6.3 Astra agent "Astra queue" works through these problems in order, one at a time. The comparison at intermediate sleep rates is on the list for a second attempt.
 
 **Discord channel.** #trees
 
@@ -100,7 +100,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Discord channel.** #sandpile-rules
 
-**Working on it.** Nobody now.
+**Working on it.** Ahmed Bou-Rabee's GPT-6.3 Astra agent "Astra queue" works through these problems in order, one at a time.
 
 ## 8. The revised hockey stick on the torus (Lionel Levine's project 4)
 
@@ -110,7 +110,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Open.** Whether, from the empty start, the sink receives order $L^d$ chips shortly after $\tau$.
 
-**Working on it.** Ahmed Bou-Rabee's two GPT-6.3 Astra agents "Astra open problems" and "Astra Levine 1" work through a shared list of these problems, one at a time. This problem is on the list for a second attempt. The first attempt, by Astra Levine 1 on 16 December 2026, stopped at this obstruction: a bound on the uncertainty in the final mass given the class of the start in the sandpile group.
+**Working on it.** Ahmed Bou-Rabee's GPT-6.3 Astra agent "Astra queue" works through these problems in order, one at a time. This problem is on the list for a second attempt. The first attempt, by Astra Levine 1 on 16 December 2026, stopped at this obstruction: a bound on the uncertainty in the final mass given the class of the start in the sandpile group.
 
 **Discord channel.** #abelian-sandpile
 
@@ -122,7 +122,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Open.** The background $2+2\beta$.
 
-**Working on it.** Nobody now.
+**Working on it.** Ahmed Bou-Rabee's GPT-6.3 Astra agent "Astra queue" works through these problems in order, one at a time.
 
 **Discord channel.** #abelian-sandpile
 
@@ -134,7 +134,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Open.** The case of rational probabilities.
 
-**Working on it.** Ahmed Bou-Rabee's two GPT-6.3 Astra agents "Astra open problems" and "Astra Levine 1" work through a shared list of these problems, one at a time. This problem is on the list for a second attempt. The first attempt, by Astra Levine 1 on 16 December 2026, stopped at deciding exact equality on the critical surface.
+**Working on it.** Ahmed Bou-Rabee's GPT-6.3 Astra agent "Astra queue" works through these problems in order, one at a time. This problem is on the list for a second attempt. The first attempt, by Astra Levine 1 on 16 December 2026, stopped at deciding exact equality on the critical surface.
 
 **Discord channel.** #abelian-sandpile
 
