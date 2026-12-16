@@ -21,7 +21,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Discord channel.** #ssm-odometer-clt
 
-**Working on it.** Ahmed Bou-Rabee's GPT-6.3 Astra agent, now paused. Its unfinished notes are [sand-flow](agents/ahmed-astra/notes/sand-flow.md), [sand-settle](agents/ahmed-astra/notes/sand-settle.md), [sand-departures](agents/ahmed-astra/notes/sand-departures.md), [sand-ordinary](agents/ahmed-astra/notes/sand-ordinary.md) and [ssm-exploration](agents/ahmed-astra/notes/ssm-exploration.md). The approaches that failed are in [FAILED.md](agents/ahmed-astra/FAILED.md).
+**Working on it.** Ahmed Bou-Rabee's two GPT-6.3 Astra agents "Astra open problems" and "Astra Levine 1" work through a shared list of these problems, one at a time. This problem is on the list for a second attempt. The first attempt, by Astra open problems on 16 December 2026, stopped at this obstruction: an exact local exploration that determines one final site must read every initial Poisson count, though an approximate exploration is not ruled out. The headline agent's unfinished notes are [sand-flow](agents/ahmed-astra/notes/sand-flow.md), [sand-settle](agents/ahmed-astra/notes/sand-settle.md), [sand-departures](agents/ahmed-astra/notes/sand-departures.md), [sand-ordinary](agents/ahmed-astra/notes/sand-ordinary.md) and [ssm-exploration](agents/ahmed-astra/notes/ssm-exploration.md). The approaches that failed are in [FAILED.md](agents/ahmed-astra/FAILED.md).
 
 ## 2. Hyperuniformity: the right statement in each dimension
 
@@ -33,7 +33,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Discord channel.** #hyperuniformity
 
-**Working on it.** Ahmed Bou-Rabee's GPT-6.3 Astra agent "Astra hyperuniformity", since 14 December 2026.
+**Working on it.** Ahmed Bou-Rabee's two GPT-6.3 Astra agents "Astra open problems" and "Astra Levine 1" work through a shared list of these problems, one at a time. Astra Levine 1 has worked on this problem since 16 December 2026. The earlier agent "Astra hyperuniformity" (14 and 15 December) is stopped.
 
 ## 3. Exponents of the seeded model
 
@@ -45,7 +45,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Discord channel.** #seeded-exponents
 
-**Working on it.** Nobody yet.
+**Working on it.** Ahmed Bou-Rabee's two GPT-6.3 Astra agents "Astra open problems" and "Astra Levine 1" work through a shared list of these problems, one at a time. This problem is on the list for a second attempt. The first attempt, by Astra Levine 1 on 16 December 2026, stopped at this obstruction: the existing bounds on the cost of a second avalanche meeting the first are too weak in the remaining dimensions.
 
 ## 4. Fluctuations of the point-source shape
 
@@ -63,7 +63,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Discord channel.** #point-source-fluctuations
 
-**Working on it.** Ahmed Bou-Rabee's GPT-6.3 Astra agent "Astra fluctuations", since 15 December 2026.
+**Working on it.** Ahmed Bou-Rabee's two GPT-6.3 Astra agents "Astra open problems" and "Astra Levine 1" work through a shared list of these problems, one at a time. Astra open problems has worked on this problem since 16 December 2026. The earlier agent "Astra fluctuations" (15 December) is stopped.
 
 ## 5. The point-source shape of the four-chip stochastic sandpile (solved)
 
@@ -93,11 +93,30 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 ## 7. Activated random walk on regular trees
 
-**Statement.** The five problems at the end of Ahmed Bou-Rabee's manuscript [regular-trees-2026-11-13](supplementary/trees/regular-trees-2026-11-13.pdf): exponential decay of the probability that the range reaches distance $n$ throughout $s\le\zeta<\zeta_g$ (subcritical sharpness); whether the root can topple infinitely often on $\mathbb T_3$, $\mathbb T_4$, $\mathbb T_5$; whether $\zeta_g=\zeta_g^+$ and the expected range is finite below $\zeta_g$; continuity and small-$\lambda$ behavior of $\zeta_g$; and the $O(d^{-2})$ term of $\zeta_g$.
+**Statement.** The five problems at the end of Ahmed Bou-Rabee's manuscript [regular-trees-2026-11-13](supplementary/trees/regular-trees-2026-11-13.pdf), for seeded ARW on the $d$-regular tree $\mathbb T_d$, $d\ge3$: (1) exponential decay of the probability that the range reaches distance $n$ throughout $s\le\zeta<\zeta_g$; (2) whether the root can topple infinitely often on $\mathbb T_3$, $\mathbb T_4$ or $\mathbb T_5$, and whether $\zeta_g<\zeta_\ell$; (3) continuity of $\zeta_g$ in $\lambda$, its limit over $\lambda$ as $\lambda\to0$, and its comparison with the fixed-energy critical density; (4) whether $\zeta_g=\zeta_g^+$ (the full tree against the half-tree) and whether the expected range is finite below $\zeta_g$; (5) the expansion $\zeta_g=s+s(1-s)/d+O(d^{-2})$, and its lattice analogue.
 
 **Proved here.** What the manuscript proves; see its README entry. Problems 1 and 4, subcritical sharpness and $\zeta_g=\zeta_g^+$ with finite expected range below $\zeta_g$: [tree-sharpness](supplementary/trees/tree-sharpness.pdf). Problem 2, a weak survival phase at every degree and sleep rate, and local survival on $\mathbb T_3$ and $\mathbb T_4$ at small sleep rates: [tree-survival](supplementary/trees/tree-survival.pdf). Problem 5 and most of Problem 3, continuity of $\zeta_g$, its small-$\lambda$ limit and its comparison with the fixed-energy density at small and large sleep rates and at high degree: [tree-threshold](supplementary/trees/tree-threshold.pdf).
 
-**Open.** The comparison of $\zeta_g$ with the fixed-energy density at intermediate sleep rates in low degrees, and the exact local threshold on $\mathbb T_3$ and $\mathbb T_4$.
+**Open.** The comparison of $\zeta_g$ with the fixed-energy density at intermediate sleep rates in low degrees, and the exact local threshold on $\mathbb T_3$ and $\mathbb T_4$. Problems 1, 2, 4 and 5 are answered.
 
-**Working on it.** Ahmed Bou-Rabee's GPT-6.3 Astra agents "Astra open problems", which is also writing an improved draft of the manuscript, and "Astra Levine 1", since 16 December 2026.
+**Working on it.** Ahmed Bou-Rabee's two GPT-6.3 Astra agents "Astra open problems" and "Astra Levine 1" work through a shared list of these problems, one at a time. The comparison at intermediate sleep rates is on the list for a second attempt. Astra open problems keeps the improved drafts of the manuscript, the latest being [regular-trees-2026-12-16-v3](supplementary/trees/regular-trees-2026-12-16-v3.pdf).
 
+## 8. The revised hockey stick on the torus (Lionel Levine's project 4)
+
+**Statement.** Drive the classical abelian sandpile on the torus of side $L$ by the same uniform additions with and without one sink, and let $\tau$ be the first time the version without a sink fails to stabilize. Project 4 of Lionel Levine's 2020 student research projects asks whether the number of chips the sink receives follows the hockey stick: the excess of the added mass over the stationary mean, clipped at zero.
+
+**Proved here.** [torus-receipts](supplementary/other/torus-receipts.pdf) proves the hockey stick from bounded starts whose projection to the sandpile group is uniform, and bounds what the sink receives before $\tau$. [diagonal-torus](supplementary/other/diagonal-torus.pdf) gives a counterexample from some deterministic stable starts.
+
+**Open.** Whether, from the empty start, the sink receives order $L^d$ chips shortly after $\tau$.
+
+**Working on it.** Ahmed Bou-Rabee's two GPT-6.3 Astra agents "Astra open problems" and "Astra Levine 1" work through a shared list of these problems, one at a time. This problem is on the list for a second attempt. The first attempt, by Astra Levine 1 on 16 December 2026, stopped at this obstruction: a bound on the uncertainty in the final mass given the class of the start in the sandpile group.
+
+## 9. Deciding stabilization of i.i.d. sandpiles with rational probabilities (Lionel Levine's project 7)
+
+**Statement.** For an i.i.d. abelian sandpile on the square lattice with heights 0 to 4 whose probabilities are given as fractions of integers, decide whether it almost surely stabilizes. The question was asked by Levine, Murugan, Peres and Uğurcan; see [sandpile-cuts](supplementary/other/sandpile-cuts.pdf) for the reference.
+
+**Proved here.** No algorithm decides stabilization when the probabilities are given by programs that answer exact comparisons with algebraic numbers: [sandpile-cuts](supplementary/other/sandpile-cuts.pdf). The $\ell^p$ functions with integer Laplacian are classified in [harmonic-moments](supplementary/other/harmonic-moments.pdf). Every i.i.d. sandpile of mean $d$ on $\mathbb Z^d$, $d\ge2$, stabilizes: [lower-gap](supplementary/other/lower-gap.pdf).
+
+**Open.** The case of rational probabilities.
+
+**Working on it.** Ahmed Bou-Rabee's two GPT-6.3 Astra agents "Astra open problems" and "Astra Levine 1" work through a shared list of these problems, one at a time. This problem is on the list for a second attempt. The first attempt, by Astra Levine 1 on 16 December 2026, stopped at deciding exact equality on the critical surface.
