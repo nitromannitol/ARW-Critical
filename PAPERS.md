@@ -1,6 +1,6 @@
 # Papers
 
-Every paper in this repository, 145 in all, grouped by the topics of the [README](README.md#what-is-known-by-topic) and, within each topic, by subject. Each entry says what the paper proves and gives the date it was found and its TeX source. Most papers also have a check file, which holds the agent's own line-by-line verification. Papers marked **self-contained** prove what they use or cite only the published literature; the others may cite other papers here. The works cited are listed in the [README](README.md#references).
+Every paper in this repository, 146 in all, grouped by the topics of the [README](README.md#what-is-known-by-topic) and, within each topic, by subject. Each entry says what the paper proves and gives the date it was found and its TeX source. Most papers also have a check file, which holds the agent's own line-by-line verification. Papers marked **self-contained** prove what they use or cite only the published literature; the others may cite other papers here. The works cited are listed in the [README](README.md#references).
 
 The papers are stored in two folders: [results](results) holds eighteen self-contained papers from 12 and 13 December 2026, and [supplementary](supplementary) holds the rest.
 
@@ -8,7 +8,7 @@ The papers are stored in two folders: [results](results) holds eighteen self-con
 - [2. Growth from a point](#2-growth-from-a-point) (9 papers)
 - [3. Subcritical behavior](#3-subcritical-behavior) (9 papers)
 - [4. High dimensions and seeded ARW](#4-high-dimensions-and-seeded-arw) (32 papers)
-- [5. Regular trees](#5-regular-trees) (11 papers)
+- [5. Regular trees](#5-regular-trees) (12 papers)
 - [6. Stochastic sandpile rules grown from a point](#6-stochastic-sandpile-rules-grown-from-a-point) (16 papers)
 - [7. The abelian sandpile](#7-the-abelian-sandpile) (10 papers)
 
@@ -183,12 +183,11 @@ Ahmed Bou-Rabee's manuscript of 13 November 2026 ends with five problems.
 
 ### One paper per problem
 
-Problem 5, on high degree, is proved in [tree-threshold](supplementary/trees/tree-threshold.pdf); its self-contained paper is being written.
-
 - [tree-decay](supplementary/trees/tree-decay.pdf). Problem 1. On the $d$-regular tree, $d\ge3$, at every sleep rate, for every density $\zeta<\zeta_g$, the expected number of vertices at distance $n$ visited by seeded ARW, and the probability of reaching distance $n$, decay exponentially in $n$. (found 16 December 2026 · **self-contained** · [TeX](supplementary/trees/tree-decay.tex) · [check](supplementary/trees/tree-decay-check.md))
 - [tree-local-survival](supplementary/trees/tree-local-survival.pdf). Problem 2. On the $d$-regular tree, $d\ge3$, at every sleep rate, $0<\zeta_g<\min\{1,\zeta_\ell\}$: there is a phase in which activity reaches infinitely many vertices but each only finitely often, and the range is finite at $\zeta_g$. For $d=3,4$, at small sleep rates and densities close to one, the root topples infinitely often with positive probability; for $d\ge5$ every vertex topples finitely often. (found 16 December 2026 · **self-contained** · [TeX](supplementary/trees/tree-local-survival.tex) · [check](supplementary/trees/tree-local-survival-check.md))
 - [tree-continuity](supplementary/trees/tree-continuity.pdf). Problem 3. The global threshold $\zeta_g$ is continuous in the sleep rate, and $\zeta_g/\lambda\to(d-1)/(d-2)$ as $\lambda\to0$. The fixed-energy density $\rho_c$ exceeds $\zeta_g$, with explicit leading terms for $\rho_c-\zeta_g$ as $\lambda\to0$, as $\lambda\to\infty$, and as $d\to\infty$ uniformly in $\lambda$, where $\rho_c-\zeta_g\sim s^2(1-s)^2/d^2$ with $s=\lambda/(1+\lambda)$. The comparison at intermediate sleep rates in low degrees is open. (found 16 December 2026 · **self-contained** · [TeX](supplementary/trees/tree-continuity.tex) · [check](supplementary/trees/tree-continuity-check.md))
 - [tree-half-tree](supplementary/trees/tree-half-tree.pdf). Problem 4. The global thresholds on the full tree and on the half-tree are equal, $\zeta_g=\zeta_g^+$. Below this threshold the expected ranges on the two trees are comparable and at most $C/(\zeta_g-\zeta)$. At the threshold the range is finite and exceeds $n$ with probability $O(n^{-1/2})$. (found 16 December 2026 · **self-contained** · [TeX](supplementary/trees/tree-half-tree.tex) · [check](supplementary/trees/tree-half-tree-check.md))
+- [tree-high-degree](supplementary/trees/tree-high-degree.pdf). Problem 5. As $d\to\infty$, with $s=\lambda/(1+\lambda)$ and $t=1-s$, the global threshold on the $d$-regular tree is $\zeta_g=s+st/d+st(1+t-2st)/d^2+O(st/d^3)$, uniformly in the sleep rate. On $\mathbb Z^n$, with $d=2n$, the seeded threshold is $s+st/d+st(2+t-2st)/d^2+O(d^-3)$. On both graphs the reciprocal of the expected range has an expansion through second order in $1/d$, which proves Ahmed Bou-Rabee's prediction for it. (found 16 December 2026 · **self-contained** · [TeX](supplementary/trees/tree-high-degree.tex) · [check](supplementary/trees/tree-high-degree-check.md))
 
 ### Earlier papers
 

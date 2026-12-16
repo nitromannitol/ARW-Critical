@@ -110,7 +110,7 @@ Ahmed Bou-Rabee's [manuscript of 13 November 2026](supplementary/trees/regular-t
 2. *Local survival.* There is a weak survival phase, $0<\zeta_g<\min(1,\zeta_\ell)$, and the range is finite at $\zeta_g$. On $\mathbb T_3$ and $\mathbb T_4$ the root topples infinitely often with positive probability at small sleep rates and densities near one; for $d\ge5$ it never does. **Proved** ([tree-local-survival](supplementary/trees/tree-local-survival.pdf)).
 3. *The global threshold.* $\zeta_g$ is continuous in $\lambda$, $\zeta_g/\lambda\to(d-1)/(d-2)$ as $\lambda\to0$, and the fixed-energy density exceeds $\zeta_g$ at large degree and at small and large sleep rates. **Proved, except** the comparison at intermediate sleep rates in low degrees ([tree-continuity](supplementary/trees/tree-continuity.pdf)).
 4. *Full tree and half-tree.* $\zeta_g=\zeta_g^+$, and the expected range is finite below $\zeta_g$. **Proved** ([tree-half-tree](supplementary/trees/tree-half-tree.pdf)).
-5. *High degree.* $\zeta_g=s+s(1-s)/d+O(d^{-2})$, with the next term as well. **Proved** ([tree-threshold](supplementary/trees/tree-threshold.pdf)).
+5. *High degree.* $\zeta_g=s+s(1-s)/d+O(d^{-2})$, with the next term as well. **Proved** ([tree-high-degree](supplementary/trees/tree-high-degree.pdf)).
 
 **Open.** Problem 3 at intermediate sleep rates in low degrees, and the exact local threshold on $\mathbb T_3$ and $\mathbb T_4$.
 
