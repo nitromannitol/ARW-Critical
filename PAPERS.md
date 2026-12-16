@@ -1,10 +1,10 @@
 # Papers
 
-Every paper in this repository, 151 in all, grouped by the topics of the [README](README.md#what-is-known-by-topic) and, within each topic, by subject. Each entry says what the paper proves and gives the date it was found and its TeX source. Most papers also have a check file, which holds the agent's own line-by-line verification. Papers marked **self-contained** prove what they use or cite only the published literature; the others may cite other papers here. The works cited are listed in the [README](README.md#references).
+Every paper in this repository, 152 in all, grouped by the topics of the [README](README.md#what-is-known-by-topic) and, within each topic, by subject. Each entry says what the paper proves and gives the date it was found and its TeX source. Most papers also have a check file, which holds the agent's own line-by-line verification. Papers marked **self-contained** prove what they use or cite only the published literature; the others may cite other papers here. The works cited are listed in the [README](README.md#references).
 
 The papers are stored in two folders: [results](results) holds eighteen self-contained papers from 12 and 13 December 2026, and [supplementary](supplementary) holds the rest, in one folder per topic.
 
-- [1. The critical state](#1-the-critical-state) (60 papers)
+- [1. The critical state](#1-the-critical-state) (61 papers)
 - [2. Growth from a point](#2-growth-from-a-point) (9 papers)
 - [3. Subcritical behavior](#3-subcritical-behavior) (11 papers)
 - [4. High dimensions and seeded ARW](#4-high-dimensions-and-seeded-arw) (32 papers)
@@ -99,6 +99,7 @@ Exact descriptions and identities that hold on every finite network with killing
 
 - [markov-windows](supplementary/stationary-state/markov-windows.pdf). On the line, for every stochastic sandpile rule of the kind in [stored-chips](supplementary/stochastic-sandpile/stored-chips.pdf), including every fixed threshold of at least two, the variance of the number of chips in a window of length $m$ in the driven stationary state is $O(m^{1-\varepsilon})$, uniformly in the ambient interval: hyperuniformity in dimension one for all these rules. (found 15 December 2026 · [TeX](supplementary/stationary-state/markov-windows.tex) · [check](supplementary/stationary-state/markov-windows-check.md))
 - [wired-mixing](supplementary/stationary-state/wired-mixing.pdf). The uniformly driven stochastic sandpile with killing on exit, sending $a\ge2$ chips independently at a toppling, mixes in order $N$ on cubes of volume $N$ in dimensions one through three and $N\log N$ in higher dimensions, and in order $N$ on balls, with a sharp criterion on every connected lattice set; it also gives mixing times for activated random walk on finite killed graphs. This answers item NQ3 of the [conjecture archive](conjectures/archive.md). (found 15 December 2026 · [TeX](supplementary/stationary-state/wired-mixing.tex) · [check](supplementary/stationary-state/wired-mixing-check.md))
+- [minimum-rectangle](supplementary/stationary-state/minimum-rectangle.pdf). In Manna's driven sandpile on an $\ell\times m$ rectangle with open boundary, where a site with at least two grains sends one to each of its two horizontal or each of its two vertical neighbors by a fresh fair coin, the least mass of a recurrent state is $\lceil(\ell-1)(m-1)/2\rceil$. This proves Dhar's 1999 conjecture; Dhar gave the upper bound. This settles item A1 of the [physics survey](conjectures/physics-conjectures.md#a1-the-least-mass-on-a-rectangle). (found 16 December 2026 · **self-contained** · [TeX](supplementary/stationary-state/minimum-rectangle.tex) · [check](supplementary/stationary-state/minimum-rectangle-check.md))
 
 ## 2. Growth from a point
 

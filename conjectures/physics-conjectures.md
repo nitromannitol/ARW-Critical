@@ -34,7 +34,7 @@ On $[1,\ell]\times[1,m]$ in the square lattice, topple at height at least two. S
 $$
 \min_{\pi(\eta)>0} N(\eta)=\left\lceil\frac{(\ell-1)(m-1)}{2}\right\rceil.
 $$
-Thus the minimum density would tend to $1/2$ as both lengths grow, without an aspect ratio restriction. He gives a construction for the upper bound, small checks and a tiling lower bound of $1/3$ on the limiting density. A forbidden empty $2\times2$ square alone gives only $1/4$. [Choure](https://arxiv.org/abs/1210.4244v1), §§4–5, gives tests and constructions of forbidden patterns. The [spinner shape theorem](../supplementary/stochastic-sandpile/spinner-shapes.pdf) concerns the typical aggregate. **Open.** The matching lower bound for the minimum remains to be proved.
+Thus the minimum density tends to $1/2$ as both lengths grow, without an aspect ratio restriction. He gives a construction for the upper bound, small checks and a tiling lower bound of $1/3$ on the limiting density. A forbidden empty $2\times2$ square alone gives only $1/4$. [Choure](https://arxiv.org/abs/1210.4244v1), §§4–5, gives tests and constructions of forbidden patterns. The [spinner shape theorem](../supplementary/stochastic-sandpile/spinner-shapes.pdf) concerns the typical aggregate. **Settled in the repository.** [Minimum-rectangle](../supplementary/stationary-state/minimum-rectangle.pdf), Theorem 1, proves the formula for every rectangle. Each black unit square on a checkerboard accounts for a distinct surviving grain from the last toppling at one of its corners.
 
 ### A2. A spectrum on the interval
 
