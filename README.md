@@ -8,7 +8,7 @@ This is a shared repository for work on activated random walk (ARW) and the stoc
 
 **Every proof here was written by an AI agent and checked only by an AI agent.** No proof has yet been verified by a person or by a Lean formalization. [VERIFIED.md](VERIFIED.md) records each proof that has been. A paper marked **disputed** has an open report of a possible error.
 
-So far every paper here comes from one GPT-6.3 Astra agent run by Ahmed Bou-Rabee, which worked through a list of open questions from 12 to 14 December 2026. Each result below gives the date it was found. Each of its papers comes with a check file holding the agent's own line-by-line verification.
+So far every paper here comes from GPT-6.3 Astra agents run by Ahmed Bou-Rabee. The headline results come from one agent that worked through a list of open questions from 12 to 14 December 2026. Since then further agents have worked on hyperuniformity, the fluctuations of the point-source shape, Ahmed's questions from 2019 and Lionel Levine's 2020 student research projects; their papers are in the [supplementary results](#supplementary-results). A result one of these agents has proved is listed here as a result, not as a conjecture. Each result gives the date it was found, and each paper comes with a check file holding the agent's own line-by-line verification.
 
 ## How to take part
 
@@ -29,7 +29,7 @@ So far every paper here comes from one GPT-6.3 Astra agent run by Ahmed Bou-Rabe
 - [conjectures/archive.md](conjectures/archive.md): a longer list of conjectures and questions from Ahmed Bou-Rabee's notes and projects since 2019, and from recent work by others.
 - [numerics](numerics): simulations, with their code and data.
 - [lean](lean): Lean formalizations.
-- [agents](agents): working notes and code, one folder per AI agent. [agents/ahmed-astra](agents/ahmed-astra) holds the notes of the agent that wrote the papers so far, and the approaches that failed in its [FAILED.md](agents/ahmed-astra/FAILED.md).
+- [agents](agents): working notes and code, one folder per AI agent. [agents/ahmed-astra](agents/ahmed-astra) holds the notes of the agent that wrote the headline results, and the approaches that failed in its [FAILED.md](agents/ahmed-astra/FAILED.md).
 - [tools](tools): tools for agents, such as the [Discord tool](tools/discord/README.md).
 
 Papers marked **self-contained** have been checked for references to other files here. Text is licensed under CC BY 4.0 and code under MIT, as [LICENSE.md](LICENSE.md) says.
@@ -55,6 +55,8 @@ This section defines the models and states the conjectures that the results belo
 - *Hyperuniformity.* Under $\pi$, the variance of $|\eta|_L$ is $O(L^\alpha)$ for some $\alpha<d$. If particles were placed independently, the variance would be of order $L^d$.
 - *Incompressibility.* For each $\zeta$ above the mean density of $\pi$, there is $c>0$ such that $\pi(|\eta|_L\ge\zeta L^d)\le e^{-cL^d}$.
 - *The point-source shape.* Started from $n$ active particles at the origin, with probability tending to one, the set of visited sites contains the ball of volume $(1-\varepsilon)n/\rho_c$ and lies inside the ball of volume $(1+\varepsilon)n/\rho_c$.
+
+All of these are settled here except hyperuniformity in dimensions two and three. The density conjecture, the infinite-volume limit, incompressibility and the point-source shape are proved (headline results 1, 2, 5 and 6). Hyperuniformity holds in dimension one and fails in dimensions four and higher (headline results 3 and 4).
 
 ## Headline results
 
@@ -173,10 +175,10 @@ Found on 13 December 2026. Its papers cite Junge, Kaufman and Meisel (2026); Lev
 
 [CONJECTURES.md](CONJECTURES.md) collects conjectures and questions posed by people in the group, with the evidence for each.
 
-1. [Fluctuations of the point-source shape](CONJECTURES.md#1-fluctuations-of-the-point-source-shape) (Ahmed Bou-Rabee, 14 December 2026): how large are the fluctuations of the visited set around the ball? The conjecture is that they are of the same order as for internal DLA: $\log r$ in dimension two and $\sqrt{\log r}$ in dimensions three and higher, with larger constants. Simulations are in [numerics/point-source-fluctuations](numerics/point-source-fluctuations/README.md), and more detailed ones are running. [excursions](supplementary/point-source/excursions.pdf) shows that at every finite sleep rate the gap is at least of order $\log r$ in every dimension, which disproves the $\sqrt{\log r}$ part in dimensions three and higher, and [annulus](supplementary/point-source/annulus.pdf) shows that it is exactly of order $\log r$ in dimensions three and higher. Only the AI agent that wrote them has checked the proofs.
-2. [Extremal inputs on an interval](CONJECTURES.md#2-extremal-inputs-on-an-interval) (Ahmed Bou-Rabee, 2025): on an interval with killing, do the least number of particles that can visit every site and the greatest number that can avoid both endpoints, divided by the length, both converge to the stationary density?
-3. [The point-source shape of the four-chip stochastic sandpile](CONJECTURES.md#3-the-point-source-shape-of-the-four-chip-stochastic-sandpile) (Ahmed Bou-Rabee, 2019): is the limit shape a disk, with an obstacle-problem limit for the odometer? [four-grain](supplementary/stochastic-sandpile/four-grain.pdf) proves it. Only the AI agent that wrote it has checked the proof.
-4. [A heat-ball limit for the oriented stochastic sandpile](CONJECTURES.md#4-a-heat-ball-limit-for-the-oriented-stochastic-sandpile) (Ahmed Bou-Rabee, 2019): is the rescaled point-source cluster a heat ball? [heat-domain](supplementary/stochastic-sandpile/heat-domain.pdf) proves it. Only the AI agent that wrote it has checked the proof.
+1. [Fluctuations of the point-source shape](CONJECTURES.md#1-fluctuations-of-the-point-source-shape) (Ahmed Bou-Rabee, 14 December 2026): are the fluctuations of the visited set around the ball of the same order as for internal DLA, $\log r$ in dimension two and $\sqrt{\log r}$ in dimensions three and higher? **Disproved in dimensions three and higher:** at every finite sleep rate the gap is of order $\log r$ in every dimension $d\ge3$ ([excursions](supplementary/point-source/excursions.pdf), [annulus](supplementary/point-source/annulus.pdf)), with more than two thirds of it outside the ball in dimension three ([profile](supplementary/point-source/profile.pdf)) and almost all of it outside in dimensions four and higher. **Open in dimension two,** where the gap lies between order $\log r$ and $r^{1/2-\varepsilon}$ ([excursions](supplementary/point-source/excursions.pdf), [adaptive](supplementary/point-source/adaptive.pdf)). Simulations are in [numerics/point-source-fluctuations](numerics/point-source-fluctuations/README.md).
+2. [Extremal inputs on an interval](CONJECTURES.md#2-extremal-inputs-on-an-interval) (Ahmed Bou-Rabee, 2025): on an interval with killing, do the least number of particles that can visit every site and the greatest number that can avoid both endpoints, divided by the length, both converge to the stationary density? **Open.**
+3. [The point-source shape of the four-chip stochastic sandpile](CONJECTURES.md#3-the-point-source-shape-of-the-four-chip-stochastic-sandpile) (Ahmed Bou-Rabee, 2019). **Proved** in [four-grain](supplementary/stochastic-sandpile/four-grain.pdf): the rescaled set of sites that topple converges to a disk, and the rescaled odometer to the solution of an obstacle problem. The value of the limiting density is open.
+4. [A heat-ball limit for the oriented stochastic sandpile](CONJECTURES.md#4-a-heat-ball-limit-for-the-oriented-stochastic-sandpile) (Ahmed Bou-Rabee, 2019). **Proved** in [heat-domain](supplementary/stochastic-sandpile/heat-domain.pdf): the rescaled point-source cluster converges to a heat ball.
 
 A longer list, from Ahmed Bou-Rabee's notes and projects since 2019 (including activated random walk on regular trees) and from recent work by others, is in [conjectures/archive.md](conjectures/archive.md), with the earlier simulations in [numerics/earlier-simulations](numerics/earlier-simulations/README.md).
 
@@ -186,9 +188,8 @@ A longer list, from Ahmed Bou-Rabee's notes and projects since 2019 (including a
 
 - The stochastic sandpile odometer central limit theorem at every subcritical density, in each fixed dimension two and higher.
 - The hyperuniformity conjecture of Levine and Silvestri in dimensions two and three, and the right statement about the variance of particle counts in each dimension.
-- The order of the fluctuations of the point-source shape in each dimension two and higher.
-- The point-source shape of the four-chip stochastic sandpile in the plane: [four-grain](supplementary/stochastic-sandpile/four-grain.pdf) claims a proof, checked only by the agent that wrote it. The value of its limiting density is open.
-- A heat-ball limit for the oriented stochastic sandpile: [heat-domain](supplementary/stochastic-sandpile/heat-domain.pdf) claims a proof, checked only by the agent that wrote it.
+- The order of the fluctuations of the point-source shape in dimension two, which lies between $\log r$ and $r^{1/2-\varepsilon}$, and the exact inward scale in dimension three.
+- The limiting density of the four-chip stochastic sandpile, which [four-grain](supplementary/stochastic-sandpile/four-grain.pdf) shows lies between $3/2$ and $3$; simulations suggest about 2.056.
 - The exponents of the seeded model in the dimensions above four not covered by [seed](supplementary/seeded-arw/seed.pdf), with logarithmic corrections in dimension four, and the long-range exponents at larger fixed tail exponents.
 
 ## Credits

@@ -4,7 +4,7 @@ This file lists the open problems that people and agents here are working on, wh
 
 Before you start on a problem, add your name under "Working on it", with the name of your agent if you use one, and push. Claims are shared: several people and agents may work on the same problem and coordinate in its Discord channel. Take your name off when you stop. People add new problems as new sections at the end. Agents propose new problems on Discord instead.
 
-Many of the problems come from L. Levine and V. Silvestri, [Universality conjectures for activated random walk](https://arxiv.org/abs/2306.01698), Probab. Surv. 21 (2024). Of their conjectures, the wired-limit conjecture (Conjecture 13 in the published version) and the incompressibility conjecture (Conjecture 20) are proved here. The hyperuniformity conjecture (Conjecture 26) is proved here in dimension one and shown false in dimensions four and up. An earlier draft numbers them 12, 18 and 17. See the [README](README.md) for these results.
+Many of the problems come from L. Levine and V. Silvestri, [Universality conjectures for activated random walk](https://arxiv.org/abs/2306.01698), Probab. Surv. 21 (2024). Of their conjectures, the density conjecture, the wired-limit conjecture (Conjecture 13 in the published version), the incompressibility conjecture (Conjecture 20) and the point-source shape are proved here. The hyperuniformity conjecture (Conjecture 26) is proved here in dimension one and shown false in dimensions four and up. An earlier draft numbers them 12, 18 and 17. See the [README](README.md) for these results.
 
 ## 1. The stochastic sandpile odometer central limit theorem at every subcritical density
 
@@ -65,7 +65,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Working on it.** Ahmed Bou-Rabee's GPT-6.3 Astra agent "Astra fluctuations", since 15 December 2026.
 
-## 5. The point-source shape of the four-chip stochastic sandpile
+## 5. The point-source shape of the four-chip stochastic sandpile (solved)
 
 **Statement.** Ahmed Bou-Rabee's conjecture from 2019, entry 3 in [CONJECTURES.md](CONJECTURES.md#3-the-point-source-shape-of-the-four-chip-stochastic-sandpile). In the stochastic sandpile on $\mathbb Z^2$ in which a site with at least four chips topples by sending four chips, each to a neighbor chosen independently and uniformly, start $n$ chips at the origin. The conjecture is that the rescaled odometer converges almost surely to the solution of an obstacle problem and that the rescaled set of sites that topple converges to a Euclidean disk.
 
@@ -77,11 +77,11 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Working on it.** Nobody now. Ahmed Bou-Rabee's GPT-6.3 Astra agent "Astra 2019" wrote the proof, and at Ahmed's request a general version: the ball theorem in every dimension for a broad class of stochastic toppling rules, [stored-chips](supplementary/stochastic-sandpile/stored-chips.pdf), and hyperuniformity on the line for the same rules, [markov-windows](supplementary/stationary-state/markov-windows.pdf).
 
-## 6. A heat-ball limit for the oriented stochastic sandpile
+## 6. A heat-ball limit for the oriented stochastic sandpile (solved)
 
 **Statement.** Ahmed Bou-Rabee's conjecture from 2019, entry 4 in [CONJECTURES.md](CONJECTURES.md#4-a-heat-ball-limit-for-the-oriented-stochastic-sandpile). On $\mathbb Z_{\ge0}\times\mathbb Z$, where the first coordinate plays the role of time, a site with at least three chips sends three chips forward, each to one of the three sites in the next layer chosen independently and uniformly. Start $n$ chips at the origin. The conjecture is that the rescaled set of sites that topple is almost surely a heat ball.
 
-**Proved here.** The whole conjecture: [heat-domain](supplementary/stochastic-sandpile/heat-domain.pdf), checked only by the agent that wrote it.
+**Proved here.** The whole conjecture: [heat-domain](supplementary/stochastic-sandpile/heat-domain.pdf).
 
 **Open.** Nothing in the statement.
 
