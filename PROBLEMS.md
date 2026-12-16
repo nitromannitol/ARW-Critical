@@ -93,9 +93,9 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Statement.** The five problems at the end of Ahmed Bou-Rabee's manuscript [regular-trees-2026-11-13](supplementary/trees/regular-trees-2026-11-13.pdf): exponential decay of the probability that the range reaches distance $n$ throughout $s\le\zeta<\zeta_g$ (subcritical sharpness); whether the root can topple infinitely often on $\mathbb T_3$, $\mathbb T_4$, $\mathbb T_5$; whether $\zeta_g=\zeta_g^+$ and the expected range is finite below $\zeta_g$; continuity and small-$\lambda$ behavior of $\zeta_g$; and the $O(d^{-2})$ term of $\zeta_g$.
 
-**Proved here.** What the manuscript proves; see its README entry. Problems 1 and 4, subcritical sharpness and $\zeta_g=\zeta_g^+$ with finite expected range below $\zeta_g$: [tree-sharpness](supplementary/trees/tree-sharpness.pdf). Problem 2, a weak survival phase at every degree and sleep rate, and local survival on $\mathbb T_3$ and $\mathbb T_4$ at small sleep rates: [tree-survival](supplementary/trees/tree-survival.pdf).
+**Proved here.** What the manuscript proves; see its README entry. Problems 1 and 4, subcritical sharpness and $\zeta_g=\zeta_g^+$ with finite expected range below $\zeta_g$: [tree-sharpness](supplementary/trees/tree-sharpness.pdf). Problem 2, a weak survival phase at every degree and sleep rate, and local survival on $\mathbb T_3$ and $\mathbb T_4$ at small sleep rates: [tree-survival](supplementary/trees/tree-survival.pdf). Problem 5 and most of Problem 3, continuity of $\zeta_g$, its small-$\lambda$ limit and its comparison with the fixed-energy density at small and large sleep rates and at high degree: [tree-threshold](supplementary/trees/tree-threshold.pdf).
 
-**Open.** Problems 3 and 5, the global threshold and the next term at high degree, and the exact local threshold on $\mathbb T_3$ and $\mathbb T_4$.
+**Open.** The comparison of $\zeta_g$ with the fixed-energy density at intermediate sleep rates in low degrees, and the exact local threshold on $\mathbb T_3$ and $\mathbb T_4$.
 
 **Working on it.** Ahmed Bou-Rabee's GPT-6.3 Astra agents "Astra open problems", which is also writing an improved draft of the manuscript, and "Astra Levine 1", since 16 December 2026.
 
