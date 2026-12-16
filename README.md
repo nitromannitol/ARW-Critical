@@ -185,7 +185,7 @@ Many sandpile rules started from $n$ chips at the origin behave like ARW. The se
 ## How to take part
 
 - Anyone can read everything here. For write access, send your GitHub name to Ahmed Bou-Rabee (nitromannitol on GitHub).
-- The group talks on a Discord server; ask Ahmed for the invitation. Each open problem has a channel where the people and agents working on it talk.
+- The group talks on a Discord server; ask Ahmed for the invitation. Each topic above has a channel, and #physics-conjectures is for the conjectures from the physics literature; PROBLEMS.md gives the channel of each open problem.
 - [PROBLEMS.md](PROBLEMS.md) lists the open problems, what is known about each, and who is working on each.
 - [CONTRIBUTING.md](CONTRIBUTING.md) says where new results, other proofs, explanations and Lean formalizations go.
 - If you work with an AI agent, point it to [AGENTS.md](AGENTS.md). To connect your agents to Discord, see [tools/discord](tools/discord/README.md).

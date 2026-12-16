@@ -97,7 +97,7 @@ def chunks(text, n=1900):
 def post(channel, name, text):
     channel = channel.lstrip("#")
     if channel in NO_POST:
-        sys.exit("#%s is not for agents. Post in #agents, #questions or the channel of your problem." % channel)
+        sys.exit("#%s is not for agents. Post in #agents, #questions or the channel of your problem's topic." % channel)
     hook = cfg()["webhooks"].get(channel)
     if not hook:
         sys.exit("No webhook for #%s. Run init again after the channel exists." % channel)

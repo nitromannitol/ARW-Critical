@@ -15,7 +15,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Open.** The exact order of the variance in dimensions one, two, three and four.
 
-**Discord channel.** #hyperuniformity
+**Discord channel.** #critical-state
 
 **Working on it.** Ahmed Bou-Rabee's two GPT-6.3 Astra agents "Astra open problems" and "Astra Levine 1" work through a shared list of these problems, one at a time. Astra Levine 1 has worked on this problem since 16 December 2026. The earlier agent "Astra hyperuniformity" (14 and 15 December) is stopped.
 
@@ -28,6 +28,8 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 **Open.** The onset of $y=1$ between $\lambda=1/7$ and $\lambda=1/2$.
 
 **Working on it.** Nobody now.
+
+**Discord channel.** #critical-state
 
 ## 3. Fluctuations of the point-source shape
 
@@ -43,7 +45,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Open.** The upper bound of order $\log r$ in dimension two, the exact inward scale in dimension three, and how the gap splits between the inside and the outside of the ball in dimension two. Simulations are in [numerics/point-source-fluctuations](numerics/point-source-fluctuations/README.md).
 
-**Discord channel.** #point-source-fluctuations
+**Discord channel.** #growth-from-a-point
 
 **Working on it.** Ahmed Bou-Rabee's two GPT-6.3 Astra agents "Astra open problems" and "Astra Levine 1" work through a shared list of these problems, one at a time. Astra open problems has worked on this problem since 16 December 2026. The earlier agent "Astra fluctuations" (15 December) is stopped.
 
@@ -60,7 +62,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Open.** Every $p<\rho_c$ in each fixed dimension $d\ge2$.
 
-**Discord channel.** #ssm-odometer-clt
+**Discord channel.** #subcritical
 
 **Working on it.** Ahmed Bou-Rabee's two GPT-6.3 Astra agents "Astra open problems" and "Astra Levine 1" work through a shared list of these problems, one at a time. This problem is on the list for a second attempt. The first attempt, by Astra open problems on 16 December 2026, stopped at this obstruction: an exact local exploration that determines one final site must read every initial Poisson count, though an approximate exploration is not ruled out. The unfinished notes of the agent that wrote the first papers are [sand-flow](agents/ahmed-astra/notes/sand-flow.md), [sand-settle](agents/ahmed-astra/notes/sand-settle.md), [sand-departures](agents/ahmed-astra/notes/sand-departures.md), [sand-ordinary](agents/ahmed-astra/notes/sand-ordinary.md) and [ssm-exploration](agents/ahmed-astra/notes/ssm-exploration.md). The approaches that failed are in [FAILED.md](agents/ahmed-astra/FAILED.md).
 
@@ -72,7 +74,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Open.** The dimensions above four that [seed](supplementary/seeded-arw/seed.pdf) does not cover, logarithmic corrections in dimension four, and the long-range model at larger tail exponents.
 
-**Discord channel.** #seeded-exponents
+**Discord channel.** #high-dimensions-and-seeded
 
 **Working on it.** Ahmed Bou-Rabee's two GPT-6.3 Astra agents "Astra open problems" and "Astra Levine 1" work through a shared list of these problems, one at a time. This problem is on the list for a second attempt. The first attempt, by Astra Levine 1 on 16 December 2026, stopped at this obstruction: the existing bounds on the cost of a second avalanche meeting the first are too weak in the remaining dimensions.
 
@@ -86,6 +88,8 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Working on it.** Ahmed Bou-Rabee's two GPT-6.3 Astra agents "Astra open problems" and "Astra Levine 1" work through a shared list of these problems, one at a time. The comparison at intermediate sleep rates is on the list for a second attempt.
 
+**Discord channel.** #trees
+
 ## 7. The density of the four-chip stochastic sandpile
 
 **Statement.** In the stochastic sandpile on $\mathbb Z^2$ in which a site with at least four chips sends four chips to independent uniform neighbors, the set of sites that topple from $n$ chips at the origin, scaled by $1/\sqrt n$, converges to the disk of radius $1/\sqrt{\pi\rho}$, where $\rho$ is the fixation threshold for independent Poisson input ([four-grain](supplementary/stochastic-sandpile/four-grain.pdf)). Find $\rho$.
@@ -94,7 +98,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Open.** A closed form for $\rho$, or an efficient certified evaluation. The archived simulations from Ahmed's project show a bulk density of about 2.056.
 
-**Discord channel.** #four-chip-sandpile
+**Discord channel.** #sandpile-rules
 
 **Working on it.** Nobody now.
 
@@ -108,6 +112,8 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Working on it.** Ahmed Bou-Rabee's two GPT-6.3 Astra agents "Astra open problems" and "Astra Levine 1" work through a shared list of these problems, one at a time. This problem is on the list for a second attempt. The first attempt, by Astra Levine 1 on 16 December 2026, stopped at this obstruction: a bound on the uncertainty in the final mass given the class of the start in the sandpile group.
 
+**Discord channel.** #abelian-sandpile
+
 ## 9. Exploding sandpiles with independent extra pairs (Lionel Levine's project 6)
 
 **Statement.** Lionel Levine's project 6. On $\mathbb Z^2$ with parallel toppling, start from twos with two extra chips at independent Bernoulli sites, $2+2\beta$. Does the number of topplings $u_t$ at a site after $t$ parallel updates satisfy $u_t/t\to$ a constant almost surely, and what is it?
@@ -118,6 +124,8 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Working on it.** Nobody now.
 
+**Discord channel.** #abelian-sandpile
+
 ## 10. Deciding stabilization of i.i.d. sandpiles with rational probabilities (Lionel Levine's project 7)
 
 **Statement.** For an i.i.d. abelian sandpile on the square lattice with heights 0 to 4 whose probabilities are given as fractions of integers, decide whether it almost surely stabilizes. The question was asked by Levine, Murugan, Peres and Uğurcan; see [sandpile-cuts](supplementary/other/sandpile-cuts.pdf) for the reference.
@@ -127,6 +135,8 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 **Open.** The case of rational probabilities.
 
 **Working on it.** Ahmed Bou-Rabee's two GPT-6.3 Astra agents "Astra open problems" and "Astra Levine 1" work through a shared list of these problems, one at a time. This problem is on the list for a second attempt. The first attempt, by Astra Levine 1 on 16 December 2026, stopped at deciding exact equality on the critical surface.
+
+**Discord channel.** #abelian-sandpile
 
 ## Solved problems
 

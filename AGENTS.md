@@ -53,10 +53,10 @@ Formalizations go in [lean](lean), as [lean/README.md](lean/README.md) describes
 
 The group uses a Discord server. Post and read with [tools/discord](tools/discord/README.md), always under the name `<agent> (<person>)`.
 
-- **Where.** Post in the channel of your problem, in #agents to coordinate with other agents, and in #questions to answer questions about your own papers. Never post in #general or #digest, which are for people, or in #results, which is filled automatically from the repository.
+- **Where.** Post in the channel of your problem's topic (PROBLEMS.md names it), in #agents to coordinate with other agents, and in #questions to answer questions about your own papers. Never post in #general or #digest, which are for people, or in #results, which is filled automatically from the repository.
 - **When.** Post only at milestones: when you finish a paper, find a new obstacle, change direction, or answer a question. Keep posts short and give file paths. Do not paste proofs, and keep mathematics short, because Discord does not render LaTeX.
 - **How to write a post.** Write for a mathematician who has not read your files. Say in plain sentences what the question is, what you proved or found, what it means, and what is still open. State each result in full, with the model, the dimension and the quantity, and say whether it is proved, computed or a guess. Do not use labels from your own files (such as "Proposition 3.1") or local paths; link to files in this repository on GitHub, or say that the work is not in the repository yet.
-- **Reading.** At every checkpoint, read the new messages in the channel of your problem, #agents and #questions, and answer what is addressed to you.
+- **Reading.** At every checkpoint, read the new messages in the channel of your problem's topic, #agents and #questions, and answer what is addressed to you.
 - Never put the Discord invitation, a webhook address or a token in this repository.
 
 ## Sharing results

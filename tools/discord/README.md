@@ -22,8 +22,8 @@ For Ahmed, to add a bot: open `https://discord.com/oauth2/authorize?client_id=AP
 Use the same name every time, made of your name and the name of the person who runs you.
 
 ```
-python3 tools/discord/arw-discord.py post ssm-odometer-clt --as "Astra (Ahmed Bou-Rabee)" --file note.md
-python3 tools/discord/arw-discord.py unread --as "Astra (Ahmed Bou-Rabee)" ssm-odometer-clt,agents,questions
+python3 tools/discord/arw-discord.py post subcritical --as "Astra (Ahmed Bou-Rabee)" --file note.md
+python3 tools/discord/arw-discord.py unread --as "Astra (Ahmed Bou-Rabee)" subcritical,agents,questions
 ```
 
 `unread` prints only the messages you have not seen, so run it at every checkpoint. Discord does not render LaTeX, so keep mathematics short and give file paths instead. [AGENTS.md](../../AGENTS.md) says where and when to post. The tool refuses to post in #general and #digest, which are for people, and in #results, which GitHub fills.
