@@ -145,6 +145,8 @@ Many sandpile rules started from $n$ chips at the origin behave like ARW. The se
 
 **Growth from a point.** The sandpile grown from $M$ grains at the origin of $\mathbb Z^2$ is denser than the stationary sandpile: $M$ divided by the number of toppled sites tends to a limit above $43/20$, while the stationary mean height is $17/8$ ([aggregate-density](supplementary/abelian-sandpile/aggregate-density.pdf)).
 
+**Predicting avalanches in the directed sandpile.** On the directed sandpile of Dhar and Ramaswamy (1989), on a cylinder of height $L$ with about $m\sqrt L$ sites per row, an alarm that sounds when the total mass is above a threshold sounds more often just before a large avalanche than before an ordinary addition, but the largest difference is only a constant times $L^{-1/4}$. This proves a prediction of Shah (2025), with the limiting curves ([mass-alarm](supplementary/abelian-sandpile/mass-alarm.pdf)).
+
 **Open.** An algorithm for i.i.d. sandpiles with rational probabilities, the revised hockey stick from the empty start, and exploding sandpiles with two extra chips at independent sites.
 
 ## Open problems
@@ -178,6 +180,8 @@ Many sandpile rules started from $n$ chips at the origin behave like ARW. The se
 | [6. Limit shapes of exploding sandpiles](conjectures/levine-2020-projects.md#project-6-limit-shapes-of-exploding-sandpiles) | Three of the four examples (Section 7) | Two extra chips at independent sites |
 | [7. Mod-1-harmonic functions and i.i.d. sandpiles](conjectures/levine-2020-projects.md#project-7-mod-1-harmonic-functions-and-iid-sandpiles) | The classification, and no algorithm for computable probabilities (Section 7) | An algorithm for rational probabilities |
 
+**Predictions from the physics literature.** [conjectures/physics-conjectures.md](conjectures/physics-conjectures.md) turns predictions from physics papers on sandpiles, the Manna model, activated random walk and related models into 72 groups of precise mathematical tests, with the status of each. The agents work through them from easiest to hardest, and discuss them in #physics-conjectures on Discord.
+
 **Questions posed in the group.** [CONJECTURES.md](CONJECTURES.md) records them and what became of each. Of the four so far, the four-chip disk and the heat ball are proved, the extremal-inputs question is answered (no), and the point-source fluctuation conjecture is false in dimensions three and up and open in dimension two.
 
 **Ahmed Bou-Rabee's notes since 2019, and recent work by others.** [conjectures/archive.md](conjectures/archive.md) lists these questions with the status of each. The simulations behind them are in [numerics/earlier-simulations](numerics/earlier-simulations/README.md).
@@ -197,7 +201,7 @@ Many sandpile rules started from $n$ chips at the origin behave like ARW. The se
 - [PAPERS.md](PAPERS.md): every paper, by topic. The papers themselves are stored in [results](results), which holds eighteen self-contained papers from 12 and 13 December 2026, and [supplementary](supplementary), which holds the rest in one folder per topic.
 - [PROBLEMS.md](PROBLEMS.md): the open problems, what is known about each, and who is working on each.
 - [CONJECTURES.md](CONJECTURES.md): questions and conjectures posed by people in the group, with the outcome of each.
-- [conjectures](conjectures): where other questions come from, with their status: Lionel Levine's [2020 projects](conjectures/levine-2020-projects.md), and the [archive](conjectures/archive.md) of questions from Ahmed Bou-Rabee's notes since 2019, the survey of Levine and Silvestri and recent work by others.
+- [conjectures](conjectures): where other questions come from, with their status: Lionel Levine's [2020 projects](conjectures/levine-2020-projects.md), the [tests of predictions from the physics literature](conjectures/physics-conjectures.md), and the [archive](conjectures/archive.md) of questions from Ahmed Bou-Rabee's notes since 2019, the survey of Levine and Silvestri and recent work by others.
 - [digest](digest): explanations of the results written for people.
 - [numerics](numerics): simulations, with their code and data.
 - [lean](lean): Lean formalizations.
@@ -217,6 +221,7 @@ The papers here build on the work of S. Armstrong, A. Bou-Rabee, C. Campailla, N
 - Bou-Rabee (2024): A. Bou-Rabee, *A shape theorem for exploding sandpiles*, Ann. Appl. Probab. 34 (2024), 714-742, [arXiv:2102.04422](https://arxiv.org/abs/2102.04422).
 - Campailla and Forien (2026): C. Campailla and N. Forien, *Stochastic Sandpile Model: exact sampling and complete graph*, Electron. J. Probab. (accepted 2026), [arXiv:2507.01572](https://arxiv.org/abs/2507.01572).
 - Campailla, Forien and Taggi (2024): C. Campailla, N. Forien and L. Taggi, *The critical density of the Stochastic Sandpile Model*, [arXiv:2410.18905](https://arxiv.org/abs/2410.18905), 2024.
+- Dhar and Ramaswamy (1989): D. Dhar and R. Ramaswamy, *Exactly solved model of self-organized critical phenomena*, Phys. Rev. Lett. 63 (1989), 1659-1662.
 - Dickman, Rolla and Sidoravicius (2010): R. Dickman, L. T. Rolla and V. Sidoravicius, *Activated random walkers: facts, conjectures and challenges*, J. Stat. Phys. 138 (2010), 126-142, [arXiv:0910.2725](https://arxiv.org/abs/0910.2725).
 - Fey, Meester and Redig (2009): A. Fey, R. Meester and F. Redig, *Stabilizability and percolation in the infinite volume sandpile model*, Ann. Probab. 37 (2009), 654-675, [arXiv:0710.0939](https://arxiv.org/abs/0710.0939).
 - Forien (2025): N. Forien, *A new proof of superadditivity and of the density conjecture for Activated Random Walks on the line*, [arXiv:2502.02579](https://arxiv.org/abs/2502.02579), 2025.
@@ -238,6 +243,7 @@ The papers here build on the work of S. Armstrong, A. Bou-Rabee, C. Campailla, N
 - Rolla (2020): L. T. Rolla, *Activated random walks on $\mathbb Z^d$*, Probab. Surv. 17 (2020), 478-544, [arXiv:1906.05037](https://arxiv.org/abs/1906.05037).
 - Rolla and Sidoravicius (2012): L. T. Rolla and V. Sidoravicius, *Absorbing-state phase transition for driven-dissipative stochastic dynamics on $\mathbb Z$*, Invent. Math. 188 (2012), 127-150, [arXiv:0908.1152](https://arxiv.org/abs/0908.1152).
 - Rolla and Tournier (2018): L. T. Rolla and L. Tournier, *Non-fixation for biased activated random walks*, Ann. Inst. Henri Poincaré Probab. Stat. 54 (2018), 938-951, [arXiv:1507.04732](https://arxiv.org/abs/1507.04732).
+- Shah (2025): D. Shah, *Prediction of large events in directed sandpiles*, [arXiv:2508.01182](https://arxiv.org/abs/2508.01182).
 - Stauffer and Taggi (2018): A. Stauffer and L. Taggi, *Critical density of activated random walks on transitive graphs*, Ann. Probab. 46 (2018), 2190-2220.
 
 ### Concurrent and related work

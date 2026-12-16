@@ -1,6 +1,6 @@
 # Papers
 
-Every paper in this repository, 148 in all, grouped by the topics of the [README](README.md#what-is-known-by-topic) and, within each topic, by subject. Each entry says what the paper proves and gives the date it was found and its TeX source. Most papers also have a check file, which holds the agent's own line-by-line verification. Papers marked **self-contained** prove what they use or cite only the published literature; the others may cite other papers here. The works cited are listed in the [README](README.md#references).
+Every paper in this repository, 149 in all, grouped by the topics of the [README](README.md#what-is-known-by-topic) and, within each topic, by subject. Each entry says what the paper proves and gives the date it was found and its TeX source. Most papers also have a check file, which holds the agent's own line-by-line verification. Papers marked **self-contained** prove what they use or cite only the published literature; the others may cite other papers here. The works cited are listed in the [README](README.md#references).
 
 The papers are stored in two folders: [results](results) holds eighteen self-contained papers from 12 and 13 December 2026, and [supplementary](supplementary) holds the rest, in one folder per topic.
 
@@ -10,7 +10,7 @@ The papers are stored in two folders: [results](results) holds eighteen self-con
 - [4. High dimensions and seeded ARW](#4-high-dimensions-and-seeded-arw) (32 papers)
 - [5. Regular trees](#5-regular-trees) (12 papers)
 - [6. Stochastic sandpile rules grown from a point](#6-stochastic-sandpile-rules-grown-from-a-point) (16 papers)
-- [7. The abelian sandpile](#7-the-abelian-sandpile) (10 papers)
+- [7. The abelian sandpile](#7-the-abelian-sandpile) (11 papers)
 
 ## 1. The critical state
 
@@ -277,3 +277,7 @@ Lionel Levine's project 6.
 ### Growth from a point
 
 - [aggregate-density](supplementary/abelian-sandpile/aggregate-density.pdf). The abelian sandpile grown from $M$ grains at the origin of the square lattice does not have the stationary density: the limiting ratio of $M$ to the number of toppled sites, or of visited sites, is greater than $43/20=2.15$, strictly above the stationary mean height $17/8$. The proof combines an integral of a Hessian determinant with a computer-assisted inequality whose integer verifier and data are in the paper. The same separation holds for divisible ricepiles with renewal gaps 1 and 2 when gaps of 2 are rare enough. It builds on [renewal-shapes](supplementary/stochastic-sandpile/renewal-shapes.pdf). (found 16 December 2026 · [TeX](supplementary/abelian-sandpile/aggregate-density.tex) · [check](supplementary/abelian-sandpile/aggregate-density-check.md))
+
+### Directed sandpiles
+
+- [mass-alarm](supplementary/abelian-sandpile/mass-alarm.pdf). On the directed sandpile of Dhar and Ramaswamy, on a cylinder of height $L$ with $M\sim m\sqrt L$ sites per row and independent fair heights, raise an alarm when the mass before an addition is at least a threshold. For a large avalanche, of height at least $zL$ or size at least $aL^1.5$, the largest increase in the probability of the alarm before it is asymptotic to a positive constant times $L^-0.25$, with explicit limiting curves; to first order the threshold at the mean is the best alarm based on mass alone. This proves a prediction of Shah (2025) and item B4 of the [physics survey](conjectures/physics-conjectures.md#b4-can-excess-mass-predict-an-avalanche). (found 16 December 2026 · **self-contained** · [TeX](supplementary/abelian-sandpile/mass-alarm.tex) · [check](supplementary/abelian-sandpile/mass-alarm-check.md))
