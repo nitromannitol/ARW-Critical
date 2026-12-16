@@ -147,7 +147,7 @@ $$
 $$
 with nonzero denominators and frequencies in cycles per addition. The band formulation permits a discrete spectrum. The power-law window specifies a test of the proposed spectrum.
 
-**Evidence needs care.** At fixed $L$, $Q_k-1=N_{k-1}-N_k$ exactly, so $\mu_Q(df)=4\sin^2(\pi f)\mu_N(df)$. The literal inverse-square law down to zero is impossible. The [abstract of Lübeck and Usadel](https://doi.org/10.1142/S0218348X9300112X), Dhar's reference [53], reports a near-inverse-square law for **mass** in a different automaton. It gives no support by itself for the outflux test. The outflux test remains open for this clock. Activity during topplings is a third observable.
+**Evidence needs care.** At fixed $L$, $Q_k-1=N_{k-1}-N_k$ exactly, so $\mu_Q(df)=4\sin^2(\pi f)\mu_N(df)$. The literal inverse-square law down to zero is impossible. The [abstract of Lübeck and Usadel](https://doi.org/10.1142/S0218348X9300112X), Dhar's reference [53], reports a near-inverse-square law for **mass** in a different automaton. It gives no support by itself for the outflux test. **Disproved in the repository.** In [outflux](../supplementary/abelian-sandpile/outflux.pdf), Theorem 1, the band ratio tends to 2 for the outflux and to 1/2 for the mass, uniformly on $L^{-b}\le f\le L^{-a}$ for $0<a<b<1$, and for $Lf\to0$ the outflux ratio has liminf at least 2. Every polynomial interval contains a sequence covered by one of these results. Activity during topplings is a third observable.
 
 ## C. The undirected abelian sandpile
 
