@@ -20,3 +20,6 @@ I checked the exact uniform question in Hough, Jerison and Levine §1.1, p. 2, t
 
 I compared the revised source against the published version. The proof sections are byte-for-byte unchanged. The revised 6-page PDF has 17 bibliography entries. I checked the cited passages and the extracted text and rebuilt with latexmk. The final log has no warnings, unresolved references or overfull boxes.
 
+## Orchestrator edit, 16 December 2026
+
+At Ahmed's request the credit to Hough, Jerison and Levine was moved into the abstract and the first paragraph after the main theorem, and Lemma 2 now cites their Section 4, Lemmas 14 and 15, in its heading. No statement, proof or reference was changed otherwise.
