@@ -6,7 +6,7 @@ This is my own audit. I found no unresolved step in Theorem 1.1. This is a mathe
 
 I checked the statement for a fixed finite positive sleep rate, symmetric nearest-neighbor jumps, all integer side lengths at least two and dimension fixed. Constants can depend on the rate and dimension. Throughout, the wired boundary removes particles. The limiting count is under the infinite-volume law. The results for d ≥ 5 are two-sided order bounds, with no limiting coefficient claimed. At d = 4 the lower bound defeats every power saving since \(L^\epsilon/\log(2L)\to\infty\), but the two estimates leave the question of little-oh of volume open. The d = 3 lower bound has no implication against power savings with exponent at least two.
 
-The new upper bound needs the estimate on one bit in Section 3 and the signed translate sum in Section 5. I checked the other ingredients as part of the proof, including ingredients already present in the collaboration. The main prior manuscripts in the supplied snapshot are in results/04-conjecture-17-fails-in-high-dimensions/lower.tex and supplementary/stationary-state/{rewards,trace,insertion,reverse}.tex. The paper credits the collaboration. It has no lemma taken on trust from those manuscripts.
+The new upper bound needs the estimate on one bit in Section 3 and the signed translate sum in Section 5. I checked the other ingredients as part of the proof, including ingredients already present in the collaboration. The main prior manuscripts in the supplied snapshot are in results/04-hyperuniformity-fails-in-high-dimensions/lower.tex and supplementary/stationary-state/{rewards,trace,insertion,reverse}.tex. The paper credits the collaboration. It has no lemma taken on trust from those manuscripts.
 
 ## Finite system
 

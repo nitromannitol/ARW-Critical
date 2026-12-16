@@ -11,7 +11,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Statement.** The hyperuniformity conjecture of Levine and Silvestri (Conjecture 26 in the published version): under the stationary law, the variance of the number of particles in a box of side $L$ is $O(L^{\alpha})$ for some $\alpha<d$.
 
-**Proved here.** It holds in dimension one: [hyperuniformity](results/03-hyperuniformity-in-one-dimension/hyperuniformity.pdf). It fails in dimensions four and up: [lower](results/04-conjecture-17-fails-in-high-dimensions/lower.pdf). In dimensions five and up the variance is of order exactly $L^d$, and in dimension four it lies between $cL^4/\log L$ and $CL^4\log L$: [volume](supplementary/stationary-state/volume.pdf). Other results on the stationary state are in [supplementary/stationary-state](supplementary/stationary-state).
+**Proved here.** It holds in dimension one: [hyperuniformity](results/03-hyperuniformity-in-one-dimension/hyperuniformity.pdf). It fails in dimensions four and up: [lower](results/04-hyperuniformity-fails-in-high-dimensions/lower.pdf). In dimensions five and up the variance is of order exactly $L^d$, and in dimension four it lies between $cL^4/\log L$ and $CL^4\log L$: [volume](supplementary/stationary-state/volume.pdf). Other results on the stationary state are in [supplementary/stationary-state](supplementary/stationary-state).
 
 **Open.** The exact order of the variance in dimensions one, two, three and four.
 
@@ -55,10 +55,10 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Proved here.**
 - Every one-site moment of $u$ is finite throughout the subcritical range: [spread](results/07-subcritical-behavior/spread.pdf).
-- The theorem on the line for every $p<\rho_c$: [criterion](supplementary/stochastic-sandpile/criterion.pdf).
-- The theorem on a common interval of low densities in every dimension: [components](supplementary/stochastic-sandpile/components.pdf).
+- The theorem on the line for every $p<\rho_c$: [criterion](supplementary/subcritical/criterion.pdf).
+- The theorem on a common interval of low densities in every dimension: [components](supplementary/subcritical/components.pdf).
 - The theorem for each fixed $p<1/2$ in all sufficiently high dimensions, depending on $p$: [highdim](results/07-subcritical-behavior/highdim.pdf).
-- Sufficient conditions that would give the full result: [criterion](supplementary/stochastic-sandpile/criterion.pdf), [influence](supplementary/stochastic-sandpile/influence.pdf) and [curvature](supplementary/stochastic-sandpile/curvature.pdf).
+- Sufficient conditions that would give the full result: [criterion](supplementary/subcritical/criterion.pdf), [influence](supplementary/subcritical/influence.pdf) and [curvature](supplementary/subcritical/curvature.pdf).
 
 **Open.** Every $p<\rho_c$ in each fixed dimension $d\ge2$.
 
@@ -70,7 +70,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Statement.** One active particle starts at the origin among iid Bernoulli sleepers on $\mathbb Z^d$. The questions are the critical exponents for survival and for the number of jumps.
 
-**Proved here.** For every positive sleep rate, in all sufficiently high dimensions, the threshold is below one, survival just above it is comparable to the excess density, and the critical jump count has tail of order $n^{-1/2}$: [seed](supplementary/seeded-arw/seed.pdf). With power-law jumps whose tails are heavy enough, in every dimension, the probability of visiting at least $n$ sites at the threshold is asymptotic to a constant times $n^{-1/2}$, and survival grows linearly in the excess density: [step](supplementary/long-range/step.pdf). Related results are in [supplementary/seeded-arw](supplementary/seeded-arw) and [supplementary/long-range](supplementary/long-range).
+**Proved here.** For every positive sleep rate, in all sufficiently high dimensions, the threshold is below one, survival just above it is comparable to the excess density, and the critical jump count has tail of order $n^{-1/2}$: [seed](supplementary/seeded-arw/seed.pdf). With power-law jumps whose tails are heavy enough, in every dimension, the probability of visiting at least $n$ sites at the threshold is asymptotic to a constant times $n^{-1/2}$, and survival grows linearly in the excess density: [step](supplementary/seeded-arw/step.pdf). Related results are listed under [topic 4 in PAPERS.md](PAPERS.md#4-high-dimensions-and-seeded-arw).
 
 **Open.** The dimensions above four that [seed](supplementary/seeded-arw/seed.pdf) does not cover, logarithmic corrections in dimension four, and the long-range model at larger tail exponents.
 
@@ -106,7 +106,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Statement.** Drive the classical abelian sandpile on the torus of side $L$ by the same uniform additions with and without one sink, and let $\tau$ be the first time the version without a sink fails to stabilize. Project 4 of Lionel Levine's 2020 student research projects asks whether the number of chips the sink receives follows the hockey stick: the excess of the added mass over the stationary mean, clipped at zero.
 
-**Proved here.** [torus-receipts](supplementary/other/torus-receipts.pdf) proves the hockey stick from bounded starts whose projection to the sandpile group is uniform, and bounds what the sink receives before $\tau$. [diagonal-torus](supplementary/other/diagonal-torus.pdf) gives a counterexample from some deterministic stable starts.
+**Proved here.** [torus-receipts](supplementary/abelian-sandpile/torus-receipts.pdf) proves the hockey stick from bounded starts whose projection to the sandpile group is uniform, and bounds what the sink receives before $\tau$. [diagonal-torus](supplementary/abelian-sandpile/diagonal-torus.pdf) gives a counterexample from some deterministic stable starts.
 
 **Open.** Whether, from the empty start, the sink receives order $L^d$ chips shortly after $\tau$.
 
@@ -118,7 +118,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Statement.** Lionel Levine's project 6. On $\mathbb Z^2$ with parallel toppling, start from twos with two extra chips at independent Bernoulli sites, $2+2\beta$. Does the number of topplings $u_t$ at a site after $t$ parallel updates satisfy $u_t/t\to$ a constant almost surely, and what is it?
 
-**Proved here.** [exploding-fronts](supplementary/other/exploding-fronts.pdf) settles the other three examples in the project: the limit shape from any seed at or above the explosion threshold on $2+\beta$, the limit shape or a strip on sublattice backgrounds $2+\mathbf 1_L$, and the limiting frequencies 0, 1/3, 1/2 and 1 on $2+2\cdot\mathbf 1_L$. See also [conjectures/levine-2020-projects.md](conjectures/levine-2020-projects.md#project-6-limit-shapes-of-exploding-sandpiles).
+**Proved here.** [exploding-fronts](supplementary/abelian-sandpile/exploding-fronts.pdf) settles the other three examples in the project: the limit shape from any seed at or above the explosion threshold on $2+\beta$, the limit shape or a strip on sublattice backgrounds $2+\mathbf 1_L$, and the limiting frequencies 0, 1/3, 1/2 and 1 on $2+2\cdot\mathbf 1_L$. See also [conjectures/levine-2020-projects.md](conjectures/levine-2020-projects.md#project-6-limit-shapes-of-exploding-sandpiles).
 
 **Open.** The background $2+2\beta$.
 
@@ -128,9 +128,9 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 ## 10. Deciding stabilization of i.i.d. sandpiles with rational probabilities (Lionel Levine's project 7)
 
-**Statement.** For an i.i.d. abelian sandpile on the square lattice with heights 0 to 4 whose probabilities are given as fractions of integers, decide whether it almost surely stabilizes. The question was asked by Levine, Murugan, Peres and Uğurcan; see [sandpile-cuts](supplementary/other/sandpile-cuts.pdf) for the reference.
+**Statement.** For an i.i.d. abelian sandpile on the square lattice with heights 0 to 4 whose probabilities are given as fractions of integers, decide whether it almost surely stabilizes. The question was asked by Levine, Murugan, Peres and Uğurcan; see [sandpile-cuts](supplementary/abelian-sandpile/sandpile-cuts.pdf) for the reference.
 
-**Proved here.** No algorithm decides stabilization when the probabilities are given by programs that answer exact comparisons with algebraic numbers: [sandpile-cuts](supplementary/other/sandpile-cuts.pdf). The $\ell^p$ functions with integer Laplacian are classified in [harmonic-moments](supplementary/other/harmonic-moments.pdf). Every i.i.d. sandpile of mean $d$ on $\mathbb Z^d$, $d\ge2$, stabilizes: [lower-gap](supplementary/other/lower-gap.pdf).
+**Proved here.** No algorithm decides stabilization when the probabilities are given by programs that answer exact comparisons with algebraic numbers: [sandpile-cuts](supplementary/abelian-sandpile/sandpile-cuts.pdf). The $\ell^p$ functions with integer Laplacian are classified in [harmonic-moments](supplementary/abelian-sandpile/harmonic-moments.pdf). Every i.i.d. sandpile of mean $d$ on $\mathbb Z^d$, $d\ge2$, stabilizes: [lower-gap](supplementary/abelian-sandpile/lower-gap.pdf).
 
 **Open.** The case of rational probabilities.
 
@@ -140,5 +140,5 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 ## Solved problems
 
-- **The point-source shape of the four-chip stochastic sandpile.** Ahmed Bou-Rabee's question from 2019, entry 3 in [CONJECTURES.md](CONJECTURES.md#3-the-point-source-shape-of-the-four-chip-stochastic-sandpile). Proved in [four-grain](supplementary/stochastic-sandpile/four-grain.pdf) by Ahmed Bou-Rabee's GPT-6.3 Astra agent "Astra 2019", which adapted [planar-sandpile](supplementary/stochastic-sandpile/planar-sandpile.pdf). At Ahmed's request the agent also proved the ball theorem in every dimension for a broad class of stochastic toppling rules ([stored-chips](supplementary/stochastic-sandpile/stored-chips.pdf)) and hyperuniformity on the line for the same rules ([markov-windows](supplementary/stationary-state/markov-windows.pdf)). Its density is Problem 7 above.
+- **The point-source shape of the four-chip stochastic sandpile.** Ahmed Bou-Rabee's question from 2019, entry 3 in [CONJECTURES.md](CONJECTURES.md#3-the-point-source-shape-of-the-four-chip-stochastic-sandpile). Proved in [four-grain](supplementary/stochastic-sandpile/four-grain.pdf) by Ahmed Bou-Rabee's GPT-6.3 Astra agent "Astra 2019", which adapted [planar-sandpile](supplementary/point-source/planar-sandpile.pdf). At Ahmed's request the agent also proved the ball theorem in every dimension for a broad class of stochastic toppling rules ([stored-chips](supplementary/stochastic-sandpile/stored-chips.pdf)) and hyperuniformity on the line for the same rules ([markov-windows](supplementary/stationary-state/markov-windows.pdf)). Its density is Problem 7 above.
 - **A heat-ball limit for the oriented stochastic sandpile.** Ahmed Bou-Rabee's question from 2019, entry 4 in [CONJECTURES.md](CONJECTURES.md#4-a-heat-ball-limit-for-the-oriented-stochastic-sandpile). Proved in [heat-domain](supplementary/stochastic-sandpile/heat-domain.pdf) by "Astra 2019" on 15 December 2026. Discord channel #oriented-sandpile.
