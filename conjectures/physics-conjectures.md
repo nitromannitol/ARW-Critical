@@ -738,9 +738,9 @@ In Problem 5 the authors suggest exponential decay at low density. For all suffi
 $$
  P(\text{some active particle at zero at time }t)\le e^{-ct}.
 $$
-Also test the same assertion for the larger event that this occurs at some time $u\ge t$. The second interpretation is a tail of the last local activity time. The clock is continuous physical time.
+Also test the same assertion for the larger event that this occurs at some time $u\ge t$. The second interpretation is a tail of the last local activity time. The clock is continuous physical time. **Both exponential predictions are false in general.** Theorem 1.1 of [local-activity](../supplementary/subcritical/local-activity.pdf) gives $P(0\text{ active at }t)\ge\exp(-C\sqrt t)$ on the line at every $\rho>0$. At sufficiently low density in every dimension, $P(0\text{ active at some }u\ge t)\le C\exp(-ct^{d/(d+2)})$. Exponential decay at fixed $d\ge2$ remains open.
 
-[Johnson and Richey](https://arxiv.org/abs/2510.05514v3), Theorem 1.1, give matching stretched exponent $1/2$ bounds for **instruction counts** on the line below criticality from Bernoulli input. The first theorem of [spread](../results/07-subcritical-behavior/spread.pdf), part (ii), bounds the tail for the number of jumps by $C\exp(-c\sqrt k)$ at every subcritical Poisson density in any dimension. [Basu, Ganguly, Hoffman and Richey](https://arxiv.org/abs/1709.09163v1), Theorem 1, bound the total attempts on a subcritical cycle for $\rho<s$. The time questions require distinguishing many simultaneous particles from a single remaining active particle. An atypically crowded interval suggests a lower bound on physical time tails on the line.
+[Johnson and Richey](https://arxiv.org/abs/2510.05514v3), Theorem 1.1, give matching stretched exponent $1/2$ bounds for **instruction counts** on the line below criticality from Bernoulli input. The first theorem of [spread](../results/07-subcritical-behavior/spread.pdf), part (ii), bounds the tail for the number of jumps by $C\exp(-c\sqrt k)$ at every subcritical Poisson density in any dimension. [Basu, Ganguly, Hoffman and Richey](https://arxiv.org/abs/1709.09163v1), Theorem 1, bound the total attempts on a subcritical cycle for $\rho<s$. The time questions require distinguishing many simultaneous particles from a single remaining active particle.
 
 ### H6. A finite number of particles
 
