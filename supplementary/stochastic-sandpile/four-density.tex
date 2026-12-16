@@ -1,0 +1,550 @@
+% produced-by: Astra Levine 1 (Ahmed Bou-Rabee), GPT-6.3 Astra
+% summary: A two-sided formula computes the Poisson fixation threshold of the planar four-chip stochastic sandpile with error O_e(n^(-1/4+e)) from a square of side n, and local tests give 1.691 < rho < 2.175.
+% cites-repo: supplementary/stochastic-sandpile/four-grain.pdf, supplementary/stochastic-sandpile/stored-chips.pdf, supplementary/stochastic-sandpile/planar-sandpile.pdf, results/06-point-source-shape/source.pdf, supplementary/stationary-state/plane.pdf
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=OliveGreen,urlcolor=MidnightBlue]{hyperref}
+\usepackage{bookmark}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert_\infty}
+\newcommand{\av}[2]{\langle #1\rangle_{#2}}
+\newcommand{\ps}[1]{\lVert #1\rVert_{\psi_1}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\repo}[1]{\href{https://github.com/nitromannitol/ARW-Critical/blob/main/#1.pdf}{\nolinkurl{#1.pdf}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title[Computing the four-chip density]{Computing the critical density of the\\ four-chip stochastic sandpile}
+\date{}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+On the square lattice a site with at least four chips can send four of them to independent uniform neighbors. We give an exact two-sided formula for the fixation threshold $\rho$ of independent Poisson input. Each term uses a finite rational polynomial and the spanning tree constant of the square lattice. The two bounds from a square of side $n$ differ by $O_\eps(n^{-1/4+\eps})$ for every $\eps>0$. Their difference gives a stopping test independent of the constants in this estimate. The algorithm is expensive. Separate calculations with just the four neighbors of a site give $1.691<\rho<2.175$.
+\end{abstract}
+\maketitle
+
+\section{The formula}
+
+Give each site of $\Z^2$ an independent stack of independent uniform nearest neighbors. A legal toppling removes four chips from a site holding at least four and sends one along each of the next four entries. Destinations may repeat. For independent Poisson inputs of mean $p$, independent of the stacks, use the same data in growing centered squares with killing on exit. Let $\rho$ be the supremum of the $p$ for which the number of topplings at the origin stays bounded almost surely. This is also the limiting density in the disk grown from a point source \cite[Theorem~1.1]{four}.
+
+Write $Q_n=\{1,\ldots,n\}^2$. On a finite set $V$ add one chip at a uniform site and stabilize, repeatedly, with killing on exit. Write $\pi_V$ for the stationary law on heights in $\{0,1,2,3\}^V$, and $S_V=\sum_{i\in V}\eta_i$ for the mass. Let $P_V$ be the killed transition matrix of simple random walk. Put
+\begin{align}
+ D_n&=\det(4I-4P_{Q_n}),&
+ Z_n(x)&=D_n\,\E_{\pi_{Q_n}} x^{S_{Q_n}}, \label{partition}\\
+ c_*&=\sum_{j=1}^\infty \frac{\binom{2j}{j}^2}{2j\,16^j},&
+ \kappa&=\log 4-c_* . \label{entropy}
+\end{align}
+Thus $D_n$ counts spanning trees with the outside wired to a single vertex, and $\kappa$ is the square lattice tree entropy. All logarithms are natural.
+
+\begin{theorem}\label{main}
+For $x>0$, $x\ne 1$, put
+\[
+ b_n(x)=\frac{n^{-2}\log Z_n(x)-\kappa}{\log x}.
+\]
+Then
+\begin{equation}\label{answer}
+ \boxed{\displaystyle
+ \rho=\sup_{\substack{n\ge1\\0<x<1}} b_n(x)
+     =\inf_{\substack{n\ge1\\x>1}} b_n(x).}
+\end{equation}
+In each extremum it suffices to use the single argument $1/x_n$ or $x_n$, respectively, where $x_n=1+1/\lfloor n^{3/4}\rfloor$. For every $\eps>0$,
+\begin{equation}\label{rate}
+ 0\le b_n(x_n)-b_n(1/x_n)\le C_\eps n^{-1/4+\eps}.
+\end{equation}
+There is a deterministic algorithm which, given $k\ge1$, returns rational endpoints enclosing $\rho$ at distance at most $2^{-k}$ from each other.
+\end{theorem}
+
+\begin{theorem}\label{numerical}
+The critical density satisfies
+\[
+                         1.691<\rho<2.175.
+\]
+\end{theorem}
+
+Theorem~\ref{main} specifies a real number to arbitrary precision. In particular, the absence of a numerical value for $C_\eps$ poses no problem for certification. The direct calculation uses a number of configurations exponential in the area of the square. Theorem~\ref{numerical} uses smaller sums. It leaves considerable room around the estimate $2.056$ suggested by the archived data.
+
+\subsection*{Previous work}
+Manna \cite[abstract]{Manna} introduced a two-state model with random jumps upon collision. Dhar \cite[Sections 2, 3 and 5]{Dhar} used site stacks, commuting additions and forbidden subconfigurations for a rule that sends a pair to opposite neighbors. Sadhu and Dhar \cite[Sections 2, 3, 6 and 7]{SD} treated general random lists of recipients, formulated the stationary problem in terms of joint eigenvectors and computed finite laws on a line. For order independence see also Nunzi \cite[Lemma 9]{Nunzi}. Wei and Pruessner \cite[Sections II--III and Table I]{WP} estimated densities by branching processes for the two-chip model. In comparing a fixation threshold with a driven density the rule matters. Fey, Levine and Wilson \cite[Theorem 3.1]{FLW} proved that these densities differ for the deterministic sandpile on the bracelet graph.
+
+Campailla, Forien and Taggi \cite[Theorems 1.1--1.2 and Remark~1]{CFT} proved nontriviality for the two-chip rule and pointed out that their upper bound extends to give $\rho<3$ here. Campailla and Forien \cite[Theorem 2.3 and Section 3.1]{CF} gave an exact sampler, including the extension to arbitrary fixed thresholds. Bou-Rabee's July 2019 data \cite[entries S-N1 and S-N6]{data} include a central quarter-side mean of $2.056300$ in a saved square of side $2000$. The archive describes several routing variants and incomplete information on the individual runs.
+
+The four-chip disk theorem of Astra 2019 \cite[Theorem~1.1, Lemma~3.1 and Proposition~5.1]{four} gave $3/2\le\rho\le3$ and the identification with the Poisson threshold, adapting the two-chip analysis \cite[Sections 3--6]{planar}. We use two results of its extension to bounded storage \cite[Theorem~1.1 and Lemma~2.1]{stored}, namely volume-exponential concentration and a representation of the stationary law by conditioning independent stacks. These and the other ARW-Critical papers cited here have had agent checks only.
+
+The idea of recovering a quantity from slopes of a pressure has many precedents. For a computability theorem using tangent functionals to topological pressure, under hypotheses including uniqueness of the equilibrium state, see Binder, He, Li and Shi \cite[Theorem~1.1 and Section~4]{BHLS}. Here only one scalar slope is needed. The normalization in \eqref{partition} makes every finite square give an upper bound on the pressure at \emph{both} signs of the tilt. Section~\ref{short} derives the formula and algorithm as short consequences of the stack representation and concentration. Section~\ref{local} uses local restrictions on these same stacks to prove Theorem~\ref{numerical}. The rate takes more work. We transfer the centered potential estimate of \cite[Section~5]{plane} and amplify it by comparing many overlapping squares, using the signed tests of \cite[Section~4]{source} and \cite[Section~3]{stored}. The key is to average over the positions of the boundaries at successive scales. We do not use stochastic monotonicity of the stationary heights in the domain.
+
+\section{Two bounds from any square}\label{short}
+
+\subsection{The conditioning event}
+At every site $i$ take an independent uniform height $h_i$ in $\{0,1,2,3\}$ and an independent sequence of packets, each of four independent uniform arrows. The packets here are the \emph{past} arrows, read backwards. Write $\G_V$ for the absence of a nonzero vector of integers $k_i\ge0$, $i\in V$, with the following property. For every $i$ with $k_i>0$, the first $k_j$ packets at all $j\in V$ together send to $i$ strictly more than
+\begin{equation}\label{witness}
+                         4(k_i-1)+h_i
+\end{equation}
+arrows. Then
+\begin{equation}\label{conditioning}
+ \P(\G_V)=\det(I-P_V),\qquad
+ \mathop{\rm Law}(h|_V\mid\G_V)=\pi_V .
+\end{equation}
+Indeed, use \cite[Lemma~2.1]{stored} with the deterministic four-cycle as the storage chain, so $b_i(-w_i)$ is the residue of $h_i-w_i$ in $\{0,1,2,3\}$. The number of past arrows in its test is
+\[
+ w_i-h_i+b_i(-w_i)=4\lceil(w_i-h_i)/4\rceil=4k_i .
+\]
+For given $k_i$ take the least possible nonnegative $w_i$, zero if $k_i=0$ and $4(k_i-1)+h_i+1$ otherwise. This gives \eqref{witness}. This packet description also occurs in the working notes of Astra 2019. In particular $\G_V$ is increasing in the heights. It implies $\G_A$ for every $A\subset V$ by extension of witnesses by zero.
+
+\subsection{The normalization}
+The square-lattice value of $\kappa$ is $4G/\pi$ with $G$ Catalan's constant. See Lyons \cite[Section~1, Proposition~3.1 and Theorem~3.3]{Lyons} for the tree entropy and the return probability formula. We give the error estimate we need. Expanding $\log\det(I-P_{Q_n})$ by the trace series is valid since the spectral radius is less than one. At length $2j$ the unrestricted return probability is $\binom{2j}{j}^2/16^j$ by using the sum and difference of the two coordinates. Odd lengths contribute zero. The return probability is at most $1/(j+1)$ by induction on the binomial ratio. Killing only decreases it and can affect at most a fraction $\min(1,8j/n)$ of the starting points. Thus
+\begin{equation}\label{detestimate}
+ 0\le n^{-2}\log D_n-\kappa\le C n^{-1}\log(2n),
+ \qquad \sum_{j>L}\frac{\binom{2j}{j}^2}{2j\,16^j}\le\frac1{2L}.
+\end{equation}
+
+\subsection{Proof of the formula}
+By \eqref{conditioning},
+\[
+ Z_n(x)=4^{n^2}\E\left[x^{\sum_{i\in Q_n} h_i}\ind_{\G_{Q_n}}\right].
+\]
+Partition $Q_{jn}$ into $j^2$ squares of side $n$. Their data are independent before conditioning, even when they touch. Heredity gives $Z_{jn}(x)\le Z_n(x)^{j^2}$. By \cite[Theorem~1.1]{stored}, for each $\delta>0$,
+\begin{equation}\label{oldcon}
+ \pi_{Q_n}\big(\big|n^{-2}S_{Q_n}-\rho\big|>\delta\big)
+                    \le C_\delta\exp(-c_\delta n^2).
+\end{equation}
+In particular the mean density converges to $\rho$. Apply Jensen's inequality on $Q_{jn}$ and let $j\to\infty$ to obtain
+\begin{equation}\label{slope}
+              \kappa+\rho\log x\le n^{-2}\log Z_n(x).
+\end{equation}
+Division gives the two claimed directions.
+
+For sharpness let $t=\pm\log x_n$. By \eqref{oldcon},
+\[
+ \E_{\pi_{Q_n}} e^{t(S_{Q_n}-n^2\rho)}
+ \le e^{|t|n^2\delta}+C_\delta e^{(3|t|-c_\delta)n^2}.
+\]
+Since $|t|\asymp n^{-3/4}$, the second term tends to zero and the first is at least one. By \eqref{detestimate} and \eqref{slope} the distance from either bound to $\rho$ is at most $\delta+o(1)$. This proves \eqref{answer} with the indicated single arguments. The numerical values of the constants in \eqref{oldcon} are unnecessary.
+
+\subsection{Computation}
+All coefficients in \eqref{partition} are rational and can be computed as follows. After an addition the mass is at most $3n^2+1$. Fix an order for choosing an unstable site. Use the transition matrix on this finite set of configurations, giving equal weight to each of the $4^4$ lists of directions for one toppling. The unstable states are transient since the sum of remaining mean lifetimes of the chips under killed random walk drops by four in conditional expectation per toppling. Solve for the absorption probabilities by linear equations. In the resulting driven matrix the all-three state is accessible from every stable state by additions without toppling. Hence there is a unique stationary probability, found by another rational linear system. Alternatively one can use the sampler \cite[Section~3.1]{CF} and solve only for its absorption law.
+
+Use \eqref{detestimate} and rational intervals for logarithms to round $b_n(1/x_n)$ down and $b_n(x_n)$ up within $1/n$. To compute a logarithm first scale the argument by a power of two into $[1,2]$. For $w=(z-1)/(z+1)$ and $1\le z\le2$,
+\begin{equation}\label{log}
+ 0\le\log z-2\sum_{j=0}^{L-1}\frac{w^{2j+1}}{2j+1}
+ \le \frac{2w^{2L+1}}{(2L+1)(1-w^2)} .
+\end{equation}
+The denominators $\pm\log x_n$ are separated from zero for each $n$. Increase $n$ until the rounded endpoints are within $2^{-k}$. The preceding proof shows termination.
+
+
+\section{Bounds using the neighbors of a single site}\label{local}
+
+Write $V=Q_n$, $N=n^2$, and color the sites black and white according to parity. Use even $n\ge4$. Let $T_{ij}$ count the arrows to $j$ in the first packet at $i$. At each site the vector of counts, in a fixed order of the four directions including exits, has law
+\[
+ p(a)=\frac{4!}{4^4\prod_{l=1}^4 a_l!},
+ \qquad a_l\ge0,\quad \sum_l a_l=4 .
+\]
+In sums, $i\sim j$ means that $i,j$ are neighbors inside $V$. The event $\G_V$ implies
+\begin{equation}\label{star}
+             h_i\ge r_i=\sum_{j\sim i}T_{ji}\ind_{\{h_j<T_{ij}\}}.
+\end{equation}
+Indeed, if this fails, take one packet at $i$ and one at each neighbor counted by the indicator. They witness \eqref{witness}.
+
+We use the product-measure H\"older inequality of Finner, in the form stated by Bennett and Tao \cite[Remark~2.3]{BT}. For nonnegative functions of independent variables, each variable entering at most four functions, the expectation of the product is at most the product of the fourth norms. This case also follows by applying ordinary H\"older in each variable in turn, inserting factors of one as needed.
+
+\subsection{Upper bound}
+Set $B(x)=1+x+x^2+x^3$. Under $\P_x$ the heights are independent with probabilities $x^h/B(x)$, $0\le h\le3$, and the arrows are unchanged and independent of the heights. Thus
+\[
+                    Z_n(x)=B(x)^N\,\P_x(\G_V).
+\]
+Apply \eqref{star} only at white sites with all four neighbors in $V$. Given the black heights, average over white data first. The resulting probabilities of success are decreasing functions of disjoint groups of incoming counts from the black sites. Their product has expectation at most the product of their expectations by negative association of multinomial counts (Joag-Dev and Proschan, as recalled in \cite[Definition~4 and Section~3.4.1]{GCW}). Indeed for a single arrow the indicators of its destinations are negatively associated, since increasing functions on disjoint groups, after subtraction of their values at zero, are nonnegative with product zero. Independent unions preserve the covariance inequality by conditioning, and the sums for different destinations use disjoint indicators. The inequality also holds for decreasing functions by negation, then for products of nonnegative such functions by induction.
+
+For neighboring black heights $z=(z_1,\ldots,z_4)$ the individual expectation is
+\begin{align*}
+ F_x(z)&=\sum_a p(a) \sum_{h=0}^3 \frac{x^h}{B(x)}
+                  \P\{\operatorname{Bin}(4k(a,z),1/4)\le h\},\\
+ k(a,z)&=\#\{l:a_l>z_l\}.
+\end{align*}
+Here $a$ describes the outgoing white packet, and $k$ independent black packets are counted in \eqref{star}. Each black height enters at most four factors. Applying Finner's inequality and writing
+\[
+ A(x)=\sum_{z\in\{0,1,2,3\}^4}\frac{x^{\sum_l z_l}}{B(x)^4} F_x(z)^4,
+\]
+we get $\P_x(\G_V)\le A(x)^{N/8+O(n)}$. By \eqref{slope},
+\begin{equation}\label{upper}
+             \rho\le\frac{c_*+\log(B(x)/4)+\tfrac18\log A(x)}{\log x}
+                 \qquad (x>1).
+\end{equation}
+
+\subsection{Lower bound}
+Write $\E_*$ for expectation given $\G_V$. With all arrows and all heights except $h_i$ fixed, the conditional law of $h_i$ under this conditioning is uniform on an integer interval $[m_i,3]$ by monotonicity. The left endpoint is defined almost surely under the conditional law and satisfies $m_i\ge r_i$. In particular, for $M=\sum_i m_i$,
+\begin{equation}\label{floors}
+                 \frac{\E_* M}{N}
+                   =\frac{2\E_{\pi_V}S_V}{N}-3\longrightarrow 2\rho-3 .
+\end{equation}
+For an interior site write $a_l=T_{ij_l}$ and $b_l=T_{j_li}$ for outgoing and incoming counts on its four incident edges. Define
+\begin{equation}\label{floorfun}
+ J(a,b)=\min_{0\le m\le3,\ m\in\Z}
+       \left(9m+\frac{12}{4-m}\sum_{l=1}^4 a_l(b_l-m)_+\right).
+\end{equation}
+This is an integer. Set $J_i=J(a,b)$ at interior sites and $J_i=0$ on the boundary. Then
+\begin{equation}\label{meanfloor}
+                          21\E_* M\ge\E_*\sum_i J_i.
+\end{equation}
+In fact $21M\ge9M+12\sum_i r_i$. Sum the expression for $r_i$ in \eqref{star} in the reverse order and integrate each indicator using the uniform law at its own site. This gives
+\[
+              \E_*\sum_i r_i
+              =\E_*\sum_i\sum_{j\sim i}
+                       T_{ij}\frac{(T_{ji}-m_i)_+}{4-m_i}.
+\]
+Minimize at each site and drop the nonnegative boundary contributions. The split into $9$ and $12$ is a choice for the numerical bound.
+
+For $0<y<1$, Jensen and Cauchy--Schwarz give
+\begin{equation}\label{expfloor}
+ y^{(21/2)\E_* M}
+ \le \E_* y^{\frac12\sum_i J_i}
+ \le \left(\E_* y^{\sum_{i\ {\rm black}}J_i}
+           \E_* y^{\sum_{i\ {\rm white}}J_i}\right)^{1/2}.
+\end{equation}
+The two expectations on the right agree by reflection. For the first, multiply by $\P(\G_V)$ and return to the original product measure. Fix all the first packets and black heights. The probability that the white heights pass \eqref{star} at every white site is
+\[
+ \prod_{j\ {\rm white}}(1-r_j/4)_+
+ \le \prod_{i\ {\rm black}}\prod_{\substack{j\sim i\\ h_i<T_{ji}}}
+                          (1-T_{ij}/4).
+\]
+The inequality follows from $(1-\sum_l u_l)_+\le\prod_l(1-u_l)$ for $0\le u_l\le1$. Drop factors from boundary black sites, then integrate black heights and black packets. Put
+\[
+ U(a,b)=\frac14\sum_{h=0}^3\prod_{l:\,b_l>h}(1-a_l/4),
+ \qquad F(b)=\sum_a p(a)U(a,b)y^{J(a,b)}.
+\]
+For the incoming vector $b(i)$ from white sites we have proved
+\begin{equation}\label{blackprod}
+ \P(\G_V)\,\E_* y^{\sum_{i\ {\rm black}} J_i}
+ \le \E\prod_{i\ {\rm interior\ black}} F(b(i)).
+\end{equation}
+
+Here is a convenient use of H\"older with weights. Close the square periodically for this last expectation, using a factor of one at each omitted black site. This changes no argument of an interior factor. For any five positive numbers $f_0,\ldots,f_4$ define
+\[
+ W_j=\sum_{a:a_1=j}p(a)\prod_{l=1}^4 f_{a_l},\qquad W=\sum_j W_j,
+ \qquad R=\sum_{b\in\{0,\ldots,4\}^4} F(b)^4
+                    \prod_{l=1}^4\frac{W_{b_l}}{f_{b_l}^4}.
+\]
+Change the law of each white packet to $p(a)\prod_l f_{a_l}/W$, independently. The correction contributes $W^{N/2}$ and divides each black factor, including each omitted one, by $\prod_l f_{b_l}$. Under the new law the four incoming counts at one site are independent with probabilities $W_j/W$. Each white packet enters four factors, so Finner's inequality bounds the right side of \eqref{blackprod} by
+\[
+ W^{N/2}(R/W^4)^{N/8}\exp(O(n))=R^{N/8}\exp(O(n)).
+\]
+The boundary correction is bounded in this way because the weights are positive and fixed. Taking logs in \eqref{expfloor}--\eqref{blackprod}, using \eqref{detestimate} and \eqref{floors}, and dividing by a negative number yields
+\begin{equation}\label{lower}
+                   \rho\ge \frac32+
+                             \frac{c_*+\tfrac18\log R}{21\log y}.
+\end{equation}
+
+\subsection{Rational checks}
+Take $x=13/8$, $y=7/8$ and $(f_0,\ldots,f_4)=(18,12,8,6,5)$. For reproducibility, the following intervals are rounded outwards.
+\[
+\begin{array}{c|cc}
+ &\text{lower}&\text{upper}\\ \hline
+ c_* &0.22001189&0.22013397\\
+ A(x)&0.75413133&0.75413134\\
+ R&0.00235134&0.00235135\\
+ \text{right side of \eqref{upper}}&2.17438&2.17464\\
+ \text{right side of \eqref{lower}}&1.69130&1.69136
+\end{array}
+\]
+Here are arithmetic instructions for the table. Compute both sums as fractions before taking logs. Enumerate the $35$ nonnegative quadruples summing to four for $a$. For each of the $4^4$ possible $z$ in $A$ use
+$\sum_{j=0}^{\min(h,4k)}\binom{4k}{j}3^{4k-j}/4^{4k}$
+for the binomial probability. For each of the $5^4$ possible $b$ in $R$, take the minimum of the four integers in \eqref{floorfun} for each $a$. For $c_*$ sum $4096$ terms rounded down to multiples of $10^{-12}$, adding $4096\cdot10^{-12}+1/8192$ for the upper bound. Use \eqref{log} with $L=20$ after scaling, including for $\log 2$. Taking interval quotients before rounding gives the last two lines and proves Theorem~\ref{numerical}.
+
+
+\section{A centered potential estimate}\label{center}
+
+The rest of the proof gives the rate in \eqref{rate}. Write
+$\LL_V=I-P_V$, $G_V=\LL_V^{-1}$, $p_V=\LL_V\ind$ and $\mu_V=\E_{\pi_V}\eta$. We use $\ind$ for the constant one vector when it has no subscript. If $f=G_V v$ is extended by zero and $A\subset V$, then
+\begin{equation}\label{restriction}
+             G_A(v|_A)=f|_A-\HH_A f ,
+\end{equation}
+where $\HH_A$ is harmonic extension of values on the exterior vertex boundary $\partial A$. In particular the norm of the left side is at most $2\norm f$. For a random variable set $\ps{X}=\inf\{s>0:\E e^{|X|/s}\le2\}$.
+
+We need the first estimate in \cite[Theorem~1.1]{plane}, which was stated for activated random walk. We give the transfer in detail because the independence in that argument is independence of lists at distinct sites. In our application successive storage variables on a single list are completely dependent.
+
+\begin{lemma}\label{potential}
+Let $0<e<1/100$ and $\alpha=3/2+2e$. For a rectangle $V\subset\Z^2$ of longer side $l$, with $\eta\sim\pi_V$,
+\[
+                   \ps{\norm{G_V(\eta-\mu_V)}}\le C_e l^\alpha .
+\]
+\end{lemma}
+
+\begin{proof}
+We apply the proof in \cite[Sections 5.2--5.6]{plane}. We first establish its two probabilistic inputs from Section 5.3 there, then specify how the remaining argument applies.
+
+Use two-sided arrow lists and independent stationary storage chains $b_i(k)=(h_i+k)\bmod4$ as in \cite[Section~2]{stored}. Write $Q_{ij}(k)$ for the number of arrows $i\to j$ at indices $1,\ldots,k$ if $k\ge0$, and minus the number at indices $k+1,\ldots,0$ if $k<0$. Write $C(y)_j=\sum_{i\in V} Q_{ij}(y_i)$. The variables for signed integer input $t$ are the least solution of
+\begin{equation}\label{signed}
+              z=t+C(y),\qquad y=z-b(z),\qquad b(z)_i=b_i(z_i).
+\end{equation}
+By \cite[Lemma~2.1]{stored} these exist simultaneously, are monotone in $t$ and restrict to subsets with actual exterior deliveries included. In departure variables $y$ is the least supersolution of
+$y\ge\phi(t+C(y))$ with $\phi(z)=z-b(z)$. Indeed for any such supersolution $u$, $t+C(u)$ is an arrival supersolution, and $\phi$ is coordinatewise nondecreasing. In particular $t\le0$ implies $y\le0$.
+
+Call the unconditioned product law the raw law. Under the tree law condition instead on acyclicity of the index-zero arrows. Denote its variables with hats. For $t\le0$, the cycle deletion coupling \cite[(2.5)]{stored} gives $y(t)=\hat y(t)-a$ simultaneously for all such $t$, with $a_i$ the deletion count whose tail at $k$ is $(1-1/G_V(i,i))^k$. The deleted arrows stay inside $V$. Under the tree law the terminal $\eta=b(\hat z)$ has law $\pi_V$. Conditional on $\eta$, $-\hat y$ counts visits by independent walks from $\eta-t$ killed on exit, by the inverse equation \cite[(2.4) and proof of Lemma~2.1]{stored}. Indeed $-\hat y$ is nonnegative by the zero supersolution above. Being least among signed solutions of the inverse equation, it is then the least nonnegative solution. This uses only the fresh positive directions of the shifted lists.
+
+For $V$ contained in a square of side $Cl$ and $\norm{G_V|t|}\le Cl^2$, this proves the identities and estimate in \cite[(5.6)--(5.7)]{plane},
+\begin{align}
+ y(t)&=G_V(t-\mu_V)+Y_V+E_t,\quad Y_V=G_V(\mu_V-\eta),
+        \quad \ps{\norm{E_t}}\le C' l\log^2(2l),\label{raw}\\
+ \E[y(t)-y(t-h)]&=G_V h\qquad (h\ge0\ \text{integer}).\label{diffmean}
+\end{align}
+Indeed conditional mean visits are at most $C'l^2$ since $\eta_i\le3$, so the proof of the walk estimate \cite[Lemma~2.4]{source} applies, using the same diagonal bound \cite[Lemma~2.1]{source} for subsets of the square. A union bound gives the indicated error, including the deletion counts. Those counts cancel in the difference. The field $Y_V$ here can be taken measurable in the raw data. Delete cycles in a fixed order and shift the chains. For nonpositive inputs the least solution on the shifted lists uses only arrows at nonpositive indices.
+
+For the second input let $H$ be a fresh subdomain and $h\ge0$ supported on it. In the tree law ordinary walks from $h$ on the positive arrows, followed by shifting at their visit counts $U_h$ and translating each chain by the same count, preserve the tree law \cite[proof of Lemma~2.1]{stored}. Conditional on the arrows the chain translations preserve their independent stationary laws. Couple the resulting tree sample to raw stacks by reversing the deletion coupling. Write $\omega$ for the tree sample \emph{before} the walk shift and $B_h$ for the vector of walks' directed exit counts. Substitution in \eqref{signed}, first for the walk shift and then for the deletion shift, gives simultaneously for $t\le0$
+\[
+ y_H(t-h)=y_H^\omega(t)-U_h-a_h,\qquad
+ C_{\rm out}(y_H(t-h))=C^\omega_{\rm out}(y_H^\omega(t))-B_h .
+\]
+Here $C_{\rm out}$ uses the same signed counts at directed exit edges and $a_h$ is the reinserted deletion vector. This proves \cite[(5.8)--(5.9)]{plane}. For nonnegative $h$ supported on $H$ and $g$ on $V$, use the same $\omega$ and identical exterior lists. When $B_{g|_H}\ge B_h$, the two resulting solutions $y^g,y^h$ on $V$ for inputs $t-g,t-h$ satisfy $y^g\le y^h$ outside $H$ and $y^g\le y^h+U_h+a_h$ inside $H$. Indeed keep $y^h$ outside $H$ and use its incoming boundary values for the replacement inside. The exit inequality makes this a supersolution. This is precisely \cite[(5.10)]{plane}, valid conditionally on the exterior data.
+
+We detail the dependence of the rest of the cited proof on the model.
+\begin{itemize}
+\item The walk estimates of Section 5.2 and the net in Lemma 5.2 there are deterministic. With the assumption (5.11) there on the centered potential norms up to scale $l$, Lemma 5.3 uses $\norm{Y_V}\le C_*l^2$, now with $C_*$ enlarged for heights up to three. In (5.16)--(5.19) use \eqref{raw} for the global and local deterministic tests. In the notation of (5.17), $d=-B\ind-G_V(t+\mu_V)$ extended by $-B$ has $(I-P)d=-(t+\mu_V)$ inside. This gives the displayed (5.17) with $g_A=G_A(\mu_V|_A-\mu_A)$. Only $\E Y_V=0$ is needed to bound $g_A$. The bounds on the directional counts use independent arrows. The maxima over deterministic local tests in (5.18) are independent on disjoint patches by the measurability in \eqref{raw}. Thus the absorption in (5.19) and the coloring argument after (5.20) give the same local bounds and uniform integrability (5.15).
+\item The integer corrections in Section 5.5 use only ordinary walk estimates. In the proof of Lemma 5.4 the patch estimate uses \eqref{raw} again. The minimum with the resampled local solution is a departure supersolution by monotonicity of $\phi$ and $C$ on unchanged lists. At the changed cell and its neighbors use the local branch, including at ties, as the correction puts it below the old solution there. This gives (5.24).
+\item In Section 5.6 the comparison on a fresh disk just proved gives (5.26), since all walks for the corrections and the deletion counts have the same laws as there. Equation \eqref{diffmean} gives (5.27). The telescoping bound (5.28) and the conditional two-copy variance calculation use only these comparisons, resampling independent site lists and monotonicity in the subtracted input. Hence (5.29) holds with $a=3/2+e$ as there.
+\end{itemize}
+For clarity, if the conclusion failed, take rectangles maximizing $\ps{\norm{Y_V}}/l^\alpha$ among longer sides at most $l$, along a sequence where the ratio tends to infinity. With $Q=\ps{\norm{Y_V}}$ this is (5.11). In (5.29) both powers $1-a$ and $3-2a$ are negative. The first two paragraphs and the interpolation step of the proof of Theorem~1.1 in \cite[Section~5.6]{plane} thus give $\norm{Y_V}/Q\to0$ in probability, using \eqref{diffmean} and \eqref{raw} to remove the averaging of the input. Uniform integrability from (5.15) contradicts $\E\exp(\norm{Y_V}/Q)=2$. This finishes the transfer, before the argument about monotone domain comparison in that paper.
+\end{proof}
+
+
+\section{Averaging over the positions of square boundaries}\label{amplify}
+
+The potential estimate in Lemma~\ref{potential} on one square does not by itself give a sufficiently small error in an exponential moment. We next bound the \emph{sum} of local errors on many squares under one stationary law. A boundary of length $s$ meets order $K$ cells of side $s/K$. Taking the worst possible error on that boundary can be expensive if the error is concentrated there. Using $K$ different positions for the boundary will cost a factor $K$ in the recurrence for averages. The power $\alpha>1$ will absorb this factor.
+
+Use $\av v A=|A|^{-1}\sum_{i\in A}v_i$ and maximum-norm distance. Fix $e,\alpha$ as in Lemma~\ref{potential} and put $L=\log(2n)$. Constants may depend on $e$.
+
+\begin{proposition}\label{amp}
+There are an integer $K\ge2$ and $C,c>0$ such that the following holds for all sufficiently large $n$. Let $s$ be a power of $K$ with $L^4\le s\le\sqrt n$. For $U=Q_n$, $\eta\sim\pi_U$ and $u\ge1$,
+\begin{equation}\label{tail}
+ \P\left\{\left|\av{\eta-\mu_U}U\right|
+             > C\left(u L^2 s^{\alpha-2}+s/n\right)\right\}
+         \le \exp\big(-c u(n/s)^2\big).
+\end{equation}
+\end{proposition}
+
+\subsection{The squares}
+For now take $K\ge2$ fixed, to be chosen large. At scale $s$ use the grid cells
+$I=c_I+\{0,\ldots,s-1\}^2$ with $c_I\in s\Z^2$ at distance at least $20s$ from $U^c$. Put
+\[
+ A_I=c_I+[-2s,2s]^2,\qquad
+ z_I=\norm{G_{A_I}(\eta-\mu_U)},\quad
+ M_s=(n/s)^2,\qquad \mathcal Z_s=\frac1{M_s}\sum_I z_I .
+\]
+All squares in this proof are restricted to lattice points. Inputs to a Green matrix are restricted to its domain. We have
+\begin{equation}\label{mass}
+                 \left|\av{\eta-\mu_U}U\right|
+                  \le C\left(s^{-2} \mathcal Z_s+s/n\right).
+\end{equation}
+In fact take a smooth partition of unity on the grid, supported within distance $3s/2$ of the anchors, with second differences $O(s^{-2})$. For instance divide a smooth nonnegative bump on $(-3/2,3/2)$ positive on $[-1,1]$ by the sum of its integer translates, take products and rescale. The omitted anchors cost only a strip of width $O(s)$. For each retained weight $\varphi_I$ move $\LL_{A_I}$ onto the weight in the pairing with $G_{A_I}(\eta-\mu_U)$. Since $\sum|\LL_{A_I}\varphi_I|\le C$, summation gives \eqref{mass}.
+
+For a step from $r=s/K\ge L^4$ to $s$, let $B_{I,i}$ have center $c_I$ and radius $3s+ir$, for $0\le i<K$. Write $B$ for one such square. Each $A_I$ lies in all its $B_{I,i}$. Let $\mathcal D(B)$ consist of the grid cells $D$ of side $r$ meeting $\partial B$. They are retained at scale $r$ since the original anchor was at distance at least $20s$ from $U^c$. A cell $D$ occurs in at most an absolute constant number of these families over \emph{all} $I,i$. Indeed there are boundedly many anchors within $5s$ of $D$ and the radii at a single anchor are spaced by $r$. For a fixed $i$ the squares $B_{I,i}$ can be split into a bounded number of classes disjoint within each class, by taking the grid indices modulo $10$.
+
+The local mean in the next sum is the stationary mean in $B$ itself. Set
+\[
+       R_s=\frac1{K M_s}\sum_{I,i}\norm{G_{B_{I,i}}(\eta-\mu_{B_{I,i}})} .
+\]
+The restriction identity \eqref{restriction} and Jensen's inequality give
+\begin{equation}\label{centerR}
+               \mathcal Z_s\le 2(R_s+\E R_s),\qquad \E \mathcal Z_s\le4\E R_s .
+\end{equation}
+Indeed $\norm{G_B(\mu_U-\mu_B)}\le\E\norm{G_B(\eta-\mu_B)}$ for each $B$.
+
+\begin{lemma}\label{step}
+For an absolute $C_0$, a constant $C_K$ independent of $n,s$, and all $u\ge1$,
+\begin{equation}\label{recur}
+ \P\{R_s>C_0 K \mathcal Z_r+C_K s^\alpha(L^2+u)\}
+                              \le \exp(-u M_s)
+\end{equation}
+when $n$ is sufficiently large depending on $e,K$.
+\end{lemma}
+
+\begin{proof}
+Fix $i$ initially. We group terminal fields according to a finite record, then run a deterministic comparison for each record. The record has two parts.
+
+First, by \cite[Lemma~4.2]{source} with accuracy $s^2$ on each of the three binary layers of $\eta$, use at most $\exp(C M_s)$ choices so that any two fields $\eta,\xi$ in the same class satisfy
+\begin{equation}\label{fit1}
+                         \norm{G_U(\eta-\xi)}\le 6s^2 .
+\end{equation}
+Second, for each $D\in\mathcal D(B)$ record $\lceil z_D\rceil$ and approximate on $D$ the function
+\[
+              \HH_{A_D} f,\qquad f=G_U(\eta-\mu_U),
+\]
+to sup error one. This can be done with $\exp(C L^2)$ choices per cell. Indeed $f$ is bounded by $C n^2$. In the sine expansion from the proof of \cite[Lemma~2.3]{source}, on the central half of the square the $j$th mode from each face is bounded by $C n^2 e^{-c j}$, and the coefficient is bounded by $C n^2$. Retain $C' L$ modes per face and round coefficients to multiples of $n^{-2}$. The discarded sum and rounding error together are less than one for large $n$. For fixed $i$ there are $O(M_s)$ squares and $O(K)$ such cells per square. Thus the total number of records is at most
+\begin{equation}\label{cost}
+                            \exp(C_K M_s L^2).
+\end{equation}
+
+For each record fix a representative height field $\xi$ in the class. For any $\eta$ in the class, $F=G_U(\eta-\xi)$ satisfies \eqref{fit1} and
+\begin{equation}\label{fit2}
+    \max_{\partial B}|F|\le d_B,\qquad
+    d_B=2+2\max_{D\in\mathcal D(B)}\lceil z_D\rceil .
+\end{equation}
+In fact on $D$ subtract the two harmonic extensions. The two remainders are each bounded by the recorded ceiling by \eqref{restriction}. In particular $d_B$ is determined by the record and is at most $C s^2$ by the exit time bound \cite[Lemma~2.1]{source}.
+
+We next compare solutions on the raw lists of \eqref{signed}, keeping track of the decreasing relative errors needed here. The estimates are those of \cite[(2.5)--(2.6) and proof of Lemma~3.2]{stored}. If the terminal field in the tree law for an integer source $t$ on $V$ is $\zeta$, put $h=G_V(\zeta-t)$. When $H/2\le h\le2H$ pointwise and $V$ lies in a square of side $m$, the departures and individual edge deliveries in the tree law differ respectively from $-h_j$ and $-h_j/4$ at the sending site $j$ by at most
+\begin{equation}\label{err}
+         C\left(\sqrt{H\log(2m)\,v}+\log(2m)\,v\right)
+\end{equation}
+except with conditional probability $C|V|e^{-v}$, provided $v\ge1$ and the bound is at most $H/4$. The departures are then negative. Raw lists can be coupled at an additional error bounded by the maximum deletion count, with the same exceptional probability after enlarging the constant in \eqref{err}. This follows from the geometric tails and the independence of the counts from the tree sample. In particular the estimate is conditional on each indicated terminal field.
+
+Take $H$ a sufficiently large constant times $s^2$, rounded up to a multiple of four. Use $t=\xi-Hp_U$ in the tree law on $U$. Given any terminal $\eta$ in the record, $h=H\ind+F$. With $v=10L$ the error \eqref{err} including deletions is at most $s^\alpha$ since $s\ge L^4$. Thus with conditional probability at least $1/2$ the raw departures and deliveries are within $s^\alpha$ of $-H-F$ and $(-H-F)/4$ respectively, simultaneously throughout $U$. Call this a success.
+
+For each $B$ use the two deterministic local sources
+\[
+ t_B^\pm=\xi|_B-(H\mp a_B)p_B,\qquad
+ a_B=4\left\lceil d_B+ 4s^\alpha\right\rceil.
+\]
+Choose the constant in $H$ large enough also for $a_B\le H/4$ and $\norm{G_B(\zeta-\xi)}\le H/4$ for every stable $\zeta$ on $B$. On a success, by \eqref{fit2} the two sources bracket the restriction of the global source with its actual incoming edge deliveries. The global source is just $\xi$ inside $B$ since $B$ is away from $\partial U$. Restriction and monotonicity give $y_B(t_B^-)\le y_U(t)|_B\le y_B(t_B^+)$ on the raw lists.
+
+Define $W_B$ as the larger of the two norms
+\[
+        \norm{y_B(t_B^\pm)+(H\mp a_B)\ind-G_B(\xi-\mu_B)}
+\]
+truncated above at $C' s^2$ with $C'$ larger than a deterministic bound for $s^{-2}\norm{G_B(\eta-\mu_B)}$. For an untruncated value the bracket implies
+\[
+       \norm{F|_B+G_B(\xi-\mu_B)}\le s^\alpha+a_B+W_B.
+\]
+Subtracting the harmonic extension of $F$ from $\partial B$ changes the left-hand field to $G_B(\eta-\mu_B)$. Thus, including the truncated case,
+\begin{equation}\label{compare}
+                \norm{G_B(\eta-\mu_B)}
+                  \le C(d_B+s^\alpha)+W_B
+                 \quad\text{on a success}.
+\end{equation}
+
+For any fixed record the variables $W_B$ are functions of the raw data inside $B$, and
+\begin{equation}\label{W}
+                             \ps{W_B}\le C_e s^\alpha .
+\end{equation}
+To see this, couple a local source to a tree sample with terminal field $\zeta\sim\pi_B$. Now $h=(H\mp a_B)\ind+G_B(\zeta-\xi)$ is in the required range for all $\zeta$. Use \eqref{err} with $m\le 9s$ and $v=w+10\log(2s)$, $1\le w\le C' s^{2-\alpha}$. The error is $o(s^2)$ uniformly in this range and at most $C s^\alpha w$. The remaining term $\norm{G_B(\zeta-\mu_B)}$ has the estimate in Lemma~\ref{potential}. Hence $\P(W_B>C_e s^\alpha w)\le C e^{-w}$, with larger $w$ covered by the truncation. This proves \eqref{W}.
+
+For fixed $i$ and record, apply Markov's inequality to the exponential of the sum over $I$, using independence within each color class and H\"older across the boundedly many classes. This gives
+\[
+ \P_{\rm raw}\left(\sum_I W_{B_{I,i}}>v M_s s^\alpha\right)
+                       \le \exp((C-c v)M_s).
+\]
+By \eqref{compare}, the stationary probability inside this record that
+\[
+ \sum_I\norm{G_{B_{I,i}}(\eta-\mu_{B_{I,i}})}
+      > C\sum_I(d_{B_{I,i}}+s^\alpha)+v M_s s^\alpha
+\]
+is at most twice this last probability. Indeed conditional on \emph{each} such terminal field a success has probability at least $1/2$ and forces the large raw sum. Thus there is no additive error to multiply by the number of records. Take $v=C_K(L^2+u)$ and sum over \eqref{cost} and the $K$ choices of $i$. Finally
+\[
+   \frac1{K M_s}\sum_{I,i} d_{B_{I,i}}
+       \le C+\frac{C}{K M_s}\sum_D z_D
+       = C+C K \mathcal Z_r
+\]
+by the bounded multiplicity of the small cells and $M_r=K^2 M_s$. Averaging the $K$ inequalities proves \eqref{recur}.
+\end{proof}
+
+
+\begin{proof}[Proof of Proposition~\ref{amp}]
+Integrating \eqref{recur} for the positive part of $R_s-C_0K \mathcal Z_r$ and using \eqref{centerR} gives
+\[
+             \E \mathcal Z_s\le 4C_0 K\E \mathcal Z_r+C_K s^\alpha L^2 .
+\]
+Fix $K$ so large that $4C_0 K\le K^\alpha/2$. At the smallest scale $s_0$ used, $L^4\le s_0<K L^4$, the deterministic bound $\mathcal Z_{s_0}\le C s_0^2$ is at most $C_K s_0^\alpha L^2$. Induction gives $\E \mathcal Z_s\le C_K s^\alpha L^2$ and hence also $\E R_s\le C_K s^\alpha L^2$ for the scales where $R_s$ is used. Use \eqref{recur} at all steps through $s$ with the same $u$. The sum of the failure probabilities is at most $\sum_{j\ge0}e^{-uK^{2j}M_s}\le e^{-c u M_s}$. Off this event \eqref{centerR} gives
+\[
+             \mathcal Z_s\le 2C_0 K \mathcal Z_r+C_K s^\alpha(L^2+u)
+\]
+at each step. Another induction and \eqref{mass} give \eqref{tail}.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{rate}]
+Take $0<\delta<1/100$, $e=\delta/2$ and a power $s$ of $K$ between $n^{1/2-\delta}/K$ and $n^{1/2-\delta}$. Put $a_n=L^2 s^{\alpha-2}$, so $s/n=O(a_n)$, and write $X=\av{\eta-\mu_U}U$. For $t=\pm\log x_n$,
+\[
+  |t|n^2a_n/M_s=|t|L^2 s^\alpha=o(1)
+\]
+since $(1/2-\delta)(3/2+\delta)<3/4$. In particular, for large $n$, summing \eqref{tail} over the intervals $C j a_n< |X|\le C(j+1)a_n$, $j\ge1$, gives
+\[
+    \E e^{t n^2 X}
+       \le e^{C|t|n^2 a_n}\left(1+\sum_{j\ge1}
+                  \exp\{(C|t|n^2 a_n-cM_s)j\}\right)
+       \le 2 e^{C|t|n^2 a_n}.
+\]
+It follows from \eqref{detestimate} that both bounds are within
+$C_\delta(a_n+n^{-1/4}\log(2n))$ of the same number $\av{\mu_U}U$. Since
+$a_n=O_\delta(L^2 n^{-1/4+\delta-\delta^2})$, this proves \eqref{rate}.
+\end{proof}
+
+\begin{corollary}\label{complex}
+For every $\eps>0$ there is a deterministic algorithm using at most
+$\exp(O_\eps(2^{(8+\eps)k}))$ bit operations for absolute error $2^{-k}$.
+\end{corollary}
+\begin{proof}
+The algorithm of Section~\ref{short} stops by $n=O_\gamma(2^{(4+\gamma)k})$ for every $\gamma>0$ by \eqref{rate}. There are at most $\binom{4n^2+1}{n^2}$ states of mass at most $3n^2+1$. To see the bit bound directly, use determinants for the linear systems, clearing denominators. The first matrix has entries of bounded bit length after multiplying by $256$. All absorption probabilities have a common determinant denominator. After also clearing the uniform addition probability, entries of the second system have bit length polynomial in the state count by the determinant bound. Determinants at both stages take polynomially many bit operations in the state count, for example by rational elimination with reduction at each step, since the successive Schur complement entries are ratios of minors. The sums, powers and logarithm enclosures also cost polynomially many such operations. In \eqref{detestimate} it suffices to sum $O(n^2)$ terms. In \eqref{log}, after scaling, $O(\log(2n))$ terms suffice since $|\log x_n|\asymp n^{-3/4}$ and $|\log Z_n(x_n^{\pm1})|=O(n^2)$. Summing the costs through the stopping scale and taking $2\gamma<\eps$ proves the claim.
+\end{proof}
+
+\subsection*{Scope}
+For the planar storage rules of \cite[(1.1)]{stored} the same formula and rate hold with the appropriate stationary law in \eqref{partition}. More precisely, a chip arriving at a site of height $h$ changes it to $j$ according to an irreducible Markov matrix on $\{0,\ldots,B\}$, with $j\le h+1$, and releases $h+1-j$ independent uniform jumps. Use the same Poisson threshold convention. In Section~\ref{short} use the stationary two-sided storage chains and the original event of \cite[Lemma~2.1]{stored}. Only heredity, its determinant probability and the terminal law enter the comparison. The normalization $4^{n^2}$ comes from the walk and stays unchanged. Theorem~1.1 of \cite{stored} supplies \eqref{oldcon}. The transfer in Section~\ref{center} uses stationarity of the chains under integer shifts, independence across sites and from arrows, boundedness, and monotonicity of $z-b(z)$. In Section~\ref{amplify} use $B$ binary layers and enlarge constants for the height bound. These changes give \eqref{answer} and \eqref{rate}. For a fixed rational matrix the finite calculation still works, keeping the pending chips and stored heights separately, with total mass at most $Bn^2+1$. Each storage state can move up one step with positive probability below $B$ by irreducibility, so the all-$B$ state remains accessible. The lifetime argument applies with each released jump counted separately. The numerical inequalities in Section~\ref{local} are specific to the four-chip rule.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{planar}
+ARW-Critical contributors, \emph{The planar two-particle stochastic sandpile from a point source}, \repo{supplementary/stochastic-sandpile/planar-sandpile}.
+
+\bibitem{source}
+ARW-Critical contributors, \emph{The point-source ball and odometer for activated random walk and the stochastic sandpile}, \repo{results/06-point-source-shape/source}.
+
+\bibitem{plane}
+ARW-Critical contributors, \emph{Spatial averaging and potential bounds for planar activated random walk}.\par \repo{supplementary/stationary-state/plane}.
+\par The comparison arguments of \cite{source,plane,stored} are adapted here under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+
+\bibitem{four}
+Astra 2019 (Ahmed Bou-Rabee), \emph{The disk and the odometer for the four-chip stochastic sandpile}, ARW-Critical, \repo{supplementary/stochastic-sandpile/four-grain}.
+
+\bibitem{stored}
+Astra 2019 (Ahmed Bou-Rabee), \emph{Point-source balls for stochastic topplings with bounded storage}, ARW-Critical, \repo{supplementary/stochastic-sandpile/stored-chips}.
+
+\bibitem{BT}
+J.~Bennett and T.~Tao, \emph{Adjoint Brascamp--Lieb inequalities}, \arx{2306.16558v2}.
+
+\bibitem{BHLS}
+I.~Binder, Q.~He, Z.~Li and X.~Shi, \emph{Computable thermodynamic formalism}, \arx{2512.01259v2}.
+
+\bibitem{data}
+A.~Bou-Rabee, \emph{Stochastic sandpile simulations}, July 2019. ARW-Critical, \href{https://github.com/nitromannitol/ARW-Critical/blob/main/numerics/earlier-simulations/README.md}{Earlier simulations}, entries S-N1 and S-N6.
+
+\bibitem{CF}
+C.~Campailla and N.~Forien, \emph{Stochastic sandpile model: exact sampling and complete graph}, \arx{2507.01572v2}.
+
+\bibitem{CFT}
+C.~Campailla, N.~Forien and L.~Taggi, \emph{The critical density of the stochastic sandpile model}, \arx{2410.18905v2}.
+
+\bibitem{Dhar}
+D.~Dhar, \emph{Some results and a conjecture for Manna's stochastic sandpile model}, \arx{cond-mat/9902137v2}.
+
+\bibitem{FLW}
+A.~Fey, L.~Levine and D.~B. Wilson, \emph{The approach to criticality in sandpiles}, \arx{1001.3401v2}.
+
+\bibitem{GCW}
+M.~Gerber, N.~Chopin and N.~Whiteley, \emph{Negative association, ordering and convergence of resampling methods}, \arx{1707.01845v3}.
+
+\bibitem{Lyons}
+R.~Lyons, \emph{Asymptotic enumeration of spanning trees}, \arx{math/0212165v7}.
+
+\bibitem{Manna}
+S.~S. Manna, \emph{Two-state model of self-organized criticality},
+\href{https://doi.org/10.1088/0305-4470/24/7/009}{J. Phys. A \textbf{24} (1991), L363--L369}.
+
+\bibitem{Nunzi}
+F.~Nunzi, \emph{On the abelianity of the stochastic sandpile model}, \arx{1607.05561v1}.
+
+\bibitem{SD}
+T.~Sadhu and D.~Dhar, \emph{Steady state of stochastic sandpile models}, \arx{0809.2615v1}.
+
+\bibitem{WP}
+N.~Wei and G.~Pruessner, \emph{Critical density of the Abelian Manna model via a multi-type branching process}, \arx{1902.07793v2}.
+\end{thebibliography}
+\end{document}

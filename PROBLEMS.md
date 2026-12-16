@@ -71,7 +71,9 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Proved here.** The whole conjecture: [four-grain](supplementary/stochastic-sandpile/four-grain.pdf). The limiting density $\rho$ is the fixation threshold for independent Poisson input in this model, and $3/2\le\rho\le3$. The method adapts [planar-sandpile](supplementary/stochastic-sandpile/planar-sandpile.pdf), the proof for the two-particle sandpile.
 
-**Open.** The value of $\rho$. The archived simulations from Ahmed's project show a bulk density of about 2.056.
+**Computed.** [four-density](supplementary/stochastic-sandpile/four-density.pdf) gives an exact two-sided formula from finite stationary laws and the spanning tree constant, computing $\rho$ to any accuracy, and shows $1.691<\rho<2.175$.
+
+**Open.** A closed form for $\rho$, or an efficient certified evaluation. The archived simulations from Ahmed's project show a bulk density of about 2.056.
 
 **Discord channel.** #four-chip-sandpile
 
