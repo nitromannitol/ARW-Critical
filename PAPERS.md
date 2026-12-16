@@ -1,6 +1,6 @@
 # Papers
 
-Every paper in this repository, 154 in all, grouped by the topics of the [README](README.md#what-is-known-by-topic) and, within each topic, by subject. Each entry says what the paper proves and gives the date it was found and its TeX source. Most papers also have a check file, which holds the agent's own line-by-line verification. Papers marked **self-contained** prove what they use or cite only the published literature; the others may cite other papers here. The works cited are listed in the [README](README.md#references).
+Every paper in this repository, 155 in all, grouped by the topics of the [README](README.md#what-is-known-by-topic) and, within each topic, by subject. Each entry says what the paper proves and gives the date it was found and its TeX source. Most papers also have a check file, which holds the agent's own line-by-line verification. Papers marked **self-contained** prove what they use or cite only the published literature; the others may cite other papers here. The works cited are listed in the [README](README.md#references).
 
 The papers are stored in two folders: [results](results) holds eighteen self-contained papers from 12 and 13 December 2026, and [supplementary](supplementary) holds the rest, in one folder per topic.
 
@@ -10,7 +10,7 @@ The papers are stored in two folders: [results](results) holds eighteen self-con
 - [4. High dimensions and seeded ARW](#4-high-dimensions-and-seeded-arw) (32 papers)
 - [5. Regular trees](#5-regular-trees) (12 papers)
 - [6. Stochastic sandpile rules grown from a point](#6-stochastic-sandpile-rules-grown-from-a-point) (16 papers)
-- [7. The abelian sandpile](#7-the-abelian-sandpile) (12 papers)
+- [7. The abelian sandpile](#7-the-abelian-sandpile) (13 papers)
 
 ## 1. The critical state
 
@@ -281,6 +281,10 @@ Lionel Levine's project 6.
 ### Growth from a point
 
 - [aggregate-density](supplementary/abelian-sandpile/aggregate-density.pdf). The abelian sandpile grown from $M$ grains at the origin of the square lattice does not have the stationary density: the limiting ratio of $M$ to the number of toppled sites, or of visited sites, is greater than $43/20=2.15$, strictly above the stationary mean height $17/8$. The proof combines an integral of a Hessian determinant with a computer-assisted inequality whose integer verifier and data are in the paper. The same separation holds for divisible ricepiles with renewal gaps 1 and 2 when gaps of 2 are rare enough. It builds on [renewal-shapes](supplementary/stochastic-sandpile/renewal-shapes.pdf). (found 16 December 2026 · [TeX](supplementary/abelian-sandpile/aggregate-density.tex) · [check](supplementary/abelian-sandpile/aggregate-density-check.md))
+
+### Parallel toppling on a cycle
+
+- [critical-cycle](supplementary/abelian-sandpile/critical-cycle.pdf). Run the parallel sandpile on the cycle $\mathbb Z/n\mathbb Z$, where every site with at least two grains sends one to each neighbor in each round, from a uniform configuration with heights in $\{0,1,2,3\}$ and total $n$ or $2n$. The eventual period is $n$ with probability $1-(1+1_{2\mid n})/n+O(n^{-3+o(1)})$, proving the conjecture of Dall'Asta (2006); periods one and two have probabilities $1/n$ and $1_{2\mid n}/n$ up to exponentially small errors, and the typical eventual pattern is one alternating string of twos and zeros and one string of ones. Item D6 of the [physics survey](conjectures/physics-conjectures.md#d6-a-critical-random-cycle). (found 16 December 2026 · **self-contained** · [TeX](supplementary/abelian-sandpile/critical-cycle.tex) · [check](supplementary/abelian-sandpile/critical-cycle-check.md))
 
 ### Directed sandpiles
 

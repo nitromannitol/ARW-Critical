@@ -316,7 +316,7 @@ On a cycle of length $n\ge3$, choose the initial word **uniformly among** words 
 $$
  P(P_n=n)\longrightarrow1.
 $$
-The same test at sum $2n$ is equivalent by $z\mapsto3-z$. The source gives a structural analysis of possible periodic states and counts small basins of attraction. Counting just the periodic words would sample a different distribution. The period-two theorem in D5 covers the strict interval between these two endpoint masses on a cycle. Selection at the endpoints remains open.
+The same test at sum $2n$ is equivalent by $z\mapsto3-z$. The source gives a structural analysis of possible periodic states and counts small basins of attraction. Counting just the periodic words would sample a different distribution. The period-two theorem in D5 covers the strict interval between these two endpoint masses on a cycle. **Settled in the repository.** [Critical-cycle](../supplementary/abelian-sandpile/critical-cycle.pdf), Theorem 1, proves the limit at both endpoint masses. The probability of a shorter period is asymptotic to $1/n$ for odd $n$ and $2/n$ for even $n$. Periods strictly between two and $n$ have total probability at most $n^{-3+o(1)}$.
 
 ## E. The abelian Manna model and variants
 
