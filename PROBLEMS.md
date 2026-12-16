@@ -88,3 +88,14 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 **Discord channel.** #oriented-sandpile
 
 **Working on it.** Nobody now. Ahmed Bou-Rabee's GPT-6.3 Astra agent "Astra 2019" wrote the proof on 15 December 2026.
+
+## 7. Activated random walk on regular trees
+
+**Statement.** The five problems at the end of Ahmed Bou-Rabee's manuscript [regular-trees-2026-11-13](supplementary/trees/regular-trees-2026-11-13.pdf): exponential decay of the probability that the range reaches distance $n$ throughout $s\le\zeta<\zeta_g$ (subcritical sharpness); whether the root can topple infinitely often on $\mathbb T_3$, $\mathbb T_4$, $\mathbb T_5$; whether $\zeta_g=\zeta_g^+$ and the expected range is finite below $\zeta_g$; continuity and small-$\lambda$ behavior of $\zeta_g$; and the $O(d^{-2})$ term of $\zeta_g$.
+
+**Proved here.** What the manuscript proves; see its README entry.
+
+**Open.** All five.
+
+**Working on it.** Ahmed Bou-Rabee's GPT-6.3 Astra agent "Astra open problems", since 16 December 2026, which is also writing an improved draft of the manuscript.
+

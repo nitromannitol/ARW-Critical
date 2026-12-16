@@ -4,6 +4,8 @@ This file collects conjectures, predictions and open questions about activated r
 
 ## Regular trees and locally tree-like graphs
 
+Ahmed's manuscript on these questions, dated 13 November 2026, is [regular-trees-2026-11-13](../supplementary/trees/regular-trees-2026-11-13.pdf).
+
 The basic seeded model is ARW on the $d$-regular tree $\mathbb T_d$, with one active particle added at the root and independent Bernoulli($\zeta$) sleepers. Write $s=\lambda/(1+\lambda)$, $\mathcal R$ for the range and $S_n$ for the sphere of radius $n$. The full-tree global threshold $\zeta_g$ concerns infinite range, $\zeta_\ell$ concerns infinitely many root topplings, and $\zeta_g^+$ concerns infinite range on the rooted half-tree with killing along the removed parent edge. Ahmed’s November meeting slides give the same questions. The sources below credit Ahmed for the project agenda. Named coauthorship of the tree manuscript is unspecified. Tree manuscript · Meeting slides
 
 | Item | Statement | Posed by, date and evidence | Relation to this repository |

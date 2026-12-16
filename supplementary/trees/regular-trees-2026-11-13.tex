@@ -1,0 +1,1098 @@
+
+\documentclass[12pt]{article}
+\usepackage{fullpage}
+\usepackage{amsmath,amsfonts,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{mathtools}
+\usepackage{nicefrac}
+\usepackage{tikz}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}{Problem}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\nf}{\nicefrac}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\cR}{\mathcal{R}}
+
+\newcommand{\red}[1]{\textcolor{red}{#1}}
+\newcommand{\blu}[1]{\textcolor{blue}{#1}}
+\newcommand{\pur}[1]{\textcolor{purple}{#1}}
+\newcommand{\ahmed}[1]{\textcolor{purple}{AB: #1}}
+\newcommand{\cp}[1]{\textcolor{blue}{CP: #1}}
+
+\title{Activated random walk on regular trees}
+\author{Ahmed Bou-Rabee}
+\date{Working draft, 13 November 2026}
+
+\begin{document}
+\maketitle
+
+    \section{Model}\label{sec:model}
+
+    Fix an integer $d \geq 3$ and let $\T_d$ be the infinite $d$-regular tree with a distinguished root~$o$. Let $\HH_d$ be the rooted half-tree in which every vertex has $d-1$ children and the root has one additional parent edge. A particle that jumps from the root of $\HH_d$ along the parent edge is removed, so every vertex of $\HH_d$ has $d$ jump directions.
+
+    We use the site-wise representation of activated random walk with sleep rate $\lambda > 0$ described by Rolla~\cite[Section~2]{Rol}. Every vertex carries an infinite stack of independent instructions. Each instruction is a sleep instruction with probability
+    \begin{equation*}
+        s \coloneqq \frac{\lambda}{1+\lambda}\,,
+    \end{equation*}
+    and a jump instruction toward each fixed neighbor with probability $\nf{1}{d(1+\lambda)}$. A vertex that holds an active particle may be \textbf{toppled}: it consumes its next unused instruction. A jump instruction moves one particle from the vertex to the indicated neighbor, where the particle is active and wakes a sleeping particle if one is present. A sleep instruction puts the particle to sleep when it is the only particle at the vertex, and has no effect otherwise. A configuration is \textbf{stable} when no vertex holds an active particle. A toppling sequence is \textbf{legal} when each toppled vertex holds an active particle at the step at which it is toppled. We use two deterministic properties of this representation. By the abelian property~\cite[Lemma~2.4]{Rol}, all legal toppling sequences that topple only vertices of a finite set and stabilize a configuration in that set consume the same number of instructions at each vertex and reach the same final configuration. By the least action principle~\cite[Lemma~2.1]{Rol}, a legal toppling sequence that topples only vertices of a finite set consumes at each vertex at most as many instructions as a toppling sequence that stabilizes the configuration in that set. Both are stated in~\cite{Rol} for $\Z^d$ and hold on every graph~\cite[Section~12.2]{Rol}.
+
+    Let $\zeta \in [0,1]$. The initial condition places a sleeping particle at each vertex independently with probability $\zeta$, and one additional external active particle at the root. Let $\eta_v \in \{0,1\}$ be the number of sleeping particles placed at the vertex $v$. We write $\P_\zeta$ and $\E_\zeta$ for probability and expectation with respect to the stacks and the initial condition; the graph and the sleep rate are fixed by the context. The \textbf{range} $\cR$ is the set of vertices that hold an active particle at some step of some finite legal toppling sequence. If a finite legal toppling sequence stabilizes the configuration, then by the least action principle every finite legal toppling sequence consumes at each vertex at most as many instructions as this one, so $\cR$ is the set of vertices that hold an active particle at some step of this one. On $\T_d$ let
+    \begin{equation*}
+        \zeta_g \coloneqq \inf\bigl\{\zeta : \P_\zeta(|\cR| = \infty) > 0\bigr\}
+        \quad\text{and}\quad
+        \zeta_\ell \coloneqq \inf\bigl\{\zeta : \P_\zeta(o \text{ topples infinitely often}) > 0\bigr\}\,,
+    \end{equation*}
+    with the convention that the infimum of the empty set is $\infty$. Here the root topples infinitely often when the number of topplings at the root is unbounded over finite legal toppling sequences. Almost surely, if the range is finite, then this number is bounded. Indeed, the particles that are ever active are the external particle and the sleeping particles placed in $\cR$, so every vertex holds at most $|\cR| + 1$ particles at every step. A vertex of $\cR$ with a neighbor outside $\cR$ never consumes a jump instruction toward that neighbor, so its number of topplings is less than the position of the first such instruction in its stack. If the number of topplings at a vertex $v$ is bounded by $m$, then at most $m + |\cR| + 1$ particles jump onto $v$, so the number of topplings at a neighbor of $v$ in $\cR$ is less than the position of the jump instruction toward $v$ numbered $m + |\cR| + 2$ in its stack. Almost surely every stack contains infinitely many jump instructions toward each neighbor, and $\cR$ is connected, so the number of topplings is bounded at every vertex of $\cR$. Hence $\zeta_g \leq \zeta_\ell$. For $n \geq 1$ let $S_n$ be the set of vertices at distance $n$ from the root. On $\T_d$ the sphere $S_n$ has $d(d-1)^{n-1}$ vertices, so a bound of order $(d-1)^{-n}$ on $\P_\zeta(x \in \cR)$ for a fixed vertex $x \in S_n$ gives no bound on the probability of the \textbf{sphere arm} $\{\cR \cap S_n \neq \varnothing\}$. This is the basic difference from Euclidean lattices.
+
+    The following comparison is used in every section. A \textbf{reduced system} of a given system is obtained by removing particles, initially or at later steps, by removing every particle that crosses one of a fixed set of directed edges, or both. The given system may itself remove every particle that crosses one of a fixed set of directed edges, as the system on $\HH_d$ and the killed stabilizations of Section~\ref{sec:susceptibility} do.
+
+    \begin{lemma}[Reduction]\label{lem:reduction}
+        Fix a realization of the instruction stacks and an initial configuration, and let a reduced system perform a legal toppling sequence. Then the following statements hold.
+        \begin{enumerate}[label=(\roman*)]
+            \item The same toppling sequence is legal for the original system.
+            \item Every vertex at which the reduced system holds an active particle at some step belongs to the range of the original system.
+            \item If the original system stabilizes, then the reduced system consumes at each vertex at most as many instructions as the stabilization of the original system.
+        \end{enumerate}
+    \end{lemma}
+    \begin{proof}
+        Let the original system execute the toppling sequence of the reduced system, consuming the same instructions. We show by induction that after each step every vertex holds at least as many particles, and at least as many active particles, in the original system as in the reduced one. Both inequalities hold initially. A jump instruction moves one particle in each system and wakes every sleeping particle at the target vertex in each system, or removes one particle from each system when it crosses an edge at which the original system removes particles, so it preserves both inequalities. A sleep instruction has an effect in the reduced system only when the toppled vertex holds exactly one particle there. If the original system also holds exactly one particle at that vertex, then the instruction has the same effect in both systems. Otherwise the original system holds at least two particles there, the instruction has no effect in the original system, and both inequalities are preserved. A removal decreases the numbers in the reduced system only. In particular the toppled vertex holds an active particle in the original system at each step, which is~(i).
+
+        If the reduced system holds an active particle at a vertex $w$ at some step, then so does the original system at the same step of a legal toppling sequence, so $w$ belongs to the range of the original system. This is~(ii), and~(iii) follows from~(i) and the least action principle.
+    \end{proof}
+
+    Applying Lemma~\ref{lem:reduction} with the roles of the two systems exchanged shows that adding sleeping particles enlarges the range, and that enlarging the set of edges across which particles are removed shrinks it.
+
+    \section{Expected range at low density}\label{sec:susceptibility}
+
+    In this section we prove Theorem~\ref{thm:susceptibility}, which asserts that on $\T_d$ and on $\HH_d$ the expected range is at most $\nf{1}{(L-\zeta)}$ for every density $\zeta$ below
+    \begin{equation}\label{eq:L}
+        L \coloneqq \frac{sd}{d - (1-s)^2}\,.
+    \end{equation}
+    Since $s < L < 1$, the threshold $\zeta_g$ and the corresponding threshold on $\HH_d$ are strictly larger than $s$. For the fixed-energy critical density, which separates fixation from activity for ergodic initial configurations of active particles, Stauffer and Taggi~\cite[Theorem~1.3]{ST} proved the lower bound $s$ on amenable vertex-transitive graphs, and Taggi~\cite[Theorem~1.2]{Tag} proved it on nonamenable ones. The proof of Theorem~\ref{thm:susceptibility} combines conservation of particles with Lemma~\ref{lem:retention}. The first step of the proof of Lemma~\ref{lem:retention} adapts the proof of inequality~(4) of~\cite[Theorem~3.1]{ST}, which gives the constant $s$. The improvement from $s$ to $L$ comes from following a particle that jumps to a neighbor and back.
+
+    Throughout this section the graph is $\T_d$ or $\HH_d$. For a finite connected set $K$ of vertices containing the root, the \textbf{killed stabilization in $K$} topples vertices of $K$ until the configuration is stable in $K$, and removes every particle that jumps out of $K$; on $\HH_d$ this includes the particles that jump from the root along the parent edge. It terminates almost surely. Let $V_K$ be the set of vertices of $K$ that are toppled at least once, let $Z_K$ be the set of vertices of $V_K$ that hold a sleeping particle in the final configuration, and for $v \in K$ let $N_v$ be the number of particles removed by jumps from $v$. By the abelian property, $V_K$, $Z_K$ and the numbers $N_v$ do not depend on the legal toppling sequence. A vertex belongs to $V_K$ exactly when it holds an active particle at some step: an active particle consumes an instruction before the configuration is stable, and a toppling requires an active particle.
+
+    \begin{lemma}[Sleeper retention]\label{lem:retention}
+        Let $d \geq 3$, $\lambda > 0$ and $\zeta \in [0,1]$, and let $K$ be a finite connected set of vertices of $\T_d$ or of $\HH_d$ containing the root. Then, for every $v \in K$, the killed stabilization in $K$ satisfies
+        \begin{equation*}
+            \P_\zeta(v \in Z_K) + \E_\zeta N_v \geq L \P_\zeta(v \in V_K)\,.
+        \end{equation*}
+    \end{lemma}
+    \begin{proof}
+        \emph{Step 1.} We describe a procedure that ends with one active particle at $v$, and with every other vertex stable, exactly on the event $\{v \in V_K\}$. Weakly stabilize with respect to $v$: in a fixed deterministic order, topple vertices other than $v$ that hold an active particle, and topple $v$ only while it holds at least two active particles. Every toppling is legal, so by the least action principle the procedure consumes at most as many instructions as the killed stabilization, and it terminates. When it terminates, every vertex other than $v$ is stable and $v$ holds at most one active particle. Each toppling of $v$ starts with at least two active particles at $v$ and removes at most one of them, so from the first step at which $v$ holds an active particle, the vertex $v$ holds at least one particle at every later step. A sleep instruction at $v$ is consumed only while $v$ holds at least two active particles, so it has no effect, and no particle falls asleep at $v$ during the procedure. Consequently, if $v$ holds an active particle at some step of the procedure, then at termination $v$ holds exactly one particle, and that particle is active. If $v$ never holds an active particle during the procedure, then the terminal configuration is stable, it is the final configuration of the killed stabilization by the abelian property, and $v \notin V_K$.
+
+        \emph{Step 2.} We continue the procedure and prove the inequality. Suppose that the weak stabilization has ended with one active particle at $v$, and let $k$ be the number of neighbors of $v$ in $K$. Topple $v$. With probability $s$ its instruction is a sleep instruction, and then the configuration is stable. With probability $\nf{(1-s)(d-k)}{d}$ it is a jump out of $K$, and then a particle is removed by a jump from $v$. With probability $\nf{(1-s)k}{d}$ it is a jump to a neighbor $w \in K$. In this case topple $w$ once. With probability $\nf{(1-s)}{d}$ the instruction at $w$ is a jump to $v$, and then weakly stabilize with respect to $v$ again, which by Step~1 ends with one active particle at $v$ and every other vertex stable, and repeat. In every other case stop. The procedure never inspects an unused instruction, so these probabilities hold conditionally on its history, and each round returns to a configuration with one active particle at $v$ and every other vertex stable with probability $\nf{(1-s)^2 k}{d^2}$. Summing over the rounds, on the event $\{v \in V_K\}$ the procedure ends with a sleeping particle at $v$ in a stable configuration, or with a particle removed by a jump from $v$, with conditional probability
+        \begin{equation*}
+            \frac{s + \frac{(1-s)(d-k)}{d}}{1 - \frac{(1-s)^2 k}{d^2}} = \frac{d(d - (1-s)k)}{d^2 - (1-s)^2 k}\,.
+        \end{equation*}
+        The right side is decreasing in $k$, since $(d - uk)(d^2 - u^2 j) - (d - uj)(d^2 - u^2 k) = ud(d-u)(j-k)$ for $u = 1-s$, and $k \leq d$. It is therefore at least its value at $k = d$, which is $L$. All topplings of the procedure are legal, so by the abelian property the first of the two events is contained in $\{v \in Z_K\}$ and the second in $\{N_v \geq 1\}$. The two events are disjoint, and $\E_\zeta N_v \geq \P_\zeta(N_v \geq 1)$, which gives the lemma.
+    \end{proof}
+
+    \begin{theorem}\label{thm:susceptibility}
+        Let $d \geq 3$, $\lambda > 0$ and $0 \leq \zeta < L$, where $L$ is defined in~\eqref{eq:L}. Then, on $\T_d$ and on $\HH_d$,
+        \begin{equation*}
+            \E_\zeta|\cR| \leq \frac{1}{L - \zeta}\,.
+        \end{equation*}
+    \end{theorem}
+    \begin{proof}
+        \emph{Step 1.} We show that, for every finite connected set $K$ of vertices containing the root, the killed stabilization in $K$ satisfies
+        \begin{equation}\label{eq:eta-count}
+            \E_\zeta \sum_{v \in V_K} \eta_v = \zeta \E_\zeta|V_K|\,.
+        \end{equation}
+        It suffices to show that the event $\{v \in V_K\}$ is independent of $\eta_v$ for every $v \in K$. The root belongs to $V_K$ almost surely because of the external particle. A vertex $v \neq o$ joins $V_K$ when an active particle first jumps onto it, and the topplings before that jump neither consume instructions at $v$ nor depend on $\eta_v$.
+
+        \emph{Step 2.} We show that $\E_\zeta|V_K| \leq \nf{1}{(L-\zeta)}$. A sleeping particle is woken only when an active particle visits its vertex, so the particles that are ever active are the external particle and the particles placed initially at vertices of $V_K$. Each of them is either removed by a jump from a vertex of $K$ or asleep in the final configuration at a vertex of $V_K$, and a vertex holds at most one sleeping particle. Therefore
+        \begin{equation}\label{eq:conservation}
+            1 + \sum_{v \in V_K} \eta_v = |Z_K| + \sum_{v \in K} N_v\,.
+        \end{equation}
+        Taking expectations in~\eqref{eq:conservation}, and applying~\eqref{eq:eta-count} to the left side and Lemma~\ref{lem:retention} to the right side, gives
+        \begin{equation*}
+            1 + \zeta \E_\zeta|V_K| \geq L \E_\zeta|V_K|\,,
+        \end{equation*}
+        which is the bound since $\zeta < L$.
+
+        \emph{Step 3.} We let $K$ increase to the whole graph. Let $K_n$ be the ball of radius $n$ about the root. The killed stabilization in $K_n$ is a reduced system of the killed stabilization in $K_{n+1}$ and of the system on the whole graph, so by Lemma~\ref{lem:reduction} the sets $V_{K_n}$ increase with $n$ and are contained in $\cR$. Conversely, a legal toppling sequence of the system on the whole graph that topples only vertices of $K_{n-1}$ moves no particle out of $K_n$ except along the parent edge of $\HH_d$, so it is legal for the killed stabilization in $K_n$. Hence $\bigcup_n V_{K_n} = \cR$, and the theorem follows from Step~2 by monotone convergence.
+    \end{proof}
+
+    \begin{corollary}\label{cor:directional-full}
+        Let $d \geq 3$, $\lambda > 0$, $0 \leq \zeta < L$ and $n \geq 1$. Then, on $\T_d$, every vertex $x \in S_n$ satisfies
+        \begin{equation*}
+            \P_\zeta(x \in \cR) \leq \frac{1}{d(d-1)^{n-1}(L-\zeta)}\,.
+        \end{equation*}
+    \end{corollary}
+    \begin{proof}
+        The automorphisms of $\T_d$ that fix the root act transitively on $S_n$ and preserve the joint law of the initial condition and the stacks, hence the law of $\cR$. Therefore $|S_n| \P_\zeta(x \in \cR) = \E_\zeta|\cR \cap S_n|$, and the bound follows from $|S_n| = d(d-1)^{n-1}$ and Theorem~\ref{thm:susceptibility}.
+    \end{proof}
+
+    Theorem~\ref{thm:susceptibility} gives $\zeta_g \geq L > s$ on $\T_d$ for every $d \geq 3$ and every $\lambda > 0$, and the same bound for the threshold on $\HH_d$. Its proof uses only that every vertex has $d$ neighbors, so the bound on the expected range holds for the same system on every infinite connected $d$-regular graph. The threshold $\zeta_g$ is a different quantity from the fixed-energy critical density, which on regular trees lies strictly between $0$ and $1$ for every sleep rate by a theorem of Stauffer and Taggi~\cite[Theorem~1.6]{ST}. We know of no inequality between the two in either direction.
+
+    \section{Directional decay on the half-tree}\label{sec:halftree}
+
+    In this section we prove Theorem~\ref{thm:halftree}, which bounds the expected range on $\HH_d$ by a constant multiple of the inverse of the distance from the density to the threshold. Throughout this section the graph is $\HH_d$, and
+    \begin{equation*}
+        \chi(\zeta) \coloneqq \E_\zeta|\cR|
+        \quad\text{and}\quad
+        \zeta_g^+ \coloneqq \inf\bigl\{\zeta : \P_\zeta(|\cR| = \infty) > 0\bigr\}\,.
+    \end{equation*}
+    The proof uses that a particle entering a vertex of $\HH_d$ that was not visited before, with jumps back to the parent removed, starts a copy of the original system in the subtree below that vertex. If the expected range at density $\zeta$ were too large, then adding sleeping particles up to a slightly larger density $\zeta_2$ would produce a supercritical Galton--Watson process of such copies, and the range at density $\zeta_2$ would be infinite with positive probability.
+
+    For a set $R$ of vertices of $\HH_d$, let $B(R)$ be the set of vertices of $R$ that have at least one child outside $R$. The first lemma shows that a positive fraction of the range consists of initially empty vertices of $B(\cR)$.
+
+    \begin{lemma}[Boundary vacancies]\label{lem:vacancy}
+        Let $d \geq 3$, $\lambda > 0$ and $0 \leq \zeta < \zeta_g^+$. Then, on $\HH_d$,
+        \begin{equation*}
+            \E_\zeta\bigl|\{v \in B(\cR) : \eta_v = 0\}\bigr| \geq \frac{(1-\zeta)(d-2)}{d-1} \chi(\zeta)\,.
+        \end{equation*}
+    \end{lemma}
+    \begin{proof}
+        The range is almost surely finite, and it is a connected set of vertices containing the root. A finite connected set $R$ of vertices of $\HH_d$ containing the root has $(d-1)|R|$ edges from a vertex of $R$ to a child, of which $|R|-1$ join two vertices of $R$, so $(d-2)|R| + 1$ of them lead to a child outside $R$. Each vertex has at most $d-1$ children, so
+        \begin{equation}\label{eq:boundary-count}
+            |B(R)| \geq \frac{(d-2)|R| + 1}{d-1} \geq \frac{d-2}{d-1} |R|\,.
+        \end{equation}
+
+        Fix a vertex $v$, and let $A_v$ be the event that $v \in \cR$ and some child of $v$ lies outside $\cR$. We show that, with the stacks and the other initial occupations fixed, the indicator of $A_v$ is nonincreasing in $\eta_v$. If $v \notin \cR$ when $\eta_v = 0$, then a sleeping particle at $v$ is never woken, the range is the same when $\eta_v = 1$, and $A_v$ fails for both values. If $v \in \cR$ when $\eta_v = 0$, then by Lemma~\ref{lem:reduction} the range when $\eta_v = 1$ contains the range when $\eta_v = 0$, so a child of $v$ outside the former is outside the latter. Since $\eta_v$ is independent of the stacks and of the other initial occupations, it follows that
+        \begin{equation*}
+            \P_\zeta\bigl(A_v \cap \{\eta_v = 0\}\bigr) = (1-\zeta) \P_\zeta(A_v \mid \eta_v = 0) \geq (1-\zeta) \P_\zeta(A_v)\,.
+        \end{equation*}
+        Summing over $v$ and applying~\eqref{eq:boundary-count} to $\cR$ gives the lemma; both sides may be infinite.
+    \end{proof}
+
+    The next lemma states that a stabilization can be repeated after sleeping particles are added at initially empty vertices of its range, and that it then leaves one additional particle, active, at each such vertex.
+
+    \begin{lemma}[Replay]\label{lem:replay}
+        Let $d \geq 3$ and $\lambda > 0$. Fix a realization of the instruction stacks on $\HH_d$ and an initial configuration with one external active particle at the root whose range $\cR$ is finite, and let $\alpha$ be the toppling sequence of a fixed deterministic procedure that stabilizes it and never inspects an unused instruction. Let $G$ be a set of vertices of $\cR$ that hold no sleeping particle initially, and let the modified configuration have one additional sleeping particle at every vertex of $G$. Then the following statements hold.
+        \begin{enumerate}[label=(\roman*)]
+            \item The sequence $\alpha$ is legal for the modified configuration and consumes the same instructions at every vertex as for the original configuration.
+            \item After $\alpha$, the modified system holds one particle more than the original system at every vertex of $G$, and the same number of particles at every other vertex.
+            \item After $\alpha$, every vertex of $G$ holds at least one active particle in the modified system.
+        \end{enumerate}
+    \end{lemma}
+    \begin{proof}
+        \emph{Step 1.} We show by induction along $\alpha$ that the two systems can be run together with the following properties. Match each particle of the original system with a particle of the modified system at the same vertex, and call the remaining particle at each $v \in G$ the surplus particle at $v$. After each toppling, the two systems have consumed the same instructions at every vertex. Each particle of the original system and its partner are at the same vertex or have both been removed. A particle is active in the modified system whenever its partner is active in the original system. The surplus particle at $v \in G$ is at $v$, asleep before the first step at which the original system holds an active particle at $v$ and active from that step on.
+
+        These properties hold initially. Consider a toppling of a vertex $w$ that is legal for the original system. The original system holds an active particle at $w$, and its partner is active at $w$ in the modified system, so the toppling is legal for the modified system and both systems consume the same instruction. Suppose that the instruction is a jump. The modified system moves the partner of the particle that the original system moves. If the jump is from the root along the parent edge, then both particles are removed. Otherwise both arrive at the same vertex $y$ and wake every sleeping particle there, and when $y \in G$ the surplus particle at $y$ is active from the first arrival of a particle of the original system. Suppose that the instruction is a sleep instruction. If the original system holds at least two particles at $w$, then so does the modified system, and the instruction has no effect in either system. If each system holds exactly one particle at $w$, then both particles fall asleep. If the original system holds exactly one particle at $w$ and the modified system holds at least two, then the instruction has no effect in the modified system and the partner stays active, which the stated properties allow.
+
+        \emph{Step 2.} We prove the three statements. Statement~(i) is part of Step~1. No surplus particle moves, and partners are at the same vertex, which gives~(ii). Every vertex $v \in G$ belongs to $\cR$, so the original system holds an active particle at $v$ at some step, and the surplus particle at $v$ is active from that step on. Whenever a sleep instruction is consumed at $v$ after that step, the modified system holds at least two particles at $v$, so the instruction has no effect in the modified system. Hence no particle of the modified system falls asleep at $v$ after that step, which gives~(iii).
+    \end{proof}
+
+    \begin{theorem}\label{thm:halftree}
+        Let $d \geq 3$, $\lambda > 0$ and $0 \leq \zeta < \zeta_g^+$. Then, on $\HH_d$,
+        \begin{equation*}
+            \chi(\zeta) \leq \frac{d(d-1)(1+\lambda)}{(d-2)(\zeta_g^+ - \zeta)}\,.
+        \end{equation*}
+    \end{theorem}
+    \begin{proof}
+        Fix $\zeta_2$ with $\zeta < \zeta_2 < \zeta_g^+$.
+
+        \emph{Step 1.} We couple the two densities and describe the randomness that the system at density $\zeta$ leaves unrevealed. Let $U_v$, for the vertices $v$ of $\HH_d$, be independent uniform random variables on $[0,1]$ that are independent of the stacks. Vertex $v$ holds a sleeping particle at density $\zeta$ when $U_v \leq \zeta$ and at density $\zeta_2$ when $U_v \leq \zeta_2$, and the two systems use the same stacks. Stabilize the system at density $\zeta$ by a fixed deterministic procedure that never inspects an unused instruction; its range $\cR$ is finite almost surely since $\zeta < \zeta_g^+$. Condition on the toppling sequence of the procedure, on the instructions that it consumes, and on the indicators $\mathbf{1}\{U_v \leq \zeta\}$ for $v \in \cR$. Conditionally, the unused instructions and the variables $U_v$ are independent, the unused instructions and the variables $U_v$ for $v \notin \cR$ have their original laws, and for each $v \in \cR$ with $U_v > \zeta$ the variable $U_v$ is uniform on $(\zeta, 1]$, so the event $\{U_v \leq \zeta_2\}$ has probability $\nf{(\zeta_2 - \zeta)}{(1-\zeta)}$.
+
+        \emph{Step 2.} We construct, inside the system at density $\zeta_2$, independent copies of the system at density $\zeta$. Call a vertex $v$ a \textbf{candidate} when $v \in B(\cR)$ and $U_v > \zeta$, and call a candidate \textbf{marked} when $U_v \leq \zeta_2$. Fix an integer $M \geq 1$, retain the first $M$ candidates in the breadth-first order of $\cR$, let $G$ be the set of marked retained candidates, and for each $v \in G$ fix a child $c(v)$ of $v$ outside $\cR$. The initial configuration at density $\zeta_2$ contains the configuration at density $\zeta$ together with one sleeping particle at every vertex of $G$. Every system constructed below is a reduced system of the system at density $\zeta_2$, so by Lemma~\ref{lem:reduction} every vertex that it visits belongs to the range at density $\zeta_2$.
+
+        By Lemma~\ref{lem:replay}, the toppling sequence of the procedure is legal for the configuration with the additional particles at the vertices of $G$, consumes the same instructions, and ends with an active particle at every vertex of $G$. Topple each $v \in G$ once more, in breadth-first order. The instruction that this toppling consumes is unused. Call the toppling a \textbf{success} when this instruction is a jump to $c(v)$. Conditionally, the successes at distinct vertices of $G$ are independent and each has probability $\nf{1}{d(1+\lambda)}$. A success sends one particle to $c(v)$. Remove every other particle, and remove this particle if it jumps from $c(v)$ to $v$. The subtree of $\HH_d$ below $c(v)$ is disjoint from $\cR$ and from the subtrees of the other successes, and its stacks and its variables $U$ are unrevealed. With sleeping particles placed at density $\zeta$, the remaining system in this subtree is therefore a copy of the system at density $\zeta$ on $\HH_d$, the events $\{U \leq \zeta_2\}$ at its initially empty vertices are unrevealed, and the copies for distinct successes are independent. Iterating the construction inside each copy gives a Galton--Watson process in which each individual is a copy of the system at density $\zeta$ and the children of an individual are its successes. The mean number of children is
+        \begin{equation*}
+            m_M \coloneqq \frac{\zeta_2 - \zeta}{d(1+\lambda)(1-\zeta)} \E_\zeta \min\bigl\{M, \bigl|\{v \in B(\cR) : \eta_v = 0\}\bigr|\bigr\}\,.
+        \end{equation*}
+
+        \emph{Step 3.} We show that $m_M \leq 1$ and deduce the theorem. If $m_M > 1$, then the Galton--Watson process survives with positive probability and produces infinitely many copies started at distinct vertices, all of which belong to the range at density $\zeta_2$. This contradicts $\zeta_2 < \zeta_g^+$. Hence $m_M \leq 1$ for every $M$. Letting $M \to \infty$, monotone convergence and Lemma~\ref{lem:vacancy} give
+        \begin{equation*}
+            1 \geq \frac{\zeta_2 - \zeta}{d(1+\lambda)(1-\zeta)} \cdot \frac{(1-\zeta)(d-2)}{d-1} \chi(\zeta) = \frac{(d-2)(\zeta_2 - \zeta)}{d(d-1)(1+\lambda)} \chi(\zeta)\,.
+        \end{equation*}
+        Letting $\zeta_2$ increase to $\zeta_g^+$ completes the proof.
+    \end{proof}
+
+    \begin{corollary}\label{cor:directional-half}
+        Let $d \geq 3$ and $\lambda > 0$. Then the following statements hold.
+        \begin{enumerate}[label=(\roman*)]
+            \item The thresholds satisfy $L \leq \zeta_g \leq \zeta_g^+$, where $L$ is defined in~\eqref{eq:L}.
+            \item For every $0 \leq \zeta < \zeta_g^+$ and every $n \geq 1$, on $\HH_d$ every vertex $x$ at depth $n$ satisfies
+            \begin{equation*}
+                \P_\zeta(x \in \cR) \leq \frac{d(1+\lambda)}{(d-2)(\zeta_g^+ - \zeta)(d-1)^{n-1}}\,.
+            \end{equation*}
+        \end{enumerate}
+    \end{corollary}
+    \begin{proof}
+        Embed $\HH_d$ into $\T_d$ by choosing a neighbor of the root of $\T_d$ as the parent. The system on $\HH_d$ is a reduced system of the system on $\T_d$, obtained by removing the sleeping particles on the side of the parent and every particle that crosses the parent edge. By Lemma~\ref{lem:reduction}, an infinite range on $\HH_d$ forces an infinite range on $\T_d$, so $\zeta_g \leq \zeta_g^+$, and $\zeta_g \geq L$ by Theorem~\ref{thm:susceptibility}. For~(ii), the automorphisms of $\HH_d$ that fix the root act transitively on the $(d-1)^n$ vertices at depth $n$ and preserve the law of $\cR$, so $\P_\zeta(x \in \cR)$ is at most $(d-1)^{-n} \chi(\zeta)$, and Theorem~\ref{thm:halftree} applies.
+    \end{proof}
+
+    \section{Local fixation at high degree}\label{sec:fixation}
+
+    In this section we prove Theorem~\ref{thm:fixation}, which asserts that on $\T_d$, at every sleep rate, almost surely every vertex topples finitely often whenever
+    \begin{equation*}
+        2\sqrt{(d-1)(1+\zeta)} < d\,.
+    \end{equation*}
+    This condition is equivalent to $\zeta < \nf{(d-2)^2}{4(d-1)}$, and the right side exceeds $1$ exactly when $d \geq 7$. The proof has four parts. Lemma~\ref{lem:sleep-removal} compares the activated random walk with the system obtained by deleting all sleep instructions. Lemma~\ref{lem:frog} identifies that system with a frog model. Lemma~\ref{lem:brw} dominates the frog model by a branching random walk that creates particles only on jumps away from the root. The proof of Theorem~\ref{thm:fixation} bounds the expected number of visits of the branching random walk to a vertex. This last computation is the one by which Hoffman, Johnson, and Junge~\cite[Proposition~18]{HJJ} proved transience of the frog model with one particle per site on the rooted tree in which every vertex has at least six children. A vertex with six children has degree seven, so at $\zeta = 1$ the condition $d \geq 7$ is theirs; for general $\zeta$ a jump away from the root produces $1+\zeta$ particles on average instead of $2$.
+
+    Throughout this section the graph is $\T_d$. For a finite connected set $K$ of vertices containing the root and a vertex $x \in K$, let $m_K(x)$ be the supremum, over legal toppling sequences that topple only vertices of $K$, of the number of topplings at $x$. By the abelian property, $m_K(x)$ is the number of instructions consumed at $x$ when the configuration is stabilized in $K$ with the particles outside $K$ frozen, and $m_K$ is nondecreasing in $K$ and in the initial configuration~\cite[Lemma~2.5]{Rol}. A vertex $x$ topples finitely often exactly when $\sup_K m_K(x)$ is finite. The \textbf{sleep-free system} has the same initial configuration and, at each vertex, the stack obtained by deleting every sleep instruction. Its instructions are independent uniform jumps, so it is the activated random walk with sleep rate zero, and we write $m^0_K$ for the corresponding numbers of topplings. A jump is \textbf{outward} when it increases the distance to the root.
+
+    \begin{lemma}[Sleep removal]\label{lem:sleep-removal}
+        Fix a realization of the instruction stacks and of the initial configuration on $\T_d$, let $K$ be a finite connected set of vertices containing the root, and let $\alpha$ be a legal toppling sequence for the activated random walk that topples only vertices of $K$. Then the subsequence of $\alpha$ formed by the topplings that consume jump instructions is legal for the sleep-free system, and it consumes at every vertex the jump instructions that $\alpha$ consumes there. In particular, $\alpha$ consumes at most $m^0_K(x)$ jump instructions at every vertex $x \in K$.
+    \end{lemma}
+    \begin{proof}
+        Execute $\alpha$ in the activated random walk and its subsequence in the sleep-free system. We show by induction along $\alpha$ that four properties hold after each toppling.
+        \begin{enumerate}[label=(\alph*)]
+            \item The executed part of the subsequence is legal for the sleep-free system.
+            \item Every vertex holds the same number of particles in the two systems.
+            \item The two systems have consumed the same jump instructions at every vertex.
+            \item In the sleep-free system, every particle at the root or at a vertex that has received a particle by a jump is active, and every other vertex holds its initial sleeping particle if it has one.
+        \end{enumerate}
+        All four hold initially, since the external particle wakes the sleeping particle at the root if there is one.
+
+        A toppling that consumes a sleep instruction changes no number of particles and is not in the subsequence, so the four properties are preserved. Consider a toppling of a vertex $x$ that consumes a jump instruction toward $y$. The activated random walk holds an active particle at $x$. A particle is active only at the root, or at a vertex that has received a particle by a jump, so $x$ is such a vertex. By~(d) and~(b), the sleep-free system holds an active particle at $x$, so the toppling is legal for it, and by~(c) it consumes the same jump instruction toward $y$. Both systems move one particle to $y$, which wakes the sleeping particle at $y$ if there is one, so the four properties are preserved. The last assertion of the lemma follows from the definition of $m^0_K(x)$ as a supremum over legal toppling sequences.
+    \end{proof}
+
+    The sleep-free system is a frog model. Fix the initial sleeping particles and give every particle an infinite path: the paths are independent simple random walks on $\T_d$, one for the external particle and one for each sleeping particle, and they are independent of the initial condition. The \textbf{frog model killed outside $K$} runs in rounds. Initially the external particle, and the particle at the root if there is one, are active at the root. In each round every active particle makes the next step of its path, in a fixed order. A particle that steps outside $K$ is removed. A particle that steps onto a vertex of $K$ that was not visited before wakes the sleeping particle there if there is one, and the woken particle makes its first step in the next round. We use two properties of this process. It terminates almost surely: at most $|K|+1$ particles ever move, and the distance of each path from the root increases with probability at least $\nf{(d-1)}{d}$ at every step, so every path leaves the finite set $K$ almost surely. The first visit to every vertex other than the root arrives from its parent: the set of visited vertices is connected and contains the root, so a child of a vertex $y$ is not visited before $y$.
+
+    \begin{lemma}[Frog representation]\label{lem:frog}
+        Let $d \geq 3$ and $\zeta \in [0,1]$, and let $K$ be a finite connected set of vertices of $\T_d$ containing the root. Then the family $(m^0_K(x))_{x \in K}$ has the same law as the family of the numbers of steps out of the vertices $x \in K$ in the frog model killed outside $K$.
+    \end{lemma}
+    \begin{proof}
+        Consider the variant of the frog model killed outside $K$ in which a particle that is due to step from $x$ uses the next unused instruction of the sleep-free stack at $x$ instead of the next step of its path. The variant has the same law. Indeed, in both processes, conditionally on the initial condition and on all previous steps, the next step is uniform over the $d$ neighbors, because it reads either an unused step of a path or an unused instruction, and the choice of the particle that steps next is a deterministic function of the past.
+
+        Each step of the variant is a legal toppling of the sleep-free system: by induction the two processes hold the same particles at every vertex of $K$, with active particles of the frog model active in the sleep-free system, particles of the frog model at vertices not yet visited asleep in the sleep-free system, and removed particles of the frog model at vertices outside $K$ in the sleep-free system, which are never toppled. When the variant terminates, no active particle remains in $K$, so the configuration is stable in $K$, and by the abelian property the number of steps out of each $x \in K$ equals $m^0_K(x)$.
+    \end{proof}
+
+    Consider the following branching random walk on $\T_d$. At time zero one particle is at the root, and independently a second particle is at the root with probability $\zeta$. At each time step every particle jumps to a uniformly chosen neighbor, and no particle dies. Every outward jump creates one new particle at its target with probability $\zeta$, independently of everything else, and the new particle makes its first jump one time step later. For a vertex $x$, let $N_x$ be the number of pairs formed by a particle and a time at which this particle is at $x$.
+
+    \begin{lemma}[Branching domination]\label{lem:brw}
+        Let $d \geq 3$ and $\zeta \in [0,1]$, and let $K$ be a finite connected set of vertices of $\T_d$ containing the root. Then there is a coupling of the frog model killed outside $K$ with the branching random walk in which, for every $x \in K$, the number of steps out of $x$ in the frog model is at most $N_x$.
+    \end{lemma}
+    \begin{proof}
+        Identify the particles that are active initially in the frog model with the initial particles of the branching random walk, where the second initial particle exists exactly when the frog model has a particle at the root. When a particle of the frog model that has not been removed makes an outward step that is the first visit to a vertex $y$ of $K$, let the branching random walk create a particle at $y$ exactly when $\eta_y = 1$, and identify the created particle with the particle woken at $y$. For every other outward jump of the branching random walk, decide by an independent coin whether a particle is created, and let created particles that are not identified with particles of the frog model follow independent paths. A particle that the frog model removes continues in the branching random walk along the rest of its path.
+
+        The frog model in this construction is the frog model killed outside $K$. The other process has the law of the branching random walk. Indeed, every jump reads an unused step of a path, and every decision to create a particle reads either an independent coin or the value $\eta_y$ at a vertex $y$ that is visited for the first time. Each value $\eta_y$ is read at most once, since first visits are outward steps, so conditionally on the past every such decision creates a particle with probability $\zeta$. By induction, every particle of the frog model that has not been removed is at the same vertex as the particle identified with it at every time, so each step out of $x$ in the frog model corresponds to a distinct pair counted by $N_x$.
+    \end{proof}
+
+    \begin{theorem}\label{thm:fixation}
+        Let $d \geq 3$ and $\lambda > 0$, and let $\zeta \in [0,1]$ satisfy
+        \begin{equation*}
+            2\sqrt{(d-1)(1+\zeta)} < d\,.
+        \end{equation*}
+        Then, on $\T_d$, almost surely every vertex topples finitely often.
+    \end{theorem}
+    \begin{proof}
+        \emph{Step 1.} We show that $\E N_x < \infty$ for every vertex $x$. Let
+        \begin{equation*}
+            r \coloneqq \bigl((d-1)(1+\zeta)\bigr)^{-\nf{1}{2}}
+            \quad\text{and}\quad
+            \gamma \coloneqq \frac{2\sqrt{(d-1)(1+\zeta)}}{d}\,.
+        \end{equation*}
+        Then $0 < r < 1$ since $(d-1)(1+\zeta) \geq 2$, and $\gamma < 1$ by hypothesis. In the branching random walk, give a particle at distance $k$ from the root the weight $r^k$, and let $W_n$ be the sum of the weights of the particles at time $n$. A particle at a vertex other than the root jumps toward the root with probability $\nf{1}{d}$ and outward with probability $\nf{(d-1)}{d}$, and an outward jump creates a particle at its target with probability $\zeta$. The expected weight at time $n+1$ of the particle and of the particle that it creates is therefore its weight at time $n$ multiplied by
+        \begin{equation*}
+            \frac{1}{dr} + \frac{(d-1)(1+\zeta)r}{d} = \gamma\,.
+        \end{equation*}
+        A particle at the root jumps outward, and the corresponding factor is $(1+\zeta)r = \nf{d\gamma}{2(d-1)} \leq \gamma$. Hence the conditional expectation of $W_{n+1}$ given the process up to time $n$ is at most $\gamma W_n$, and $\E W_n \leq (1+\zeta)\gamma^n$. A particle at a vertex $x$ at distance $k$ from the root has weight $r^k$, so
+        \begin{equation*}
+            \E N_x \leq r^{-k} \sum_{n \geq 0} \E W_n \leq \frac{1+\zeta}{(1-\gamma)r^k}\,.
+        \end{equation*}
+
+        \emph{Step 2.} We deduce the theorem. Fix a vertex $x$ and let $K_n$ be the ball of radius $n$ about the root. By Lemmas~\ref{lem:frog} and~\ref{lem:brw}, the expectation of $m^0_{K_n}(x)$ is at most $\E N_x$ for every $n$. Since $m^0_{K_n}(x)$ is nondecreasing in $n$ and every finite set $K$ is contained in some $K_n$, it follows from Step~1 that $\sup_K m^0_K(x)$ is finite almost surely. By Lemma~\ref{lem:sleep-removal}, every legal toppling sequence for the activated random walk consumes at most $\sup_K m^0_K(x)$ jump instructions at $x$. Almost surely the stack at $x$ contains infinitely many jump instructions. On the event $\{\sup_K m^0_K(x) = M\}$, every legal toppling sequence therefore topples $x$ fewer times than the position in the stack at $x$ of the jump instruction number $M+1$. Hence $x$ topples finitely often almost surely, and the theorem follows since $\T_d$ is countable.
+    \end{proof}
+
+    \begin{corollary}\label{cor:high-degree}
+        The following statements hold.
+        \begin{enumerate}[label=(\roman*)]
+            \item Let $d \geq 7$, $\lambda > 0$ and $\zeta \in [0,1]$. Then, on $\T_d$, almost surely every vertex topples finitely often. In particular $\zeta_\ell = \infty$.
+            \item Let $d \geq 3$ and $\lambda > 0$. Then, on $\T_d$, the range is infinite $\P_1$-almost surely.
+        \end{enumerate}
+    \end{corollary}
+    \begin{proof}
+        The inequality $2\sqrt{2(d-1)} < d$ is equivalent to $d^2 - 8d + 8 > 0$, which holds for every integer $d \geq 7$, so the hypothesis of Theorem~\ref{thm:fixation} holds for every $\zeta \leq 1$. This gives~(i). For~(ii), suppose that the range $\cR$ is finite with positive probability at $\zeta = 1$. On this event the system stabilizes, and the external particle and the $|\cR|$ particles placed at the vertices of $\cR$ never leave $\cR$, since a particle that leaves $\cR$ is active at a vertex outside $\cR$. A stable configuration holds at most one particle per vertex, so $\cR$ holds at most $|\cR|$ particles, a contradiction.
+    \end{proof}
+
+    By Corollary~\ref{cor:high-degree}, for $d \geq 7$ and $\zeta = 1$ the range is infinite almost surely while every vertex topples finitely often. Theorem~\ref{thm:fixation} holds at every sleep rate and gives no lower bound on the number of topplings. For $d = 3, 4, 5, 6$ it applies to densities below $\nf{1}{8}$, $\nf{1}{3}$, $\nf{9}{16}$ and $\nf{4}{5}$, respectively, and gives no information above them. Section~\ref{sec:low-degree-fixation} proves local fixation at these four densities, at every density on $\T_6$, and at every density on $\T_3$, $\T_4$, $\T_5$ when the sleep rate is large.
+
+    \noindent\textit{Empirical observation.} On $\T_7$ with $\lambda = 1$ and $\zeta = 1$, each of $330$ simulated runs was stopped at a cap on the number of consumed instructions, $10^6$ for $300$ runs and $10^7$ for $30$ runs. Every run reached its cap, with a range of about $4 \times 10^5$ sites at the first cap and $4 \times 10^6$ at the second. In no run did the root topple after the first $10^4$ instructions, and the number of topplings at the root has mean near $4$ and maximum $21$. On $\T_3$ with the same parameters, the root toppled after the first $10^4$ instructions in $15$ of $110$ runs, and in none of the $10$ runs with cap $10^7$ did it topple after the first $10^5$ instructions. These runs do not distinguish slow growth of the number of topplings at the root of $\T_3$ from fixation.
+
+    \section{Single-block estimates for the sphere arm}\label{sec:obstructions}
+
+    In this section we prove three statements about one vertex, or one finite set of vertices, from which particles are removed when they leave. They bear on Problem~\ref{prob:sphere-arm}, which asks for exponential decay in $n$ of the probability of the sphere arm. Connectedness of the range gives
+    \begin{equation}\label{eq:radial-trivial}
+        \P_\zeta\bigl(\cR \cap S_n \neq \varnothing\bigr) \leq \frac{\E_\zeta|\cR|}{n+1}\,,
+    \end{equation}
+    since a connected set that contains the root and meets $S_n$ has at least $n+1$ vertices. Summing the bound of Corollary~\ref{cor:directional-full} over the $d(d-1)^{n-1}$ vertices of $S_n$ gives a bound that does not decay in $n$.
+
+    A natural approach is to cut the tree into blocks and to dominate the avalanche by a process that restarts from a fresh block each time a particle enters one, as in the proof of sharpness for the frog model with death by Angel, de la Riva, Hermon, and Shi~\cite{ADHS}. Proposition~\ref{prop:one-site} shows that such a process does not dominate activated random walk when a block that is visited again is replaced by a fresh one.
+
+    \begin{proposition}\label{prop:one-site}
+        Let $\lambda > 0$, and consider a single empty vertex at which every jump instruction removes the particle that jumps. Then the following statements hold.
+        \begin{enumerate}[label=(\roman*)]
+            \item Add one active particle and topple the vertex until it is stable, then add a second active particle and topple the vertex until it is stable. Then almost surely at least one particle is removed.
+            \item Add one active particle to each of two independent copies of the vertex and topple each copy until it is stable. Then with probability $s^2$ no particle is removed.
+        \end{enumerate}
+    \end{proposition}
+    \begin{proof}
+        Each instruction is a sleep instruction with probability $s$ and a jump instruction otherwise. In~(i), the first particle is toppled until it falls asleep or is removed. If it falls asleep, then the second particle wakes it, the vertex holds two active particles, sleep instructions have no effect, and the next jump instruction removes a particle. In~(ii), the particle in each copy stays exactly when the first instruction of that copy is a sleep instruction.
+    \end{proof}
+
+    The next proposition gives the law of the state in which one vertex is left after it is stabilized. Its hypothesis on the unused instructions holds after every toppling procedure that never inspects an unused instruction.
+
+    \begin{proposition}[Stabilizing one vertex]\label{prop:one-site-refresh}
+        Let $d \geq 3$, $\lambda > 0$, $r \in \{0,1\}$, and let $k \geq 1$ be an integer. Consider a single vertex of $\T_d$ at which every jump instruction removes the particle that jumps, in a stable state with $r$ sleeping particles, and suppose that conditionally on the past its unused instructions are independent with their original law. Add $k$ active particles and topple the vertex until it is stable. Let $B$ be the number of particles at the vertex in the final state, and let $J$ be the number of particles removed. Then the following statements hold.
+        \begin{enumerate}[label=(\roman*)]
+            \item The variable $B$ is Bernoulli$(s)$ and independent of the past.
+            \item The number of particles removed is $J = k + r - B$.
+            \item Conditionally on the past and on the instructions consumed, the unused instructions are independent with their original law.
+        \end{enumerate}
+    \end{proposition}
+    \begin{proof}
+        The vertex holds $k+r$ active particles after the $k$ particles are added. While at least two particles remain, sleep instructions have no effect, so the first $k+r-1$ jump instructions remove $k+r-1$ particles. When one particle remains, the next instruction puts it to sleep with probability $s$ and removes it with probability $1-s$. This gives~(i) and~(ii). The number of instructions consumed is a stopping time for the sequence of unused instructions, which gives~(iii).
+    \end{proof}
+
+    Proposition~\ref{prop:one-site-refresh} concerns the stabilization of one vertex while all other vertices are frozen. In a finite avalanche, repeating such stabilizations of single vertices until no active particle remains is a legal stabilizing sequence, so by the abelian property it produces the final configuration. A legal toppling sequence that alternates topplings at several vertices need not pass through the same intermediate configurations.
+
+    The last proposition bounds exponential moments of the numbers of particles that leave a finite set of vertices through each boundary edge, uniformly in the state of the set. For a finite connected set $K$ of vertices of $\T_d$, let $\partial_E K$ be the set of ordered pairs $(x,y)$ of adjacent vertices with $x \in K$ and $y \notin K$.
+
+    \begin{proposition}[Exits from a block]\label{prop:large-batch}
+        Let $d \geq 3$ and $\lambda > 0$, and let $K$ be a finite connected set of $N \geq 1$ vertices of $\T_d$. Suppose that a past that never inspects an unused instruction has left a stable configuration in $K$ with at most one sleeping particle per vertex, and that conditionally on this past the unused instructions at the vertices of $K$ are independent with their original laws. Let $k \geq 1$ be an integer, add $k$ active particles at vertices of $K$ determined by the past, and stabilize in $K$, removing every particle that crosses an edge of $\partial_E K$. For $e \in \partial_E K$ let $J_e$ be the number of particles removed across $e$. Then, for every $A > 1$,
+        \begin{equation}\label{eq:large-batch}
+            \E\Bigl[\sum_{e \in \partial_E K} A^{J_e} \Bigm| \text{past}\Bigr] \leq |\partial_E K| A^N \Bigl(1 + \frac{A-1}{d-1}\Bigr)^k\,.
+        \end{equation}
+    \end{proposition}
+    \begin{proof}
+        \emph{Step 1.} We show that the numbers $J_e$ are at most the numbers of exits across the edges $e$ of at most $k+N$ independent simple random walks. Delete every sleep instruction from the unused instructions at each vertex of $K$, keeping the order of the jump instructions, and start a sleep-free system with the same particles, all active. Fix a legal toppling sequence that stabilizes the activated random walk in $K$, and delete from it every toppling that consumes a sleep instruction. The remaining sequence is legal for the sleep-free system: a sleep instruction moves no particle, so after each jump the two systems hold the same number of particles at every vertex, and each jump of the activated random walk consumes the same jump instruction in the sleep-free system. This sequence removes the same number of particles across each edge of $\partial_E K$ as the stabilization of the activated random walk. Continue it until every particle of the sleep-free system has left $K$; the number of particles removed across $e$ is then at least $J_e$. Conditionally on the past, the jump instructions are independent and uniform. By the abelian property, the particles of the sleep-free system may be moved one at a time until each of them leaves $K$, so the numbers of particles removed across the edges of $\partial_E K$ have the joint law of the numbers of exits of independent simple random walks, one started at the position of each added particle and of each sleeping particle.
+
+        \emph{Step 2.} We show that a simple random walk started in $K$ leaves $K$ across a given edge with probability at most $\nf{1}{(d-1)}$. Fix $e = (v,w) \in \partial_E K$, and for $x \in K$ let $h_e(x)$ be the probability that a simple random walk started at $x$ leaves $K$ for the first time across $e$. Such a walk visits $v$ before it leaves across $e$, so $h_e(x) \leq h_e(v)$. A simple random walk on $\T_d$ started at a neighbor of $v$ visits $v$ with probability $\nf{1}{(d-1)}$, so $h_e(u) \leq \nf{h_e(v)}{(d-1)}$ for every neighbor $u$ of $v$ in $K$. The first jump from $v$ crosses $e$ with probability $\nf{1}{d}$, and $v$ has at most $d-1$ neighbors in $K$. Hence
+        \begin{equation*}
+            h_e(v) \leq \frac{1}{d} + \frac{d-1}{d} \cdot \frac{h_e(v)}{d-1} = \frac{1 + h_e(v)}{d}\,,
+        \end{equation*}
+        and therefore $h_e(x) \leq h_e(v) \leq \nf{1}{(d-1)}$ for every $x \in K$.
+
+        \emph{Step 3.} We prove~\eqref{eq:large-batch}. By Steps~1 and~2 and the independence of the walks, for each $e \in \partial_E K$ the conditional expectation of $A^{J_e}$ given the past is at most
+        \begin{equation*}
+            A^N \Bigl(1 + \frac{A-1}{d-1}\Bigr)^k\,,
+        \end{equation*}
+        where $A^N$ bounds the contribution of the at most $N$ walks started at sleeping particles and the other factor bounds the contribution of the $k$ walks started at added particles. Summing over $e$ gives~\eqref{eq:large-batch}.
+    \end{proof}
+
+    With
+    \begin{equation*}
+        q_A \coloneqq \frac{1}{d-1} + \frac{d-2}{(d-1)A}\,,
+    \end{equation*}
+    which is smaller than $1$, the right side of~\eqref{eq:large-batch} equals $|\partial_E K| A^{N+k} q_A^k$. Thus, if $k$ particles that enter $K$ together are given the weight $A^k$ and $j$ particles that leave across one edge are given the weight $A^j$, then the expected total weight of the particles that leave is at most $|\partial_E K| A^N q_A^k$ times the weight of the particles that enter. This factor tends to zero as $k \to \infty$, uniformly over the stable configuration and the past. It involves neither $\zeta$ nor $\lambda$, and since $A q_A > 1$ it is smaller than $1$ only when $k > N$. The hypothesis on the unused instructions cannot be dropped: conditionally on the event that the next $k$ unused instructions at one vertex are jumps across one edge of $\partial_E K$, all $k$ particles can leave across that edge. None of the three propositions controls particles that leave a set and later return to it.
+
+    \section{Survival above explicit densities}\label{sec:survival}
+
+    In this section we prove Theorem~\ref{thm:upper}, which gives three explicit upper bounds on $\zeta_g^+$, and hence on $\zeta_g$ by Corollary~\ref{cor:directional-half}. With Theorem~\ref{thm:susceptibility} they determine the order of $\zeta_g$ as $\lambda \to 0$ and the order of $\zeta_g - s$ as $d \to \infty$. Throughout this section the graph is $\HH_d$, except in Proposition~\ref{prop:monotone}, and
+    \begin{equation*}
+        a_d \coloneqq \frac{(d-2)^3}{d(d-1)}\,.
+    \end{equation*}
+
+    Each bound comes from a Galton--Watson process inside the system on $\HH_d$, constructed as follows. Starting from the initial condition, perform a legal toppling sequence that never inspects an unused instruction, and remove particles according to a rule specified in each case, until the following holds for a finite connected set $V$ of vertices containing the root: every vertex toppled so far belongs to $V$, no particle remains at a vertex of $V$, and the particles that have jumped out of $V$ and have not been removed have jumped to distinct children, outside $V$, of vertices of $V$. Call these children the \textbf{offspring} of the root. The subtrees below distinct offspring are disjoint, and their stacks and initial occupations have not been inspected. If every particle that jumps from an offspring to its parent is removed, then each offspring is the root of an independent copy of the system on $\HH_d$, in which the construction is repeated. The vertices obtained in this way form a Galton--Watson process, and by Lemma~\ref{lem:reduction} all of them belong to the range. Hence, if the expected number of offspring of the root is larger than $1$, then the range is infinite with positive probability.
+
+    The second and third bounds use the following estimate. By the proof of Lemma~\ref{lem:vacancy}, a finite connected set $V$ of vertices of $\HH_d$ containing the root has $(d-2)|V| + 1$ pairs formed by a vertex of $V$ and a child of that vertex outside $V$.
+
+    \begin{lemma}\label{lem:walk-range}
+        Let $d \geq 3$ and let $n \geq 0$ be an integer. Let $V_n$ be the set of vertices of $\HH_d$ visited by a simple random walk that starts at the root and is stopped when it jumps along the parent edge or after $n$ jumps. Then
+        \begin{equation*}
+            \E\bigl[(d-2)|V_n| + 1\bigr] \geq d - 1 + a_d n\,.
+        \end{equation*}
+    \end{lemma}
+    \begin{proof}
+        Let $\tau$ be the number of the jump along the parent edge, with $\tau = \infty$ if there is none, and let $D_j$ be the depth of the walk after $j$ jumps, with depth $-1$ after the jump along the parent edge. Before time $\tau$ each jump increases the depth by $1$ with probability $\nf{(d-1)}{d}$ and decreases it by $1$ otherwise, so $\E D_{\tau \wedge n} = \nf{(d-2)}{d}$ times $\E(\tau \wedge n)$. The walk never jumps along the parent edge with probability $\nf{(d-2)}{(d-1)}$, so $\E(\tau \wedge n) \geq \nf{(d-2)n}{(d-1)}$. The visited set contains the path from the root to the position of the walk, so $|V_n| \geq 1 + D_{\tau \wedge n}$. Hence $\E|V_n| \geq 1 + \nf{(d-2)^2 n}{d(d-1)}$, which gives the lemma.
+    \end{proof}
+
+    \begin{theorem}\label{thm:upper}
+        Let $d \geq 3$ and $\lambda > 0$. Then the following statements hold.
+        \begin{enumerate}[label=(\roman*)]
+            \item The threshold on $\HH_d$ satisfies
+            \begin{equation*}
+                \zeta_g^+ \leq \frac{d\bigl(1 + (d-1)s\bigr)}{(d-1)(d-1+s)}\,.
+            \end{equation*}
+            \item For every integer $n \geq 0$,
+            \begin{equation*}
+                \zeta_g^+ \leq \frac{d(1+\lambda)^{n+1}}{d - 1 + a_d n}\,.
+            \end{equation*}
+            \item For every integer $n \geq 0$,
+            \begin{equation*}
+                \zeta_g^+ \leq \Bigl(\frac{d(1+\lambda)}{d - 1 + a_d n}\Bigr)^{\nf{1}{(n+1)}}\,.
+            \end{equation*}
+            In particular $\zeta_g^+ < 1$.
+        \end{enumerate}
+    \end{theorem}
+    \begin{proof}
+        In each step we specify the toppling sequence and the rule for removing particles in the construction above, and we compute the expected number of offspring of the root. Step~3 does not use Steps~1 and~2 and gives $\zeta_g^+ < 1$. A bound in~(i), (ii) or~(iii) whose right side is at least $1$ follows from this, so in each step it suffices to consider densities $\zeta \leq 1$ that are larger than the right side.
+
+        \emph{Step 1.} We prove~(i). Stabilize the root with all other vertices frozen. By Proposition~\ref{prop:one-site-refresh}, whose proof applies to the root of $\HH_d$, the number of particles that jump from the root is $1 + \eta_o - B$, where $B$ is a Bernoulli$(s)$ variable independent of $\eta_o$. The number of instructions consumed depends only on which instructions are sleep instructions, so the directions of the jumps are independent and uniform over the $d$ directions. Remove the particles that jump along the parent edge, the particle that stays at the root, and the second particle to jump to a child when two particles jump to the same child. The offspring are the children of the root that receive a particle. Two particles jump with probability $\zeta(1-s)$, and they jump to the same child with probability $\nf{(d-1)}{d^2}$. The expected number of offspring is therefore
+        \begin{equation*}
+            \frac{d-1}{d}(1 + \zeta - s) - \frac{(d-1)\zeta(1-s)}{d^2} = \frac{d-1}{d}\Bigl(1 - s + \frac{\zeta(d-1+s)}{d}\Bigr)\,,
+        \end{equation*}
+        which is larger than $1$ exactly when $\zeta$ is larger than the right side of~(i).
+
+        \emph{Step 2.} We prove~(ii). Topple the vertex that holds the external particle, moving the external particle when the instruction is a jump, until the external particle has made $n$ jumps or has jumped along the parent edge. No other vertex is toppled. If one of the instructions consumed is a sleep instruction, then remove all particles. Realize each instruction as a uniform direction together with an independent mark that is present with probability $s$, the instruction being a sleep instruction when the mark is present. Following the directions and ignoring the marks defines the stopped walk of Lemma~\ref{lem:walk-range}, with set of visited vertices $V_n$, and this walk reads at most $n$ instructions. Conditionally on the walk, none of these instructions is marked with probability at least $(1-s)^n$, independently of the initial occupations, and on this event the external particle follows the walk. Then remove the external particle. Each vertex $v \in V_n$ with $\eta_v = 1$ now holds one active particle. Topple each such vertex once. If its instruction is a jump to a child outside $V_n$, then keep the particle, and otherwise remove it. Conditionally on the walk, a vertex $v \in V_n$ with $c_v$ children outside $V_n$ has a child among the offspring with probability $\nf{\zeta(1-s)c_v}{d}$, and the numbers $c_v$ sum to $(d-2)|V_n| + 1$. By Lemma~\ref{lem:walk-range}, the expected number of offspring is at least
+        \begin{equation*}
+            \frac{\zeta(1-s)^{n+1}(d - 1 + a_d n)}{d}\,,
+        \end{equation*}
+        which is larger than $1$ when $\zeta$ is larger than the right side of~(ii), since $1 - s = \nf{1}{(1+\lambda)}$.
+
+        \emph{Step 3.} We prove~(iii). Proceed as in Step~2 with two changes. If the external particle visits a vertex $v$ with $\eta_v = 0$, the root included, then remove all particles. Otherwise the vertex that holds the external particle holds at least two active particles, so sleep instructions have no effect there, and this vertex is toppled until a jump instruction moves the external particle. The positions of the external particle then form the stopped walk of Lemma~\ref{lem:walk-range} whatever the sleep instructions are, and conditionally on the walk every visited vertex is occupied with probability $\zeta^{|V_n|} \geq \zeta^{n+1}$. After the external particle is removed, every vertex of $V_n$ holds one active particle, and toppling each of them once as in Step~2 gives an expected number of offspring at least
+        \begin{equation*}
+            \frac{(1-s)\zeta^{n+1}(d - 1 + a_d n)}{d}\,.
+        \end{equation*}
+        This is larger than $1$ when $\zeta$ is larger than the right side of~(iii), and the right side of~(iii) is smaller than $1$ when $d - 1 + a_d n > d(1+\lambda)$.
+    \end{proof}
+
+    \begin{corollary}\label{cor:orders}
+        The following statements hold, and they also hold with $\zeta_g^+$ in place of $\zeta_g$.
+        \begin{enumerate}[label=(\roman*)]
+            \item For every $d \geq 3$, as $\lambda \to 0$,
+            \begin{equation*}
+                \frac{d}{d-1} \leq \liminf \frac{\zeta_g}{\lambda} \leq \limsup \frac{\zeta_g}{\lambda} \leq \frac{e d^2 (d-1)}{(d-2)^3}\,.
+            \end{equation*}
+            \item For every $\lambda > 0$, as $d \to \infty$,
+            \begin{equation*}
+                s(1-s)^2 \leq \liminf d(\zeta_g - s) \leq \limsup d(\zeta_g - s) \leq 1 + s(1-s)\,.
+            \end{equation*}
+            \item For every $d \geq 3$, as $\lambda \to \infty$,
+            \begin{equation*}
+                \frac{(d-2)^3}{e d^2 (d-1)} \leq \liminf \lambda(1 - \zeta_g) \leq \limsup \lambda(1 - \zeta_g) \leq 1\,.
+            \end{equation*}
+        \end{enumerate}
+    \end{corollary}
+    \begin{proof}[Sketch of the proof]
+        By Theorem~\ref{thm:susceptibility} and Corollary~\ref{cor:directional-half}, $L \leq \zeta_g \leq \zeta_g^+$, so it suffices to bound $L$ from below and $\zeta_g^+$ from above. For~(i), $\nf{L}{\lambda} \to \nf{d}{(d-1)}$, and the bound of Theorem~\ref{thm:upper}~(ii) with $n$ the smallest integer at least $\nf{1}{\lambda}$, divided by $\lambda$, converges to $\nf{ed}{a_d}$. For~(ii), $L = s + \nf{s(1-s)^2}{d} + O(d^{-2})$, and the bound of Theorem~\ref{thm:upper}~(i) equals $s + \nf{(1 + s(1-s))}{d} + O(d^{-2})$. For~(iii), $\lambda(1 - L) \to 1$, and for the smallest integer $n$ with $d - 1 + a_d n \geq e d(1+\lambda)$ the bound of Theorem~\ref{thm:upper}~(iii) is at most $e^{-\nf{1}{(n+1)}}$, while $\nf{n}{\lambda} \to \nf{ed}{a_d}$.
+    \end{proof}
+
+    The thresholds are monotone in the sleep rate. For the fixed-energy critical density this is~\cite[Theorem~2.14]{Rol}.
+
+    \begin{proposition}[Monotonicity in the sleep rate]\label{prop:monotone}
+        Let $d \geq 3$, $\zeta \in [0,1]$ and $0 < \lambda_1 < \lambda_2$. Then, on each of $\T_d$ and $\HH_d$, there is a coupling of the systems with sleep rates $\lambda_1$ and $\lambda_2$ and the same initial condition in which the range at sleep rate $\lambda_2$ is contained in the range at sleep rate $\lambda_1$. In particular $\zeta_g$ and $\zeta_g^+$ are nondecreasing in $\lambda$.
+    \end{proposition}
+    \begin{proof}
+        Sample the stacks at sleep rate $\lambda_2$, and delete each sleep instruction independently with probability $1 - \nf{\lambda_1}{\lambda_2}$. The remaining instructions at each vertex are independent, and each is a sleep instruction with probability $\nf{\lambda_1}{(1+\lambda_1)}$, so they form stacks at sleep rate $\lambda_1$. Let a legal toppling sequence be performed in the system with the original stacks, and perform in the system with the remaining stacks the topplings of this sequence whose instruction was not deleted. We show by induction that after each step every vertex holds the same number of particles in the two systems, and that every particle that is active in the first system is active in the second. A jump instruction has the same effect in both systems. A sleep instruction that was not deleted puts a particle to sleep in the first system only when the vertex holds one particle, and then it does the same in the second system. A deleted sleep instruction changes the first system only, where it can only put a particle to sleep. Hence each toppling performed in the second system is legal, and every vertex that holds an active particle at some step in the first system holds one at the same step in the second.
+    \end{proof}
+
+    \section{Global and local survival}\label{sec:global-local}
+
+    In this section we prove Theorem~\ref{thm:min}, which asserts that $\zeta_g$ is the smaller of the threshold $\zeta_g^+$ on the half-tree and the threshold $\zeta_\ell$ for infinitely many topplings at the root. We deduce Theorem~\ref{thm:low-degree}, which gives, for each degree from $3$ to $6$ and for small sleep rates, densities at which the range is infinite with positive probability while almost surely every vertex topples finitely often. For $d \geq 6$ at every sleep rate, and for $d = 3, 4, 5$ at large sleep rates, every density larger than $\zeta_g$ has this property, by Corollary~\ref{cor:weak-phase}.
+
+    \begin{lemma}[Several particles at the root]\label{lem:seeds}
+        Let $d \geq 3$, $\lambda > 0$ and $0 < \zeta \leq 1$, and let $k \geq 1$ be an integer. On $\HH_d$, consider the system in which $k$ external active particles are placed at the root instead of one. If the range is finite almost surely for $k = 1$, then it is finite almost surely for every $k$.
+    \end{lemma}
+    \begin{proof}
+        It suffices to show that, if the range is infinite with positive probability with $k+1$ external particles, then it is infinite with positive probability with $k$ external particles. Start with $k$ external particles. With probability $\zeta$ the root holds a sleeping particle, and then it holds $k+1$ active particles. Topple the root until it holds no particle or is stable. While at least two particles remain, sleep instructions have no effect, and with probability $d^{-k}$ the first $k$ jump instructions point to one given child $c$ of the root. With probability $\nf{(1-s)}{d}$ the next instruction is a jump to $c$. On this event of probability $\zeta(1-s)d^{-(k+1)}$, the vertex $c$ has received $k+1$ active particles, no other particle is active, and no instruction and no initial occupation in the subtree below $c$ has been inspected. With every particle that jumps from $c$ to the root removed, the system in this subtree is a copy of the system on $\HH_d$ with $k+1$ external particles, and by Lemma~\ref{lem:reduction} its range is contained in the range of the system with $k$ external particles.
+    \end{proof}
+
+    \begin{theorem}\label{thm:min}
+        Let $d \geq 3$ and $\lambda > 0$. Then
+        \begin{equation*}
+            \zeta_g = \min\{\zeta_g^+, \zeta_\ell\}\,.
+        \end{equation*}
+    \end{theorem}
+    \begin{proof}
+        The inequality $\zeta_g \leq \zeta_\ell$ is in Section~\ref{sec:model} and $\zeta_g \leq \zeta_g^+$ is Corollary~\ref{cor:directional-half}. At $\zeta = 0$ the range is finite almost surely by Theorem~\ref{thm:susceptibility}. For the reverse inequality it therefore suffices to show that, for every $0 < \zeta < \min\{\zeta_g^+, \zeta_\ell\}$, on $\T_d$ the range is finite $\P_\zeta$-almost surely.
+
+        \emph{Step 1.} Let $c$ be a neighbor of the root of $\T_d$, and let $T_c$ be the subtree of $\T_d$ formed by $c$ and the vertices that $c$ separates from the root. With the edge from $c$ to the root as parent edge, $T_c$ is a copy of $\HH_d$. Let $\beta$ be a legal toppling sequence of the system on $\T_d$ that consumes at most $k$ jump instructions from the root to $c$. We show that every vertex of $T_c$ that holds an active particle at some step of $\beta$ belongs to the range of the system on $T_c$ with the same stacks and initial occupations and with $k$ external active particles at $c$. If $k = 0$, then no vertex of $T_c$ holds an active particle during $\beta$. Let $k \geq 1$, and perform in the system on $T_c$ the topplings of $\beta$ at vertices of $T_c$. After each step of $\beta$, let $p$ be $k$ minus the number of jump instructions from the root to $c$ consumed so far. We show by induction that after each step of $\beta$ the following three properties hold. Every vertex of $T_c$ holds at least as many active particles in the system on $T_c$ as in the system on $\T_d$. Every vertex of $T_c$ other than $c$ holds at least as many particles in the system on $T_c$ as in the system on $\T_d$, and $c$ holds at least $p$ more. If $p \geq 1$, then every particle at $c$ is active in the system on $T_c$. The three properties hold initially, since the $k$ external particles wake the sleeping particle at $c$ if there is one. A toppling outside $T_c$ that is not a jump from the root to $c$ changes nothing in $T_c$. A jump within $T_c$ moves one particle in each system and wakes the particles at its target, and a jump from $c$ to the root removes one particle from $c$ in each system. A sleep instruction at a vertex $x$ puts a particle to sleep in the system on $T_c$ only when that system holds one particle at $x$; then the system on $\T_d$ also holds one particle at $x$, which falls asleep, and either $x \neq c$ or $p = 0$. A sleep instruction that has no effect in the system on $T_c$ preserves the three properties. A jump from the root to $c$ adds one particle at $c$ in the system on $\T_d$, makes every particle at $c$ active there, and decreases $p$ by $1$; the three properties are preserved because, before this jump, $p \geq 1$ and every particle at $c$ is active in the system on $T_c$. In particular each toppling performed in the system on $T_c$ is legal.
+
+        \emph{Step 2.} We conclude. Since $\zeta < \zeta_\ell$, almost surely the root topples finitely often, so finitely many particles jump from the root to each of its neighbors. Since $\zeta < \zeta_g^+$, the range of the system on $\HH_d$ with one external particle is finite almost surely, so by Lemma~\ref{lem:seeds}, almost surely, for every neighbor $c$ of the root and every $k \geq 1$, the system on $T_c$ with $k$ external particles at $c$ has a finite range. By Step~1 the range of the system on $\T_d$ meets each of the $d$ subtrees $T_c$ in a finite set. Hence the range is finite almost surely.
+    \end{proof}
+
+    \begin{corollary}\label{cor:equal-thresholds}
+        Let $d \geq 3$ and $\lambda > 0$. If $d \geq 7$, or if $\zeta_g < \nf{(d-2)^2}{4(d-1)}$, then $\zeta_g = \zeta_g^+$.
+    \end{corollary}
+    \begin{proof}
+        By Theorem~\ref{thm:fixation}, $\zeta_\ell \geq \nf{(d-2)^2}{4(d-1)}$, and $\zeta_\ell = \infty$ for $d \geq 7$ by Corollary~\ref{cor:high-degree}. Since $\zeta_g \leq 1$ by Corollary~\ref{cor:high-degree}, it follows that $\zeta_g < \zeta_\ell$ in both cases, and Theorem~\ref{thm:min} gives $\zeta_g = \zeta_g^+$.
+    \end{proof}
+
+    \begin{theorem}\label{thm:low-degree}
+        Let $d$ and $\lambda > 0$ satisfy one of the following four conditions: $d = 3$ and $\lambda \leq \nf{1}{400}$; $d = 4$ and $\lambda \leq \nf{1}{50}$; $d = 5$ and $\lambda < \nf{16}{55}$; $d = 6$ and $\lambda < \nf{7}{6}$. Then
+        \begin{equation*}
+            \zeta_g = \zeta_g^+ < \frac{(d-2)^2}{4(d-1)} \leq \zeta_\ell\,,
+        \end{equation*}
+        and for every density $\zeta$ strictly between $\zeta_g$ and $\nf{(d-2)^2}{4(d-1)}$, on $\T_d$ the range is infinite with positive probability and almost surely every vertex topples finitely often.
+    \end{theorem}
+    \begin{proof}
+        We first show that $\zeta_g^+ < \nf{(d-2)^2}{4(d-1)}$. For $d = 5$ the bound of Theorem~\ref{thm:upper}~(i) is $\nf{5(1+4s)}{4(4+s)}$, which is smaller than $\nf{9}{16}$ exactly when $s < \nf{16}{71}$, that is, when $\lambda < \nf{16}{55}$. For $d = 6$ it is $\nf{6(1+5s)}{5(5+s)}$, which is smaller than $\nf{4}{5}$ exactly when $s < \nf{7}{13}$, that is, when $\lambda < \nf{7}{6}$. For $d = 3$ we have $a_3 = \nf{1}{6}$, and Theorem~\ref{thm:upper}~(ii) with $n = 400$ gives
+        \begin{equation*}
+            \zeta_g^+ \leq \frac{9(1+\lambda)^{401}}{206} \leq \frac{9 e^{401\lambda}}{206}\,,
+        \end{equation*}
+        which is smaller than $\nf{1}{8}$ for $\lambda \leq \nf{1}{400}$, since $e^{\nf{401}{400}} < 2.73$. For $d = 4$ we have $a_4 = \nf{2}{3}$, and Theorem~\ref{thm:upper}~(ii) with $n = 40$ gives
+        \begin{equation*}
+            \zeta_g^+ \leq \frac{12(1+\lambda)^{41}}{89} \leq \frac{12 e^{41\lambda}}{89}\,,
+        \end{equation*}
+        which is smaller than $\nf{1}{3}$ for $\lambda \leq \nf{1}{50}$, since $e^{\nf{41}{50}} < 2.28$.
+
+        By Theorem~\ref{thm:fixation}, $\zeta_\ell \geq \nf{(d-2)^2}{4(d-1)}$, and $\zeta_g = \zeta_g^+$ by Corollary~\ref{cor:equal-thresholds}. Let $\zeta$ lie strictly between $\zeta_g$ and $\nf{(d-2)^2}{4(d-1)}$. By Lemma~\ref{lem:reduction} the probability of an infinite range is nondecreasing in the density, so it is positive at $\zeta$, and by Theorem~\ref{thm:fixation} almost surely every vertex topples finitely often.
+    \end{proof}
+
+    \section{Local fixation at degree six and at large sleep rates}\label{sec:low-degree-fixation}
+
+    In this section we prove Theorem~\ref{thm:degree-six}, which asserts that on $\T_6$, at every density and every sleep rate, almost surely every vertex topples finitely often. We also prove Theorem~\ref{thm:large-rate}, which gives the same conclusion on $\T_d$ for every $d \geq 3$ when the sleep rate is large. Corollary~\ref{cor:weak-phase} deduces from Theorem~\ref{thm:min} that in these cases every density larger than $\zeta_g$ gives an infinite range with positive probability and local fixation. The proof of Theorem~\ref{thm:degree-six} combines Lemma~\ref{lem:sleep-removal} with a theorem of Hoffman, Johnson, and Junge on the frog model and a zero-one law of Kosygina and Zerner. The proof of Theorem~\ref{thm:large-rate} stabilizes one vertex at a time and follows a weighted count of the particles that wait to be stabilized. Throughout this section the graph is $\T_d$, and we use the numbers $m_K(x)$ and $m^0_K(x)$ of Section~\ref{sec:fixation}. The first lemma reduces local fixation to the root.
+
+    \begin{lemma}[From the root to every vertex]\label{lem:propagation}
+        Let $d \geq 3$, $\lambda > 0$ and $\zeta \in [0,1]$. Then, on $\T_d$, almost surely, if the root topples finitely often, then every vertex topples finitely often.
+    \end{lemma}
+    \begin{proof}
+        Almost surely the stack at every vertex contains infinitely many jump instructions toward each neighbor. Fix a realization of the stacks and of the initial configuration with this property. We show that if a vertex $x$ topples infinitely often, then so does every neighbor $y$ of $x$. Applied along the path from $x$ to the root, this gives the lemma.
+
+        Let $M \geq 0$ be an integer, and let $j$ be the position in the stack at $x$ of the jump instruction toward $y$ numbered $M+2$. Since $x$ topples infinitely often and $m_K$ is nondecreasing in $K$, there is a finite connected set $K$ of vertices containing the root, $x$ and $y$ with $m_K(x) \geq j$. When the configuration is stabilized in $K$ with the particles outside $K$ frozen, the vertex $x$ consumes its first $m_K(x)$ instructions, so at least $M+2$ particles jump from $x$ to $y$. A sleep instruction has an effect only on a particle that is alone at its vertex, so a vertex of a stable configuration holds at most one particle. Hence at least $M+1$ particles jump from $y$, and $m_K(y) \geq M+1$. Since $M$ is arbitrary, $y$ topples infinitely often.
+    \end{proof}
+
+    The first application includes the equality case in Theorem~\ref{thm:fixation}.
+
+    \begin{proposition}\label{prop:endpoint}
+        Let $d \geq 3$ and $\lambda > 0$, and let $\zeta \in [0,1]$ satisfy
+        \begin{equation*}
+            2\sqrt{(d-1)(1+\zeta)} = d\,.
+        \end{equation*}
+        Then, on $\T_d$, almost surely every vertex topples finitely often.
+    \end{proposition}
+    \begin{proof}
+        Let $r$, $\gamma$ and $W_n$ be as in the proof of Theorem~\ref{thm:fixation}, so that $\gamma = 1$ and $r = \nf{2}{d}$, and let $Z_n$ be the number of particles of the branching random walk at the root at time $n$. Step~1 of that proof shows that a particle at a vertex other than the root contributes to $W_{n+1}$, together with the particle that it creates, an expected weight equal to its weight at time $n$. It also shows that a particle at the root, whose weight is $1$, contributes the expected weight $(1+\zeta)r = \nf{d}{2(d-1)}$. Hence the conditional expectation of $W_{n+1}$ given the process up to time $n$ is at most $W_n - \nf{(d-2)Z_n}{2(d-1)}$. Taking expectations, summing over $0 \leq n < N$, and using $W_N \geq 0$ and $\E W_0 = 1 + \zeta$ gives
+        \begin{equation*}
+            \frac{d-2}{2(d-1)} \sum_{n=0}^{N-1} \E Z_n \leq 1 + \zeta\,.
+        \end{equation*}
+        Letting $N \to \infty$ gives $\E N_o \leq \nf{2(d-1)(1+\zeta)}{(d-2)}$. Step~2 of the proof of Theorem~\ref{thm:fixation}, applied with $x = o$, shows that the root topples finitely often almost surely, and Lemma~\ref{lem:propagation} gives the proposition.
+    \end{proof}
+
+    The equality in Proposition~\ref{prop:endpoint} holds exactly when $\zeta = \nf{(d-2)^2}{4(d-1)}$. This density lies in $[0,1]$ exactly when $3 \leq d \leq 6$, where it equals $\nf{1}{8}$, $\nf{1}{3}$, $\nf{9}{16}$, $\nf{4}{5}$.
+
+    \begin{theorem}\label{thm:degree-six}
+        Let $\lambda > 0$ and $\zeta \in [0,1]$. Then, on $\T_6$, almost surely every vertex topples finitely often. In particular $\zeta_\ell = \infty$ on $\T_6$ for every $\lambda > 0$.
+    \end{theorem}
+    \begin{proof}
+        \emph{Step 1.} We show that the frog model on $\T_6$ with one active particle at the root and one sleeping particle at every other vertex visits the root finitely often almost surely. In the frog model every particle has a path, which is a simple random walk started at its initial vertex, and the paths are independent. The active particles follow their paths, and a sleeping particle starts to follow its path once an active particle visits its vertex. Let $c$ be a neighbor of the root and let $G$ be the component of the root after the edge between the root and $c$ is deleted. In $G$ every vertex has $5$ children. Hoffman, Johnson, and Junge~\cite[Theorem~1(ii)]{HJJ} proved that the frog model on $G$ with one active particle at the root and one sleeping particle at every other vertex visits the root finitely often almost surely. Let $M$ be the number of steps out of the root in this process.
+
+        We construct paths on $\T_6$ from paths on $G$. Give each particle placed in $G$ a path on $G$, a sequence of coins that show heads with probability $\nf{1}{6}$, and a simple random walk on $\T_6$ started at $c$. Give each particle placed outside $G$ a simple random walk on $\T_6$ started at its vertex. All these are independent. The path on $\T_6$ follows the path on $G$ until the first step out of the root at which the next coin shows heads. At that step it moves to $c$, and afterwards it follows the walk started at $c$. Every vertex of $G$ other than the root has the same $6$ neighbors in $G$ as in $\T_6$, and a step out of the root moves to $c$ with probability $\nf{1}{6}$ and to each of the $5$ children of the root in $G$ with probability $\nf{1}{6}$. Hence the paths on $\T_6$ are independent simple random walks, and they define the frog model on $\T_6$. On the event that no coin consulted at the $M$ steps out of the root of the process on $G$ shows heads, no particle leaves $G$, no particle placed outside $G$ is woken, and the process on $\T_6$ coincides with the process on $G$. This event has probability $\E[(\nf{5}{6})^M] > 0$, since $M$ is finite almost surely. Hence the frog model on $\T_6$ visits the root finitely often with positive probability.
+
+        Simple random walk on $\T_6$ has a transitive irreducible transition matrix, and every vertex holds one particle. Kosygina and Zerner~\cite[Theorem~1]{KZ} proved that in this setting either almost surely every vertex is transient or almost surely every vertex is recurrent, where a vertex is recurrent when activating the particle placed there, with all other particles asleep, leads to visits of that vertex by infinitely many particles placed at distinct vertices~\cite[Definition~7]{KZ}. Recurrence of the root implies infinitely many visits to the root, so by the previous paragraph the root is transient almost surely. Simple random walk on $\T_6$ is transient, so every path visits the root finitely often. Therefore the root is visited finitely often almost surely.
+
+        \emph{Step 2.} We show that the same holds with two active particles at the root and one sleeping particle at every other vertex. Fix all paths, and call the two particles at the root the seeds. Call a set of particles closed when it contains every particle placed at a vertex other than the root that the path of one of its particles visits. By induction on the time at which particles start to move, the particles that ever move form the smallest closed set containing the seeds. Consider also the two processes obtained by omitting one of the seeds. Each of them has the law of the process of Step~1, and its moving particles form the smallest closed set containing the remaining seed. The union of these two sets is closed and contains both seeds, so every particle that moves in the process with two seeds moves, along the same path, in one of the two processes with one seed. Each visit to the root in the process with two seeds is therefore a visit in one of the other two. Hence the root is visited finitely often almost surely.
+
+        \emph{Step 3.} We conclude. Let $K$ be a finite connected set of vertices containing the root. By Lemma~\ref{lem:frog}, the number $m^0_K(o)$ has the law of the number of steps out of the root in the frog model killed outside $K$. Give the external particle and the particle placed at the root, if there is one, the paths of the two active particles of Step~2, and give the particle placed at each other vertex $v$, if there is one, the path of the sleeping particle of Step~2 at $v$. A particle that moves in the frog model killed outside $K$ follows an initial segment of its path and wakes particles only at vertices that this segment visits. By induction on the time at which particles start to move, every particle that moves in the frog model killed outside $K$ moves in the process of Step~2. Hence the number of steps out of the root in the frog model killed outside $K$ is at most the number $F$ of steps out of the root in the process of Step~2, which is finite almost surely. Therefore, for every integer $M \geq 0$,
+        \begin{equation*}
+            \P_\zeta\bigl(m^0_K(o) \geq M\bigr) \leq \P(F \geq M)\,.
+        \end{equation*}
+        Since $m^0_K(o)$ is nondecreasing in $K$, the same bound holds for $\sup_K m^0_K(o)$, and the right side tends to $0$ as $M \to \infty$. Hence $\sup_K m^0_K(o)$ is finite almost surely. As in Step~2 of the proof of Theorem~\ref{thm:fixation}, Lemma~\ref{lem:sleep-removal} shows that the root topples finitely often almost surely, and Lemma~\ref{lem:propagation} completes the proof.
+    \end{proof}
+
+    \begin{theorem}\label{thm:large-rate}
+        Let $d \geq 3$ and $\lambda > 0$ satisfy
+        \begin{equation*}
+            \frac{2\sqrt{d-1}}{d} \cdot \frac{\lambda+2}{\lambda+1} \leq 1\,,
+        \end{equation*}
+        and let $\zeta \in [0,1]$. For a vertex $x$ of $\T_d$, let $m(x)$ be the supremum, over finite legal toppling sequences, of the number of topplings at $x$. Then every vertex $x$ at distance $n$ from the root satisfies
+        \begin{equation*}
+            \E_\zeta m(x) \leq \frac{(\lambda+2)\sqrt{d-1}}{\sqrt{d-1} - \frac{\lambda+2}{\lambda+1}}\,(d-1)^{-\nf{n}{2}}\,,
+        \end{equation*}
+        and almost surely every vertex topples finitely often. For $d = 3, 4, 5$ the hypothesis holds exactly when $\lambda$ is at least $7 + 6\sqrt{2}$, $2 + 2\sqrt{3}$, $3$, respectively.
+    \end{theorem}
+    \begin{proof}
+        Write $\theta = \nf{(\lambda+2)}{(\lambda+1)}$ and $\rho = \nf{2\sqrt{d-1}}{d}$, so that the hypothesis is $\theta\rho \leq 1$. Fix the initial configuration and a vertex $x$ at distance $n$ from the root, and let $K$ be a finite connected set of vertices containing the root and $x$. A finite legal toppling sequence topples only finitely many vertices, so $m(x)$ is the supremum of $m_K(x)$ over such sets $K$. By monotone convergence it suffices to bound the expectation of $m_K(x)$ over the stacks by the right side of the theorem.
+
+        \emph{Step 1.} We stabilize the configuration in $K$, with the particles outside $K$ frozen, one vertex at a time. Repeatedly choose a vertex of $K$ that holds an active particle and topple it until it is stable, with all other vertices frozen. Call this a \textbf{service} of that vertex. A service ends almost surely, since every jump instruction moves a particle away from the vertex. The topplings form a legal toppling sequence that topples only vertices of $K$, so by the least action principle each vertex $v$ of $K$ is served at most $m_K(v)$ times. The stabilization in $K$ terminates almost surely, so there are finitely many services, and the last one leaves a configuration that is stable in $K$. By the abelian property, $x$ consumes $m_K(x)$ instructions in this sequence. For a vertex $v$ of $K$, let $k_v$ be the number of particles that have jumped onto $v$ since the end of its last service, or since the start if it has not been served, where the external particle counts as a particle that has jumped onto the root. Let $r_v \in \{0,1\}$ be the number of sleeping particles at $v$ at the end of its last service, or initially if it has not been served. The first particle to arrive wakes the sleeping particle, so if $k_v \geq 1$, then $v$ holds $k_v + r_v$ particles, all active.
+
+        \emph{Step 2.} We describe one service. Consider a service of $v$ that starts with $k = k_v \geq 1$ and $r = r_v$. No unused instruction at $v$ has been inspected, so the proof of Proposition~\ref{prop:one-site-refresh} applies. The first $k + r - 1$ jump instructions move $k + r - 1$ particles away from $v$, and the next instruction leaves a sleeping particle with probability $s$ and moves the last particle with probability $1 - s$. The directions of the jumps are independent and uniform over the $d$ neighbors, independently of the history before the service and of which instructions are sleep instructions. Hence the number $J$ of particles that jump from $v$ during the service has conditional expectation given the history before the service
+        \begin{equation*}
+            k + r - s \leq k + \frac{1}{1+\lambda} \leq \theta k\,,
+        \end{equation*}
+        since $1 - s = \nf{1}{(1+\lambda)}$ and $k \geq 1$. The number of instructions read until a jump instruction has mean $1 + \lambda$, so the conditional expectation of the number of instructions consumed in the service is $(k+r-1)(1+\lambda) + 1 \leq (\lambda+2)k$.
+
+        \emph{Step 3.} We define a weighted count of the particles that wait to be stabilized. For a vertex $v$ let $h(v) = (d-1)^{-\nf{\mathrm{dist}(v,x)}{2}}$. A vertex $v \neq x$ has one neighbor closer to $x$ and $d-1$ neighbors farther from $x$, and all $d$ neighbors of $x$ are at distance $1$ from $x$. Summing over the neighbors $w$ of $v$, it follows that
+        \begin{equation*}
+            \frac{1}{d}\sum_{w} h(w) = \rho\, h(v) \quad\text{for } v \neq x\,,
+            \qquad\text{and}\qquad
+            \frac{1}{d}\sum_{w} h(w) = (d-1)^{-\nf{1}{2}} \quad\text{for } v = x\,.
+        \end{equation*}
+        After each service let $Q = \sum_{v \in K} k_v h(v)$. Before the first service $Q = h(o) = (d-1)^{-\nf{n}{2}}$. A service of $v$ that starts with $k_v = k$ decreases $Q$ by $k h(v)$ and increases it by $h(w)$ for each particle that jumps from $v$ to a vertex $w$ of $K$. By Step~2, the conditional expectation of the change of $Q$ given the history before the service is at most $\theta k$ times the average of $h$ over the neighbors of $v$, minus $k h(v)$. This is at most $k(\theta\rho - 1)h(v) \leq 0$ if $v \neq x$, and at most $-\delta k$ if $v = x$, where
+        \begin{equation*}
+            \delta \coloneqq 1 - \frac{\theta}{\sqrt{d-1}}\,.
+        \end{equation*}
+        The hypothesis gives $\theta \leq \nf{d}{(2\sqrt{d-1})}$, so $\delta \geq 1 - \nf{d}{2(d-1)} > 0$.
+
+        \emph{Step 4.} We conclude. For $t \geq 0$ let $Q_t$ be the value of $Q$ after $t$ services and let $A_t$ be the sum of $k_x$ over the services of $x$ among the first $t$, both constant after the last service. The set $K$ never holds more than $|K| + 1$ particles, so $0 \leq Q_t \leq |K| + 1$. Step~3 gives $\E Q_t \leq h(o) - \delta \E A_t$, hence $\delta \E A_t \leq h(o)$, and by monotone convergence the sum $A$ of $k_x$ over all services of $x$ satisfies $\delta \E A \leq h(o)$. By Step~2, the expected number of instructions consumed at $x$ is at most $(\lambda+2)\E A$, so
+        \begin{equation*}
+            \E m_K(x) \leq \frac{\lambda+2}{\delta}\,(d-1)^{-\nf{n}{2}}\,,
+        \end{equation*}
+        which is the bound of the theorem. The bound does not depend on $K$ or on the initial configuration, so it holds for $\E_\zeta m(x)$, and $m(x)$ is finite almost surely for every vertex $x$. Finally, the left side of the hypothesis is decreasing in $\lambda$ and equals $1$ at $\lambda = \nf{(4\sqrt{d-1} - d)}{(d - 2\sqrt{d-1})}$, which is $7 + 6\sqrt{2}$, $2 + 2\sqrt{3}$, $3$ for $d = 3, 4, 5$.
+    \end{proof}
+
+    \begin{corollary}\label{cor:weak-phase}
+        Let $d \geq 3$ and $\lambda > 0$ satisfy one of the following four conditions: $d \geq 6$; $d = 5$ and $\lambda \geq 3$; $d = 4$ and $\lambda \geq 2 + 2\sqrt{3}$; $d = 3$ and $\lambda \geq 7 + 6\sqrt{2}$. Then, on $\T_d$, the thresholds satisfy $\zeta_\ell = \infty$ and $\zeta_g = \zeta_g^+ < 1$, and for every density $\zeta$ with $\zeta_g < \zeta \leq 1$ the range is infinite with positive probability and almost surely every vertex topples finitely often.
+    \end{corollary}
+    \begin{proof}
+        Almost surely every vertex topples finitely often at every density, by Corollary~\ref{cor:high-degree} for $d \geq 7$, by Theorem~\ref{thm:degree-six} for $d = 6$, and by Theorem~\ref{thm:large-rate} in the other cases. Hence $\zeta_\ell = \infty$, and Theorem~\ref{thm:min} gives $\zeta_g = \zeta_g^+$, which is smaller than $1$ by Theorem~\ref{thm:upper}. By Lemma~\ref{lem:reduction} the probability of an infinite range is nondecreasing in the density, so it is positive for every $\zeta > \zeta_g$.
+    \end{proof}
+
+    For $d = 6$, Corollary~\ref{cor:weak-phase} contains the case $d = 6$ of Theorem~\ref{thm:low-degree}. For $d = 3, 4, 5$, Theorems~\ref{thm:low-degree} and~\ref{thm:large-rate} give an infinite range with local fixation at small and at large sleep rates, and Problem~\ref{prob:two-transitions} asks about the sleep rates in between. The last proposition shows that the sleep rates at which the root topples finitely often at every density form an interval that is unbounded above.
+
+    \begin{proposition}[Monotonicity of local survival]\label{prop:local-monotone}
+        Let $d \geq 3$. Then, on $\T_d$, the probability that the root topples infinitely often is nondecreasing in $\zeta$ at every fixed $\lambda > 0$ and nonincreasing in $\lambda$ at every fixed $\zeta \in [0,1]$. In particular $\zeta_\ell$ is nondecreasing in $\lambda$.
+    \end{proposition}
+    \begin{proof}
+        For $\zeta_1 < \zeta_2$, realize the initial conditions at the two densities with the same stacks and with every vertex occupied at density $\zeta_1$ also occupied at density $\zeta_2$. Since $m_K(o)$ is nondecreasing in the initial configuration, the root topples infinitely often at density $\zeta_2$ whenever it does at density $\zeta_1$.
+
+        For $\lambda_1 < \lambda_2$, use the coupling of the proof of Proposition~\ref{prop:monotone}. It maps every finite legal toppling sequence of the system at sleep rate $\lambda_2$ to a finite legal toppling sequence of the system at sleep rate $\lambda_1$ that consumes the same jump instructions at every vertex. Almost surely the stack at the root contains infinitely many jump instructions. Hence, if the root topples infinitely often at sleep rate $\lambda_2$, then the number of jump instructions consumed at the root is unbounded over finite legal toppling sequences at sleep rate $\lambda_2$, hence also at sleep rate $\lambda_1$, and the root topples infinitely often at sleep rate $\lambda_1$. The last assertion follows from the definition of $\zeta_\ell$.
+    \end{proof}
+
+    The proof of Theorem~\ref{thm:large-rate} serves one vertex at a time. Serving a vertex together with all its neighbors gives smaller sleep rates. A \textbf{star} of $\T_d$ is a vertex, its \textbf{center}, together with its $d$ neighbors, its \textbf{leaves}. Each leaf has $d-1$ neighbors outside the star, and the edges from a leaf to these neighbors are its \textbf{external edges}. Consider a single star in which every vertex holds one sleeping particle, add one active particle at one leaf, and stabilize the star, killing every particle that jumps along an external edge. Every vertex uses the instruction law of $\T_d$ at sleep rate $\lambda$. Let $x$ be the expected number of particles that leave through one fixed external edge of the leaf that received the particle, let $y$ be the expected number that leave through one fixed external edge of another leaf, and let $C$ be the expected total number of instructions consumed. By symmetry of the star, $x$ and $y$ do not depend on the choice of the edges. In the same experiment with the added particle at the center, let $C_0$ be the expected total number of instructions consumed and let $E_0$ be the expected total number of particles that leave the star.
+
+    \begin{theorem}[A criterion by stars]\label{thm:star-criterion}
+        Let $d \geq 3$ and $\lambda > 0$, and let $x$, $y$, $C$, $C_0$, $E_0$ be the expectations just defined for $\T_d$ at sleep rate $\lambda$. Let $0 < u < 1$ and $t > 0$ satisfy
+        \begin{gather*}
+            F_A \coloneqq xa + y(d-1)^2 ut < 1\,, \qquad
+            F_B \coloneqq \frac{ya}{t} + \bigl(x + (d-2)y\bigr)(d-1)u < 1\,, \\
+            F_0 \coloneqq (d-1)u\bigl(x + (d-1)y\bigr) < 1\,,
+        \end{gather*}
+        where $a = \nf{1}{u} + (d-2)u$, and let $\theta$ be the largest of $F_A$, $F_B$ and $F_0$. Let $\zeta \in [0,1]$, and for a vertex $v$ of $\T_d$ let $m(v)$ be the supremum, over finite legal toppling sequences, of the number of topplings at $v$. Then
+        \begin{equation*}
+            \E_\zeta m(o) \leq C_0 + \frac{C u E_0}{1-\theta}\,,
+        \end{equation*}
+        and almost surely every vertex topples finitely often.
+    \end{theorem}
+    \begin{proof}
+        Write $b = d-1$. Fix the initial configuration; it has at most one sleeping particle at each vertex and one active particle added at the root. We bound the expectation of $m(o)$ over the stacks by the right side of the theorem. The bound does not depend on the initial configuration, so it holds for $\E_\zeta m(o)$.
+
+        \emph{Step 1.} We show that $x$, $y$, $C$, $C_0$ and $E_0$ are finite, and more generally that a star with $k$ added active particles and at most one sleeping particle per vertex stabilizes after a number of instructions with a geometric tail. Such a star holds at most $M = d + 1 + k$ particles. At an active center, call the jump toward one fixed leaf the prescribed instruction; at an active leaf, call the jump along one fixed external edge the prescribed instruction. Each prescribed instruction has probability $\nf{1}{d(1+\lambda)}$. A prescribed instruction decreases twice the number of particles at the center plus the number of particles at the leaves by one, where sleeping particles count. This quantity is at most $2M$, so if the next $2M$ instructions consumed are prescribed, then the star is stable after them. Conditionally on the past this has probability at least $(d(1+\lambda))^{-2M}$, whatever the deterministic rule that chooses the next active vertex. Repeating the argument shows that the number of instructions has a geometric tail.
+
+        \emph{Step 2.} We compare an arbitrary service of a star with the experiment that defines $x$, $y$ and $C$. Consider a star in a stable configuration with at most one sleeping particle per vertex, whose unused instructions are independent with their original law conditionally on the past, and add finitely many active particles at its leaves. We claim that the expected number of particles that leave through each external edge, and the expected number of instructions consumed, are at most the sums over the added particles of the corresponding expectations in the experiment with one added particle and a sleeping particle at every vertex.
+
+        First add the particles one at a time, stabilizing the star completely after each addition. Let $\alpha_1, \dots, \alpha_k$ be the toppling sequences used after the successive additions. The concatenation $\alpha_1 \cdots \alpha_k$ is legal for the star with all $k$ particles present from the start: an added particle keeps every vertex that held an active particle active, and adding a particle after an effective sleep instruction at the same vertex gives two active particles, which is also the result of adding it before that sleep instruction, which is then ineffective. The concatenation ends in a stable configuration, so by the abelian property~\cite[Lemma~2.4]{Rol} it consumes the same instructions as the stabilization with all particles added at once, and the two procedures send the same numbers of particles along every external edge.
+
+        Before each addition the star is stable with at most one sleeping particle per vertex, and its unused instructions are independent of the past with their original law, since the procedure inspects instructions only when it consumes them. Placing a sleeping particle at every empty vertex of the star gives a larger configuration, so the number of instructions consumed at each vertex can only increase~\cite[Lemma~2.5]{Rol}. The number of particles that leave through an external edge of a leaf is the number of jump instructions along that edge among the instructions consumed at the leaf, so it can only increase as well. Taking conditional expectations and summing over the additions proves the claim. In particular the expected number of instructions consumed is at most $C$ times the number of added particles.
+
+        \emph{Step 3.} We partition $\T_d$ into stars. The root and its $d$ neighbors form the \textbf{root star}. Every other vertex lies in a subtree whose top vertex $v$ is adjacent to a leaf of a star already chosen; choose one child $c$ of $v$ and take the star centered at $c$, whose leaves are $v$ and the $b$ children of $c$. Proceeding in breadth-first order, every vertex belongs to exactly one star. In a star other than the root star, call the leaf closest to the root its \textbf{entrance}. The entrance has one external edge toward the root and $b - 1$ external edges away from it, and every other leaf has $b$ external edges, all away from the root. The neighbor across an external edge directed away from the root is the entrance of another star, and the center of a star has no neighbor outside it.
+
+        \emph{Step 4.} We define weights on the leaves. Every leaf of the root star has weight $1$. The entrance of a star reached across an external edge from a leaf of weight $w$ has weight $uw$, and the other leaves of a star whose entrance has weight $H$ have weight $tH$. These rules assign a positive weight $h(v)$ to every leaf $v$. Consider a star other than the root star whose entrance has weight $H$. The neighbors outside the star of its entrance have total weight $\nf{H}{u} + (b-1)uH = aH$, and the neighbors outside the star of each other leaf have total weight $butH$. By Step~2, after one added particle at the entrance the expected total weight of the particles that leave the star is at most
+        \begin{equation*}
+            xaH + by \cdot butH = F_A\, h(\text{entrance})\,,
+        \end{equation*}
+        and after one added particle at another leaf it is at most
+        \begin{equation*}
+            yaH + \bigl(x + (b-1)y\bigr) butH = F_B\, h(\text{leaf})\,.
+        \end{equation*}
+        Every neighbor outside the root star has weight $u$, so after one added particle at a leaf of the root star the expected total weight of the particles that leave is at most $bu(x + by) = F_0$.
+
+        \emph{Step 5.} We stabilize in a finite set. Let $K$ be a finite connected union of stars containing the root star, and stabilize the configuration in $K$ with the particles outside $K$ frozen. First stabilize the root star alone, with the other vertices frozen. Then repeatedly choose, by a fixed rule depending only on the revealed past, a star of $K$ that holds an active particle, and stabilize it alone. Call each of these a \textbf{service}. The topplings form a legal toppling sequence that topples only vertices of $K$, and the stabilization in $K$ terminates almost surely, so there are finitely many services. By the abelian property the root consumes $m_K(o)$ instructions. By Step~2 applied to the root star with its initial configuration, the first service consumes at most $C_0$ instructions in expectation and sends particles of expected total weight at most $u E_0$ to the leaves of other stars.
+
+        After each service, let $k_v$ be the number of particles that have jumped onto the leaf $v$ since the last service of its star, and let $Q = \sum_v k_v h(v)$, the sum over the leaves of $K$. A center receives particles only from leaves of its own star, so between services every active particle sits at a leaf counted in $Q$. A service that starts with input weight $w = \sum k_v h(v)$, the sum over the leaves of the served star, removes $w$ from $Q$ and adds the weights of the particles it sends to leaves of other stars of $K$. Particles sent outside $K$ add nothing. By Step~4,
+        \begin{equation*}
+            \E\bigl[Q_{j+1} - Q_j \bigm| \mathcal{F}_j\bigr] \leq -(1-\theta)\, w_{j+1}\,,
+        \end{equation*}
+        where $Q_j$ is the value of $Q$ after $j$ services, $\mathcal{F}_j$ is the history of the first $j$ services and $w_{j+1}$ is the input weight of service $j+1$. This is the only place where the three inequalities of the theorem are used. The set $K$ never holds more than $|K| + 1$ particles, so $Q$ is bounded. Summing the drift inequality and using $Q \geq 0$ and monotone convergence, the total input weight of all services after the first has expectation at most $\nf{u E_0}{(1-\theta)}$.
+
+        \emph{Step 6.} We conclude. The leaves of the root star have weight $1$, so the expected number of particles that enter the root star after its first service is at most $\nf{u E_0}{(1-\theta)}$. By Step~2 each of them costs at most $C$ instructions in the root star in expectation. The root is the center of the root star, so
+        \begin{equation*}
+            \E m_K(o) \leq C_0 + \frac{C u E_0}{1-\theta}\,.
+        \end{equation*}
+        A finite legal toppling sequence topples only finitely many vertices, so $m(o)$ is the supremum of $m_K(o)$ over finite connected unions $K$ of stars containing the root star, and $m_K(o)$ is nondecreasing in $K$. Monotone convergence gives the bound of the theorem. Hence the root topples finitely often almost surely, and by Lemma~\ref{lem:propagation} so does every vertex.
+    \end{proof}
+
+    The expectations $x$, $y$, $C$, $C_0$ and $E_0$ are rational functions of $\lambda$ that can be computed exactly. Encode a sleeping particle by $-1$, an empty vertex by $0$ and $k$ active particles by $k$, and describe a configuration of the star by the values at the center, at one distinguished leaf, and at the other $d-1$ leaves in nondecreasing order. Topple the center if it is active, otherwise the distinguished leaf if it is active, otherwise the first active leaf in this order. A jump from the center goes to each leaf with probability $\nf{(1-s)}{d}$; a jump from a leaf goes to the center with probability $\nf{(1-s)}{d}$ and leaves the star with probability $\nf{(d-1)(1-s)}{d}$; a sleep instruction has probability $s$, turns a single active particle into a sleeping one and has no effect at a vertex with at least two particles; a jump onto a sleeping particle turns $-1$ into $2$. The order of the undistinguished leaves does not affect the transition probabilities, so this is a finite absorbing Markov chain. By Step~1 of the proof of Theorem~\ref{thm:star-criterion} its expected rewards are the unique solution of the linear system $(I - P)H = R$, where $P$ is the transition matrix on the transient states and $R$ records, at each toppling, the probability $\nf{(1-s)}{d}$ of an exit through one fixed external edge of the distinguished leaf, the same probability for each external edge of the toppled undistinguished leaf, and one instruction. The expected exits through the edges of the undistinguished leaves, divided by $d-1$, give $y$.
+
+    \begin{theorem}[Local fixation at moderate sleep rates]\label{thm:star-certificates}
+        Let $(d, \lambda_d)$ be one of the pairs $(3, \nf{9693}{1000})$, $(4, \nf{1981}{500})$ and $(5, \nf{93}{40})$, let $\lambda \geq \lambda_d$ and let $\zeta \in [0,1]$. Then, on $\T_d$ with sleep rate $\lambda$ and density $\zeta$, almost surely every vertex topples finitely often.
+    \end{theorem}
+    \begin{proof}
+        At $\lambda = \lambda_d$, an exact rational computation of the Markov chain above, with $151$, $319$ and $587$ transient states for $d = 3, 4, 5$, gives $x$, $y$, $C$, $C_0$ and $E_0$, and shows that the following values of $u$ and $t$ satisfy the three inequalities of Theorem~\ref{thm:star-criterion}.
+        \begin{center}
+        \small
+        \setlength{\tabcolsep}{4pt}
+        \begin{tabular}{cccccccc}
+            $d$ & $\lambda_d$ & $u$ & $t$ & $F_A$ & $F_B$ & $F_0$ & $1-\theta$ \\
+            \hline
+            $3$ & $\nf{9693}{1000}$ & $\nf{8868131}{12500000}$ & $\nf{24834549}{50000000}$ & $0.99999436$ & $0.99999435$ & $0.80158521$ & $5.642 \cdot 10^{-6}$ \\
+            $4$ & $\nf{1981}{500}$ & $\nf{58273603}{100000000}$ & $\nf{3240033}{10000000}$ & $0.99999485$ & $0.99999485$ & $0.75259192$ & $5.152 \cdot 10^{-6}$ \\
+            $5$ & $\nf{93}{40}$ & $\nf{12670257}{25000000}$ & $\nf{2953451}{12500000}$ & $0.99997245$ & $0.99997245$ & $0.72891754$ & $2.755 \cdot 10^{-5}$ \\
+        \end{tabular}
+        \end{center}
+        The decimals are rounded; the inequalities are verified in exact rational arithmetic. By Theorem~\ref{thm:star-criterion}, at $\lambda = \lambda_d$ and every density almost surely every vertex topples finitely often. By Proposition~\ref{prop:local-monotone} the same holds at every larger sleep rate.
+    \end{proof}
+
+    Theorem~\ref{thm:large-rate} gives the same conclusion for $\lambda$ at least $7 + 6\sqrt{2}$, $2 + 2\sqrt{3}$ and $3$ for $d = 3, 4, 5$, that is about $15.49$, $5.46$ and $3$, so Theorem~\ref{thm:star-certificates} lowers these sleep rates to about $9.69$, $3.96$ and $2.33$. At $\lambda = 0$ the inequalities of Theorem~\ref{thm:star-criterion} fail for $d = 3$ at every choice of $u$ and $t$, consistent with the recurrence of the frog model on the rooted tree with two children.
+
+    The branching random walk of Lemma~\ref{lem:brw} creates a particle at every outward jump, including a jump that only undoes the previous jump toward the root and so returns to a visited vertex. Suppressing these creations gives local fixation at larger densities.
+
+    \begin{theorem}\label{thm:small-density}
+        Let $d \geq 3$ and $\lambda > 0$, and let $\zeta \in [0,1]$ satisfy
+        \begin{equation*}
+            \sqrt{(d-1)(1+\zeta)} + \sqrt{d-1+(d-2)\zeta} \leq d\,.
+        \end{equation*}
+        Then the following hold.
+        \begin{enumerate}[label=(\roman*)]
+            \item On $\T_d$, almost surely every vertex topples finitely often.
+            \item For $d = 3, 4, 5$, the condition is equivalent to $\zeta \leq 27 - 12\sqrt{5}$, $\zeta \leq 80 - 24\sqrt{11}$, $\zeta \leq 175 - 40\sqrt{19}$, respectively. These numbers are approximately $0.1672$, $0.4010$, $0.6440$, and they are larger than $\nf{1}{8}$, $\nf{1}{3}$, $\nf{9}{16}$.
+        \end{enumerate}
+    \end{theorem}
+    \begin{proof}
+        Let
+        \begin{equation*}
+            a \coloneqq (d-1)(1+\zeta)\,,
+            \qquad
+            c \coloneqq d-1+(d-2)\zeta\,,
+            \qquad
+            \gamma \coloneqq \frac{\sqrt{a}+\sqrt{c}}{d}\,,
+        \end{equation*}
+        so that $\gamma \leq 1$ by hypothesis.
+
+        \emph{Step 1.} We define a branching random walk that remembers the last jump toward the root. At time zero one particle is at the root, and independently a second particle is at the root with probability $\zeta$. At each time step every particle jumps to a uniformly chosen neighbor, and no particle dies. An outward jump creates one new particle at its target with probability $\zeta$, independently of everything else, except when the last jump of the jumping particle was toward the root and the new jump goes back to the vertex from which that jump was made; such a jump creates no particle. A jump toward the root creates no particle. A new particle makes its first jump one time step later. Let $N$ be the number of pairs formed by a particle and a time at which this particle is at the root.
+
+        We show that for every finite connected set $K$ of vertices containing the root, there is a coupling of the frog model killed outside $K$ with this process in which the number of steps out of the root in the frog model is at most $N$. Use the construction of the proof of Lemma~\ref{lem:brw}, with one change: an outward jump that the rule above excludes creates no particle and reads no coin. It remains to check that every first visit of the frog model is a jump at which the process may create a particle. A first visit to a vertex $y$ of $K$ other than the root is an outward step of a particle of the frog model that has not been removed. If the last step of this particle was toward the root, from a vertex $w$, then the particle was at $w$, so $w$ was visited before, and $y \neq w$. Hence the jump to $y$ is not excluded, and the process creates a particle at $y$ exactly when $\eta_y = 1$. As in the proof of Lemma~\ref{lem:brw}, every decision to create a particle reads either an independent coin or the value $\eta_y$ at a vertex $y$ that is visited for the first time, and each $\eta_y$ is read at most once, so the second process has the law described above. Every particle of the frog model that has not been removed is at the same vertex as the particle identified with it at every time, so each step out of the root in the frog model corresponds to a distinct pair counted by $N$.
+
+        \emph{Step 2.} We define weights and compute their drift. Let
+        \begin{equation*}
+            r \coloneqq a^{-\nf{1}{2}}
+            \quad\text{and}\quad
+            q \coloneqq \Bigl(\frac{c}{a}\Bigr)^{\nf{1}{2}}\,.
+        \end{equation*}
+        Give a particle at distance $k$ from the root the weight $q r^k$ if its last jump was toward the root, and the weight $r^k$ otherwise. Let $W_n$ be the sum of the weights of the particles at time $n$, and let $Z_n$ be the number of particles at the root at time $n$. We compute the expected weight at time $n+1$ of a particle and of the particle that it creates, given the process up to time $n$.
+
+        Consider first a particle at distance $k \geq 1$ whose last jump was not toward the root. It jumps toward the root with probability $\nf{1}{d}$, and then has weight $q r^{k-1}$. It jumps to each of the $d-1$ children of its vertex with probability $\nf{1}{d}$, and then it and the particle that it creates have expected weight $(1+\zeta)r^{k+1}$. The expected weight is
+        \begin{equation*}
+            \frac{q r^{k-1} + (d-1)(1+\zeta) r^{k+1}}{d}
+            = r^k\,\frac{\sqrt{c} + \sqrt{a}}{d}
+            = \gamma r^k\,,
+        \end{equation*}
+        since $q r^{-1} = \sqrt{c}$ and $a r = \sqrt{a}$.
+
+        Consider next a particle at distance $k \geq 1$ whose last jump was toward the root, from a vertex $w$. A jump to $w$ creates no particle and gives weight $r^{k+1}$, a jump to each of the other $d-2$ children gives expected weight $(1+\zeta) r^{k+1}$, and a jump toward the root gives weight $q r^{k-1}$. Since $1 + (d-2)(1+\zeta) = c$, the expected weight is
+        \begin{equation*}
+            \frac{q r^{k-1} + c\, r^{k+1}}{d}
+            = q r^k\,\frac{\sqrt{a} + \sqrt{c}}{d}
+            = \gamma q r^k\,,
+        \end{equation*}
+        since $r^{-1} = \sqrt{a}$ and $\nf{c r}{q} = \sqrt{c}$.
+
+        Consider finally a particle at the root at a time $n \geq 1$. It reached the root by a jump toward the root, from a child $w$ of the root, so its weight is $q$. Every jump from the root is outward: a jump to $w$ gives weight $r$, and a jump to each of the other $d-1$ children gives expected weight $(1+\zeta)r$. The expected weight is $\nf{r(d + (d-1)\zeta)}{d} = q - \delta$, where
+        \begin{equation*}
+            \delta \coloneqq q - \frac{r\bigl(d+(d-1)\zeta\bigr)}{d}
+            = \frac{d\sqrt{c} - d - (d-1)\zeta}{d\sqrt{a}}\,.
+        \end{equation*}
+        We show that $\delta > 0$. Both $d\sqrt{c}$ and $d + (d-1)\zeta$ are positive, so it suffices to show that the function $f(z) = d^2\bigl(d-1+(d-2)z\bigr) - \bigl(d+(d-1)z\bigr)^2$ is positive on $[0,1]$. It is concave, $f(0) = d^2(d-2) > 0$, and
+        \begin{equation*}
+            f(1) = 2d^3 - 7d^2 + 4d - 1 = (d-3)(2d^2 - d + 1) + 2 > 0\,.
+        \end{equation*}
+        Hence $f > 0$ on $[0,1]$, and $\delta > 0$.
+
+        At a time $n \geq 1$, every particle at the root reached it by a jump toward the root, since new particles are created only at targets of outward jumps. Combining the three cases with $\gamma \leq 1$, the conditional expectation of $W_{n+1}$ given the process up to time $n$ is at most $W_n - \delta Z_n$ for every $n \geq 1$. At time zero every particle is at the root, has no previous jump, and jumps outward, so $\E W_1 = (1+\zeta)^2 r$.
+
+        \emph{Step 3.} We prove~(i). Taking expectations, summing over $1 \leq n \leq M$, and using $W_{M+1} \geq 0$ gives $\delta \sum_{n=1}^{M} \E Z_n \leq (1+\zeta)^2 r$ for every $M \geq 1$. Since $\E Z_0 = 1 + \zeta$ and $\nf{r}{\delta} = \nf{d}{(d\sqrt{c} - d - (d-1)\zeta)}$, letting $M \to \infty$ gives
+        \begin{equation*}
+            \E N = \sum_{n \geq 0} \E Z_n \leq 1 + \zeta + \frac{d(1+\zeta)^2}{d\sqrt{c} - d - (d-1)\zeta}\,.
+        \end{equation*}
+        By Lemma~\ref{lem:frog} and Step~1, the expectation of $m^0_K(o)$ is at most this bound for every finite connected set $K$ of vertices containing the root. Step~2 of the proof of Theorem~\ref{thm:fixation}, applied with $x = o$ and with this bound in place of $\E N_o$, shows that the root topples finitely often almost surely. Lemma~\ref{lem:propagation} gives~(i).
+
+        \emph{Step 4.} We prove~(ii). Let $g(z) = \sqrt{(d-1)(1+z)} + \sqrt{d-1+(d-2)z}$ for $z \in [0,1]$. The function $g$ is strictly increasing. It satisfies $g(0) = 2\sqrt{d-1} < d$, since $d^2 - 4(d-1) = (d-2)^2 > 0$. For $d = 3, 4, 5$ it satisfies $g(1) > d$, since $g(1)$ equals $2 + \sqrt{3}$, $\sqrt{6} + \sqrt{5}$, $2\sqrt{2} + \sqrt{7}$, respectively. Hence for these degrees there is a unique $z_d \in (0,1)$ with $g(z_d) = d$, and the condition of the theorem is equivalent to $\zeta \leq z_d$.
+
+        We compute $z_d$. Write $a_z = (d-1)(1+z)$ and $c_z = d-1+(d-2)z$. The equation $g(z) = d$ gives $2\sqrt{a_z c_z} = d^2 - a_z - c_z$, and squaring gives $4a_z c_z = (d^2 - a_z - c_z)^2$. We have
+        \begin{equation*}
+            a_z + c_z = 2(d-1) + (2d-3)z
+            \quad\text{and}\quad
+            4a_z c_z = 4(d-1)\bigl((d-1) + (2d-3)z + (d-2)z^2\bigr)\,,
+        \end{equation*}
+        and $d^2 - 2(d-1) = (d-1)^2 + 1$. Expanding, the squared equation becomes
+        \begin{equation*}
+            z^2 - 2d^2(2d-3)\,z + d^2(d-2)^2 = 0\,.
+        \end{equation*}
+        Both roots of this quadratic are positive and their sum is $2d^2(2d-3) \geq 54$, so the larger root exceeds $1$ and $z_d$ is the smaller root. For $d = 3$ the quadratic is $z^2 - 54z + 9$, with smaller root $27 - \sqrt{720} = 27 - 12\sqrt{5}$. For $d = 4$ it is $z^2 - 160z + 64$, with smaller root $80 - \sqrt{6336} = 80 - 24\sqrt{11}$. For $d = 5$ it is $z^2 - 350z + 225$, with smaller root $175 - \sqrt{30400} = 175 - 40\sqrt{19}$.
+
+        Finally, let $z_0 = \nf{(d-2)^2}{4(d-1)}$, which is $\nf{1}{8}$, $\nf{1}{3}$, $\nf{9}{16}$ for $d = 3, 4, 5$. Then $4(d-1)(1+z_0) = d^2$, so $\sqrt{a_{z_0}} = \nf{d}{2}$, and $a_{z_0} - c_{z_0} = z_0 > 0$. Hence $g(z_0) < 2\sqrt{a_{z_0}} = d$, and $z_0 < z_d$ since $g$ is increasing.
+    \end{proof}
+
+    \section{Exponential tails below the sleep probability}\label{sec:tails}
+
+    In this section we prove Theorem~\ref{thm:tails}: on $\T_d$ and on $\HH_d$, for every density below $s$, the size of the range has an exponential tail and the sphere arm decays exponentially. The proof compares the killed stabilization of Section~\ref{sec:susceptibility} with systems in which sleep is disabled at some vertices, and turns the comparison into a bound on an exponential moment by changing the density.
+
+    Throughout this section the graph is $\T_d$ or $\HH_d$, $K$ is a finite connected set of vertices containing the root, and the initial configuration in $K$ is a fixed configuration of sleeping particles with at most one particle per vertex, together with the external active particle at the root. For a set $D \subseteq K$, the \textbf{killed stabilization in $K$ with sleep disabled on $D$} uses at every vertex of $D$ the subsequence of jump instructions of its stack, and the original stack elsewhere. A sleeping particle placed at a vertex of $D$ stays asleep until an active particle jumps onto that vertex. Let $V^D$ be its set of toppled vertices, let $\sigma^D$ be its final configuration, and let $E^D$ be the set of vertices of $V^D$ that hold no particle in the final configuration. We write $\E^D$ for the corresponding expectation over the stacks. For $D = \varnothing$ this is the killed stabilization in $K$, and $V^\varnothing = V_K$. This system terminates almost surely. Indeed, fix for every vertex of $K$ a neighbor on a shortest path out of $K$, and let $\Phi$ be the sum over the particles in $K$ of their distances to the complement of $K$. Whatever has happened so far, with probability at least $(\nf{(1-s)}{d})^{(|K|+1)|K|}$ the next $(|K|+1)|K|$ instructions consumed are jumps toward the fixed neighbors, and each of them decreases $\Phi$ by one, so within these steps the configuration becomes stable. The abelian property and the least action principle hold for every choice of stacks, so the quantities just defined do not depend on the legal toppling sequence.
+
+    \begin{lemma}[Disabling sleep at one vertex]\label{lem:disable}
+        Let $d \geq 3$ and $\lambda > 0$. Let $D \subseteq K$ and $v \in K \setminus D$, and let $F$ be a nonnegative function of a set of vertices and a configuration. Then
+        \begin{equation*}
+            \E^D\bigl[F(V^D, \sigma^D)\, \mathbf{1}\{v \in E^D\}\bigr] \leq (1-s)\, \E^{D \cup \{v\}}\bigl[F(V^{D \cup \{v\}}, \sigma^{D \cup \{v\}})\, \mathbf{1}\{v \in V^{D \cup \{v\}}\}\bigr]\,.
+        \end{equation*}
+    \end{lemma}
+    \begin{proof}
+        \emph{Step 1.} We couple the two systems. Use the same stacks at every vertex other than $v$, and at $v$ use the jump instructions of the stack of the first system as the stack of the second. For $j \geq 1$ let $G_j$ be the number of sleep instructions immediately before the jump instruction numbered $j$ at $v$. The numbers $G_j$ are independent, $\P(G_j = 0) = 1-s$, and they are independent of the directions of the jump instructions at $v$ and of the stacks at the other vertices.
+
+        \emph{Step 2.} We run the second system by a procedure that does not read the numbers $G_j$. Weakly stabilize with respect to $v$ as in Step~1 of the proof of Lemma~\ref{lem:retention}. If this ends with an active particle at $v$, then topple $v$ once and weakly stabilize with respect to $v$ again, and repeat until the configuration is stable. Let $C$ be the number of topplings of $v$ at which $v$ holds exactly one particle, and let $j_1 < \cdots < j_C$ be the numbers of the jump instructions consumed at these topplings. By Step~1 of the proof of Lemma~\ref{lem:retention}, $C \geq 1$ exactly when $v \in V^{D \cup \{v\}}$. The number $C$, the indices $j_i$, the set $V^{D \cup \{v\}}$ and the configuration $\sigma^{D \cup \{v\}}$ are functions of the stacks other than the numbers $G_j$.
+
+        \emph{Step 3.} We run the first system by the same procedure. A toppling of $v$ in the second system that starts with at least two particles at $v$ corresponds to topplings of $v$ in the first system until it consumes the next jump instruction, and the sleep instructions consumed meanwhile have no effect. If $G_{j_i} = 0$ for every $i \leq C$, then the two systems perform the same moves, the toppling sequence is legal for the first system and stabilizes it, so by the abelian property $V^D = V^{D \cup \{v\}}$, $\sigma^D = \sigma^{D \cup \{v\}}$, and $v$ holds no particle at the end, so $v \in E^D$ when $C \geq 1$. Otherwise, at the first $i$ with $G_{j_i} \geq 1$, the single particle at $v$ falls asleep while every other vertex is stable, the configuration is stable, and $v \notin E^D$. If $C = 0$, then $v \notin V^D$. Hence, conditionally on the stacks other than the numbers $G_j$, the left side of the lemma has integrand with conditional expectation
+        \begin{equation*}
+            (1-s)^C\, \mathbf{1}\{C \geq 1\}\, F(V^{D \cup \{v\}}, \sigma^{D \cup \{v\}}) \leq (1-s)\, \mathbf{1}\{v \in V^{D \cup \{v\}}\}\, F(V^{D \cup \{v\}}, \sigma^{D \cup \{v\}})\,,
+        \end{equation*}
+        and taking expectations proves the lemma.
+    \end{proof}
+
+    \begin{lemma}[An exponential moment in a finite set]\label{lem:exp-moment}
+        Let $d \geq 3$, $\lambda > 0$ and $a > 1$, and let $h = \nf{1}{(1 - s + \nf{s}{a})}$. Then the killed stabilization in $K$ satisfies
+        \begin{equation*}
+            \E\bigl[h^{|V_K|} a^{-|Z_K|}\bigr] \leq 1\,.
+        \end{equation*}
+        The same holds when the initial sleeping particles are placed independently with probability $\nu$, for every $\nu \in [0,1]$.
+    \end{lemma}
+    \begin{proof}
+        \emph{Step 1.} We expand the exponential. Let $q = \nf{h}{a} = \nf{1}{(s + (1-s)a)}$ and $t = (1-s)(a-1)$, so that $0 < q < 1$ and $q(1+t) = 1$. A visited vertex of the final stable configuration holds at most one particle, which is asleep, so $V_K$ is the disjoint union of $Z_K$ and $E^\varnothing$. Hence
+        \begin{equation*}
+            h^{|V_K|} a^{-|Z_K|} = q^{|V_K|} a^{|E^\varnothing|} = \sum_{W \subseteq K} (a-1)^{|W|}\, q^{|V_K|}\, \mathbf{1}\{W \subseteq E^\varnothing\}\,.
+        \end{equation*}
+        Order the vertices of $W$ as $w_1, \ldots, w_k$. For $1 \leq i \leq k$ apply Lemma~\ref{lem:disable} with $D = \{w_1, \ldots, w_{i-1}\}$, $v = w_i$, and $F$ equal to $q^{|V|}$ times the indicator that $w_{i+1}, \ldots, w_k$ hold no particle at the end and belong to $V$ and that $w_1, \ldots, w_{i-1}$ belong to $V$. This gives
+        \begin{equation*}
+            \E\bigl[h^{|V_K|} a^{-|Z_K|}\bigr] \leq \sum_{W \subseteq K} t^{|W|}\, \E^W\bigl[q^{|V^W|}\, \mathbf{1}\{W \subseteq V^W\}\bigr]\,.
+        \end{equation*}
+
+        \emph{Step 2.} We show that the right side equals one. For sets $A, D \subseteq K$, the event $\{V^D = A\}$ has the same probability as $\{V^{D \cap A} = A\}$. Indeed, couple the two systems with the same stacks at the vertices of $A$. A legal toppling sequence of one system that stabilizes it and topples exactly the vertices of $A$ consumes no instruction outside $A$ and leaves every sleeping particle outside $A$ untouched, so it is a legal toppling sequence that stabilizes the other system. Now mark every vertex of $K$ independently with probability $1 - q$, and disable sleep at the marked vertices. This system terminates almost surely, so the probabilities that its set of toppled vertices equals $A$ sum to one over $A \subseteq K$. Splitting the marked set into its parts inside and outside $A$ gives
+        \begin{equation*}
+            1 = \sum_{A \subseteq K} \sum_{W \subseteq A} (1-q)^{|W|} q^{|A| - |W|}\, \P^W\bigl(V^W = A\bigr) = \sum_{W \subseteq K} t^{|W|}\, \E^W\bigl[q^{|V^W|}\, \mathbf{1}\{W \subseteq V^W\}\bigr]\,,
+        \end{equation*}
+        since $\nf{(1-q)}{q} = t$. This proves the bound for every fixed initial configuration, and averaging over the initial configuration proves the last statement.
+    \end{proof}
+
+    \begin{theorem}\label{thm:tails}
+        Let $d \geq 3$ and $\lambda > 0$. Then the following statements hold on $\T_d$ and on $\HH_d$.
+        \begin{enumerate}[label=(\roman*)]
+            \item Let $0 < \zeta < s$, and let
+            \begin{equation*}
+                G = \Bigl(\sqrt{(1-\zeta)(1-s)} + \sqrt{\zeta s}\Bigr)^2
+                \quad\text{and}\quad
+                a = \sqrt{\frac{s(1-\zeta)}{\zeta(1-s)}}\,.
+            \end{equation*}
+            Then $G < 1$ and $\E_\zeta G^{-|\cR|} \leq a$. In particular, for all $m, n \geq 1$,
+            \begin{equation*}
+                \P_\zeta\bigl(|\cR| \geq m\bigr) \leq a G^m
+                \quad\text{and}\quad
+                \P_\zeta\bigl(\cR \cap S_n \neq \varnothing\bigr) \leq a G^{n+1}\,.
+            \end{equation*}
+            \item Let $0 \leq \zeta \leq \nf{s}{2}$. Then, for all $m, n \geq 1$,
+            \begin{equation*}
+                \P_\zeta\bigl(|\cR| \geq m\bigr) \leq 2\Bigl(1 - \frac{s^2}{4}\Bigr)^m
+                \quad\text{and}\quad
+                \P_\zeta\bigl(\cR \cap S_n \neq \varnothing\bigr) \leq 2\Bigl(1 - \frac{s^2}{4}\Bigr)^{n+1}\,.
+            \end{equation*}
+        \end{enumerate}
+    \end{theorem}
+    \begin{proof}
+        \emph{Step 1.} We change the density. Let $\zeta \in [0,1]$ and $a > 1$, let $Y = 1 - \zeta + \zeta a$, and let $\nu = \nf{\zeta a}{Y}$, so that $\nu \in [0,1]$. Let $G = Y(1 - s + \nf{s}{a})$ and $J_K = \sum_{v \in K} N_v$. We show that the killed stabilization in $K$ satisfies
+        \begin{equation}\label{eq:tilt}
+            \E_\zeta\bigl[G^{-|V_K|} a^{J_K}\bigr] \leq a\,.
+        \end{equation}
+        For fixed stacks, the event $\{V_K = A\}$ and the values of $Z_K$ and $J_K$ on it are determined by the values of the initial configuration on $A$, since no vertex outside $A$ is toppled. For $\zeta \in (0,1)$ and $x \in \{0,1\}^A$, the probability that the initial configuration equals $x$ on $A$ is multiplied by $Y^{-|A|} a^{\sum_{v \in A} x_v}$ when the density $\zeta$ is replaced by $\nu$, and the same holds at $\zeta = 0$ and $\zeta = 1$, where $\nu = \zeta$ and the factor equals one on the support. Hence, with $X = \sum_{v \in V_K} \eta_v$, Lemma~\ref{lem:exp-moment} at density $\nu$ gives
+        \begin{equation*}
+            1 \geq \E_\nu\bigl[h^{|V_K|} a^{-|Z_K|}\bigr] = \E_\zeta\bigl[(\nf{h}{Y})^{|V_K|} a^{X - |Z_K|}\bigr]\,.
+        \end{equation*}
+        By~\eqref{eq:conservation}, $X - |Z_K| = J_K - 1$, and $\nf{h}{Y} = \nf{1}{G}$, which gives~\eqref{eq:tilt}.
+
+        \emph{Step 2.} We pass to the infinite tree. Suppose that $G < 1$. Drop the factor $a^{J_K} \geq 1$ in~\eqref{eq:tilt} and let $K$ run through the balls about the root. By Step~3 of the proof of Theorem~\ref{thm:susceptibility}, the sets $V_K$ increase to $\cR$, so monotone convergence gives $\E_\zeta G^{-|\cR|} \leq a$, and the bound on $\P_\zeta(|\cR| \geq m)$ follows from Markov's inequality. The range is connected and contains the root, so it meets $S_n$ only if $|\cR| \geq n+1$, which gives the bound on the sphere arm.
+
+        \emph{Step 3.} We choose $a$. Expanding,
+        \begin{equation*}
+            G = (1-\zeta)(1-s) + \zeta s + \zeta(1-s) a + \frac{s(1-\zeta)}{a}\,.
+        \end{equation*}
+        For $0 < \zeta < s$ the value of $a$ in~(i) exceeds one and gives $G = (\sqrt{(1-\zeta)(1-s)} + \sqrt{\zeta s})^2$. By the Cauchy--Schwarz inequality for the unit vectors $(\sqrt{1-\zeta}, \sqrt{\zeta})$ and $(\sqrt{1-s}, \sqrt{s})$, which are distinct, $G < 1$. This proves~(i). For~(ii) take $a = 2$, so that $G = (1+\zeta)(1 - \nf{s}{2}) \leq (1 + \nf{s}{2})(1 - \nf{s}{2}) = 1 - \nf{s^2}{4}$.
+    \end{proof}
+
+    The bound~\eqref{eq:tilt} gives no decay for $\zeta \geq s$. Indeed, for every $a > 1$ we have $G - 1 = (a-1)\bigl(\zeta(1-s) - \nf{(1-\zeta)s}{a}\bigr) \geq (a-1)(\zeta - s)$. Theorem~\ref{thm:susceptibility} gives a finite expected range up to the larger density $L$.
+
+    \section{The global threshold at high degree}\label{sec:high-degree}
+
+    In this section we prove Theorem~\ref{thm:high-degree-limit}: for every sleep rate, $d(\zeta_g - s)$ and $d(\zeta_g^+ - s)$ converge to $s(1-s)$ as $d \to \infty$. The lower bound comes from Theorem~\ref{thm:high-degree-lower}, which improves Lemma~\ref{lem:retention} by using the sleeping particles at the children of a vertex. The upper bound comes from Proposition~\ref{prop:blocks}, a branching construction on $\HH_d$ in blocks of fixed depth.
+
+    Throughout, the graph is $\T_d$ or $\HH_d$, and $K$, $V_K$, $Z_K$, $N_v$ are as in Section~\ref{sec:susceptibility}. A vertex $w$ is a \textbf{child} of $v$ when $v$ lies on the path from the root to $w$ and $w$ is adjacent to $v$. For a set $U$ of vertices of $K$, \textbf{weak stabilization with respect to $U$} topples, in a fixed deterministic order, vertices of $K$ outside $U$ that hold an active particle, and topples a vertex of $U$ only while it holds at least two active particles, until no such toppling is possible. For $U = \{v\}$ this is the procedure of Step~1 of the proof of Lemma~\ref{lem:retention}, and by the abelian property for weak stabilization~\cite[Definition~3.3 and Remark~3.4]{ST} its final configuration does not depend on the order of the topplings among sequences of this kind. Write $\xi^{v}$ for this final configuration.
+
+    \begin{lemma}\label{lem:child-sleeper}
+        Let $d \geq 3$, $\lambda > 0$ and $\zeta \in [0,1]$. Let $K$ be a finite connected set of vertices of $\T_d$ or of $\HH_d$ containing the root, let $v \in K$, and let $w \in K$ be a child of $v$. Then
+        \begin{equation*}
+            \P_\zeta\bigl(v \in V_K \text{ and } \xi^{v} \text{ has a sleeping particle at } w\bigr) \geq \min\{\zeta, s\}\, \P_\zeta(v \in V_K)\,.
+        \end{equation*}
+    \end{lemma}
+    \begin{proof}
+        Weakly stabilize with respect to $\{v, w\}$, revealing $\eta_x$ only when a particle first jumps onto $x$. Every toppling of this procedure is allowed in weak stabilization with respect to $v$. Let $C$ be the event that $w$ holds an active particle at some step. Every path from the root to $w$ passes through $v$, and the only particle that is active initially is at the root, so $C \subseteq \{v \in V_K\}$. If $v$ never holds an active particle during the procedure, then neither does $w$, the final configuration is stable, and $v \notin V_K$.
+
+        On the complement of $C$ no particle jumps onto $w$, so the procedure and the event $\{v \in V_K\} \setminus C$ do not depend on $\eta_w$. On this event the final configuration of the procedure is weakly stable with respect to $v$, so it is $\xi^{v}$, and it has a sleeping particle at $w$ exactly when $\eta_w = 1$. This happens with conditional probability $\zeta$.
+
+        On $C$, the argument of Step~1 of the proof of Lemma~\ref{lem:retention}, applied to $v$ and to $w$, shows that the procedure ends with exactly one particle at each of $v$ and $w$, both active, and every other vertex stable. Topple $w$ once more. Its instruction is unused, so conditionally on the history it is a sleep instruction with probability $s$. Then $w$ holds a sleeping particle, the configuration is weakly stable with respect to $v$, and it is $\xi^{v}$. Combining the two cases and using $C \subseteq \{v \in V_K\}$ gives the lower bound $\zeta \P_\zeta(\{v \in V_K\} \setminus C) + s \P_\zeta(C) \geq \min\{\zeta, s\} \P_\zeta(v \in V_K)$.
+    \end{proof}
+
+    \begin{theorem}\label{thm:high-degree-lower}
+        Let $d \geq 3$, $\lambda > 0$ and $\zeta \in [0,1]$, and let
+        \begin{equation*}
+            C_d(\zeta) = \frac{sd}{d - (1-s)^2}\Bigl(1 + \frac{(1-s)(d-1)(d-1+s)\min\{\zeta, s\}}{d^3}\Bigr)\,.
+        \end{equation*}
+        Then the following statements hold.
+        \begin{enumerate}[label=(\roman*)]
+            \item If $\zeta < C_d(\zeta)$, then on $\T_d$ and on $\HH_d$
+            \begin{equation*}
+                \E_\zeta|\cR| \leq \frac{1}{C_d(\zeta) - \zeta}\,.
+            \end{equation*}
+            \item The thresholds satisfy
+            \begin{equation*}
+                \frac{sd}{d - (1-s)^2}\Bigl(1 + \frac{s(1-s)(d-1)(d-1+s)}{d^3}\Bigr) \leq \zeta_g \leq \zeta_g^+\,.
+            \end{equation*}
+        \end{enumerate}
+    \end{theorem}
+    \begin{proof}
+        Write $u = 1-s$, $a = \nf{u(d-u)}{d^3}$ and $m = \min\{\zeta, s\}$, and for $0 \leq x \leq d$ let
+        \begin{equation*}
+            \ell_x = \frac{d(d - ux)}{d^2 - u^2 x}\,.
+        \end{equation*}
+        By Step~2 of the proof of Lemma~\ref{lem:retention}, from a configuration with one active particle at $v$ and every other vertex stable, the procedure of that step ends with a sleeping particle at $v$ in a stable configuration, or with a particle removed by a jump from $v$, with conditional probability $\ell_k$, where $k$ is the number of neighbors of $v$ in $K$. The number $\ell_k$ solves $\ell_k = 1 - \nf{uk}{d} + \nf{u^2 k}{d^2}\, \ell_k$.
+
+        \emph{Step 1.} We show that, for every $v \in K$ with $k$ neighbors and $c$ children in $K$,
+        \begin{equation*}
+            \P_\zeta(v \in Z_K) + \E_\zeta N_v \geq \ell_k (1 + a c m)\, \P_\zeta(v \in V_K)\,.
+        \end{equation*}
+        Weakly stabilize with respect to $v$. On $\{v \in V_K\}$ the result is $\xi^{v}$, with one active particle at $v$ and every other vertex stable. Let $W$ be the set of children of $v$ in $K$ at which $\xi^{v}$ has a sleeping particle. Topple $v$. With probability $s$ the configuration becomes stable with a sleeping particle at $v$, and with probability $\nf{u(d-k)}{d}$ a particle is removed by a jump from $v$. With probability $\nf{u}{d}$ for each neighbor $w \in K$ the particle jumps to $w$. If $w \notin W$, topple $w$ once; its instruction is a jump to $v$ with probability $\nf{u}{d}$. If $w \in W$, then $w$ holds two active particles. Topple $w$ until one of its particles jumps; the sleep instructions consumed meanwhile have no effect, and the jump goes to $v$ with probability $\nf{1}{d}$. If it does not, topple $w$ once more; its single active particle jumps to $v$ with probability $\nf{u}{d}$. The probability that one of these jumps goes to $v$ is $\nf{1}{d} + \nf{(d-1)u}{d^2}$, which exceeds $\nf{u}{d}$ by $\nf{(d-u)}{d^2}$. After a jump to $v$, weakly stabilize with respect to $v$, which ends with one active particle at $v$ and every other vertex stable, and continue with the procedure of Step~2 of the proof of Lemma~\ref{lem:retention}. In every other case, complete the killed stabilization in any legal order. Only unused instructions are read, so conditionally on $\xi^{v}$ the two events of that procedure have total probability at least
+        \begin{equation*}
+            1 - \frac{uk}{d} + \frac{u^2 k}{d^2}\,\ell_k + |W|\,\frac{u(d-u)}{d^3}\,\ell_k = \ell_k (1 + a|W|)\,.
+        \end{equation*}
+        As in Lemma~\ref{lem:retention}, the first event is contained in $\{v \in Z_K\}$ and the second in $\{N_v \geq 1\}$. Taking expectations and applying Lemma~\ref{lem:child-sleeper} to each of the $c$ children gives Step~1.
+
+        \emph{Step 2.} We show that the right side of Step~1 is at least $C_d(\zeta) \P_\zeta(v \in V_K)$. Differentiation gives $\ell_x' = -\nf{d^2 u (d-u)}{(d^2 - u^2 x)^2} \leq -da$ and $0 < \ell_x \leq 1$ for $0 \leq x \leq d$. Hence the function $f(x) = \ell_x(1 + am(x-1))$ satisfies $f'(x) \leq -da + am < 0$ on $[1, d]$, because $m \leq 1 < d$. If $k \geq 1$, then $c \geq k-1$, since every neighbor of $v$ other than its children is the vertex preceding $v$ on the path from the root, so $\ell_k(1 + acm) \geq f(k) \geq f(d)$. If $k = 0$, then $\ell_0 = 1 \geq f(1) \geq f(d)$. Finally $\ell_d = \nf{sd}{(d - u^2)}$ and $a(d-1) = \nf{(1-s)(d-1)(d-1+s)}{d^3}$, so $f(d) = C_d(\zeta)$.
+
+        \emph{Step 3.} We conclude. Summing Step~2 over $v \in K$ and taking expectations in~\eqref{eq:conservation} with~\eqref{eq:eta-count} gives $1 + \zeta \E_\zeta|V_K| \geq C_d(\zeta) \E_\zeta|V_K|$, so $\E_\zeta|V_K| \leq \nf{1}{(C_d(\zeta) - \zeta)}$. Step~3 of the proof of Theorem~\ref{thm:susceptibility} gives~(i). For~(ii), let $B$ be the left side of~(ii), which equals $C_d(s)$. If $\zeta < s$, then $C_d(\zeta) \geq \nf{sd}{(d - u^2)} > s > \zeta$. If $s \leq \zeta < B$, then $C_d(\zeta) = B > \zeta$. In both cases~(i) shows that the range on $\T_d$ and on $\HH_d$ is finite almost surely, so $B \leq \zeta_g$ and $B \leq \zeta_g^+$. Corollary~\ref{cor:directional-half} gives $\zeta_g \leq \zeta_g^+$.
+    \end{proof}
+
+    By Theorem~\ref{thm:high-degree-lower}, $\zeta_g \geq s + \nf{s(1-s)}{d} + O(d^{-2})$ at every fixed $\lambda$, since $\nf{sd}{(d-(1-s)^2)} = s + \nf{s(1-s)^2}{d} + O(d^{-2})$ and the second factor is $1 + \nf{s(1-s)}{d} + O(d^{-2})$.
+
+    \begin{proposition}\label{prop:blocks}
+        Let $\lambda > 0$, let $h \geq 1$ be an integer, and let $t$ be a real number with $ht > 1 + (h-1)s(1-s)$. Then there is $d_0$ such that $\zeta_g^+ \leq s + \nf{t}{d}$ for every $d \geq d_0$.
+    \end{proposition}
+    \begin{proof}
+        Fix $d$ with $\zeta = s + \nf{t}{d} \in [0,1]$, and write $\eps = \nf{1}{d}$. The \textbf{depth} of a vertex of $\HH_d$ below a vertex $x$ is its distance from $x$.
+
+        \emph{Step 1.} We construct the blocks. A block rooted at a vertex $x$ is entered by $j \in \{1, 2\}$ active particles at $x$, its \textbf{type}; the stacks and initial occupations of $x$ and of its descendants are uninspected. Stabilize one vertex completely before choosing the next one, choosing among the vertices of depth at most $h-1$ below $x$ that hold an active particle the one first reached, and never topple a vertex at depth $h$. By Proposition~\ref{prop:one-site-refresh}, a vertex that receives $k \geq 1$ particles while holding $r \in \{0,1\}$ sleeping particles sends out $k + r - B$ particles, with $B$ Bernoulli$(s)$ independent of the past, in independent uniform directions; at the first visit $r = \eta$. Call a jump \textbf{exceptional} when it goes from a vertex of the block to its parent, or to a child that has already received a particle in this block. Keep the first exceptional jump and its consequences. At the second exceptional jump, remove the jumping particle and every particle at a vertex of depth at most $h-1$, and stop. Otherwise, when no vertex of depth at most $h-1$ holds an active particle, remove the sleeping particles left there. Remove every particle that jumps from $x$ to its parent. The particles at depth $h$ are the \textbf{offspring}; a vertex at depth $h$ holding offspring is the root of a new block of type $1$ or $2$, since three particles at one vertex at depth $h$ require two jumps to a child that has already received a particle. The new block roots have disjoint descendant sets with uninspected stacks and initial occupations, so the blocks form a two-type Galton--Watson process. All operations are removals, so by Lemma~\ref{lem:reduction} every vertex of every block belongs to the range.
+
+        \emph{Step 2.} We show that the expected numbers $M_{ij}$ of offspring of type $j$ of a block of type $i$ are polynomials in $\eps$ for $\eps$ small, with coefficients depending only on $h$, $s$ and $t$. Each particle that enters a vertex produces at most two departing particles, and before the second exceptional jump each lineage of particles makes at most one step toward $x$, so it leaves the block after at most $h+2$ jumps. Hence every history of a block consists of at most $2^{h+6}$ jumps. At a vertex with $r$ children that have already received a particle, each jump goes to the parent with probability $\eps$, to each such child with probability $\eps$, and to a new child with probability $1 - (r+1)\eps$. For $d > 2^{h+6}$ every history is therefore described by one of finitely many abstract histories, independent of $d$, whose probability is a product of the factors $s$, $1-s$, $\zeta = s + t\eps$, $1-\zeta$ and the linear factors above.
+
+        \emph{Step 3.} We compute $M_{11} + 2M_{12}$ to first order in $\eps$. At $\eps = 0$ every jump goes to a new child, each visited vertex sends out $1 + \eta - B$ particles with mean $1 + \zeta - s$, and a block of type $1$ has $(1 + \zeta - s)^h = 1 + \nf{ht}{d} + O(d^{-2})$ expected offspring, all of type $1$. Histories with two exceptional jumps have probability $O(\eps^2)$, so the first-order change from exceptional jumps is a sum over single exceptional jumps, evaluated at $\eps = 0$ and $\zeta = s$, where every vertex sends out on average one particle and every particle sent to a new child at depth $i$ has on average one offspring. There are three cases. A jump from $x$ to its parent removes a particle with one expected offspring, and $x$ sends out one particle on average, which contributes $-\eps$. A jump from a vertex $y$ at depth $i$, $1 \leq i \leq h-1$, to its parent $z$ reaches $z$ after $z$ has been stabilized, holding $B_z$ particles; $z$ then sends out $1 + B_z - B$ particles, with mean $1 + B_z - s$, to new children at depth $i$, instead of the one particle sent to a new child of $y$. The change is $B_z - s$ per particle sent out by a child of $z$. The children of $z$ number $1 + \eta_z - B_z$ and each sends out one particle on average independently of $B_z$, so the contribution of depth $i$ is $\eps$ times
+        \begin{equation*}
+            \E\bigl[(1 + \eta_z - B_z)(B_z - s)\bigr] = s^2 - s = -s(1-s)\,.
+        \end{equation*}
+        A jump to a child that has already received a particle merges two arrivals; a vertex entered by two particles sends out $2 + \zeta - s = 2$ particles on average, as two vertices entered by one particle each do, and at depth $h$ the number of offspring particles is unchanged. Hence
+        \begin{equation*}
+            M_{11} + 2M_{12} = 1 + \frac{ht - 1 - (h-1)s(1-s)}{d} + O(d^{-2})\,,
+        \end{equation*}
+        with $M_{12} = O(\eps)$ and $M_{21} = 2 + O(\eps)$ by Step~2.
+
+        \emph{Step 4.} We conclude. Keep every offspring of type $1$. For an offspring of type $2$, run its block once, keep its offspring of type $1$, and discard its offspring of type $2$. Repeating this from every kept vertex gives a Galton--Watson process with bounded offspring and mean
+        \begin{equation*}
+            M_{11} + M_{12} M_{21} = M_{11} + 2M_{12} + O(d^{-2}) = 1 + \frac{ht - 1 - (h-1)s(1-s)}{d} + O(d^{-2})\,.
+        \end{equation*}
+        By hypothesis this exceeds $1$ for all large $d$. Then the process survives with positive probability, every generation activates new vertices, and the range on $\HH_d$ at density $s + \nf{t}{d}$ is infinite with positive probability.
+    \end{proof}
+
+    \begin{theorem}\label{thm:high-degree-limit}
+        Let $\lambda > 0$. Then
+        \begin{equation*}
+            \lim_{d \to \infty} d(\zeta_g - s) = \lim_{d \to \infty} d(\zeta_g^+ - s) = s(1-s)\,.
+        \end{equation*}
+    \end{theorem}
+    \begin{proof}
+        By Theorem~\ref{thm:high-degree-lower} and the expansion after it, $\liminf_{d} d(\zeta_g - s) \geq s(1-s)$. Let $t > s(1-s)$, and choose an integer $h \geq 1$ with $h(t - s(1-s)) > 1 - s(1-s)$, so that $ht > 1 + (h-1)s(1-s)$. By Proposition~\ref{prop:blocks} and Corollary~\ref{cor:directional-half}, $\zeta_g \leq \zeta_g^+ \leq s + \nf{t}{d}$ for all large $d$. Letting $t$ decrease to $s(1-s)$ proves the theorem.
+    \end{proof}
+
+    Junge, Kaufman, and Meisel~\cite[Proposition~2 and Section~6]{JKM} proved that the fixed-energy critical density on $\T_d$ is also $s + \nf{s(1-s)}{d} + O(d^{-2})$, so $\zeta_g$, $\zeta_g^+$ and the fixed-energy critical density agree to first order in $\nf{1}{d}$.
+
+    \section{Problems}\label{sec:problems}
+
+    \begin{problem}[Sphere-arm decay]\label{prob:sphere-arm}
+        Let $d \geq 3$, $\lambda > 0$ and $s \leq \zeta < \zeta_g$. Show that there exists $c(d,\lambda,\zeta) > 0$ such that, for every $n \geq 1$, on $\T_d$,
+        \begin{equation*}
+            \P_\zeta\bigl(\cR \cap S_n \neq \varnothing\bigr) \leq e^{-cn}\,.
+        \end{equation*}
+    \end{problem}
+
+    \noindent\textit{Ideas.} Theorem~\ref{thm:tails} gives this bound for every $\zeta < s$, and its proof gives nothing at or above $s$. Proposition~\ref{prop:one-site-refresh} gives the law of the state left at one vertex, and Proposition~\ref{prop:large-batch} gives a contraction of exponential weights when sufficiently many particles enter a fixed set together. What is missing is a process that dominates the avalanche, records the particles in transit between blocks together with the states of the blocks already visited, and counts particles that return to a visited block only once. For a fixed block, the stable configurations and the numbers of entering particles not covered by Proposition~\ref{prop:large-batch} form a finite set. One possible route is therefore a Perron--Frobenius analysis of the resulting transition kernel, with Proposition~\ref{prop:large-batch} as a Lyapunov bound on the remaining states. The missing implication is that $\zeta < \zeta_g$ forces the spectral radius of this kernel below one. The stationary distribution of a finite block driven by entering particles does not give this implication, since conditioning on reaching a distant sphere biases both the state of the block and the returning particles. Panagiotis and Veitch~\cite{PV} proved sharpness for spin models by an inequality of OSSS type for a static monotonic measure. An analogue here would have to control the influence of the instruction stacks, which is not related to the derivative in $\zeta$.
+
+    \begin{problem}[Local survival at low degree]\label{prob:two-transitions}
+        Let $3 \leq d \leq 5$. Decide whether there exist $\lambda > 0$ and $\zeta \in [0,1]$ at which, on $\T_d$, the root topples infinitely often with positive probability. For the sleep rates not covered by Theorems~\ref{thm:low-degree} and~\ref{thm:star-certificates}, decide whether $\zeta_g < \zeta_\ell$.
+    \end{problem}
+
+    \noindent\textit{Ideas.} For $d \geq 6$ the root topples finitely often at every density and every sleep rate, by Corollary~\ref{cor:high-degree} and Theorem~\ref{thm:degree-six}. For $3 \leq d \leq 5$, Theorem~\ref{thm:star-certificates} gives the same at sleep rates of at least $\nf{9693}{1000}$, $\nf{1981}{500}$, $\nf{93}{40}$, Proposition~\ref{prop:local-monotone} shows that the sleep rates with this property form an interval unbounded above, and Theorem~\ref{thm:low-degree} gives $\zeta_g < \zeta_\ell$ at small sleep rates. For the contact process on trees, see Pemantle~\cite{Pem}. Forien, Hoffman, Johnson, Meisel, Richey, and Rolla~\cite[Remark~2]{FHJMR} observed that, by a theorem of Johnson and Rolla~\cite{JR} on the frog model and monotonicity in the sleep rate, on regular trees there are i.i.d.\ initial laws of sleeping particles of arbitrarily high density for which every vertex is visited finitely often after one particle is activated. Lemma~\ref{lem:sleep-removal} bounds the activity from above by that of the frog model, so it cannot prove that the root topples infinitely often. Hoffman, Johnson, and Junge~\cite[Theorem~1]{HJJ} proved that the frog model with one particle per site is recurrent on the rooted tree in which every vertex has two children and transient when every vertex has at least five children, and they conjectured~\cite[Conjecture~2]{HJJ} recurrence for three children and transience for four. The proof of Theorem~\ref{thm:degree-six} uses the degree only through the transience of this frog model on the rooted tree in which every vertex has $d-1$ children, so the conjecture for four children would settle the problem for $d = 5$. Johnson and Junge~\cite[Theorem~1]{JJ} proved that, on the rooted tree in which every vertex has a large number of children and with a Poisson number of particles per site, the mean at which the frog model changes from transient to recurrent lies between $0.24$ and $2.28$ times the number of children. The recurrence for two children suggests that on $\T_3$ at density one the root topples infinitely often for small sleep rates. Johnson and Rolla~\cite{JR} showed that recurrence of the frog model depends on the law of the number of particles per site and not only on its mean.
+
+    \begin{problem}[The global threshold]\label{prob:threshold}
+        Let $d \geq 3$. Decide whether $\zeta_g$ on $\T_d$ is continuous in $\lambda$, and determine how it compares with the fixed-energy critical density. Decide whether $\nf{\zeta_g}{\lambda}$ converges as $\lambda \to 0$, and find the limit.
+    \end{problem}
+
+    \noindent\textit{Ideas.} Corollary~\ref{cor:orders} gives the order of $\zeta_g$ as $\lambda \to 0$ and as $\lambda \to \infty$, and Proposition~\ref{prop:monotone} gives monotonicity in $\lambda$. The bounds of Theorems~\ref{thm:susceptibility} and~\ref{thm:upper} are far apart at fixed parameters: on $\T_3$ with $\lambda = 1$ they give $\nf{6}{11} \leq \zeta_g < 1$.
+
+    \noindent\textit{Empirical observation.} On $\T_3$ with $\lambda = 1$, all of $1000$ simulated avalanches at $\zeta = 0.6$ are finite, while at $\zeta = 0.75$ roughly half of the runs exceed $10^6$ topplings. Intermediate densities place $\zeta_g$ in the interval $(0.6, 0.75)$, with the transition appearing near $0.65$.
+
+    \begin{problem}[Full tree and half-tree]\label{prob:full-half}
+        Let $d \geq 3$ and $\lambda > 0$. Decide whether $\zeta_g = \zeta_g^+$, and whether $\E_\zeta|\cR| < \infty$ on $\T_d$ for every $\zeta < \zeta_g$.
+    \end{problem}
+
+    \noindent\textit{Ideas.} By Theorem~\ref{thm:min}, the equality $\zeta_g = \zeta_g^+$ fails exactly when $\zeta_\ell < \zeta_g^+$, and Corollaries~\ref{cor:equal-thresholds} and~\ref{cor:weak-phase} give the equality for $d \geq 6$, for $d = 3, 4, 5$ at large sleep rates, and whenever $\zeta_g < \nf{(d-2)^2}{4(d-1)}$. Theorem~\ref{thm:susceptibility} gives a finite expected range on $\T_d$ only for $\zeta < L$. The proof of Theorem~\ref{thm:halftree} does not transfer to $\T_d$. A particle sent across an edge that leaves the range of the system on $\T_d$ starts a copy of the system on $\HH_d$, so the Galton--Watson process has a first generation governed by the range on $\T_d$ and later generations governed by the range on $\HH_d$. Its extinction bounds the expected range on $\HH_d$ and gives no bound on the first generation. Problem~\ref{prob:sphere-arm} is stated for every $\zeta < \zeta_g$, while~\eqref{eq:radial-trivial} is useful only where the expected range is finite.
+
+    \begin{problem}[High degree and high dimension]\label{prob:mean-field}
+        Let $\lambda > 0$. Decide whether $\zeta_g = s + \nf{s(1-s)}{d} + O(d^{-2})$ as $d \to \infty$ on $\T_d$. Decide whether, for the same system on $\Z^n$, the infimum of the densities at which the range is infinite with positive probability equals $s + \nf{s(1-s)}{2n} + O(n^{-2})$ as $n \to \infty$.
+    \end{problem}
+
+    \noindent\textit{Ideas.} Junge, Kaufman, and Meisel~\cite[Theorem~1]{JKM} proved that the fixed-energy critical density of activated random walk on $\Z^n$ equals $s + \nf{s(1-s)}{2n} + O(n^{-2})$ as $n \to \infty$, and they noted that the same expansion holds on $\T_d$ with $d$ in place of $2n$~\cite[Section~6]{JKM}. For $\zeta_g$, Theorem~\ref{thm:high-degree-limit} shows that $d(\zeta_g - s) \to s(1-s)$, without a rate. The following heuristic gives the same value through the expected range. Stabilize one vertex at a time. By Proposition~\ref{prop:one-site-refresh}, the first particle to arrive at a vertex $v$ is followed by $1 + \eta_v - B$ departures, where $B$ is a Bernoulli$(s)$ variable independent of $\eta_v$. If every jump led to a vertex not visited before, then the avalanche would be a Galton--Watson process with mean $1 + \zeta - s$, which is critical at $\zeta = s$.
+
+    The first correction should come from returns, by the following heuristic. For $\zeta < L$ every particle ends asleep, so the number of vertices that end with a sleeping particle has expectation $1 + \zeta \E_\zeta|\cR|$. A visited vertex ends with a sleeping particle with probability larger than $s$, because a stabilization that leaves a vertex empty emits one particle more than a stabilization that leaves a sleeping particle, and a return of that particle, or of a particle that it sets in motion, stabilizes the vertex once more. To first order in $\nf{1}{d}$ the only such return is the shortest one: the additional particle jumps to a neighbor, the stabilization of the neighbor emits $1 + \zeta - s$ particles on average, and each of them jumps back with probability $\nf{1}{d}$. This gives
+    \begin{equation}\label{eq:first-order}
+        \frac{1}{\E_\zeta|\cR|} = s - \zeta + \frac{s(1-s)(1+\zeta-s)}{d} + O(d^{-2})\,,
+    \end{equation}
+    and, if the expansion persists up to the threshold, on $\T_d$ it gives
+    \begin{equation*}
+        \zeta_g = s + \frac{s(1-s)}{d} + O(d^{-2})\,.
+    \end{equation*}
+    Theorem~\ref{thm:susceptibility} gives the inequality $\nf{1}{\E_\zeta|\cR|} \geq L - \zeta = s - \zeta + \nf{s(1-s)^2}{d} + O(d^{-2})$, which agrees with~\eqref{eq:first-order} at $\zeta = 0$. Theorem~\ref{thm:susceptibility} holds on $\Z^n$ with $2n$ in place of $d$, and the heuristic uses the tree only through the probability $\nf{1}{d}$ of jumping back. On $\Z^n$ the same expansion is therefore expected for the avalanche started by one particle, with $2n$ in place of $d$ and with a difference from $\T_{2n}$ at order $n^{-2}$, where cycles of length four enter. Whether the threshold of that avalanche on $\Z^n$ equals the fixed-energy critical density is a separate question.
+
+    \noindent\textit{Empirical observation.} Multiply the difference between $\nf{1}{\E_\zeta|\cR|}$ and $s - \zeta$ by $d$ on $\T_d$ and by $2n$ on $\Z^n$, and estimate it from $2 \times 10^7$ simulated avalanches. For $\lambda = 1$ and $\zeta = 0.3$, where~\eqref{eq:first-order} predicts the limit $0.200$, the estimates on $\T_d$ at $d = 8, 16, 32, 64$ are $0.221$, $0.210$, $0.203$, $0.203$, and on $\Z^n$ at $2n = 8, 16, 32, 64$ they are $0.244$, $0.218$, $0.211$, $0.206$; the standard errors grow from $0.0006$ to $0.0044$. For $(\lambda, \zeta)$ equal to $(1, 0.1)$, then $(3, 0.5)$, then $(\nf{1}{3}, 0.1)$, the predicted limits are $0.150$, $0.141$, $0.159$. At degree $64$ the estimates are $0.145$, $0.144$, $0.162$ on the tree and $0.158$, $0.145$, $0.167$ on the lattice, with standard errors between $0.003$ and $0.005$. The value $s(1-s)$, which omits the factor $1 + \zeta - s$, equals $0.25$ for $\lambda = 1$ and $0.19$ for the other two sleep rates. All simulated densities lie below $s$, so these simulations do not test the statement about $\zeta_g$.
+
+    \begin{thebibliography}{99}
+    \bibitem{ADHS}
+    O. Angel, D. de la Riva, J. Hermon, and Y. Shi,
+    \emph{Existence and sharpness of the phase transition for the frog model on transitive graphs},
+    preprint (2025), arXiv:2512.06640.
+    \bibitem{FHJMR}
+    N. Forien, C. Hoffman, T. Johnson, J. Meisel, J. Richey, and L. T. Rolla,
+    \emph{Explosivity in 1-d activated random walk},
+    preprint (2026), arXiv:2601.03411.
+    \bibitem{HJJ}
+    C. Hoffman, T. Johnson, and M. Junge,
+    \emph{Recurrence and transience for the frog model on trees},
+    Ann. Probab. \textbf{45} (2017), no.~5, 2826--2854.
+    \bibitem{JJ}
+    T. Johnson and M. Junge,
+    \emph{The critical density for the frog model is the degree of the tree},
+    Electron. Commun. Probab. \textbf{21} (2016), no.~82, 1--12.
+    \bibitem{JKM}
+    M. Junge, H. Kaufman, and J. Meisel,
+    \emph{Mean-field limit for activated random walk on the integer lattice},
+    preprint (2025), arXiv:2509.10616.
+    \bibitem{JR}
+    T. Johnson and L. T. Rolla,
+    \emph{Sensitivity of the frog model to initial conditions},
+    Electron. Commun. Probab. \textbf{24} (2019), no.~29, 1--9.
+    \bibitem{KZ}
+    E. Kosygina and M. P. W. Zerner,
+    \emph{A zero-one law for recurrence and transience of frog processes},
+    Probab. Theory Related Fields \textbf{168} (2017), no.~1--2, 317--346.
+    \bibitem{Pem}
+    R. Pemantle,
+    \emph{The contact process on trees},
+    Ann. Probab. \textbf{20} (1992), no.~4, 2089--2116.
+    \bibitem{PV}
+    C. Panagiotis and W. Veitch,
+    \emph{Subcritical sharpness for real-valued spin models},
+    preprint (2026), arXiv:2605.31344.
+    \bibitem{Rol}
+    L. T. Rolla,
+    \emph{Activated random walks on $\Z^d$},
+    Probab. Surv. \textbf{17} (2020), 478--544.
+    \bibitem{ST}
+    A. Stauffer and L. Taggi,
+    \emph{Critical density of activated random walks on transitive graphs},
+    Ann. Probab. \textbf{46} (2018), no.~4, 2190--2220.
+    \bibitem{Tag}
+    L. Taggi,
+    \emph{Active phase for activated random walks on $\Z^d$, $d \geq 3$, with density less than one and arbitrary sleeping rate},
+    Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{55} (2019), no.~3, 1751--1764.
+    \end{thebibliography}
+
+\end{document}
