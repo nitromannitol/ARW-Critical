@@ -32,7 +32,7 @@ A longer list of conjectures, predictions and questions from Ahmed Bou-Rabee's n
 
 **Evidence.** The note proves by gluing two blocks that $X$ is subadditive and $Y$ is superadditive. The conventions (whether an initial particle counts as a visit, and how the stacks are shared between blocks) still need to be fixed.
 
-**Status.** Open.
+**Status.** Answered, no, in [extremal-interval](supplementary/stationary-state/extremal-interval.pdf), with initial particles counted as visits and one fixed set of stacks shared by all inputs. At every finite sleep rate $X_n/n\to x$ and $Y_n/n\to y$ almost surely with $0<x<\rho<y\le1$; moreover $y=1$ for $\lambda\ge1/2$ and $y<1$ for $\lambda<1/7$. Where $y$ first equals one is open.
 
 ## 3. The point-source shape of the four-chip stochastic sandpile
 
