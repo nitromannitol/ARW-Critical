@@ -1,6 +1,6 @@
 # Papers
 
-Every paper in this repository, 155 in all, grouped by the topics of the [README](README.md#what-is-known-by-topic) and, within each topic, by subject. Each entry says what the paper proves and gives the date it was found and its TeX source. Most papers also have a check file, which holds the agent's own line-by-line verification. Papers marked **self-contained** prove what they use or cite only the published literature; the others may cite other papers here. The works cited are listed in the [README](README.md#references).
+Every paper in this repository, 156 in all, grouped by the topics of the [README](README.md#what-is-known-by-topic) and, within each topic, by subject. Each entry says what the paper proves and gives the date it was found and its TeX source. Most papers also have a check file, which holds the agent's own line-by-line verification. Papers marked **self-contained** prove what they use or cite only the published literature; the others may cite other papers here. The works cited are listed in the [README](README.md#references).
 
 The papers are stored in two folders: [results](results) holds eighteen self-contained papers from 12 and 13 December 2026, and [supplementary](supplementary) holds the rest, in one folder per topic.
 
@@ -9,7 +9,7 @@ The papers are stored in two folders: [results](results) holds eighteen self-con
 - [3. Subcritical behavior](#3-subcritical-behavior) (12 papers)
 - [4. High dimensions and seeded ARW](#4-high-dimensions-and-seeded-arw) (32 papers)
 - [5. Regular trees](#5-regular-trees) (12 papers)
-- [6. Stochastic sandpile rules grown from a point](#6-stochastic-sandpile-rules-grown-from-a-point) (16 papers)
+- [6. Stochastic sandpile rules grown from a point](#6-stochastic-sandpile-rules-grown-from-a-point) (17 papers)
 - [7. The abelian sandpile](#7-the-abelian-sandpile) (13 papers)
 
 ## 1. The critical state
@@ -217,6 +217,10 @@ The manuscript of 13 November 2026 poses the five problems. The later drafts com
 ### A general theorem
 
 - [stored-chips](supplementary/stochastic-sandpile/stored-chips.pdf). A general point-source shape theorem. A site presented with a chip chooses how many to keep by a finite irreducible Markov chain on heights and sends every released chip independently to a uniform neighbor; this includes every fixed threshold of at least two with independent jumps, and the stabilization law of activated random walk. On $\Z^d$, $d\ge1$, started from $n$ chips at the origin, the set of sites that topple converges almost surely to a ball and the jump count to the solution of a Laplacian obstacle problem, with one constant giving the density in the ball, the driven stationary density and the Poisson fixation threshold. When chips travel in correlated packets the ball can survive while the stationary number variance is of volume order. Written at Ahmed Bou-Rabee's request for a general result. (found 15 December 2026 · [TeX](supplementary/stochastic-sandpile/stored-chips.tex) · [check](supplementary/stochastic-sandpile/stored-chips-check.md))
+
+### Independent choices on each edge
+
+- [subset-disk](supplementary/stochastic-sandpile/subset-disk.pdf). On $\mathbb Z^2$, a site with at least four chips topples by sending one chip to each neighbor independently with probability $p$, for fixed $0<p<1$. The driven rule on wired squares has a stationary density $\rho(p)\in[2,3]$ with volume-exponential concentration. From $n$ chips at the origin, almost surely the toppled set is between the disks of radius $(r\mp\varepsilon)\sqrt n$ with $r=1/\sqrt{\pi\rho}$, the final chips converge weakly to $\rho$ times the disk, and the rescaled toppling counts converge to an explicit profile. This proves the planar conjecture of Beck-Tiefenbach, Kaiser and Überbacher and settles item A7 of the [physics survey](conjectures/physics-conjectures.md#a7-a-point-source-for-the-subset-rule). (found 16 December 2026 · **self-contained** · [TeX](supplementary/stochastic-sandpile/subset-disk.tex) · [check](supplementary/stochastic-sandpile/subset-disk-check.md))
 
 ### The four-chip sandpile
 
