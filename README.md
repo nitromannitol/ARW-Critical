@@ -55,6 +55,8 @@ What does the stationary law $\pi_V$ of the wired chain look like when $V$ is la
 
 **Incompressibility.** In dimensions $d\ge2$ the wired stationary law has exponential upper tails in the volume for every fixed density excess ([incompressibility](results/05-incompressibility/incompressibility.pdf)). In dimension one the same holds in every bulk limit ([blocks](supplementary/stationary-state/blocks.pdf)).
 
+**The critical density at small and large sleep rates.** In the plane, $\rho_c$ is asymptotic to $\lambda\log(1/\lambda)/\pi$ as the sleep rate $\lambda$ tends to zero, and $1-\rho_c$ is of order $1/(\lambda\log\lambda)$ as $\lambda$ tends to infinity ([planar-sleep](supplementary/stationary-state/planar-sleep.pdf)). This sharpens bounds of Asselah, Forien and Gaudillière (2024) and of Kaufman and Meisel (2025).
+
 **Number variance.**
 - *Dimension one: hyperuniform.* At every positive sleep rate, the number of particles in a window of length $n$ has variance $O(n^{1-\varepsilon})$, uniformly in the ambient domain ([hyperuniformity](results/03-hyperuniformity-in-one-dimension/hyperuniformity.pdf)). The same holds for the SSM with paired jumps ([paired](results/03-hyperuniformity-in-one-dimension/paired.pdf)) and for every stochastic sandpile rule covered by the general theorem of Section 6 ([markov-windows](supplementary/stationary-state/markov-windows.pdf)).
 - *Dimensions four and up: not hyperuniform.* The variance of $|\eta|_L$ is of order $L^d$ for $d\ge5$, and between $cL^4/\log L$ and $CL^4\log L$ for $d=4$ ([lower](results/04-hyperuniformity-fails-in-high-dimensions/lower.pdf) for the lower bounds, [volume](supplementary/stationary-state/volume.pdf) for the upper bounds).
@@ -217,6 +219,7 @@ The papers here build on the work of S. Armstrong, A. Bou-Rabee, C. Campailla, N
 ### Works cited
 
 - Armstrong and Bou-Rabee (2026): S. Armstrong and A. Bou-Rabee, *Fluctuation bounds for rotationally invariant first-passage percolation*, [arXiv:2610.42124](https://arxiv.org/abs/2610.42124), 2026.
+- Asselah, Forien and Gaudillière (2024): A. Asselah, N. Forien and A. Gaudillière, *The critical density for activated random walks is always less than 1*, Ann. Probab. 52 (2024), 1607-1649, [arXiv:2210.04779](https://arxiv.org/abs/2210.04779).
 - Asselah and Gaudillière (2013): A. Asselah and A. Gaudillière, *Sublogarithmic fluctuations for internal DLA*, Ann. Probab. 41 (2013), 1160-1179, [arXiv:1011.4592](https://arxiv.org/abs/1011.4592).
 - Bou-Rabee (2024): A. Bou-Rabee, *A shape theorem for exploding sandpiles*, Ann. Appl. Probab. 34 (2024), 714-742, [arXiv:2102.04422](https://arxiv.org/abs/2102.04422).
 - Campailla and Forien (2026): C. Campailla and N. Forien, *Stochastic Sandpile Model: exact sampling and complete graph*, Electron. J. Probab. (accepted 2026), [arXiv:2507.01572](https://arxiv.org/abs/2507.01572).
@@ -234,6 +237,7 @@ The papers here build on the work of S. Armstrong, A. Bou-Rabee, C. Campailla, N
 - Johnson and Richey (2026): T. Johnson and J. Richey, *The odometer in subcritical activated random walk*, Electron. Commun. Probab. 31 (2026), article no. 74, 1-12, [arXiv:2510.05514](https://arxiv.org/abs/2510.05514).
 - Junge, Kaufman and Meisel (2026): M. Junge, H. Kaufman and J. Meisel, *Mean-field limit for activated random walk on the integer lattice*, Electron. Commun. Probab. 31 (2026), Paper No. 40, 1-10, [arXiv:2509.10616](https://arxiv.org/abs/2509.10616).
 - Kassel and Wilson (2016): A. Kassel and D. B. Wilson, *The looping rate and sandpile density of planar graphs*, Amer. Math. Monthly 123 (2016), 19-39, [arXiv:1402.4169](https://arxiv.org/abs/1402.4169).
+- Kaufman and Meisel (2025): H. Kaufman and J. Meisel, *Asymptotic behavior of the critical density of activated random walk*, [arXiv:2512.00720](https://arxiv.org/abs/2512.00720).
 - Lawler and Limic (2010): G. F. Lawler and V. Limic, *Random Walk: A Modern Introduction*, Cambridge Studies in Advanced Mathematics 123, Cambridge University Press, 2010.
 - Levine (2020): L. Levine, [October 13: Student research projects!](https://math7710.wordpress.com/2020/10/13/october-13-student-research-projects/), course blog of MATH 7710, Cornell University, 13 October 2020.
 - Levine and Liang (2024): L. Levine and F. Liang, *Exact sampling and fast mixing of activated random walk*, Electron. J. Probab. 29 (2024), Paper No. 1, 1-20, [arXiv:2110.14008](https://arxiv.org/abs/2110.14008).

@@ -713,11 +713,11 @@ Asselah et al., §1.3, model encounters by the range of a walk run up to its fir
 | Limit | Claim | Status |
 |---|---|---|
 | $\lambda\downarrow0$, $d=1$ | $\rho_c\asymp\sqrt\lambda$ | **Proved** by [Asselah, Rolla and Schapira](https://arxiv.org/abs/1907.12694v1), Theorem 1, at small rates. The displayed lower bound cannot extend to arbitrarily large rates. |
-| $\lambda\downarrow0$, $d=2$ | $\rho_c\asymp\lambda\log(1/\lambda)$ | Lower bound known. Theorem 1.2 of Asselah et al. gives the upper bound with some logarithmic power. |
+| $\lambda\downarrow0$, $d=2$ | $\rho_c\asymp\lambda\log(1/\lambda)$ | **Proved in the repository**, even $\rho_c\sim\lambda\log(1/\lambda)/\pi$: [planar-sleep](../supplementary/stationary-state/planar-sleep.pdf). The lower bound was known, and Theorem 1.2 of Asselah et al. gave the upper bound with some logarithmic power. |
 | $\lambda\downarrow0$, $d\ge3$ | $\rho_c\asymp\lambda$ | **Proved**, even $\rho_c\sim G(0,0)\lambda$. |
 | $\lambda\to\infty$, any $d$ | $1-\rho_c\sim1/\lambda$ if one uses the single-walk coefficient | **Disproved.** For $d=1$ the deficit is smaller than every inverse power. In $d=2$ it is $O(1/(\lambda\log\lambda))$. For $d\ge3$ it is asymptotic to $1/(\lambda G(0,0))$. |
 
-Here $G(0,0)$ counts expected visits of discrete simple random walk including time zero. See [Kaufman and Meisel](https://arxiv.org/abs/2512.00720v1), Theorems 1–3 and §1.2. A sharper two-dimensional large-rate test is $1-\rho_c\asymp1/(\lambda\log\lambda)$. The lower bound in Asselah et al., (1.2), has a squared logarithm.
+Here $G(0,0)$ counts expected visits of discrete simple random walk including time zero. See [Kaufman and Meisel](https://arxiv.org/abs/2512.00720v1), Theorems 1–3 and §1.2. A sharper two-dimensional large-rate test is $1-\rho_c\asymp1/(\lambda\log\lambda)$. The lower bound in Asselah et al., (1.2), has a squared logarithm. **Proved in the repository:** [planar-sleep](../supplementary/stationary-state/planar-sleep.pdf) gives $c/(\lambda\log\lambda)\le1-\rho_c\le(\pi+o(1))/(\lambda\log\lambda)$.
 
 ### H3. A stationary active state
 
