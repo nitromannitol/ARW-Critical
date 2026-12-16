@@ -238,5 +238,5 @@ The papers here build on the work of S. Armstrong, A. Bou-Rabee, C. Campailla, N
 
 ### Concurrent and related work
 
-- Y. Shmalo, *The density and hockey-stick limits for activated random walk on lattice cubes*, [Zenodo](https://doi.org/10.5281/zenodo.25144440), and *Density, aggregate shape and relaxation for activated random walk*, [Zenodo](https://doi.org/10.5281/zenodo.25151397), December 2026. Concurrent work on the density limit and the hockey stick on wired cubes, and on the point-source shape in dimensions two and up.
+- Y. Shmalo, *The density and hockey-stick limits for activated random walk on lattice cubes*, [Zenodo](https://doi.org/10.5281/zenodo.25144440), and *Density, aggregate shape and relaxation for activated random walk*, [Zenodo](https://doi.org/10.5281/zenodo.25151397), December 2026. Concurrent work on the density limit on wired cubes and on the point-source shape in dimensions two and up.
 - J. Meisel, *Self-organized criticality in biased activated random walk*, PhD dissertation, CUNY Graduate Center, 2026, [CUNY Academic Works](https://academicworks.cuny.edu/gc_etds/6881). For biased jumps in dimension one: the fixed-energy, wired and point-source versions reach the same critical state, the model does not fixate at criticality, and hyperuniformity fails.
