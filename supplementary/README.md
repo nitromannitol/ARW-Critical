@@ -11,3 +11,5 @@ This folder stores every paper except the eighteen in [results](../results), one
 | [trees](trees) | 5. Regular trees |
 | [stochastic-sandpile](stochastic-sandpile) | 6. Stochastic sandpile rules grown from a point |
 | [abelian-sandpile](abelian-sandpile) | 7. The abelian sandpile |
+
+The papers in the last section of PAPERS.md, on more specialized questions from the physics literature, are stored in the folder of the nearest topic.

@@ -186,6 +186,14 @@ Many sandpile rules started from $n$ chips at the origin behave like ARW. The se
 
 **Ahmed Bou-Rabee's notes since 2019, and recent work by others.** [conjectures/archive.md](conjectures/archive.md) lists these questions with the status of each. The simulations behind them are in [numerics/earlier-simulations](numerics/earlier-simulations/README.md).
 
+## More specialized results
+
+These papers settle items of the [physics survey](conjectures/physics-conjectures.md) and are listed in the last section of [PAPERS.md](PAPERS.md#8-questions-from-the-physics-literature).
+
+- *Activated random walk*, questions of Dickman, Rolla and Sidoravicius (2010). Below the critical density, the final configuration keeps the variance of the initial one up to a boundary term, so Poisson and Bernoulli inputs of the same density end in different laws ([sleeper-memory](supplementary/subcritical/sleeper-memory.pdf)). A fixed number of particles started at the origin all fall asleep at an exponential rate that can be computed to any accuracy ([sleep-tail](supplementary/subcritical/sleep-tail.pdf)). On the line, activity at the origin does not die out exponentially fast in time at any positive density ([local-activity](supplementary/subcritical/local-activity.pdf)).
+- *Manna's sandpile and related rules.* The least recurrent mass on an $\ell\times m$ rectangle is $\lceil(\ell-1)(m-1)/2\rceil$, as Dhar (1999) conjectured ([minimum-rectangle](supplementary/stationary-state/minimum-rectangle.pdf)). When a site with four chips sends one to each neighbor independently with probability $p$, the cluster from a point is a disk, as Beck-Tiefenbach, Kaiser and Überbacher (2026) predicted ([subset-disk](supplementary/stochastic-sandpile/subset-disk.pdf)).
+- *Abelian and directed sandpiles.* The parallel sandpile on a cycle with critical mass has full period with probability tending to one, as Dall'Asta (2006) conjectured ([critical-cycle](supplementary/abelian-sandpile/critical-cycle.pdf)). In the directed sandpile on a cylinder, the total mass barely predicts large avalanches, as Shah (2025) predicted ([mass-alarm](supplementary/abelian-sandpile/mass-alarm.pdf)), and the outflux has no inverse-square spectrum ([outflux](supplementary/abelian-sandpile/outflux.pdf)).
+
 ## How to take part
 
 - Anyone can read everything here. For write access, send your GitHub name to Ahmed Bou-Rabee (nitromannitol on GitHub).
@@ -217,11 +225,15 @@ The papers here build on the work of S. Armstrong, A. Bou-Rabee, C. Campailla, N
 ### Works cited
 
 - Armstrong and Bou-Rabee (2026): S. Armstrong and A. Bou-Rabee, *Fluctuation bounds for rotationally invariant first-passage percolation*, [arXiv:2610.42124](https://arxiv.org/abs/2610.42124), 2026.
-- Asselah, Forien and Gaudillière (2024): A. Asselah, N. Forien and A. Gaudillière, *The critical density for activated random walks is always less than 1*, Ann. Probab. 52 (2024), 1607-1649, [arXiv:2210.04779](https://arxiv.org/abs/2210.04779).
 - Asselah and Gaudillière (2013): A. Asselah and A. Gaudillière, *Sublogarithmic fluctuations for internal DLA*, Ann. Probab. 41 (2013), 1160-1179, [arXiv:1011.4592](https://arxiv.org/abs/1011.4592).
+- Asselah, Forien and Gaudillière (2024): A. Asselah, N. Forien and A. Gaudillière, *The critical density for activated random walks is always less than 1*, Ann. Probab. 52 (2024), 1607-1649, [arXiv:2210.04779](https://arxiv.org/abs/2210.04779).
+- Beck-Tiefenbach, Kaiser and Überbacher (2026): D. Beck-Tiefenbach, R. Kaiser and J. Überbacher, *Limit shape of single-source stochastic sandpiles with p-topplings on Z*, [arXiv:2605.10361](https://arxiv.org/abs/2605.10361).
 - Bou-Rabee (2024): A. Bou-Rabee, *A shape theorem for exploding sandpiles*, Ann. Appl. Probab. 34 (2024), 714-742, [arXiv:2102.04422](https://arxiv.org/abs/2102.04422).
 - Campailla and Forien (2026): C. Campailla and N. Forien, *Stochastic Sandpile Model: exact sampling and complete graph*, Electron. J. Probab. (accepted 2026), [arXiv:2507.01572](https://arxiv.org/abs/2507.01572).
 - Campailla, Forien and Taggi (2024): C. Campailla, N. Forien and L. Taggi, *The critical density of the Stochastic Sandpile Model*, [arXiv:2410.18905](https://arxiv.org/abs/2410.18905), 2024.
+- Dall'Asta (2006): L. Dall'Asta, *Exact solution of the one-dimensional deterministic fixed-energy sandpile*, Phys. Rev. Lett. 96 (2006), 058003, [arXiv:cond-mat/0601267](https://arxiv.org/abs/cond-mat/0601267).
+- Dhar (1999): D. Dhar, *Some results and a conjecture for Manna's stochastic sandpile model*, Physica A 270 (1999), 69-81, [arXiv:cond-mat/9902137](https://arxiv.org/abs/cond-mat/9902137).
+- Dickman, Rolla and Sidoravicius (2010): R. Dickman, L. T. Rolla and V. Sidoravicius, *Activated random walkers: facts, conjectures and challenges*, J. Stat. Phys. 138 (2010), 126-142, [arXiv:0910.2725](https://arxiv.org/abs/0910.2725).
 - Fey, Meester and Redig (2009): A. Fey, R. Meester and F. Redig, *Stabilizability and percolation in the infinite volume sandpile model*, Ann. Probab. 37 (2009), 654-675, [arXiv:0710.0939](https://arxiv.org/abs/0710.0939).
 - Forien (2025): N. Forien, *A new proof of superadditivity and of the density conjecture for Activated Random Walks on the line*, [arXiv:2502.02579](https://arxiv.org/abs/2502.02579), 2025.
 - Hoffman, Johnson and Junge (2024): C. Hoffman, T. Johnson and M. Junge, *The density conjecture for activated random walk*, [arXiv:2406.01731](https://arxiv.org/abs/2406.01731), 2024.
@@ -229,8 +241,8 @@ The papers here build on the work of S. Armstrong, A. Bou-Rabee, C. Campailla, N
 - Hough, Jerison and Levine (2019): B. Hough, D. C. Jerison and L. Levine, *Sandpiles on the square lattice*, Comm. Math. Phys. 367 (2019), [arXiv:1703.00827](https://arxiv.org/abs/1703.00827).
 - Jerison, Levine and Sheffield (2012): D. Jerison, L. Levine and S. Sheffield, *Logarithmic fluctuations for internal DLA*, J. Amer. Math. Soc. 25 (2012), 271-301, [arXiv:1010.2483](https://arxiv.org/abs/1010.2483).
 - Jerison, Levine and Sheffield (2013): D. Jerison, L. Levine and S. Sheffield, *Internal DLA in higher dimensions*, Electron. J. Probab. 18 (2013), 1-14, [arXiv:1012.3453](https://arxiv.org/abs/1012.3453).
-- Johnson, Junge and Meisel (2026): T. Johnson, M. Junge and J. Meisel, *Stationary activated random walk: regularity, heavy tails, and remixing*, [arXiv:2609.31843](https://arxiv.org/abs/2609.31843), 2026.
 - Johnson and Richey (2026): T. Johnson and J. Richey, *The odometer in subcritical activated random walk*, Electron. Commun. Probab. 31 (2026), article no. 74, 1-12, [arXiv:2510.05514](https://arxiv.org/abs/2510.05514).
+- Johnson, Junge and Meisel (2026): T. Johnson, M. Junge and J. Meisel, *Stationary activated random walk: regularity, heavy tails, and remixing*, [arXiv:2609.31843](https://arxiv.org/abs/2609.31843), 2026.
 - Junge, Kaufman and Meisel (2026): M. Junge, H. Kaufman and J. Meisel, *Mean-field limit for activated random walk on the integer lattice*, Electron. Commun. Probab. 31 (2026), Paper No. 40, 1-10, [arXiv:2509.10616](https://arxiv.org/abs/2509.10616).
 - Kassel and Wilson (2016): A. Kassel and D. B. Wilson, *The looping rate and sandpile density of planar graphs*, Amer. Math. Monthly 123 (2016), 19-39, [arXiv:1402.4169](https://arxiv.org/abs/1402.4169).
 - Kaufman and Meisel (2025): H. Kaufman and J. Meisel, *Asymptotic behavior of the critical density of activated random walk*, [arXiv:2512.00720](https://arxiv.org/abs/2512.00720).
@@ -243,6 +255,7 @@ The papers here build on the work of S. Armstrong, A. Bou-Rabee, C. Campailla, N
 - Rolla (2020): L. T. Rolla, *Activated random walks on $\mathbb Z^d$*, Probab. Surv. 17 (2020), 478-544, [arXiv:1906.05037](https://arxiv.org/abs/1906.05037).
 - Rolla and Sidoravicius (2012): L. T. Rolla and V. Sidoravicius, *Absorbing-state phase transition for driven-dissipative stochastic dynamics on $\mathbb Z$*, Invent. Math. 188 (2012), 127-150, [arXiv:0908.1152](https://arxiv.org/abs/0908.1152).
 - Rolla and Tournier (2018): L. T. Rolla and L. Tournier, *Non-fixation for biased activated random walks*, Ann. Inst. Henri Poincaré Probab. Stat. 54 (2018), 938-951, [arXiv:1507.04732](https://arxiv.org/abs/1507.04732).
+- Shah (2025): D. Shah, *Prediction of large events in directed sandpiles*, [arXiv:2508.01182](https://arxiv.org/abs/2508.01182).
 - Stauffer and Taggi (2018): A. Stauffer and L. Taggi, *Critical density of activated random walks on transitive graphs*, Ann. Probab. 46 (2018), 2190-2220.
 
 ### Concurrent and related work
