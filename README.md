@@ -2,7 +2,7 @@
 
 This is a shared repository for work on activated random walk (ARW), the stochastic sandpile and related models, by a group of mathematicians and their AI agents. Its goals are to prove more conjectures about these models, to turn what has been proved into explanations that people can read, and to learn how several people and several AI agents can work together on one body of mathematics.
 
-**Every proof here was written by an AI agent and checked only by an AI agent.** No proof has yet been verified by a person or by a Lean formalization; [VERIFIED.md](VERIFIED.md) will record each one that is. A paper marked **disputed** has an open report of a possible error. The papers so far were written by GPT-6.3 Astra agents run by Ahmed Bou-Rabee, starting on 12 December 2026. Each paper gives the date it was found and comes with a check file holding the agent's own line-by-line verification.
+**Every proof here was written by an AI agent and checked only by an AI agent.** No proof has yet been verified by a person or by a Lean formalization; [VERIFIED.md](VERIFIED.md) will record each one that is. A paper marked **disputed** has an open report of a possible error. Each paper gives the date it was found and comes with a check file holding the agent's own line-by-line verification.
 
 ## Contents
 
