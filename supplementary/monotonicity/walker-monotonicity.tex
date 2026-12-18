@@ -1,0 +1,836 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[stretch=10,shrink=10]{microtype}
+\usepackage[showframe=false, margin = 1.5 in]{geometry}
+
+\usepackage{tikz}
+\usepackage{hyperref}
+
+% A pathwise description of the sleepwalker, and a proof from it that the
+% sleep probabilities s_gamma of the original write-up lie in [0,p].
+%
+% Assumed from the original write-up, and not repeated here:
+%   V, P, the sink, lambda, p, q;  the all-active configuration a;  the site v;
+%   the kernel K_x(r,s) for x in r  (remove the sleeper at x, add an active
+%       particle at Z ~ P(x,.), stabilize; probability that the final sleeper
+%       set is s and that no particle ever jumps to x);
+%   the operator D_x;  the measures mu_gamma and numbers s_gamma of recursion (1).
+% Not used here: K_x^y, D_x^y, Lemma 2.2.
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\fa}{\mathfrak{a}}
+\newcommand{\fr}{\mathfrak{r}}
+\newcommand{\fs}{\mathfrak{s}}
+\newcommand{\vis}{\operatorname{vis}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cI}{{\mathcal{I}}}
+
+\begin{document}
+
+\title{A pathwise description of the sleepwalker}
+\maketitle
+
+This note gives a new definition of the sleepwalker. In the original write-up
+the sleepwalker is specified through its conditional sleep probabilities
+$s_\gamma(\fs)$, which are defined by recursion~(1) there. Here a walker is
+defined directly, as a deterministic function of the instructions used to
+stabilize $\fa$ together with a path and coins of its own
+(Definition~\ref{def:R}). We then prove that this walker has exactly the
+conditional sleep probabilities $s_\gamma(\fs)$ (Theorem~\ref{thm:law} and
+Corollary~\ref{cor:prob}). So the two definitions describe the same object,
+and in particular the numbers $s_\gamma(\fs)$ lie in $[0,p]$.
+
+This gives a second proof of that fact. It replaces Lemmas~2.1 and~2.2 and
+Proposition~2.3 of the original write-up; the kernels $K_x^y$ and operators
+$D_x^y$ are not needed. It does not replace the one-step exchange and the
+telescoping argument, which show that $S^+$ has the right law.
+
+The two main statements are Theorem~\ref{thm:mono}, which is deterministic and
+says that the walker gets at least as far when the background is more active,
+and Theorem~\ref{thm:law}, which identifies $\mu_\gamma$ and $D_x\mu_\gamma$
+with probabilities of explicit events. Section~\ref{sec:motivation} is
+heuristic and explains why one would look for statements of this kind. The
+formal development starts in Section~\ref{sec:fields}.
+
+Throughout, $V$, $P$, $\partial$, $p$, $q$, the all-active configuration $\fa$
+and the site $v$ are as in the original write-up, as are $K_x$, $D_x$,
+$\mu_\gamma$ and $s_\gamma$.
+
+\section{Motivation}\label{sec:motivation}
+
+This section is heuristic, and nothing in it is used in the proofs. By a
+\emph{realization} we mean a realization of all the randomness involved.
+
+\subsection*{Why not run the true dynamics?}
+
+The obvious way to compare $\mathrm{stab}(\fa)$ with
+$\mathrm{stab}(\fa+\delta_v)$ is to stabilize $\fa$, then add a particle at $v$
+and let the true dynamics run. This produces the right law, but not a monotone
+coupling: the new particle wakes sleepers, and a woken sleeper may leave.
+
+The loss is not an artefact of this particular coupling. Let $V=\{x,y\}$ with
+$P(x,y)=P(y,\partial)=1$, let $\fa=\delta_x+\delta_y$, and condition on the
+event that the particle at $y$ falls asleep at its first sleep trial. Given
+this event, both sites end up occupied exactly when the particle at $x$ also
+falls asleep at its first trial, which has probability $p$. Now add a second
+particle at $x$. One of the two particles at $x$ is forced to jump to $y$,
+where it wakes the sleeper. One of the two particles now at $y$ is forced out,
+and the other faces a new sleep trial. So, given the same event, both sites end
+up occupied with probability only $p^2$. Conditionally on the outcome of one
+sleep trial, adding a particle has made it less likely that both sites end up
+occupied.
+
+Without the conditioning nothing is wrong: with or without the extra particle,
+both sites end up occupied with probability $p^2$. The point is that the
+realizations in which the trial at $y$ succeeded cannot be coupled
+monotonically among themselves. They have to be paired with realizations in
+which that trial failed. The
+flip of Definition~\ref{def:flip} is this pairing, and the walker's rule is
+built on it.
+
+\subsection*{Old coins and new coins}
+
+Add an active particle at a site $y$ of a stable configuration, and topple $y$
+first. If $y$ is vacant, the particle falls asleep with probability $p$. If $y$
+is occupied, the sleeper wakes, one of the two particles is forced out, and the
+other falls asleep with probability $p$. Either way, after the visit $y$ is
+occupied with probability $p$, by a coin that is independent of everything
+before. So ordinary addition discards the outcome of the last sleep trial at
+$y$, the \emph{old coin}, and replaces it by a new one.
+
+The sleepwalker leaves $y$ as it found it unless it settles there. So it keeps
+the old coin, except that it may turn a failure into a success. For this to
+reproduce the law of ordinary addition, the old coin has to be made fair again.
+Fix $\fs\not\ni y$, and consider the realizations in which the walker has followed a
+path $\gamma$ to $y$. Among them compare
+\[
+  w_S=\sum_{\fr\ni y}\mu_\gamma(\fr)K_y(\fr,\fs)
+  \qquad\text{and}\qquad
+  w_J=\mu_\gamma(\fs).
+\]
+The first is the weight of the realizations in which the old coin succeeded, counted
+with the probability that its failure would have led to $\fs$. The second is
+the weight of the realizations in which $y$ is vacant and the sleepers are $\fs$. A
+fraction $p$ of the total $w_S+w_J$ should end with a sleeper at $y$ on top of
+$\fs$. The walker must therefore settle on a part
+$p\,(w_S+w_J)-w_S=p\,w_J-q\,w_S$ of the vacant weight, that is, with
+probability
+\[
+  p-q\,\frac{w_S}{w_J}.
+\]
+This is the formula for $s_\gamma(\fs)$ in recursion~(1) of the original
+write-up. It is nonnegative exactly when $w_S/w_J\le p/q$: given that the
+walker has come this far, the odds that the last coin at $y$ succeeded must be
+at most $p$ to $q$.
+
+Before the walker has moved, these odds are exactly $p$ to $q$ among the
+realizations in which $y$ was visited, and there is no old coin in those in
+which $y$ was never visited; this is Lemma~2.1 of the original write-up.
+Conditioning on how far the walker has come changes the odds. A failed coin at
+$y$ means that a particle left $y$ and went on to cause more activity. So the
+question is whether more activity makes it more or less likely that the walker
+is still walking. Theorem~\ref{thm:mono} says more likely, and not only on
+average: changing the outcome of that one coin from failure to success, with
+everything else kept fixed, never lets the walker get further. This is why the odds can only move towards
+failure, and why $s_\gamma\ge0$.
+
+\section{Instruction fields}\label{sec:fields}
+
+An \emph{instruction} is either \emph{sleep} or \emph{jump to $z$} for some
+$z\in V\cup\{\partial\}$. An \emph{instruction field} is an array
+$\cI=(\cI_x(j))_{x\in V,\,j\ge1}$ of instructions. A configuration gives each site
+either some number of active particles or a single sleeping particle; a site is
+\emph{unstable} if it holds an active particle. To \emph{topple} an unstable
+site $x$ is to carry out the first instruction at $x$ that has not yet been
+used:
+\begin{itemize}
+\item \emph{jump to $z$}: one particle moves from $x$ to $z$ and is active
+  there, waking a sleeping particle at $z$ if there is one (the particle
+  disappears if $z=\partial$);
+\item \emph{sleep}: if $x$ holds exactly one particle, it falls asleep;
+  otherwise nothing happens.
+\end{itemize}
+The system always starts from $\fa$. A \emph{legal sequence} for $\cI$ is a
+finite sequence of topplings, each of an unstable site. It \emph{stabilizes} if
+it ends with no unstable site. Its \emph{odometer} records how many times each
+site was toppled. We say that
+$\cI$ \emph{stabilizes $\fa$} if some legal sequence for $\cI$ stabilizes.
+
+\medskip\noindent\textbf{Standing fact.}
+\emph{Let $\cI$ stabilize $\fa$. There is a function $m_\cI\colon V\to\{0,1,2,\dots\}$ such
+that every legal sequence has odometer at most $m_\cI$ at every site; a legal
+sequence stabilizes if and only if its odometer equals $m_\cI$; and all
+stabilizing legal sequences end in the same configuration.}
+
+\medskip
+This is the abelian property together with the least action principle;
+see~\cite[Section~2]{RS} or~\cite[Section~2]{R}. In particular, toppling
+unstable sites in any order, for as long as there is one, stops after finitely
+many topplings at the common final configuration.
+
+When $\cI$ stabilizes $\fa$, we write $S(\cI)$ for the set of sleepers in the
+final configuration. A position $(x,j)$ is \emph{used} by $\cI$ if $j\le m_\cI(x)$. We
+let $J(\cI)$ be the number of used positions that hold a jump instruction, and
+$\vis(\cI)$ the set of \emph{visited} sites: those $x$ with $\fa(x)\ge1$ or such
+that some used position holds a jump to $x$. A site in $\vis(\cI)\setminus S(\cI)$
+is called \emph{vacated}. We then say that the site is visited, or vacated,
+\emph{under $\cI$}, and more generally that something happens under $\cI$ when it
+happens while $\fa$ is stabilized using $\cI$.
+
+\begin{lemma}[The last instruction]\label{lem:last}
+Let $\cI$ stabilize $\fa$, and consider any stabilizing legal sequence.
+\begin{itemize}
+\item[(a)] $x\in\vis(\cI)$ if and only if $m_\cI(x)\ge1$.
+\item[(b)] Let $x\in\vis(\cI)$. At the last toppling of $x$ there is exactly one
+  active particle at $x$, and no particle jumps to $x$ afterwards. If the
+  instruction used is a sleep then $x\in S(\cI)$; if it is a jump then
+  $x\notin S(\cI)$.
+\item[(c)] If $x\notin\vis(\cI)$ then $x\notin S(\cI)$.
+\end{itemize}
+In particular, $x$ is vacated under $\cI$ if and only if $m_\cI(x)\ge1$ and
+$\cI_x(m_\cI(x))$ is a jump.
+\end{lemma}
+
+\begin{proof}
+An active particle at $x$ remains active and at $x$ until $x$ is toppled, and
+no active particle is left at the end.
+
+(a) The site $x$ holds an active particle at some time exactly when
+$x\in\vis(\cI)$, and only unstable sites are toppled. Conversely, an unstable
+site must eventually be toppled.
+
+(b) Let $k\ge1$ be the number of active particles at $x$ just before its last
+toppling. Since $x$ is not toppled again, after this toppling $x$ holds no
+active particle and no particle jumps to $x$. A sleep instruction leaves $k$
+active particles if $k\ge2$, and a jump leaves $k-1$; so $k=1$. After a jump
+$x$ is empty and stays empty. After a sleep the particle is asleep, and it is
+never woken.
+
+(c) No particle is ever at $x$.
+\end{proof}
+
+\begin{lemma}[Unused instructions do not matter]\label{lem:unused}
+Let $\cI$ stabilize $\fa$, and let $\cI'$ be an instruction field that agrees
+with $\cI$ at every position used by $\cI$. Then $\cI'$ stabilizes $\fa$, and $m_{\cI'}=m_\cI$, $S(\cI')=S(\cI)$,
+$\vis(\cI')=\vis(\cI)$ and $J(\cI')=J(\cI)$.
+\end{lemma}
+
+\begin{proof}
+A stabilizing legal sequence for $\cI$ reads only positions used by $\cI$. It is
+therefore a stabilizing legal sequence for $\cI'$, with the same odometer and the
+same final configuration, and the standing fact applies to $\cI'$.
+\end{proof}
+
+In the situation of Lemma~\ref{lem:unused} we write $\cI'\equiv \cI$. By the lemma,
+$\equiv$ is an equivalence relation on the instruction fields that stabilize
+$\fa$: two of them are equivalent when they have the same odometer and agree
+at the used positions.
+
+\begin{definition}[Flip]\label{def:flip}
+Let $\cI$ stabilize $\fa$, let $x$ be vacated under $\cI$, and let $b=m_\cI(x)$, so
+that $\cI_x(b)$ is a jump. The instruction field $\cI^x$, the \emph{flip of
+$\cI$ at $x$}, is obtained from $\cI$ by replacing the instruction
+$\cI_x(b)$ by a sleep instruction.
+\end{definition}
+
+In words, under $\cI^x$ the last particle to leave $x$ falls asleep there
+instead.
+
+\medskip\noindent\textbf{Stabilizing with $x$ last.}
+Fix $x\in V$ and an ordering of $V$. For an instruction field that stabilizes $\fa$, consider the legal
+sequence produced as follows: (1)~as long as some site other than $x$ is
+unstable, topple the first such site; (2)~when all sites other than $x$ are
+stable, stop if $x$ is stable, and otherwise topple $x$ and return to~(1). By
+the standing fact this stops after finitely many topplings, and it stabilizes.
+In this sequence, $x$ is toppled only at moments when every other site is
+stable.
+
+\begin{lemma}[Flip]\label{lem:flip}
+Let $\cI$ stabilize $\fa$, let $x$ be vacated under $\cI$, and let $b=m_\cI(x)$.
+Then $\cI^x$ stabilizes $\fa$, and
+\begin{itemize}
+\item[(a)] $m_{\cI^x}\le m_\cI$ at every site, and $m_{\cI^x}(x)=b$;
+\item[(b)] $x\in S(\cI^x)$;
+\item[(c)] $\vis(\cI^x)\subseteq\vis(\cI)$;
+\item[(d)] $J(\cI^x)<J(\cI)$.
+\end{itemize}
+More precisely, stabilize $\fa$ with $x$ last using $\cI$, and let $\alpha'$ be the initial
+segment of that sequence ending with the last toppling of $x$. Then $\alpha'$
+is a legal sequence for $\cI^x$ that stabilizes, and just before its last
+toppling every site other than $x$ is stable and $x$ holds exactly one active
+particle.
+\end{lemma}
+
+\begin{proof}
+Let $\alpha$ be the sequence that stabilizes $\fa$ with $x$ last using $\cI$. By
+Lemma~\ref{lem:last}, its last toppling of $x$ uses the jump $\cI_x(b)$, and at
+that moment $x$ holds exactly one active particle; every other site is stable
+by construction. Under $\cI^x$, the topplings of $\alpha'$ before the last one read
+the same instructions as under $\cI$, since none of them reads position $(x,b)$. The
+last toppling of $\alpha'$ then reads a sleep instruction while $x$ holds
+exactly one active particle, which therefore falls asleep. All sites are now
+stable. So $\alpha'$ is a legal sequence for $\cI^x$ that stabilizes. Hence $\cI^x$
+stabilizes $\fa$, $m_{\cI^x}$ is the odometer of $\alpha'$, which is at most that of
+$\alpha$ with equality at $x$, and $x\in S(\cI^x)$.
+
+The positions used by $\cI^x$ are thus among those used by $\cI$, and the two
+instruction fields agree there except at $(x,b)$, where a jump has become a sleep. So every
+jump instruction used by $\cI^x$ is used by $\cI$, which gives (c), and $\cI^x$ uses
+at least one jump fewer, which gives (d).
+\end{proof}
+
+\section{The walker}
+
+In the original write-up the sleepwalker is specified by its conditional sleep
+probabilities: given $S=\fs$ and its path $\gamma$ so far, it sleeps with
+probability $s_\gamma(\fs)$. The difficulty there is to show that these numbers
+are probabilities at all.
+
+This section defines a walker in a different way, as a deterministic function
+of an instruction field $\cI$, a path and a sequence of coins. No probabilities enter the
+definition, so there is nothing to check for this walker to exist.
+Section~\ref{sec:law} then shows that when $\cI$, the path and the coins are
+random, this walker sleeps with conditional probability exactly
+$s_\gamma(\fs)$. So it is the sleepwalker of the original write-up, and
+$s_\gamma(\fs)$ is a probability because it is the conditional probability of
+an event. To avoid confusion with the sleeping particles of the background, we
+say that the walker \emph{settles} when it falls asleep.
+
+\medskip\noindent\textbf{The idea of the rule.}
+The walker is given in advance its path $x_0,x_1,\dots$ and one coin for each
+step. It moves along the path on top of the final configuration $S(\cI)$ and
+never wakes anyone. At step $i$ it stands at $x_i$ and consults the coin $c_i$.
+In three situations there is no question what it should do:
+\begin{itemize}
+\item if $x_i$ is occupied, it cannot settle, and it walks on;
+\item if the coin says jump, it walks on;
+\item if the coin says sleep and $x_i$ was never visited while $\fa$ was
+  stabilized, it settles, as an ordinary particle alone at an untouched site
+  would.
+\end{itemize}
+The remaining situation is that the coin says sleep and $x_i$ is vacated: the
+site was visited, but the last particle there left. Here the walker must
+sometimes decline to settle. This is how it makes up for having walked past
+sleepers that an ordinary particle would have woken; the one-step exchange
+makes this precise.
+
+To decide, the rule compares $\cI$ with its flip $\cI^{x_i}$, under which the
+last particle to leave $x_i$ falls asleep there instead. The two differ
+in the outcome of a single sleep trial at $x_i$. Under $\cI^{x_i}$ the site $x_i$ is
+occupied, so a walker arriving there walks past a sleeper, which is exactly
+what has to be made up for. The rule pairs $\cI$ with $\cI^{x_i}$:
+\begin{itemize}
+\item if the walker would reach step $i$ under $\cI^{x_i}$, where it then walks
+  past the sleeper at $x_i$, then under $\cI$ it does not settle;
+\item if the walker would not reach step $i$ under $\cI^{x_i}$, because it settles
+  earlier there, then there is nothing to make up for, and under $\cI$ it settles.
+\end{itemize}
+What the walker does under $\cI^{x_i}$ is determined by the same rule, applied to an
+instruction field that uses fewer jump instructions. So the rule is a recursion, and
+Definition~\ref{def:R} states it formally.
+
+\medskip\noindent\textbf{Where this leads.}
+For the pairing to make sense, the walker must be present at $x_i$ at step $i$
+under $\cI$ whenever it is present there under $\cI^{x_i}$. There is less
+activity under $\cI^{x_i}$ than under $\cI$: one particle stays where it had left, and everything it went
+on to do is cancelled. Theorem~\ref{thm:mono} says that the walker settles no
+later under a flip of $\cI$ than under $\cI$, so that if it reaches step $i$ under
+$\cI^{x_i}$ it also reaches step $i$ under $\cI$. This is the deterministic heart of
+the note. In Section~\ref{sec:law} it is combined with a formula for the effect
+of a flip on probabilities (Lemma~\ref{lem:flipid}). The outcome is
+Theorem~\ref{thm:law}: the walker follows a path $\gamma$ without settling, with
+$S=\fs$, with probability $\mu_\gamma(\fs)$, and it then settles with
+probability $p\,(D_x\mu_\gamma)(\fs)$, where $x$ is the last vertex of $\gamma$.
+These are the two identities that characterize the sleepwalker.
+
+\begin{definition}[Settling step]\label{def:R}
+Fix sites $x_0,\dots,x_L\in V$ and coins $c_0,\dots,c_L$, each of which says
+either \emph{sleep} or \emph{jump}. For an instruction field $\cI$ that stabilizes $\fa$, the \emph{settling
+step} $R(\cI)\in\{0,\dots,L\}\cup\{\infty\}$ is the least $i\le L$ such that
+\begin{itemize}
+\item[(i)] $c_i$ says sleep;
+\item[(ii)] $x_i\notin S(\cI)$;
+\item[(iii)] if $x_i$ is vacated under $\cI$, then $R(\cI^{x_i})<i$;
+\end{itemize}
+and $R(\cI)=\infty$ if there is no such $i$. Here $R(\cI^{x_i})$ is computed with
+the same sites and coins. This is a definition by recursion on $J(\cI)$, which is
+legitimate by Lemma~\ref{lem:flip}(d).
+\end{definition}
+
+Conditions (i)--(iii) express the rule described above. Conditions (i) and (ii)
+say that the coin says sleep and the site is vacant. Condition (iii) is empty
+at a site that was never visited; at a vacated site it says that the walker
+would not have got this far if the last particle to leave that site had stayed
+there. If the walker never settles, it leaves through the sink after
+$x_L$.
+
+Note that whether $R(\cI)\ge k$ depends only on $\cI$ and on $x_0,\dots,x_{k-1}$
+and $c_0,\dots,c_{k-1}$; this follows by induction on $J(\cI)$.
+
+In the two examples that follow, the instruction field, the walker's path and
+its coins are random and independent, with the laws described at the start of
+Section~\ref{sec:law}, and $S=S(\cI)$, $R=R(\cI)$ and $S^+$ are as defined there.
+
+\begin{example}[The two-site chain]\label{ex:two}
+Take the example of Section~4 of the original write-up: $V=\{1,2\}$,
+$p=q=\frac12$, $P(1,2)=1$, $P(2,1)=P(2,\partial)=\frac12$, $\fa=\delta_1$ and
+$v=1$. There is one background particle, which starts at site~$1$. Suppose the
+walker's path begins $1,2,1$, so that $x_0=1$, $x_1=2$ and $x_2=1$.
+
+\emph{Step $0$, at site $1$.} Site $1$ is always visited. If it is
+occupied, the walker walks on. If it is vacated, condition (iii) would require
+$R(\cI^1)<0$. So the walker never settles at step $0$.
+
+\emph{Step $1$, at site $2$.} If site $2$ is vacated, condition (iii) would
+require $R(\cI^2)<1$, that is, that the walker settles at step $0$ under $\cI^2$,
+which never happens. So the walker settles at step $1$ exactly when $c_1$ says
+sleep and site $2$ was never visited, that is, when the background particle
+fell asleep at once at site $1$. Then $S=\{1\}$, and this has probability
+$\frac12\cdot\frac12=\frac14$. In the notation of the original write-up this is
+$\mu_{(1,2)}(\{1\})\,s_{(1,2)}(\{1\})=\frac{32}{56}\cdot\frac7{16}$.
+
+\emph{Step $2$, at site $1$ again.} Here the last clause of the rule matters
+for the first time. The walker settles exactly when $c_2$ says sleep, site $1$
+is vacated, and $R(\cI^1)<2$. (When site $1$ is vacated, site $2$ has been
+visited, so the walker did not settle at step $1$.) By the two previous steps
+applied to $\cI^1$, the last condition says that $c_1$ says sleep and that site $2$ was
+never visited under $\cI^1$. Now under $\cI^1$ the last particle to
+leave site $1$ stays there. So site $2$ is never visited under $\cI^1$ exactly when,
+under $\cI$, the background particle left site $1$ only once, at its first trial.
+After that it either fell asleep at once at site $2$, which gives $S=\{2\}$, or
+jumped from site $2$ to the sink, which gives $S=\emptyset$. Multiplying the
+probabilities of the background instructions, of the coins $c_1$ and $c_2$, and
+of the walker's jump from $2$ to $1$, we find that the walker follows $1,2,1$
+and settles at step $2$
+\begin{align*}
+  &\text{with } S=\{2\} \text{ with probability }
+  \tfrac14\cdot\tfrac14\cdot\tfrac12=\tfrac1{32},\\
+  &\text{with } S=\emptyset \text{ with probability }
+  \tfrac18\cdot\tfrac14\cdot\tfrac12=\tfrac1{64}.
+\end{align*}
+These agree with the original write-up, where
+$\mu_{(1,2,1)}(\{2\})\,s_{(1,2,1)}(\{2\})=\frac8{56}\cdot\frac7{32}=\frac1{32}$
+and $p\,(D_1\mu_{(1,2,1)})(\emptyset)=\frac12\cdot\frac{7/4}{56}=\frac1{64}$.
+
+In the first of these cases the walker is at site $1$ at step $2$ because the
+background particle left site $1$: had that particle stayed, site $2$ would
+have been untouched, and the walker would have settled there at step $1$. Note
+also that the coin $c_1$ plays no part at step $1$ under $\cI$, where the walker
+walks past the sleeper at site $2$. It is used under $\cI^1$.
+\end{example}
+
+\begin{example}[Three special cases]\label{ex:special}
+(a) \emph{Every site empties into the sink.} Suppose $P(x,\partial)=1$ for all
+$x$. Then no particle ever jumps to a site, the visited sites are those with
+$\fa(x)\ge1$, and each of them ends up occupied with probability $p$,
+independently of the others. The walker's path consists of $v$ alone. If
+$\fa(v)=0$, the site $v$ is never visited, and the walker settles there when
+its coin says sleep: $S^+=S\cup\{v\}$ with probability $p$. If $\fa(v)\ge1$,
+then $v$ is visited, condition (iii) cannot hold at step $0$, and $S^+=S$.
+Both agree with the law of $\mathrm{stab}(\fa+\delta_v)$. In this case
+$K_y(\fr,\fs)$ equals $1$ if $\fs=\fr\setminus\{y\}$ and $0$ otherwise, so
+the condition $D_y\mu\ge0$ reads $\mu(\fs\cup\{y\})\le\frac pq\,\mu(\fs)$ for
+$\fs\not\ni y$: given the rest of the configuration, $y$ is occupied with
+probability at most $p$.
+
+(b) \emph{Every site starts occupied.} Suppose $\fa(x)\ge1$ for all $x$. Then
+every site is always visited, and the walker never settles. Indeed, by
+induction on $J(\cI)$: to settle at step $i$ the walker needs $x_i$ to be
+vacated and $R(\cI^{x_i})<i$, but $\cI^{x_i}$ uses fewer jump instructions, so
+$R(\cI^{x_i})=\infty$ by the induction hypothesis. Hence $S^+=S$. This is
+consistent with the theorem of Levine and Liang~\cite{LL} that the law of
+$\mathrm{stab}(\mathbf 1_V)$ is invariant under adding a particle and
+stabilizing.
+
+(c) \emph{Large sleep rate.} Let $\lambda\to\infty$, so that $p\to1$. With
+probability tending to $1$, every particle that is alone falls asleep at its
+first trial and every coin of the walker says sleep. Then no site is vacated,
+$S$ is the cluster that internal DLA builds from $\fa$, and the walker settles
+at the first site on its path that is not in $S$. This is the rule for adding
+one particle to an internal DLA cluster.
+\end{example}
+
+\begin{lemma}\label{lem:equiv}
+If $\cI\equiv \cI'$ then $R(\cI)=R(\cI')$.
+\end{lemma}
+
+\begin{proof}
+By induction on $J(\cI)=J(\cI')$. By Lemma~\ref{lem:unused}, $\cI$ and $\cI'$ have the
+same sleepers and the same vacated sites. Let $x$ be vacated. Since
+$m_\cI(x)=m_{\cI'}(x)$, the instruction fields $\cI^x$ and $\cI'^x$ are obtained by changing the
+same position, so they agree at every position used by $\cI$. By
+Lemma~\ref{lem:flip}(a) these include every position used by $\cI^x$, so
+$\cI'^x\equiv \cI^x$, and $R(\cI'^x)=R(\cI^x)$ by the induction hypothesis and
+Lemma~\ref{lem:flip}(d). Hence conditions (i)--(iii) are the same for $\cI$ and
+$\cI'$.
+\end{proof}
+
+\begin{theorem}[Monotonicity]\label{thm:mono}
+Let $\cI$ be an instruction field that stabilizes $\fa$, and let $y$ be vacated
+under $\cI$. Then
+\[
+  R(\cI^y)\le R(\cI).
+\]
+\end{theorem}
+
+\medskip\noindent\textbf{What is and is not obvious.}
+Flipping $y$ cancels activity: by Lemma~\ref{lem:flip}, $\cI^y$ uses no more
+instructions than $\cI$ and visits no more sites. A site that $\cI$ visits and
+$\cI^y$ does not becomes a site where the walker settles as soon as its coin says
+sleep, and this makes the walker settle sooner. But there is an effect in the
+other direction. A site $x$ that is vacated under $\cI$ can be occupied under $\cI^y$: under
+$\cI^y$ a particle falls asleep at $x$ and stays, whereas under $\cI$ it is woken by
+activity that the flip cancels, and leaves. At such a site the walker may
+settle under $\cI$, while under $\cI^y$ it walks past. So the walker under $\cI^y$ is not more
+inclined to settle at each site separately, and the theorem cannot be proved by
+comparing $\cI$ and $\cI^y$ one step at a time. What the proof shows in this
+situation is that the walker under $\cI^y$ has already settled at an earlier step.
+
+The proof compares four instruction fields, shown in Figure~\ref{fig:four}. Apart from the
+induction hypothesis, its only tool is Lemma~\ref{lem:unused}: a stabilization
+does not see the instructions that it does not use.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \node (top)   at (0,3.2)    {$\cI$};
+  \node (lft)  at (-2.4,1.6) {$\cI^x$};
+  \node (rgt)  at (2.4,1.6)  {$\cI^y$};
+  \node (bot) at (0,0)      {$\cI^{xy}$};
+  \draw[->] (top) -- node[above left]  {\small flip at $x$} (lft);
+  \draw[->] (top) -- node[above right] {\small flip at $y$} (rgt);
+  \draw[->] (lft) -- node[below left]  {\small $\equiv$ or flip at $y$} (bot);
+  \draw[->] (rgt) -- node[below right] {\small $\equiv$ or flip at $x$} (bot);
+\end{tikzpicture}
+\caption{The four instruction fields in case (B) of the proof of Theorem~\ref{thm:mono}.
+Here $b=m_\cI(x)$ and $a=m_\cI(y)$, and $\cI^{xy}$ is $\cI$ with both $\cI_x(b)$ and
+$\cI_y(a)$ changed to sleep instructions. The lower left edge is an equivalence
+if $\cI^x$ does not use the position $(y,a)$, and a flip at $y$ if it does. The
+lower right edge is an equivalence if $\cI^y$ does not use the position $(x,b)$,
+and a flip at $x$ if it does. The left edge gives $R(\cI^{xy})<i$, and the right
+edge passes this on to $\cI^y$.}
+\label{fig:four}
+\end{figure}
+
+\begin{proof}
+By induction on $J(\cI)$; assume the statement for all instruction fields that
+stabilize $\fa$ and use fewer jump instructions. We may assume $i:=R(\cI)<\infty$. Write $x=x_i$. By definition
+$c_i$ says sleep, $x\notin S(\cI)$, and one of the following holds:
+\begin{itemize}
+\item[(A)] $x\notin\vis(\cI)$;
+\item[(B)] $x$ is vacated under $\cI$ and $R(\cI^x)<i$.
+\end{itemize}
+We show that $R(\cI^y)\le i$.
+
+\emph{Case} (A). By Lemma~\ref{lem:flip}(c), $x\notin\vis(\cI^y)$, hence
+$x\notin S(\cI^y)$ by Lemma~\ref{lem:last}(c). So conditions (i)--(iii) hold at
+step $i$ under $\cI^y$, and $R(\cI^y)\le i$.
+
+\emph{Case} (B). If $x=y$ then $R(\cI^y)=R(\cI^x)<i$. Let $x\ne y$, and put
+$a=m_\cI(y)$ and $b=m_\cI(x)$. Let $\cI^{xy}$ be the instruction field obtained from $\cI$ by
+replacing both $\cI_x(b)$ and $\cI_y(a)$ by sleep instructions; see
+Figure~\ref{fig:four}. Recall from
+Lemma~\ref{lem:flip} that $m_{\cI^x}(y)\le a$ and $m_{\cI^y}(x)\le b$.
+
+We first show that
+\begin{equation}\label{eq:star}\tag{$\ast$}
+  \cI^{xy}\text{ stabilizes }\fa\text{ and } R(\cI^{xy})<i .
+\end{equation}
+If $m_{\cI^x}(y)<a$, then $\cI^{xy}$ differs from $\cI^x$ only at the position
+$(y,a)$, which $\cI^x$ does not use. So $\cI^{xy}\equiv \cI^x$, and
+$R(\cI^{xy})=R(\cI^x)<i$ by Lemma~\ref{lem:equiv}. If $m_{\cI^x}(y)=a$, then the
+last instruction used at $y$ under $\cI^x$ is $\cI_y(a)$, a jump. So $y$ is vacated under
+$\cI^x$ by Lemma~\ref{lem:last}, and $(\cI^x)^y=\cI^{xy}$. Since $J(\cI^x)<J(\cI)$, the
+induction hypothesis applies to $\cI^x$ and gives $R(\cI^{xy})\le R(\cI^x)<i$.
+
+Now we distinguish two cases according to $m_{\cI^y}(x)$.
+
+If $m_{\cI^y}(x)<b$, then $\cI^{xy}$ differs from $\cI^y$ only at the position
+$(x,b)$, which $\cI^y$ does not use. So $\cI^{xy}\equiv \cI^y$, and
+$R(\cI^y)=R(\cI^{xy})<i$ by Lemma~\ref{lem:equiv} and~\eqref{eq:star}.
+
+If $m_{\cI^y}(x)=b$, then the last instruction used at $x$ under $\cI^y$ is $\cI_x(b)$,
+a jump. So $x$ is vacated under $\cI^y$, and $(\cI^y)^x=\cI^{xy}$. By~\eqref{eq:star},
+$R((\cI^y)^x)<i$. Thus conditions (i)--(iii) hold at step $i$ under $\cI^y$, and
+$R(\cI^y)\le i$.
+\end{proof}
+
+\section{The law of the walker}\label{sec:law}
+
+Now let $\cI$ be random: its instructions are independent, and each is a sleep
+with probability $p$ and a jump to $z$ with probability $q\,P(x,z)$ at site
+$x$. Because the sink is accessible from every site, $\cI$ almost surely stabilizes $\fa$,
+and $S:=S(\cI)$ has the law of $\mathrm{stab}(\fa)$.
+
+Independently of $\cI$, let $X_0=v,X_1,\dots,X_L$ be the successive positions in
+$V$ of a Markov chain with transition matrix $P$, where $L$ is the last time
+before absorption at $\partial$, and let $c_0,c_1,\dots$ be independent coins
+that say sleep with probability $p$. We write $\omega$ for the walker's data
+$(L,X,c)$. Let $R=R(\cI)$ be the settling step computed with $x_j=X_j$, and put
+\[
+  S^+=\begin{cases} S\cup\{X_R\} & \text{if } R<\infty,\\ S & \text{if } R=\infty.\end{cases}
+\]
+For a path $\gamma=(x_0,\dots,x_k)$ in $V$ with $x_0=v$, let
+\[
+  \Gamma_\gamma=\{L\ge k,\ X_j=x_j\text{ for }j\le k\},\qquad
+  H_\gamma=\Gamma_\gamma\cap\{R\ge k\}.
+\]
+So $H_\gamma$ is the event that the walker follows $\gamma$ without settling
+before its last vertex.
+
+\medskip\noindent\textbf{The idea of the flip identity.}
+Stabilize with $x$ last. Each time $x$ holds a single active particle while
+every other site is stable, the next instruction at $x$ is a sleep trial: a
+coin that is independent of everything read so far. If it says sleep, the
+stabilization is over, with some set of sleepers $\fr\ni x$. If it says jump
+and no particle returns to $x$, the stabilization ends with some set of
+sleepers $\fs\not\ni x$; given the jump, this has probability $K_x(\fr,\fs)$.
+So an instruction field under which $x$ is vacated and one under which the
+stabilization ends in $\fr$ can share their whole history up to one trial at $x$, and the flip $\cI\mapsto \cI^x$ sends
+the first to the second. The relative weight of the two is
+$\frac qp\,K_x(\fr,\fs)$.
+
+Lemma~\ref{lem:flipid} says that this can be used to compute the expectation of
+any function of $\cI^x$, provided the function depends only on the
+shared history, that is, on the instructions that $\cI^x$ uses. The
+proviso is essential. The instructions that $\cI^x$ does not use include the
+ones that $\cI$ uses after the trial, so a function that depended on them would
+not be independent of what happens after the jump.
+
+\begin{lemma}[Flip identity]\label{lem:flipid}
+Let $x\in V$, and let $f(\cI,\omega)$ be a bounded function, defined when
+$\cI$ stabilizes $\fa$, such that $f(\cI,\omega)=f(\cI',\omega)$ whenever $\cI\equiv \cI'$. Then for every
+$\fs\subseteq V\setminus\{x\}$,
+\begin{multline*}
+  \EE\bigl[f(\cI^x,\omega);\ S(\cI)=\fs,\ x\text{ vacated under }\cI\bigr]\\
+  =\frac qp\sum_{\fr\ni x}K_x(\fr,\fs)\,\EE\bigl[f(\cI,\omega);\ S(\cI)=\fr\bigr].
+\end{multline*}
+\end{lemma}
+
+With $f\equiv1$ this says that
+$\PP(S=\fs,\ x\text{ visited})=\frac qp\sum_{\fr\ni x}\PP(S=\fr)K_x(\fr,\fs)$
+for $x\notin\fs$, which is Lemma~2.1 of the original write-up for the input
+$\fa$.
+
+\begin{proof}
+Stabilize $\fa$ with $x$ last using $\cI$. Call a toppling of $x$ a \emph{trial} if $x$ holds
+exactly one active particle at that moment, and let $N$ be the number of
+trials. By Lemma~\ref{lem:last}(b), if $x\in\vis(\cI)$ then the last toppling of
+$x$ is a trial, hence the $N$th trial; and $x\in S(\cI)$ or $x$ is vacated
+according to whether it reads a sleep or a jump. If $x\notin\vis(\cI)$ then
+$N=0$.
+
+For $1\le n\le N$, let $\fs'_n\subseteq V\setminus\{x\}$ be the set of sleepers
+just before the $n$th trial, and let $\cI_n$ be the instruction field obtained from $\cI$ by
+replacing the instruction read at the $n$th trial by a sleep instruction. As in
+the proof of Lemma~\ref{lem:flip}, the topplings up to and including the $n$th
+trial form a legal sequence for $\cI_n$ that stabilizes. So $\cI_n$ stabilizes $\fa$,
+$S(\cI_n)=\fs'_n\cup\{x\}$, and the positions used by $\cI_n$ are exactly those
+read up to and including the $n$th trial. Moreover, let $A_n$ be the event
+that $N\ge n$ and the $n$th trial reads a sleep, and let $B_n$ be the event
+that $N\ge n$, the $n$th trial reads a jump, and no particle jumps to $x$
+afterwards. On $A_n$ the sequence stops at the $n$th trial, so $N=n$ and $\cI=\cI_n$. On $B_n$
+the site $x$ is never toppled again, so $N=n$, the site $x$ is vacated, and
+$\cI^x=\cI_n$. By the first paragraph, $\{x\in S(\cI)\}$ is the disjoint union of the
+$A_n$, and $\{x\text{ vacated under }\cI\}$ is the disjoint union of the $B_n$.
+
+Let $\cG_n$ be the $\sigma$-field generated by $\omega$, by the event
+$\{N\ge n\}$ and, on that event, by the instructions read before the $n$th
+trial. The position of each instruction read is determined by the instructions
+read before it. Hence, conditionally on $\cG_n$ and on $\{N\ge n\}$, the
+instruction read at the $n$th trial and all the instructions not read before it
+are independent with their original distributions. On $\{N\ge n\}$, the set
+$\fs'_n$ is $\cG_n$-measurable, and so is $f(\cI_n,\omega)$, because it depends
+on $\cI_n$ only through the instructions at the positions used by $\cI_n$, which
+are those read before the $n$th trial and one sleep instruction.
+
+Therefore, on $\{N\ge n\}$,
+\[
+  \PP(A_n\mid\cG_n)=p,\qquad
+  \PP\bigl(B_n\cap\{S(\cI)=\fs\}\bigm|\cG_n\bigr)=q\,K_x(\fs'_n\cup\{x\},\fs).
+\]
+For the second identity: with conditional probability $q$ the $n$th trial reads
+a jump, to a site $Z$ with law $P(x,\cdot)$. This leaves the sleepers $\fs'_n$
+and one active particle at $Z$, which are then stabilized with instructions not
+read before. The event $B_n\cap\{S(\cI)=\fs\}$ is the event that in this
+stabilization no particle jumps to $x$ (in particular $Z\ne x$) and the final
+set of sleepers is $\fs$. Its conditional probability given a jump is
+$K_x(\fs'_n\cup\{x\},\fs)$ by the definition of $K_x$.
+
+For $\fr\ni x$ write
+\[
+  \Phi(\fr)=\sum_{n\ge1}\EE\bigl[f(\cI_n,\omega);\ N\ge n,\ \fs'_n\cup\{x\}=\fr\bigr].
+\]
+The sum converges absolutely, since
+$p\sum_n\PP(N\ge n,\ \fs'_n\cup\{x\}=\fr)=\PP(S=\fr)$. Then, for $\fr\ni x$,
+\[
+  \EE\bigl[f(\cI,\omega);\ S(\cI)=\fr\bigr]
+  =\sum_n\EE\bigl[f(\cI_n,\omega);\ A_n,\ \fs'_n\cup\{x\}=\fr\bigr]=p\,\Phi(\fr),
+\]
+and, for $\fs\not\ni x$, the left side of the lemma equals
+\[
+  \sum_n\EE\bigl[f(\cI_n,\omega);\ B_n,\ S(\cI)=\fs\bigr]
+  =q\sum_{\fr\ni x}K_x(\fr,\fs)\,\Phi(\fr).
+\]
+The lemma follows.
+\end{proof}
+
+\begin{theorem}\label{thm:law}
+Let $\gamma=(x_0,\dots,x_k)$ be a path in $V$ with $x_0=v$, and let
+$\fs\subseteq V$. Then
+\begin{itemize}
+\item[(a)] $\PP(S=\fs,\ H_\gamma)=\mu_\gamma(\fs)$;
+\item[(b)] $\PP(S=\fs,\ H_\gamma,\ R=k)=p\,(D_{x_k}\mu_\gamma)(\fs)$;
+\item[(c)] $(D_{x_k}\mu_\gamma)(\fs)=\PP(S=\fs,\ H_\gamma,\ E_\gamma)$, where
+  $E_\gamma$ is the event that $x_k\notin S$ and that either
+  $x_k\notin\vis(\cI)$ or $R(\cI^{x_k})<k$.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+By induction on $k$. For $k=0$, statement (a) holds because $H_{(v)}$ is the
+whole space and $\mu_{(v)}$ is the law of $S$. Assume (a) for $\gamma$, and
+write $x=x_k$.
+
+\emph{Proof of} (c). If $x\in\fs$ both sides vanish, since $D_x\mu$ vanishes on
+sets containing $x$. Let $x\notin\fs$. On $\{S=\fs\}$ the site $x$ is either
+unvisited or vacated, so the right side of (c) equals
+\[
+  \PP(S=\fs,\ H_\gamma)-\PP\bigl(S=\fs,\ H_\gamma,\ x\text{ vacated},\ R(\cI^x)\ge k\bigr).
+\]
+By Theorem~\ref{thm:mono}, $R(\cI^x)\ge k$ implies $R(\cI)\ge k$. So the second
+term equals
+\begin{multline*}
+  \PP\bigl(S=\fs,\ x\text{ vacated},\ \Gamma_\gamma,\ R(\cI^x)\ge k\bigr)\\
+  =\EE\bigl[f(\cI^x,\omega);\ S(\cI)=\fs,\ x\text{ vacated under }\cI\bigr],
+\end{multline*}
+where $f(\cI,\omega)=\mathbf 1_{\Gamma_\gamma}\mathbf 1_{\{R(\cI)\ge k\}}$. By
+Lemma~\ref{lem:equiv} this $f$ satisfies the hypothesis of
+Lemma~\ref{lem:flipid}, and $\EE[f(\cI,\omega);S(\cI)=\fr]=\PP(S=\fr,H_\gamma)
+=\mu_\gamma(\fr)$ by (a). Hence the right side of (c) equals
+\[
+  \mu_\gamma(\fs)-\frac qp\sum_{\fr\ni x}\mu_\gamma(\fr)K_x(\fr,\fs)
+  =(D_x\mu_\gamma)(\fs).
+\]
+
+\emph{Proof of} (b). By Definition~\ref{def:R}, the event
+$H_\gamma\cap\{R=k\}$ is the intersection of $\{c_k\text{ says sleep}\}$ with
+$H_\gamma\cap E_\gamma$. The latter depends only on $\cI$, on $X_0,\dots,X_k$
+and $\{L\ge k\}$, and on $c_0,\dots,c_{k-1}$, so it is independent of $c_k$.
+Now (b) follows from (c).
+
+\emph{Proof of} (a) \emph{for $\gamma z$, $z\in V$.} We have
+$H_{\gamma z}=H_\gamma\cap\{R\ne k\}\cap\{L\ge k+1,\ X_{k+1}=z\}$. Given $\cI$,
+the coins, and $X_0,\dots,X_k$ with $L\ge k$ and $X_k=x$, the conditional
+probability that $L\ge k+1$ and $X_{k+1}=z$ is $P(x,z)$. So by (a) and (b),
+\[
+  \PP(S=\fs,\ H_{\gamma z})=P(x,z)\bigl(\mu_\gamma(\fs)-p\,(D_x\mu_\gamma)(\fs)\bigr)
+  =\mu_{\gamma z}(\fs).\qedhere
+\]
+\end{proof}
+
+\begin{corollary}\label{cor:prob}
+For every path $\gamma$ ending at $x$ and every $\fs$,
+\[
+  0\le (D_x\mu_\gamma)(\fs)\le\mu_\gamma(\fs),
+  \qquad\text{so that}\qquad 0\le s_\gamma(\fs)\le p .
+\]
+If $\mu_\gamma(\fs)>0$, then $s_\gamma(\fs)=\PP(R=k\mid S=\fs,\ H_\gamma)$,
+where $k$ is the number of jumps in $\gamma$. Consequently the pair $(S,S^+)$
+defined above has the same joint law as the pair constructed in the original
+write-up, and $S\subseteq S^+$ with $|S^+\setminus S|\le1$ by construction.
+\end{corollary}
+
+\begin{proof}
+The inequalities follow from Theorem~\ref{thm:law}(c) and (a). By (a) and (b),
+the walker defined here follows $\gamma$ without settling, and then settles,
+with joint probability $\mu_\gamma(\fs)s_\gamma(\fs)$ on $\{S=\fs\}$; and by
+the last step of the proof it otherwise moves on according to $P(x,\cdot)$.
+These are the rules that define the sleepwalker of the original write-up.
+\end{proof}
+
+\section{Remarks}
+
+\begin{remark}[Interpretation]
+Theorem~\ref{thm:law}(c) says that $(D_x\mu_\gamma)(\fs)$ is the probability
+that $S=\fs$, that the walker has followed $\gamma$ to its last vertex $x$, and
+that either $x$ was never visited or the walker would not have got this far
+if the last particle to leave $x$ had stayed there. The second
+alternative is what makes the walker's sleep probability at a previously
+visited site positive after its first step.
+\end{remark}
+
+\begin{remark}[Comparison with the original proof]
+The objects and statements of the original write-up correspond to those of
+this note as follows.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}ll@{}}
+\emph{Original write-up} & \emph{This note}\\ \hline
+$S$ & $S(\cI)$ for a random instruction field $\cI$\\
+$H_\gamma$ & $\Gamma_\gamma\cap\{R\ge k\}$\\
+$\mu_\gamma(\fs)$ & $\PP(S=\fs,\ H_\gamma)$, by Theorem~\ref{thm:law}(a)\\
+$(D_x\mu_\gamma)(\fs)$ & $\PP(S=\fs,\ H_\gamma,\ E_\gamma)$, by Theorem~\ref{thm:law}(c)\\
+$s_\gamma(\fs)$ & $\PP(R=k\mid S=\fs,\ H_\gamma)$, by Corollary~\ref{cor:prob}\\
+Lemma~2.1 & Lemma~\ref{lem:flipid} with $f\equiv1$\\
+Lemma~2.2 & Theorem~\ref{thm:mono}\\
+Proposition~2.3 & Corollary~\ref{cor:prob}
+\end{tabular}
+\end{center}
+Here $k$ is the number of jumps in $\gamma$, $x$ is its last vertex, and
+$E_\gamma$ is the event that $x$ is vacant and either was never visited, or is
+vacated with $R(\cI^x)<k$.
+
+Lemma~\ref{lem:flipid} generalizes Lemma~2.1. Theorem~\ref{thm:mono} plays the
+part of Lemma~2.2 and of the induction in Proposition~2.3: the case distinction
+in its proof, according to whether $\cI^x$ uses the position $(y,a)$ and whether
+$\cI^y$ uses the position $(x,b)$, does the work that the commutation relation
+$D_y^xD_x=D_x^yD_y$ does there. One thing is lost. The original induction
+applies to any starting measure $\mu\ge0$ with $D_y\mu\ge0$ for all $y$ in
+place of $\mu_{(v)}$; the proof here uses that $\mu_{(v)}$ is the law of
+$\mathrm{stab}(\fa)$.
+\end{remark}
+
+\begin{remark}[What is not proved here]
+That $S^+$ has the law of $\mathrm{stab}(\fa+\delta_v)$ still requires the
+one-step exchange and the telescoping argument of the original write-up, which
+use only the identities $\PP(S=\fs,H_\gamma)=\mu_\gamma(\fs)$ and
+$\mu_\gamma s_\gamma=p\,D_x\mu_\gamma$ together with $0\le s_\gamma\le p$.
+\end{remark}
+
+\begin{remark}[Checks]
+The deterministic statements (Lemmas~\ref{lem:last} and~\ref{lem:flip}, each
+branch of the case distinction in the proof of Theorem~\ref{thm:mono}, and the
+theorem itself, also in instruction fields obtained by up to three successive flips) were
+asserted on about $5\times10^5$ flips of randomly generated instruction fields on three-
+and four-site chains, with no failure. The joint law of $(S,S^+)$ produced by
+Definition~\ref{def:R} was compared by simulation, with up to $10^6$ samples
+per chain, with the exact law computed from recursion~(1) of the original
+write-up; they agree within Monte Carlo error. The probabilities in
+Example~\ref{ex:two} and the statement of Example~\ref{ex:special}(b) were
+checked by simulation as well, and the two conditional probabilities $p$ and
+$p^2$ of Section~\ref{sec:motivation} by exact computation.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{LL} L.~Levine and F.~Liang, \emph{Exact sampling and fast mixing of
+  activated random walk}, Electron.\ J.\ Probab.\ \textbf{29} (2024), article
+  no.~184, 1--20.
+\bibitem{R} L.~T.~Rolla, \emph{Activated random walks on $\mathbb{Z}^d$},
+  Probab.\ Surv.\ \textbf{17} (2020), 478--544.
+\bibitem{RS} L.~T.~Rolla and V.~Sidoravicius, \emph{Absorbing-state phase
+  transition for driven-dissipative stochastic dynamics on $\mathbb{Z}$},
+  Invent.\ Math.\ \textbf{188} (2012), 127--150.
+\end{thebibliography}
+
+\end{document}

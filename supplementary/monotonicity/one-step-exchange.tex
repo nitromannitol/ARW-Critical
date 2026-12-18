@@ -1,0 +1,220 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[stretch=10,shrink=10]{microtype}
+\usepackage[showframe=false, margin = 1.5 in]{geometry}
+\usepackage{hyperref}
+% Rewrite of Proposition 3.1 of the original write-up (the one-step exchange).
+%
+% Assumed from earlier sections, and not repeated here:
+%   p, q;  the operator D_x;  the point mass e_s;
+%   the kernel K_x(r, s), defined for ANY configuration r with a sleeping
+%       particle at x (the other sites of r may hold sleeping or active
+%       particles):  remove the particle at x, add an active particle at
+%       Z ~ P(x, .), and stabilize;  K_x(r, s) is the probability that the
+%       final sleeper set is s and that no particle ever lands on x;
+%   the laws A_x(r) and J_x(r), likewise defined for any configuration r,
+%       with A_partial(r) the law of the stabilization of r itself;
+%   the path measures mu_gamma and sleep probabilities s_gamma, with
+%       mu_gamma s_gamma = p D_x mu_gamma   and   0 <= D_x mu_gamma <= mu_gamma;
+%   the event H_gamma, with P(S = s, H_gamma) = mu_gamma(s).
+%
+% Notation: \fr is a general configuration in Lemma 1; \fs always denotes a
+% stable configuration, identified with its set of sleepers.
+
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+
+\newcommand{\fr}{\mathfrak{r}}
+\newcommand{\fs}{\mathfrak{s}}
+\newcommand{\ft}{\mathfrak{t}}
+\newcommand{\fa}{\mathfrak{a}}
+\newcommand{\stab}{\mathrm{stab}}
+\renewcommand{\P}{\mathbf{P}}
+\newcommand{\E}{\mathbf{E}}
+
+\begin{document}
+
+Throughout, $x\in V$ is fixed. Recall that, for a configuration $\fr$,
+$A_x(\fr)$ is the law of the final sleeper set when an active particle is added
+at $x$ to $\fr$ and the system is stabilized, and that
+$J_x(\fr)=\sum_{z\in V\cup\{\partial\}}P(x,z)A_z(\fr)$ is the corresponding law
+when the particle is instead added at a site $Z\sim P(x,\cdot)$.
+
+When $x$ holds a sleeping particle, adding a particle at $x$ wakes it, whereas
+adding the particle at $Z$ leaves it asleep. The first lemma computes the
+difference this makes.
+
+\begin{lemma}[Conclusion of the first paragraph of the proof of Proposition~3.1 in
+  Matt's write-up]\label{lem:hop}
+Let $\fr$ be a configuration that has a \emph{sleeping} particle at $x$; the
+other sites of $\fr$ may hold sleeping or active particles. Then
+\[
+  A_x(\fr)-J_x(\fr)
+  \;=\; q\sum_{\fs}K_x(\fr,\fs)\,\bigl[J_x(\fs)-e_{\fs\cup\{x\}}\bigr],
+\]
+where the sum is over stable configurations $\fs$.
+\end{lemma}
+
+\begin{proof}
+Start from the configuration $\fr$. We compare two procedures.
+
+\emph{First procedure (ordinary addition).}
+Add an active particle at $x$, so that the outcome has law $A_x(\fr)$. The new
+particle wakes the sleeper at $x$, leaving two active particles there. Topple
+$x$ until one of them jumps, to a site $Z\sim P(x,\cdot)$. The configuration is
+now: $\fr$ at the sites other than $x$, one active particle at $x$, and one
+additional active particle at $Z$ (none if $Z=\partial$).
+
+\emph{Second procedure (hop over).}
+Leave the sleeper at $x$ asleep and add an active particle at $Z$, for the same
+$Z$, so that the outcome has law $J_x(\fr)$. The configuration is the same as
+in the first procedure, except that the particle at $x$ is asleep.
+
+Run both procedures with the same instructions, toppling only sites other than
+$x$. By the abelian property, this restriction does not change the law of the
+outcome. Until a particle lands on $x$, the two configurations agree off $x$
+and evolve identically.
+
+\emph{Case 1: a particle lands on $x$.}
+Then $x$ holds two active particles in both procedures, in the second because
+the arrival wakes the sleeper. From then on the configurations coincide, and so
+do the final sleeper sets. (This includes the case $Z=x$, where it happens at
+once.)
+
+\emph{Case 2: no particle ever lands on $x$.}
+Then the sites other than $x$ stabilize, identically in both procedures, to
+some sleeper set $\fs\not\ni x$. By the definition of $K_x$, this happens with
+probability $K_x(\fr,\fs)$. The second procedure is then finished, with outcome
+$\fs\cup\{x\}$. In the first, one active particle remains at $x$ on top of the
+sleepers $\fs$. This particle is alone, so it sleeps with probability $p$ and
+jumps with probability $q$. If it sleeps, the outcome is $\fs\cup\{x\}$, as in
+the second procedure. If it jumps, then, since the instructions not yet used
+are independent of those used so far, the outcome has law $J_x(\fs)$, whereas
+the second procedure gave $\fs\cup\{x\}$.
+
+So the two procedures differ only when no particle lands on $x$ and the
+remaining particle at $x$ then jumps. On that event, which has probability
+$q\,K_x(\fr,\fs)$ for each $\fs$, the first procedure has law $J_x(\fs)$ and
+the second has law $e_{\fs\cup\{x\}}$. Summing over $\fs$ gives the lemma.
+\end{proof}
+
+We now compare two ways of finishing once the sleepwalker has traced a path
+$\gamma$ ending at $x$ and has not yet decided whether to sleep there, that is,
+on the event $H_\gamma$. Either we switch back to ordinary stabilization,
+or we let the sleepwalker make one more move before switching.
+\begin{itemize}
+\item[(a)] \emph{Switch now.} Add an ordinary active particle at $x$ to $S$ and
+  stabilize. Given $S=\fs$, the outcome has law $A_x(\fs)$.
+\item[(b)] \emph{Switch one step later.} Let the sleepwalker make one more
+  move: it sleeps at $x$ with probability $s_\gamma(S)$, giving $S\cup\{x\}$,
+  and otherwise jumps to $Z\sim P(x,\cdot)$ without waking anyone, after which
+  we add an ordinary active particle at $Z$ to $S$ and stabilize (if
+  $Z=\partial$ the outcome is $S$). Given $S=\fs$, the outcome has law
+  \[
+    s_\gamma(\fs)\,e_{\fs\cup\{x\}}+\bigl(1-s_\gamma(\fs)\bigr)J_x(\fs).
+  \]
+\end{itemize}
+For an individual $\fs$ these two laws are generally different. The following
+proposition says that they agree once averaged over $\fs$ with the weights
+$\mu_\gamma(\fs)$. Since $\mu_\gamma(\fs)$ is the probability that $S=\fs$ and
+$H_\gamma$ occurs, this means that (a) and (b) give the same conditional law of
+the final sleeper set given $H_\gamma$.
+
+To state this more clearly, define $S_i$ as the final configuration under the following
+procedure: Start with configuration $S$ obtained as usual by stabilizing $\fa$. Place
+the sleepwalker at $v$ and allow it to take $i$ sleepwalking steps; either it sleeps
+step or moves to the sink at a prior step, 
+or it takes $i$ steps and is awake. Now stabilize this configuration from this point on
+in the standard way to produce the set of sleeping particles $S_i$. If the sleepwalker
+has already slept by the end of step~$i$ or has moved to the sink, then all particles are sleeping prior to
+the final stabilization, and hence $S_i=S^+$. If not, then $S_i$ conditional on
+$S=\fs$ is distributed as $A_x(\fs)$, where $x$
+is the location of the sleepwalker at step~$i$.
+
+\begin{proposition}[Proposition~3.1 in Matt's write-up]\label{prop:exchange}
+Let $\gamma$ be a path ending at $x$. Then
+\begin{align}\label{eq:exchange.1}
+  \sum_{\fs}\mu_\gamma(\fs)\,A_x(\fs)
+  \;=\;
+  \sum_{\fs}\mu_\gamma(\fs)\,
+  \Bigl[s_\gamma(\fs)\,e_{\fs\cup\{x\}}+\bigl(1-s_\gamma(\fs)\bigr)J_x(\fs)\Bigr].
+\end{align}
+Equivalently, if $k$ is the length of $\gamma$, then
+\begin{align}\label{eq:exchange.2}
+  \P(S_k=\ft\mid H_\gamma) = \P(S_{k+1}=\ft\mid H_\gamma)
+\end{align}
+for any configuration $\ft$ of sleeping particles and path $\gamma$
+with $\P(H_\gamma)>0$.
+\end{proposition}
+
+\begin{proof}
+We compute the difference of the two sides of \eqref{eq:exchange.1}.
+First consider summands $\fs$ that do not contain $x$.
+Then $A_x(\fs)$ is the law of the stabilization of $\fs$ plus
+a single active particle at $x$, and so
+$A_x(\fs)=p\,e_{\fs\cup\{x\}}+q\,J_x(\fs)$. Hence
+\begin{align*}
+  A_x(\fs)-\Bigl[s_\gamma(\fs)\,e_{\fs\cup\{x\}}
+      +\bigl(1-s_\gamma(\fs)\bigr)J_x(\fs)\Bigr]
+  \;=\;\bigl(p-s_\gamma(\fs)\bigr)\,\bigl[e_{\fs\cup\{x\}}-J_x(\fs)\bigr].
+\end{align*}
+The difference between the left- and right-hand sides of \eqref{eq:exchange.1} over all summands
+$\fs\not\ni x$ is therefore
+\begin{align}\label{eq:final.dif1}
+  \sum_{\fs\not\ni x} \mu_\gamma(\fs)\bigl(p-s_\gamma(\fs)\bigr)\,\bigl[e_{\fs\cup\{x\}}-J_x(\fs)\bigr].
+\end{align}
+
+Next consider the case of a summand $\fs$ that does contain $x$.
+Then $s_\gamma(\fs)=0$, so
+\begin{align*}
+  A_x(\fs)-\Bigl[s_\gamma(\fs)\,e_{\fs\cup\{x\}}
+      +\bigl(1-s_\gamma(\fs)\bigr)J_x(\fs)\Bigr]&=A_x(\fs)-J_x(\fs)\\
+      &= q\sum_{\fs'}K_x(\fs,\fs')\,\bigl[J_x(\fs')-e_{\fs'\cup\{x\}}\bigr],
+\end{align*}
+applying Lemma~\ref{lem:hop} in the last line. Hence the difference between the left-
+and right-hand sides of \eqref{eq:exchange.1} over all summands
+$\fs\ni x$ is
+\begin{align}
+  \sum_{\fs\ni x}\mu_\gamma(\fs)q\sum_{\fs'}K_x(\fs,\fs')\,\bigl[J_x(\fs')-e_{\fs'\cup\{x\}}\bigr]
+    &= -\sum_{\fs}\sum_{\fs'\ni x}\mu_\gamma(\fs')qK_x(\fs',\fs)\,\bigl[e_{\fs\cup\{x\}}-J_x(\fs)\bigr]\nonumber\\
+    &= -\sum_{\fs\not\ni x}q\sum_{\fs'\ni x}\mu_\gamma(\fs')K_x(\fs',\fs)\,\bigl[e_{\fs\cup\{x\}}-J_x(\fs)\bigr].
+    \label{eq:final.dif2}
+\end{align}
+The right-hand side in the first line is obtained just by swappig the roles
+of $\fs$ and $\fs'$ and switching the order of summation.
+The second line holds because $K_x(\fs',\fs)=0$ whenever $\fs\ni x$.
+
+Now, add \eqref{eq:final.dif1} and \eqref{eq:final.dif2} to obtain the difference
+between the left- and right-hand sides of \eqref{eq:exchange.1}:
+\begin{align}\label{eq:total.diff}
+\sum_{\fs\not\ni x}\Bigl[\mu_\gamma(\fs)\bigl(p-s_\gamma(\fs)\bigr)
+  -q\sum_{\fs'\ni x}\mu_\gamma(\fs')K_x(\fs',\fs)\Bigr]\bigl[e_{\fs\cup\{x\}}-J_x(\fs)\bigr].
+\end{align}
+We claim that in fact this sum is equal to zero.
+In fact, we defined $s_\gamma$ as we did precisely to make the first bracket vanish
+for every $\fs\not\ni x$. To confirm that this holds, we apply the definitions of $s_\gamma$ and of $D_x$
+and compute under the assumption $\mu_\gamma(\fs)\neq 0$ that
+\begin{align*}
+  \mu_\gamma(\fs)\,s_\gamma(\fs)
+  &=p\,(D_x\mu_\gamma)(\fs)\\
+  &=p\,\mu_\gamma(\fs)-q\sum_{\fs'\ni x}\mu_\gamma(\fs')K_x(\fs',\fs).
+\end{align*}
+We claim that this also holds in the case $\mu_\gamma(\fs)=0$.
+Then $s_\gamma(\fs)=0$ by convention, and from the Section~2 inequality
+$0\le D_x\mu_\gamma\le\mu_\gamma$, we have $D_x\mu_\gamma(\fs)= 0$, making
+the first line hold. Thus we have shown that the first bracket vanishes in
+\eqref{eq:total.diff} for every summand, thus proving \eqref{eq:exchange.1}.
+
+To produce \eqref{eq:exchange.2} from \eqref{eq:exchange.1}, we observe that
+the left-hand side of \eqref{eq:exchange.1} is the subprobability measure
+\begin{align*}
+  \P(S_k=\cdot,\,H_\gamma),
+\end{align*}
+and the right-hand side is
+\begin{align*}
+  \P(S_{k+1}=\cdot,\,H_\gamma),
+\end{align*}
+thus yielding \eqref{eq:exchange.2}.
+\end{proof}
+
+\end{document}
