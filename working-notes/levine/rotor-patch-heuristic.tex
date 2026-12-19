@@ -1,0 +1,291 @@
+% produced-by: Lionel Levine, without AI
+% summary: old working notes to mine for conjectures. unchecked, may contain errors
+% cites-repo: none
+%% use pdflatex !!
+
+\documentclass[12pt,reqno]{amsart}
+
+\textwidth5.65in  % should be 6.75in for SODA
+\textheight8.5in  
+\oddsidemargin.3in  % should be -10pt
+\evensidemargin.5in % should be -10pt
+\topmargin-10pt    
+
+
+\usepackage{amsmath,amsthm,bm}
+\usepackage{graphicx}
+\usepackage[labelfont=bf,font=footnotesize,indention=0.3cm,margin=0cm]{caption}  % for hanging captions
+\usepackage[font=footnotesize,margin=5pt,indention=5pt]{subfig}          % for subfigures
+\usepackage{amssymb,bbm}
+\usepackage[linktocpage,a4paper,
+            colorlinks=true,
+            pdfpagemode=UseNone,
+            bookmarks=true,
+            bookmarksopen=false,
+            hyperfootnotes=false,
+            pdfhighlight=/I,
+            pdftitle={Ostojic Heuristic for Rotor-Router Aggregation},
+            pdfauthor={Lionel Levine}]{hyperref}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage[usenames]{color}
+\usepackage{tikz}
+\usetikzlibrary{arrows,shapes,backgrounds}
+
+\usepackage{setspace}   % just for \NOTE
+
+\newcommand{\NOTE}[2]{$^{\textcolor{red}\clubsuit}$\marginpar{\setstretch{0.43}\textcolor{blue}{\bf\tiny #1: }\textcolor{red}{\bf\tiny #2}}}
+
+\usepackage[numbers,sort&compress,longnamesfirst]{natbib}
+\providecommand{\bibfont}{\small}
+\renewcommand{\bibfont}{\small}
+
+\def\source{\mathtt{s}}
+\def\target{\mathtt{t}}
+\def\inrad{r_{\mathit{in}}}
+\def\outrad{r_{\mathit{out}}}
+\def\deg{\delta}
+\def\indeg{\mathrm{indeg}}
+\def\outdeg{\mathrm{outdeg}}
+\def\supp{\mathrm{supp}}
+%\def\ii{\mathrm{i}}
+\def\ii{i}
+\def\Re{\mathrm{Re}}
+\def\Im{\mathrm{Im}}
+
+\newcommand{\arxiv}[1]{\href{http://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\floor}[1]{\left\lfloor {#1} \right\rfloor}
+\newcommand{\ceiling}[1]{\left\lceil {#1} \right\rceil}
+\newcommand{\integral}[1]{\left[ {#1} \right]}
+\newcommand{\binomial}[2]{\left( \begin{array}{c} {#1} \\
+                        {#2} \end{array} \right)}
+\newcommand{\modulo}[1]{\quad (\mbox{mod }{#1})}
+\newcommand{\old}[1]{}
+
+\hyphenation{qua-si-ran-dom}
+
+%\newtheorem{theorem}{Theorem}[section]
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{example}{Example}
+
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+
+\newcommand{\thmref}[1]{Theorem~\ref{thm:#1}}
+\newcommand{\thmrefs}[2]{Theorems~\ref{thm:#1} and~\ref{thm:#2}}
+\newcommand{\proref}[1]{Proposition~\ref{pro:#1}}
+\newcommand{\prorefs}[2]{Propositions~\ref{pro:#1} and~\ref{pro:#2}}
+\newcommand{\lemref}[1]{Lemma~\ref{lem:#1}}
+\newcommand{\lemrefs}[2]{Lemmas~\ref{lem:#1} and~\ref{lem:#2}}
+\newcommand{\lemrefss}[3]{Lemmas~\ref{lem:#1},~\ref{lem:#2}, and~\ref{lem:#3}}
+\newcommand{\corref}[1]{Corollary~\ref{cor:#1}}
+\newcommand{\defref}[1]{Definition~\ref{def:#1}}
+\newcommand{\defrefs}[2]{Definitions~\ref{def:#1} and~\ref{def:#2}}
+\newcommand{\assref}[1]{Assumption~\eqref{ass:#1}}
+\newcommand{\conref}[1]{Conjecture~\ref{con:#1}}
+\newcommand{\figref}[1]{Figure~\ref{fig:#1}}
+\newcommand{\figrefs}[2]{Figures~\ref{fig:#1} and~\ref{fig:#2}}
+\newcommand{\tabref}[1]{Table~\ref{tab:#1}}
+\newcommand{\tabrefs}[2]{Tables~\ref{tab:#1} and~\ref{tab:#2}}
+%\newcommand{\Secref}[1]{Section~\ref{sec:#1}}
+%\newcommand{\Secrefs}[2]{Sections~\ref{sec:#1} and~\ref{sec:#2}}
+%\newcommand{\secref}[1]{section~\ref{sec:#1}}
+%\newcommand{\secrefs}[2]{sections~\ref{sec:#1} and~\ref{sec:#2}}
+\newcommand{\Secref}[1]{\textsection\ref{sec:#1}}
+\newcommand{\Secrefs}[2]{\textsection\ref{sec:#1} and~\textsection\ref{sec:#2}}
+\newcommand{\secref}[1]{\textsection\ref{sec:#1}}
+\newcommand{\secrefs}[2]{\textsection\ref{sec:#1} and~\textsection\ref{sec:#2}}
+\newcommand{\algref}[1]{Algorithm~\ref{alg:#1}}
+\newcommand{\algrefs}[2]{Algorithms~\ref{alg:#1} and~\ref{alg:#2}}
+\newcommand{\eq}[1]{equation~\eqref{eq:#1}}
+\newcommand{\eqs}[2]{equations~\eqref{eq:#1} and~\eqref{eq:#2}}
+
+
+\def\liminf{\mathop{\rm lim\,inf}\limits}
+\def\mod{\mbox{mod }}
+\def\supp{\mbox{supp}}
+
+\def\current{\mathop{current}}
+\def\done{\mathop{done}}
+\def\block{\mathop{block}}
+\def\rnd{\mathop{rnd}}
+\def\Binomial{\mbox{Binomial}}
+\def\diff{\mbox{di{}f{}f}}
+\def\avgdiff{\overline{\mbox{di{}f{}f}}}
+\newcommand{\rotseq}[1]{\texttt{#1}}
+
+
+\newcommand{\true}{\textit{true}}
+\newcommand{\false}{\textit{false}}
+
+
+\DeclareSymbolFont{AMSb}{U}{msb}{m}{n}
+\DeclareMathSymbol{\C}{\mathbin}{AMSb}{"43} 
+\DeclareMathSymbol{\EE}{\mathbin}{AMSb}{"45} 
+\DeclareMathSymbol{\N}{\mathbin}{AMSb}{"4E} 
+\DeclareMathSymbol{\PP}{\mathbin}{AMSb}{"50} 
+\DeclareMathSymbol{\Q}{\mathbin}{AMSb}{"51} 
+\DeclareMathSymbol{\R}{\mathbin}{AMSb}{"52} 
+\DeclareMathSymbol{\Z}{\mathbin}{AMSb}{"5A}
+
+
+% --------------------------------------------------------------------------------
+% that's a matter of taste in the end...
+\let\oldsqrt\sqrt
+\def\hksqrt{\mathpalette\DHLhksqrt}
+\def\DHLhksqrt#1#2{\setbox0=\hbox{$#1\oldsqrt{#2\,}$}\dimen0=\ht0
+   \advance\dimen0-0.2\ht0
+   \setbox2=\hbox{\vrule height\ht0 depth -\dimen0}%
+   {\box0\lower0.4pt\box2}}
+\renewcommand\sqrt\hksqrt
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\geq}{\geqslant}
+\renewcommand\epsilon\varepsilon
+
+
+% --------------------------------------------------------------------------------
+% define \timestamp
+\newcount\minute \newcount\hour \newcount\hourMins
+\def\now{\minute=\time \hour=\time \divide \hour by 60 \hourMins=\hour \multiply\hourMins by 60
+  \advance\minute by -\hourMins \zeroPadTwo{\the\hour}:\zeroPadTwo{\the\minute}}
+\def\timestamp{\today\ \now}
+\def\today{\the\year-\zeroPadTwo{\the\month}-\zeroPadTwo{\the\day}}
+\def\zeroPadTwo#1{\ifnum #1<10 0\fi #1}
+
+\sloppy
+\allowdisplaybreaks[1]   % allow linebreaks even in muli-line equations
+
+
+\title[Ostojic Heuristic for Rotor-Router Aggregation]{Working notes on the Ostojic Heuristic for Rotor-Router Aggregation}
+\author[Lionel Levine]{Lionel Levine}
+\date{May 27, 2010 unfinished draft.}
+\thanks{The author was partly supported by a National Science Foundation Postdoctoral Fellowship.}
+%\subjclass[2010]{82C24, 05C81, 05C85}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We use the approach of Ostojic~\cite{Ostojic} to give a heuristic prediction of the locations of the constant and periodic ``studs'' in the rotor-router aggregate.  The studs occur near points $z$ in the unit disk such that $1/z^2$ has rational real and imaginary part.
+\end{abstract}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Let $u_r$ be the rotor-router odometer for the point source of $N=\pi r^2$ particles started at the origin in $\Z^2$ (which we identify with $\Z+ i\Z \subset \C$).
+\old{
+\begin{align*} u_r(z) &\approx |z|^2 - Na(z) - r^2 + Na(r) \\
+				  &\sim |z|^2 + r^2 (2 \log \frac{r}{|z|} - 1).
+ \end{align*}
+}
+ Let $\zeta = z/r$.  It follows from~\cite[Theorem~4.1]{LP10} that for $\zeta \in B(0,1)$
+ 	\[ \frac{u_r( r \zeta )}{r^2} \to u(\zeta) \]
+% need some work to adapt to point sources.  maybe sharpcirc is easier to reference.
+as $r \to \infty$, where
+	\begin{align*} u(\zeta) &= |\zeta|^2 - 2 \log |\zeta| - 1 \\
+					&= \zeta \bar{\zeta} - \log (\zeta \bar{\zeta}) - 1. \end{align*}
+Experimentally, we find that near the monochromatic ``studs'' in the picture, $u_r(x,y)$ is given exactly by a quadratic function of $x$ and $y$ (with coefficients depending on $r$ and on the location of the stud).  We'd like to give a heuristic description of where the studs are and what these quadratic functions are.  Suppose there is a stud located at $\zeta_0 \in B(0,1)$ (meaning that $u_r(r\zeta_0+z)$ is given by a quadratic function of $\Re\, z$ and $\Im\, z$ for $z \in \Z+i\Z$ not too far from the origin).  The heuristic is that we're going to work with the function $r^2 u$ instead of $u_r$.  We have
+	\[ \log (\zeta_0+\zeta) = \log \zeta_0 + \frac{\zeta}{\zeta_0} - \frac{\zeta^2}{2\zeta_0^2} + O(\zeta^3/\zeta_0^3) \]
+and
+	\[ |\zeta+\zeta_0|^2 = (\zeta+\zeta_0)(\bar{\zeta}+\bar{\zeta_0}) = |\zeta_0|^2 + 2\Re(\bar{\zeta_0} \zeta) + |\zeta|^2. \]
+Since $\log |\zeta| = \Re (\log \zeta)$, it follows that
+	\begin{align*} u(\zeta_0+\zeta) 
+		&= u(\zeta_0) + 2 \Re (\zeta( \bar{\zeta_0} - \zeta_0^{-1})) + |\zeta|^2 + \Re(\zeta^2/\zeta_0^2) + O(\zeta^3/\zeta_0^3).
+%		&= u(\zeta_0) + 2 \Re (\zeta \zeta_0 \frac{|\zeta_0|^2-1}{\zeta_0^2} ) + |\zeta|^2 + \Re(\zeta^2/\zeta_0^2) + O(\zeta^3/\zeta_0^3).
+	\end{align*}	
+\old{
+We have
+	\[ \frac{\partial u}{\partial \zeta} = \bar{\zeta} - \zeta^{-1}, \quad 
+	\frac{\partial u}{\partial \bar{\zeta}} = \zeta - \bar{\zeta}^{-1} \]
+	
+	\[ \frac{\partial^2 u}{\partial \zeta^2} = \zeta^{-2}, \quad
+	\frac{\partial^2 u}{\partial \zeta \partial \bar{\zeta}} = 1, \quad \frac{\partial^2 u}{\partial \bar{\zeta}^2} = \bar{\zeta}^{-2}. \]
+
+Fix a nonzero point $\zeta_0 \in B(0,1)$.  The Taylor expansion of $u$ about $\zeta_0$ looks like (for $\zeta = x+iy$)
+	\[ \begin{split} u(\zeta_0+\zeta) = u(\zeta_0) + 2 \Re(\zeta_0 - \zeta_0^{-1}) x + 2 \Im (\zeta_0 + \zeta_0^{-1}) y + \\ 
+	+ (1 + \Re(\zeta_0^{-2})) x^2 - 2 \Im(\zeta_0^{-2}) xy + (1-\Re(\zeta_0^{-2})) y^2 + \\
+	+ O(|\zeta|^3).
+	\end{split}
+	\]
+
+Combining terms of like degree, we obtain
+	\[  u(\zeta_0+\zeta) = u(\zeta_0) + 2 \Re(\bar{\zeta}(\zeta_0 - \zeta_0^{-1})) + |\zeta|^2 + \Re(\bar{\zeta}^2 / \zeta_0^2) + O(|\zeta|^3).
+	\]
+}
+
+Letting $z=r\zeta$, we see that
+	\begin{align*} u_r(r\zeta_0+z) &\approx r^2 u(\zeta_0+\zeta) \\
+		&= r^2 u(\zeta_0) + 2 \Re( (r \zeta) (r (\bar{\zeta_0}-\zeta_0^{-1}))) + | r \zeta |^2 + \Re((r\zeta)^2/\zeta_0^2) + O (\frac1r |r\zeta|^3 / \zeta_0^3)
+	\end{align*}
+or
+	\[ u_r(r\zeta_0+z) \approx r^2 u(\zeta_0) + 2 \Re( z r (\bar{\zeta_0}-\zeta_0^{-1})) + | z |^2 + \Re(z^2/\zeta_0^2) + O (\frac1r |z|^3 / \zeta_0^3). \]
+	
+The error term is negligible for $|z| << r^{1/3} |\zeta_0|$.  So we should get a monochromatic (or periodic) patch around $r \zeta_0$ of radius order $r^{1/3}$, provided that the remaining terms give an integer-valued function of $z \in \Z + \ii \Z$.
+
+For what choices of $\zeta_0$ do we get an integer-valued function of $z \in \Z+\ii\Z$?  Essentially, we'd like to require both $r\zeta_0$ and $\zeta_0^{-2}$ to lie in $\Z+i\Z$.  Only one of these conditions can hold exactly.  So we'll fix $\xi = (a+ib)^{-1/2}$, with $a,b \in \Z$, and let $z_0 = x_0 + i y_0 \in \Z + i\Z$ be the closest Gaussian integer to $r \xi$.  So $x_0 = \lfloor r \alpha_0 \rceil$ and $y_0 = \lfloor r\beta_0 \rceil$, where $\zeta_0 = \alpha_0 + i \beta_0$.  Then we take $\zeta_0 = z_0/r$.  Now our expansion looks like
+	\[ u_r(z_0+z) \approx r^2 u(\zeta_0) + 2 \Re( \bar{z} z_0 (1-\zeta_0^{-2})) + | z |^2 + \Re(\bar{z}^2/\zeta_0^2) + O (\frac1r |z|^3). \]
+Since
+	\begin{align*} \zeta_0^{-2} &= \xi^{-2} - 2\xi^{-3} (\zeta_0 - \xi) + O(1/r^2)
+						 \end{align*}
+we obtain (with $\eta = \zeta_0 - \xi$, so that $z_0 = r(\xi+\eta)$)
+	\begin{align*} 
+	z_0(1-\zeta_0^{-2})
+	&= z_0(1-\xi^{-2} + 2\xi^{-3} \eta + O(1/r^2)) \\
+	&= z_0(1-a-ib) + r(\xi+\eta)(2 \xi^{-3} \eta) + O(1/r) \\
+	&= z_0(1-a-ib) + 2\xi^{-2}r\eta + O(1/r) \\
+	&= z_0(1-a-ib) + 2(a+ib)(z_0 -r\xi)  + O(1/r) \\
+	&= z_0(1+a+ib) - 2r\xi + O(1/r).
+	\end{align*}
+	
+Maybe we need to go out to second order. Since
+	\begin{align*} \zeta_0^{-2} &= \xi^{-2} - 2\xi^{-3} \eta + 6\xi^{-4} \eta^2 + O(1/r^3)
+						 \end{align*}
+we obtain
+	\begin{align*} 
+	z_0(1-\zeta_0^{-2})
+	&= z_0(1-\xi^{-2} + 2\xi^{-3} \eta - 6\xi^{-4} \eta^2 + O(1/r^3)) \\
+	&=  z_0(1-a-ib) + r(\xi+\eta)(2 \xi^{-3} \eta - 6\xi^{-4}\eta^2) + O(1/r^2) \\
+	&=  z_0(1-a-ib) + 2\xi^{-2}r\eta  + O(1/r)
+	\end{align*}
+Doesn't help: the $2\xi^{-2}r\eta$ is really there.
+
+\old{
+Let's go back to this version:
+	\[ u_r(r\zeta_0+z) \approx r^2 u(\zeta_0) + 2 \Re( \bar{z} r ( \zeta_0 -\zeta_0^{-1})) + | z |^2 + \Re(\bar{z}^2/\zeta_0^2) + O (\frac1r |z|^3). \]
+We have
+	\[ \zeta_0^{-1} = \xi^{-1} - \xi^{-2} \eta + O(r^{-2}) \]
+hence
+	\begin{align*}
+	 r\zeta_0^{-1} &= r(\xi^{-1} - \xi^{-2} \eta) + O(1/r) \\
+	 	&= r(\xi^{-1} - \xi^{-2} (\zeta_0 - \xi) + O(1/r) \\
+		&= (a+bi)z_0 + 2r\xi^{-1}.
+	 \end{align*}
+Sign error?  That would cancel the $\xi^{-1}$ terms and solve everything!
+
+	\[ u_r(z_0+z) \approx r^2 u(\zeta_0) + 2 \Re( \bar{z} z_0 (1-\zeta_0^{-2})) + | z |^2 + \Re(\bar{z}^2/\zeta_0^2) + O (\frac1r |z|^3). \]
+}
+ 
+\begin{thebibliography}{9}
+
+\bibitem{LP10} L. Levine and Y. Peres, Scaling limits for internal aggregation models with multiple sources, \emph{J. d'Analyse Math.}, to appear. \url{http://arxiv.org/abs/0712.3378}.
+
+\bibitem{Ostojic} S. Ostojic, Patterns formed by addition of grains to only one site of an abelian sandpile, 
+\emph{Physica A} \textbf{318}:187, 2003.
+
+\end{thebibliography} 
+
+
+%\bibliographystyle{abbrvnat}
+%\bibliographystyle{abbrv}
+%\bibliography{rotor-patch-heuristic}
+
+ 
+
+\end{document} 

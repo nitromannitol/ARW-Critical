@@ -1,0 +1,455 @@
+% produced-by: Lionel Levine, without AI
+% summary: old working notes to mine for conjectures. unchecked, may contain errors
+% cites-repo: none
+% unfinished draft
+
+\documentclass[11pt,reqno]{amsart}
+\usepackage{graphicx,amsmath,amsthm,verbatim,amssymb,lineno,eucal,titletoc,enumerate}	
+%\usepackage{bbm}
+\usepackage{hyperref}
+\hypersetup{colorlinks}
+\bibliographystyle{abbrvnat}
+
+%\pdfoutput=1
+
+\addtolength{\oddsidemargin}{-.2in}
+\addtolength{\evensidemargin}{-.2in}
+\addtolength{\textwidth}{.4in}
+
+\def\topfraction{.9}
+\def\floatpagefraction{.8}
+
+\newcommand{\arxiv}[1]{{\tt \href{http://arxiv.org/abs/#1}{arXiv:#1}}}
+\newcommand{\set}[1]{\left\{ #1 \right\}}
+\newcommand{\Set}[2]{\left\{ #1 \, \left| \; #2 \right. \right\}}
+\newcommand{\Sett}[2]{\left\{ #1 \; : \; #2 \right\}}
+\newcommand{\floor}[1]{\left\lfloor {#1} \right\rfloor}
+\newcommand{\ceiling}[1]{\left\lceil {#1} \right\rceil}
+\newcommand{\binomial}[2]{\left( \begin{array}{c} {#1} \\
+                        {#2} \end{array} \right)}
+\newcommand{\modulo}[1]{\quad (\mbox{mod }{#1})}
+\newcommand{\modnospace}[1]{\; (\mbox{mod }{#1})}
+\newcommand{\ghost}[1]{\textcolor{white}{#1}}
+\newcommand{\old}[1]{}
+\newcommand{\moniker}[1]{{\em (#1)}}
+\newcommand{\dmoniker}[1]{(#1)}
+
+\DeclareRobustCommand{\SkipTocEntry}[5]{}
+\newcommand{\silentsec}[1]{\addtocontents{toc}{\SkipTocEntry}\section*{#1}}  % won't appear in TOC
+\newcommand{\silentsubsec}[1]{\addtocontents{toc}{\SkipTocEntry}\subsection*{#1}}
+
+\hyphenation{qua-si-ran-dom}
+\hyphenation{Schutz-en-ber-ger}
+\hyphenation{com-mut-at-iv-ity}
+
+\newtheorem{theorem}{Theorem}[section]
+%\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{proc}[theorem]{Procedure}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{example}{Example}
+
+\newcounter{counter}
+\numberwithin{counter}{section}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\def\liminf{\mathop{\rm lim\,inf}\limits}
+\def\mod{\mbox{mod }}
+
+\def\isom{\simeq}
+\def\outdeg{\mbox{outdeg}}
+\def\indeg{\mbox{indeg}}
+\def\iindeg{\mbox{\scriptsize indeg}}
+\def\vertex{\mbox{\scriptsize vertex}}
+\def\edge{\mbox{\scriptsize edge}}
+\def\source{s}
+\def\target{t}
+\def\ssource{s}
+\def\ttarget{t}
+\def\root{{\mbox{\scriptsize root}}}
+\def\spans{{\scriptsize \mbox{ spans }}}
+\def\Im{\mbox{Im}}
+\def\Id{\mbox{Id}}
+\def\aa{\mathbf{a}}
+\def\bb{\mathbf{b}}
+\def\dd{\mathbf{d}}
+\def\mm{\mathbf{m}}
+\def\nn{\mathbf{n}}
+\def\qq{\mathbf{q}}
+\def\rr{\mathbf{r}}
+\def\ss{\mathbf{s}}
+\def\ttt{\mathbf{t}}
+\def\uu{\mathbf{u}}
+\def\vv{\mathbf{v}}
+\def\ww{\mathbf{w}}
+\def\xx{\mathbf{x}}
+\def\yy{\mathbf{y}}
+\def\zz{\mathbf{z}}
+\def\zero{\mathbf{0}}
+\def\mm{\mathbf{m}}
+\def\kk{\mathbf{k}}
+\def\til{\widetilde}
+\def\ARW{\mathrm{ARW}}
+\def\odom{\mathrm{Odom}}
+\def\Received{\mathrm{Received}}
+\def\Sent{\mathrm{Sent}}
+\def\Stab{\mathrm{Stab}}
+\def\Prob{\mathrm{Prob}}
+\def\eqindist{\stackrel{d}{=}}
+
+\def\Nhood{N}
+\def\N{\mathbb{N}}
+\def\Z{\mathbb{Z}}
+\def\Q{\mathbb{Q}}
+\def\R{\mathbb{R}}
+\def\EE{\mathbb{E}}
+\def\PP{\mathbb{P}}
+\def\eps{\epsilon}
+\def\line{\mathcal{L}}
+
+%\linenumbers
+
+\begin{document}
+
+\title[Stochastic Unary Networks]{Working notes on Stochastic Unary Networks, with a focus on Activated Random Walk}
+
+\author{Lionel Levine}
+\address{Lionel Levine, Department of Mathematics, Cornell University, Ithaca, NY 14853. {\tt \url{http://www.math.cornell.edu/~levine}}}
+
+\date{July 13, 2020 unfinished draft}
+\keywords{Activated random walk, least action principle, monotone coupling, stochastic abelian network}
+\subjclass[2010]{
+%68Q10, % Modes of computation (nondeterministic, parallel, interactive, probabilistic, etc.)
+%37B15, % Cellular automata
+%20M14, % Commutative semigroups
+%20M35, % Semigroups in automata theory, linguistics, etc.
+%05C50, % Graphs and linear algebra (matrices, eigenvalues, etc.)
+}
+
+\begin{abstract}
+Notation and basic lemmas about stacks, a strong Markov property, and how to express certain multi-species models including Activated Random Walk as unary abelian networks.
+\end{abstract}
+
+\maketitle
+%\tableofcontents
+
+
+\section{Unary Networks With Countable State Space}
+
+The framework of unary networks encompasses several interesting particle systems, including: Manna stochastic sandpile, Oslo model, rotor walk, random walk with local memory, activated random walk, etc.  We will use this perspective to split the underlying randomness of the particle system into three independent parts: the input (initial configuration) $\xx_0$, the movement stacks $\rho$, and the activity stacks $\alpha$.  We can then write the Least Action Principle in the form of an inequality with three terms, each involving only one source of randomness.
+
+Let $G=(V,E,z)$ be a finite directed graph on vertex set $V$ with edge set $E$ and a vertex $z \in V$ called ``the sink’’.
+
+A (unary) abelian network on $G$ (with fixed starting state) assigns to each $e \in E$ a \emph{production function}
+
+\[ t_{e} : \N \to \N \]
+
+such that $t_{e}(0)=0$ and $t_{ij}$ is weakly increasing: if $m\leq n$ then $t_e(m) \leq t_e(n)$. The interpretation of $t_e$ is the following: if vertex $i$ processes $n$ letters in total, then for each outgoing edge $e=(i,j)$, the total number of letters sent from $i$ to $j$ along $e$ is $t_e(n)$.
+
+This total effect is achieved by the following local dynamics: Each vertex $i$ starts with a pile of $x_0(i)$ letters. The vector $\xx_0 \in \N^V$ is called the \emph{input} to the network. At each discrete time step $k \in \N$, choose a vertex $i=i_k$ satisfying
+    \begin{equation} \label{eq:legal} x_k(i) \geq 1 \end{equation}
+and set
+    \[ x_{k}(j) = \begin{cases} 
+                         x_{k-1}(j) - 1  & j=i \\
+                         x_{k-1}(j) + t_{(i,j)}(n_k(i)) - t_{(i,j)}(n_k(i)-1)  &(i,j) \in E \\
+                         x_{k-1}(j) &\text{otherwise}. \end{cases} \]
+where
+    \[ n_k(i) = \sum_{l=1}^k 1\{i_l=i\} \]
+is the total number of letters processed by $i$ before time $k$.
+
+The sequence of choices $i_1, i_2, \ldots$ is called a \emph{legal execution}. %capital punishment is wrong, just saying
+The adjective ``legal'' refers to equation (\ref{eq:legal}). 
+
+An execution $i_1, \ldots, i_k$ is called \emph{complete} if it uses up all the letters, that is, $\xx_k = \zero$.  
+
+\begin{lemma} (Least Action Principle) If $(i_1, \ldots, i_k)$ is any legal execution for $\xx_0$, and $(i'_1, \ldots, i'_{k'})$ is any complete execution for $\xx_0$, then $k \leq k'$ and $n_k \leq n'_{k'}$ pointwise.
+\end{lemma}
+
+In fact, the Least Action Principle holds even if we extend the domain and range of $t_e$ to $\Z$, and drop the requirement that $i’$ be legal, requiring only that $\xx'_{k'} \leq \zero$ pointwise. 
+
+It follows that, if there is a complete execution of length $k$, then every legal execution has length $\leq k$. Moreover, if $(i_l)_{l=1}^k$ and $(i'_l)_{l=1}^{k'}$ are both legal and complete for $\xx_0$, then they have equal length $k=k'$ and equal odometers: $n_k=n'_k$. This is known as the abelian property.
+
+The Least Action Principle, and hence the abelian property, hold for any collection of $ZI$ (``zero at zero and increasing'') functions $(t_e)_{e \in E}$.  In many cases it is useful to express the $t_e$ in an alternate form, in terms of movement stacks 
+    \[ \rho_i : \N \to V \]
+ and activity stacks
+    \[ \alpha_i : \N \to \N. \]
+These are indexed by the vertices $i \in V$.  They determine the edge production functions $t_e$ as follows. For $e=(i,j)$
+    \[ t_e(l) = \sum_{k=1}^{\alpha_i(l)} 1\{\rho_i(k) = j\}. \]
+Note that if $\alpha_i$ is a $ZI$ function for all $i \in V$, then $t_e$ is a $ZI$ function for all $e \in E$.  
+
+In words, if $i$ receives a total of $l$ letters, then $i$ emits a total of $\alpha_i(l)$ letters; and the $k$th letter emitted from $i$ is sent to $\rho_i(k)$.
+
+
+\section{Example: Activated Random Walk}
+
+The usual description of Activated Random Walk (ARW) involves two particle species: active particles ``A'' and sleeping particles ``S'' that become active when another active particle encounters them (``$A+S \rightarrow 2A$''). Unary networks have only one species---all letters at a given vertex are indistinguishable---so how can they model ARW?  The trick is to encode a sleeping particle at vertex $i$ as part of the internal state of the processor at $i$. Let's see how this works.
+
+Fix $\lambda : V \to [0,\infty]$. \emph{Activated random walk} with sleep rate $\lambda$ is the particle system whose movement stacks $\rho_l(i)$ are independent with the uniform distribution on the out-neighbors of $i$, and whose activity stacks are given by
+    \[ \alpha_l(i) = l + \sigma_0(i)1_{\{l>0\}} - \beta_l(i) \]
+where $\sigma_0(i)$ is $1$ or $0$ according to whether a sleeping particle starts at $i$; and $(\beta_i(l))_{i\in V, \, l \in \N}$ are independent Bernoulli random variables with 
+    \[ \beta_l(i) = \begin{cases} 
+    1, & \text{with probability } \frac{\lambda(i)}{1+\lambda(i)} \\
+                            0, & \text{with probability } \frac{1}{1+\lambda(i)}. 
+                                           \end{cases} \]
+In words, if vertex $i$ receives a total of $l$ letters (active particles), then $i$ emits $l-1$ letters, and $i$ emits the $l$th letter with probability $p(i):=\lambda(i)/(1+\lambda(i))$. In addition, if $l>0$ and $\sigma_0(i)=1$, then $i$ emits one extra letter (the sleeper who started at $i$ and woke up). The emitted letters are sent to the random neighbors $\rho_i(1), \ldots, \rho_i(\alpha_i(n_i))$.  The case $\lambda \equiv \infty$ (so $p \equiv 1$), is called \emph{internal DLA}.
+
+% particles are conserved, letters are not!
+
+Just for fun, let's give a particle description of the case when $\beta_l(i)$ are still independent but take values in $\{0,1,2\}$.  Oh wait, we can't! If $\beta_l = 0$ and $\beta_{l+1} = 2$ then $\alpha_{l+1} < \alpha_l$. In fact there are very few models with i.i.d. stacks!
+
+\section{Classifying the models with i.i.d. stacks}
+
+If we want to insist $\alpha_l$ is increasing in $l$ and that the $\beta_l$ are i.i.d., then the law of $\beta_l$ must be
+	\[ \beta_l = \begin{cases} k & \text{ with probability } 1-p\\
+ 							 		k+1 & \text{ with probability } p					\end{cases} \]
+for some $k \in \Z$ and some $0\leq p<1$.
+ 
+Here are some models in this class, in order of increasing activity $\alpha_l = l -\beta_l$ for $l\geq 1$ (we always insist $\alpha_0=0$): \\
+ 
+ \begin{tabular}{ccl}
+ $k$ & $p$ & model \\
+ \hline
+% 1 & 0 & internal DLA \\
+ 0 & 1 & internal DLA \\
+ 0 & $\lambda/(1+\lambda)$ & $\ARW(\lambda)$ vertex, initially empty \\
+ 0 & 0 & simple random walk \\
+% -1 & 1 & simple random walk \\
+ -1 & $\lambda/(1+\lambda)$ & $\ARW(\lambda)$ vertex, initially with a sleeping particle \\
+ -1 & 0 & frog model \\ 
+  \end{tabular} \\
+
+If $k \geq 0$, then each site absorbs the first $k$ particles it receives, emits the $(k+1)$st particle with probability $p$, and emits all subsequent particles.  If $k <0$, then each site behaves as in the $k=0$ case, except that, when it receives its first particle, emits either $|k|$ extra particles (``frogs''). 
+
+Let's call this the ARW/frog family of models, and denote it $\ARW(k,\lambda)$ where $p=\lambda/(1+\lambda)$. To sum up, here is what we've shown.
+
+\begin{prop}
+The $\ARW(k,\lambda)$ models are precisely the unary networks whose movement stacks $\rho$ and relative activity stacks $\beta$ are both i.i.d.. \end{prop}
+
+Let's spell out the meaning of i.i.d. here. First, we assume \emph{independence} of the entire collection of random variables $(\rho_l(i), \beta_l(i))_{i \in V, \, l \geq 1}$.
+
+But, we require i.i.d. in the local time coordinate $l$ only: The distribution of $\beta_l(i)$, and certainly of $\rho_l(i)$, is allowed to depend on the vertex $i$.  In particular, this permits ARW to have different sleep rates at different vertices, which will be useful later!
+
+So to fully specify an $\ARW(k,\lambda)$ network on vertex set $V$ we need a function $(k,\lambda) : V \to \Z \times [0,1]$ to specify the law of $\beta_l(i)$, and a function $\mu : V \to \Prob(V)$ to specify the law of the $\rho_l(i)$. We are usually interested in the case that $\mu(i)$ is the uniform distribution on the out-neighbors of $i$.
+
+Here is one nice property of i.i.d. stacks with $k=0$. If the $\beta_i(l)$ are i.i.d. Bernoulli then what can we say about $\gamma_i(l)$? Well, $\alpha_i(l) \in \{l-1,l\}$.  If $\beta_i(l+1)=1$ then $\gamma_i(l)=l+1$ (site $i$ can receive $l+1$ letters and emit only $l$). And if $\beta_i(l+1)=0$ then $\gamma_i(l)=l$ (site $i$ receives $l$ letters and emits either $l-1$ or $l$).  So in the special case of Activated Random walk, the random variables
+	\[ \gamma_i(l)-l = \beta_i(l+1) \]
+are also independent Bernoulli($\frac{\lambda}{1+\lambda}$).
+
+%Todo: extend this paragraph to $k \neq 0$.
+
+Now for some examples with more dependence! 
+
+\subsection{Example: Two beds per room}
+
+Let's return to the idea of $\{0,1,2\}$-valued $\beta$ stacks. A vertex $i$ which 
+%starts with no sleepers and 
+receives $l$ letters will emit either $l$ or $l-1$ or $l-2$ letters.  We can describe these three situations by saying that $0$ or $1$ or $2$ sleeping particles remain at $i$.
+
+We've seen that $\beta$ stacks with three or more values can't be i.i.d.. The next simplest thing is to ask that $(\beta_l(i))_{l \geq 1}$ is a Markov chain.  Its transition matrix can be any $3 \times 3$ stochastic matrix 
+whose lower left entry is zero (so that there is no transition from $\beta_l=0$ to $\beta_{l+1}=2$, which enforces the requirement that $\alpha_l$ be increasing).  That leaves five degrees of freedom
+	\[ \left( \begin{matrix} 1-a & c & e \\ 
+	a & 1-b-c & d 
+	\\ 0 & b & 1-d-e \end{matrix} \right) \]
+with the following interpretations:
+	\begin{itemize}
+	\item $a$ is the chance of falling asleep, if both beds are empty.  	\item $b$ is the chance of falling asleep, if one bed is empty. 	\item $c$ is the chance of rousing a sleeper, if one bed is empty.
+	\item $d$ is the chance rousing one sleeper, if both beds are occupied.
+	\item $e$	is the chance of rousing both sleepers.
+	\end{itemize}
+
+One possible choice is $a=b=d=p$ and $c=(1-p)^2$ and $e=1-p$, which implements the rule:
+``An active particle (at vertex $i$) is able to fall asleep if no other active particles are present at $i$ and at least one bed at $i$ is empty.  If able, it immediately falls asleep with probability $p$. If it doesn't fall asleep (either because unable, or because the coin flip landed $1-p$) then all sleepers at $i$ become active.'' 
+
+
+\subsection{Example: Three species}
+
+Instead of a Markov chain, the $(\beta_l)$ could be a hidden Markov chain. This situation arises if processor $i$ has some capacity to temporarily hold particles, and a mutable state that determines (the law of) how many particles fall asleep there.
+
+For example, suppose that sleepers come in two types: the usual ``light'' sleepers that are awoken by a single active particle ($A+S \to 2A$), and ``heavy'' sleepers who shift to ``light'' when an active particle encounters them ($A+H \to A'+S$. The $A'$ is to remind us that the active particle either jumps to a neighbor or falls asleep after converting the $H$ to $S$, so it cannot immediately convert the new $S$ to $A$.)
+
+In addition to its stacks, the internal state of vertex $i$ should encode which sleepers are there: write $\sigma_0(i)$ and $\sigma_1(i)$ for the number of light and heavy sleepers at $i$. 
+
+The activity stacks have the formula
+	  \[ \alpha_l(i) = l + \sigma_0(i)1_{\{l>0\}} + \sigma_1(i)1_{\{l>1\}} -\beta_l(i). \]
+
+The five possibilities, in order of increasing activity $\alpha_l$, are:
+	
+	\begin{table}[h]
+	\begin{tabular}{lcccc}
+	State of vertex $i$ & $\sigma_0(i)$ & $\sigma_1(i)$ & range of $\alpha_1(i)$ & range of $\alpha_l(i)$ for $l>1$ \\ \hline
+	No sleepers & $0$ & $0$ & $\{0,1\}$ & $\{l-2,l-1,l\}$ \\
+	One heavy sleeper & $0$ & $1$ & $\{0,1\}$ & $\{l-1,l,l+1\}$ \\
+	One light sleeper & $1$ & $0$ & $\{1,2\}$ & $\{l-1,l,l+1\}$ \\
+%	(\emph{Two heavy sleepers}) & $0$ & $2$ & $\{1\}$ & $\{l,l+1,l+2\}$ \\
+	One light, one heavy & $1$ & $1$ & $\{1,2\}$ & $\{l,l+1,l+2\}$ \\
+	Two light sleepers & $2$ & $0$ & $\{2,3\}$ & $\{l,l+1,l+2\}$ \\ \hline
+		\end{tabular}
+	\end{table}
+			
+What about the sixth possibility, two heavy sleepers at the same vertex $i$?
+
+	\begin{table}[h]
+	\begin{tabular}{lcccc}
+	State of vertex $i$ & $\sigma_0(i)$ & $\sigma_1(i)$ & range of $\alpha_1(i)$ & range of $\alpha_l(i)$ for $l>1$ \\ \hline
+	(\emph{Two heavy sleepers}) & $0$ & $2$ & $\{1\}$ & $\{l,l+1,l+2\}$ \\
+	\hline
+		\end{tabular}
+	\end{table}
+	
+That state is inaccessible from the others: In order to create an $H$, some active particle $A$ must reach $i$ and fall asleep, but before doing so it converts any $H$ already present to $S$.
+
+But what would happen if we force two heavy sleepers by setting $\sigma_0(i)=0$ and $\sigma_1(i)=2$?  That's legit, and it corresponds to starting vertex $i$ in a transient state which it will never come back to.
+
+\section{Runtime, Odometer, Stabilization}
+
+If there exists a finite complete execution for $\xx_0$, then we say that $\xx_0$ \emph{stabilizes}. The \emph{runtime} of $\xx_0$ is the function
+	\[ r(i) = \#\{1 \leq l \leq k \,:\, i_l=i \} \]
+where $i_1,\ldots,i_k$ is any complete legal execution for $\xx_0$.  Note that $r(i)$ is the total number of letters received by vertex $i$.
+
+The \emph{odometer} of $\xx_0$ is the function
+	\[ s = \alpha_{r(i)}(i). \] 
+Note that $s(i)$ is the total number of letters sent by vertex $i$.
+
+%If $\xx_0$ stabilizes with runtime $r$ and odometer $s$, then 
+The \emph{stabilization} of $\xx_0$ is defined by
+	\[ \Stab_{\rho,\alpha} [\xx_0] = r-s. \]
+Informally, $\Stab [\xx_0](i)$ represents the number of letters absorbed by vertex $i$ (since $i$ received $r(i)$ letters in total, of which it sent out $s(i)$).  In the case of Activated Random Walk, this number is $1$ if there is a sleeping particle at $i$, and $0$ otherwise. 
+
+\subsection{Parallel update}
+
+One way to compute the runtime, odometer, and stabilization is by an iterative process of \emph{parallel update}.
+
+Given a function $r : V \to \N$, suppose we know that each $i \in V$ receives at least $r(i)$ letters in total (from its neighbors and the initial input).  Then each $i$ emits at least
+	\[ \Sent [r](i) := \alpha_i(r(i)) \]
+letters in total. Here we use that $\alpha_i$ is increasing. Conversely, if we know that each $i \in V$ emits at least $u(i)$ letters in total, then each $i$ receives at least
+	\[ \Received [u](i) := x_0(i) + \sum_{(j,i) \in E} N_\rho(j,i,u(j)) \]
+letters in total.  Composing these two operators yields
+	\[ \Received [\Sent[r]](i) = x_0(i) + \sum_{(j,i) \in E} N_\rho(j,i,\alpha_j(r(j))) \]
+%	\[ \Sent [\Received[u]](i) = \alpha_i( \xx_0(i) + \sum_{(j,i) \in E} N_\rho (j,i,u(j)). \]
+Note that if $r_1 \leq r_2$ then (since $\alpha_j$ and $N_\rho$ are increasing)
+	\[ \Received [\Sent[r_1]] \leq \Received [\Sent[r_2]]. \]
+
+Starting with $r_0=\zero$ we can alternately iterate $\Sent$ and $\Received$,
+	\[ u_0 = \Sent[r_0] = \zero \]
+	\[ r_1 = \Received[u_0] = \xx_0 \]
+	\[ u_1 = \Sent[r_1] \]
+	\[ r_2 = \Received[u_1] \]
+etc. to obtain two increasing sequences of functions $r_0 \leq r_1 \leq \ldots$ and $u_0 \leq u_1 \leq \ldots$. 
+
+We induct on $k$ to show that for each $k \geq 0$ there is a legal execution for $\xx_0$ with runtime $r_k$.  The base case $k=0$ is trivial. For the inductive step, if each vertex $i$ has processed $r_k(i)$ letters so far, then it has received a total of $r_{k+1}(i)$ letters in total, so a legal execution with runtime $r_k$ can be extended to a legal execution with runtime $r_{k+1}$ by appending $r_{k+1}(i)-r_{k}(i)$ letters $i$ for each $i \in V$. These letters can be appended in any order.
+ 
+The number of letters remaining after executing $r_k$ is $\xx_k = r_{k+1}-r_k$. In particular, if $r_k=r_{k+1}$ for some $k$, then there is a complete legal execution with runtime $r_k$.  In this case, writing $r=r_k$ and $u=u_k$, we have
+	\[ \xx_0(i) + \sum_j N_\rho(j,i,u(j)) = r(i). \]
+We'd like to upper bound the right side in terms of $u$. What is the largest possible value of $r(i)$, given that $u(i) \leq l$?  Well, let's give it a name
+	\[ \gamma_i(l) = \sup \{m \,:\, \alpha_i(m) \leq l\} \]
+ so that
+ 	\[ 	\xx_0(i) + \sum_j N_\rho(j,i,u(j)) \leq \gamma_i(u(i)). \]
+% Note that (pretending that $u$ is a fixed function) the left side depends only on $\rho$, the right side only on $\alpha$.
+
+Note that $\gamma_i(l) \geq m$ if and only if $\alpha_i(m) \leq l$, so $\alpha$ can be recovered from $\gamma$ by
+	\[ \alpha_i(m) = \inf \{l \,:\, \gamma_i(l) \geq m \}.  \] 
+
+\section{Two reformulations of the Least Action Principle}
+
+Let $R_\rho f (i) = \sum_{(j,i) \in E} N_\rho(j,i,f(i))$.  Let $G_\alpha f(i) = \gamma_i(f(i))$.
+
+\begin{lemma}
+	\[ \odom_{\rho,\alpha,\xx_0}(i) = \inf \{ f(i) \,|\, f:V \to \N, \, \xx_0 + R_\rho f \leq G_\alpha f. \} \]
+\end{lemma}
+
+\begin{proof} %tighten up
+If there is a complete execution for $\xx_0$ with runtime $r$, then $f=\Sent[r]$ satisfies $\Received[f] \leq G_\alpha[f]$, so $f$ belongs to the family. Conversely, if $f$ belongs to the family, then there is a complete execution with runtime $\Received[f]$.
+
+If the family is empty, then $\xx_0$ has no complete execution, and $\odom_{\rho,\alpha,\xx_0}$ is identically $+\infty$.
+
+If the family is nonempty, then $\xx_0$ has a complete execution, say of length $k$. By the Least Action Principle, every legal execution has length $\leq k$. It follows that $r_k=r_{k+1}=\odom_{\rho,\alpha,\xx_0}$ simultaneously attains the infimum for all $i \in V$. 
+\end{proof}
+
+In cases of particle systems with conservation, the function $\alpha_i(l)$ is often of the form $l-\beta_i(l)$ for a bounded function $\beta_i$. In this case it is often convenient to rewrite the least action principle in terms of a stack Laplacian.
+
+\begin{definition}
+The \emph{stack Laplacian} $\Delta_\rho : \N^V \to \Z^V$ acts on integer-valued functions $f: V \to \N$ by
+	\[ (\Delta_\rho f)(i) = -f(i) + \sum_{(j,i) \in E} N_\rho(j,i,f(j)) \]
+where 
+	\[ N_\rho(j,i,l) = \sum_{k=1}^l 1 \{\rho_j(k)=i\} \]
+is the number of movement instructions from $j$ to $i$, among the first $l$ movement instructions of vertex $j$.
+\end{definition}
+
+Note that $\Delta_\rho$ depends only on the movement stacks $\rho$, and not on the activity stacks $\alpha$.  The Least Action Principle can be restated as follows.
+
+Subtracting $u(i)$ from both sides of the above Lemma yields
+ 	\[ \xx_0(i) + \Delta_\rho u(i) \leq \gamma_i(u(i))-u(i). \]
+Denote the right side by $S_\alpha u(i)$.
+
+\begin{lemma}
+	\[ \odom_{\rho,\alpha,\xx_0}(i) = \inf \{ f(i) \,|\, f:V \to \N, \, \xx_0 + \Delta_\rho f \leq S_\alpha f. \} \]
+\end{lemma}
+
+
+\section{A strong Markov property}
+
+Let the input $\xx_0$ and stacks $\rho,\alpha$ be fixed. Which stack elements are needed to verify a claim of the form $\odom_{\rho,\alpha}[\xx_0] = f$, where $f : V \to \N$ is some fixed function?
+
+Using $\xx_0$ and the movement stacks $\rho_l(i)$ for $l \leq f(i)$, we can compute the function $r = \Received[f]$.  Then using the activity stacks $\alpha_{r(i)}(i)$ we can compute $\Sent[r]$ and verify that 
+	\[ f = \Sent [ \Received [f]]. \]
+Finally, we can examine the activity stacks $\alpha_{l}(i)$ for $l<r(i)$ to verify that $s$ is the pointwise smallest fixed point of $\Sent \circ \Received$.
+
+The odometer $S$ of $\xx_0$ is like a stopping time, in sense that for any fixed function $f : V \to \N$, the event $\{S=f \}$ is determined by
+	\begin{itemize} 
+	\item The inputs $\xx_0(i)$;
+	\item The movement stacks $\rho_l(i)$ for $l \leq f(i)$;
+	\item The activity stacks $\alpha_l(i)$ for $l \leq \Received[f](i)$.	\end{itemize}
+
+\old{
+The movement stacks shifted by $s$ are defined by
+	\[ \tilde{\rho}_l(i) = \rho_{l + s(i)}(i). \]
+Likewise, the activity stacks shifted by $r$ are defined by
+	\[ \tilde{\alpha}_l(i) = \alpha_{l+r(i)}(i). \]
+}
+
+\begin{lemma} \moniker{Strong Markov property}
+Let $\rho,\beta$ be independent in the $i$ coordinate and i.i.d. in the $l$ coordinate. 
+On the event that $\xx_0$ stabilizes with odometer $S$ and runtime $R$, the shifted stacks $\rho_{\cdot +S}$ and $\beta_{\cdot +R}$ are again i.i.d. with the same distribution. That is,
+	\[ (\rho_{l(i)+S(i)}(i), \beta_{m(i)+R(i)}(i))_{i \in V, \, l,m \in \N^V} \eqindist (\rho_{l(i)}(i), \beta_{m(i)}(i))_{i \in V, \, l,m \in \N^V}. \]
+\end{lemma}
+
+\begin{proof}
+
+
+The event $\{S=s, R=r\}$ (which is empty unless $r=\Received[s]$) is a disjoint union of atomic events $A$ prescribing all the stack values $\rho_l(i)$ and $\beta_m(i)$ for $i \in V$ and all $1 \leq l \leq s(i)$ and all $1 \leq m \leq r(i)$. 
+
+Denote the shifted stacks by $\til \rho$ and $\til \beta$.
+For any future event	
+$ \til F = \bigcap_{k=1}^K \{ \tilde \rho_{l_k}(i_k) = j_k, \, \tilde \beta_{m_k}(i_k) = b_k \}$
+we have
+\[ P(\til F | A) = P( \rho_{l_k + s(i_k)}(i_k) = j_k, \, \beta_{m_k + r(i_k)}(i_k) = b_k | A). \]
+The conditioning can be dropped by independence, since $A$ involves only local times $l \leq r(i_k)$ and $m \leq s(i_k)$. Then the $+r(i_k)$ and $+s(i_k)$ can be removed because $\rho$ and $\beta$ are i.i.d. in the local time coordinate. 
+%Summing over atomic events $A$ gives
+%	\[P( \til F | R=r, S=s) = P(F) \]
+%where $F$ denotes the same event without the tildes.
+\end{proof}
+
+todo: easy extension to Markovian $\rho$ and $\beta$
+
+todo: nontrivial extension to the hidden Markov case where each transition $q \to q'$ of local states has its own $\rho$ and $\beta$ stack.  May as well make this network nonunary!  Is this just masturbatory generalization? The argument for ``no'' would be that we need this level of generality in order to do coarse-graining / renormalization as envisioned by Dhar,
+
+\section{Monotone coupling}
+
+todo: a monotone coupling of $\ARW(\lambda_1)$ with $\ARW(\lambda_2)$ with different sleep rates $0 \leq \lambda_1 \leq \lambda_2 \leq \infty$. The case $\lambda_2=\infty$ corresponds to internal DLA. 
+
+
+%\section*{Acknowledgments}
+ 
+\begin{thebibliography}{9}
+
+\end{thebibliography}
+
+\end{document}
+

@@ -1,0 +1,345 @@
+% produced-by: Lionel Levine, without AI
+% summary: old working notes to mine for conjectures. unchecked, may contain errors
+% cites-repo: none
+\documentclass[11pt,reqno]{amsart}
+\usepackage{graphicx,amsmath,amsthm,verbatim,amssymb,lineno,eucal,titletoc}
+\usepackage{bbm}
+\usepackage{hyperref}
+\hypersetup{colorlinks}
+\bibliographystyle{abbrvnat}
+
+\pdfoutput=1
+
+\addtolength{\oddsidemargin}{-.2in}
+\addtolength{\evensidemargin}{-.2in}
+\addtolength{\textwidth}{.4in}
+
+\def\topfraction{.9}
+\def\floatpagefraction{.8}
+
+\newcommand{\arxiv}[1]{{\tt \href{http://arxiv.org/abs/#1}{arXiv:#1}}}
+\newcommand{\set}[1]{\left\{ #1 \right\}}
+\newcommand{\Set}[2]{\left\{ #1 \, \left| \; #2 \right. \right\}}
+\newcommand{\Sett}[2]{\left\{ #1 \; : \; #2 \right\}}
+\newcommand{\floor}[1]{\left\lfloor {#1} \right\rfloor}
+\newcommand{\ceiling}[1]{\left\lceil {#1} \right\rceil}
+\newcommand{\binomial}[2]{\left( \begin{array}{c} {#1} \\
+                        {#2} \end{array} \right)}
+\newcommand{\modulo}[1]{\quad (\mbox{mod }{#1})}
+\newcommand{\modnospace}[1]{\; (\mbox{mod }{#1})}
+\newcommand{\ghost}[1]{\textcolor{white}{#1}}
+\newcommand{\old}[1]{}
+\newcommand{\moniker}[1]{{\em (#1)}}
+\newcommand{\dmoniker}[1]{(#1)}
+
+\DeclareRobustCommand{\SkipTocEntry}[5]{}
+\newcommand{\silentsec}[1]{\addtocontents{toc}{\SkipTocEntry}\section*{#1}}  % won't appear in TOC
+\newcommand{\silentsubsec}[1]{\addtocontents{toc}{\SkipTocEntry}\subsection*{#1}}
+
+\hyphenation{qua-si-ran-dom}
+\hyphenation{Schutz-en-ber-ger}
+\hyphenation{com-mut-at-iv-ity}
+
+\newtheorem{theorem}{Theorem}[section]
+%\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{proc}[theorem]{Procedure}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{example}{Example}
+
+\newcounter{counter}
+\numberwithin{counter}{section}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\def\liminf{\mathop{\rm lim\,inf}\limits}
+\def\mod{\mbox{mod }}
+
+\def\K{K} %sandpile group
+\def\isom{\simeq}
+\def\outdeg{\mbox{outdeg}}
+\def\indeg{\mbox{indeg}}
+\def\iindeg{\mbox{\scriptsize indeg}}
+\def\vertex{\mbox{\scriptsize vertex}}
+\def\edge{\mbox{\scriptsize edge}}
+\def\source{s}
+\def\target{t}
+\def\ssource{s}
+\def\ttarget{t}
+\def\root{{\mbox{\scriptsize root}}}
+\def\spans{{\scriptsize \mbox{ spans }}}
+\def\Im{\mbox{Im}}
+\def\Id{\mbox{Id}}
+\def\aa{\mathbf{a}}
+\def\bb{\mathbf{b}}
+\def\dd{\mathbf{d}}
+\def\mm{\mathbf{m}}
+\def\nn{\mathbf{n}}
+\def\qq{\mathbf{q}}
+\def\rr{\mathbf{r}}
+\def\ss{\mathbf{s}}
+\def\ttt{\mathbf{t}}
+\def\uu{\mathbf{u}}
+\def\vv{\mathbf{v}}
+\def\ww{\mathbf{w}}
+\def\xx{\mathbf{x}}
+\def\yy{\mathbf{y}}
+\def\zz{\mathbf{z}}
+\def\00{\mathbf{0}}
+\def\mm{\mathbf{m}}
+\def\kk{\mathbf{k}}
+\def\til{\widetilde}
+
+\def\Proc{\CMcal{P}}  % regular mathcal
+\def\Net{{ \mathcal{N}}}  % "Euler" mathcal
+\def\Nhood{N}
+\def\Rec{\mathrm{Rec\,}}
+\def\Crit{\mathrm{Crit\,}}
+\def\acts{\mathop{\triangleright}}
+\def\Acts{\mathop{\hspace{1pt} \triangleright \hspace{0.5pt} \triangleright}}
+\def\Actsinline{\Acts}
+%\def\Acts{\acts \! \acts \,}
+%\def\Actsinline{\acts \hspace{0.5pt} \acts}
+\def\End{\mathrm{End\, }}
+\def\zero{\mathbf{0}}
+\def\one{\mathbf{1}}
+\def\Sa{\mathcal{S}}
+\def\SG{\mathcal{SG}}
+\def\M{M}
+\def\basis{1}
+\def\Rotor{{\tt Rotor}}
+\def\Sand{{\tt Sand}}
+\def\N{\mathbb{N}}
+\def\Z{\mathbb{Z}}
+\def\Q{\mathbb{Q}}
+\def\R{\mathbb{R}}
+\def\EE{\mathbb{E}}
+\def\PP{\mathbb{P}}
+\def\eps{\epsilon}
+
+%\linenumbers
+
+
+\begin{document}
+
+\title[Lower bound counterpart to the least action principle]{Working notes on a lower bound counterpart to the least action principle for abelian networks}
+
+\author[Lionel Levine]{Lionel Levine}
+
+\address{Lionel Levine, Department of Mathematics, Cornell University, Ithaca, NY 14853. {\tt \url{http://www.math.cornell.edu/~levine}}}
+\thanks{Partly supported by NSF grant DMS-1105960.}
+
+\date{June 19, 2013 unfinished draft.}
+\keywords{}
+\subjclass[2010]{
+%68Q10, % Modes of computation (nondeterministic, parallel, interactive, probabilistic, etc.)
+%37B15, % Cellular automata
+%20M14, % Commutative semigroups
+%20M35, % Semigroups in automata theory, linguistics, etc.
+%05C50, % Graphs and linear algebra (matrices, eigenvalues, etc.)
+}
+
+\begin{abstract}
+We attempt to prove a lower bound counterpart to the least action principle for abelian networks.
+\end{abstract}
+
+\maketitle
+%\tableofcontents
+
+\old{
+\begin{lemma}\label{l.countmessages}
+Let $\Net$ be a rectangular network with total kernel $K=\prod_{a\in A}r_a\Z$ (see Definition \ref{d.rectangular}).  Let $\xx\in\N^A$ be such that $L\xx\ge\zero$.  If $\qq \in Q$ is recurrent, then \[ L\xx\Acts\qq=\qq\] 
+and for all $a \in A$,
+	\[ [L\xx.\qq]_a = r_a \xx_a. \]
+\end{lemma}
+
+\begin{proof}
+%To show that $L\xx$ acts as the identity on recurrent states, fix a recurrent state $\qq_0$. We identify $\xx\in\Z^A/L\Z^A$ with the recurrent state $\phi(\xx)\Acts \qq_0$, where $\phi$ is the isomorphism of \ref{c.laplaciancokernel}. Since action by $\Crit \Net$ is free and transitive \ref{t.freeandtransitive}, this gives a bijection between recurrent states and $\Z^A/L\Z^A$. Clearly this bijection preserves action by $\Crit \Net$, because for $\xx,\yy\in \Z^A/L\Z^A$ $\xx,\yy\ge\zero$, we have $\xx\Acts (\yy \Acts \qq)=(\xx+\yy)\Acts \qq$.
+
+%Since $r_a \one_a \in K$, we have $r_a \one_a \acts \qq = P(r_a \one_a).\qq$ by the definition of the production matrix $P$. So the net change in messages resulting from processing $r_a$ copies of $a$ is \[ P(r_a \one_a) - r_a \one_a = (P-I)D \one_a = -L\one_a. \]
+
+Let $\uu = D\xx$.  Since $\uu \in K$, we have $\uu \acts \qq = P(\uu).\qq$ by the definition of the production matrix $P$. So the net change in messages resulting from processing $\uu$ is \[ P(\uu) - \uu = (P-I)(D\xx) = -L\xx. \]
+Hence $\pi_{\uu}(L\xx.\qq) = \zero.\qq$.  
+
+Let $\vv = [L\xx.\qq]$.  Then $\pi_\vv(L\xx.\qq) = \zero.\tau(L\xx)\qq = \zero.\qq$.
+
+
+%Consider $L\xx\Acts\qq$. $\Net$ starts in the state $L\xx.\qq$. Say we process $r_a$ copies of $a$ at vertex $v$. By the definition of the production matrix, we see the total number of messages output is $r_aP\delta_a$. However, since $r_a$ copies of $a$ were processed, we see the net change in the number of messages is $-(I-P)D\delta_a=-L\delta_a$. We are now at a new state $(L\xx-L\delta_a).\qq'$. For some state $\qq'$. However, notice that since $\Net$ is rectangular, and we have processed a multiple of $r_a$ copies of $a$, we have not changed the state of $v$, i.e. $\qq'=\qq$. 
+
+We continue. After we have processed $x_ar_a$ copies of $a$, we are now at $(L\xx-L\xx_a\delta_a).\qq$. Repeating for each vertex, we have that after processing $\xx_ar_a$ copies of $a$, for each $a\in A$, we are at
+$$(L\xx-\sum_{a\in A} L\xx_a\delta_a).\qq=\zero.\qq$$
+Since $\qq$ is recurrent, we see $L\xx\Acts\qq=\qq$, and we have processed a total of $\xx_ar_a$ copies of message $a$. 
+
+By the least action principle, Lemma~\ref{l.leastaction}, it follows that $[L\xx \Acts \qq] \leq D\xx$.  For the reverse equality, we use the fact that $\qq$ is recurrent, so there is a vector $\yy \geq D\xx$ such that $\yy \Acts \qq = \qq$ (say why), and hence
+	\[  L\xx \Acts \qq = L\xx \Acts (\yy \Acts \qq) = (L\xx + \yy) \Acts \qq = \yy \Acts \qq = \qq. \]
+Moreover
+	\[ [L\xx \Acts \qq] = [(L\xx + \yy) \Acts \qq] - [\yy \Acts \qq] = D\xx. \]
+	\[ [L\xx.\qq] + [\yy.\qq] = [L\xx.\qq] + [\yy.(L\xx \Acts \qq)] = [(L\xx +\yy).\qq] = \]
+	\[ = [\yy.\qq] + [L\xx.(\yy \Acts \qq)]. \] 
+
+%Notice that at some stage in the above processing sequence, we may have considered a state with a negative number of messages. However, since $\qq$ is recurrent, there exists a legal processing sequence executing the above steps, and it is unique in that every legal processing sequence will process the same number of each type of message. 
+\end{proof}
+}
+
+
+The following is a restatement of the least action principle.
+\begin{lemma} \label{l.LAPrestatement}
+\moniker{Least action principle, restatement}
+Let $\uu \in \N^A$, $\xx \in \Z^A$, $\qq \in Q$ and
+suppose that $\pi_\uu(\xx.\qq) = \yy.\rr$.  If $\yy \leq \zero$, then $[\xx.\qq] \leq \uu$.
+\end{lemma}
+
+
+\begin{proof}
+If $\yy \leq \zero$, then any $w'$ with $|w'|=\uu$ is a complete execution for $\xx.\qq$.  On the other hand, $[\xx.\qq] = |w|$ where $w$ is a legal execution for $\xx.\qq$.
+By Lemma~\ref{l.leastaction} we have $|w| \leq |w'|$.
+\end{proof}
+
+\section{Recurrent case}
+
+\begin{lemma}
+\moniker{Lower bound counterpart, recurrent case}
+Suppose that $\uu \in \N^A$, $\xx \in \Z^A$, $\qq \in Q$ and suppose that $\pi_\uu(\xx.\qq) = \yy.\rr$.  If $\yy \geq \zero$ and $\qq$ is recurrent, then $[\xx.\qq] \geq \uu$.
+\end{lemma}
+
+\begin{proof}
+Choose $\zz \in \N^A$ with $\tau(\zz)=e$ and sufficiently large that there is a legal execution $w$ for $(\xx+\zz).\qq$ with $|w|=\uu$.   Since
+	\[ \pi_\uu((\xx+\zz).\qq) = (\yy+\zz).\rr \]
+and $\yy \geq \zero$, we have $ww'$ legal for $(\xx+\zz).\qq$ where $w'$ is any legal execution for $\zz.\rr$.  Write $\vv = [\zz.\rr]$.  Then $[(\xx+\zz).\qq] \geq |ww'| = \uu+\vv$.
+
+Hence
+	\[ \uu+ \vv \leq [(\xx+\zz).\qq] = [\zz.\qq] + [\xx.e\qq] \leq \vv + [\xx.e\qq] \] 
+If $\qq$ is recurrent then $e\qq=\qq$, so $\uu \leq [\xx.\qq]$.  
+\end{proof}
+
+\section{scraps}
+
+To make it fully useful, one would like to adapt the previous lemma to the situation when $\qq \in Q$ is not recurrent.  Write
+	\[ Q_\uu = \{ \xx \Acts \qq \mid \xx \in \N^A, \qq \in Q, [\xx.\qq] \geq \uu \}. \]
+
+
+\begin{lemma}
+\moniker{Lower bound counterpart, general case}
+Suppose that $\uu \in \N^A$, $\xx \in \Z^A$, $\qq \in Q$ and suppose that $\pi_\uu(\xx.\qq) = \yy.\rr$.  If $\yy \geq \zero$ and $\rr \in Q_\uu$, then $[\xx.\qq] \geq \uu$.
+\end{lemma}
+
+\begin{proof}
+If $\rr \in Q_\uu$, then $\rr = \xx' \Acts \qq'$ for some $\xx'.\qq'$ such that $[\xx'.\qq'] \geq \uu$.
+	\[ \pi_\uu(\xx.\qq) = \yy.\rr \]
+	\[ \pi_\vv(\xx'.\qq') = \zero.\rr \]
+Suppose we knew that $\qq = t(\ww)\qq'$, say $\pi_\ww(\qq)= $  Then
+	\[ \pi_{\uu+\ww}((\xx+\xx').\qq) = \pi_\uu( \]
+
+
+\end{proof}
+
+\section{Some possibly useful lemmas}
+
+\begin{lemma}
+Suppose that $\uu \in \N^A$, $\xx \in \Z^A$, $\qq \in Q$ and suppose that $\pi_\uu(\xx.\qq) = \yy.\rr$.  If $\yy \geq \zero$ and $\qq$ is recurrent, then $[\xx.\qq] \geq \uu$.
+\end{lemma}
+
+
+\begin{proof}
+Choose $\zz \in \N^A$ with $\tau(\zz)=e$ and sufficiently large that there is a legal execution $w$ for $(\xx+\zz).\qq$ with $|w|=\uu$.  We will show that $w$ is also legal for $\xx.\qq$.  Since
+	\[ \pi_\uu((\xx+\zz).\qq) = (\yy+\zz).\rr \]
+and $\yy \geq \zero$, we have $ww'$ legal for $(\xx+\zz).\qq$ where $w'$ is any legal execution for $\zz.\rr$.  Write $\vv = [\zz.\rr]$.  Then $[(\xx+\zz).\qq] \geq |ww'| = \uu+\vv$.
+
+Hence
+	\[ \uu+ \vv \leq [(\xx+\zz).\qq] = [\zz.\qq] + [\xx.e\qq] \leq \vv + [\xx.e\qq] \] 
+If $\qq$ is recurrent then $[x.e\qq] = [x.\qq]$ which finishes the proof.  
+\end{proof}
+
+\begin{lemma}
+If $\zz \in \N^A$ with $\tau(\zz)=e$, then for any recurrent $\qq,\rr \in Q$, \[ [\zz.\qq]=[\zz.\rr]. \]
+\end{lemma}
+
+\begin{proof}
+Let $\uu = [\zz.\rr]$. Then $\pi_\uu(\zz.\rr) = \zero.\tau(\zz)\rr = \zero.e\rr = \zero.\rr$.
+Hence $t(\uu)\rr = \rr$.  By freeness (Theorem~\ref{t.freeandtransitive}) it follows that $t(\uu)\qq = \qq$, so we can write $\pi_\uu(\zz.\qq) = \xx.\qq$ for some $\xx \in \Z^A$.  By transitivity (Theorem~\ref{t.freeandtransitive}) there is $\vv \in \N^A$ such that $t(\vv)\qq =\rr$.  Write $\pi_v(\qq) = \yy.\rr$ for some $\yy \in \Z^A$. Then
+	\[ \yy.\rr = \pi_\uu((\yy+\zz).\rr) = \pi_{\uu+\vv}(\zz.\qq) = \pi_\vv(\xx.\qq) = (\xx+\yy).\rr \]
+Hence $\xx = \zero$. By the least action principle (Lemma~\ref{l.LAPrestatement}), it follows that $[\zz.\qq] \leq [\zz.\rr]$.  
+
+The same argument with the roles of $\qq$ and $\rr$ reversed shows that $[\zz.\qq] \geq [\zz.\rr]$.
+\end{proof}
+
+\begin{lemma}
+\label{l.determinedodom}
+Suppose $\Net$ halts on all inputs and let $\uu,\vv \in \N^A$.  if $\pi_\uu(\qq) = \pi_\vv(\qq)$ for some $\qq \in Q$, then $\uu=\vv$.
+\end{lemma}
+
+\begin{proof}
+First we show that if $\pi_\uu(\qq) = \pi_\vv(\qq)$ for some $\qq \in Q$, then
+$\pi_{\uu}(\rr) = \pi_\vv(\rr)$ for all recurrent $\rr \in Q$.  By recurrence, we have $\rr = t(\ww)\qq$ for some $\ww \in \N^A$.  Then $\pi_\ww(\qq) = \xx.\rr$ for some $\xx \in \Z^A$.  Using $\pi_{\uu+\ww} = \pi_\uu \circ \pi_\ww$, we obtain
+	\[ \pi_\uu(\xx.\rr) = \pi_{\uu+\ww}(\qq) = \pi_{\vv+\ww}(\qq) = \pi_\vv(\xx.\rr) \]
+hence $\pi_\uu(\rr) = \pi_\vv(\rr)$ as desired.
+
+Now choose any recurrent $\rr$.  Letting $n = \# \Crit \Net$, we have
+$\pi_{n\uu}(\rr) = \pi_{n\vv}(\rr) = \yy.\rr$
+for some $\yy \in \Z^A$.  Hence $(I-P)(n\uu) = (I-P)(n \vv) = -\xx$.  Since $I-P$ is invertible, we conclude that $\uu=\vv$.
+\end{proof}
+
+%Let $\xx\in\N^A$ be an input to $\Net$ such that $L\xx\ge\zero$. Notice that a vertex $v$ processes $r_a\xx_a$ copies of $a\in A_v$ in $L\xx \Acts \qq$ for recurrent $\qq$. To see this, consider $\yy\in \N^A$ as a vector indexing the number of messages at each vertex. After processing $r_a$ copies of $a$, the number of messages of each type is now indexed by $\yy-L\delta_a$. Extending this, if each vertex processes $r_a\xx_a$ copies of $a$, then the number of messages at each vertex is $\yy-L\xx$. As will be shown below, $L\xx$ acts as the identity on recurrent states, so after $L\xx$ messages are input, there will be a net change of $-L\xx$ after all processors are run to completion. By reversing the logic used above (and using the fact that for a network which halts on all inputs, $L$ is invertible), we conclude for $\xx\in \N^A$ such that $L\xx\ge \zero$, $v$ processes input $a$ a total of $r_a\xx_a$ times in $L\xx\Acts \qq$.
+
+
+\begin{lemma}\label{l.burningcond}
+Let $\Net$ be an irreducible rectangular network, and let $\xx\in\Z^A$ such that $\xx\ge\one$, $L\xx\ge\zero$. Then $\qq\in Q$ is recurrent if and only if $L\xx \Acts \qq=\qq$. 
+\end{lemma}
+
+
+
+\begin{proof}
+By Lemma \ref{l.recurrent}, to test if a state $\qq$ of an irreducible network is recurrent, it suffices check if $e\qq=\qq$. We use the isomorphism $\Z^A/L\Z^A\cong \Crit \Net$ of Corollary \ref{c.laplaciancokernel}, so we show for $\xx\ge\mm$, $L\xx$ maps to the identity of $\Crit \Net$. 
+
+We must also show $L\xx$ does not act as the identity on non-recurrent states. By Lemma \ref{l.countmessages}, each vertex $v$ processes each message in $A_v$ at least once in $L\xx\Acts \qq$. By considering $nL\xx$ for large $n$, we force each vertex to process arbitrarily many messages in $nL\xx\Acts \qq$, so if $L\xx\Acts \qq=\qq$, then $\qq$ must be recurrent.
+\end{proof}
+
+
+Let us record one observation from the proof of Theorem~\ref{t.generalcriticalgroup}, which will be useful in \textsection\ref{s.burning}.
+
+\begin{lemma}
+\label{l.sameodom}
+Fix $\xx \in (\ker \phi) \cap \N^A$ and $\qq \in \Rec \Net$.  Let $\kk = [\xx.\qq]$.  Then $\kk \in K$ and
+	\[ \xx = \kk - P(\kk). \]
+In particular, since $I-P$ is injective, $\kk$ does not depend on $\qq$.
+\end{lemma}
+
+
+\begin{lemma}
+\label{l.sameodom}
+Fix $\kk \in K$ such that $\zero \leq P\kk \leq \kk$.  Then for any $\qq \in \Rec \Net$,
+	\[ [(I-P)\kk.\qq] = \kk. \]
+\end{lemma}
+
+\begin{proof}
+Let $\xx = (I-P)\kk$.  Then $\xx \in (\ker \phi) \cap \N^A$, so as in the proof of Theorem~\ref{t.generalcriticalgroup}, $\xx = \uu-P(\uu)$ where $\uu = [\xx.\qq]$.  Since $I-P$ is injective, we conclude that $\uu=\kk$.
+\end{proof}
+
+
+  Let $\uu = [\xx.\qq]$. We will show that $\uu \in K$ and $\xx = \uu - P(\uu)$.  Write $t_v$ for the natural map $\N^{A_v} \to M_v$.  Since $\uu \acts \qq = \qq$, we have $t_v(\uu_v) q_v = q_v$ for all $v \in V$.  By Lemma~\ref{l.monoidtogroup} the action of $e_v M_v$ on $e_v Q_v$ is free, so $e_v t_v(\uu_v) = e_v$.  Hence for any $r = e_v r' \in e_v Q_v$ we have $t_v(\uu_v) r = t_v(\uu_v) e_v r' = e_v r' = r$.  This shows that $\uu \in K$.  Moreover
+	\[ \uu.\qq = \uu \acts (\xx.\qq) = (P(\uu)+\xx).\qq \]
+hence $\xx = \uu - P(\uu)$. 
+
+
+\begin{lemma}
+Suppose that $\uu \in \N^A$ and $\pi_\uu(\xx.\qq) = \yy.\rr$.  If $\yy \geq \zero$ and $\rr$ is recurrent on the support of $\uu$, then $[\xx.\qq] \geq \uu$.
+\end{lemma}
+
+
+
+
+
+%\section*{Acknowledgments}
+ 
+\begin{thebibliography}{9}
+
+\end{thebibliography}
+
+\end{document}
+

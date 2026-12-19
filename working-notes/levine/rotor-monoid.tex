@@ -1,0 +1,286 @@
+% produced-by: Lionel Levine, without AI
+% summary: old working notes to mine for conjectures. unchecked, may contain errors
+% cites-repo: none
+\documentclass[11pt,reqno]{amsart}
+\usepackage{graphicx,amsmath,amsthm,verbatim,amssymb,lineno,eucal,titletoc}
+\usepackage{bbm}
+\usepackage{hyperref}
+\hypersetup{colorlinks}
+\bibliographystyle{abbrvnat}
+
+\pdfoutput=1
+
+\addtolength{\oddsidemargin}{-.2in}
+\addtolength{\evensidemargin}{-.2in}
+\addtolength{\textwidth}{.4in}
+
+\def\topfraction{.9}
+\def\floatpagefraction{.8}
+
+\newcommand{\arxiv}[1]{{\tt \href{http://arxiv.org/abs/#1}{arXiv:#1}}}
+\newcommand{\set}[1]{\left\{ #1 \right\}}
+\newcommand{\Set}[2]{\left\{ #1 \, \left| \; #2 \right. \right\}}
+\newcommand{\Sett}[2]{\left\{ #1 \; : \; #2 \right\}}
+\newcommand{\floor}[1]{\left\lfloor {#1} \right\rfloor}
+\newcommand{\ceiling}[1]{\left\lceil {#1} \right\rceil}
+\newcommand{\binomial}[2]{\left( \begin{array}{c} {#1} \\
+                        {#2} \end{array} \right)}
+\newcommand{\modulo}[1]{\quad (\mbox{mod }{#1})}
+\newcommand{\modnospace}[1]{\; (\mbox{mod }{#1})}
+\newcommand{\ghost}[1]{\textcolor{white}{#1}}
+\newcommand{\old}[1]{}
+\newcommand{\moniker}[1]{{\em (#1)}}
+\newcommand{\dmoniker}[1]{(#1)}
+
+\DeclareRobustCommand{\SkipTocEntry}[5]{}
+\newcommand{\silentsec}[1]{\addtocontents{toc}{\SkipTocEntry}\section*{#1}}  % won't appear in TOC
+\newcommand{\silentsubsec}[1]{\addtocontents{toc}{\SkipTocEntry}\subsection*{#1}}
+
+\hyphenation{qua-si-ran-dom}
+\hyphenation{Schutz-en-ber-ger}
+\hyphenation{com-mut-at-iv-ity}
+
+\newtheorem{theorem}{Theorem}[section]
+%\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{proc}[theorem]{Procedure}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{example}{Example}
+
+\newcounter{counter}
+\numberwithin{counter}{section}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\def\liminf{\mathop{\rm lim\,inf}\limits}
+\def\mod{\mbox{mod }}
+
+\def\K{K} %sandpile group
+\def\isom{\simeq}
+\def\outdeg{\mbox{outdeg}}
+\def\indeg{\mbox{indeg}}
+\def\iindeg{\mbox{\scriptsize indeg}}
+\def\vertex{\mbox{\scriptsize vertex}}
+\def\edge{\mbox{\scriptsize edge}}
+\def\source{s}
+\def\target{t}
+\def\ssource{s}
+\def\ttarget{t}
+\def\root{{\mbox{\scriptsize root}}}
+\def\spans{{\scriptsize \mbox{ spans }}}
+\def\Im{\mbox{Im}}
+\def\Id{\mbox{Id}}
+\def\aa{\mathbf{a}}
+\def\bb{\mathbf{b}}
+\def\dd{\mathbf{d}}
+\def\mm{\mathbf{m}}
+\def\nn{\mathbf{n}}
+\def\qq{\mathbf{q}}
+\def\rr{\mathbf{r}}
+\def\ss{\mathbf{s}}
+\def\ttt{\mathbf{t}}
+\def\uu{\mathbf{u}}
+\def\vv{\mathbf{v}}
+\def\ww{\mathbf{w}}
+\def\xx{\mathbf{x}}
+\def\yy{\mathbf{y}}
+\def\zz{\mathbf{z}}
+\def\00{\mathbf{0}}
+\def\mm{\mathbf{m}}
+\def\kk{\mathbf{k}}
+\def\til{\widetilde}
+\def\fix{\mathrm{fix}}
+
+\def\Proc{\CMcal{P}}  % regular mathcal
+\def\Net{{ \mathcal{N}}}  % "Euler" mathcal
+\def\Nhood{N}
+\def\Rec{\mathrm{Rec\,}}
+\def\Crit{\mathrm{Crit\,}}
+\def\acts{\mathop{\triangleright}}
+\def\Acts{\mathop{\hspace{1pt} \triangleright \hspace{0.5pt} \triangleright}}
+\def\Actsinline{\Acts}
+%\def\Acts{\acts \! \acts \,}
+%\def\Actsinline{\acts \hspace{0.5pt} \acts}
+\def\End{\mathrm{End\, }}
+\def\zero{\mathbf{0}}
+\def\one{\mathbf{1}}
+\def\Sa{\mathcal{S}}
+\def\SG{\mathcal{SG}}
+\def\M{M}
+\def\basis{1}
+\def\Rotor{{\tt Rotor}}
+\def\Sand{{\tt Sand}}
+\def\N{\mathbb{N}}
+\def\Z{\mathbb{Z}}
+\def\Q{\mathbb{Q}}
+\def\R{\mathbb{R}}
+\def\EE{\mathbb{E}}
+\def\PP{\mathbb{P}}
+\def\eps{\epsilon}
+
+%\linenumbers
+
+
+\begin{document}
+
+\title[Rotor monoids and the burning semigroup]{Working notes on rotor monoids and the burning semigroup}
+
+\author[Lionel Levine]{Lionel Levine}
+
+\address{Lionel Levine, Department of Mathematics, Cornell University, Ithaca, NY 14853. {\tt \url{http://www.math.cornell.edu/~levine}}}
+\thanks{Partly supported by NSF grant DMS-1105960.}
+
+\date{June 20, 2012 unfinished draft.}
+\keywords{}
+\subjclass[2010]{
+%68Q10, % Modes of computation (nondeterministic, parallel, interactive, probabilistic, etc.)
+%37B15, % Cellular automata
+%20M14, % Commutative semigroups
+%20M35, % Semigroups in automata theory, linguistics, etc.
+%05C50, % Graphs and linear algebra (matrices, eigenvalues, etc.)
+}
+
+\begin{abstract}
+
+\end{abstract}
+
+\maketitle
+%\tableofcontents
+
+
+\section{Introduction}
+
+Let $G$ be an Eulerian directed graph with sink vertex $z$.  Let $\beta = -\Delta 1_z$.
+
+\begin{theorem}
+$\beta \Acts \rho = \rho^\dagger$ (the result of performing reverse cycle popping on $\rho$) with odometer $[\beta.\rho] = \dd - \sum_{C \in \mathcal{C}(\rho)} \one_C$.
+
+In particular, $\beta \Acts \rho = \rho$ if and only if $\rho$ is recurrent.
+\end{theorem}
+
+Let $R$ be the transition monoid of $\Rotor(G,z)$, and let $S$ be the transition monoid of $\Sand(G,z)$.
+For $s \in S$ let $\fix(s) = \Set{q \in Q_{\Sand}}{s \Acts q = q}$.
+
+\begin{definition} The \emph{burning semigroup} of the pair $(G,z)$ is the set
+	\[ B = \Set{b \in S}{ \fix(b) = \Rec \Sand(G,z)}. \]
+\end{definition}
+
+The next lemma shows that $B$ is indeed a semigroup.
+
+\begin{lemma}
+$B = \Set{b \in S}{b^n = e \mbox{ for almost all } n}$.
+\end{lemma}
+
+This is a completely general object that can be deined for any finite commutative monoid.  Look up "radical" in Grillet's book on commutative semigroups for possible refs.
+
+Write $S/B$ for the Rees quotient $S/\equiv$, where $\equiv$ is the congruence generated by $b \equiv e$ for all $b \in B$.
+
+\begin{theorem}
+The natural map $S \twoheadrightarrow R$ descends to a map
+	\[ S/B \twoheadrightarrow R. \]
+\end{theorem}
+
+Questions: Is it an isomorphism $S/B \simeq R$? or does $R$ have further relations that depend on the choice of rotor mechanism?  
+
+What is $\#(S/B)$?
+
+What graphs have $B=\{e\}$?
+
+\section{The case of a general abelian network}
+
+Let $\Net$ be a finite irreducible abelian network that halts on all inputs.
+
+\begin{definition}
+The \emph{burning semigroup} $B(\Net) \subset \N^A$ is the set of all global burning elements of $\Net$.
+\end{definition}
+
+The next lemma shows that $B(\Net)$ is indeed a semigroup.
+
+\begin{lemma}
+$\beta \in B(\Net)$ if and only if $\tau(n\beta)\qq = e\qq$ for all locally recurrent $\qq \in Q$ and all but finitely many $n \in \N$.
+%$\beta \in B(\Net)$ if and only if $\tau(n\beta) = e$ for all but finitely many $n \in \N$.
+\end{lemma}
+
+\begin{proof}
+Fix $\beta \in B(\Net)$ and let $m=\tau(\beta)$. Then for $\qq \in eQ$ we have $\qq = \beta \Acts \qq = m\qq$, which implies $e=me$.  So just need to show $m^n = e$ for some $n \in \N$.
+Some power of $m$ is an idempotent, say $m^n = m^{2n} = f$....
+
+%Since $e$ is the unique idempotent accessible from all of $M$,
+%we have $\tau(\beta + \xx) = e$ for some $\xx \in \N^A$.
+
+Conversely suppose that $\tau(n \beta) = \tau((n+1) \beta) = e$ some $n \in \N$.  Then for $\qq \in eQ$ we have
+	\[  \beta \Acts \qq = \beta \Acts (n\beta \Acts \qq) = (n+1)\beta \Acts \qq = \qq. \]
+Moreover if $\qq \in Q$ satisfies $\qq = \beta \Acts \qq$, then $\qq = n \beta \Acts \qq = e\qq$, so $\qq \in eQ$.  Thus $\beta \in B(\Net)$.
+% note this seems to show the local burning test is actually unnecessary (although it will still save time if there are long locally transient tails)
+\end{proof}
+
+%Note that $B(\Net)$ is indeed a semigroup: if $\xx,\yy \in B(\Net)$ and $\qq \in \Rec \Net$ then $(\xx+\yy) \Acts \qq = \xx \Acts (\yy \Acts \qq) = \qq$.  Conversely if $(\xx + \yy) \Acts \qq = \qq$, then 
+
+Let $\Net^1, \ldots, \Net^s$ be the strong components of $\Net$.  Let $M^i \subset M$ be the transition monoid of $\Net^i$, and let $e^i$ be the minimal idempotent of $M^i$.
+
+\begin{lemma}
+(i) $e = \prod e^i$.
+
+(ii) $\Rec \Net = \bigcap \Rec \Net^i$.
+
+(iii) $B(\Net) = \prod B(\Net^i)$.
+\end{lemma}
+
+\begin{proof}
+(i) 
+%By definition, $e$ is the product of all idempotents in $M$, so
+%	\[ e = \left( \prod e^i \right) f \]
+%for some idempotent $f$.  
+Choose $\xx^i \in \N^{A^i}$ with $\xx^i \geq \one_{A^i}$ such that $\tau(\xx^i)=e^i$.
+Let $\xx = \sum \xx^i$.  Since $\tau(\xx) = \prod e^i$ is idempotent, it suffices to show $\tau(n\xx)=e$ for some $n \in \N$.
+Since $[n\xx.\qq] \geq n\xx \geq n\one$, Lemma~\ref{l.largeodom} ensures that for sufficiently large $n \in \N$ 
+we have that $n \xx \Acts \qq$ is recurrent for all $\qq \in Q$.  
+%Hence $\tau(n\xx) = e\tau(n \xx)$.  
+Taking $n$ sufficiently large with $n\xx \in \ker \phi$, we obtain $\tau(n\xx) = e \tau(n\xx) = e$.
+% only thing we used here is that A = \bigcup A^i.  
+
+(ii) By part (i), $\Rec \Net = eQ = (\prod e^i) Q = \bigcap (e^i Q) = \bigcap \Rec \Net^i$.
+%Why is $\bigcap (e^i Q) \subset (\prod e^i Q)$?  because $e^i \qq = \qq$ and $e^j \qq = \qq$ implies $e^i e^j \qq = \qq$.
+
+(iii) If $\fix(\beta) = \Rec \Net$, then want to show $\fix(\beta^i) = \Rec \Net^i$.
+
+\end{proof}
+
+
+\begin{theorem}
+Suppose all states of $\Net$ are locally recurrent.
+Let $C \subset A$ be the union of all directed cycles in $\Gamma$.   Let
+	\[ \til K = \Set{\kk \in K}{\kk \geq \one_C}. \]
+Then the burning semigroup is given by
+	\[  B = (I-P)\til K \cap \N^A. \]
+\end{theorem}
+
+\begin{proof}
+Let $A^1, \ldots, A^s$ be the strong components of $\Gamma$.  
+%If $\# A^i > 1$ or $A^i$ has a loop, then $A_i \subset C$.
+Then $C$ is the union of all $A^i$ such that $\Gamma^i$ is not a single loopless vertex.
+
+If $A^i$ is a single loopless vertex, then all locally recurrent states of $\Net^i$ are recurrent, so $e^i = \zero$.
+
+First suppose $\Net$ has only one strong component.
+If $\fix(\xx) = \Rec \Net$, then $\xx = (I-P)\kk$ for some $\kk \in K \cap \N^A$ by Lemma~\ref{l.burningodom}.
+Need to argue that because $\xx$ fixes nothing else, we have $\kk \geq \one$.  Ben's argument in the rectangular case: let $W$ be a strongly connected component. If all states are recurrent, then it is sufficient to take $\xx_v=\zero$ for $v\in W$ (note that this happens if and only if $\det L_W=\prod_{v\in W} d_v$, where $L_W$ is the Laplacian of $W$, by \ref{c.recurrentcount}).
+Otherwise, some state is not recurrent, so to test for recurrence, at least one vertex $v$ must process a message. For $L\xx$ to act as the identity, this vertex must in fact process $d_v$ copies of this message, hence outputs some message. Repeating this argument, and using the fact that this component is strongly connected, we see each vertex $v$ processes $d_v$ messages, hence $\xx_v\ge 1$.
+
+\end{proof}
+
+
+%\section*{Acknowledgments}
+ 
+\begin{thebibliography}{9}
+
+\end{thebibliography}
+
+\end{document}
+

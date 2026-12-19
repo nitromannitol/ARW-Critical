@@ -1,0 +1,638 @@
+% produced-by: Lionel Levine, without AI
+% summary: old working notes to mine for conjectures. unchecked, may contain errors
+% cites-repo: none
+\documentclass[12pt,reqno,pdflatex]{amsart}
+\usepackage{graphicx,amsmath,amsthm}
+\usepackage{bbm}
+\usepackage{hyperref} % comment out for arXiv submission
+\hypersetup{colorlinks=true} % comment out for arXiv submission
+\bibliographystyle{abbrvnat} % comment out for arXiv submission
+
+\pdfoutput=1
+
+\addtolength{\oddsidemargin}{-.0in}
+\addtolength{\evensidemargin}{-.0in}
+\addtolength{\textwidth}{.0in}
+
+\def\topfraction{.9}
+\def\floatpagefraction{.8}
+
+\newcommand{\floor}[1]{\left\lfloor {#1} \right\rfloor}
+\newcommand{\ceiling}[1]{\left\lceil {#1} \right\rceil}
+\newcommand{\binomial}[2]{\left( \begin{array}{c} {#1} \\
+                        {#2} \end{array} \right)}
+\newcommand{\modulo}[1]{\quad (\mbox{mod }{#1})}
+
+\hyphenation{qua-si-ran-dom}
+
+\newtheorem{theorem}{Theorem}[section]
+%\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{example}{Example}
+
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+
+\def\liminf{\mathop{\rm lim\,inf}\limits}
+\def\mod{\mathrm{mod}\,}
+
+\def\K{K} %sandpile group
+\def\line{\mathcal{L}} %directed line graph
+\def\uline{\mathrm{line\,}} %undirected line graph
+\def\outdeg{\mathrm{outdeg}}
+\def\indeg{\mathrm{indeg}}
+\def\iindeg{\mathrm{indeg}}
+\def\vertex{\mathrm{vertex}}
+\def\edge{\mathrm{edge}}
+\def\source{\mathtt{s}}
+\def\target{\mathtt{t}}
+\def\ssource{\mathtt{s}}
+\def\ttarget{\mathtt{t}}
+\def\root{\mathrm{root}}
+\def\spans{\mathrm{\,spans\,}}
+\def\Im{\mathrm{Im}}
+\def\Id{\mathrm{Id}}
+\def\xx{\mathbf{x}}
+\def\yy{\mathbf{y}}
+\def\Kautz{\mathrm{Kautz}}
+\def\Sylow{\mathrm{Sylow}}
+
+\def\xx{\mathbf{x}}
+\def\zero{\mathbf{0}} %origin
+\def\one{\mathbf{1}} %indicator function
+\def\Unif{\mathrm{Unif}}
+\def\Quantile{\mathrm{Quantile}}
+\def\Leb{\mathcal{L}}
+\def\Bal{\mathrm{Bal}} %discrete Balayage
+\def\FLE{\mathrm{FLE}}
+\def\lex{\mathrm{lex}}
+\def\fff{\mathcal{F}}
+
+
+\newcommand{\PPset}[1]{\PP \left\{ #1 \right\}}
+\newcommand{\moniker}[1]{\emph{(#1)}}
+\newcommand{\eref}[1]{\eqref{eq:#1}}
+\newcommand{\defn}[1]{\textbf{#1}}   % definitions (bold or italics)
+\newcommand{\old}[1]{}
+
+
+
+\DeclareSymbolFont{AMSb}{U}{msb}{m}{n}
+\DeclareMathSymbol{\C}{\mathbin}{AMSb}{"43} 
+\DeclareMathSymbol{\EE}{\mathbin}{AMSb}{"45} 
+\DeclareMathSymbol{\N}{\mathbin}{AMSb}{"4E} 
+\DeclareMathSymbol{\PP}{\mathbin}{AMSb}{"50} 
+\DeclareMathSymbol{\Q}{\mathbin}{AMSb}{"51} 
+\DeclareMathSymbol{\R}{\mathbin}{AMSb}{"52} 
+\DeclareMathSymbol{\Z}{\mathbin}{AMSb}{"5A}
+
+\begin{document}
+
+\title[Which Distributions Are Obtainable]{Working notes: Which Distributions Are Obtainable From A Random Walk Stopped in Finite Expected Time?}
+\author{Lionel Levine}
+
+\address{Lionel Levine, Department of Mathematics, Massachusetts Institute of Technology, Cambridge, MA 02139. {\tt \url{http://math.mit.edu/~levine}}}
+\thanks{The author was supported by an NSF postdoctoral fellowship.}
+
+\date{November 28, 2010 -- September 1, 2018 unfinished draft.}
+%\keywords{critical group, de Bruijn graph, iterated line digraph, Kautz graph, matrix-tree theorem, oriented spanning tree, weighted Laplacian}
+%\subjclass[2000]{05C05, 05C20, 05C25, 05C50}
+ 
+\begin{abstract}
+The title says it all.
+\end{abstract}
+
+\maketitle
+
+\section{Notes From November 28, 2010}
+
+Let $(X_n)_{n \geq 0}$ be simple random walk in $\Z^d$.
+Is this true?
+
+\begin{theorem}
+Let $\mu$ and $\nu$ be probability distributions on $\Z^d$.
+The following are equivalent.
+
+\begin{itemize}
+\item[(i)] There exists a stopping time $T$ with $\EE_\mu T < \infty$ such that $(X_T | X_0 \sim \mu) \sim \nu$.
+\item[(ii)] $\mu - \nu = \Delta f$ for a nonnegative function $f$ on $\Z^d$.
+\end{itemize}
+
+\end{theorem}
+
+Need a condition on $f$ to ensure $\EE_\mu T < \infty$.  What happens if we replace $\EE_\mu T < \infty$ by $T< \infty$ a.s.?  Then for example \emph{any} distribution on $\Z^2$ is obtainable from any other: just sample from $\nu$ and wait until you hit the sampled point.  What if we forbid additional randomness, i.e. require that $\{T<n\}$ belongs to $\sigma(X_j)_{j=0}^n$?
+
+Given $\mu, \nu$ is there a canonical choice of $T$?  What does the family of all $T$ transforming $\mu$ into $\nu$ look like?
+
+If we allow additional randomness in the choice of $T$, then the set of distributions $\nu$ obtainable from $\mu$ is closed under taking mixtures, so it is a convex subset of the space of all probability distributions on $\Z^d$.  What are the extreme points?  Harmonic measure on a contour surrounding the support of $\mu$ seems pretty extreme: are there any others?
+
+For applications we may want to know that e.g. the walk never leaves a certain region before time $T$.  So could formulate a version with meausres $\nu_1, \ldots, \nu_n$ for existence of stopping times $T_1 \leq \ldots \leq T_n$.
+
+\section{Notes From September 1, 2018}
+
+Call $\tau$ an \emph{augmented} stopping time if extra randomness (independent of the walk) is allowed.  Fix a probability distribution $\mu_0$ on $\Z^d$ (for example $\mu_0 = \delta_\zero$) and let $(X_n)_{n \geq 0}$ be simple random walk with $X_0 \sim \mu_0$. Write
+	\[ L_\tau(x) := \sum_{n \geq 1} \one \{X_n = x, \, \tau \geq n \} \]
+for the local time of the stopped walk $X_{n \wedge \tau}$ and let
+	\[ \ell_{\tau}(x) := \EE L_{\tau}(x). \]
+Let	
+	\[ \mu_{\tau}(x) := \PPset{X_{\tau} = x}. \]
+Note $\mu_{\tau}(\Z^d) = \PPset{\tau<\infty}$, so $\mu_{\tau}$ is a sub-probability measure.
+
+%Fix $\mu_0$. For a stopping time $\tau$, let
+%	\[ \mu_\tau (x) := \PP_{\mu_0}(X_\tau = x). \]
+	
+\begin{lemma}
+\label{l.laplacianoflocaltime}
+If $\ell_\tau (x) < \infty$ for all $x \in \Z^d$, then
+	\[ \Delta \ell_\tau = \mu_\tau - \mu_0. \]
+\end{lemma}
+
+\begin{proof}
+Slick proof with the stack Laplacian:
+	\[ \Delta_\rho L_\tau = \delta_{X_\tau} - \delta_{X_0}. \]
+Now take expectation!
+\end{proof}
+
+\begin{proof}
+(the traditional proof)
+Let $\fff_n := \sigma(X_0,\ldots,X_n,U_0,\ldots,U_n)$. Since $U$ is independent of $X$, we have by the Markov property
+	\[ \PPset{X_{n+1}=x | \fff_n} = \PPset{X_{n+1}=x | \sigma(X_0,\ldots,X_n)} = \PPset{X_{n+1}=x| X_n} \]
+for all $n\geq 0$ and all $x \in \Z^d$.
+Since $\tau$ is an $\fff$-stopping time, the event $\{\tau > n\}$ belongs to $\fff_n$, hence
+ 	\[ \PPset{X_{n+1}=x | X_n=y, \tau>n} = \PPset{X_{n+1}=x | X_n=y} = \frac{1}{2d} \]
+for all neighbors $y\sim x \in \Z^d$.  Summing over $y$, it follows
+	\begin{align} 
+	\label{eq:thecrux}
+		\PPset{X_{n+1}=x, \tau>n} 
+	&= \sum_{y \sim x} \PPset{X_{n+1}=x, X_n=y, \tau>n} \nonumber \\
+	&= \sum_{y \sim x} \PPset{X_{n+1}=x | X_n=y, \tau>n} \PPset{X_n=y, \tau>n} \nonumber \\
+	&= \frac{1}{2d} \sum_{y \sim x} \PPset{X_n=y, \tau>n}.
+	\end{align}
+Summing over $n$ and using the definition of $\ell_\tau$, we find
+	\begin{align*} 
+	\sum_{n \geq 0} \PPset{X_{n+1}=x, \tau>n} = \frac{1}{2d} \sum_{y \sim x} \ell_\tau(y).	
+	\end{align*}
+Substituting $m=n+1$
+%and using $\{\tau>m-1\} \setminus \{\tau>m\} = \{\tau=m\}$, 
+and using finiteness of $\ell_\tau$, we obtain
+	\begin{align*}
+	\Delta \ell_\tau(x) &:= \frac{1}{2d} \sum_{y \sim x} \ell_\tau(y) - \ell_\tau(x) \\
+	&= \sum_{m \geq 1} \PPset{X_m=x, \tau>m-1} - \sum_{m \geq 0} \PPset{X_m=x, \tau>m} \\
+%	&= -\PPset{X_0=x, \tau>0} + \sum_{m \geq 1} \left( \PPset{X_{m}=x, \tau>m-1} - \PPset{X_m=x, \tau>m} \right) \\
+	&= -\PPset{X_0=x, \tau>0} + \sum_{m \geq 1} \PPset{X_m=x, \tau=m} \\
+	&= -\PPset{X_0=x, \tau>0} + \PPset{X_\tau=x, \tau>0} \\
+	&= - \PPset{X_0=x} + \PPset{X_\tau=x}.
+	\end{align*}
+%
+\old{ %Wrong proof, based on faulty use of Wald's lemma:
+	\begin{align*} \Delta \ell_\tau (x)
+	&=  \frac{1}{2d} \sum_{y \sim x} \left( \EE \sum_{0 \leq n < \tau} (\one \{X_n=y\} - \one \{X_n=x\}) \right) \\
+	&= \EE \sum_{0 \leq n < \tau} \left( \left( \frac{1}{2d} \sum_{y \sim x} \PP \{X_n=y\} \right) - \PP \{X_n=x\} \right) \\ % nope
+	&= \EE \sum_{0 \leq n < \tau} (\PP \{X_{n+1}=x\} - \PP \{X_n=x\}) \\ 
+%	&= \EE \sum_{0 \leq n} (\one \{ X_{n+1}=x\} - \one \{ X_n=x \}) \one \{n<\tau\} \\
+%	&= \EE (\one \{X_\tau=x \} - \one \{X_0=x\}) \\
+	&= \PP \{X_\tau=x \} - \PP \{X_0=x\} \\
+	&= \mu_\tau(x) - \mu_0(x).
+	\end{align*}
+}
+\end{proof}
+
+What happens if $\tau=\infty$ in the above proof? In that case $\one \{X_\tau = x\} = 0$ for all $x \in \Z^d$, so $\mu_\tau$ is a sub-probability measure.
+
+So, when is $\ell_{\tau}$ finite?  Always in dimensions $d \geq 3$, since $\ell_{\tau} (x) \leq (g*\mu_0)(x) < \infty$.
+Another condition that guarantees $\ell_{\tau}$ finite is $\EE \tau<\infty$, since
+	\[ \EE \tau = (1,\ell_{\tau}). \]
+This isn't sharp though, e.g. for $T=T_1$ in $\Z$ we have $\ell_{\tau}$ finite but $\EE \tau = \infty$.
+
+Given $\mu_0$, which functions $\Z^d \to [0,\infty)$ are expressable as $\ell_{\tau}$ for some augmented stopping time $\tau$?
+
+\begin{definition}
+Given $\mu_0, \kappa: \Z^d \to [0,\infty)$, a toppling procedure $T$ is (blah).
+
+$T$ is called \defn{$\alpha$-legal} for $\mu_0$ if $\{x \in \Z^d \,:\, \mu_t(x) \geq \alpha\}$ is weakly increasing in $t$ (below we want a slightly stronger definition of legal).
+
+$T$ is called \defn{$\kappa$-complete} for $\mu_0$ if $\mu_\infty \leq \kappa$.
+\end{definition}
+
+\begin{lemma}
+\label{l.finite}
+Suppose $\sum_{x \in \Z^d} \mu_0(x) < \infty$. For any $0$-legal toppling procedure of $\mu_0$, either $u_T(x) < \infty$ for all $x \in \Z^d$, or $u_T \equiv \infty$.  The latter is impossible if $d \geq 3$.
+\end{lemma}
+
+\begin{proof}
+If $d\geq 3$ then $u_T(x) \leq g*\mu_0(x) < \infty$.
+ 
+Now suppose $d \geq 2$, and normalize $\mu_0$ to be a probability measure. If $u_T(z)<\infty$ for some $z \in \Z^d$, then $u_T(x) \leq u_T(z) + f(x)$ where $f(x)$ is the expected number of visits to $x$ by simple random walk started with $X_0 \sim \mu_0$ and stopped at $z$. This $f(x) < \infty$.
+\end{proof}
+
+\begin{lemma}
+\label{l.equiv1}
+Fix a probability measure $\mu_0$ on $\Z^d$, and $q \in [0,1]$.
+For $f : \Z^d \to [0,\infty]$, the following are equivalent.
+\begin{enumerate}
+\item $f =  \ell_\tau$ for some augmented stopping time $\tau$ with $\PPset{\tau=\infty}=q$.
+\item $f = u_T$ for some $0$-legal toppling procedure $T$ sending mass $q$ to infinity.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof} 
+Choose $U \sim \Unif [0,1]$ independent of the random walk $(X_n)_{n \geq 0}$. Identify the initial mass $\mu_0$ with $[0,1]$ in some arbitrary way (say, using a fixed enumeration of $\Z^d$) and topple in parallel, keeping track of which mass goes where (say, the smallest $1/2d$ fraction goes to the first enumerated neighbor, etc.). The ``marked speck'' $U$ then performs simple random walk. The idea is to stop toppling when this walk reaches time $\tau$.  
+
+But just ``topple in parallel until time $\tau$'' is not the right thing to do.  Rather, to decide how much mass to topple from a given site $x$ at a given time $n$, we should ask ``what would $\tau$ tell us to do if the marked speck were at $x$?''  To formalize this, we track the history of each speck by a sequence of functions
+	\[ H_n : (\Z^d)^{n+1} \to 2^{[0,1]} \]
+where $H_n(x_0,\ldots,x_n)$ is the set of specks that traversed the path $(x_0,\ldots,x_n)$ during the time interval $[0,n]$. Now $\tau$ gives us a continuation probability of
+	\[ p_\tau (x_0,\ldots,x_n) := \PPset{\tau > n | X_0=x_0,\ldots,X_n=x_n,~\tau \geq n}. \]
+So at time $n$, our toppling procedure should topple proportion $p= p_\tau(\xx_{[0,n]})$ of the mass from $x$.  We close the loop by defining inductively, 
+	\[ H_{n+1} ( (x_0,\ldots,x_n,x_n) ) := \Quantile ( p, 1, H_n(\xx_{[0,n]}) ). \]
+	\begin{equation} \label{eq:quantileme} H_{n+1} ( (x_0,\ldots,x_n,y_i) ) := \Quantile (  \frac{(i-1)p}{2d}, \frac{ip}{2d}, H_n(\xx_{[0,n]}) ) \end{equation}
+where $y_1,\ldots,y_{2d}$ are the neighbors of $x_n$ in order of our prespecified enumeration of $\Z^d$.  Here for $a<b$ and $S \subset [0,1]$ of positive Lebesgue measure, we set
+	\[ \Quantile (a,b,S) := S_b \setminus S_a \]
+where $S_a := S \cap [0,t_a]$ and $t_a := \inf \{t \geq 0 \,:\, \Leb( S \cap [0,t) ) \geq a \Leb(S) \}$.
+
+Pretty ugly, but also pretty clear it works.  And the toppling procedure is sequential: no need for  ordinals or continuous time. To check that $\ell_\tau = u_T$, write $\Gamma_n(x)$ for the set of paths in $\Z^d$ of length $n$ ending at $x$, so that
+	\begin{align*} \ell_\tau(x) &= \sum_{n \geq 0} \PPset{X_n=x, \tau>n} \\
+	&= \sum_{n \geq 0} \sum_{\xx \in \Gamma_n(x)} \PPset{X_{[0,n]}=\xx, \tau > n} \\ 
+	\end{align*}
+By construction of $T$, the amount of mass emitted from $x$ at time $n$ is
+	\[ u_{T,n+1}(x) - u_{T,n}(x) = \sum_{\xx \in \Gamma_n(x)} p_\tau (\xx) \Leb(H_n(\xx)). \]
+So we're done if it happens to hold that
+	\[  \PPset{X_{[0,n]}=\xx, \tau > n} = p_\tau (\xx) \Leb(H_n(\xx)). \]
+Well, by definition
+	\[ p_\tau(\xx) = \frac{\PPset{X_{[0,n]}=\xx, \tau>n}}{\PPset{X_{[0,n]}=\xx, \tau \geq n}} \]
+so it remains to check that the denominator equals $\Leb(H_n(\xx))$, which we do by induction. The base case is
+	\[ \PPset{X_0=x_0, \tau \geq 0} = \mu_0(x_0) = \Leb (H_0(x_0)). \]
+For any path $x_0,x_1,\ldots,$ writing $A_n := \{X_{[0,n]}=(x_0,\ldots,x_n), \tau \geq n\}$ we have
+	\begin{align*}   \PP(A_{n+1} | A_{n}) 
+		&= \PP (\tau \geq n+1 | A_{n}) \PP (X_{n+1}=x_{n+1} | A_{n}, \tau \geq n+1)  \\
+		&= p_\tau(x_0,\ldots,x_n) \PPset{X_{n+1}=x_{n+1} | X_{n}=x_{n}}  \\
+		&= \frac{1}{2d} p_\tau(x_0,\ldots,x_n)
+	\end{align*}
+where we have used the definition of $p_\tau$ and the $\fff$-Markov property.  Now 
+by induction on $n$,
+	\begin{align*}  \PP(A_{n+1}) &= 	\PP(A_{n+1} | A_{n}) \PP(A_{n}) \\
+		&= \frac{1}{2d} p_\tau(x_0,\ldots,x_{n}) \Leb(H_{n}(x_0,\ldots,x_{n})) \\
+		&= \Leb(H_{n+1}(x_0,\ldots,x_{n},x_{n+1}))
+	\end{align*}
+where the last equality uses the defininition \eref{quantileme} of $H_n$.
+
+Conversely, how to go from a toppling procedure $T$ (possibly in continuous time!) to a stopping time $\tau$?  Same idea, ``follow a random speck''.  Our toppling procedure might ``pause'' mass for a while before eventually moving it, so there is some time change involved to get from $T$ to $\tau$.  To specify $\tau$ we just need to say what is $p_\tau(\xx)$ for every finite path $\xx$.  Well, for each time $t \in [0,\infty)$ and each $n \in \N$ and each sequence $\xx \in (\Z^d)^{n+1}$, our toppling procedure determines a set
+	\[ H_t(\xx) \subset [0,1] \]
+telling us which specks followed the path $\xx$ up to time $t$. (Note that even though all the specks in $H_t(\xx)$ followed the same path $\xx$, different specks may have stepped at different times! However, they all stepped exactly $n$ times before time $t$, because $\xx$ has length $n$.) Let
+	\[ H_\infty(\xx) := \bigcap_{t>0} H_t(\xx). \]
+Now set
+	\begin{equation} \label{eq:stoppingprob} p_\tau(\xx) := \frac{\Leb (H_\infty(\xx))}{ \Leb (H^+_\infty(\xx))} \end{equation}
+where for $0 \leq t \leq \infty$,
+	\[ H_t^+(\xx) := \bigcup \{H_t(\yy) \,:\, \xx \text{ is a prefix of } \yy \}. \]
+Is this set measurable?  
+
+First of all, why is $H_\infty(\xx)$ measurable?  By Lemma~\ref{l.finite} we may assume $u_T(x) < \infty$ for all $x \in \Z^d$.  For each finite $\xx$ and each speck $s \in [0,1]$, there is a time interval $I(\xx,s)$, possibly empty, such that
+	\[ s \in H_t(\xx)  \text{ if and only if } t \in I(\xx,s). \]
+%This is simply because the history $H_t(\xx)$ gets longer as $t$ increases: if the path of $s$ ever deviates from $\xx$ we can immediately say $I(\xx,s)$ is empty; and if f the path of $s$ ever extends $\xx$ we can immediately say $I(\xx,s) \cap (t,\infty)$ is empty.
+We have
+	\[ H_t(\xx) = \{s \,:\, t \in I(\xx,s) \}. \]
+	\[ H_\infty(\xx) = \{s \,:\, I(\xx,s) \text{ is infinite}\}. \]
+	\[ H_t^+(\xx) = \{s \,:\, I(\xx,s) \cap [0,t] \text{ is nonempty} \}. \]
+	\[ H_\infty^+(\xx) = \{s \,:\, I(\xx,s) \text{ is nonempty} \}. \]	
+If $I(\xx,s)$ is nonempty, must if have positive length? Then it would contain a rational, so we'd be fine. This seems like a reasonable thing to require of a toppling procedure! Fey-Meester-Redig require $u_T$ to be right-continuous and nondecreasing, which I think implies that for each time $t$ the set of specks $s$ such that $I(\xx,s)=\{t\}$ is null. That's not good enough, we'd like it to be *empty*. To summarize, we should take care to define toppling procedure and quantiles (inf vs sup, endpoints included or not?) to ensure that for all finite sequences $\xx$ and almost all specks $s \in [0,1]$
+	\[ I(\xx,s) \text{ is either empty or an interval of positive length.} \]
+
+A further measure-theoretic annoyance: You might ask, what if the denominator of \eref{stoppingprob} is zero? In that case we could leave $p_\tau$ undefined.  It's enough to define $\tau$ on a measure 1 subset of specks $s$, and (say) set $\tau=0$ on the rest.   But maybe simpler is to declare $p_\tau(\xx) = 1$ (or $0$, turns out to be useful below) if $H_\infty^+(\xx)$ has measure zero.  There are only countably many finite paths $\xx$, so the total set of specks affected by this arbitrary choice has measure zero. 
+
+Back to the main idea, we've defined $p_\tau$ and just need to check that there really is an augmented stopping time $\tau$ that fits the bill.  Well, given *any* function $p: (\Z^d)^* \to [0,1]$ we can just set
+	\[ \tau (x_0,x_1,\ldots) := \inf \{n \,:\, U_n < p(x_0,\ldots,x_n) \} \]
+where $(U_n)_{n \geq 0}$ are independent $\Unif(0,1)$. Then sure enough
+	\begin{align*} &\PP(\tau(X) =n | X_0=x_0,\ldots,X_n=x_n, \tau(X) \geq n) = \\
+	 &= \PP(U_n < p(x_0,\ldots,x_n)) \\
+	 &= p(x_0,\ldots,x_n). \end{align*}
+In other words, *any* $p$ defines an augmented stopping time (on the complement of a null set, to avoid conditioning on measure zero). Mostly a matter of taste, we could drop the conditioning on $\tau \geq n$ from the definition of $p$ (call the resulting thing $P$) and then the single axiom required would be that $P(\xx) \leq P(\yy)$ whenever $\xx$ is a prefix of $\yy$. This could remove some of the measure zero annoyances. It also nicely parallels Stanley's observation in EC1 that \emph{unaugmented} stopping times are order ideals in the prefix order.
+
+To finish the proof, let's just observe that the equality $\ell_\tau = u_T$ implies the provisos about sand going to infinity. Indeed, by Lemma~\ref{l.laplacianoflocaltime},
+	\[ \mu_\tau = \mu_0 + \Delta \ell_\tau = \mu_0 + \Delta u_T = s_T \]
+the final divisible sandpile configuration. Hence
+	\begin{align*} \PPset{\tau<\infty} = \sum_{x \in \Z^d} \mu_\tau(x) = \sum_{x \in \Z^d} s_T(x). \end{align*}
+	\old{	% more detailed derivation of the first equality:
+	\begin{align*} \PPset{\tau < \infty} &= \sum_{n \geq 0} \PPset{\tau=n} \\
+%		&= \sum_{n \geq 0} \sum_{\xx \in \Gamma_n} \PPset{X_{[0,n]}=\xx, \tau=n} \\
+		&= \sum_{n \geq 0} \sum_{x \in \Z^d} \sum_{\xx \in \Gamma_n(x)}  \PPset{X_{[0,n]}=\xx, \tau=n} 
+		&= \sum_{x \in \Z^d} \sum_{\xx \in \Gamma(x)} \PPset{X_[0,\tau]=\xx} \\
+		& = \sum_{x \in \Z^d} \PPset{X_\tau=x}
+	\end{align*}
+}
+So $\PPset{\tau=\infty}$ equals the amount of sand $T$ sends to infinity.
+\end{proof}
+
+\section{Minimal and parsimonious stopping times}
+
+
+Fix $\mu_0$. Let $\kappa : \Z^d \to [0,\infty]$.  We say that an augmented stopping time $\tau$ is \defn{$\kappa$-minimal} (for $\mu_0$) if
+	\[ \ell_\sigma (x) \leq \ell_\tau (x) \]
+for all augmented stopping times $\sigma$ such that
+	\[ \mu_\sigma \leq \kappa. \]
+	
+For example, the first hitting time of $A \subset \Z^d$ is $\kappa$-minimal, for $\kappa = 1_A$. 
+%(or $\infty \times 1_A$, if we want to allow $\mu_0$ with arbitrary sum)
+
+
+\begin{lemma}
+\label{l.equiv2}
+Fix $\mu_0$. The following are equivalent.
+\begin{enumerate}
+	\item $\mu  = \Bal (\mu_0, \kappa)$, the divisible sandpile stabilization of $\mu_0$ onto $\kappa$.
+	\item There exists a $\kappa$-minimal augmented stopping time $\tau$ for simple random walk with $X_0 \sim \mu_0$, such that
+		\[ X_\tau \sim \mu. \]
+%			\[ \mu = \mu_0 + \Delta \ell_\tau. \]			
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We have
+	\[ \Bal (\mu_0, \kappa) = \mu_0 + \Delta u \]
+where $u = \inf \mathcal{F}$ and $\mathcal{F}$ is the set of all nonnegative $f: \Z^d \to \R$ satisfying $\Delta f \leq \kappa - \mu_0$. By Lemma~\ref{l.equiv1} there is an augmented stopping time $\tau$ such that $u = \ell_\tau$.  By Lemma~\ref{l.laplacianoflocaltime}, the distribution of $X_T$ is
+	\[ \mu_0 + \Delta \ell_\tau = \Bal (\mu_0, \kappa). \]
+To check that $\tau$ is $\kappa$-minimal, let $\sigma$ be any stopping time with $\ell_\sigma \leq \kappa$. By Lemma~\ref{l.laplacianoflocaltime}, 
+	\[ \Delta \ell_\sigma = \mu_\sigma - \mu_0 \leq \kappa - \mu_0 \]
+so $\ell_\sigma \in \mathcal{F}$, so $\ell_\sigma \leq \ell_\tau$ as desired.
+
+Conversely, if (2) holds then $\Delta \ell_\tau = \mu-\mu_0 \leq \kappa - \mu_0$ by Lemma~\ref{l.laplacianoflocaltime}.
+ Since $\ell_\tau$ is nonnegative, $\ell_\tau \in \mathcal{F}$. It remains to show $\ell_\tau \leq \inf \mathcal{F}$.  Well, for any $f \in \mathcal{F}$ there is a $\kappa$-complete toppling procedure $T$ from $\mu_0$ to $\mu$. If $T$ were $0$-legal, then we could apply Lemma~\ref{l.equiv1} to get a stopping time $\sigma$ with $\ell_\sigma = u_T$.  If $\tau$ is $\kappa$-minimal then $\ell_\sigma \leq \ell_\tau$.  So it suffices to show
+	\[ \inf \mathcal{F}_0 = \inf \mathcal{F} \]
+where $\mathcal{F}_0 = \{ u_T \,:\, \text{$T$ is a $0$-legal and $\kappa$-complete toppling procedure for $\mu_0$} \}$.  Note $\mathcal{F}_0 \subset \mathcal{F}$.  But we know that $\inf \mathcal{F}$ is attained by $u_T$ for any $\kappa$-legal $\kappa$-complete toppling procedure $T$, and in particular such $T$ is $0$-legal.
+\end{proof}
+
+\begin{definition}
+Stopping time $\tau$ is \defn{parsimonious} (for $\mu_0$) if 
+	\[ \PPset{X_\tau \in \{X_0,\ldots,X_{\tau-1}\} } = 0. \]
+\end{definition}
+
+\old{ %This was wrong!
+In the notation of the proof of Lemma~\ref{l.equiv1}, $\tau$ is parsimonious if and only if 
+for all $m<n$ and all $x_0,\ldots,x_n$ with $x_m=x_n$ we have
+	\[ P_\tau (x_0,\ldots,x_m,\ldots,x_n) = P_\tau(x_0,\ldots,x_m). \]
+Put another way,
+	\[ P_\tau( \xx ) = P_\tau( \FLE (\xx) ) \]
+where 
+	\[ \FLE (x_0,\ldots,x_n) := (x_0,\ldots,x_m) \]
+with $m := \min \{i \,:\, x_i=x_n \}$, is the ``final loop erasure'' of $(x_0,\ldots,x_n)$. 
+}
+
+In the notation of the proof of Lemma~\ref{l.equiv1}, $\tau$ is parsimonious if and only if 
+	\[ P_\tau (x_0,\ldots,x_n) = P_\tau(x_0,\ldots,x_{n-1}) \text{ whenever } x_n \in \{x_0,\ldots,x_{n-1}\}. \]
+Put another way, 
+	\[ p_\tau (x_0,\ldots,x_n) = 1 \text{ whenever }  x_n \in \{x_0,\ldots,x_{n-1}\}. \]
+Is this equivalent?  The relation between $P$ and $p$ is
+	\begin{align*} P (\xx) &= \PPset{ \tau > n | X_0=x_0,\ldots, X_n=x_n } \\
+					  &= \frac{\PPset{ \tau > n, \, H}}{\PP(H)} \\
+					  &= \frac{\PPset{ \tau >0, \, H}}{\PP(H)} \frac{\PPset{ \tau>1, \, H}}{\PPset{\tau>0, \, H}} \cdots \frac{\PPset{\tau > n, \, H}}{\PPset{\tau>n-1, \, H}} \\
+						&= \PPset{ \tau>0 |X_0=x_0 } \PPset{ \tau>1 | X_0=x_0, X_1=x_1, \, \tau>0} \cdots \PPset{ \tau>n | X_0=x_0,\ldots,X_n=x_n, \, \tau>n-1} \\
+						&= p(x_0) p(x_0,x_1) \cdots p(x_0,\ldots,x_n).
+	\end{align*}
+where $H := \{X_0=x_0,\ldots,X_n=x_n\}$ and in the second to last step we used that $\tau$ is a stopping time. In particular, if $x_n \in \{x_0,\ldots,x_{n-1}\}$, then the equality $P(x_0,\ldots,x_n)=P(x_0,\ldots,x_{n-1})$ implies either $P(x_0,\ldots,x_{n-1}) = 0$ or $p(x_0,\ldots,x_n)=1$. So yes, they are equivalent, provided we adopt the convention that $p_\tau(\xx) = 1$ if $H_\infty^+(\xx)$ has measure zero.
+%	\end{align*}	
+%	\begin{align*} p_\tau (\xx) &:= \PPset{ \tau = n | X_0=x_0,\ldots,X_n=x_n, \, \tau \geq n }  \\
+%		&= \frac{\PPset{X_0=x_0,\ldots,X_n=x_n, \, \tau=n}}{\PPset{X_0=x_0,\ldots,X_n=x_n, \, \tau \geq n}} 
+%	\end{align*}
+\old{
+Since $P$ seems a bit nicer to work with, let's convert \eref{stoppingprob} to a formula for $P$.  We  have
+	\begin{align*} P_\tau(x_0,\ldots,x_n) &= \sum_{k=0}^n \PPset{\tau=k | H_\xx} \\
+				&= \sum_k \PPset{\tau=k | H_{(x_0,\ldots,x_k)} } \\
+				&= \sum_k (1-P_\tau(x_0,\ldots,x_{k-1}))p_\tau(x_0,\ldots,x_k) \\
+				&= \sum_k (1-p(x_0)) \cdots (1-p(x_0,\ldots,x_{k-1})) p(x_0,\ldots,x_k).
+	\end{align*}
+I guess this is not going to help, because the intervals $I(\xx,s)$ don't keep track of where the speck would have gone after it stopped. 
+}
+
+Depending on how you look at it, parsimonious means you stop quickly (always on the \emph{first} visit to the site where you stopped) or slowly (you're only allowed to stop at certain times!) For example, $\infty$ is a parsimonious stopping time. So is $\tau_A$, the first hitting time of $A$.  Further examples: the cover time of a finite graph, or more generally the first time the range of the walk has size $k$. Given any distribution $\mu$ on $\Z^2$, first sample $Z \sim \mu$ and then walk until you hit $Z$. This doesn't work on a transient graph. The next lemma gives a bunch more examples.
+
+\begin{lemma}
+\label{l.parsimony}
+Fix $\mu_0$ and $\kappa$. There is a parsimonious (for $\mu_0$) and $\kappa$-minimal (for $\mu_0$) stopping time $\tau$ such that
+	\[ \mu_\tau = \Bal (\mu_0,\kappa). \]
+%If a toppling procedure $T$ is $\kappa$-legal and $\kappa$-complete for $\mu_0$, then there is a parsimonious (for $\mu_0$) stopping time $\tau$ with $\ell_\tau = u_T$.
+\end{lemma}
+
+% note: stronger statement is false: there do exist NON-parsimonious \tau with \ell_\tau = u_T.  Example: force the origin to topple, then later allow it to keep mass \kappa. This is fine provided \mu_0 has enough mass to refill the origin.  But maybe the stronger statement is true if we require parsimony for *all* \mu_0 ?  In other words:
+%
+%\begin{lemma}
+%Fix $\kappa$.
+%If toppling procedure $T$ is $\kappa$-legal and $\kappa$-complete for all $\mu_0$, then any stopping time $\tau$ with the property that $\ell_\tau = u_T$ for all $\mu_0$ is parsimonious for all $\mu_0$.
+%\end{lemma}
+
+\begin{proof}
+Let $T$ be a $\kappa$-legal $\kappa$-complete sequential toppling procedure for $\mu_0$ (for example, parallel update).
+We'll use \eref{stoppingprob}, which defines $\tau$ from $T$ by
+	\[ 1-p_\tau(\xx) = \frac{\Leb \{s \,:\, I_T(\xx,s) \text{ is infinite} \}}{\Leb \{s \,:\, I_T(\xx,s) \text{ is nonempty} \}} \]	
+(or $0$ if the denominator is $0$). We want to show the numerator is zero whenever $x_n \in \{x_0,\ldots,x_{n-1}\}$.
+
+Let
+	\[ H_t(x) := \bigcup_{(x_0,\ldots,x_n) \,:\, x_n=x} H_t(\xx) \]
+be the set of specks located at $x$ at time $t$.  Define the ``bar'' of $x$	
+	\[ b_t(x) := \inf \{s \,:\, \Leb (H_t(x) \cap [0,s]) \geq \kappa(x) \}. \]
+% Caution: specks in $H_t(x) \cap [0,b_t(x)]$ may not stay at $x$ forever.  They could be supplanted by even lower specks.
+
+The infimum defining $b_t(x)$ might be $+\infty$. But let 
+	\[ t_0(x) := \inf \{t \,:\, u_t(x)>0 \} \] %notation clash u_T versus u_t
+be the first time $x$ topples.   If $t_0(x)= \infty$, then $I(\xx,s)$ is empty for all paths $\xx$ ending at $x$, so $p_\tau(\xx)=0$ for all such paths.  Assume now that $t_0(x)<\infty$.
+
+Since $T$ is $\kappa$-legal,
+	\[ \Leb H_t(x) \geq \kappa(x) \text{ for all } t \geq t_0(x). \]
+So $b_t(x) \leq 1$ for all $t \geq t_0(x)$.  Moreover, we'd like to arrange things so that
+	\[ b_t(x) \text{ is nondecreasing in $t$}. \]
+This will rely on a convention of which mass stays and which mass topples: If our toppling procedure $T$ instructs us to topple mass $m$ from $x$ at time $t$, then we keep the bottom $\mu_{t-}(x)-m$ at $x$ and topple the rest.  Two options here: keep the bottom of each tranche $H_{t-}(\xx)$ for each path $\xx$ ending at $x$? Or keep the bottom of the full $H_{t-}(x)$ ?  The former would not be parsimonious. So (assuming discrete topplings) we want something like
+	\[ H_t(x) = H_{t-}(x)_{\mu_{t-}(x)-m} \cup \{\text{specks received from neighbors } y \sim x\}. \]
+But we need to do this pathwise.  So I guess, first define cutoffs
+	\[ p_i := \mu_{t-}(x)-\frac{(2d-i)m}{2d}, \qquad i=0,\ldots,2d. \]
+Then for all paths $\xx$ ending in $x$, set
+	\begin{equation} \label{eq:stayput} H_t(\xx) := H_{t-}(\xx) \cap \Quantile(0,p_0,H_{t-}(x)) \end{equation}
+	\[ H_t(\xx,y_i) := H_{t-}(\xx) \cap \Quantile(p_i,p_{i+1},H_{t-}(x)). \]
+Note the final $x$ in these two lines is not bold!  
+%(Notational issue about $H_t(\xx)$ vs. $H_t(\xx,x)$.  Former is better.)
+ 
+We could also think about how to implement this convention for non-sequential toppling procedures (allowing $u_t(x)$ to be an arbitrary nondecreasing function of $t$).
+
+Main point, the lowest $\kappa(x)$ mass at $x$ does not move.  Hmm, but is $\Leb H_t(x) \geq \kappa(x)$ enough to ensure that? Could be that $x$ topples all its mass at time $t$ but simultaneously gets enough from neighbors that $\Leb H_t(x)$ never dips too low.  To rule out that scenario, we want $\kappa$-legal to require that
+	\[ u_t(x) - u_{t-}(x) \leq \mu_{t-}(x) - \kappa(x) \]
+for all $x$ and $t$.  The left side is the $m$ above. So $p_0 \geq \kappa(x)$, so taking the union of \eref{stayput} over all $\xx$ ending at $x$, 
+	\[ \Quantile(0,p_0,H_{t-}(x)) \subset H_t(x). \]
+In the case of sequential topplings, this implies $b_t(x)$ is nondecreasing in $t$ as desired. 
+
+Note that for any fixed time $t$ the collection $\{H_t(\xx)\}_{\xx \in (\Z^d)^*}$ is a partition of $[0,1]$ into disjoint intervals. For paths $\xx <_\lex \yy$, our conventions ensure 
+	\[ \sup H_t(\xx) \leq \inf H_t(\yy). \]
+In particular, if $\xx = (x_0,\ldots,x_n)$ has $x_n = x_m$ for some $m<n$, then setting $\xx' := (x_0,\ldots,x_m)$ we have $\xx' <_\lex \xx$. Suppose for a contradiction that $\Leb H_\infty(\xx) >0$.  Then $\Leb H_t(\xx)>0$ for some finite $t$.  Each $s \in H_t(\xx)$ belongs to $H_{t'}(\xx')$ for some $t' < t$, but not for $t'=t$.  So 
+	\[ I(s,\xx') = [\alpha(s),\beta(s)) \text{ for some } \alpha(s) < \beta(s) \leq t. \]
+By $\kappa$-legality, the total mass remaining at $x_m$ is at least $\kappa(x_m)$:
+	\[ \Leb (H_{\beta(s)-}(x_m) \cap [0,s)) \geq \kappa(x_m). \]
+In particular, $b_{\beta(s)}(x_m) \leq s$. By monotonicity, $b_t(x_m) \leq s$ for all $t \geq \beta(s)$. By $\kappa$-completeness, $\Leb H_\infty(x_m) \leq \kappa(x_m)$, so
+	\[ H_\infty(x_m) \subset [0,s) \]
+so speck $s$ is not located at $x_m$ at time $\infty$.
+Point is, if you get evicted once from $x_m$, you'll get evicted every time you come back. I guess we have shown that $H_\infty(\xx)$ is actually empty!
+
+Wrapping up, since $p_\tau(\xx) = 0$ whenever $x_n \in \{x_0\,\ldots,x_{n-1}\}$, $\tau$ is parsimonious. And by Lemma~\ref{l.equiv2}, $\tau$ is $\kappa$-minimal and satisfies $\mu_\tau = \mu_T$.
+\end{proof}
+
+Seems like a lot of the technicalities can be packaged in a lemma of the form ``\emph{any unlabeled toppling procedure can be extended to a greedy labeled toppling procedure}'' (unlabled means we keep track only of $\mu_t$ and $u_t$; labeled means we track where each speck goes; greedy means we preferentially move larger specks over smaller specks).
+
+\begin{definition}
+Call a stopping time $\tau$ \defn{minimal} (for $\mu_0$) if $\tau$ is $\mu_\tau$-minimal (for $\mu_0$).
+\end{definition}
+
+\begin{corollary}
+For any augmented stopping time $\tau$, and any $\mu_0$, there is a parsimonious (for $\mu_0$) minimal (for $\mu_0$) stopping time $\tau'$ such that
+	\[ X_\tau \sim X_{\tau'}. \]
+\end{corollary}
+
+\begin{proof}
+Take $\kappa = \mu_\tau$ in Lemma~\ref{l.parsimony}. Then there is a parsimonious, $\mu_\tau$-minimal $\tau'$ such that 
+	\[ \mu_{\tau'} = \beta := \Bal(\mu_0,\mu_\tau) \]
+and moreover 
+	\[ \mu_{\tau'}(\Z^d) = \PPset{\tau'<\infty} = \beta(\Z^d) \leq \mu_\tau(\Z^d) = \PPset{\tau<\infty}. \]
+If this inequality were strict, then ... need to use minimality here !
+
+Does $\ell_\sigma \leq \ell_\tau$ imply $\PPset{\sigma=\infty} \leq \PPset{\tau=\infty}$ ??
+\end{proof}
+
+
+
+\section{Stochastically minimal stopping times}
+
+Four possible definitions, in order of increasing strength:
+
+\begin{definition}
+$\tau$ is \defn{stochastically $\kappa$-minimal} (for $\mu_0$) if 
+%[could add: $\mu_\tau \leq \kappa$ and] 
+for all stopping times $\sigma$ such that $\PPset{\sigma = \tau} < 1$ and $\mu_\sigma \leq \kappa$,
+	\begin{enumerate}
+	\item $\PPset{L_\sigma \leq L_\tau} < 1$.	(weakest)
+	\item $\PPset{\sigma \leq \tau} < 1$.
+	\item $\PPset{\tau \leq \sigma} = 1$.
+	\item $\PPset{L_\tau \leq L_\sigma} = 1$. (strongest)
+	\end{enumerate}
+\end{definition}
+	
+Todo: prove or disprove: (*) all stochastically $\kappa$-minimal stopping times have the same expected local time.
+
+If true, this would demystify some of the previous section. For example, stochastically $\kappa$-minimal should easily imply parsimonious, by moving probability mass from a path $(x_0,\ldots,x_m,\ldots,x_n)$ with $x_m=x_n$ to the shorter path $(x_0,\ldots,x_m)$.
+	
+It would also resolve our difficulty in the previous proof with mass escaping to infinity! (by replacing $\ell_\sigma$ with $L_\sigma$, or with $\sigma$ itself)
+	
+Consider a $\lambda$-legal $\kappa$-complete toppling procedure $T$. If $\lambda(x)>\kappa(x)$ then $u_T(x)=0$ (as toppling $x$ is only permitted when the mass at $x$ exceeds $\lambda(x)$, after which time it can never drop below $\lambda(x)$).  Perhaps (**) if $\tau$ is stochastically $\lambda$-minimal then there exists a $\lambda$-legal toppling procedure $T$ with $u_T = \ell_\tau$ ? This, together with $\mu_\tau \leq \kappa$, would mean $T$ is $\lambda$-legal $\kappa$-complete. Taking $\lambda=\kappa$ it would follow $\mu_\tau = \Bal(\mu_0,\kappa)$, confirming (*).
+
+\section{Literature search}
+
+*** See Obloj survey https://projecteuclid.org/euclid.ps/1104335302
+for Azema-Yor solution, ``1d potential theory'' and a few old refs to higher dimensions!
+
+Most papers citing it are finance. Also some ''MG optimal transport''.
+
+Optimal transport and Skorohod embedding, https://link.springer.com/article/10.1007/s00222-016-0692-2
+Inventiones 2017
+
+``our methods can easily handle a number of more general versions of the problem: for example, integrable measures, general starting distributions, and $\R^d$-valued Feller processes.''
+
+Hm, they can minimize $\EE h(\tau)$ when $h$ is strictly convex, but they say it is not straghtforward to minimize $\EE \tau$ (equation 6.11)
+
+T6.16 *assumes* that there is a solution satisfying 6.11.
+
+Rost 1971 gives the quadrature inequalities for Brownian stopping distributions.
+
+also Falkner 1981
+
+
+\section{Topics to explore}
+
+\subsection{External harmonic measure} 
+
+Find an extremal characterization of external harmonic measure via local times.
+
+\subsection{Duality}
+
+Characterize first exit times $\tau_A$ as the unique stopping times such that... well, $\mu_\tau$ and $\ell_\tau$ have disjoint support.
+Also, $\tau_A = \Bal(\mu_0,1-1_A)$ is the stopping time with minimal odometer such that $\mu_\tau$ is supported in $A^c$.  It's also the stopping time with \emph{maximal} odometer such that $\ell_\tau$ is supported in $A$. That suggests considering more generally, given $\mu_0$ and $\Lambda : \Z^d \to [0,\infty]$, let
+	\[ s(x) := \sup \{\ell_\tau(x) \,:\, \tau \text{ is a stopping time satisfying } \ell_\tau \leq \Lambda \}. \]
+Is there a stopping time $\tau_{\max}$ with $s = \ell_{\tau_{\max}}$ ?  This feels ``dual'' to $\Bal$.
+
+Example: When $\Lambda \equiv 1$ and $\mu_0=\delta_\zero$, we get $s = \tau_\zero^+$, the time of first return to the origin.
+
+\subsection{Unaugmented stopping times}
+
+Adapt Lemma~\ref{l.equiv1} to unaugmented stopping times (so $p_\tau$ takes values in $\{0,1\}$ instead of $[0,1]$).
+Which distributions $\mu$ are expressable as $\mu_\tau$ for $\tau$ unaugmented?
+
+\subsection{Finitely generated stopping times}
+
+If $\tau$ is unaugmented then $p_\tau^{-1}(0)$ is an ideal in the prefix order. Call $\tau$ \defn{finitely generated} if this ideal is finitely generated, i.e., if there is a finite set of words $w_1,\ldots,w_k$ such that 
+	\[ p_\tau(\xx) = 1 \text{ if and only if $\xx$ contains some $w_i$ as a subword.} \]
+Which distributions $\mu$ are expressable as $\mu_\tau$ for $\tau$ finitely generated?
+
+Variant:
+	\[ p_\tau(\xx) = 1 \text{ if and only if $\xx$ contains some $w_i$ as a subsequence.} \]
+Unlike the subword version, this allows $\tau_{A,B}$.
+
+\subsection{Monotone stopping times}
+
+Call $\tau$ \defn{monotone} if 
+	\[ P_\tau(x_0,\ldots,x_n) \geq P_\tau(x_1,\ldots,x_n) \]
+for all paths $(x_0,\ldots,x_n)$. (The other inequality, 
+	\[ P_\tau(x_0,\ldots,x_n) \geq P_\tau(x_0,\ldots,x_{n-1}) \]
+holds for \emph{all} stopping times $\tau$.) All finitely generated stopping times are monotone.
+
+Which distributions $\mu$ are expressable as $\mu_\tau$ for $\tau$ monotone?
+
+\subsection{Spacelike stopping times}
+
+Call $\tau$ \defn{spacelike} if ``the stopping rule depends only on where you've been, not how long it took you''. How to formalize?? ``where you've been'' includes the whole past, in particular its length.  Want to allow nonmonotone times like ``first visit to A after visiting B, without visiting C in between''.  That corresponds to the first occurrence of $(b,a)$ in the chain watched only on $A\cup B \cup C$.
+
+Maybe something like $p_\tau(x_0,\ldots,x_n) = p_\tau(x_1,\ldots,x_n)$ whenever... what?
+
+Which distributions $\mu$ are expressable as $\mu_\tau$ for $\tau$ spacelike?
+
+\subsection{Automatic stopping times}
+
+Suppose the walker is a finite automaton, updates her state after each step as a function of her current location [variant: locations are unlabaled, so the update depends only on the direction of the last edge traversed]. If her updated state is $q$, then she stops with probability $p(q)$ independent of the past.  Examples: $\tau_{A,B}$, $\tau_{A,B,\not C}$, etc.
+
+Unlike random walk with local memory, the *locations* are stateless.
+
+Which distributions $\mu$ are expressable as $\mu_\tau$ for $\tau$ automatic?
+
+\subsection{Conditioning on $\tau=\infty$}
+
+For which stopping times $\tau$ is $(X_n | \tau =\infty)_{n \geq 0}$ a Markov chain?  (Define this as a limit as $N \to \infty$ of $(X_n | \tau \geq N)$; for which $\tau$ does the limit exist?)
+For $\tau_A$ it is a time-homogenous Markov chain (Doob $h$-transform of $X$).  For $\tau_{A,B}$ (first hitting time of $A$ after hitting $B$) it is *not* a Markov chain, but close: after $\tau_B$ it is a Doob transform, but before $\tau_B$ it is (I think) a different Doob transform. So the conditioned chain remembers a single bit about its past, namely whether or not it has hit $B$.
+
+\subsection{When to exercise your option}
+
+Usual interpretation of the obstacle problem: the coincidence set is where you exercise your option.  Interpret $\Bal(\mu_0,\kappa)$ this way.  Any relation to Lemma~\ref{l.equiv2}, or just superficially similar?  (see Obloj section 10)
+
+\subsection{Iterated balayage}
+
+ Iterated balayage $\Bal(\Bal(\mu_0,\kappa_0),\kappa_1)$, first hitting of $A$ after hitting $B$, case $A=B$, etc. Iterated alternating internal and external harmonic measure.  Limit is uniform on the boundary (check!). Interpolating between IDLA and Eden (see email to Ariel Yadin).
+
+\subsection{Skorohod embedding for $\Z^d$}
+
+ Which (sub-)probability measures on $\Z^d$ can be realized as $\mu_\tau$ for some stopping time $\tau$ satisfying [a decay condition on $\ell_\tau$]?  Depends on the decay. Regimes: $\ell_\tau$ has bounded support, or $\ell_\tau(x) = O(|x|^{-\alpha})$.  The faster the decay, the more harmonic functions $h$ are available for invariants:
+	\[ (h,\mu_\tau - \mu_0) = (h, \Delta \ell_\tau) = (\Delta h, \ell_\tau) = 0. \]
+If $\ell_\tau$ is supported in $A$, then $h=g_z$ (the Green's function of $\Z^d$ with pole at $z$) is available for all $z \in \Z^d-A$.  In general, $\alpha$ determines how many discrete derivatives of $g_z$ we need to take in order for the summation by parts to be valid.
+
+\subsection{Skorohod embedding for $\R^d$}
+Replace simple random walk by Brownian motion. For $\ell_\tau$ supported in $A$ (``which distributions can be embedded in a  Brownian motion stopped on exiting $A$?'') the answer should be simple: given a starting distribution $B(0) \sim \mu_0$, there exists a topping time $\tau \leq \tau_A$ such that $B(\tau) \sim \mu$ if and only if the gravitational potentials of $\mu$ and $\mu_0$ are identical outside $A$. (Identical, or identical up to an additive constant? I guess the latter, because $(g_z, \mu-\mu_0)$ is defined but $(g_z,\mu)$ is not.) The condition $\EE \tau = \EE X^2$ in the one-dimensional Skorhod embedding becomes 
+	\[ \ell_\tau = u_T, \]
+the odometer for stabilizing $\mu_0$ onto $\mu$. Summing gives
+	\[ \EE \tau = (1,u_T) = (|x|^2, \Delta u_T) = \EE_{\mu} |X|^2 - \EE_{\mu_0} |X|^2. \]
+	
+\subsection{Consolidation, erosion, etc.}
+
+	
+\newpage
+
+\begin{thebibliography}{9}
+
+%\bibitem{blah} blah
+ 
+\end{thebibliography}
+
+\end{document} 
