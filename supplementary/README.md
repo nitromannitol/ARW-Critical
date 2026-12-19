@@ -9,8 +9,8 @@ This folder stores every paper except the eighteen in [results](../results), one
 | [subcritical](subcritical) | 3. Subcritical behavior |
 | [seeded-arw](seeded-arw) | 4. High dimensions and one active particle among sleepers |
 | [trees](trees) | 5. Regular trees |
-| [stochastic-sandpile](stochastic-sandpile) | 6. Stochastic sandpiles from a point source |
+| [stochastic-sandpile](stochastic-sandpile) | 6. Stochastic sandpiles |
 | [abelian-sandpile](abelian-sandpile) | 7. The abelian sandpile |
-| [monotonicity](monotonicity) | 8. Stochastic monotonicity of the stabilized state in the initial configuration |
+| [monotonicity](monotonicity) | Stochastic monotonicity of the stabilized state in the initial configuration (notes, not a topic) |
 
-The papers in the last section of PAPERS.md, on more specialized questions from the physics literature, are stored in the folder of the nearest topic.
+The papers in the section of PAPERS.md on more specialized questions from the physics literature, are stored in the folder of the nearest topic.
