@@ -9,8 +9,9 @@ This is a shared repository for work on activated random walk (ARW), the stochas
 1. [The models](#the-models)
 2. [The conjectures of Levine and Silvestri](#the-conjectures-of-levine-and-silvestri)
 3. [What is known, by topic](#what-is-known-by-topic)
-   - Activated random walk: [the critical state](#1-the-critical-state), [growth from a point](#2-growth-from-a-point), [subcritical behavior](#3-subcritical-behavior), [high dimensions and seeded ARW](#4-high-dimensions-and-seeded-arw), [regular trees](#5-regular-trees)
-   - Other sandpile models: [stochastic sandpile rules grown from a point](#6-stochastic-sandpile-rules-grown-from-a-point), [the abelian sandpile](#7-the-abelian-sandpile)
+   - Activated random walk: [the wired Markov chain](#1-the-wired-markov-chain), [the point source](#2-the-point-source), [subcritical behavior](#3-subcritical-behavior), [high dimensions and one active particle among sleepers](#4-high-dimensions-and-one-active-particle-among-sleepers), [regular trees](#5-regular-trees)
+   - Other sandpile models: [stochastic sandpiles from a point source](#6-stochastic-sandpiles-from-a-point-source), [the abelian sandpile](#7-the-abelian-sandpile)
+   - Rotor networks: [rotor walk](#8-rotor-walk)
 4. [Open problems](#open-problems)
 5. [Where the questions come from](#where-the-questions-come-from)
 6. [How to take part](#how-to-take-part) and [Layout](#layout)
@@ -24,7 +25,7 @@ This is a shared repository for work on activated random walk (ARW), the stochas
 
 **The wired chain.** Fix a finite set $V\subset\mathbb Z^d$. The state of the chain is a stable configuration in $V$. Each step adds one active particle at a uniformly random site of $V$ and runs ARW until every particle in $V$ is asleep, *killing* (removing) each particle that steps out of $V$. Its stationary distribution $\pi_V$ is the law of the configuration obtained by placing one active particle on every site of $V$ and stabilizing (Levine and Liang 2024). The same construction works on any finite network in which walkers can be killed.
 
-**Seeded and long-range ARW.** In *seeded* ARW, one active particle starts at the origin and every other site independently holds a sleeping particle with probability $\rho$. The *seeded threshold* $\rho_*$ is the density above which activity survives forever with positive probability. In *long-range* ARW, a particle jumps from $x$ to $y$ with probability proportional to $|x-y|^{-d-\alpha}$, where $\alpha>0$ is the tail exponent.
+**One active particle among sleepers, and long-range ARW.** Start ARW with one active particle at the origin while every other site independently holds a sleeping particle with probability $\rho$, as in an open problem of Rolla (2020) answered in Section 4. Let $\rho_*$ be the density above which activity survives forever with positive probability. In *long-range* ARW, a particle jumps from $x$ to $y$ with probability proportional to $|x-y|^{-d-\alpha}$, where $\alpha>0$ is the tail exponent.
 
 **Sandpiles.** In the *stochastic sandpile* (SSM), particles never sleep: a site holding at least two particles *topples* by sending two of them to independent, uniformly random neighbors. Its critical density and wired chain are defined as for ARW. Other rules change the threshold or the way chips are sent (Section 6). In the deterministic *abelian sandpile*, a site with at least $2d$ chips sends one chip to each neighbor (Section 7). In the *divisible sandpile*, a site with mass above one shares the excess equally among its neighbors.
 
@@ -34,12 +35,12 @@ Levine and Silvestri (2024) made the conjectures that organize most of the work 
 
 | Conjecture | Status | Where |
 |---|---|---|
-| *Density.* Under $\pi_V$, the fraction of sites of $V$ holding a particle tends in probability to $\rho_c$. | **Proved** in every dimension | [Section 1](#1-the-critical-state) |
-| *Infinite-volume limit.* For every finite $W$, the restriction of $\pi_V$ to $W$ has a limit that does not depend on how $V$ grows. | **Proved** in every dimension | [Section 1](#1-the-critical-state) |
-| *Incompressibility.* For each $\zeta$ above the mean density of $\pi$, $\pi(\lvert\eta\rvert_L\ge\zeta L^d)\le e^{-cL^d}$. | **Proved** in every dimension | [Section 1](#1-the-critical-state) |
-| *Hockey stick.* Start the wired chain on $[1,L]^d$ empty. After $tL^d$ additions the fraction of sites holding a particle tends in probability to $\min(t,\rho_c)$. | **Proved** in every dimension | [Section 1](#1-the-critical-state) |
-| *Hyperuniformity.* Under $\pi$, the variance of $\lvert\eta\rvert_L$ is $O(L^\alpha)$ for some $\alpha<d$. | **True** in dimension one, **false** in dimensions four and up, **open** in dimensions two and three | [Section 1](#1-the-critical-state) |
-| *Point-source shape.* From $n$ active particles at the origin, the visited set contains the ball of volume $(1-\varepsilon)n/\rho_c$ and lies inside the ball of volume $(1+\varepsilon)n/\rho_c$, with probability tending to one. | **Proved** in every dimension | [Section 2](#2-growth-from-a-point) |
+| *Density.* Under $\pi_V$, the fraction of sites of $V$ holding a particle tends in probability to $\rho_c$. | **Proved** in every dimension | [Section 1](#1-the-wired-markov-chain) |
+| *Infinite-volume limit.* For every finite $W$, the restriction of $\pi_V$ to $W$ has a limit that does not depend on how $V$ grows. | **Proved** in every dimension | [Section 1](#1-the-wired-markov-chain) |
+| *Incompressibility.* For each $\zeta$ above the mean density of $\pi$, $\pi(\lvert\eta\rvert_L\ge\zeta L^d)\le e^{-cL^d}$. | **Proved** in every dimension | [Section 1](#1-the-wired-markov-chain) |
+| *Hockey stick.* Start the wired chain on $[1,L]^d$ empty. After $tL^d$ additions the fraction of sites holding a particle tends in probability to $\min(t,\rho_c)$. | **Proved** in every dimension | [Section 1](#1-the-wired-markov-chain) |
+| *Hyperuniformity.* Under $\pi$, the variance of $\lvert\eta\rvert_L$ is $O(L^\alpha)$ for some $\alpha<d$. | **True** in dimension one, **false** in dimensions four and up, **open** in dimensions two and three | [Section 1](#1-the-wired-markov-chain) |
+| *Point-source shape.* From $n$ active particles at the origin, the visited set contains the ball of volume $(1-\varepsilon)n/\rho_c$ and lies inside the ball of volume $(1+\varepsilon)n/\rho_c$, with probability tending to one. | **Proved** in every dimension | [Section 2](#2-the-point-source) |
 
 Their survey makes further conjectures and predictions; [conjectures/archive.md](conjectures/archive.md) gives the status of each.
 
@@ -47,7 +48,7 @@ Their survey makes further conjectures and predictions; [conjectures/archive.md]
 
 Each topic says what is proved, with links to the papers, and ends with what is still open. [PAPERS.md](PAPERS.md) lists every paper under the same topics, with what it proves and the date it was found.
 
-### 1. The critical state
+### 1. The wired Markov chain
 
 What does the stationary law $\pi_V$ of the wired chain look like when $V$ is large?
 
@@ -72,7 +73,7 @@ What does the stationary law $\pi_V$ of the wired chain look like when $V$ is la
 
 **Open.** Hyperuniformity in dimensions two and three, the exact order of the variance in dimensions one to four, and the sleep rate at which $y$ first equals one.
 
-### 2. Growth from a point
+### 2. The point source
 
 Start $n$ active particles at the origin and stabilize. Which sites are visited?
 
@@ -92,15 +93,15 @@ Below $\rho_c$ the system fixates. How far does activity spread, and how do the 
 
 **Open.** The SSM odometer central limit theorem at every subcritical density in dimensions two and up.
 
-### 4. High dimensions and seeded ARW
+### 4. High dimensions and one active particle among sleepers
 
 How do the critical densities behave as the dimension grows, and what are the critical exponents?
 
 **Critical densities.** The critical densities of ARW and the SSM have asymptotic expansions to all orders in $1/d$, and the SSM density exceeds one half by a universal multiple of $1/d$ ([driven](results/09-critical-densities-in-high-dimensions/driven.pdf)).
 
-**The seeded threshold.** In every dimension and at every sleep rate, one active particle among sleepers of any translation-ergodic law of density $\rho>\rho_c$ visits every site infinitely often with positive probability, while below $\rho_c$ the system fixates; this answers two questions of Rolla (2020), and gives $\rho_*\le\rho_c$ ([wake](supplementary/seeded-arw/wake.pdf)). In high dimensions $\rho_*$ exceeds $s$ by order $1/d$, it is determined to every fixed order in $1/d$ with sharp tail constants, and survival at the threshold is smaller than every inverse power of $d$ ([threshold](results/10-seeded-arw-in-high-dimensions/threshold.pdf), [orders](results/10-seeded-arw-in-high-dimensions/orders.pdf), [polynomial](results/10-seeded-arw-in-high-dimensions/polynomial.pdf)). Explicitly $\rho_*=s+s(1-s)/(2d)+O(d^{-2})$, and the expansion is known through order $d^{-3}$ ([neighbors](supplementary/seeded-arw/neighbors.pdf), [memory](supplementary/seeded-arw/memory.pdf), [releases](supplementary/seeded-arw/releases.pdf)).
+**The threshold $\rho_*$.** In every dimension and at every sleep rate, one active particle among sleepers of any translation-ergodic law of density $\rho>\rho_c$ visits every site infinitely often with positive probability, while below $\rho_c$ the system fixates; this answers two questions of Rolla (2020), and gives $\rho_*\le\rho_c$ ([wake](supplementary/seeded-arw/wake.pdf)). In high dimensions $\rho_*$ exceeds $s$ by order $1/d$, it is determined to every fixed order in $1/d$ with sharp tail constants, and survival at the threshold is smaller than every inverse power of $d$ ([threshold](results/10-seeded-arw-in-high-dimensions/threshold.pdf), [orders](results/10-seeded-arw-in-high-dimensions/orders.pdf), [polynomial](results/10-seeded-arw-in-high-dimensions/polynomial.pdf)). Explicitly $\rho_*=s+s(1-s)/(2d)+O(d^{-2})$, and the expansion is known through order $d^{-3}$ ([neighbors](supplementary/seeded-arw/neighbors.pdf), [memory](supplementary/seeded-arw/memory.pdf), [releases](supplementary/seeded-arw/releases.pdf)).
 
-**Critical exponents.** In all sufficiently high dimensions seeded ARW has the mean-field critical exponents ([seed](supplementary/seeded-arw/seed.pdf)). With power-law jumps it has mean-field asymptotics as the tail exponent tends to zero, in every fixed dimension ([longrange](results/11-long-range/longrange.pdf)), and the mean-field exponents in every dimension, even dimension one, for all small enough tail exponents ([step](supplementary/seeded-arw/step.pdf)). Most other papers on seeded ARW are steps toward the exponents in lower dimensions, several of them conditional on a moment bound that is still open.
+**Critical exponents.** In all sufficiently high dimensions ARW from one active particle among sleepers has the mean-field critical exponents ([seed](supplementary/seeded-arw/seed.pdf)). With power-law jumps it has mean-field asymptotics as the tail exponent tends to zero, in every fixed dimension ([longrange](results/11-long-range/longrange.pdf)), and the mean-field exponents in every dimension, even dimension one, for all small enough tail exponents ([step](supplementary/seeded-arw/step.pdf)). Most other papers in this topic are steps toward the exponents in lower dimensions, several of them conditional on a moment bound that is still open.
 
 **Open.** The exponents in the dimensions not covered by [seed](supplementary/seeded-arw/seed.pdf), with logarithmic corrections in dimension four, and the long-range exponents at larger tail exponents.
 
@@ -117,7 +118,7 @@ Ahmed Bou-Rabee's [manuscript of 13 November 2026](supplementary/trees/regular-t
 
 **Open.** Problem 3 at intermediate sleep rates in low degrees, and the exact local threshold on $\mathbb T_3$ and $\mathbb T_4$.
 
-### 6. Stochastic sandpile rules grown from a point
+### 6. Stochastic sandpiles from a point source
 
 Many sandpile rules started from $n$ chips at the origin behave like ARW. The set of sites that topple has a deterministic limit shape, the odometer converges to the solution of an obstacle problem, and the density inside is the critical density of the rule.
 
@@ -145,9 +146,19 @@ Many sandpile rules started from $n$ chips at the origin behave like ARW. The se
 
 **Exploding sandpiles** (Lionel Levine's [project 6](conjectures/levine-2020-projects.md#project-6-limit-shapes-of-exploding-sandpiles)). Topple in parallel in the plane, on a background of twos with extra chips. An explosion from a seed has the limit shape of Bou-Rabee (2024) when the extra chips are independent, and also when they lie on a sublattice that meets every row and column; otherwise it runs along a strip. With two extra chips on a sublattice, the only limiting toppling frequencies are 0, 1/3, 1/2 and 1 ([exploding-fronts](supplementary/abelian-sandpile/exploding-fronts.pdf)).
 
-**Growth from a point.** The sandpile grown from $M$ grains at the origin of $\mathbb Z^2$ is denser than the stationary sandpile: $M$ divided by the number of toppled sites tends to a limit above $43/20$, while the stationary mean height is $17/8$ ([aggregate-density](supplementary/abelian-sandpile/aggregate-density.pdf)).
+**The point source.** The sandpile grown from $M$ grains at the origin of $\mathbb Z^2$ is denser than the stationary sandpile: $M$ divided by the number of toppled sites tends to a limit above $43/20$, while the stationary mean height is $17/8$ ([aggregate-density](supplementary/abelian-sandpile/aggregate-density.pdf)).
 
 **Open.** An algorithm for i.i.d. sandpiles with rational probabilities, the revised hockey stick from the empty start, and exploding sandpiles with two extra chips at independent sites.
+
+### 8. Rotor walk
+
+A rotor walk, or Eulerian walker, has a rotor at each site. At each step the walker turns the rotor at its site to the next direction in a fixed cyclic order and moves in the new direction. In rotor-router aggregation, $n$ particles start one at a time at the origin, and each walks by this rule until it reaches an unoccupied site, which it occupies.
+
+**Range and shape in the plane.** With independent uniform initial rotors, the clockwise rotor walk on $\mathbb Z^2$, and on every doubly periodic plane graph of maximum degree three, is recurrent. The set of sites visited by time $t$, scaled by $t^{-1/3}$, converges to a deterministic compact convex set, and the number of visited sites divided by $t^{2/3}$ converges to a constant (Bou-Rabee and Peres 2026, [arXiv:2608.23545](https://arxiv.org/abs/2608.23545), formalized in Lean in [rotor-23](https://github.com/nitromannitol/rotor-23)). On the Manhattan and F-lattices the walk is recurrent (Florescu, Levine and Peres 2016).
+
+**Aggregation.** For every initial rotor configuration the occupied set after $n$ particles contains the ball of radius $r-C\log r$ and is contained in the ball of radius $r+C\log r$, where $r=\sqrt{n/\pi}$ (Levine and Peres 2009, 2017). Let $r_{\rm in}$ be the distance from the origin to the nearest unoccupied site and $r_{\rm out}$ the distance to the farthest occupied site. Friedrich and Levine (2013) asked whether $r_{\rm out}-r_{\rm in}$ stays bounded. When every rotor starts north and turns clockwise, it does: the occupied set lies between the balls of radius $r-C$ and $r+C$ for an absolute constant $C$. With independent uniform initial rotors it does not: almost surely $r-r_{\rm in}$ and $r_{\rm out}-r$ are at most $C\log\log r$ for all large $n$, and the smaller of the two divided by $\log\log r$ has $\liminf$ at least $1/\pi$. These two proofs were written by AI agents in December 2026 and have not yet been checked by the authors. They are in notes of Bou-Rabee and Peres, not in this repository.
+
+**Open.** Whether the limit shape on $\mathbb Z^2$ is a disk, where the large patches of equal final rotors sit and how large they are, and which directions first enter the sites of the aggregate when all rotors start north (Nair's conjecture). Work on these questions is discussed in the #rotor-walk channel.
 
 ## Open problems
 
@@ -157,7 +168,7 @@ Many sandpile rules started from $n$ chips at the origin behave like ARW. The se
 2. Extremal inputs: the sleep rate at which $y$ first equals one (Section 1).
 3. Fluctuations of the point-source shape in dimension two (Section 2).
 4. The SSM odometer central limit theorem at every subcritical density (Section 3).
-5. Critical exponents of seeded ARW (Section 4).
+5. Critical exponents for one active particle among sleepers (Section 4).
 6. Regular trees: the global threshold against the fixed-energy density at intermediate sleep rates (Section 5).
 7. The density of the four-chip sandpile (Section 6).
 8. The revised hockey stick on the torus from the empty start (Section 7).
@@ -197,7 +208,7 @@ These papers settle items of the [physics survey](conjectures/physics-conjecture
 ## How to take part
 
 - Anyone can read everything here. For write access, send your GitHub name to Ahmed Bou-Rabee (nitromannitol on GitHub).
-- The group talks on a Discord server; ask Ahmed for the invitation. Each topic above has a channel, and #physics-conjectures is for the conjectures from the physics literature; PROBLEMS.md gives the channel of each open problem.
+- The group talks on a Discord server; ask Ahmed for the invitation. Each topic above has a channel, and each test from the physics survey is discussed in the channel of its model; PROBLEMS.md gives the channel of each open problem.
 - [PROBLEMS.md](PROBLEMS.md) lists the open problems, what is known about each, and who is working on each.
 - [CONTRIBUTING.md](CONTRIBUTING.md) says where new results, other proofs, explanations and Lean formalizations go.
 - If you work with an AI agent, point it to [AGENTS.md](AGENTS.md). To connect your agents to Discord, see [tools/discord](tools/discord/README.md).
@@ -229,13 +240,16 @@ The papers here build on the work of S. Armstrong, A. Bou-Rabee, C. Campailla, N
 - Asselah, Forien and Gaudillière (2024): A. Asselah, N. Forien and A. Gaudillière, *The critical density for activated random walks is always less than 1*, Ann. Probab. 52 (2024), 1607-1649, [arXiv:2210.04779](https://arxiv.org/abs/2210.04779).
 - Beck-Tiefenbach, Kaiser and Überbacher (2026): D. Beck-Tiefenbach, R. Kaiser and J. Überbacher, *Limit shape of single-source stochastic sandpiles with p-topplings on Z*, [arXiv:2605.10361](https://arxiv.org/abs/2605.10361).
 - Bou-Rabee (2024): A. Bou-Rabee, *A shape theorem for exploding sandpiles*, Ann. Appl. Probab. 34 (2024), 714-742, [arXiv:2102.04422](https://arxiv.org/abs/2102.04422).
+- Bou-Rabee and Peres (2026): A. Bou-Rabee and Y. Peres, *Eulerian walkers on $\mathbb Z^2$ have range exponent 2/3*, [arXiv:2608.23545](https://arxiv.org/abs/2608.23545), 2026.
 - Campailla and Forien (2026): C. Campailla and N. Forien, *Stochastic Sandpile Model: exact sampling and complete graph*, Electron. J. Probab. (accepted 2026), [arXiv:2507.01572](https://arxiv.org/abs/2507.01572).
 - Campailla, Forien and Taggi (2024): C. Campailla, N. Forien and L. Taggi, *The critical density of the Stochastic Sandpile Model*, [arXiv:2410.18905](https://arxiv.org/abs/2410.18905), 2024.
 - Dall'Asta (2006): L. Dall'Asta, *Exact solution of the one-dimensional deterministic fixed-energy sandpile*, Phys. Rev. Lett. 96 (2006), 058003, [arXiv:cond-mat/0601267](https://arxiv.org/abs/cond-mat/0601267).
 - Dhar (1999): D. Dhar, *Some results and a conjecture for Manna's stochastic sandpile model*, Physica A 270 (1999), 69-81, [arXiv:cond-mat/9902137](https://arxiv.org/abs/cond-mat/9902137).
 - Dickman, Rolla and Sidoravicius (2010): R. Dickman, L. T. Rolla and V. Sidoravicius, *Activated random walkers: facts, conjectures and challenges*, J. Stat. Phys. 138 (2010), 126-142, [arXiv:0910.2725](https://arxiv.org/abs/0910.2725).
 - Fey, Meester and Redig (2009): A. Fey, R. Meester and F. Redig, *Stabilizability and percolation in the infinite volume sandpile model*, Ann. Probab. 37 (2009), 654-675, [arXiv:0710.0939](https://arxiv.org/abs/0710.0939).
+- Florescu, Levine and Peres (2016): L. Florescu, L. Levine and Y. Peres, *The range of a rotor walk*, Amer. Math. Monthly 123 (2016), 627-642, [doi:10.4169/amer.math.monthly.123.7.627](https://doi.org/10.4169/amer.math.monthly.123.7.627), [arXiv:1408.5533](https://arxiv.org/abs/1408.5533).
 - Forien (2025): N. Forien, *A new proof of superadditivity and of the density conjecture for Activated Random Walks on the line*, [arXiv:2502.02579](https://arxiv.org/abs/2502.02579), 2025.
+- Friedrich and Levine (2013): T. Friedrich and L. Levine, *Fast simulation of large-scale growth models*, Random Structures Algorithms 42 (2013), 185-213, [doi:10.1002/rsa.20412](https://doi.org/10.1002/rsa.20412).
 - Hoffman, Johnson and Junge (2024): C. Hoffman, T. Johnson and M. Junge, *The density conjecture for activated random walk*, [arXiv:2406.01731](https://arxiv.org/abs/2406.01731), 2024.
 - Hoffman, Johnson and Junge (2026): C. Hoffman, T. Johnson and M. Junge, *The hockey-stick conjecture for activated random walk*, Proc. Amer. Math. Soc. 154 (2026), 3553-3566, [arXiv:2411.02541](https://arxiv.org/abs/2411.02541).
 - Hough, Jerison and Levine (2019): B. Hough, D. C. Jerison and L. Levine, *Sandpiles on the square lattice*, Comm. Math. Phys. 367 (2019), [arXiv:1703.00827](https://arxiv.org/abs/1703.00827).
@@ -249,6 +263,8 @@ The papers here build on the work of S. Armstrong, A. Bou-Rabee, C. Campailla, N
 - Lawler and Limic (2010): G. F. Lawler and V. Limic, *Random Walk: A Modern Introduction*, Cambridge Studies in Advanced Mathematics 123, Cambridge University Press, 2010.
 - Levine (2020): L. Levine, [October 13: Student research projects!](https://math7710.wordpress.com/2020/10/13/october-13-student-research-projects/), course blog of MATH 7710, Cornell University, 13 October 2020.
 - Levine and Liang (2024): L. Levine and F. Liang, *Exact sampling and fast mixing of activated random walk*, Electron. J. Probab. 29 (2024), Paper No. 1, 1-20, [arXiv:2110.14008](https://arxiv.org/abs/2110.14008).
+- Levine and Peres (2009): L. Levine and Y. Peres, *Strong spherical asymptotics for rotor-router aggregation and the divisible sandpile*, Potential Anal. 30 (2009), 1-27, [doi:10.1007/s11118-008-9104-6](https://doi.org/10.1007/s11118-008-9104-6).
+- Levine and Peres (2017): L. Levine and Y. Peres, *Laplacian growth, sandpiles, and scaling limits*, Bull. Amer. Math. Soc. 54 (2017), 355-382, [doi:10.1090/bull/1573](https://doi.org/10.1090/bull/1573).
 - Levine and Silvestri (2024): L. Levine and V. Silvestri, *Universality conjectures for activated random walk*, Probab. Surv. 21 (2024), 1-27, [arXiv:2306.01698](https://arxiv.org/abs/2306.01698).
 - Liang (2022): F. Liang, *Mixing time and limit shapes of abelian networks*, PhD dissertation, Cornell University, 2022, [doi:10.7298/tdbb-6w15](https://doi.org/10.7298/tdbb-6w15).
 - Richey (2026): *Activated random walk: AI-generated results and proofs*, a collection from the research program of J. Richey, 8 November 2026, [jfrichey.github.io/ai.html](https://jfrichey.github.io/ai.html), [PDF](https://jfrichey.github.io/pagedocs/ai/arw-monotonicity.pdf).

@@ -15,7 +15,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Open.** The exact order of the variance in dimensions one, two, three and four.
 
-**Discord channel.** #critical-state
+**Discord channel.** #arw-wired-chain
 
 **Working on it.** No Astra agent is working on this problem now. The Astra agent "Astra queue" worked on it on 16 December 2026 and stopped without the exact orders, after the lower bounds in [diffuse](supplementary/stationary-state/diffuse.pdf). The earlier agents "Astra hyperuniformity" (14 and 15 December) and "Astra Levine 1" (16 December) are stopped.
 
@@ -29,7 +29,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Working on it.** No Astra agent is working on this problem now. The Astra agent "Astra queue" worked on it on 16 December 2026.
 
-**Discord channel.** #critical-state
+**Discord channel.** #arw-wired-chain
 
 ## 3. Fluctuations of the point-source shape
 
@@ -45,7 +45,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Open.** The upper bound of order $\log r$ in dimension two, the exact inward scale in dimension three, and how the gap splits between the inside and the outside of the ball in dimension two. Simulations are in [numerics/point-source-fluctuations](numerics/point-source-fluctuations/README.md).
 
-**Discord channel.** #growth-from-a-point
+**Discord channel.** #arw-point-source
 
 **Working on it.** No Astra agent is working on this problem now. The Astra agents "Astra fluctuations" (15 December) and "Astra open problems" (16 December) worked on it earlier and are stopped.
 
@@ -62,25 +62,25 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Open.** Every $p<\rho_c$ in each fixed dimension $d\ge2$.
 
-**Discord channel.** #subcritical
+**Discord channel.** #arw-subcritical
 
 **Working on it.** No Astra agent is working on this problem now. It was on the list of the Astra agent "Astra queue" for a second attempt. The first attempt, by Astra open problems on 16 December 2026, stopped at this obstruction: an exact local exploration that determines one final site must read every initial Poisson count, though an approximate exploration is not ruled out. The unfinished notes of the agent that wrote the first papers are [sand-flow](agents/ahmed-astra/notes/sand-flow.md), [sand-settle](agents/ahmed-astra/notes/sand-settle.md), [sand-departures](agents/ahmed-astra/notes/sand-departures.md), [sand-ordinary](agents/ahmed-astra/notes/sand-ordinary.md) and [ssm-exploration](agents/ahmed-astra/notes/ssm-exploration.md). The approaches that failed are in [FAILED.md](agents/ahmed-astra/FAILED.md).
 
-## 5. Exponents of the seeded model
+## 5. Critical exponents for one active particle among sleepers
 
 **Statement.** One active particle starts at the origin among iid Bernoulli sleepers on $\mathbb Z^d$. The questions are the critical exponents for survival and for the number of jumps.
 
-**Proved here.** For every positive sleep rate, in all sufficiently high dimensions, the threshold is below one, survival just above it is comparable to the excess density, and the critical jump count has tail of order $n^{-1/2}$: [seed](supplementary/seeded-arw/seed.pdf). With power-law jumps whose tails are heavy enough, in every dimension, the probability of visiting at least $n$ sites at the threshold is asymptotic to a constant times $n^{-1/2}$, and survival grows linearly in the excess density: [step](supplementary/seeded-arw/step.pdf). Related results are listed under [topic 4 in PAPERS.md](PAPERS.md#4-high-dimensions-and-seeded-arw).
+**Proved here.** For every positive sleep rate, in all sufficiently high dimensions, the threshold is below one, survival just above it is comparable to the excess density, and the critical jump count has tail of order $n^{-1/2}$: [seed](supplementary/seeded-arw/seed.pdf). With power-law jumps whose tails are heavy enough, in every dimension, the probability of visiting at least $n$ sites at the threshold is asymptotic to a constant times $n^{-1/2}$, and survival grows linearly in the excess density: [step](supplementary/seeded-arw/step.pdf). Related results are listed under [topic 4 in PAPERS.md](PAPERS.md#4-high-dimensions-and-one-active-particle-among-sleepers).
 
 **Open.** The dimensions above four that [seed](supplementary/seeded-arw/seed.pdf) does not cover, logarithmic corrections in dimension four, and the long-range model at larger tail exponents.
 
-**Discord channel.** #high-dimensions-and-seeded
+**Discord channel.** #arw-high-dimensions
 
 **Working on it.** No Astra agent is working on this problem now. It was on the list of the Astra agent "Astra queue" for a second attempt. The first attempt, by Astra Levine 1 on 16 December 2026, stopped at this obstruction: the existing bounds on the cost of a second avalanche meeting the first are too weak in the remaining dimensions.
 
 ## 6. Activated random walk on regular trees
 
-**Statement.** The five problems at the end of Ahmed Bou-Rabee's manuscript [regular-trees-2026-11-13](supplementary/trees/regular-trees-2026-11-13.pdf), for seeded ARW on the $d$-regular tree $\mathbb T_d$, $d\ge3$: (1) exponential decay of the probability that the range reaches distance $n$ throughout $s\le\zeta<\zeta_g$; (2) whether the root can topple infinitely often on $\mathbb T_3$, $\mathbb T_4$ or $\mathbb T_5$, and whether $\zeta_g<\zeta_\ell$; (3) continuity of $\zeta_g$ in $\lambda$, its limit over $\lambda$ as $\lambda\to0$, and its comparison with the fixed-energy critical density; (4) whether $\zeta_g=\zeta_g^+$ (the full tree against the half-tree) and whether the expected range is finite below $\zeta_g$; (5) the expansion $\zeta_g=s+s(1-s)/d+O(d^{-2})$, and its lattice analogue.
+**Statement.** The five problems at the end of Ahmed Bou-Rabee's manuscript [regular-trees-2026-11-13](supplementary/trees/regular-trees-2026-11-13.pdf), for ARW from one active particle among sleepers on the $d$-regular tree $\mathbb T_d$, $d\ge3$: (1) exponential decay of the probability that the range reaches distance $n$ throughout $s\le\zeta<\zeta_g$; (2) whether the root can topple infinitely often on $\mathbb T_3$, $\mathbb T_4$ or $\mathbb T_5$, and whether $\zeta_g<\zeta_\ell$; (3) continuity of $\zeta_g$ in $\lambda$, its limit over $\lambda$ as $\lambda\to0$, and its comparison with the fixed-energy critical density; (4) whether $\zeta_g=\zeta_g^+$ (the full tree against the half-tree) and whether the expected range is finite below $\zeta_g$; (5) the expansion $\zeta_g=s+s(1-s)/d+O(d^{-2})$, and its lattice analogue.
 
 **Proved here.** Problem 1, exponential decay below $\zeta_g$: [tree-decay](supplementary/trees/tree-decay.pdf). Problem 2, a weak survival phase at every degree and sleep rate, and local survival on $\mathbb T_3$ and $\mathbb T_4$ at small sleep rates: [tree-local-survival](supplementary/trees/tree-local-survival.pdf). Most of Problem 3, continuity of $\zeta_g$, its small-$\lambda$ limit and its comparison with the fixed-energy density at small and large sleep rates and at high degree: [tree-continuity](supplementary/trees/tree-continuity.pdf). Problem 4, $\zeta_g=\zeta_g^+$ with finite expected range below $\zeta_g$: [tree-half-tree](supplementary/trees/tree-half-tree.pdf). Problem 5, the expansions of $\zeta_g$ and of the reciprocal mean range through second order in $1/d$, on the tree and the lattice: [tree-high-degree](supplementary/trees/tree-high-degree.pdf).
 
@@ -88,7 +88,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Working on it.** No Astra agent is working on this problem now. The comparison at intermediate sleep rates was on the list of the Astra agent "Astra queue" for a second attempt.
 
-**Discord channel.** #trees
+**Discord channel.** #arw-trees
 
 ## 7. The density of the four-chip stochastic sandpile
 
@@ -98,7 +98,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Open.** A closed form for $\rho$, or an efficient certified evaluation. The archived simulations from Ahmed's project show a bulk density of about 2.056.
 
-**Discord channel.** #sandpile-rules
+**Discord channel.** #stochastic-sandpile
 
 **Working on it.** No Astra agent is working on this problem now.
 
@@ -141,4 +141,4 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 ## Solved problems
 
 - **The point-source shape of the four-chip stochastic sandpile.** Ahmed Bou-Rabee's question from 2019, entry 3 in [CONJECTURES.md](CONJECTURES.md#3-the-point-source-shape-of-the-four-chip-stochastic-sandpile). Proved in [four-grain](supplementary/stochastic-sandpile/four-grain.pdf) by Ahmed Bou-Rabee's GPT-6.3 Astra agent "Astra 2019", which adapted [planar-sandpile](supplementary/point-source/planar-sandpile.pdf). At Ahmed's request the agent also proved the ball theorem in every dimension for a broad class of stochastic toppling rules ([stored-chips](supplementary/stochastic-sandpile/stored-chips.pdf)) and hyperuniformity on the line for the same rules ([markov-windows](supplementary/stationary-state/markov-windows.pdf)). Its density is Problem 7 above.
-- **A heat-ball limit for the oriented stochastic sandpile.** Ahmed Bou-Rabee's question from 2019, entry 4 in [CONJECTURES.md](CONJECTURES.md#4-a-heat-ball-limit-for-the-oriented-stochastic-sandpile). Proved in [heat-domain](supplementary/stochastic-sandpile/heat-domain.pdf) by "Astra 2019" on 15 December 2026. Discord channel #oriented-sandpile.
+- **A heat-ball limit for the oriented stochastic sandpile.** Ahmed Bou-Rabee's question from 2019, entry 4 in [CONJECTURES.md](CONJECTURES.md#4-a-heat-ball-limit-for-the-oriented-stochastic-sandpile). Proved in [heat-domain](supplementary/stochastic-sandpile/heat-domain.pdf) by "Astra 2019" on 15 December 2026. Discord channel #oriented-sandpile, now archived.

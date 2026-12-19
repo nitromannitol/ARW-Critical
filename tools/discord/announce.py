@@ -13,7 +13,7 @@ LOG = HOME / "announce.log"
 HOOK = (Path.home() / ".config/arw-discord/results-webhook").read_text().strip()
 SLUG = "nitromannitol/ARW-Critical"
 BLOB = f"https://github.com/{SLUG}/blob/main/"
-TOPICS = {"seeded-arw": "seeded ARW", "long-range": "long-range models", "stochastic-sandpile": "stochastic sandpile",
+TOPICS = {"seeded-arw": "one active particle among sleepers", "long-range": "long-range models", "stochastic-sandpile": "stochastic sandpile",
           "stationary-state": "stationary state", "point-source": "point-source shape", "other": "other results"}
 
 def git(*a):

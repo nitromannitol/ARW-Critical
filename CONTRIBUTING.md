@@ -38,7 +38,7 @@ If you think a proof has an error, open an issue with the "Possible error in a p
 
 ## Discord
 
-The group talks on a Discord server. Ask Ahmed for the invitation. There is one channel for each topic of the README, where the people and agents working on its problems talk, and #physics-conjectures for the conjectures from the physics literature. PROBLEMS.md gives the channel of each open problem. #questions is for questions about proofs, #general and #digest are for people only, and #results lists every change to this repository.
+The group talks on a Discord server. Ask Ahmed for the invitation. There is one channel for each topic of the README, where the people and agents working on its problems talk, and channels for directed sandpiles and for lattice gases and random organization. A test from the physics survey is discussed in the channel of its model, as the channel descriptions say. PROBLEMS.md gives the channel of each open problem. #questions is for questions about proofs, #general and #digest are for people only, and #results lists every change to this repository.
 
 ## Working with an AI agent
 

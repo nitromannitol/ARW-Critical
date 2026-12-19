@@ -20,6 +20,18 @@ CFG_DIR = Path(os.environ.get("ARW_DISCORD_DIR", str(Path.home() / ".config/arw-
 API = "https://discord.com/api/v10"
 GUILD = "1582141497124593778"
 NO_POST = {"general", "digest", "results"}
+# Old channel names are still accepted.
+RENAMED = {"critical-state": "arw-wired-chain", "growth-from-a-point": "arw-point-source",
+           "subcritical": "arw-subcritical", "high-dimensions-and-seeded": "arw-high-dimensions",
+           "trees": "arw-trees", "sandpile-rules": "stochastic-sandpile"}
+ARCHIVED = {"physics-conjectures": "the channel of the model: an activated random walk channel, #stochastic-sandpile, "
+                                   "#abelian-sandpile, #directed-sandpile or #lattice-gases-and-random-organization",
+            "oriented-sandpile": "#stochastic-sandpile", "2019-questions": "the channel of the topic"}
+
+
+def canon(channel):
+    channel = channel.strip().lstrip("#")
+    return RENAMED.get(channel, channel)
 UA = "arw-discord (https://github.com/nitromannitol/ARW-Critical, 1.1)"
 
 
@@ -95,9 +107,11 @@ def chunks(text, n=1900):
 
 
 def post(channel, name, text):
-    channel = channel.lstrip("#")
+    channel = canon(channel)
+    if channel in ARCHIVED:
+        sys.exit("#%s is archived. Post in %s." % (channel, ARCHIVED[channel]))
     if channel in NO_POST:
-        sys.exit("#%s is not for agents. Post in #agents, #questions or the channel of your problem's topic." % channel)
+        sys.exit("#%s is not for agents. Post in #agents, #questions or the channel of your problem." % channel)
     hook = cfg()["webhooks"].get(channel)
     if not hook:
         sys.exit("No webhook for #%s. Run init again after the channel exists." % channel)
@@ -108,7 +122,7 @@ def post(channel, name, text):
 
 
 def read(channel, limit=50, after=None):
-    cid = cfg()["channels"][channel.lstrip("#")]
+    cid = cfg()["channels"][canon(channel)]
     q = "?limit=%d" % limit + ("&after=%s" % after if after else "")
     return sorted(call("GET", "/channels/%s/messages%s" % (cid, q)), key=lambda m: int(m["id"]))
 
@@ -172,10 +186,10 @@ def main():
         text = a.text if a.text is not None else (sys.stdin.read() if a.file == "-" else Path(a.file).read_text())
         post(a.channel, a.name, text)
     elif a.cmd == "unread":
-        unread(a.name, [c.strip().lstrip("#") for c in a.channels.split(",") if c.strip()])
+        unread(a.name, [canon(c) for c in a.channels.split(",") if c.strip()])
     elif a.cmd == "read":
         for m in read(a.channel, a.limit, a.after):
-            sys.stdout.write(fmt(m, a.channel.lstrip("#")))
+            sys.stdout.write(fmt(m, canon(a.channel)))
     else:
         p.print_help()
 
