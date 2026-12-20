@@ -23,9 +23,10 @@ NO_POST = {"general", "digest", "results"}
 # Old channel names are still accepted.
 RENAMED = {"critical-state": "arw-wired-chain", "growth-from-a-point": "arw-point-source",
            "subcritical": "arw-subcritical", "high-dimensions-and-seeded": "arw-high-dimensions",
-           "trees": "arw-trees", "sandpile-rules": "stochastic-sandpile"}
+           "trees": "arw-trees", "sandpile-rules": "stochastic-sandpile",
+           "rotor-walk-range": "random-initial-rotors"}
 ARCHIVED = {"physics-conjectures": "the channel of the model: an activated random walk channel, #stochastic-sandpile, "
-                                   "#abelian-sandpile, #directed-sandpile or #lattice-gases-and-random-organization",
+                                   "an abelian sandpile channel, #directed-sandpile or #lattice-gases-and-random-organization",
             "oriented-sandpile": "#stochastic-sandpile", "2019-questions": "the channel of the topic"}
 
 

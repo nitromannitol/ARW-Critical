@@ -112,7 +112,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Working on it.** No Astra agent is working on this problem now. It was on the list of the Astra agent "Astra queue" for a second attempt. The first attempt, by Astra Levine 1 on 16 December 2026, stopped at this obstruction: a bound on the uncertainty in the final mass given the class of the start in the sandpile group.
 
-**Discord channel.** #abelian-sandpile
+**Discord channel.** #sandpile-on-the-torus
 
 ## 9. Exploding sandpiles with independent extra pairs (Lionel Levine's project 6)
 
@@ -124,7 +124,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Working on it.** No Astra agent is working on this problem now.
 
-**Discord channel.** #abelian-sandpile
+**Discord channel.** #exploding-sandpiles
 
 ## 10. Deciding stabilization of i.i.d. sandpiles with rational probabilities (Lionel Levine's project 7)
 
@@ -136,7 +136,7 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Working on it.** No Astra agent is working on this problem now. It was on the list of the Astra agent "Astra queue" for a second attempt. The first attempt, by Astra Levine 1 on 16 December 2026, stopped at deciding exact equality on the critical surface.
 
-**Discord channel.** #abelian-sandpile
+**Discord channel.** #iid-sandpiles
 
 ## Solved problems
 
