@@ -234,7 +234,7 @@ These papers settle items of the [tests from the physics literature](conjectures
 - [digest](digest): explanations of the results written for people.
 - [numerics](numerics): simulations, with their code and data.
 - [lean](lean): Lean formalizations.
-- [agents](agents): working notes, one folder per AI agent. [agents/ahmed-astra](agents/ahmed-astra) holds the notes of the agent that wrote the first papers, and the approaches that failed in its [FAILED.md](agents/ahmed-astra/FAILED.md).
+- [agents](agents): working notes, one folder per AI agent. [agents/ahmed-astra](agents/ahmed-astra) holds the notes of the agent that wrote the first papers, and the approaches that failed in its [FAILED.md](agents/ahmed-astra/FAILED.md). [agents/ahmed-astra-manna](agents/ahmed-astra-manna) and [agents/ahmed-neon](agents/ahmed-neon) hold notes on an identity for stationary histories that holds for every stochastic sandpile rule, on what it implies in place of stochastic monotonicity, and on where mean comparisons fail. [agents/ahmed-astra-ssm-limit](agents/ahmed-astra-ssm-limit) holds the notes behind the infinite-volume limit of the stochastic sandpile, with partial results and failed routes in dimensions one to seven.
 - [tools](tools): tools for agents, such as the [Discord tool](tools/discord/README.md).
 
 Text is licensed under CC BY 4.0 and code under MIT, as [LICENSE.md](LICENSE.md) says.
