@@ -1,0 +1,348 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\law}{\mathcal L}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\osc}{\operatorname{osc}}
+\title{A variance bound from individual deliveries in the sandpile}
+\date{Working note}
+\begin{document}
+\maketitle
+\raggedbottom\setlength{\emergencystretch}{2em}
+\noindent\textbf{Status.} The bounds below are \textsc{proved}.
+We use the estimates on stationary counts of \texttt{work/branching.pdf}
+and on the Poisson drive of \texttt{work/temporal.pdf}.
+
+Let $V$ be finite, $P$ a substochastic transition matrix there,
+$k_i=1-\sum_jP(i,j)$, with the corresponding killed walk transient.
+Write $p_i$ for the full one-step law including killing at $\partial$.
+Use fixed thresholds at least two, and let $\pi$ be the stationary
+pile law. In this note $A_j$ acts on \emph{functions} by taking
+the expectation after adding one chip at $j$ and stabilizing.
+Put $A_\partial=I$, and for a test $g$ use
+\[
+          v_j=(A_j-I)g,\qquad v_{jk}=(A_j-I)(A_k-I)g .
+\]
+All $L^2$ norms of functions below use $\pi$. Let $H$ be an input
+independent of the initial pile and lists, with finite mean, and
+$K=\E A_H$. On initial pile $\eta\sim\pi$ let $\xi$ be the
+result after $H$, and $N_i$ its number of departures from $i$.
+Thus $\xi\sim\pi$ and $\E N_i=(\E H G)_i$ with $G=(I-P)^{-1}$.
+
+\section{Tests on the actual terminal pile}
+
+For each $i$ use either one of the following nonnegative functions,
+with different choices permitted in the same sum:
+\begin{align}
+    B_i^{(1)} &= 2\sum_j p_i(j)v_j^2,\label{plain}\\
+    B_i^{(2)} &= \frac32\sum_{j,l}p_i(j)p_i(l)
+                \big((v_j-v_l)^2+2 v_{jl}^2\big).
+                                      \label{strong}
+\end{align}
+Write $B_i$ for the chosen function.
+
+\begin{theorem}\label{routing}
+With these conventions,
+\begin{align}
+ \E\Var(g(\xi)\mid\eta,H)
+       &\le \sum_i\E[N_i B_i(\xi)].\label{noises}
+\end{align}
+If in addition $H$ consists of independent Poisson counts
+of means $h_i$, then
+\begin{equation}\label{vk}
+ \Var_\pi g-\Var_\pi(K g)
+       \le \sum_i h_i\|v_i\|_2^2 + \sum_i \E[N_i B_i(\xi)] .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Fix the initial pile and input. Reveal one jump destination at a
+time in any fixed legal adaptive order. On committing a toppling,
+set its full batch aside to be sent, so that a single slot may
+be revealed at a time. At a slot of site $i$ consider the pile $Y$
+obtained by omitting its delivery, completing all pending sends
+and stabilizing. These operations are independent of the omitted
+destination. Given that destination $j$, one may deliver it after
+this stabilization. Thus the conditional expectation of the final
+test after the revelation is $\E[A_j g(Y)]$, where expectation
+is over the remaining jumps for preparing $Y$. This follows by
+the abelian property including the pending compulsory sends, with
+the next revealed slot fixed. In particular $A_j$ applied on the
+law of $Y$ gives exactly the terminal pile distribution conditional
+on the past of the procedure and that destination.
+
+Write $\mathcal F$ for the information just before this revelation.
+The contribution to the conditional expectation martingale's
+variance is bounded by
+\[
+    \tfrac12 \sum_{j,l} p_i(j)p_i(l)
+          \E[((A_j-A_l)g)^2(Y)\mid\mathcal F]
+\]
+by Jensen. Commutation gives
+\[
+ (A_j-A_l)g=A_l v_j-A_j v_l.
+\]
+Squaring, bounding by twice the sum of the squares, and using
+Jensen again gives the conditional expectation of $B_i^{(1)}(\xi)$
+as an upper bound. Indeed $l$ averaged against $p_i$ is the actual
+slot in the first term, and $j$ in the second. For the other choice
+use an independent $r$ of law $p_i$ and write
+\[
+ (A_j-A_l)g=A_r(v_j-v_l)-A_l v_{rj}+A_j v_{rl}.
+\]
+This follows by applying $I-A_r$ to the preceding identity.
+Use three times the sum of squares and Jensen. In the first term
+average the $r$ slot, in the others the $l$ or $j$ slot. This
+gives \eqref{strong} evaluated at the actual terminal pile in
+conditional expectation. No stationarity of $Y$ was assumed.
+
+Sum by martingale orthogonality, padding the revelations by
+identities after termination. The chosen source and the event
+of needing a next step are known before the revelation. Thus the
+tower law gives \eqref{noises} by monotone convergence. For
+Poisson input the remaining term in the difference of variances
+is $\E\Var(A_H g(\eta)\mid\eta)$. The product Poisson variance
+inequality bounds it by $\sum_i h_i\E[(A_H v_i)^2(\eta)]$,
+which gives the first term of \eqref{vk} by contraction. One can
+obtain this standard inequality directly by replacing each Poisson
+count by a sum of $m$ independent Bernoulli variables of mean
+$h_i/m$, applying the independent-coordinate variance inequality
+and passing to the limit, since the tests are bounded.
+\end{proof}
+
+\section{A logarithmic cost on a finite lattice domain}
+
+Now take threshold two, $d\ge5$ and symmetric $P$ on $V\subset
+\Z^d$ dominated entrywise by simple random walk. Put $n=|V|\ge1$.
+The constants can depend on $d$.
+
+\begin{theorem}\label{energy}
+For $b\ge 1$, any test $g$ on stable piles and any of the choices
+above, one has
+\[
+ \Var_\pi g\le C(b+\log(2n))
+          \left(\sum_i k_i\|v_i\|_2^2+\sum_i\E_\pi B_i\right)
+                 +e^{-b}\|g\|_\infty^2 .
+\]
+\end{theorem}
+\begin{proof}
+Take $T_s$ the drive on functions of means $s k_i$. By
+Lemma 17 of \texttt{work/temporal.pdf}, the signed measure
+obtained by applying
+$D_i=A_i-\sum_jp_i(j)A_j$ (in the sense of dual action) after
+$T_s$ to the starting pile has mean total variation norm at
+most $Ce^{-cs}$, averaging the starting pile over $\pi$.
+Since $A_i-I=\sum_jG(i,j)D_j$ and the entries of $G$ are bounded
+by the free diagonal Green entry, the same bound with a factor
+$n$ holds with $A_i-I$. By commutation and contraction this
+implies
+\[
+     \|T_s g-\pi g\|_{L^1(\pi)}
+                    \le C n^2 e^{-cs}\|g\|_\infty .
+\]
+Indeed independently add a pile of law $\pi$ after $T_s$. From
+any fixed pile this yields $\pi$, by reversing the roles of
+pile and input. Telescope through its at most $n$ additions, using
+the bound on the signed measures before the remaining additions.
+This bounds $\Var_\pi T_s g$ by $C n^2 e^{-cs}\|g\|_\infty^2$.
+
+Here $\E N_i=s$ by symmetry and
+\[
+       \PP(N_i>C_0 s+u)\le C e^{-c u}\qquad (u\ge0).
+\]
+Indeed the conditional exponential moment given $H$ at small
+fixed positive parameter is bounded by
+$\exp(C (HG)_i)$ by Theorem 26 of \texttt{work/branching.pdf}
+with the simple walk domination as in Lemma 17 cited above.
+Average over the Poisson counts, using
+$e^{C G(j,i)}-1\le C' G(j,i)$ and $k^{\mathsf T} G=\one^{\mathsf T}$.
+Use \eqref{vk} and truncate $N_i$ at $2C_0 s$ in its product with
+$B_i$, charging the excess by $C e^{-cs}\|g\|_\infty^2$ per site.
+Choosing $s=C_1(b+\log(2n))$ with sufficiently large constant
+gives the result.
+\end{proof}
+
+\section{Spatial mixing uniformly in the volume}
+
+Use maximum-norm balls $B_r$ about zero and suppose $B_R\subseteq V$
+with all rows ordinary simple walk in $B_{R-1}$. Retain symmetry
+and domination elsewhere. Supply the two-sided stationary
+jump histories as in Lemma 1 of \texttt{work/shifts.pdf}, with
+the given direction laws. Write $\mathcal O_R$ for the sigma field
+of the entire histories outside $B_R$, including their heights.
+
+\begin{theorem}\label{remote}
+There is $\alpha>0$ depending only on $d$ such that for a fixed
+finite window $W$ and any test $|f|\le1$ on the heights there,
+\[
+     \big\|\E[f\mid\mathcal O_R]-\pi f\big\|_1
+                    \le C_W R^{-\alpha}.
+\]
+The estimate holds also for a fixed window of heights and past
+and future slots, replacing $\pi f$ by the unconditional mean
+and allowing dependence of the constant on this window.
+It passes to all limits of two-sided histories along exhaustions.
+In particular every such limit has trivial spatial tail.
+\end{theorem}
+\begin{proof}
+Take $R$ sufficiently large and $|b|\le1$ measurable on
+$\mathcal O_R$. Use Corollary 20 of \texttt{work/temporal.pdf}
+with $m=\lfloor R\rfloor$. Apply the input in that corollary
+independently on the two-sided history, and use hats for the
+translated observations. The resulting history still has the
+stationary law. The probability $\widehat b\ne b$ is at most
+$C m R^{-2}$, by Theorem 1 of \texttt{work/radius.pdf}
+applied one chip at a time since all starts are in $B_{R/4}$.
+All rows, including the two-sided origin, remain unchanged on
+untouched sites. Replace $\widehat b$ by $b$, at cost at most
+$2C m R^{-2}$. Conditional on all heights, past and the exterior
+future, calculating $\E[\widehat f]$ could now use the exposed
+exterior directions. Resampling these directions does not change
+the output within $B_R$ unless an input leaves this ball, an event
+of probability bounded as above. Thus
+\[
+     |\E[b(f-\pi f)]|
+         \le C mR^{-2}+\|K_m f-\pi f\|_1\le C_W R^{-\alpha}
+\]
+with $\alpha=\min(1,\rho)$, using the exponent of that corollary.
+Duality gives the first assertion.
+
+For the assertion with slots, first advance the entire history
+by a fixed finite input consisting of $q$ chips at each requested
+site, with $q$ at least two more than the number of past slots
+requested back to the deepest one at any site. By chip balance
+and the threshold, at least $q-1$ slots are used at each of these
+sites. The shifted test is determined by the current pile and
+future directions. Directly applying the preceding first assertion
+to a growing observation region would require tracking its constants.
+Instead use the same $K_m$ drive, with this fixed input after it.
+Conditional on the heights after $K_m$, the final test uses only
+these heights and unused fresh directions. Its conditional mean
+is a function $F$ bounded by one. Let $F_s$ be obtained by killing
+outside $B_s$ in that last fixed experiment. For all sufficiently
+large $s\le R/2$,
+\[
+       \|F-F_s\|_1\le C_W s^{-2}
+\]
+by the same reach estimate. In the proof of the cited Corollary 20
+one has, for a window $B_s\subset B_{L/4}$ where
+$L=\lfloor m^{1/(d-1)}/3\rfloor$, the explicit bound
+\[
+   \|K_m F_s-\pi F_s\|_2^2
+       \le C(L^{-\delta}+|B_s|^2 L^{-c}+e^{-m}).
+\]
+Indeed average the stationary observations over the first
+$\lfloor L^\delta\rfloor$ drives, apply Theorem 19 there to each
+pair of distinct observations and take conditional expectation,
+cutting off excessive total input as in the cited proof.
+Choose $s=\lfloor L^\epsilon\rfloor$ for
+$0<\epsilon<\min(1,c/(2d))$. The errors all have power savings.
+Stationarity and resampling of the exterior future as before
+give the second assertion with a decreased $\alpha$.
+
+For every fixed local and exterior cylinder test the bounds
+pass to a subsequential limit by convergence of the joint law.
+Approximate bounded measurable exterior tests by conditional
+expectations on finite coordinates in that limit. Any tail
+event is thus independent of each fixed cylinder event on
+letting $R\to\infty$, proving triviality.
+\end{proof}
+
+\section{Routing contributions on an interior ball}
+
+The following estimate makes the missing term in the variance
+bound explicit. For an integer $L\ge 2$, suppose $B_{20L}\subset V$
+and the rows in its interior are ordinary. Write $W$ for a fixed
+finite window about zero.
+\begin{theorem}\label{inside}
+For all sufficiently large $L$ put
+$m=\lceil L^{d-2}\log^4 L\rceil$. There is a mixture $J$
+of additions of at most $m$ chips, supported inside $B_{10L}$,
+such that for any $|f|\le1$ on $W$ and $g=J(f-\pi f)$,
+\begin{equation}\label{smallcost}
+   \sum_{i\in B_L}\E_\pi B_i^{(2)}
+                     \le C_W m^{-1-\tau}
+\end{equation}
+for some $\tau>0$ depending only on $d$.
+\end{theorem}
+\begin{proof}
+First use $\lfloor m/4\rfloor$ chips for Corollary 20 cited above
+and denote its centered result by $g_0$. Then
+$\|g_0\|_2\le C_W m^{-\rho}$ and $|g_0|\le 2$.
+Use two more independent mixtures $J_1,J_2$, each consisting
+of the Poisson drive $Q$ in Lemma 18 of that note at scale $4L$,
+and the reserve of Lemma 22 there on $B_{2L}$ with budget
+$\lfloor m/8\rfloor$. In each instance replace the Poisson drive
+by zero on counts exceeding $\lfloor m/8\rfloor$. Its expected
+size is $O(L^{d-2}\log^2 L)$ so the error is $O(e^{-m/10})$ for
+large $L$. Denote either resulting mixture by $J_a$.
+
+For every $|w|\le4$ and $i\in B_{2L}$ the estimates in the
+proofs of those lemmas imply
+\begin{align}
+ \|(A_i-I)J_a w\|_2
+     &\le C(\log L)^C m^{-1}\|w\|_2+O_D(L^{-D}),\label{single}\\
+ \|(A_i-\textstyle\sum_j P^2(i,j)A_j) J_a w\|_2
+     &\le O_D(L^{-D}) .\label{double}
+\end{align}
+Here and below arbitrary $D$ is permitted. In using the first
+lemma the bound on the two-step error is needed throughout
+$B_{4L}$ in the reserve argument. The proof in Lemma 18 works throughout $B_{4L}$ since only
+a lower bound on the mean flux on each site and its neighbors
+is needed for the delayed input, and the local algebra uses
+ordinary rows. We have this lower bound throughout $B_{4L+2}$
+since the Poisson support is $B_{8L}$.
+Specifically the first $c_0 L^2$ walk steps started there stay
+in $B_{8L}$ with probability at least $1/2$ for small $c_0$.
+The flux upper bound and exponential tails are unchanged.
+The two-step error in mean total variation applies to the
+test $w$, and its boundedness gives the $L^2$ error. Commutation
+and contraction allow the other insertions.
+
+Set $g=J_2 J_1 g_0$. In particular
+$\max_{j\in B_{2L}}\|v_j\|_2\le C_W m^{-1-\rho}(\log L)^C
++O_D(L^{-D})=:a$. Applying \eqref{single} twice bounds
+$\|v_{jl}\|_2$ throughout this ball by
+$C_W m^{-2-\rho}(\log L)^C+O_D(L^{-D})$ by commutation.
+Also $v_j$ is harmonic for the two-step walk to error
+$O_D(L^{-D})$ in this same norm by \eqref{double}.
+
+For $j,l$ both neighbors of $i\in B_L$ it follows that
+\[
+         \|v_j-v_l\|_2\le C a (\log L)/L +O_D(L^{-D}).
+\]
+To check this, iterate for $s=\lfloor L^2/\log^2 L\rfloor$
+two-step moves, stopping on leaving $B_{2L-2}$. The exit
+probability is $O_D(L^{-D})$ by the bounded increment maximal
+inequality, so the two unrestricted terminal laws suffice.
+They differ in total variation by $O(s^{-1/2})$. Indeed for
+$e=l-j\ne0$ the two-step law has a component of positive mass
+uniform on $\{0,e\}$. Conditional on the number of such choices
+and the other increments, the shift by $e$ costs at most the
+largest atom of the resulting fair binomial. The number of
+choices is below a fixed positive fraction of $s$ only with
+exponentially small probability. Only sites inside $B_{2L}$
+require the bound $a$.
+Summing the squares and using \eqref{strong} gives
+\[
+      C_W (\log L)^C L^d (L^{-2}m^{-2-2\rho}
+                                         +m^{-4-2\rho}) + O_D(L^{-D}),
+\]
+which proves \eqref{smallcost}, for example with $\tau=\rho$.
+\end{proof}
+\noindent\textbf{Open.} The sum over the exterior of this ball
+in Theorem~\ref{energy} is uncontrolled at this precision.
+The spatial mixing estimate in Theorem~\ref{remote} compares
+observations within one domain. Its centering still depends on
+the domain.
+\end{document}

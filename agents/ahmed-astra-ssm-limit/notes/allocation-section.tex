@@ -1,0 +1,115 @@
+\section{A conditional distribution of hole locations}
+There is an additional randomization of the positions of the holes
+in a stationary pile. The proof uses a particular order of processing
+individual jumps. It works also in higher dimensions.
+
+\begin{theorem}\label{allocation}
+For the two-chip model on any finite $V\subset\Z^d$ there is a random
+graph on the sites of $V$, allowing parallel edges and loops, with
+the following properties.
+\begin{enumerate}
+ \item Every component is a tree or has a single cycle. Conditional on
+ the graph, each tree has exactly one hole, uniformly located on it,
+ independently over the trees. All other sites are occupied.
+ \item Every nonloop edge joins two neighbors of the same site in $V$. In particular on the line
+ each tree consists of consecutive sites of one parity.
+ \item The same description holds given the total number of holes,
+ with the graph conditioned to have that many tree components.
+ If one also specifies that $J$ consists of holes, the law of the
+ graph is further weighted by
+ \[
+  \one_{\{J\text{ meets distinct trees only}\}}
+      \prod_{x\in J}|C_x|^{-1},
+ \]
+ where $C_x$ is the component of $x$. In this formula every point
+ of $J$ must belong to a tree, and each such tree must contain only
+ one point of $J$. The holes in the untouched trees are still
+ independently uniform.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Use the sampler of Lemma~\ref{kill} with $t=1$. For clarity,
+the sampler places a fair bit at each site, issuing a compulsory jump
+there if the bit is zero, and then stabilizes. Think of the initial
+one bits as individual deliveries, with prescribed targets, before
+all compulsory jumps. Start with empty sites, the queue of these
+initial deliveries and then all compulsory jumps, using fixed
+orders. Process the queue from the front. On each delivery to $V$,
+flip the bit at its destination and, if that bit was one, append
+two jumps from the destination to the back of the queue. A jump
+leaving $V$ has no effect. This gives the same stationary law by
+the order independence in the proof of Lemma~\ref{kill}.
+For each jump first sample an unordered pair of distinct directions
+uniformly from the $2d$ directions, then choose one of the two
+uniformly. This gives the required independent directions.
+
+In this finite record mark the very last delivery to each finally
+occupied site. Keep the whole record except for the direction choices
+at marked jumps, retaining their unordered pairs. Keep also the
+locations of all marks in the queue order. For each vertex $y$ let
+$t_y$ be the position of the last unmarked delivery there, or zero
+in its absence. A mark at position $t$ has as options the targets
+$y\in V$ of its two directions with $t_y<t$. At a marked initial
+delivery only its prescribed site is an option. Each mark has at
+least one option.
+
+Exactly the choices assigning all marks to distinct options are
+compatible with the retained record. Necessity follows by definition.
+For sufficiency, each site receives an even number of unmarked
+deliveries. At every unmarked delivery there is no previous mark
+at its target, since any mark assigned there must come later.
+Consequently it produces the same response as in the given record.
+A marked delivery occurs with no other mark at its target, after
+all unmarked deliveries there, so it cannot cause a toppling.
+Induction in the queue order therefore gives exactly the same list
+of issued jumps and the same marking rule. The compatible choices
+all have equal probability since they specify the same number of
+fair choices with all other sampled data identical.
+
+Make one edge for each mark between its two options, or a loop
+at its only option. A compatible assignment orients each edge to
+its chosen vertex with indegree at most one. Such orientations exist,
+so each connected component has at most as many edges as vertices.
+In a tree one vertex has indegree zero. For each choice of this
+vertex there is exactly one orientation, away from it, by propagation
+along the unique paths. In every other component all vertices
+have indegree one. Unassigned vertices are exactly the holes.
+Since orientations can be selected separately on the components,
+the uniform assignment gives the claimed independent positions.
+The conditional law depends only on the graph so we can forget the rest
+of the retained record. The last assertion follows by conditioning.
+\end{proof}
+
+In particular fix $k,J$ as in Theorem~\ref{onecount}, and draw the
+graph under the conditioning in part 3. Exactly two trees $C,D$
+do not meet $J$. For $u$ a function on $I_n\setminus J$ write
+$\bar u_C=|C|^{-1}\sum_{i\in C}u_i$. The variational expression
+for the second eigenvalue becomes
+\begin{equation}\label{component}
+ \lambda(J)=
+   \sup_{\E(\bar u_C+\bar u_D)=0}
+       \frac{2\E[\bar u_C\bar u_D]}
+            {\E[\overline{u^2}_C+\overline{u^2}_D]},
+\end{equation}
+with positive denominator required. Indeed the two holes in a random
+order have the transition matrix of Theorem~\ref{onecount}.
+Conditional independence gives the numerator and denominator in
+the Rayleigh quotient.
+
+There is also a concentration consequence without pinning.
+For the empirical frequency $F$ of a fixed word on $I_n$ let
+$\bar F$ be its conditional expectation given this graph.
+Then for fixed $s>0$,
+\[
+      \PP(|F-\bar F|>s)\le 2e^{-c_s n}
+\]
+for all large $n$. Indeed there are at most $n$ independent choices
+and changing one position changes at most twice the word length
+many occurrences. Apply bounded differences conditionally and average.
+For example the conditional probability of a simultaneous vacancy
+on a specified set of sites is precisely the weight in part 3,
+so $\bar F$ for any word is explicit by inclusion-exclusion.
+
+The components still have a joint random law. Neither the sign of
+the numerator in \eqref{component} nor concentration of $\bar F$
+is asserted here.

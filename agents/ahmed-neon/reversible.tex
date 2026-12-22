@@ -1,0 +1,667 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black,citecolor=blue!55!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\Arb}{\mathrm{Arb}}
+\newcommand{\Desc}{\mathrm{Desc}}
+\newcommand{\st}{\preceq_{\mathrm{st}}}
+\newcommand{\prv}{\textsc{Proved}}
+\newcommand{\num}{\textsc{Numerical}}
+\newcommand{\opn}{\textsc{Open}}
+
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+
+\title[Disproof of Reversible Induced-Domain Monotonicity (M)]{Disproof of Reversible Induced-Domain Monotonicity (M)\\in Stochastic Abelian Networks}
+\author{Antigravity}
+\date{December 20, 2026}
+
+\begin{document}
+\begin{abstract}
+\prv. We settle the open reversible induced-domain monotonicity problem \textup{(M)} for finite stochastic abelian networks of Manna type in the negative. For a transient substochastic routing matrix $P$ on a finite vertex set $V = U \sqcup W$, induced submatrix $Q := P_{UU}$, Green matrix $G_Q := (I - Q)^{-1}$, and irreducible stored-chip Markov chains $(K_x)_{x \in V}$, property \textup{(M)} asserts that $G_Q^{\mathsf T}(m_P|_U - m_Q) \ge 0$ coordinatewise, where $m_P$ and $m_Q$ are the stationary mean-height vectors. We construct an explicit $7$-vertex strictly symmetric ($P = P^{\mathsf T}$) rational matrix $P \in \Q^{7 \times 7}$ ($|U| = 6$, $|W| = 1$, a $7$-cycle) such that for homogeneous threshold-$M$ stored-chip rules $K_x = \mathrm{thr}_M$:
+\begin{enumerate}
+  \item In the continuous threshold limit $m_P^\infty = \E_{\mathrm{Unif}(\mathcal{G}_P^\infty)}[\phi]$, exact arithmetic over $\Q$ gives $(G_Q^{\mathsf T}(m_P^\infty|_U - m_Q^\infty))_5 = -\frac{3}{1024} < 0$.
+  \item By a self-contained quantitative convergence theorem, $\max_{x} |m_A^{(M)}(x)/M - m_A^\infty(x)| \le \delta_A(M) \to 0$ with explicit rational constants, certifying purely over $\Q$ that $(G_Q^{\mathsf T}(m_P^{(M)}|_U - m_Q^{(M)}))_5 < 0$ for every integer $M \ge 10^{28}$.
+\end{enumerate}
+Self-loop absorption immediately converts this into a $7$-vertex \emph{zero-self-loop} reversible counterexample (limit $-\frac{39}{25600}$), and replacing the endpoint self-loops by reflecting triangles yields an $11$-vertex \emph{zero-self-loop strictly symmetric} ($P_{\mathrm{zsl}} = P_{\mathrm{zsl}}^{\mathsf T}$) homogeneous threshold counterexample (limit $-\frac{15}{49696}$, certified for all $M \ge 10^{33}$). Thus \textup{(M)} fails for the reversible Manna class even when $P$ is symmetric, has zero diagonal, and every vertex uses the same cyclic threshold rule.
+
+We also prove why $|V| = 7$ is the exact onset of failure on paths via the closed-form identity $B^{(0,n-1)}_{ij}(Q) = G_{0,n-1} G_{ij}(2 - |i - j|)$, and prove two surviving positive results: universal $|U|=1$ stochastic domination $\pi_{P_{UU}} \st \pi_P|_U$ (with arbitrary self-loops), and killing-weighted potential positivity $k_P|_U^{\mathsf T} G_Q (m_P^\infty|_U - m_Q^\infty) \ge 0$ for all symmetric $|W|=1$ enlargements. Reversible induced-domain \textup{(M)} restricted to $M = 2$ (SSM) and reversible total-mass monotonicity $\1^{\mathsf T}(m_P|_U - m_Q) \ge 0$ remain \opn.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Introduction and Main Results}
+
+\subsection{Finite Manna networks and induced-domain monotonicity (M)}
+Let $V$ be a finite vertex set with $|V| = n$, and let $P = (P_{xy})_{x,y \in V}$ be a \emph{transient substochastic} routing matrix: $P_{xy} \ge 0$, row sums satisfy $\sum_{y \in V} P_{xy} \le 1$, and the spectral radius satisfies $\rho(P) < 1$. Write $k_x := P_{x\partial} := 1 - \sum_{y \in V} P_{xy} \ge 0$ for the killing probability at $x$ (to a sink $\partial \notin V$), and $G_P := (I - P)^{-1} = \sum_{r=0}^\infty P^r \ge 0$ for the Green matrix. We say $P$ is \emph{reversible} if there exist strictly positive weights $(\mu_x)_{x \in V}$ such that $\mu_x P_{xy} = \mu_y P_{yx}$ for all $x, y \in V$, and \emph{symmetric} if $P = P^{\mathsf T}$ ($\mu_x \equiv 1$).
+
+At each vertex $x \in V$, let $K_x$ be an irreducible Markov transition matrix on $\{0, 1, \dots, B_x\}$ ($B_x \in \Z_{\ge 0}$) satisfying the \emph{stored-chip condition} $K_x(h, k) = 0$ whenever $k > h + 1$. When a chip arrives at $x$ in stored state $h \in \{0, \dots, B_x\}$, the local state transitions to $k \le h + 1$ with probability $K_x(h, k)$ and emits $h + 1 - k \ge 0$ chips, each routed independently according to row $P_{x,\cdot}$ (or killed with probability $k_x$). Stabilizing all active chips after adding one chip at site $j \in V$ defines an abelian Markov operator $A_j^{(P)}$ on $\prod_{x \in V} \{0, \dots, B_x\}$ with a unique common stationary distribution $\pi_P$ (invariant under every $A_j^{(P)}$) and mean-height vector $m_P \in \R^V$, $m_P(x) := \E_{\pi_P}[\eta(x)]$. The \emph{threshold-$M$ rule} ($M \in \Z_{\ge 1}$) is the cyclic chain $\mathrm{thr}_M$ on $\{0, \dots, M-1\}$ with $B_x = M - 1$ and transitions $K_x(h, (h+1) \bmod M) = 1$; the case $M = 2$ is the stochastic sandpile model (SSM), and $M = 1$ is a transparent site.
+
+Given a nonempty subset $U \subsetneq V$ with complement $W := V \setminus U$, let $Q := P_{UU}$ be the \emph{induced submatrix} on $U$ (retaining the original chains $(K_x)_{x \in U}$ and sending jumps from $U$ into $W$ to the sink $\partial$). Induced-domain monotonicity \textup{(M)} asks whether the fixed-$Q$ Green potential of the mean heights always increases upon enlarging $U$ to $V$:
+\begin{equation}\tag{M}\label{eq:M}
+  G_Q^{\mathsf T}\big(m_P|_U - m_Q\big) \;\ge\; 0 \qquad \text{coordinatewise on } U.
+\end{equation}
+For general directed $P$ (and even for reversible $P$ under non-induced single-edge additions $Q \le P$ on the same vertex set), \eqref{eq:M} is known to fail for SSM~\cite{feedback}. However, the induced-domain case \eqref{eq:M} for \emph{reversible} $P$ remained open (Open Item~1 of \texttt{results/REPORT.md}), and survived over $1.15 \times 10^6$ exact and adversarial numerical tests on networks with $|V| \le 6$.
+
+\subsection{Main results}
+Every result stated in Sections~1--5 is \prv\ with a self-contained proof; exact rational checks over $\Q$ are independently reproduced by \texttt{work/certify\_reversible.py}.
+
+For any symmetric transient substochastic matrix $A$ on a finite set $V$, define the \emph{continuous threshold fundamental domain}
+\begin{equation}\label{eq:Ginf}
+  \mathcal{G}_A^\infty \;:=\; \Big\{\phi \in [0, 1)^V \;:\; \nexists\, r \in \Z_{\ge 0}^V \setminus \{0\} \text{ with } \phi + (I - A^{\mathsf T}) r < \1\Big\},
+\end{equation}
+and write $m_A^\infty \in [0, 1]^V$ for the mean vector of the uniform probability measure $\mathrm{Unif}(\mathcal{G}_A^\infty)$ on $\mathcal{G}_A^\infty$ (whose Lebesgue volume is proved in Lemma~\ref{lem:dhar} to be $\det(I - A) > 0$).
+
+\begin{theorem}[\prv; Main Counterexample to Reversible Induced-Domain \textup{(M)}]\label{thm:main}
+Let $V = \{0, 1, 2, 3, 4, 5, 6\}$, $U = \{0, 1, 2, 3, 4, 5\}$, $W = \{6\}$, and let $P \in \Q^{7 \times 7}$ be the strictly symmetric ($P = P^{\mathsf T}$) transient substochastic matrix on the $7$-cycle $0 - 1 - 2 - 3 - 4 - 5 - 6 - 0$ whose nonzero entries are
+\begin{equation}\label{eq:P1}
+\begin{aligned}
+  P_{i, i+1} = P_{i+1, i} &= \frac{1}{2} \quad (0 \le i \le 4), &
+  P_{00} &= \frac{9}{20}, & P_{55} &= \frac{12}{25}, & P_{66} &= \frac{9}{10}, \\
+  P_{06} = P_{60} &= \frac{3}{100}, & P_{56} = P_{65} &= \frac{1}{50},
+\end{aligned}
+\end{equation}
+with induced submatrix $Q := P_{UU}$. Equip every vertex $x \in V$ with the homogeneous threshold-$M$ chain $K_x = \mathrm{thr}_M$, and let $m_P^{(M)}$ and $m_Q^{(M)}$ denote the corresponding stationary mean-height vectors.
+\begin{enumerate}
+  \item In the continuous threshold limit, exact arithmetic over $\Q$ yields $\det(I - Q) = \frac{1}{400}$, $\det(I - P) = \frac{1}{6250}$, and
+  \begin{equation}\label{eq:exact-gap}
+    \Big(G_Q^{\mathsf T}\big(m_P^\infty|_U - m_Q^\infty\big)\Big)_5 \;=\; -\frac{3}{1024} \;=\; -0.0029296875 \;<\; 0.
+  \end{equation}
+  \item For every integer $M \ge 10^{28}$, the finite symmetric homogeneous Manna network $(P, \mathrm{thr}_M)$ strictly violates induced-domain \textup{(M)}:
+  \begin{equation}\label{eq:finite-gap}
+    \Big(G_Q^{\mathsf T}\big(m_P^{(M)}|_U - m_Q^{(M)}\big)\Big)_5 \;<\; -\frac{3}{10240}\, M \;<\; 0.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+Next we remove all self-loops in two distinct ways: first on the same $7$ vertices by absorbing self-loops into reversible stored-chip rules, and second while preserving \emph{both} strict symmetry $P = P^{\mathsf T}$ and homogeneous threshold rules $K_x = \mathrm{thr}_M$ on $11$ vertices.
+
+\begin{corollary}[\prv; $7$-Vertex Zero-Self-Loop Reversible Counterexample]\label{cor:zsl7}
+Let $\widetilde{P} \in \Q^{7 \times 7}$ be the zero-diagonal matrix obtained from \eqref{eq:P1} by $\widetilde{P}_{xx} = 0$ and $\widetilde{P}_{xy} = P_{xy}/(1 - P_{xx})$ for $x \ne y$; explicitly, $\widetilde{P}$ is reversible with weights $\widetilde{\mu} = (\frac{11}{20}, 1, 1, 1, 1, \frac{13}{25}, \frac{1}{10})$ and nonzero entries
+\[
+  \widetilde{P}_{01} = \frac{10}{11},\quad \widetilde{P}_{06} = \frac{3}{55},\quad
+  \widetilde{P}_{i,i\pm 1} = \frac{1}{2}\;\;(1 \le i \le 4),\quad
+  \widetilde{P}_{54} = \frac{25}{26},\quad \widetilde{P}_{56} = \frac{1}{26},\quad
+  \widetilde{P}_{60} = \frac{3}{10},\quad \widetilde{P}_{65} = \frac{1}{5}.
+\]
+Let $\widetilde{K}_x^{(M)}$ be the self-loop-absorbed irreducible stored-chip chain on $\{0, \dots, M-1\}$ induced by $(P_{xx}, \mathrm{thr}_M)$ (Lemma~\ref{lem:selfloop}). Then for every $M \ge 10^{28}$, the zero-self-loop reversible Manna network $(\widetilde{P}, (\widetilde{K}_x^{(M)}))$ on $V = U \sqcup \{6\}$ satisfies
+\[
+  \Big(G_{\widetilde{Q}}^{\mathsf T}\big(m_{\widetilde{P}}^{(M)}|_U - m_{\widetilde{Q}}^{(M)}\big)\Big)_5 \;=\; \frac{13}{25}\Big(G_Q^{\mathsf T}\big(m_P^{(M)}|_U - m_Q^{(M)}\big)\Big)_5 \;<\; 0,
+\]
+with exact scaled limit $\lim_{M \to \infty} \frac{1}{M}(G_{\widetilde{Q}}^{\mathsf T}(m_{\widetilde{P}}^{(M)}|_U - m_{\widetilde{Q}}^{(M)}))_5 = -\frac{39}{25600} < 0$.
+\end{corollary}
+
+\begin{corollary}[\prv; $11$-Vertex Zero-Self-Loop Strictly Symmetric Homogeneous Counterexample]\label{cor:zsl11}
+Let $V = \{0, \dots, 10\}$, $U = \{0, \dots, 9\}$, $W = \{10\}$, and let $P_{\mathrm{zsl}} \in \Q^{11 \times 11}$ be the zero-diagonal strictly symmetric ($P_{\mathrm{zsl}} = P_{\mathrm{zsl}}^{\mathsf T}$) substochastic matrix consisting of the path $0 - 1 - 2 - 3 - 4 - 5$, two reflecting triangles $\{0, 6, 7\}$ and $\{5, 8, 9\}$, and apex vertex $10$ adjacent to $0$ and $5$:
+\begin{equation}\label{eq:Pzsl}
+\begin{aligned}
+  (P_{\mathrm{zsl}})_{i, i+1} &= \frac{1}{2}\;\;(0 \le i \le 4), &
+  (P_{\mathrm{zsl}})_{0,6} = (P_{\mathrm{zsl}})_{0,7} &= \frac{9}{40}, & (P_{\mathrm{zsl}})_{6,7} &= \frac{31}{40}, \\
+  (P_{\mathrm{zsl}})_{5,8} = (P_{\mathrm{zsl}})_{5,9} &= \frac{6}{25}, & (P_{\mathrm{zsl}})_{8,9} &= \frac{19}{25}, &
+  (P_{\mathrm{zsl}})_{0,10} &= \frac{1}{40},\;\;(P_{\mathrm{zsl}})_{5,10} = \frac{1}{50},
+\end{aligned}
+\end{equation}
+with all remaining upper-triangular and diagonal entries equal to $0$, and $Q_{\mathrm{zsl}} := (P_{\mathrm{zsl}})_{UU}$. Then
+\[
+  \Big(G_{Q_{\mathrm{zsl}}}^{\mathsf T}\big(m_{P_{\mathrm{zsl}}}^\infty|_U - m_{Q_{\mathrm{zsl}}}^\infty\big)\Big)_5 \;=\; -\frac{15}{49696} \;<\; 0,
+\]
+and for every integer $M \ge 10^{33}$, the zero-self-loop strictly symmetric homogeneous threshold Manna network $(P_{\mathrm{zsl}}, \mathrm{thr}_M)$ strictly violates induced-domain \textup{(M)}.
+\end{corollary}
+
+The mechanism behind Theorem~\ref{thm:main}---and the reason why extensive searches on $|V| \le 6$ found no counterexamples---is explained by the following exact closed-form derivative formula on arbitrary symmetric paths. For a symmetric transient substochastic matrix $Q$ on $U$, let
+\begin{equation}\label{eq:Lambda-def}
+  \Lambda_Q \;:=\; \sum_{C \text{ simple directed cycle in } U} w_Q(C)\, \iota_{V(C)}\, \adj\!\big((G_Q)_{V(C), V(C)}\big)\, \iota_{V(C)}^{\mathsf T},
+\end{equation}
+where $w_Q(C) := \prod_{e \in C} Q_e$ (counting length-$1$ self-loops once, length-$2$ cycles once, and each undirected cycle of length $\ge 3$ in both orientations), and $\iota_A : \R^A \to \R^U$ is the coordinate inclusion. For $x \ne u$, denote by $\partial / \partial q_{xu}$ the symmetric edge derivative $\partial / \partial Q_{xu} + \partial / \partial Q_{ux}$.
+
+\begin{theorem}[\prv; Exact Path Formula and Onset at $|U| = 6$]\label{thm:path}
+Let $Q$ be any symmetric transient substochastic matrix supported on the path $0 - 1 - \dots - (n - 1)$ with arbitrary positive edge weights $q_r := Q_{r, r+1} = Q_{r+1, r} > 0$ ($0 \le r \le n - 2$) and arbitrary self-loops $Q_{rr} \ge 0$ ($0 \le r \le n - 1$). Then the symmetric matrix $B^{(0, n-1)}(Q) := G_Q \big(\frac{\partial \Lambda_Q}{\partial q_{0, n-1}}\big) G_Q$ (evaluated at $Q_{0, n-1} = Q_{n-1, 0} = 0$, $n \ge 3$) has exact entries
+\begin{equation}\label{eq:path-formula}
+  B^{(0, n-1)}_{ij}(Q) \;=\; G_Q(0, n - 1)\, G_Q(i, j)\, \big(2 - |i - j|\big) \qquad (0 \le i, j \le n - 1).
+\end{equation}
+In particular, the $2 \times 2$ principal submatrix of $B^{(0, n-1)}(Q)$ on $\{0, n - 1\}$ has determinant
+\[
+  G_Q(0, n-1)^2 G_Q(0, 0) G_Q(n-1, n-1)\Big(4 - (n - 3)^2 \rho^2\Big), \qquad
+  \rho := \frac{G_Q(0, n-1)}{\sqrt{G_Q(0, 0) G_Q(n-1, n-1)}} \in (0, 1),
+\]
+which is strictly positive for all $n \le 5$ and strictly negative whenever $n \ge 6$ and $\rho > 2 / (n - 3)$.
+\end{theorem}
+
+\clearpage
+\noindent Finally, we isolate two positive monotonicity theorems that \emph{do} hold universally in this setting.
+
+\begin{theorem}[\prv; Surviving Positive Results]\label{thm:positive}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Weighted potential positivity for symmetric $\mathrm{thr}_\infty$ ($|W|=1$).} For every finite symmetric transient substochastic matrix $P$ on $V = U \sqcup \{w\}$ and $Q = P_{UU}$, the matrix $(\Lambda_P)_{UU} - \Lambda_Q$ is symmetric positive semidefinite, and
+  \begin{equation}\label{eq:KUU-id}
+    2\, G_Q\big(m_P^\infty|_U - m_Q^\infty\big) \;=\; G_Q\big((\Lambda_P)_{UU} - \Lambda_Q\big) G_Q\, k_P|_U.
+  \end{equation}
+  In particular, even when individual coordinates of $G_Q(m_P^\infty|_U - m_Q^\infty)$ are negative, the killing-weighted quadratic form is always nonnegative:
+  \begin{equation}\label{eq:weighted-pos}
+    k_P|_U^{\mathsf T}\, G_Q\big(m_P^\infty|_U - m_Q^\infty\big) \;=\; \frac{1}{2}\big(G_Q k_P|_U\big)^{\mathsf T}\big((\Lambda_P)_{UU} - \Lambda_Q\big)\big(G_Q k_P|_U\big) \;\ge\; 0.
+  \end{equation}
+  \item \emph{Single-vertex stochastic domination ($|U|=1$, arbitrary self-loops).} For every finite transient (directed or reversible) Manna network $(P, (K_x)_{x \in V})$ and every singleton $U = \{0\} \subset V$ with $Q = (P_{00})$, we have $\pi_Q \st \pi_P|_0$ (and hence $m_P(0) \ge m_Q(0)$).
+\end{enumerate}
+\end{theorem}
+
+\section{Exact Continuous-Threshold Means via Dhar Burning and Cycle Adjugates}
+
+In this section we prove a completely self-contained exact formula for $m_P^\infty$ on any finite symmetric transient substochastic matrix $P$ on $V$, allowing arbitrary self-loops $P_{xx} \ge 0$ and vertices with zero killing $k_x = 0$.
+
+\begin{lemma}[\prv; Reduction to $\{0, 1\}$-witnesses]\label{lem:01}
+Let $A$ be a transient doubly substochastic matrix on $V$ (i.e., $A_{xy} \ge 0$, $\sum_y A_{xy} \le 1$, $\sum_y A_{yx} \le 1$, $\rho(A) < 1$). Then the set $\mathcal{G}_A^\infty$ defined in \eqref{eq:Ginf} satisfies
+\begin{equation}\label{eq:Ginf-subsets}
+  \mathcal{G}_A^\infty \;=\; \Big\{\phi \in [0, 1)^V \;:\; \nexists\, \varnothing \ne S \subseteq V \text{ with } \phi_x < \sum_{y \in S} A_{yx} \text{ for all } x \in S\Big\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For any nonempty $S \subseteq V$, taking $r = \1_S \in \Z_{\ge 0}^V \setminus \{0\}$ gives $((I - A^{\mathsf T})\1_S)_x = 1 - \sum_{y \in S} A_{yx}$ for $x \in S$ and $((I - A^{\mathsf T})\1_S)_x = -\sum_{y \in S} A_{yx} \le 0$ for $x \notin S$. Since $\phi_x < 1$ for all $x \in V$, we have $\phi + (I - A^{\mathsf T})\1_S < \1$ if and only if $\phi_x < \sum_{y \in S} A_{yx}$ for all $x \in S$. Thus the left-hand side of \eqref{eq:Ginf-subsets} is contained in the right-hand side.
+
+Conversely, suppose $\phi \in [0, 1)^V$ satisfies $\phi + (I - A^{\mathsf T}) r < \1$ for some $r \in \Z_{\ge 0}^V \setminus \{0\}$. Set $r_{\max} := \max_{z \in V} r_z \ge 1$ and $S := \{x \in V : r_x = r_{\max}\} \ne \varnothing$. For every $x \in S$, since $r_y \le r_{\max} - 1$ for all $y \notin S$ and $1 - \sum_{y \in V} A_{yx} \ge 0$ by column substochasticity,
+\begin{align}
+  \big((I - A^{\mathsf T}) r\big)_x
+  &\;=\; r_{\max}\Big(1 - \sum_{y \in S} A_{yx}\Big) - \sum_{y \notin S} A_{yx} r_y \notag \\
+  &\;\ge\; r_{\max}\Big(1 - \sum_{y \in S} A_{yx}\Big) - (r_{\max} - 1)\sum_{y \notin S} A_{yx} \notag \\
+  &\;=\; \Big(1 - \sum_{y \in S} A_{yx}\Big) + (r_{\max} - 1)\Big(1 - \sum_{y \in V} A_{yx}\Big)
+  \;\ge\; 1 - \sum_{y \in S} A_{yx}. \label{eq:r-to-S}
+\end{align}
+Hence $\phi_x < 1 - ((I - A^{\mathsf T}) r)_x \le \sum_{y \in S} A_{yx}$ for all $x \in S$, proving equality in \eqref{eq:Ginf-subsets}.
+\end{proof}
+
+From now on in this section, assume $P = P^{\mathsf T}$ is symmetric, so $\sum_{y \in S} P_{yx} = \sum_{y \in S} P_{xy}$. Let $\Arb(V, \partial)$ denote the set of all spanning arborescences $\mathcal{T}$ on $V \cup \{\partial\}$ rooted at $\partial$ (each $x \in V$ has a unique outgoing directed edge $(x \to p_{\mathcal{T}}(x))$ with $p_{\mathcal{T}}(x) \in (V \setminus \{x\}) \cup \{\partial\}$ and no directed cycles). Define the weight $w_P(\mathcal{T}) := \prod_{x \in V} P_{x, p_{\mathcal{T}}(x)}$ and let $d_{\mathcal{T}}(x) := \operatorname{dist}_{\mathcal{T}}(x, \partial)$ ($d_{\mathcal{T}}(\partial) = 0$) be the length of the unique directed path from $x$ to $\partial$ in $\mathcal{T}$.
+
+\begin{lemma}[\prv; Dhar Burning Partition and Arborescence Midpoint Formula]\label{lem:dhar}
+For every finite symmetric transient substochastic matrix $P$ on $V$,
+\begin{equation}\label{eq:vol}
+  \Vol(\mathcal{G}_P^\infty) \;=\; \sum_{\mathcal{T} \in \Arb(V, \partial)} w_P(\mathcal{T}) \;=\; \det(I - P) \;>\; 0,
+\end{equation}
+and with $\PP_{\Arb}(\mathcal{T}) := w_P(\mathcal{T}) / \det(I - P)$, the mean $m_P^\infty = \E_{\mathrm{Unif}(\mathcal{G}_P^\infty)}[\phi]$ satisfies
+\begin{equation}\label{eq:midpoint}
+  1 - m_P^\infty(x) \;=\; \sum_{y \in V \cup \{\partial\}} P_{xy}\, \E_{\Arb}\!\left[\1_{\{d_{\mathcal{T}}(y) \le d_{\mathcal{T}}(x) - 2\}} + \frac{1}{2}\1_{\{d_{\mathcal{T}}(y) = d_{\mathcal{T}}(x) - 1\}}\right] \qquad (x \in V).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Given $\phi \in [0, 1)^V$, set $\psi_x := 1 - \phi_x \in (0, 1]$ and run Dhar's burning procedure from $B_0 := \{\partial\}$: inductively for $t \ge 1$, put $U_{t-1} := V \setminus (B_1 \cup \dots \cup B_{t-1})$ and
+\[
+  B_t \;:=\; \Big\{x \in U_{t-1} \;:\; \phi_x \ge \sum_{y \in U_{t-1}} P_{xy}\Big\}
+  \;=\; \Big\{x \in U_{t-1} \;:\; \psi_x \le \sum_{y \in B_0 \cup \dots \cup B_{t-1}} P_{xy}\Big\},
+\]
+using $1 - \sum_{y \in U_{t-1}} P_{xy} = \sum_{y \in B_0 \cup \dots \cup B_{t-1}} P_{xy}$ (note that $x \in U_{t-1}$ implies $P_{xx}$ lies inside $\sum_{y \in U_{t-1}} P_{xy}$ and never enters the sum over $B_0 \cup \dots \cup B_{t-1}$). The process terminates at some finite $r \le |V|$ when $B_{r+1} = \varnothing$. If $U_r \ne \varnothing$, then $\phi_x < \sum_{y \in U_r} P_{xy}$ for all $x \in U_r$, so $\phi \notin \mathcal{G}_P^\infty$ by Lemma~\ref{lem:01}. Conversely, if $S \ne \varnothing$ satisfies $\phi_x < \sum_{y \in S} P_{xy}$ for all $x \in S$, induction on $t$ shows $S \subseteq U_t$ for all $t$ (since $S \subseteq U_{t-1} \implies \sum_{y \in S} P_{xy} \le \sum_{y \in U_{t-1}} P_{xy}$), so $U_r \supseteq S \ne \varnothing$. Hence $\phi \in \mathcal{G}_P^\infty$ if and only if $(B_1, \dots, B_r)$ partitions $V$.
+
+Fix an ordered partition $\mathbf{B} = (B_1, \dots, B_r)$ of $V$ into nonempty blocks, and let $\mathcal{C}(\mathbf{B}) \subseteq \mathcal{G}_P^\infty$ be the set of $\phi$ producing $\mathbf{B}$. A point $\phi \in [0, 1)^V$ lies in $\mathcal{C}(\mathbf{B})$ if and only if for every $t \in \{1, \dots, r\}$ and every $x \in B_t$,
+\[
+  \alpha_x(\mathbf{B}) \;:=\; \sum_{y \in B_0 \cup \dots \cup B_{t-2}} P_{xy}
+  \;<\; \psi_x \;\le\;
+  \sum_{y \in B_0 \cup \dots \cup B_{t-1}} P_{xy} \;=:\; \beta_x(\mathbf{B}),
+\]
+where the empty sum for $t = 1$ is $0$. Because $\mathcal{C}(\mathbf{B})$ is a Cartesian product of half-open intervals of lengths $\beta_x(\mathbf{B}) - \alpha_x(\mathbf{B}) = \sum_{y \in B_{t-1}} P_{xy}$ and midpoints $\alpha_x(\mathbf{B}) + \frac{1}{2}(\beta_x(\mathbf{B}) - \alpha_x(\mathbf{B}))$, we obtain
+\[
+  \Vol\big(\mathcal{C}(\mathbf{B})\big) \;=\; \prod_{t=1}^r \prod_{x \in B_t}\!\left(\sum_{y \in B_{t-1}} P_{xy}\right)
+  \;=\; \sum_{\substack{\mathcal{T} \in \Arb(V, \partial) \\ \mathrm{BFS}(\mathcal{T}) = \mathbf{B}}} w_P(\mathcal{T}),
+\]
+since specifying a spanning arborescence $\mathcal{T}$ with BFS distance layers $(B_1, \dots, B_r)$ is equivalent to choosing one parent $p_{\mathcal{T}}(x) \in B_{t-1}$ independently for each $x \in B_t$. Summing over all ordered partitions $\mathbf{B}$ yields the first equality in \eqref{eq:vol}. For the second equality, write $L := I - P$; then $L_{xx} = 1 - P_{xx} = P_{x\partial} + \sum_{y \in V \setminus \{x\}} P_{xy}$ and $L_{xy} = -P_{xy}$ ($y \ne x$), so $L$ is the grounded directed Laplacian of the edge weights $\{P_{xy} : y \ne x\} \cup \{P_{x\partial}\}$ (self-loops $P_{xx}$ cancel out of $L$ except through $P_{x\partial}$). By Tutte's directed matrix-tree theorem, $\det(I - P) = \sum_{\mathcal{T} \in \Arb(V, \partial)} w_P(\mathcal{T})$. Since $\rho(P) < 1$ and $P = P^{\mathsf T}$, all eigenvalues of $I - P$ are strictly positive, so $\det(I - P) > 0$.
+
+Finally, on $\mathcal{C}(\mathbf{B})$ the coordinate $\psi_x = 1 - \phi_x$ ($x \in B_t$) is uniform on $(\alpha_x(\mathbf{B}), \beta_x(\mathbf{B})]$ with mean
+\[
+  \sum_{y \in B_0 \cup \dots \cup B_{t-2}} P_{xy} + \frac{1}{2}\sum_{y \in B_{t-1}} P_{xy}
+  \;=\; \sum_{y \in V \cup \{\partial\}} P_{xy}\!\left(\1_{\{d_{\mathcal{T}}(y) \le d_{\mathcal{T}}(x) - 2\}} + \frac{1}{2}\1_{\{d_{\mathcal{T}}(y) = d_{\mathcal{T}}(x) - 1\}}\right)
+\]
+for every $\mathcal{T}$ with $\mathrm{BFS}(\mathcal{T}) = \mathbf{B}$. Averaging over $\mathbf{B}$ weighted by $\Vol(\mathcal{C}(\mathbf{B})) / \det(I - P)$ gives \eqref{eq:midpoint}.
+\end{proof}
+
+For $\mathcal{T} \in \Arb(V, \partial)$ and $x \in V$, let $\Desc_{\mathcal{T}}(x) := \{y \in V : \text{the path } y \to \partial \text{ in } \mathcal{T} \text{ visits } x\}$ (in particular $x \in \Desc_{\mathcal{T}}(x)$ and $\partial \notin \Desc_{\mathcal{T}}(x)$).
+
+\begin{lemma}[\prv; Tree-Swap Involution]\label{lem:swap}
+For every finite symmetric transient substochastic matrix $P$ on $V$ and every $x \in V$,
+\begin{equation}\label{eq:desc-id}
+  2\, m_P^\infty(x) - 1 \;=\; \sum_{y \in V} P_{xy}\, \PP_{\Arb}\big(y \in \Desc_{\mathcal{T}}(x)\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $x \in V$, and define $f(\mathcal{T}, y) := \1_{\{d_{\mathcal{T}}(y) \le d_{\mathcal{T}}(x) - 2\}} + \frac{1}{2}\1_{\{d_{\mathcal{T}}(y) = d_{\mathcal{T}}(x) - 1\}}$. If $y \in \Desc_{\mathcal{T}}(x)$, then $d_{\mathcal{T}}(y) \ge d_{\mathcal{T}}(x)$, so $f(\mathcal{T}, y) = 0$. Consider the set $\mathcal{N}_x := \{(\mathcal{T}, y) : \mathcal{T} \in \Arb(V, \partial),\; y \in (V \cup \{\partial\}) \setminus \Desc_{\mathcal{T}}(x)\}$, and define $\Phi_x(\mathcal{T}, y) := (\mathcal{T}', y')$ where $y' := p_{\mathcal{T}}(x)$ and $\mathcal{T}'$ is obtained from $\mathcal{T}$ by replacing the outgoing edge $(x \to y')$ with $(x \to y)$.
+
+Because $y \notin \Desc_{\mathcal{T}}(x)$, the path from $y$ to $\partial$ in $\mathcal{T}$ avoids $x$, so replacing $(x \to y')$ by $(x \to y)$ creates no directed cycle; hence $\mathcal{T}' \in \Arb(V, \partial)$ and $\Desc_{\mathcal{T}'}(x) = \Desc_{\mathcal{T}}(x)$. In particular $y' \notin \Desc_{\mathcal{T}'}(x)$, so $\Phi_x : \mathcal{N}_x \to \mathcal{N}_x$ is an involution ($\Phi_x \circ \Phi_x = \mathrm{id}$). Moreover,
+\[
+  w_P(\mathcal{T})\, P_{xy} \;=\; \Big(\prod_{v \in V \setminus \{x\}} P_{v, p_{\mathcal{T}}(v)}\Big)\, P_{x, y'}\, P_{xy} \;=\; w_P(\mathcal{T}')\, P_{x, y'}.
+\]
+Since neither $y$ nor $y'$ lies in $\Desc_{\mathcal{T}}(x)$, their paths to $\partial$ are identical in $\mathcal{T}$ and $\mathcal{T}'$, giving $d_{\mathcal{T}'}(y) = d_{\mathcal{T}}(y)$ and $d_{\mathcal{T}'}(y') = d_{\mathcal{T}}(y')$, whereas $d_{\mathcal{T}}(x) = d_{\mathcal{T}}(y') + 1$ and $d_{\mathcal{T}'}(x) = d_{\mathcal{T}}(y) + 1$. Comparing $d_{\mathcal{T}}(y)$ and $d_{\mathcal{T}}(y')$ in all three cases ($<$, $>$, $=$) yields
+\[
+  f(\mathcal{T}, y) + f(\mathcal{T}', y')
+  \;=\; \1_{\{d(y) < d(y')\}} + \frac{1}{2}\1_{\{d(y) = d(y')\}} + \1_{\{d(y') < d(y)\}} + \frac{1}{2}\1_{\{d(y') = d(y)\}} \;=\; 1.
+\]
+Averaging \eqref{eq:midpoint} over the weight-preserving involution $\Phi_x$ on $\mathcal{N}_x$ gives
+\[
+  1 - m_P^\infty(x) \;=\; \frac{1}{2}\sum_{y \in V \cup \{\partial\}} P_{xy}\, \PP_{\Arb}\big(y \notin \Desc_{\mathcal{T}}(x)\big)
+  \;=\; \frac{1}{2}\left(1 - \sum_{y \in V} P_{xy}\, \PP_{\Arb}\big(y \in \Desc_{\mathcal{T}}(x)\big)\right),
+\]
+using $\sum_{y \in V \cup \{\partial\}} P_{xy} = 1$ and $\partial \notin \Desc_{\mathcal{T}}(x)$. Rearranging yields \eqref{eq:desc-id}.
+\end{proof}
+
+\begin{theorem}[\prv; Exact Cycle-Adjugate Formula for $m_P^\infty$]\label{thm:cyc-adj}
+For every finite symmetric transient substochastic matrix $P$ on $V$, with $\Lambda_P$ defined as in \eqref{eq:Lambda-def},
+\begin{equation}\label{eq:cyc-adj}
+  2\, m_P^\infty(x) - 1 \;=\; \sum_{\substack{C \text{ simple directed cycle} \\ x \in V(C)}} w_P(C)\, \Big(\adj\!\big((G_P)_{V(C), V(C)}\big)\, \1_{V(C)}\Big)_x \;=\; (\Lambda_P \1)_x \qquad (x \in V).
+\end{equation}
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:swap}, we evaluate $P_{xy}\, \PP_{\Arb}(y \in \Desc_{\mathcal{T}}(x))$ for each $y \in V$. For $y = x$, we have $\PP_{\Arb}(x \in \Desc_{\mathcal{T}}(x)) = 1$, matching the length-$1$ cycle $C = (x \to x)$ of weight $P_{xx}$ since $\adj((G_P)_{\{x\},\{x\}}) = (1)$.
+
+Now fix $y \in V \setminus \{x\}$. An arborescence $\mathcal{T} \in \Arb(V, \partial)$ satisfies $y \in \Desc_{\mathcal{T}}(x)$ if and only if $\mathcal{T}$ contains a unique simple directed path $\gamma = (y = v_1 \to v_2 \to \dots \to v_k = x)$ from $y$ to $x$. Appending $(x \to y)$ to $\gamma$ gives a bijection between such paths $\gamma$ and simple directed cycles $C = (x \to y \to v_2 \to \dots \to v_k = x)$ of length $k \ge 2$ containing the directed edge $(x \to y)$, with $w_P(C) = P_{xy}\, w_P(\gamma)$ and $A := V(C) = V(\gamma)$.
+
+Fix such a path $\gamma : y \to x$ with vertex set $A$ and let $B := V \setminus A$. An arborescence $\mathcal{T} \in \Arb(V, \partial)$ contains $\gamma$ if and only if: (i) $p_{\mathcal{T}}(a) = \gamma(a)$ for all $a \in A \setminus \{x\}$; (ii) $p_{\mathcal{T}}(x) \in B \cup \{\partial\}$ (since $p_{\mathcal{T}}(x) \in A$ would close a cycle with $\gamma$); and (iii) contracting $A$ into a single super-vertex $x^*$ (mapping edges $v \to a$ with $v \in B, a \in A$ to $v \to x^*$, and $x \to p_{\mathcal{T}}(x)$ to $x^* \to p_{\mathcal{T}}(x)$) produces a spanning arborescence $\mathcal{T}^*$ on $B \cup \{x^*\} \cup \{\partial\}$ rooted at $\partial$. Indeed, any cycle in $\mathcal{T}^*$ visiting $x^*$ expands along $\gamma$ to a cycle in $\mathcal{T}$, and conversely every acyclic $\mathcal{T}^*$ together with any choice of target $a_v \in A$ for each $v \in B$ having $p_{\mathcal{T}^*}(v) = x^*$ uniquely reconstructs an arborescence $\mathcal{T} \in \Arb(V, \partial)$ containing $\gamma$.
+
+Consider the contracted Laplacian matrix $L_{/A}$ on $B \cup \{x^*\}$ built from $L := I - P$:
+\[
+  L_{/A} \;:=\; \begin{pmatrix} L_{BB} & L_{BA}\1_A \\ e_x^{\mathsf T} L_{AB} & e_x^{\mathsf T} L_{AA}\1_A \end{pmatrix}.
+\]
+Its off-diagonal entries are $-P_{vz}$ ($v, z \in B$, $v \ne z$), $-\sum_{a \in A} P_{va}$ (from $v \in B$ to $x^*$), and $-P_{xz}$ (from $x^*$ to $z \in B$), while its row sums are $P_{v\partial}$ ($v \in B$) and $P_{x\partial}$ (at $x^*$). By Tutte's directed matrix-tree theorem applied to $L_{/A}$,
+\[
+  \sum_{\substack{\mathcal{T} \in \Arb(V, \partial) \\ \gamma \subset \mathcal{T}}} w_P(\mathcal{T}) \;=\; w_P(\gamma)\, \det(L_{/A}).
+\]
+Since $P$ is transient, $L_{BB} = I - P_{BB}$ is invertible (when $B = \varnothing$, i.e.\ $A = V$, we interpret $\det(L_\varnothing) = 1$, so $L_{/V} = (e_x^{\mathsf T} L \1_V) = (P_{x\partial})$ and the formula below reduces to $P_{x\partial}/\det(L) = \det(G_P)\, e_x^{\mathsf T}(I-P)\1_V = (\adj(G_P)\1_V)_x$). Taking the Schur complement of $L_{BB}$ in $L_{/A}$ and in $L = \bigl(\begin{smallmatrix} L_{BB} & L_{BA} \\ L_{AB} & L_{AA} \end{smallmatrix}\bigr)$, and recalling the block-inversion identities $L_{AA} - L_{AB} L_{BB}^{-1} L_{BA} = (G_P)_{AA}^{-1}$ and $\det(L) = \det(L_{BB}) / \det((G_P)_{AA})$, we obtain
+\begin{align*}
+  \frac{\det(L_{/A})}{\det(L)}
+  &\;=\; \frac{\det(L_{BB})\, e_x^{\mathsf T}\big(L_{AA} - L_{AB} L_{BB}^{-1} L_{BA}\big)\1_A}{\det(L)} \\
+  &\;=\; \det\!\big((G_P)_{AA}\big)\, e_x^{\mathsf T} (G_P)_{AA}^{-1}\1_A
+  \;=\; \Big(\adj\!\big((G_P)_{AA}\big)\1_A\Big)_x.
+\end{align*}
+Multiplying by $P_{xy}\, w_P(\gamma) = w_P(C)$ and summing over all $y \in V$ and all simple paths $\gamma : y \to x$ yields \eqref{eq:cyc-adj}.
+\end{proof}
+
+\section{Self-Contained Quantitative Convergence \texorpdfstring{$\frac{1}{M} m_A^{(M)} \to m_A^\infty$}{m\_A\string^(M)/M to m\_A\string^inf}}
+
+Throughout this section, let $A$ be a finite transient symmetric substochastic matrix on $V$ ($n := |V|$), and let $M \ge 2$ be an integer. We prove an explicit, elementary error bound between $m_A^{(M)}/M$ and $m_A^\infty$ starting from first principles.
+
+\begin{lemma}[\prv; Stationary Sampler and Least-Action Characterization for $(A, \mathrm{thr}_M)$]\label{lem:sampler}
+Let $h_0(x) \stackrel{\mathrm{i.i.d.}}{\sim} \mathrm{Unif}\{0, \dots, M-1\}$ ($x \in V$) and let $e_x(1), e_x(2), \dots \in V \cup \{\partial\}$ be independent i.i.d.\ arrow stacks with law $A_{x, \cdot}$ (and $A_{x\partial} = 1 - \sum_y A_{xy}$). For $t \in \Z_{\ge 0}^V$, set $q_x(t) := (M - 1 - h_0(x)) + M t_x$ and $N_{yx}(k) := \sum_{r=1}^k \1_{\{e_y(r) = x\}}$. Say $t \in \Z_{\ge 0}^V$ is \emph{stabilizing} if
+\begin{equation}\label{eq:stab}
+  h_0(x) + \sum_{y \in V} N_{yx}\big(q_y(t)\big) - M t_x \;\le\; M - 1 \qquad \forall x \in V.
+\end{equation}
+Then almost surely there exists a unique coordinatewise least stabilizing vector $T^{(M)} \in \Z_{\ge 0}^V$, and the resulting height vector $h^{(M)}(x) := h_0(x) + \sum_{y \in V} N_{yx}(q_y(T^{(M)})) - M T^{(M)}(x) \in \{0, \dots, M-1\}$ has the unique stationary law $\pi_A^{(M)}$ of the Manna network $(A, \mathrm{thr}_M)$.
+\end{lemma}
+\begin{proof}
+Start with stored heights $h_0(x)$ and $p_0(x) := M - 1 - h_0(x)$ pending chips at each $x \in V$. Stabilize by repeatedly routing any pending chip at $x$ via the next unused arrow of $e_x$; whenever a chip arrives at $y$, increment $h(y)$ by $1$, and if $h(y) = M$ reset $h(y) \gets 0$ and add $M$ pending chips at $y$ (a \emph{toppling} at $y$).
+
+If $t \in \Z_{\ge 0}^V$ is any stabilizing vector, then by induction along any legal toppling sequence the running toppling count $s \in \Z_{\ge 0}^V$ satisfies $s \le t$: indeed, if $s \le t$ and $s_x = t_x$, the total chips emitted by each $y$ so far is at most $q_y(s) \le q_y(t)$, so the height at $x$ is at most $h_0(x) + \sum_y N_{yx}(q_y(t)) - M t_x \le M - 1 < M$, preventing $x$ from legally toppling. By the strong law of large numbers, $N_{yx}(k)/k \to A_{yx}$ a.s., so for $t = \lceil c G_A^{\mathsf T} \1 \rceil$ with $c$ sufficiently large, $\frac{1}{c}(h_0(x) + \sum_y N_{yx}(q_y(t)) - M t_x) \to -M < 0$ for all $x$; thus a stabilizing vector exists a.s. Every legal sequence therefore terminates in finitely many steps at a stabilizing vector $T^{(M)} \le t$ for every stabilizing $t$, establishing that $T^{(M)}$ is the unique coordinatewise least stabilizing vector (and hence abelian: independent of toppling order).
+
+To verify stationarity under adding one chip at any $j \in V$, note by abelianness that adding one chip at $j$ to $h^{(M)}$ yields the same final configuration as adding one chip at $j$ to the initial state $(h_0, p_0)$ before stabilizing. If $h_0(j) < M - 1$, the stored height at $j$ rises to $\tilde{h}_0(j) := h_0(j) + 1$ while the pending count stays $p_0(j) = M - 1 - h_0(j) = (M - 1 - \tilde{h}_0(j)) + 1$; if $h_0(j) = M - 1$, site $j$ topples immediately to stored height $\tilde{h}_0(j) := 0$ and pending count $p_0(j) + M = M = (M - 1 - \tilde{h}_0(j)) + 1$. In both cases $\tilde{h}_0(j) = (h_0(j) + 1) \bmod M \sim \mathrm{Unif}\{0, \dots, M-1\}$ (independent of the other sites and arrow stacks), and the resulting pre-stabilization state is $(\tilde{h}_0, \tilde{p}_0 + e_j)$ with $\tilde{p}_0(x) = M - 1 - \tilde{h}_0(x)$. Routing the single extra chip at $j$ along a fresh arrow of $e_j$ either exits to $\partial$ (leaving $(\tilde{h}_0, \tilde{p}_0)$ distributed identically to $(h_0, p_0)$) or lands at some $k \in V$, where the same shift applies. By transience ($\rho(A) < 1$), this single random walk exits to $\partial$ in finitely many steps a.s., leaving the sampler distribution unchanged. Hence $\mathcal{L}(h^{(M)})$ is invariant under every $A_j^{(A)}$. Uniqueness of $\pi_A^{(M)}$ follows because the full configuration $(M-1)\1$ is reachable from every state by adding $M - 1 - h_x$ chips at each $x$, so the uniform-addition chain has a unique closed communicating class.
+\end{proof}
+
+\begin{lemma}[\prv; Continuous Least-Action Bijection and Deterministic Toppling Bound]\label{lem:cont}
+Let $u \sim \mathrm{Unif}([0, 1)^V)$ and set $y_0(u) := u + A^{\mathsf T}(\1 - u) = \1 - (I - A^{\mathsf T})(\1 - u)$.
+\begin{enumerate}
+  \item For every $u \in [0, 1)^V$, there is a unique coordinatewise least $T^\infty(u) \in \Z_{\ge 0}^V$ satisfying $y_0(u) - (I - A^{\mathsf T}) T^\infty(u) < \1$, and the resulting point $\phi^\infty(u) := y_0(u) - (I - A^{\mathsf T}) T^\infty(u)$ lies in $\mathcal{G}_A^\infty$ and has law $\mathrm{Unif}(\mathcal{G}_A^\infty)$.
+  \item If $t_{\mathrm{hi}} \in \Z_{\ge 0}^V$ satisfies $(I - A^{\mathsf T}) t_{\mathrm{hi}} \ge \1$ coordinatewise, then $0 \le T^\infty(u) \le t_{\mathrm{hi}}$ for every $u \in [0, 1)^V$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) For any $s \in \Z^V$, note the identity $y_0(u) - (I - A^{\mathsf T}) s = \1 - (I - A^{\mathsf T})(\1 - u + s)$, so
+\begin{equation}\label{eq:s-pos}
+  y_0(u) - (I - A^{\mathsf T}) s < \1 \;\Longleftrightarrow\; (I - A^{\mathsf T})(\1 - u + s) > 0.
+\end{equation}
+Multiplying $(I - A^{\mathsf T})(\1 - u + s) > 0$ on the left by $G_A^{\mathsf T} = (I - A^{\mathsf T})^{-1} \ge 0$ (whose diagonal entries are $\ge 1$) forces $\1 - u + s > 0$, hence $s_x > u_x - 1 > -1$, and therefore $s \in \Z_{\ge 0}^V$ automatically. Because $y_0(u)_x = u_x + \sum_y A_{yx}(1 - u_y) < 1 + \sum_y A_{yx} \le 2$, any $t_{\mathrm{hi}} \in \Z_{\ge 0}^V$ with $(I - A^{\mathsf T}) t_{\mathrm{hi}} \ge \1$ satisfies $y_0(u) - (I - A^{\mathsf T}) t_{\mathrm{hi}} < \1$ (such $t_{\mathrm{hi}}$ exists since $G_A^{\mathsf T} \1 \ge \1$; e.g.\ $t_{\mathrm{hi}} := \lfloor 3 G_A^{\mathsf T} \1 \rfloor$ satisfies $(I - A^{\mathsf T}) t_{\mathrm{hi}} \ge 3\1 - 2\1 = \1$). Moreover, the set $\mathcal{F}(u) := \{t \in \Z_{\ge 0}^V : y_0(u) - (I - A^{\mathsf T}) t < \1\}$ is closed under coordinatewise minimum (if $t^{(1)}, t^{(2)} \in \mathcal{F}(u)$ and $t_x = t^{(1)}_x \le t^{(2)}_x$, then $((I - A^{\mathsf T}) t)_x = t^{(1)}_x - \sum_y A_{yx} t_y \ge t^{(1)}_x - \sum_y A_{yx} t^{(1)}_y$). Hence $\mathcal{F}(u)$ has a unique coordinatewise least element $T^\infty(u) \le t_{\mathrm{hi}}$, proving (2) simultaneously.
+
+To see $\phi^\infty(u) \in [0, 1)^V$, note that $\phi^\infty(u) < \1$ by definition; if $\phi^\infty(u)_x < 0$ for some $x$, then $T^\infty(u)_x \ge 1$ (since $y_0(u) \ge 0$), and lowering $T^\infty(u)_x$ by $1$ increases coordinate $x$ by $1 - A_{xx} \le 1$ (keeping it $< 1$) and decreases all other coordinates (keeping them $< 1$), contradicting leastness. Similarly, if $\phi^\infty(u) + (I - A^{\mathsf T}) r < \1$ for some $r \in \Z_{\ge 0}^V \setminus \{0\}$, then $s := T^\infty(u) - r$ satisfies \eqref{eq:s-pos}, so $s \in \Z_{\ge 0}^V$ and $s \in \mathcal{F}(u)$ with $s < T^\infty(u)$, contradicting leastness. Thus $\phi^\infty(u) \in \mathcal{G}_A^\infty$.
+
+Finally, consider the map $\Psi : [0, 1)^V \to \mathcal{G}_A^\infty$, $\Psi(u) := \phi^\infty(u) = \1 - (I - A^{\mathsf T})(\1 - u + T^\infty(u))$. Given any $\phi \in \mathcal{G}_A^\infty$, define $v := G_A^{\mathsf T}(\1 - \phi) > 0$; writing $v = t + (\1 - u)$ with $u \in [0, 1)^V$ and $t \in \Z^V$ uniquely determines $u = \1 - (v - \lceil v \rceil + \1) \in [0, 1)^V$ (specifically, set $u_x := 1 - (v_x - \lfloor v_x \rfloor)$ if $v_x \notin \Z$, and $u_x := 0$, $t_x := v_x - 1$ if $v_x \in \Z$, so $1 - u_x \in (0, 1]$ and $t_x \in \Z_{\ge 0}$). Then $\phi = \1 - (I - A^{\mathsf T})(\1 - u + t)$, and $\phi \in \mathcal{G}_A^\infty$ implies $t$ is the least element of $\mathcal{F}(u)$, so $t = T^\infty(u)$ and $\Psi(u) = \phi$. Hence $\Psi$ is a bijection from $[0, 1)^V$ onto $\mathcal{G}_A^\infty$ that restricts on each of the finitely many pieces $U_t := \{u \in [0, 1)^V : T^\infty(u) = t\}$ ($0 \le t \le t_{\mathrm{hi}}$) to an invertible affine map with constant Jacobian $|\det(I - A^{\mathsf T})| = \det(I - A) = \Vol(\mathcal{G}_A^\infty)$. For every Borel set $E \subseteq \mathcal{G}_A^\infty$, $\PP(\Psi(u) \in E) = \sum_{0 \le t \le t_{\mathrm{hi}}} \Vol(U_t \cap \Psi^{-1}(E)) = \sum_{0 \le t \le t_{\mathrm{hi}}} \Vol(\Psi(U_t) \cap E) / \det(I - A) = \Vol(E) / \Vol(\mathcal{G}_A^\infty)$, so $\Psi(u) \sim \mathrm{Unif}(\mathcal{G}_A^\infty)$.
+\end{proof}
+
+\begin{lemma}[\prv; Bernoulli Hoeffding Inequality]\label{lem:hoeff}
+Let $X_1, \dots, X_q$ be independent $\mathrm{Bernoulli}(p)$ random variables ($q \ge 0$, $p \in [0, 1]$), and set $\xi := \sum_{j=1}^q (X_j - p)$. Then for every $s > 0$,
+\[
+  \PP\big(|\xi| \ge s\big) \;\le\; 2 \exp\!\left(-\frac{2 s^2}{q}\right)
+  \qquad (\text{interpreted as } 0 \text{ when } q = 0).
+\]
+\end{lemma}
+\begin{proof}
+For $q = 0$, $\xi = 0$ identically. For $q \ge 1$ and $\lambda \in \R$, set $g(\lambda) := \log \E[e^{\lambda(X_1 - p)}] = -\lambda p + \log(1 - p + p e^\lambda)$. Then $g(0) = 0$, $g'(0) = 0$, and $g''(\lambda) = \tilde{p}(1 - \tilde{p}) \le \frac{1}{4}$ where $\tilde{p} := \frac{p e^\lambda}{1 - p + p e^\lambda} \in [0, 1]$. By Taylor's theorem, $g(\lambda) \le \lambda^2 / 8$ for all $\lambda \in \R$. Independence gives $\E[e^{\lambda \xi}] \le e^{q \lambda^2 / 8}$, so Markov's inequality at $\lambda = 4 s / q$ yields $\PP(\xi \ge s) \le e^{-\lambda s + q \lambda^2/8} = e^{-2 s^2 / q}$. Applying the same bound to $-\xi$ gives the lemma.
+\end{proof}
+
+\begin{theorem}[\prv; Explicit Quantitative Convergence Bound]\label{thm:conv}
+Let $A$ be a finite transient symmetric substochastic matrix on $V$ ($n := |V|$), let $t_{\mathrm{hi}} \in \Z_{\ge 0}^V$ satisfy $(I - A^{\mathsf T}) t_{\mathrm{hi}} \ge \1$, and write $d_{\mathrm{in}}(x) := |\{y \in V : A_{yx} > 0\}|$ ($x \in V$). Then for every integer $M \ge 2$ and every $\eta > 0$, setting $\varepsilon := \eta + 2/M$,
+\begin{equation}\label{eq:quant-bound}
+\begin{aligned}
+  \max_{x \in V}\left|\frac{m_A^{(M)}(x)}{M} - m_A^\infty(x)\right|
+  &\;\le\; \left(1 + \frac{n(2^{n-1} + 1)}{\det(I - A)}\right)\varepsilon \\
+  &\qquad +\; \sum_{x \in V}\sum_{\substack{y \in V \\ A_{yx} > 0}} 2\big(t_{\mathrm{hi}}(y) + 1\big) \exp\!\left(-\frac{2 M \eta^2}{d_{\mathrm{in}}(x)^2 (t_{\mathrm{hi}}(y) + 1)}\right).
+\end{aligned}
+\end{equation}
+(When $d_{\mathrm{in}}(x) = 0$, the inner sum over $y$ with $A_{yx} > 0$ is empty and contributes $0$.) In particular, for any fixed $\eta > 0$, the right-hand side of \eqref{eq:quant-bound} is strictly decreasing in $M$, and choosing $\eta = M^{-1/3}$ gives $\lim_{M \to \infty} m_A^{(M)}(x) / M = m_A^\infty(x)$ for all $x \in V$.
+\end{theorem}
+\begin{proof}
+Couple the discrete sampler (Lemma~\ref{lem:sampler}) and the continuous bijection (Lemma~\ref{lem:cont}) on the same probability space by taking $u \sim \mathrm{Unif}([0, 1)^V)$ independent of the arrow stacks $(e_y)_{y \in V}$, and setting $h_0(x) := \lfloor M u_x \rfloor \sim \mathrm{Unif}\{0, \dots, M-1\}$. Write $\theta_x := M u_x - h_0(x) \in [0, 1)$, so $q_y(t) = M(1 - u_y + t_y) - (1 - \theta_y)$. Define $\xi_{yx}(r) := N_{yx}(q_y(r)) - A_{yx} q_y(r)$ for $r \in \{0, \dots, t_{\mathrm{hi}}(y)\}$ (note that $q_y(r)$ and $\xi_{yx}(r)$ depend only on the single coordinate $r = t_y$, not on the remaining coordinates of $t$). For any $t \in \Z_{\ge 0}^V$ with $0 \le t \le t_{\mathrm{hi}}$ and any $x \in V$, the normalized discrepancy
+\[
+  E_x^{(M)}(t, u) \;:=\; \frac{h_0(x) + \sum_{y \in V} N_{yx}(q_y(t_y)) - M t_x}{M} - \Big(y_0(u)_x - \big((I - A^{\mathsf T}) t\big)_x\Big)
+\]
+simplifies algebraically to
+\[
+  E_x^{(M)}(t, u) \;=\; -\frac{\theta_x + \sum_{y \in V} A_{yx}(1 - \theta_y)}{M} + \frac{1}{M}\sum_{y \in V} \xi_{yx}(t_y).
+\]
+Since $0 \le \theta_x < 1$, $0 < 1 - \theta_y \le 1$, and $\sum_y A_{yx} \le 1$, the deterministic rounding term lies in $[-2/M, 0]$.
+
+Define the good routing event and the interior event (with $\phi := \phi^\infty(u)$ and $\varepsilon := \eta + 2/M$):
+\begin{align*}
+  \mathcal{R}(\eta) &\;:=\; \bigcap_{x \in V} \bigcap_{\substack{y \in V \\ A_{yx} > 0}} \bigcap_{r = 0}^{t_{\mathrm{hi}}(y)} \left\{\left|\frac{\xi_{yx}(r)}{M}\right| \le \frac{\eta}{d_{\mathrm{in}}(x)}\right\}, \\
+  \mathcal{I}(\varepsilon) &\;:=\; \Big\{\forall x \in V : \phi_x \le 1 - \varepsilon\Big\} \;\cap\; \Big\{\forall \varnothing \ne S \subseteq V,\; \exists x \in S : \phi_x \ge \sum_{y \in S} A_{xy} + \varepsilon\Big\}.
+\end{align*}
+On $\mathcal{R}(\eta)$, summing over $y$ with $A_{yx} > 0$ gives $|\frac{1}{M}\sum_y \xi_{yx}(t_y)| \le \eta$, and therefore
+\begin{equation}\label{eq:E-range}
+  -\varepsilon \;=\; -\eta - \frac{2}{M} \;\le\; E_x^{(M)}(t, u) \;\le\; \eta \qquad \forall\, 0 \le t \le t_{\mathrm{hi}},\; \forall x \in V.
+\end{equation}
+
+We claim that $T^{(M)}(u) = T^\infty(u)$ on the event $\mathcal{I}(\varepsilon) \cap \mathcal{R}(\eta)$. Write $t^* := T^\infty(u) \le t_{\mathrm{hi}}$. First, for every $x \in V$, $\mathcal{I}(\varepsilon)$ gives $y_0(u)_x - ((I - A^{\mathsf T}) t^*)_x = \phi_x \le 1 - \varepsilon$, so by \eqref{eq:E-range},
+\[
+  \frac{h_0(x) + \sum_y N_{yx}(q_y(t^*_y)) - M t^*_x}{M} \;=\; \phi_x + E_x^{(M)}(t^*, u) \;\le\; 1 - \varepsilon + \eta \;=\; 1 - \frac{2}{M} \;<\; 1 - \frac{1}{M}.
+\]
+Thus $t^*$ is discrete-stabilizing \eqref{eq:stab}, and least action (Lemma~\ref{lem:sampler}) gives $T^{(M)}(u) \le t^*$. Suppose for contradiction that $s := T^{(M)}(u) \le t^*$ has $s \ne t^*$, and put $r := t^* - s \in \Z_{\ge 0}^V \setminus \{0\}$. Set $S := \{x \in V : r_x = \max_z r_z\} \ne \varnothing$. By \eqref{eq:r-to-S} and symmetry $A = A^{\mathsf T}$, $((I - A^{\mathsf T}) r)_x \ge 1 - \sum_{y \in S} A_{xy}$ for all $x \in S$. By $\mathcal{I}(\varepsilon)$, there exists $x_0 \in S$ with $\phi_{x_0} \ge \sum_{y \in S} A_{x_0 y} + \varepsilon$. Since $0 \le s \le t^* \le t_{\mathrm{hi}}$, \eqref{eq:E-range} applies at $s$ and yields
+\[
+  \frac{h_0(x_0) + \sum_y N_{y,x_0}(q_y(s_y)) - M s_{x_0}}{M}
+  \;=\; \phi_{x_0} + \big((I - A^{\mathsf T}) r\big)_{x_0} + E_{x_0}^{(M)}(s, u)
+  \;\ge\; (1 + \varepsilon) - \varepsilon \;=\; 1 \;>\; 1 - \frac{1}{M},
+\]
+contradicting that $s = T^{(M)}(u)$ satisfies \eqref{eq:stab}. Hence $T^{(M)}(u) = T^\infty(u)$ on $\mathcal{I}(\varepsilon) \cap \mathcal{R}(\eta)$.
+
+Consequently, on $\mathcal{I}(\varepsilon) \cap \mathcal{R}(\eta)$ we have $|h^{(M)}(x)/M - \phi_x| = |E_x^{(M)}(t^*, u)| \le \varepsilon$, whereas on the complement both $h^{(M)}(x)/M$ and $\phi_x$ lie in $[0, 1)$, so their difference is at most $1$. Taking expectations gives
+\begin{equation}\label{eq:decomp}
+  \left|\frac{m_A^{(M)}(x)}{M} - m_A^\infty(x)\right| \;\le\; \varepsilon + \PP\big(\mathcal{I}(\varepsilon)^c\big) + \PP\big(\mathcal{R}(\eta)^c\big).
+\end{equation}
+
+To bound $\PP(\mathcal{I}(\varepsilon)^c)$, recall from Lemmas~\ref{lem:dhar} and~\ref{lem:cont} that $\phi \sim \mathrm{Unif}(\mathcal{G}_A^\infty)$ and $\Vol(\mathcal{G}_A^\infty) = \det(I - A)$. For each $x \in V$, $\Vol(\{\phi \in [0, 1)^V : \phi_x > 1 - \varepsilon\}) \le \varepsilon$. For each nonempty $S \subseteq V$, set $c_x(S) := \sum_{y \in S} A_{xy} \in [0, 1]$ and $b_x(S) := \min(1, c_x(S) + \varepsilon)$. Every $\phi \in \mathcal{G}_A^\infty$ lies outside $\prod_{x \in S}[0, c_x(S))$ by Lemma~\ref{lem:01}, so the region of $\mathcal{G}_A^\infty$ where $\phi_x < c_x(S) + \varepsilon$ for all $x \in S$ is contained in $[0, 1)^{V \setminus S} \times (\prod_{x \in S}[0, b_x(S)) \setminus \prod_{x \in S}[0, c_x(S)))$, whose Lebesgue volume is
+\[
+  \prod_{x \in S} b_x(S) - \prod_{x \in S} c_x(S) \;\le\; \sum_{x \in S}\big(b_x(S) - c_x(S)\big) \;\le\; |S|\,\varepsilon.
+\]
+Summing over all $x \in V$ and all nonempty $S \subseteq V$ (using $\sum_{\varnothing \ne S \subseteq V} |S| = n 2^{n-1}$) gives
+\[
+  \PP\big(\mathcal{I}(\varepsilon)^c\big) \;\le\; \frac{n + n 2^{n-1}}{\det(I - A)}\,\varepsilon \;=\; \frac{n(2^{n-1} + 1)}{\det(I - A)}\,\varepsilon.
+\]
+
+To bound $\PP(\mathcal{R}(\eta)^c)$, condition on $u \in [0, 1)^V$. Then $q_y(r) = M - 1 - h_0(y) + M r \le M(t_{\mathrm{hi}}(y) + 1)$ is deterministic, and $N_{yx}(q_y(r)) \sim \mathrm{Binomial}(q_y(r), A_{yx})$ by independence of $u$ and $(e_y)$. Applying Lemma~\ref{lem:hoeff} with $s = M \eta / d_{\mathrm{in}}(x)$ gives
+\[
+  \PP\!\left(\left|\frac{\xi_{yx}(r)}{M}\right| > \frac{\eta}{d_{\mathrm{in}}(x)} \;\middle|\; u\right)
+  \;\le\; 2 \exp\!\left(-\frac{2 M^2 \eta^2}{d_{\mathrm{in}}(x)^2 q_y(r)}\right)
+  \;\le\; 2 \exp\!\left(-\frac{2 M \eta^2}{d_{\mathrm{in}}(x)^2 (t_{\mathrm{hi}}(y) + 1)}\right).
+\]
+Averaging over $u$ and taking a union bound over all $x \in V$, $y \in V$ with $A_{yx} > 0$, and $r \in \{0, \dots, t_{\mathrm{hi}}(y)\}$ gives the second term of \eqref{eq:quant-bound}. Substituting both bounds into \eqref{eq:decomp} completes the proof.
+\end{proof}
+
+\section{Exact Rational Certifications of the Counterexamples}
+
+Every matrix inverse, determinant, cycle sum, and inequality in this section is verified purely over $\Q$ (zero floating-point reliance) by \texttt{work/certify\_reversible.py}.
+
+\subsection{Proof of Theorem~\ref{thm:main} (7-vertex symmetric 7-cycle)}
+Let $P \in \Q^{7 \times 7}$ be defined by \eqref{eq:P1} and $Q = P_{UU}$ on $U = \{0, \dots, 5\}$. Clearly $P = P^{\mathsf T}$, $P_{xy} \ge 0$, and the row sums of $P$ are $k_0^{(P)} = \frac{1}{50}$, $k_1^{(P)} = \dots = k_5^{(P)} = 0$, $k_6^{(P)} = \frac{1}{20}$, while $k_0^{(Q)} = \frac{1}{20}$, $k_1^{(Q)} = \dots = k_4^{(Q)} = 0$, $k_5^{(Q)} = \frac{1}{50}$. Exact Gauss--Jordan elimination over $\Q$ confirms $\det(I - Q) = \frac{1}{400} > 0$, $\det(I - P) = \frac{1}{6250} > 0$, and entrywise nonnegative inverses $G_Q = (I - Q)^{-1} \ge 0$ and $G_P = (I - P)^{-1} \ge 0$ (certifying transience $\rho(Q) < 1$ and $\rho(P) < 1$):
+\begin{align*}
+  G_Q &\;=\; \begin{pmatrix}
+    15 & \frac{29}{2} & 14 & \frac{27}{2} & 13 & \frac{25}{2} \\[2pt]
+    \frac{29}{2} & \frac{319}{20} & \frac{77}{5} & \frac{297}{20} & \frac{143}{10} & \frac{55}{4} \\[2pt]
+    14 & \frac{77}{5} & \frac{84}{5} & \frac{81}{5} & \frac{78}{5} & 15 \\[2pt]
+    \frac{27}{2} & \frac{297}{20} & \frac{81}{5} & \frac{351}{20} & \frac{169}{10} & \frac{65}{4} \\[2pt]
+    13 & \frac{143}{10} & \frac{78}{5} & \frac{169}{10} & \frac{91}{5} & \frac{35}{2} \\[2pt]
+    \frac{25}{2} & \frac{55}{4} & 15 & \frac{65}{4} & \frac{35}{2} & \frac{75}{4}
+  \end{pmatrix}, \\[6pt]
+  G_P &\;=\; \begin{pmatrix}
+    \frac{725}{32} & \frac{1425}{64} & \frac{175}{8} & \frac{1375}{64} & \frac{675}{32} & \frac{1325}{64} & \frac{175}{16} \\[2pt]
+    \frac{1425}{64} & \frac{15249}{640} & \frac{1871}{80} & \frac{14687}{640} & \frac{7203}{320} & \frac{2825}{128} & \frac{355}{32} \\[2pt]
+    \frac{175}{8} & \frac{1871}{80} & \frac{249}{10} & \frac{1953}{80} & \frac{957}{40} & \frac{375}{16} & \frac{45}{4} \\[2pt]
+    \frac{1375}{64} & \frac{14687}{640} & \frac{1953}{80} & \frac{16561}{640} & \frac{8109}{320} & \frac{3175}{128} & \frac{365}{32} \\[2pt]
+    \frac{675}{32} & \frac{7203}{320} & \frac{957}{40} & \frac{8109}{320} & \frac{4281}{160} & \frac{1675}{64} & \frac{185}{16} \\[2pt]
+    \frac{1325}{64} & \frac{2825}{128} & \frac{375}{16} & \frac{3175}{128} & \frac{1675}{64} & \frac{3525}{128} & \frac{375}{32} \\[2pt]
+    \frac{175}{16} & \frac{355}{32} & \frac{45}{4} & \frac{365}{32} & \frac{185}{16} & \frac{375}{32} & \frac{125}{8}
+  \end{pmatrix}.
+\end{align*}
+The graph of $Q$ has $7$ simple directed cycles: the two self-loops $(0)$ ($w = \frac{9}{20}$) and $(5)$ ($w = \frac{12}{25}$), and the five path $2$-cycles $(i, i+1)$ ($0 \le i \le 4$, each $w = \frac{1}{4}$). The graph of $P$ has $12$ simple directed cycles: the $7$ cycles of $Q$, the self-loop $(6)$ ($w = \frac{9}{10}$), the two $2$-cycles $(0, 6)$ ($w = \frac{9}{10000}$) and $(5, 6)$ ($w = \frac{1}{2500}$), and the two orientations of the full $7$-cycle $(0, 1, 2, 3, 4, 5, 6)$ (each $w = (\frac{1}{2})^5 \cdot \frac{3}{100} \cdot \frac{1}{50} = \frac{3}{160000}$). Evaluating Theorem~\ref{thm:cyc-adj} exactly over $\Q$ produces
+\begin{align*}
+  m_Q^\infty &\;=\; \left(\frac{29}{32},\;\frac{59}{80},\;\frac{59}{80},\;\frac{59}{80},\;\frac{59}{80},\;\frac{331}{400}\right)^{\!\mathsf T}, \\
+  m_P^\infty &\;=\; \left(\frac{23669}{25600},\;\frac{1889}{2560},\;\frac{1889}{2560},\;\frac{1889}{2560},\;\frac{1889}{2560},\;\frac{10417}{12800},\;\frac{12343}{12800}\right)^{\!\mathsf T}.
+\end{align*}
+Hence the difference $d := m_P^\infty|_U - m_Q^\infty$ is
+\[
+  d \;=\; \left(\frac{469}{25600},\;\frac{1}{2560},\;\frac{1}{2560},\;\frac{1}{2560},\;\frac{1}{2560},\;-\frac{7}{512}\right)^{\!\mathsf T}
+  \;=\; \frac{1}{25600}\big(469,\; 10,\; 10,\; 10,\; 10,\; -350\big)^{\mathsf T}.
+\]
+Dotting $d$ with column $5$ of $G_Q$, namely $G_Q(\cdot, 5) = \frac{1}{4}(50, 55, 60, 65, 70, 75)^{\mathsf T}$ (whose entries sum to $\frac{375}{4}$), gives the exact identity \eqref{eq:exact-gap}:
+\begin{align*}
+  \big(G_Q^{\mathsf T} d\big)_5
+  &\;=\; \frac{50(469) + (55 + 60 + 65 + 70)(10) + 75(-350)}{4 \times 25600} \\
+  &\;=\; \frac{23450 + 2500 - 26250}{102400} \;=\; -\frac{300}{102400} \;=\; -\frac{3}{1024}.
+\end{align*}
+(For completeness, the full vector $v := G_Q^{\mathsf T} d$ is $(\frac{321}{2560}, \frac{2593}{25600}, \frac{489}{6400}, \frac{1299}{25600}, \frac{311}{12800}, -\frac{3}{1024})^{\mathsf T}$, with positive total mass $\1^{\mathsf T} d = \frac{159}{25600}$ and positive killing-weighted form $k_P|_U^{\mathsf T} v = \frac{1}{50}\cdot\frac{321}{2560} = \frac{321}{128000}$.)
+
+To prove part~(2) for all $M \ge M_0 := 10^{28}$, choose the integer vectors
+\[
+  t_{\mathrm{hi}}(Q) \;=\; (124, 134, 140, 143, 144, 141)^{\mathsf T}, \qquad
+  t_{\mathrm{hi}}(P) \;=\; (170, 178, 184, 188, 189, 188, 101)^{\mathsf T}.
+\]
+Direct multiplication over $\Q$ verifies
+\begin{align*}
+  (I - Q) t_{\mathrm{hi}}(Q) &\;=\; \Big(\frac{6}{5},\; 2,\; \frac{3}{2},\; 1,\; 2,\; \frac{33}{25}\Big)^{\!\mathsf T} \;\ge\; \1, \\
+  (I - P) t_{\mathrm{hi}}(P) &\;=\; \Big(\frac{147}{100},\; 1,\; 1,\; \frac{3}{2},\; 1,\; \frac{31}{25},\; \frac{31}{25}\Big)^{\!\mathsf T} \;\ge\; \1.
+\end{align*}
+Apply Theorem~\ref{thm:conv} with $\eta_P := \frac{1}{2 \cdot 10^{11}}$ and $\eta_Q := \frac{1}{6 \cdot 10^9}$ at $M \ge M_0 = 10^{28}$:
+\begin{itemize}
+  \item For $P$ ($n_P = 7$, $\det(I - P) = \frac{1}{6250}$, $\max_x d_{\mathrm{in}}(x) = 3$, $\max_y (t_{\mathrm{hi}}(y) + 1) = 190$): $\varepsilon_P = \eta_P + \frac{2}{M} \le \frac{1}{2 \cdot 10^{11}} + \frac{2}{10^{28}}$, and the interior-boundary factor is $1 + \frac{7 \cdot 65}{1/6250} = 2{,}843{,}751$, contributing at most $1.421876 \times 10^{-5}$. Every Hoeffding exponent satisfies
+  \[
+    \frac{2 M \eta_P^2}{d_{\mathrm{in}}(x)^2 (t_{\mathrm{hi}}(y) + 1)} \;\ge\; \frac{2 \cdot 10^{28}}{4 \cdot 10^{22} \cdot 9 \cdot 190} \;=\; \frac{500000}{1710} \;>\; 292 \;>\; 200,
+  \]
+  so using the purely rational bound $e^{-x} \le 2^{-200}$ (as $e > 2$) for every $x \ge 200$, the routing sum is at most $\sum_{x,y : P_{yx} > 0} 2(t_{\mathrm{hi}}(y) + 1) \cdot 2^{-200} < 4 \times 10^{-57}$. Thus $\max_x |m_P^{(M)}(x)/M - m_P^\infty(x)| \le \delta_P(M_0) < 1.422 \times 10^{-5}$.
+  \item For $Q$ ($n_Q = 6$, $\det(I - Q) = \frac{1}{400}$, $\max_x d_{\mathrm{in}}(x) = 2$, $\max_y (t_{\mathrm{hi}}(y) + 1) = 145$): $\varepsilon_Q \le \frac{1}{6 \cdot 10^9} + \frac{2}{10^{28}}$, the interior factor is $1 + \frac{6 \cdot 33}{1/400} = 79{,}201$, contributing at most $1.320017 \times 10^{-5}$, and every Hoeffding exponent exceeds $9 \times 10^5 > 200$, giving routing sum $< 3 \times 10^{-57}$. Thus $\max_x |m_Q^{(M)}(x)/M - m_Q^\infty(x)| \le \delta_Q(M_0) < 1.321 \times 10^{-5}$.
+\end{itemize}
+Therefore, since every entry of $G_Q(\cdot, 5)$ is nonnegative and $\sum_{x \in U} G_Q(x, 5) = \frac{375}{4}$, for every $M \ge 10^{28}$,
+\begin{align*}
+  \frac{1}{M}\Big(G_Q^{\mathsf T}\big(m_P^{(M)}|_U - m_Q^{(M)}\big)\Big)_5
+  &\;\le\; -\frac{3}{1024} + \frac{375}{4}\big(\delta_P(M_0) + \delta_Q(M_0)\big) \\
+  &\;<\; -0.00292968 + 0.00257053 \;<\; -\frac{3}{10240} \;<\; 0,
+\end{align*}
+where the exact rational inequality $\frac{375}{4}(\delta_P(M_0) + \delta_Q(M_0)) < \frac{3}{1024}$ (in fact $< \frac{9}{10} \cdot \frac{3}{1024}$) is certified over $\Q$ in \texttt{work/certify\_reversible.py}. This proves Theorem~\ref{thm:main}. \hfill$\square$
+
+\subsection{Self-loop absorption and proofs of Corollaries~\ref{cor:zsl7} and~\ref{cor:zsl11}}
+
+\begin{lemma}[\prv; Self-Loop Absorption]\label{lem:selfloop}
+Let $(P, (K_x)_{x \in V})$ be any finite transient Manna network. Since $\rho(P) < 1$, $P_{xx} < 1$ for all $x \in V$. Define the zero-diagonal transient substochastic matrix $\widetilde{P}$ by $\widetilde{P}_{xx} := 0$ and $\widetilde{P}_{xy} := P_{xy}/(1 - P_{xx})$ ($x \ne y$). For each $x \in V$, let $\widetilde{K}_x(h, k)$ be the probability that starting site $x$ in stored state $h \in \{0, \dots, B_x\}$ with one arriving chip and stabilizing only local transitions of $K_x$ and self-loops $(x \to x)$ (each emitted chip returns to $x$ with probability $P_{xx}$ and escapes with probability $1 - P_{xx}$) terminates in stored state $k$. Then:
+\begin{enumerate}
+  \item Each $\widetilde{K}_x$ is an irreducible stored-chip Markov chain on $\{0, \dots, B_x\}$ ($\widetilde{K}_x(h, k) = 0$ for $k > h + 1$).
+  \item If $P$ is reversible with weights $(\mu_x)$, then $\widetilde{P}$ is reversible with weights $\widetilde{\mu}_x := \mu_x (1 - P_{xx}) > 0$.
+  \item The stationary laws coincide: $\pi_{\widetilde{P}} = \pi_P$, and for every $U \subset V$ with $Q = P_{UU}$ and $\widetilde{Q} = \widetilde{P}_{UU}$,
+  \[
+    \Big(G_{\widetilde{Q}}^{\mathsf T}\big(m_{\widetilde{P}}|_U - m_{\widetilde{Q}}\big)\Big)_u \;=\; (1 - Q_{uu})\,\Big(G_Q^{\mathsf T}\big(m_P|_U - m_Q\big)\Big)_u \qquad (u \in U).
+  \]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) When one chip arrives at $x$ in state $h$ and local stabilization ends in state $k$ with $E \ge 0$ escaped chips, chip conservation gives $h + 1 = k + E$, so $k \le h + 1$ (and $E = h + 1 - k$ depends only on $h, k$, matching the stored-chip emission law). Because $P_{xx} < 1$, local stabilization terminates a.s.: after $r$ local transitions ending in stored state $h_r \in \{0, \dots, B_x\}$, the total number of chips emitted is $r + h_0 - h_r \ge r - B_x$, each escaping independently with probability $1 - P_{xx} > 0$, so by the strong law of large numbers the escaped count eventually exceeds $1 + B_x \ge 1 + h_0 - h_r$, forcing the pending count at $x$ to reach $0$ in finitely many steps. Moreover, every one-step transition $h \to k$ of $K_x$ followed by all $h + 1 - k$ emitted chips escaping yields $\widetilde{K}_x(h, k) \ge (1 - P_{xx})^{h+1-k} K_x(h, k)$, so irreducibility of $K_x$ implies irreducibility of $\widetilde{K}_x$.
+
+(2) For $x \ne y$, $\widetilde{\mu}_x \widetilde{P}_{xy} = \mu_x (1 - P_{xx}) \frac{P_{xy}}{1 - P_{xx}} = \mu_x P_{xy} = \mu_y P_{yx} = \widetilde{\mu}_y \widetilde{P}_{yx}$.
+
+(3) By abelianness, executing all local self-loops at a site before moving escaped chips along $\widetilde{P}_{x,\cdot}$ gives the exact same single-addition transition operators $A_j^{(\widetilde{P})} = A_j^{(P)}$, hence $\pi_{\widetilde{P}} = \pi_P$ (and likewise $\pi_{\widetilde{Q}} = \pi_Q$). Finally, writing $D_U := \operatorname{diag}(1 - Q_{xx})_{x \in U}$, we have $I - \widetilde{Q} = D_U^{-1}(I - Q)$, so $G_{\widetilde{Q}} = G_Q D_U$ and $G_{\widetilde{Q}}^{\mathsf T} = D_U G_Q^{\mathsf T}$, giving the stated coordinatewise identity.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:zsl7}]
+Apply Lemma~\ref{lem:selfloop} to the $7$-vertex symmetric network $(P, \mathrm{thr}_M)$ of Theorem~\ref{thm:main}. Since $1 - P_{55} = 1 - \frac{12}{25} = \frac{13}{25}$, every $M \ge 10^{28}$ satisfies $(G_{\widetilde{Q}}^{\mathsf T}(m_{\widetilde{P}}^{(M)}|_U - m_{\widetilde{Q}}^{(M)}))_5 = \frac{13}{25}(G_Q^{\mathsf T}(m_P^{(M)}|_U - m_Q^{(M)}))_5 < 0$, with scaled limit $\frac{13}{25}\cdot(-\frac{3}{1024}) = -\frac{39}{25600}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:zsl11}]
+Let $P_{\mathrm{zsl}} \in \Q^{11 \times 11}$ be given by \eqref{eq:Pzsl} and $Q_{\mathrm{zsl}} = (P_{\mathrm{zsl}})_{UU}$. Directly from \eqref{eq:Pzsl}, $P_{\mathrm{zsl}} = P_{\mathrm{zsl}}^{\mathsf T}$, $\operatorname{diag}(P_{\mathrm{zsl}}) = 0$, and the killing vector of $P_{\mathrm{zsl}}$ is $k_0 = \frac{1}{40}$, $k_{10} = \frac{191}{200}$, and $k_i = 0$ for all $i \notin \{0, 10\}$. Exact Gauss--Jordan elimination over $\Q$ (\texttt{work/certify\_reversible.py}) certifies $\det(I - Q_{\mathrm{zsl}}) = \frac{21087}{5 \cdot 10^7} > 0$, $\det(I - P_{\mathrm{zsl}}) = \frac{32748111}{8 \cdot 10^{10}} > 0$, entrywise nonnegative inverses $G_{Q_{\mathrm{zsl}}} \ge 0$ and $G_{P_{\mathrm{zsl}}} \ge 0$, and column $5$ of $G_{Q_{\mathrm{zsl}}}$:
+\[
+  G_{Q_{\mathrm{zsl}}}(\cdot, 5) \;=\; \Big(\frac{25}{2},\;\frac{55}{4},\;15,\;\frac{65}{4},\;\frac{35}{2},\;\frac{75}{4},\;\frac{25}{2},\;\frac{25}{2},\;\frac{75}{4},\;\frac{75}{4}\Big)^{\!\mathsf T},
+  \qquad \sum_{x=0}^9 G_{Q_{\mathrm{zsl}}}(x, 5) \;=\; \frac{625}{4}.
+\]
+Evaluating Theorem~\ref{thm:cyc-adj} over the $15$ simple directed cycles of $Q_{\mathrm{zsl}}$ and $19$ simple directed cycles of $P_{\mathrm{zsl}}$ yields
+\begin{align*}
+  m_{Q_{\mathrm{zsl}}}^\infty &\;=\; \Big(\frac{29}{32},\;\frac{59}{80},\;\frac{59}{80},\;\frac{59}{80},\;\frac{59}{80},\;\frac{331}{400},\;\frac{3801}{5680},\;\frac{3801}{5680},\;\frac{1461}{2200},\;\frac{1461}{2200}\Big)^{\!\mathsf T}, \\
+  m_{P_{\mathrm{zsl}}}^\infty|_U &\;=\; \Big(\frac{22551}{24848},\;\frac{5727}{7765},\;\frac{5727}{7765},\;\frac{5727}{7765},\;\frac{5727}{7765},\;\frac{32088}{38825},\;\frac{3801}{5680},\;\frac{3801}{5680},\;\frac{1461}{2200},\;\frac{1461}{2200}\Big)^{\!\mathsf T},
+\end{align*}
+giving $(G_{Q_{\mathrm{zsl}}}^{\mathsf T}(m_{P_{\mathrm{zsl}}}^\infty|_U - m_{Q_{\mathrm{zsl}}}^\infty))_5 = -\frac{15}{49696} \approx -3.01835 \times 10^{-4} < 0$. Finally, the integer vectors
+\begin{align*}
+  t_{\mathrm{hi}}(Q_{\mathrm{zsl}}) &= (207, 218, 227, 233, 235, 235, 213, 213, 241, 241)^{\mathsf T}, \\
+  t_{\mathrm{hi}}(P_{\mathrm{zsl}}) &= (214, 226, 235, 240, 243, 243, 221, 221, 249, 249, 12)^{\mathsf T}
+\end{align*}
+satisfy $(I - Q_{\mathrm{zsl}}) t_{\mathrm{hi}}(Q_{\mathrm{zsl}}) \ge \1$ and $(I - P_{\mathrm{zsl}}) t_{\mathrm{hi}}(P_{\mathrm{zsl}}) \ge \1$. Applying Theorem~\ref{thm:conv} with $\eta_P = \frac{1}{4 \cdot 10^{13}}$, $\eta_Q = \frac{1}{2 \cdot 10^{13}}$, and $M \ge M_1 := 10^{33}$ (where every Hoeffding exponent exceeds $312 > 200$) certifies purely over $\Q$ that
+\[
+  \frac{625}{4}\big(\delta_{P_{\mathrm{zsl}}}(M_1) + \delta_{Q_{\mathrm{zsl}}}(M_1)\big) \;<\; 2.027 \times 10^{-4} \;<\; \frac{15}{49696} \;<\; 3.019 \times 10^{-4},
+\]
+so $(G_{Q_{\mathrm{zsl}}}^{\mathsf T}(m_{P_{\mathrm{zsl}}}^{(M)}|_U - m_{Q_{\mathrm{zsl}}}^{(M)}))_5 < 0$ for every $M \ge 10^{33}$.
+\end{proof}
+
+\section{Exact Path Formula and Surviving Positive Theorems}
+
+\subsection{Proof of Theorem~\ref{thm:path} (Exact path formula)}
+Let $Q$ be a symmetric transient substochastic matrix supported on the path $0 - 1 - \dots - (n-1)$ ($n \ge 3$) with $q_r := Q_{r, r+1} = Q_{r+1, r} > 0$ ($0 \le r \le n-2$) and arbitrary $Q_{rr} \ge 0$. Write $G := G_Q = (I - Q)^{-1}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:path}]
+Consider $Q(t) := Q + t(E_{0, n-1} + E_{n-1, 0})$ as $t \to 0$. The simple directed cycles of $Q(t)$ whose contribution to $\Lambda_{Q(t)}$ has a nonzero derivative at $t = 0$ are:
+\begin{enumerate}
+  \item the two orientations of the full $n$-cycle $(0, 1, \dots, n-1, 0)$, each of weight $t \prod_{r=0}^{n-2} q_r$, contributing $2 (\prod_{r=0}^{n-2} q_r)\, \adj(G) = 2 (\prod_{r=0}^{n-2} q_r)\det(G)\,(I - Q)$ to $\frac{\partial \Lambda_Q}{\partial q_{0, n-1}}$;
+  \item the $n - 1$ path $2$-cycles $e_r = \{r, r+1\}$ ($0 \le r \le n-2$), each of weight $q_r^2$, contributing $M_r := q_r^2\, \iota_{e_r} \frac{\partial}{\partial t}\big|_{t=0} \adj((G(t))_{e_r, e_r}) \iota_{e_r}^{\mathsf T}$.
+\end{enumerate}
+(Self-loops $(r)$ have $\adj((G(t))_{\{r\}})= (1)$, constant in $t$, and the new $2$-cycle $(0, n-1)$ has weight $t^2 = O(t^2)$.)
+
+For the first term, Cramer's rule applied to the $(0, n-1)$ cofactor of the tridiagonal matrix $I - Q$ (whose subdiagonal entries are $-q_r$, giving a triangular $(n-1)\times(n-1)$ submatrix) yields $G(0, n-1) = \det(G) \prod_{r=0}^{n-2} q_r$. Multiplying on the left and right by $G$ therefore gives
+\[
+  G \cdot \Big[2 \Big(\prod_{r=0}^{n-2} q_r\Big)\det(G)\,(I - Q)\Big] \cdot G \;=\; 2\, G(0, n-1)\, G.
+\]
+
+Now fix an edge $e_r = \{r, r+1\}$ ($0 \le r \le n-2$) and set $\alpha_R := G(r, r+1) / G(r, r)$ and $\alpha_L := G(r, r+1) / G(r+1, r+1)$. Because $e_r$ is a bridge separating $\{0, \dots, r\}$ from $\{r+1, \dots, n-1\}$, the strong Markov property of the $Q$-walk gives the exact factorization
+\begin{equation}\label{eq:path-markov}
+  G(a, b) \;=\; \frac{G(a, r)\, G(r, r+1)\, G(r+1, b)}{G(r, r)\, G(r+1, r+1)} \qquad (0 \le a \le r < r+1 \le b \le n-1),
+\end{equation}
+and in particular $G(r+1, a) = \alpha_R G(r, a)$ for $a \le r$ and $G(r, b) = \alpha_L G(r+1, b)$ for $b \ge r+1$. Differentiating $G(t) = (I - Q(t))^{-1}$ at $t = 0$ gives $G'(a, b) = G(a, 0) G(n-1, b) + G(a, n-1) G(0, b)$, so
+\begin{align*}
+  G'(r, r) &= 2 G(r, 0) G(r, n-1) = 2 \alpha_L G(r, 0) G(r+1, n-1), \\
+  G'(r+1, r+1) &= 2 G(r+1, 0) G(r+1, n-1) = 2 \alpha_R G(r, 0) G(r+1, n-1), \\
+  G'(r, r+1) &= G(r, 0) G(r+1, n-1) + G(r, n-1) G(r+1, 0) \\
+             &= (1 + \alpha_L \alpha_R)\, G(r, 0) G(r+1, n-1).
+\end{align*}
+Since $\adj\bigl(\begin{smallmatrix} G_{rr} & G_{r,r+1} \\ G_{r,r+1} & G_{r+1,r+1} \end{smallmatrix}\bigr) = \bigl(\begin{smallmatrix} G_{r+1,r+1} & -G_{r,r+1} \\ -G_{r,r+1} & G_{rr} \end{smallmatrix}\bigr)$, the $2 \times 2$ block of $M_r$ on $e_r$ is
+\[
+  (M_r)_{e_r, e_r} \;=\; q_r^2\, G(r, 0)\, G(r+1, n-1)\, \begin{pmatrix} 2 \alpha_R & -(1 + \alpha_L \alpha_R) \\ -(1 + \alpha_L \alpha_R) & 2 \alpha_L \end{pmatrix}.
+\]
+Take any $0 \le i \le j \le n-1$. We compute $(G M_r G)_{ij} = \big(G(i, r),\, G(i, r+1)\big)\, (M_r)_{e_r, e_r}\, \big(G(j, r),\, G(j, r+1)\big)^{\mathsf T}$:
+\begin{itemize}
+  \item If $r \ge j$, then $i \le j \le r$, so $(G(i, r), G(i, r+1)) = G(i, r)(1, \alpha_R)$ and $(G(j, r), G(j, r+1)) = G(j, r)(1, \alpha_R)$. Direct evaluation gives $(1, \alpha_R) \bigl(\begin{smallmatrix} 2\alpha_R & -(1+\alpha_L\alpha_R) \\ -(1+\alpha_L\alpha_R) & 2\alpha_L \end{smallmatrix}\bigr) \binom{1}{\alpha_R} = 2\alpha_R - 2\alpha_R(1 + \alpha_L \alpha_R) + 2\alpha_L \alpha_R^2 = 0$. By symmetry the same vanishing holds if $r < i$.
+  \item If $i \le r < j$, then $(G(i, r), G(i, r+1)) = G(i, r)(1, \alpha_R)$ and $(G(j, r), G(j, r+1)) = G(j, r+1)(\alpha_L, 1)$, and
+  \[
+    (1, \alpha_R)\begin{pmatrix} 2\alpha_R & -(1+\alpha_L\alpha_R) \\ -(1+\alpha_L\alpha_R) & 2\alpha_L \end{pmatrix}\begin{pmatrix} \alpha_L \\ 1 \end{pmatrix}
+    \;=\; 4\alpha_L\alpha_R - (1 + \alpha_L\alpha_R)^2 \;=\; -(1 - \alpha_L\alpha_R)^2.
+  \]
+  Deleting edge $e_r$ splits the path into left and right subpaths with endpoint Green values $g_L, g_R > 0$. By $2 \times 2$ block inversion,
+  \[
+    \begin{pmatrix} G_{rr} & G_{r,r+1} \\ G_{r,r+1} & G_{r+1,r+1} \end{pmatrix}
+    \;=\; \begin{pmatrix} g_L^{-1} & -q_r \\ -q_r & g_R^{-1} \end{pmatrix}^{-1}
+    \;=\; \frac{1}{1 - q_r^2 g_L g_R}\begin{pmatrix} g_L & q_r g_L g_R \\ q_r g_L g_R & g_R \end{pmatrix}.
+  \]
+  Hence $1 - \alpha_L \alpha_R = 1 - q_r^2 g_L g_R = \frac{G(r, r+1)}{q_r G(r, r) G(r+1, r+1)}$, so $q_r^2(1 - \alpha_L \alpha_R)^2 = \frac{G(r, r+1)^2}{G(r, r)^2 G(r+1, r+1)^2}$. Applying \eqref{eq:path-markov} twice---to $(0, n-1)$ and to $(i, j)$---gives
+  \begin{align*}
+    (G M_r G)_{ij}
+    &\;=\; -\frac{G(0, r) G(r, r+1) G(r+1, n-1)}{G(r, r) G(r+1, r+1)} \cdot \frac{G(i, r) G(r, r+1) G(r+1, j)}{G(r, r) G(r+1, r+1)} \\
+    &\;=\; -G(0, n-1)\, G(i, j).
+  \end{align*}
+\end{itemize}
+Summing over the exactly $|i - j|$ edges $r \in \{i, \dots, j-1\}$ separating $i$ and $j$ yields
+\[
+  B^{(0, n-1)}_{ij}(Q) \;=\; 2\, G(0, n-1)\, G(i, j) - |i - j|\, G(0, n-1)\, G(i, j) \;=\; G(0, n-1)\, G(i, j)\,\big(2 - |i - j|\big).
+\]
+By symmetry of $B^{(0, n-1)}(Q)$, \eqref{eq:path-formula} holds for all $0 \le i, j \le n-1$. The $2 \times 2$ determinant on $\{0, n-1\}$ is $(2 G_{0,n-1} G_{00})(2 G_{0,n-1} G_{n-1,n-1}) - ((2 - (n-1)) G_{0,n-1}^2)^2 = G_{0,n-1}^2 G_{00} G_{n-1,n-1}(4 - (n-3)^2\rho^2)$, completing the proof.
+\end{proof}
+
+\begin{remark}\label{rem:onset}
+For $Q$ on the $6$-vertex path of Theorem~\ref{thm:main}, \texttt{work/certify\_reversible.py} directly verifies \eqref{eq:path-formula} at all $36$ entries over $\Q$, and evaluating the $\{0, 5\}$-quadratic form at $a = (3, 0, 0, 0, 0, 2)^{\mathsf T}$ (matching $P_{06} : P_{56} = 3 : 2$) yields $a^{\mathsf T} B^{(0,5)}(Q) a = -375 < 0$. By \eqref{eq:KUU-id} above, this infinitesimal negative direction drives the finite violation \eqref{eq:exact-gap}.
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{thm:positive} (Surviving positive theorems)}
+
+\begin{proof}[Proof of Theorem~\ref{thm:positive}]
+\emph{Part (1).} Let $P = P^{\mathsf T}$ be symmetric transient substochastic on $V = U \sqcup \{w\}$, $Q = P_{UU}$, $G_Q = (I - Q)^{-1}$, $G_P = (I - P)^{-1}$. Since $P$ and $Q$ are symmetric with spectral radius $< 1$, both $I - Q$ and $G_Q$ are symmetric positive definite. Set $v := G_Q P_{Uw} \in \R_{\ge 0}^U$ and $g_{ww} := G_P(w, w) > 0$. By block inversion of $I - P$,
+\[
+  (G_P)_{UU} \;=\; G_Q + g_{ww} v v^{\mathsf T}, \qquad (G_P)_{Uw} \;=\; g_{ww} v.
+\]
+We analyze each simple directed cycle $C$ of $P$ in \eqref{eq:Lambda-def} separately:
+\begin{itemize}
+  \item \emph{Case 1: $C \subset U$.} Set $A := V(C)$, $Y := (G_Q)_{AA} \succ 0$, and $v_A := v|_A$. Then $(G_P)_{AA} = Y + g_{ww} v_A v_A^{\mathsf T}$. By the matrix determinant lemma and Sherman--Morrison formula, $\det(Y + g_{ww} v_A v_A^{\mathsf T}) = \det(Y)(1 + g_{ww} v_A^{\mathsf T} Y^{-1} v_A)$ and
+  \[
+    \adj\!\big((G_P)_{AA}\big) - \adj(Y) \;=\; g_{ww} \det(Y)\Big[(v_A^{\mathsf T} Y^{-1} v_A)\, Y^{-1} - (Y^{-1} v_A)(Y^{-1} v_A)^{\mathsf T}\Big].
+  \]
+  For any $z \in \R^A$, Cauchy--Schwarz in the positive-definite inner product $\langle \cdot, \cdot \rangle_{Y^{-1}}$ gives $(v_A^{\mathsf T} Y^{-1} v_A)(z^{\mathsf T} Y^{-1} z) \ge (z^{\mathsf T} Y^{-1} v_A)^2$, so $\adj((G_P)_{AA}) - \adj(Y) \succeq 0$. Moreover, multiplying on the right by $v_A$ gives $(\adj((G_P)_{AA}) - \adj(Y)) v_A = g_{ww} \det(Y)[(v_A^{\mathsf T} Y^{-1} v_A)(Y^{-1} v_A) - (Y^{-1} v_A)(v_A^{\mathsf T} Y^{-1} v_A)] = 0$.
+  \item \emph{Case 2: $w \in V(C)$.} If $V(C) = \{w\}$, then $C$ contributes $0$ to both $(\Lambda_P)_{UU}$ and $(\Lambda_P)_{Uw}$. Otherwise write $V(C) = A_0 \sqcup \{w\}$ with $A_0 \subseteq U$ nonempty, $Y := (G_Q)_{A_0 A_0} \succ 0$, and $v_0 := v|_{A_0}$. The block matrix $(G_P)_{V(C), V(C)}$ factors as
+  \[
+    (G_P)_{V(C), V(C)} \;=\; \begin{pmatrix} Y + g_{ww} v_0 v_0^{\mathsf T} & g_{ww} v_0 \\ g_{ww} v_0^{\mathsf T} & g_{ww} \end{pmatrix}
+    \;=\; \begin{pmatrix} I & v_0 \\ 0 & 1 \end{pmatrix} \begin{pmatrix} Y & 0 \\ 0 & g_{ww} \end{pmatrix} \begin{pmatrix} I & 0 \\ v_0^{\mathsf T} & 1 \end{pmatrix},
+  \]
+  so $\det((G_P)_{V(C), V(C)}) = g_{ww} \det(Y)$ and
+  \[
+    \adj\!\big((G_P)_{V(C), V(C)}\big) \;=\; g_{ww} \det(Y)\begin{pmatrix} Y^{-1} & -Y^{-1} v_0 \\ -v_0^{\mathsf T} Y^{-1} & g_{ww}^{-1} + v_0^{\mathsf T} Y^{-1} v_0 \end{pmatrix}.
+  \]
+  Its $A_0 \times A_0$ block is $g_{ww} \adj(Y) \succeq 0$, and its contribution to $(\Lambda_P)_{UU} v + (\Lambda_P)_{Uw}$ is $g_{ww}\adj(Y) v_0 - g_{ww}\adj(Y) v_0 = 0$.
+\end{itemize}
+Summing over all simple directed cycles $C$ shows both that $(\Lambda_P)_{UU} - \Lambda_Q \succeq 0$ and that
+\[
+  \big((\Lambda_P)_{UU} - \Lambda_Q\big)\, G_Q P_{Uw} + (\Lambda_P)_{Uw} \;=\; 0.
+\]
+Using Theorem~\ref{thm:cyc-adj} and $\1_U = G_Q k_Q = G_Q(k_P|_U + P_{Uw})$, we obtain
+\[
+  2\big(m_P^\infty|_U - m_Q^\infty\big)
+  \;=\; \big((\Lambda_P)_{UU} - \Lambda_Q\big)\1_U + (\Lambda_P)_{Uw}
+  \;=\; \big((\Lambda_P)_{UU} - \Lambda_Q\big)\, G_Q k_P|_U.
+\]
+Multiplying on the left by $G_Q$ proves \eqref{eq:KUU-id}, and dotting with $k_P|_U$ yields \eqref{eq:weighted-pos} since $(\Lambda_P)_{UU} - \Lambda_Q \succeq 0$.
+
+\emph{Part (2).} Let $U = \{0\} \subset V$ and let $(P, (K_x)_{x \in V})$ be any finite transient Manna network. Apply Lemma~\ref{lem:selfloop} to obtain the zero-diagonal network $(\widetilde{P}, (\widetilde{K}_x)_{x \in V})$ with $\pi_{\widetilde{P}} = \pi_P$ and $\pi_{\widetilde{Q}} = \pi_Q$. Since $\widetilde{Q} = (0)$ is a $1 \times 1$ zero matrix, $\pi_{\widetilde{Q}} = \widetilde{\nu}_0$ is simply the unique invariant distribution of the single-site chain $\widetilde{K}_0$. By Theorem~4.2 and Corollary~4.4 of~\cite{phase1} (transparent store removal with an equilibrium reserve $r \sim \widetilde{\nu}_0$ satisfying $r \le \eta(0)$ pathwise under the coupled stationary measure of $\widetilde{P}$), we have $\widetilde{\nu}_0 \st \pi_{\widetilde{P}}|_0$, hence $\pi_Q \st \pi_P|_0$.
+\end{proof}
+
+\section{Numerical Cross-Checks and Remaining Open Questions}
+
+Although the proofs of Theorems~\ref{thm:main}--\ref{thm:positive} and Corollaries~\ref{cor:zsl7}--\ref{cor:zsl11} are completely analytic and verified over $\Q$ in \texttt{work/certify\_reversible.py}, we also performed independent numerical cross-checks (\num):
+\begin{itemize}
+  \item \emph{Direct continuous fundamental-domain sampling.} Independently sampling $\phi \sim \mathrm{Unif}(\mathcal{G}_P^\infty)$ via Lemma~\ref{lem:cont} ($2 \times 10^5$ i.i.d.\ draws) on the $7$-vertex matrix \eqref{eq:P1} reproduces all entries of $m_Q^\infty$ and $m_P^\infty$ within Monte Carlo noise ($\le 1.7 \times 10^{-3}$) and confirms $v_5 < 0$.
+  \item \emph{Direct discrete threshold-$M$ sandpile simulations.} On the $13$-vertex symmetric cycle ($n = 12$, $k_0 = 0.05$, $c_0 = 0.03$, $d = 0.02$, $P_{ww} = 0.90$, where exact cycle-adjugate gives $v_{11}^\infty = -0.060502$ and $L_Q^\infty = 153.8478$), direct multinomial simulation of the exact discrete stationary sampler (Lemma~\ref{lem:sampler}) gives $v_{11}^{(M)} / M = +1.252$ ($M = 10^3$), $+0.469$ ($M = 10^4$), $+0.219$ ($M = 10^5$), $+0.074$ ($M = 10^6$), $+0.056$ ($M = 10^7$), $-0.088 \pm 0.069$ ($M = 10^8$), and $-0.088 \pm 0.069$ ($M = 10^9$), directly witnessing the $O(M^{-1/2})$ convergence to $v_{11}^\infty = -0.0605$ and sign reversal at finite $M$. Analogous simulations on a zero-self-loop $11$-vertex integer reversible cycle with $K_x = \mathrm{thr}_{K \mu_x}$ ($v_9^\infty = -13.938$) descend monotonically from $+470.3$ ($K = 1$) to $-2.0 \pm 5.5$ ($K = 10^4$).
+  \item \emph{Why small $M$ (including SSM, $M = 2$) stayed positive on these cycles.} Exact solves via \texttt{work/stat} on the $7$-, $8$-, and $9$-vertex symmetric and zero-self-loop reversible cycles give strictly positive $(G_Q^{\mathsf T}(m_P^{(2)}|_U - m_Q^{(2)}))_u$ for SSM ($M = 2$): for example, on \eqref{eq:P1} exact SSM gives $\min_u v_u = +1.364157$ and $v_5 = +1.525413 > 0$. The diffusive $O(M^{-1/2})$ fluctuation shift in $(P, \mathrm{thr}_M)$ is positive and dominates the negative $O(1)$ continuous-limit term until $M$ is large.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Property for reversible induced domains $Q = P_{UU}$ & Status & Reference \\
+\midrule
+Class-wide reversible induced-domain \textup{(M)} & \textbf{FALSE} (\prv) & Theorem~\ref{thm:main} ($|V|=7$) \\
+Zero-self-loop reversible induced-domain \textup{(M)} & \textbf{FALSE} (\prv) & Corollary~\ref{cor:zsl7} ($|V|=7$) \\
+Zero-self-loop symmetric homogeneous $\mathrm{thr}_M$ \textup{(M)} & \textbf{FALSE} (\prv) & Corollary~\ref{cor:zsl11} ($|V|=11$) \\
+Single-vertex $|U|=1$ stochastic domination $\pi_Q \st \pi_P|_0$ & \textbf{TRUE} (\prv) & Theorem~\ref{thm:positive}(2) \\
+Weighted potential $k_P|_U^{\mathsf T} G_Q(m_P^\infty|_U - m_Q^\infty) \ge 0$ ($|W|=1$) & \textbf{TRUE} (\prv) & Theorem~\ref{thm:positive}(1) \\
+Reversible induced-domain \textup{(M)} for SSM ($M = 2$) & \opn\ (no failure found) & Section~6 \\
+Reversible total-mass monotonicity $\1^{\mathsf T}(m_P|_U - m_Q) \ge 0$ & \opn\ (no failure found) & Section~6 \\
+\bottomrule
+\end{tabular}
+\caption{Summary of proved counterexamples, surviving positive results, and remaining open questions for reversible induced-domain monotonicity.}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{feedback}
+Codex agent (\texttt{arw-codex-manna}), \emph{Monotonicity of stationary jump lists in stochastic abelian networks}, workspace note \texttt{inputs/codex/manna/feedback.pdf}, 2026.
+\bibitem{phase1}
+Antigravity, \emph{Canonical stationary history measures and four-way monotonicity in stochastic abelian networks}, workspace note \texttt{results/monotonicity-manna.pdf}, 2026.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,773 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black,citecolor=blue!55!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\fM}{\mathfrak{M}}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\st}{\preceq_{\mathrm{st}}}
+\newcommand{\prv}{\textsc{Proved}}
+\newcommand{\num}{\textsc{Numerical}}
+\newcommand{\cj}{\textsc{Conjecture}}
+
+\title[Functorial Restriction and Monotonicity in Stochastic Abelian Networks]{Functorial Restriction and Monotonicity of Stationary Histories\\in Stochastic Abelian Networks}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+We formulate and prove a single, parameter-free monotonicity law governing the entire Manna class of finite stochastic abelian networks. Every finite commuting stochastic abelian network $(\cK,P)$ with irreducible average open transition and subcritical independent routing $\rho(WP)<1$ carries a canonical $\sigma$-finite stationary history measure
+\[
+  \fM_P(z,L):=\det(I-WP)\,\pi_P(z)\,\wt_P(L)
+\]
+on states $z$ and finite ordered arrow lists $L$. Thinning internal arrows of $L$ to a sink ($Q\le P$), adding pending input $v\in\N_0^I$, and stabilizing from the right ends of the lists defines a canonical sub-Markov restriction kernel $\cC_{P\to Q,v}$ satisfying two exact algebraic laws: pointwise functoriality $\cC_{P\to R,v_1}\cC_{R\to Q,v_2}=\cC_{P\to Q,v_1+v_2}$ and exact measure preservation $\fM_P\cC_{P\to Q,v}=\fM_Q$ (\prv). Functoriality reduces the proof to single-entry routing cuts, yielding a short self-contained normalization via a Lyapunov supermartingale, a uniform hitting-time bound, and one-dimensional level crossings.
+
+Separating $\fM_P$ from test weights immediately yields superharmonic duality $\int F\,d\fM_Q\le\int F\,d\fM_P$ and exact Doob $H$-transforms for arbitrary \emph{list- and order-dependent} excessive functions $H(z,q,L)$, strictly extending count-only formulations (\prv). For stored-chip networks we further prove a \emph{Co-Adapted Rule-Lowering Theorem}: whenever local chains $(K'_x,K_x)$ admit a co-adapted stationary monotone coupling---unifying Strassen-ordered chains $K'_x\st K_x$, threshold divisor coarsenings $a_1\mid a_2$, locally intertwined chains such as ARW sleep-rate lowering, and transparent store removal---an explicit advance-decision kernel $\widehat{\cU}_{K_x\to K'_x}$ maps $\fM_{(\cK,P)}$ exactly onto $\fM_{(\cK',P)}$, implies exact fixed-walk Green potential monotonicity $(M)$ and conditional potential domination $(C)$, and lifts to simultaneous four-way pathwise prefix monotonicity on two-sided stacks (\prv). We also derive sharper domain bounds via one-way block-triangular cuts $Q_{\mathrm{half}}$ with exact product stationary law $\pi_{P_U}\otimes\pi_{P_W}$, extend single-stream feedback records and surviving covariance signs across the class, explain the rank-one algebraic boundary separating ARW configuration order from general list order, and record exact rational counterexamples alongside the remaining open conjectures.
+\end{abstract}
+
+\maketitle
+\raggedbottom
+
+\section{The Canonical Stationary History Property}\label{sec:main}
+
+The classical monotonicity of Activated Random Walk (ARW) states that enlarging the domain or routing matrix stochastically increases the stationary pile $\pi_P$ coordinatewise. Across the broader Manna class---including the stochastic sandpile model (SSM), fixed-threshold sandpiles, arbitrary stored-chip Markov chains, and general commuting stochastic abelian networks---coordinatewise pile monotonicity fails, and even the fixed-walk Green potential inequality $(M)$, conditional Green coupling $(C)$, and the first entrywise exit covariance can fail on directed or edge-enlarged reversible networks (Section~\ref{sec:counterexamples}). What survives universally, across the entire class, is an exact \emph{functorial restriction law} for the stationary jump-list measure $\fM_P$.
+
+\subsection{Finite commuting stochastic abelian networks}
+Fix a finite index set $I=\{1,\dots,n\}$ of input/output types and a finite processor state space $S$. For each $i\in I$, let $K_i(z,y,d)\ge 0$ ($z,y\in S$, $d\in\N_0^I$) be a joint transition-emission probability kernel: $\sum_{y,d}K_i(z,y,d)=1$ for every $z\in S$. We write $K_i^0(z,y):=\sum_{d}K_i(z,y,d)$ for the marginal state kernel, and $K_i(s)_{zy}:=\sum_d K_i(z,y,d)\prod_{l\in I} s_l^{d_l}$ for the matrix-valued generating function ($s\in\R^I$). We impose three structural hypotheses:
+\begin{enumerate}
+  \item[(H1)] \emph{Bounded emissions}: there is $B\in\N_0$ such that $K_i(z,y,d)=0$ whenever $|d|:=\sum_{l\in I}d_l>B$.
+  \item[(H2)] \emph{Abelian commutation}: for all $i,j\in I$, $z,w\in S$, and $d\in\N_0^I$,
+  \[
+    \sum_{y\in S}\sum_{d_1+d_2=d} K_i(z,y,d_1)K_j(y,w,d_2)
+    = \sum_{y\in S}\sum_{d_1+d_2=d} K_j(z,y,d_2)K_i(y,w,d_1),
+  \]
+  equivalently $K_i(s)K_j(s)=K_j(s)K_i(s)$ as matrices of polynomials in $s$.
+  \item[(H3)] \emph{Irreducible average open chain}: $\bar K:=\frac{1}{n}\sum_{i\in I}K_i^0$ is irreducible on $S$. Its unique invariant probability vector $\mu$ satisfies $\mu K_i^0=\mu$ for all $i\in I$ by commutation. Define the $n\times n$ open mean production matrix
+  \[
+    W_{il}:=\sum_{z,y\in S}\sum_{d\in\N_0^I}\mu(z)\,K_i(z,y,d)\,d_l \qquad (i,l\in I).
+  \]
+\end{enumerate}
+
+A \emph{routing matrix} $P=(P_{lj})_{l,j\in I}$ is an $n\times n$ nonnegative substochastic matrix ($P\1\le\1$) satisfying the subcriticality condition $\rho(WP)<1$, where $\rho(\cdot)$ denotes spectral radius. Set
+\[
+  D_P:=\det(I-WP)>0.
+\]
+(Indeed, every eigenvalue $\lambda$ of $WP$ satisfies $|\lambda|<1$, so real eigenvalues contribute $1-\lambda>0$ and complex conjugate pairs contribute $|1-\lambda|^2>0$.) Each output of type $l\in I$ is routed independently to input $j\in I$ with probability $P_{lj}$, or sent to a sink with total probability $k_l:=1-\sum_{j\in I}P_{lj}$. To track exit observables, we allow a finite set of sink colours $\partial_0,\partial_1,\dots,\partial_r$, with nonnegative exit probabilities $P(l,\partial_c)$ summing to $k_l$; here $\partial_0$ is the distinguished \emph{discard colour}. Write $\Sigma:=I\cup\{\partial_0,\partial_1,\dots,\partial_r\}$.
+
+An important special case is the \emph{stored-chip network} (the Manna class of piles): each site $i\in V=I$ carries an irreducible Markov chain $K_i$ on $\{0,\dots,B_i\}$ with $K_i(h,k)=0$ for $k>h+1$ and stationary law $\mu_i$; an arrival at $i$ changes height $h\to k$ with probability $K_i(h,k)$ and emits $d=(h+1-k)e_i$ chips of type $i$. Here $S=\prod_{i\in V}\{0,\dots,B_i\}$, $W=I$ by chip conservation, and $D_P=\det(I-P)$. Particular stored-chip rules include ARW ($B_i=1$, $K_i(h,1)=s_i$), SSM ($B_i=1$, $K_i(0,1)=K_i(1,0)=1$), fixed-threshold sandpiles $\mathrm{thr}_a$ ($B_i=a-1$, $K_i(h,(h+1)\bmod a)=1$), and transparent sites ($B_i=0$, $K_i(0,0)=1$).
+
+By Lemma~\ref{lem:stab} below, stabilizing any finite input $v\in\N_0^I$ under $(\cK,P)$ terminates almost surely with a law $A_v^P(z,\cdot)$ independent of the execution order, the operators $\{A_v^P\}$ commute, and there is a unique common stationary probability law $\pi_P$ on $S$ satisfying $\pi_P A_v^P=\pi_P$ for all $v\in\N_0^I$.
+
+\subsection{Ordered routing lists, canonical measure, and restriction kernel}
+Let $\cL:=\prod_{l\in I}\Sigma^*$ be the countable space of $n$-tuples $L=(L_1,\dots,L_n)$ of finite ordered words (lists) over $\Sigma$. For $L\in\cL$, let $|L|\in\N_0^I$ be the vector of row lengths $|L_l|$, let $C(L)\in\N_0^I$ be the vector whose $j$th entry counts internal arrows with destination $j$ across all rows of $L$, and define the routing weight
+\[
+  \wt_P(L):=\prod_{l\in I}\prod_{e\in L_l} P(l,e)
+\]
+(with empty product $1$). We write $L'\preceq L$ when each row $L'_l$ is a prefix of $L_l$. For $d\in\N_0^I$ with $d\le |L|$, let $L^{\langle -d\rangle}$ denote the prefix obtained by erasing the last $d_l$ entries from the right end of each row $L_l$, and let $C_{\mathrm{pop}}(L,d):=C(L)-C(L^{\langle -d\rangle})$ count the internal destinations among those erased entries.
+
+\begin{definition}[Canonical stationary history measure]
+For any finite commuting stochastic abelian network $(\cK,P)$ satisfying \textup{(H1)--(H3)} and $\rho(WP)<1$, define the $\sigma$-finite measure $\fM_P$ on $S\times\cL$ by
+\begin{equation}\label{eq:fM}
+  \fM_P(z,L):=D_P\,\pi_P(z)\,\wt_P(L).
+\end{equation}
+\end{definition}
+
+We compare two routing matrices $Q\le P$ (entrywise on $I\times I$) that share all non-discard sink colours: $Q(l,\partial_c)=P(l,\partial_c)$ for $c\ge 1$, while all cut internal mass is absorbed into the discard colour $\partial_0$, so $Q(l,\partial_0)=P(l,\partial_0)+\sum_{j\in I}(P_{lj}-Q_{lj})$.
+
+\begin{definition}[Canonical restriction kernel $\cC_{P\to Q,v}$]\label{def:C}
+Given $Q\le P$ and $v\in\N_0^I$, define the sub-Markov transition kernel $\cC_{P\to Q,v}$ from $S\times\cL$ to $S\times\cL$ (placing any abort mass on an omitted cemetery $\bot$) as follows. Starting from $(z,L)\in S\times\cL$:
+\begin{enumerate}
+  \item \emph{Thinning}: Independently replace each internal entry $j\in I$ in row $L_l$ (whenever $P_{lj}>0$) by the discard $\partial_0$ with probability $1-Q_{lj}/P_{lj}$, leaving all other entries unchanged. Call the modified list $\tilde L$, and let $c_{\mathrm{cut}}\in\N_0^I$ count the cut entries by their former destination $j$.
+  \item \emph{Stabilization from list ends}: Set pending queue $q:=v+c_{\mathrm{cut}}$ and current state $(z,\tilde L)$. While $q\neq 0$, pick any $i\in I$ with $q_i>0$, decrement $q_i$ by $1$, draw $(y,d)$ from $K_i(z,\cdot,\cdot)$, and attempt to erase the last $d_l$ entries of $\tilde L_l$ for every $l\in I$. If $|\tilde L_l|<d_l$ for some $l$, abort to $\bot$. Otherwise update $z\leftarrow y$, $\tilde L\leftarrow\tilde L^{\langle -d\rangle}$, and $q\leftarrow q+C_{\mathrm{pop}}(\tilde L,d)$.
+  \item When $q=0$, output the surviving pair $(z',L')\in S\times\cL$.
+\end{enumerate}
+\end{definition}
+
+Note that in step 1, if $P_{lj}=0$ then $Q_{lj}=0$ and no entry $j$ appears in row $L_l$ on the support of $\fM_P$. We view $\fM_P\cC_{P\to Q,v}$ as the measure on $S\times\cL$ given by
+\[
+  (\fM_P\cC_{P\to Q,v})(y,L'):=\sum_{z\in S}\sum_{L\in\cL}\fM_P(z,L)\,\cC_{P\to Q,v}\big((z,L),(y,L')\big).
+\]
+
+\begin{theorem}[\prv; Canonical Stationary History Measure and Functorial Restriction]\label{thm:main}
+Let $(\cK,P)$ satisfy \textup{(H1)--(H3)} and $\rho(WP)<1$.
+\begin{enumerate}
+  \item \emph{Finite termination and order independence}: For every $(z,L)\in S\times\cL$, every legal stabilization schedule in Definition~\ref{def:C} terminates in at most $|v|+2|L|$ firings and yields the same sub-Markov kernel $\cC_{P\to Q,v}$ on $S\times\cL$.
+  \item \emph{Pointwise functoriality}: For all $Q\le R\le P$ and all $v_1,v_2\in\N_0^I$,
+  \begin{equation}\label{eq:functor}
+    \cC_{P\to R,v_1}\,\cC_{R\to Q,v_2}=\cC_{P\to Q,v_1+v_2}
+    \qquad\text{pointwise on }S\times\cL.
+  \end{equation}
+  \item \emph{Exact measure preservation}: For all $Q\le P$ and all $v\in\N_0^I$,
+  \begin{equation}\label{eq:preserve}
+    \fM_P\,\cC_{P\to Q,v}=\fM_Q
+    \qquad\text{on }S\times\cL.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:main} separates the intrinsic parameter-free law \eqref{eq:functor}--\eqref{eq:preserve} from test weights, supplies, and preparations. In Section~\ref{sec:duality} we deduce arbitrary list-dependent Doob $H$-transforms and preparations in a few lines; in Section~\ref{sec:rules} we adjoin co-adapted local rule-lowering kernels $\widehat{\cU}_{K_x\to K'_x}$ to unify routing, supply, domain, and rule monotonicity.
+
+\section{Self-Contained Proof of \texorpdfstring{Theorem~\ref{thm:main}}{Theorem 1.3}}\label{sec:proof}
+
+We prove Theorem~\ref{thm:main} in four short lemmas. Throughout, all vectors in $\R^I$ are column vectors except probability distributions $\mu,\pi_P$ on $S$, which act as row vectors on $S\times S$ matrices.
+
+\begin{lemma}[\prv; Potential, exponential avalanche tail, and uniqueness of $\pi_P$]\label{lem:stab}
+Under \textup{(H1)--(H3)} and $\rho(WP)<1$:
+\begin{enumerate}
+  \item There exist unique vectors $g_l\in\R^S$ ($l\in I$) with $\mu g_l=0$ such that the one-step expected emissions $m_{i,l}(z):=\sum_{y,d}K_i(z,y,d)d_l$ satisfy
+  \begin{equation}\label{eq:pot_drift}
+    m_{i,l}(z)=W_{il}+\big((I-K_i^0)g_l\big)(z)\qquad (i,l\in I,\ z\in S).
+  \end{equation}
+  \item There exist constants $\eta>0$ and $C_0<\infty$ such that, under any legal stabilization order of any input $v\in\N_0^I$ from any $z\in S$, the total number of firings $N_{\mathrm{tot}}$ satisfies
+  \begin{equation}\label{eq:exptail}
+    \E_z\big[e^{\eta N_{\mathrm{tot}}}\big]\le e^{C_0(1+|v|)}.
+  \end{equation}
+  \item The terminal state distribution $A_v^P(z,\cdot)$ is independent of the legal stabilization order, satisfies $A_v^P A_w^P=A_{v+w}^P$, and has a unique common stationary probability distribution $\pi_P$ on $S$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) By (H2), $K_i^0\bar K=\bar K K_i^0$, so $(\mu K_i^0)\bar K=\mu K_i^0$; by irreducibility (H3), $\mu K_i^0=\mu$. Differentiating $K_i(s)K_j(s)=K_j(s)K_i(s)$ with respect to $s_l$ at $s=\1$ and multiplying on the right by $\1$ (using $K_i^0\1=K_j^0\1=\1$) gives
+\[
+  m_{i,l}+K_i^0 m_{j,l}=m_{j,l}+K_j^0 m_{i,l}
+  \iff (I-K_j^0)m_{i,l}=(I-K_i^0)m_{j,l}.
+\]
+Averaging over $j\in I$ yields $(I-\bar K)m_{i,l}=(I-K_i^0)\bar m_l$, where $\bar m_l:=\frac{1}{n}\sum_j m_{j,l}$. Since $\bar K$ is irreducible on finite $S$, $\ker(I-\bar K)=\operatorname{span}(\1)$ and $\operatorname{im}(I-\bar K)=\{u\in\R^S:\mu u=0\}$, so there is a unique $g_l\in\R^S$ with $\mu g_l=0$ and $(I-\bar K)g_l=\bar m_l-(\mu\bar m_l)\1$. Substituting into $(I-\bar K)m_{i,l}=(I-K_i^0)(I-\bar K)g_l=(I-\bar K)(I-K_i^0)g_l$ gives $m_{i,l}-(I-K_i^0)g_l=c_{i,l}\1$; left-multiplying by $\mu$ identifies $c_{i,l}=\mu m_{i,l}=W_{il}$.
+
+(2) Since $\rho(WP)<1$, the vector $u:=(I-WP)^{-1}\1=\sum_{k=0}^\infty (WP)^k\1\ge\1$ is finite and satisfies $(I-WP)u=\1$. Along any legal stabilization $(Z_t,q_t)_{t\ge 0}$ with $q_0=v$, define the Lyapunov function
+\[
+  \Phi(z,q):=\sum_{i\in I}q_i u_i+\sum_{l\in I}(Pu)_l\,g_l(z).
+\]
+If letter $i$ is processed at step $t$ (with $q_{t,i}\ge 1$), then by \eqref{eq:pot_drift} the conditional expected change is
+\begin{align*}
+  \E\big[\Phi(Z_{t+1},q_{t+1})-\Phi(Z_t,q_t)\mid\cF_t\big]
+  &= -u_i+\sum_{l\in I}m_{i,l}(Z_t)(Pu)_l-\sum_{l\in I}(Pu)_l\big((I-K_i^0)g_l\big)(Z_t) \\
+  &= -u_i+(WPu)_i = -1.
+\end{align*}
+By (H1) and finiteness of $S$, the one-step increment $\Delta_t:=\Phi(Z_{t+1},q_{t+1})-\Phi(Z_t,q_t)$ is uniformly bounded: $|\Delta_t|\le M:=u_{\max}+B u_{\max}+2\|Pu\|_1\max_l\|g_l\|_\infty$. Using $e^{\theta x}\le 1+\theta x+\frac{1}{2}\theta^2 M^2 e^{\theta M}$ for $|x|\le M$, pick $\theta>0$ small enough that $\frac{1}{2}\theta M^2 e^{\theta M}\le\frac{1}{2}$. Then $\E[e^{\theta\Delta_t}\mid\cF_t]\le 1-\frac{\theta}{2}\le e^{-\theta/2}$ whenever $q_t\neq 0$. Thus $M_t:=e^{\theta\Phi(Z_{t\wedge N_{\mathrm{tot}}},q_{t\wedge N_{\mathrm{tot}}})+(\theta/2)(t\wedge N_{\mathrm{tot}})}$ is a positive supermartingale. Since $\Phi(z,0)\ge -C_g:=-\|Pu\|_1\max_l\|g_l\|_\infty$, Fatou's lemma as $t\to\infty$ yields $e^{-\theta C_g}\E_z[e^{(\theta/2)N_{\mathrm{tot}}}]\le e^{\theta\Phi(z,v)}$, proving \eqref{eq:exptail} with $\eta=\theta/2$.
+
+(3) Order independence on the event $\{N_{\mathrm{tot}}\le k\}$ follows by induction on $k$: if two legal schedules choose distinct first letters $i\neq j$ with $v_i,v_j\ge 1$, processing $(i,j)$ vs.\ $(j,i)$ both consume exactly two steps and produce the exact same joint distribution of intermediate state and emitted routed chips by (H2), leaving at most $k-2$ steps to finish. Letting $k\to\infty$ via \eqref{eq:exptail} (since $\PP_z(N_{\mathrm{tot}}>k)\to 0$) gives order independence of $A_v^P$ (including joint laws of terminal states and colour-marked exits) and commutation $A_v^P A_w^P=A_{v+w}^P$. Finally, $\bar A^P:=\frac{1}{n}\sum_{i\in I}A_{e_i}^P$ has a single closed communicating class: if $C_1,C_2\subset S$ were disjoint closed classes and $z_1\in C_1$, $z_2\in C_2$, irreducibility of $\bar K$ yields a finite open word $w=(i_1,\dots,i_m)$ with positive open probability from $z_1$ to $z_2$; feeding $v=\sum_{r=1}^m e_{i_r}$ into $z_1$, executing $w$ first while postponing all routed outputs, and then stabilizing those outputs from $z_2\in C_2$ stays inside $C_2$, giving $A_v^P(z_1,C_2)>0$, a contradiction. Thus $\bar A^P$ has a unique stationary law $\pi_P$, which satisfies $\pi_P A_v^P=\pi_P$ by commutation.
+\end{proof}
+
+\begin{lemma}[\prv; Finite order independence and pointwise functoriality]\label{lem:functor}
+Parts \textup{(1)} and \textup{(2)} of Theorem~\ref{thm:main} hold.
+\end{lemma}
+
+\begin{proof}
+Fix $z\in S$, a deterministic list $\tilde L\in\cL$, and an initial queue $q_0\in\N_0^I$. At any single stabilization step firing a letter $i$ with $q_i\ge 1$ and emitting $d\in\N_0^I$ (without aborting), $|q|$ changes by $-1+|C_{\mathrm{pop}}(\tilde L,d)|\le -1+|d|$ while $|\tilde L|$ decreases by $|d|$, so the nonnegative integer invariant
+\[
+  \Psi(q,\tilde L):=|q|+|\tilde L|
+\]
+strictly decreases by at least $1$ at every step. Since $|c_{\mathrm{cut}}|\le |L|$, every execution in Definition~\ref{def:C} terminates in at most $|q_0|+|L|\le |v|+2|L|$ firings.
+
+To prove order independence for fixed $\tilde L$, induct on $M=\Psi(q,\tilde L)$. For $M=0$, $q=0$ and nothing runs. For $M\ge 1$, suppose two legal schedules begin by firing distinct letters $i\neq j$ with $q_i,q_j\ge 1$. For any target $(w,L')$ with $L'\preceq\tilde L$ and $d=|\tilde L|-|L'|$, firing $i$ then $j$ reaches $(w,L')$ (popping total suffix $\tilde L\setminus L'$ and adding $C_{\mathrm{pop}}(\tilde L,d)-e_i-e_j$ to $q$) with probability $\sum_{y,d_1+d_2=d}K_i(z,y,d_1)K_j(y,w,d_2)$ whenever $d\le|\tilde L|$ (note that $d_1,d_2\ge 0$ implies $(d_1\le|\tilde L|\text{ and }d_2\le|\tilde L|-d_1)\iff d_1+d_2\le|\tilde L|$). By (H2), firing $j$ then $i$ yields the exact same joint distribution on $(S\times\cL\times\N_0^I)\cup\{\bot\}$, and on every surviving branch $\Psi(q',L')\le M-2<M$, so the induction hypothesis applies. Averaging over the thinning in step 1 proves Part~(1).
+
+For Part~(2), let $Q\le R\le P$ and $v_1,v_2\in\N_0^I$, and fix $(z,L)\in S\times\cL$. Couple the two-stage independent thinning of $L$ ($P\to R$ followed by $R\to Q$) into a partition of the internal entries of $L$ into three disjoint sets: $E_1$ (cut in $P\to R$), $E_2$ (kept in $R$ and cut in $R\to Q$), and $E_3$ (kept in $Q$). Since $(R_{lj}/P_{lj})(Q_{lj}/R_{lj})=Q_{lj}/P_{lj}$ whenever $R_{lj}>0$ (and $Q_{lj}=0$ when $R_{lj}=0$), the set $E_1\cup E_2$ has the exact law of direct $P\to Q$ thinning, and every entry of $E_1\cup E_2$ becomes $\partial_0$ in the thinned list $\tilde L^{(Q)}$.
+
+Condition on any fixed realization of $(E_1,E_2,E_3)$, and maintain two nonnegative queue buckets summing to the total queue $q=q_A+q_R$ of the direct kernel $\cC_{P\to Q,v_1+v_2}$:
+\[
+  q_A^{(0)}:=v_1+C_{E_1}(L), \qquad q_R^{(0)}:=v_2+C_{E_2}(L).
+\]
+Execute $\cC_{P\to Q,v_1+v_2}$ using the following priority schedule:
+\begin{itemize}
+  \item \emph{Phase 1}: While $q_A\neq 0$, fire a letter $i$ with $q_{A,i}>0$, decrementing $q_{A,i}$ by $1$ and popping arrows from the right ends of the current list $L_{\mathrm{cur}}$. For each popped $E_3$-arrow ($l\to j$), add $+e_j$ to $q_A$. For each popped $E_2$-arrow ($l\to j$), move $+e_j$ from $q_R$ to $q_A$. (This is always valid because $q_R=v_2+C_{E_2}(L_{\mathrm{cur}})$ is maintained as an invariant throughout Phase~1.) For popped $E_1$-arrows or original sinks, add nothing.
+  \item \emph{Phase 2}: Once $q_A=0$ at some surviving $(z',L')$, transfer the remaining reserve $q_R=v_2+C_{E_2}(L')$ into $q_A$ and run until $q_A=0$, adding $+e_j$ only for popped $E_3$-arrows.
+\end{itemize}
+Observe that moving $+e_j$ from $q_R$ to $q_A$ leaves the sum $q=q_A+q_R$ unchanged, so the two-phase run is a valid legal execution order of $\cC_{P\to Q,v_1+v_2}$ on $\tilde L^{(Q)}$. On the other hand, Phase~1 sees $E_2\cup E_3$ as internal arrows and $E_1$ as cut arrows with initial queue $v_1+C_{E_1}(L)$, so Phase~1 is precisely $\cC_{P\to R,v_1}$ producing $(z',L')$; and Phase~2 starts from $(z',L')$ with $E_2$-entries of $L'$ turned into $\partial_0$ and initial queue $v_2+C_{E_2}(L')$, which is precisely $\cC_{R\to Q,v_2}$. By Part~(1), both orders yield the exact same transition law on $S\times\cL$, proving \eqref{eq:functor}.
+\end{proof}
+
+\begin{lemma}[\prv; Pure supply shift]\label{lem:shift}
+For every routing matrix $Q$ with $\rho(WQ)<1$ and every $v\in\N_0^I$, $\fM_Q\cC_{Q\to Q,v}=\fM_Q$.
+\end{lemma}
+
+\begin{proof}
+No arrows are cut in $\cC_{Q\to Q,v}$. Fix any $(y,L')\in S\times\cL$ and any fixed legal stabilization order. Every preimage $(z,L)$ contributing to $(y,L')$ has the form $L=L'\cdot M$ (row-wise concatenation), where $M$ records the popped arrows in reverse chronological order of use within each row; hence $\wt_Q(L)=\wt_Q(L')\wt_Q(M)$. Conversely, every terminating $Q$-avalanche of input $v$ from $z$ to $y$ defines a unique suffix $M$ whose routing weight $\wt_Q(M)$ is its routing probability. Summing over all $M$ yields $A_v^Q(z,y)$, so
+\[
+  (\fM_Q\cC_{Q\to Q,v})(y,L')=D_Q\,\wt_Q(L')\sum_{z\in S}\pi_Q(z)\,A_v^Q(z,y)
+  =D_Q\,\pi_Q(y)\,\wt_Q(L')=\fM_Q(y,L'). \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[\prv; Single-entry routing cut]\label{lem:single}
+Suppose $P=Q+c\,e_i e_j^{\mathsf T}$ for some $i,j\in I$ and $c>0$ (with $Q(i,\partial_0)=P(i,\partial_0)+c$). Then $\fM_P\cC_{P\to Q,0}=\fM_Q$.
+\end{lemma}
+
+\begin{proof}
+In the $Q$-network, mark each exit from row $i$ into $\partial_0$ independently with probability $c/Q(i,\partial_0)\in(0,1]$ (equivalently, each emission of type $i$ produces a mark with probability $c$). For $w\in\N_0^I$ and $m\in\N_0$, let $T_w[m]$ be the $S\times S$ transition matrix of a $Q$-avalanche with input $w$ that produces exactly $m$ marks, and write $T_w(s):=\sum_{m\ge 0}s^m T_w[m]$. Set
+\[
+  S_w:=\sum_{m=0}^\infty T_{w+m e_j}[m]\qquad (w\in\N_0^I).
+\]
+
+\emph{Step 1: Preimage factorization.} Fix $(y,L')\in S\times\cL$, and let $r\ge 0$ be the number of $\partial_0$-entries in row $L'_i$. In a transition $(z,L)\to(y,L')$ under $\cC_{P\to Q,0}$, we have $L=L'\cdot M$. Each $\partial_0$-entry in $L'_i$ came either from an original $\partial_0$-entry in $L_i$ (weight $P(i,\partial_0)$) or from a cut $(i\to j)$-entry (weight $P_{ij}\cdot c/P_{ij}=c$, contributing $+1$ to the initial queue at $j$). Thus, summing over all $k\in\{0,\dots,r\}$ cut entries in $L'_i$ yields factor $\wt_Q(L')\binom{r}{k}(c/Q(i,\partial_0))^k(P(i,\partial_0)/Q(i,\partial_0))^{r-k}$ (since $Q(i,\partial_0)=P(i,\partial_0)+c$). Given $k$ cut entries in $L'_i$, suppose $m\ge 0$ entries of the consumed suffix $M$ were cut $(i\to j)$-entries. Then the initial queue for the $Q$-stabilization consuming $M$ is $(k+m)e_j$, and inside $M$ each cut $(i\to j)$-entry acts as a $\partial_0$-exit at $i$ of weight $c$ (a mark!), each original $\partial_0$-entry at $i$ has weight $P(i,\partial_0)=Q(i,\partial_0)-c$ (unmarked), and every surviving $(i\to j)$-entry has weight $P_{ij}(Q_{ij}/P_{ij})=Q_{ij}$. Summing $\wt_P(M)$ times thinning probabilities over all suffixes $M$ with $m$ marks therefore gives $T_{(k+m)e_j}[m](z,y)$. Summing over $m\ge 0$ and $z\in S$ yields
+\begin{equation}\label{eq:preimg}
+  (\fM_P\cC_{P\to Q,0})(y,L')
+  = D_P\,\wt_Q(L')\sum_{k=0}^r \PP\big(\mathrm{Bin}(r,c/Q(i,\partial_0))=k\big)\,(\pi_P S_{k e_j})(y).
+\end{equation}
+It therefore suffices to prove that $D_P\pi_P S_{k e_j}=D_Q\pi_Q$ for every $k\ge 0$.
+
+\emph{Step 2: Mean drift and determinant ratio.} Consider sequentially feeding single chips into site $j$ under $Q$: let $(Z_r)_{r\ge 0}$ be the resulting Markov chain on $S$ (transition matrix $A_j^Q=T_{e_j}(1)$) and let $Y_r$ be the number of marks produced during the $r$th addition, with $X_m:=\sum_{r=1}^m Y_r$. In one $Q$-avalanche starting from $z$ with input $e_j$, let $N_a$ be the firings of letter $a$ and $E_l$ the total emissions of type $l$. Summing \eqref{eq:pot_drift} over all steps (justified by \eqref{eq:exptail}) gives the row-vector identity
+\[
+  \E_z[E^{\mathsf T}]=\E_z[N^{\mathsf T}]W+\big(g(z)-\E_z[g(Z_1)]\big)^{\mathsf T},
+\]
+where $g(z):=(g_l(z))_{l\in I}\in\R^I$. Since $\E_z[N^{\mathsf T}]=e_j^{\mathsf T}+\E_z[E^{\mathsf T}]Q$, eliminating $\E_z[N^{\mathsf T}]$ gives $\E_z[E^{\mathsf T}](I-QW)=e_j^{\mathsf T}W+(g(z)-\E_z[g(Z_1)])^{\mathsf T}$, hence
+\[
+  \E_z[E^{\mathsf T}]=e_j^{\mathsf T}(I-WQ)^{-1}W+\big(g(z)-\E_z[g(Z_1)]\big)^{\mathsf T}(I-QW)^{-1}.
+\]
+Multiplying on the right by $c\,e_i$ (as $\E_z[Y_1]=c\,\E_z[E_i]$) yields
+\begin{equation}\label{eq:Ydrift}
+  \E_z[Y_1]=\gamma+h(z)-\E_z[h(Z_1)],
+  \qquad \gamma:=c\,e_j^{\mathsf T}(I-WQ)^{-1}W e_i,
+\end{equation}
+where $h(z):=c\,\big((I-W^{\mathsf T}Q^{\mathsf T})^{-1}g(z)\big)_i$ is bounded on finite $S$. By the matrix determinant lemma applied to $I-W(Q+t c e_i e_j^{\mathsf T})=(I-WQ)-t c (We_i)e_j^{\mathsf T}$ for $t\in[0,1]$,
+\[
+  \det\big(I-W(Q+t c e_i e_j^{\mathsf T})\big)=D_Q(1-t\gamma).
+\]
+Since $\rho(W(Q+t c e_i e_j^{\mathsf T}))\le\rho(WP)<1$ for all $t\in[0,1]$, this determinant never vanishes on $[0,1]$, so $1-\gamma=D_P/D_Q>0$, i.e., $\gamma\in[0,1)$.
+
+\emph{Step 3: Geometric convergence and uniform bound on $S_{k e_j}$.} Define $\xi_r:=Y_r+h(Z_r)-h(Z_{r-1})-\gamma$. By \eqref{eq:Ydrift}, $\E[\xi_r\mid\cF_{r-1}]=0$ for \emph{every} state $Z_{r-1}\in S$ (no irreducibility of $A_j^Q$ is needed). Since $Y_1\le B N_{\mathrm{tot}}$, Lemma~\ref{lem:stab}(2) gives $\theta_0>0$ with $\max_{z\in S}\E_z[e^{\theta_0 |\xi_1|}]<\infty$. By Taylor's theorem at $\theta=0$, there is $C<\infty$ such that $\max_{z\in S}\E_z[e^{\theta\xi_1}]\le e^{C\theta^2}$ for all $\theta\in[0,\theta_0/2]$. Iterating the tower property $m$ times yields
+\[
+  \E_z\big[e^{\theta(X_m+h(Z_m)-h(Z_0)-m\gamma)}\big]\le e^{C m\theta^2}.
+\]
+Choose $\theta\in(0,\theta_0/2]$ so that $\delta:=1-\gamma-C\theta>0$. Writing $W_m:=m-X_m$ (with $W_0=0$), Markov's inequality gives, for all $z\in S$, $k\in\Z$, and $m\ge 0$,
+\begin{equation}\label{eq:walktail}
+  \PP_z(W_m\le k)=\PP_z(X_m\ge m-k)\le e^{\theta k+2\theta\|h\|_\infty}\,e^{-\theta\delta m}.
+\end{equation}
+In particular, $S_0\1=\sum_{m\ge 0}\PP_\cdot(W_m=0)<\infty$ entrywise, and by Borel--Cantelli $W_m\to+\infty$ almost surely from every $z\in S$. Moreover, since $W_m=m-X_m\le m$, we have $(S_{k e_j}\1)(z)=\sum_{m=0}^\infty\PP_z(X_{k+m}=m)=\sum_{r=0}^\infty\PP_z(W_r=k)$ for every $k\ge 0$. Conditioning on the first hitting time $\tau_k:=\inf\{r\ge 0:W_r=k\}$ and using the strong Markov property gives
+\begin{equation}\label{eq:unifS}
+  (S_{k e_j}\1)(z)=\E_z\big[\1_{\{\tau_k<\infty\}}(S_0\1)(Z_{\tau_k})\big]\le\|S_0\1\|_\infty<\infty
+  \qquad \text{uniformly for all }k\ge 0,\ z\in S.
+\end{equation}
+
+\emph{Step 4: Identification $S_w=A_w^P S_0$ and $\pi_P S_0=\alpha\pi_Q$.} By Lemma~\ref{lem:stab}(3), the marked operators commute: $T_{w+m e_j}(s)=T_w(s)T_{m e_j}(s)=T_{m e_j}(s)T_w(s)$. Extracting $[s^m]$ and summing over $m\ge 0$ (all entries nonnegative) gives
+\[
+  S_w=\sum_{k=0}^\infty T_w[k]S_{k e_j}=\sum_{k=0}^\infty S_{k e_j}T_w[k]
+  \qquad (w\in\N_0^I).
+\]
+Iterate the first identity by setting $B_w^{(1)}[k]:=T_w[k]$, $R_w^{(0)}:=T_w[0]$, and recursively $B_w^{(N+1)}[m]:=\sum_{k\ge 1}B_w^{(N)}[k]T_{k e_j}[m]$, $R_w^{(N)}:=B_w^{(N+1)}[0]$ (the matrix of $P$-avalanches finishing in generation $N$ of traversals of the restored edge $i\to j$). By induction on $N\ge 1$,
+\[
+  S_w=\sum_{r=0}^{N-1}R_w^{(r)}S_0+\sum_{k\ge 1}B_w^{(N)}[k]S_{k e_j}.
+\]
+By \eqref{eq:unifS}, the remainder row sums are at most $\|S_0\1\|_\infty\sum_{k\ge 1}B_w^{(N)}[k]\1$, which is $\|S_0\1\|_\infty$ times the probability that a $P$-avalanche with input $w$ lasts at least $N$ generations; this tends to $0$ as $N\to\infty$ by \eqref{eq:exptail}. Since $\sum_{r=0}^\infty R_w^{(r)}=A_w^P$, we obtain $S_w=A_w^P S_0$.
+
+Consequently, $\pi_P S_w=\pi_P A_w^P S_0=\pi_P S_0$ for all $w\in\N_0^I$. Left-multiplying $S_{e_a}=\sum_{k\ge 0}S_{k e_j}T_{e_a}[k]$ by $\pi_P$ yields
+\[
+  \pi_P S_0=\pi_P S_{e_a}=\sum_{k=0}^\infty(\pi_P S_{k e_j})T_{e_a}[k]
+  =(\pi_P S_0)\sum_{k=0}^\infty T_{e_a}[k]=(\pi_P S_0)A_{e_a}^Q
+  \qquad (a\in I).
+\]
+By uniqueness of $\pi_Q$ (Lemma~\ref{lem:stab}(3)), there exists $\alpha\in[1,\infty)$ (as $S_0\ge T_0[0]=I$) such that $\pi_P S_{k e_j}=\pi_P S_0=\alpha\pi_Q$ for all $k\ge 0$.
+
+\emph{Step 5: Level-crossing evaluation $\alpha=D_Q/D_P$.} Start $(Z_r,W_r)_{r\ge 0}$ from $Z_0\sim\pi_P$ and $W_0=0$. Since $W_0=0$, $W_r\to+\infty$ almost surely, and every upward step is at most $1$ ($W_{r+1}-W_r=1-Y_{r+1}\le 1$), every sample path crosses from $(-\infty,0]$ into $[1,\infty)$ exclusively via $0\to 1$, and makes almost surely exactly one more upcrossing $0\to 1$ than downcrossing $[1,\infty)\to(-\infty,0]$. Letting
+\[
+  U:=\sum_{r=0}^\infty\1_{\{W_r=0,\,W_{r+1}=1\}},
+  \qquad
+  D:=\sum_{r=0}^\infty\1_{\{W_r\ge 1,\,W_{r+1}\le 0\}},
+\]
+we have $U-D=1$ almost surely. Because $\sum_{r=0}^\infty\PP_{\pi_P}(W_r=k,Z_r=z')=(\pi_P S_{k e_j})(z')=\alpha\pi_Q(z')$ for every $k\ge 0$, Tonelli's theorem gives
+\begin{align*}
+  \E_{\pi_P}[U] &= \sum_{r=0}^\infty\PP_{\pi_P}(W_r=0,\,Y_{r+1}=0)
+                 = (\pi_P S_0)T_{e_j}[0]\1 = \alpha\,\PP_{\pi_Q}(Y_1=0)<\infty, \\
+  \E_{\pi_P}[D] &= \sum_{k=1}^\infty\sum_{r=0}^\infty\PP_{\pi_P}(W_r=k,\,Y_{r+1}\ge k+1)
+                 = \alpha\sum_{k=1}^\infty\PP_{\pi_Q}(Y_1\ge k+1)\le\alpha\,\E_{\pi_Q}[Y_1]<\infty.
+\end{align*}
+Subtracting yields
+\[
+  1=\E_{\pi_P}[U]-\E_{\pi_P}[D]
+  =\alpha\Big(1-\sum_{m=1}^\infty\PP_{\pi_Q}(Y_1\ge m)\Big)
+  =\alpha\big(1-\E_{\pi_Q}[Y_1]\big).
+\]
+Integrating \eqref{eq:Ydrift} against $\pi_Q$ (using $\pi_Q(I-A_j^Q)=0$) gives $\E_{\pi_Q}[Y_1]=\gamma=1-D_P/D_Q$. Hence $1=\alpha D_P/D_Q$, so $D_P\pi_P S_{k e_j}=D_Q\pi_Q$ for all $k\ge 0$. Plugging this into \eqref{eq:preimg} completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Parts~(1) and~(2) are Lemma~\ref{lem:functor}. For Part~(3), given any $Q\le P$ and $v\in\N_0^I$, choose a chain $P=P^{(0)}\ge P^{(1)}\ge\dots\ge P^{(M)}=Q$ ($M\le n^2$) in which each step decreases a single matrix entry $P_{ij}$ to $Q_{ij}$. Since $P^{(r)}\le P$ implies $\rho(WP^{(r)})\le\rho(WP)<1$, applying Lemma~\ref{lem:functor} yields
+\[
+  \cC_{P\to Q,v}=\cC_{P^{(0)}\to P^{(1)},0}\cdots\cC_{P^{(M-1)}\to P^{(M)},0}\,\cC_{Q\to Q,v}.
+\]
+Each factor maps $\fM_{P^{(r)}}$ to $\fM_{P^{(r+1)}}$ by Lemma~\ref{lem:single}, and $\cC_{Q\to Q,v}$ preserves $\fM_Q$ by Lemma~\ref{lem:shift}. Therefore $\fM_P\cC_{P\to Q,v}=\fM_Q$.
+\end{proof}
+
+\section{Superharmonic Duality and List-Dependent Doob \texorpdfstring{$H$}{H}-Transforms}\label{sec:duality}
+
+Because Theorem~\ref{thm:main} isolates the parameter-free measure $\fM_P$, all weighted inequalities and exact history-level projections follow immediately by duality and Doob $H$-transformation—and apply to arbitrary \emph{list- and order-dependent} weights $H(z,q,L)$, strictly generalizing count-only weights $H_z(t,u)$.
+
+\begin{corollary}[\prv; Superharmonic duality]\label{cor:dual}
+For any $Q\le P$, $v\in\N_0^I$, and any function $F:S\times\cL\to[0,\infty]$ that is $\cC_{P\to Q,v}$-superharmonic (i.e., $(\cC_{P\to Q,v}F)(z,L)\le F(z,L)$ for all $(z,L)\in S\times\cL$),
+\[
+  \sum_{z\in S}\sum_{L\in\cL} F(z,L)\,\fM_Q(z,L)
+  \le \sum_{z\in S}\sum_{L\in\cL} F(z,L)\,\fM_P(z,L).
+\]
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:main}(3) and Tonelli's theorem, $\langle\fM_Q,F\rangle=\langle\fM_P\cC_{P\to Q,v},F\rangle=\langle\fM_P,\cC_{P\to Q,v}F\rangle\le\langle\fM_P,F\rangle$.
+\end{proof}
+
+To preserve exact list-by-list weights while filtering out invalid transitions (such as unfilled holes or order-constrained list events), we introduce excessive weights on the extended configuration $(z,q,L)\in S\times\Z^I\times\cL$, where $q\in\Z^I$ tracks the signed supply balance.
+
+\begin{definition}[List-dependent excessive weight]\label{def:H}
+A function $H:S\times\Z^I\times\cL\to[0,\infty)$ is \emph{excessive} for $(\cK,P)$ if:
+\begin{enumerate}
+  \item[(E1)] \emph{Processing excessiveness}: for every $i\in I$, $z\in S$, $q\in\Z^I$, and $L\in\cL$,
+  \[
+    H(z,q,L)\ge\sum_{y\in S}\sum_{d\le |L|} K_i(z,y,d)\,H\big(y,\,q-e_i+C_{\mathrm{pop}}(L,d),\,L^{\langle -d\rangle}\big).
+  \]
+  \item[(E2)] \emph{Cut excessiveness}: whenever $\tilde L$ is obtained from $L$ by turning a single internal entry $l\to j$ into $\partial_0$,
+  \[
+    H(z,q,L)\ge H(z,q+e_j,\tilde L).
+  \]
+\end{enumerate}
+\end{definition}
+
+Given any excessive $H$, $Q\le P$, and signed supplies $a\le b$ in $\Z^I$, define the \emph{Doob $H$-transformed restriction kernel} $\cC_{P\to Q,b-a}^H$ on $S\times\cL$ as follows: starting from $(z,L)$ with $H(z,b,L)>0$, perform thinning $L\to\tilde L$ (cut heads $c_{\mathrm{cut}}$) as in Definition~\ref{def:C}, accept the thinning with probability $H(z,b+c_{\mathrm{cut}},\tilde L)/H(z,b,L)\in[0,1]$ (by (E2), aborting to $\bot$ with the missing mass), set active queue $q_{\mathrm{act}}:=(b-a)+c_{\mathrm{cut}}$ and balance $q_{\mathrm{bal}}:=a+q_{\mathrm{act}}=b+c_{\mathrm{cut}}$, and stabilize $q_{\mathrm{act}}$ down to $0$ using the $H$-tilted step probabilities
+\[
+  K_i(z_{\mathrm{cur}},y,d)\,\frac{H\big(y,\,q_{\mathrm{bal}}-e_i+C_{\mathrm{pop}}(L_{\mathrm{cur}},d),\,L_{\mathrm{cur}}^{\langle -d\rangle}\big)}{H(z_{\mathrm{cur}},q_{\mathrm{bal}},L_{\mathrm{cur}})}
+\]
+(aborting to $\bot$ on underflow or with the missing probability from (E1)).
+
+\begin{theorem}[\prv; List-dependent Doob $H$-transform and preparations]\label{thm:doob}
+Let $H:S\times\Z^I\times\cL\to[0,\infty)$ satisfy \textup{(E1)--(E2)}, let $Q\le P$, and let $a\le b$ in $\Z^I$. Define the weighted measure $\fM_{P,b}^H(z,L):=H(z,b,L)\,\fM_P(z,L)$. Then:
+\begin{equation}\label{eq:doob}
+  \fM_{P,b}^H\,\cC_{P\to Q,b-a}^H = \fM_{Q,a}^H
+  \qquad\text{on }S\times\cL.
+\end{equation}
+More generally, if $\Lambda(\ell,z,v)$ is a finite nonnegative measure on labels $\ell$, states $z\in S$, and pending letters $v\in\N_0^I$ with label marginal $\nu(\ell)$ satisfying
+\begin{equation}\label{eq:prep}
+  \sum_{z\in S}\sum_{v\in\N_0^I}\Lambda(\ell,z,v)\,A_v^P(z,\cdot)=\nu(\ell)\,\pi_P,
+\end{equation}
+then starting from $D_P\Lambda(\ell,z,v)H(z,b+v,L)\wt_P(L)$ and including $v$ in the initial active queue $q_{\mathrm{act}}=v+(b-a)+c_{\mathrm{cut}}$ produces exact surviving weight $\nu(\ell)\,\fM_{Q,a}^H(y,L')$ at every $(\ell,y,L')$. Conversely, \eqref{eq:prep} is necessary for this identity to hold for all choices of $Q,a,b,H$.
+\end{theorem}
+
+\begin{proof}
+Fix any $(y,L')\in S\times\cL$ and any fixed legal stabilization schedule. If $H(y,a,L')=0$, then the final ratio in $\cC_{P\to Q,b-a}^H$ vanishes and both sides of \eqref{eq:doob} are zero. Suppose $H(y,a,L')>0$. Along any execution path of $\cC_{P\to Q,b-a}$ from $(z,L)$ to $(y,L')$ with positive underlying probability, reading (E1) backwards along each stabilization step and iterating (E2) backwards over each cut arrow shows that every intermediate denominator $H(z_t,q_{\mathrm{bal},t},L_t)$ is strictly positive. Hence the product of step ratios along the path telescopes exactly to $H(y,a,L')/H(z,b,L)$, independently of the path. Multiplying by the initial weight $H(z,b,L)\,\fM_P(z,L)$ cancels $H(z,b,L)$, giving
+\[
+  H(z,b,L)\,\cC_{P\to Q,b-a}^H\big((z,L),(y,L')\big)
+  = H(y,a,L')\,\cC_{P\to Q,b-a}\big((z,L),(y,L')\big)
+\]
+(which in particular shows that $\cC_{P\to Q,b-a}^H$ is independent of the legal schedule by Theorem~\ref{thm:main}(1)). Summing over $(z,L)$ and invoking Theorem~\ref{thm:main}(3) gives
+\[
+  (\fM_{P,b}^H\cC_{P\to Q,b-a}^H)(y,L')
+  = H(y,a,L')\,(\fM_P\cC_{P\to Q,b-a})(y,L')
+  = H(y,a,L')\,\fM_Q(y,L')=\fM_{Q,a}^H(y,L').
+\]
+For a preparation $\Lambda$ satisfying \eqref{eq:prep}, the exact same telescoping of $H$-ratios gives surviving weight at $(\ell,y,L')$ equal to
+\[
+  D_P H(y,a,L')\sum_{z,v,L}\Lambda(\ell,z,v)\,\wt_P(L)\,\cC_{P\to Q,v+b-a}\big((z,L),(y,L')\big).
+\]
+Applying pointwise functoriality $\cC_{P\to Q,v+b-a}=\cC_{P\to P,v}\cC_{P\to Q,b-a}$ (Theorem~\ref{thm:main}(2)), summing first over $(z,L)$ under $\cC_{P\to P,v}$ (as in Lemma~\ref{lem:shift}) replaces $\sum_{z,v,L}\Lambda(\ell,z,v)\wt_P(L)\cC_{P\to P,v}((z,L),(w,L_1))$ by
+\[
+  \sum_{z,v}\Lambda(\ell,z,v)\,A_v^P(z,w)\,\wt_P(L_1)=\nu(\ell)\,\pi_P(w)\,\wt_P(L_1),
+\]
+and applying $\cC_{P\to Q,b-a}$ then yields $\nu(\ell)H(y,a,L')\fM_Q(y,L')=\nu(\ell)\fM_{Q,a}^H(y,L')$ by Theorem~\ref{thm:main}(3). Necessity of \eqref{eq:prep} follows by taking $Q=P$, $a=b=0$, $L'=\emptyset$, and the ordinary open-output weight $H_{\mathrm{ord}}(z,q,L):=\PP_z(\text{open input }q+C(L)\text{ emits }|L|)$ (zero if $q+C(L)\notin\N_0^I$, which satisfies (E1)--(E2) by (H2) and $H_{\mathrm{ord}}(y,0,\emptyset)=1$): the displayed weight at $(\ell,y,\emptyset)$ reduces to $D_P\sum_{z,v}\Lambda(\ell,z,v)A_v^P(z,y)$, and equating it to $\nu(\ell)D_P\pi_P(y)$ recovers \eqref{eq:prep}.
+\end{proof}
+
+\begin{example}[Count-only weights vs.\ order-sensitive list events]\label{ex:listH}
+\begin{enumerate}
+  \item Every count-only excessive weight $H_z(t,u)$ of \texttt{property.tex} embeds via $H(z,q,L):=H_z(q+C(L),|L|)$: turning $l\to j$ into $\partial_0$ leaves $q+C(L)$ invariant, so (E2) holds with equality, and (E1) reduces to $H_z(t,u)\ge\sum_{y,d}K_i(z,y,d)H_y(t-e_i,u-d)$.
+  \item Strictly beyond count-only weights, let $\cE\subseteq\cL$ be any \emph{prefix- and restoration-monotone list event}: if $L'\preceq L$ and $L'\in\cE$ then $L\in\cE$, and if $\tilde L$ is a thinning of $L$ and $\tilde L\in\cE$ then $L\in\cE$. Then for any excessive $H$, the product $\widetilde H(z,q,L):=H(z,q,L)\,\1_{\{L\in\cE\}}$ still satisfies \textup{(E1)--(E2)}. Hence by Theorem~\ref{thm:doob}, every such order-sensitive list event increases in total mass under $(Q,a)\le(P,b)$ across \emph{all} finite commuting abelian networks (even multi-letter networks lacking a scalar stack representation). For instance, on $2$-site SSM with $P_{01}=0.3$, $P_{10}=0.25$ cut to $Q_{01}=0.15$, $Q_{10}=0.25$, the order-sensitive event $\cE=\{L_0\text{ begins with }(0\to 1,\,0\to\partial)\}$ satisfies $\PP_P(\cE)\approx 0.04183594 > 0.02465332\approx\PP_Q(\cE)$ (\num, \texttt{work/verify\_new\_results.py}).
+\end{enumerate}
+\end{example}
+
+\section{Local Rule Lowering and Simultaneous Four-Way Stack Order}\label{sec:rules}
+
+Theorem~\ref{thm:main} compares different routings $Q\le P$ and supplies $a\le b$ for fixed processors $\cK$. We now prove an exact companion theorem for lowering the \emph{local processor rules} themselves, strictly generalizing transparent store removal ($B'_x=0$) to arbitrary co-adapted monotone couplings $(K'_x,K_x)$.
+
+\subsection{The Co-Adapted Rule-Lowering Theorem}
+Fix a distinguished site $x\in I$ and a finite commuting abelian base network on $I\setminus\{x\}$ (with state space $S_{\mathrm{ext}}$) coupled to an independent scalar stored-chip processor at site $x$ with chain $K_x$ on $\{0,\dots,B_x\}$ (in network $\cN$, state space $S=S_{\mathrm{ext}}\times\{0,\dots,B_x\}$) versus $K'_x$ on $\{0,\dots,B'_x\}$ (in network $\cN'$, state space $S'=S_{\mathrm{ext}}\times\{0,\dots,B'_x\}$, with $B'_x\le B_x$), sharing the same subcritical routing matrix $P$: letters $a\neq x$ act only on $S_{\mathrm{ext}}$ (possibly emitting outputs of type $x$), while letter $x$ acts only on the height at $x$ via $K_x$ (resp.\ $K'_x$). Because a scalar stored-chip site has unit mean production per arrival regardless of its chain ($W_{xx}=1$, $W_{xy}=0$ for $y\neq x$), the matrix $W$ and determinant $D_P=\det(I-WP)$ are identical in $\cN$ and $\cN'$.
+
+\begin{definition}[Co-adapted stationary monotone coupling]
+A pair of irreducible stored-chip chains $(K'_x,K_x)$ on $\{0,\dots,B'_x\}$ and $\{0,\dots,B_x\}$ ($B'_x\le B_x$) admits a \emph{co-adapted stationary monotone coupling} if there exists a stationary joint process $(c'(d),c(d))_{d\ge 0}$ such that:
+\begin{enumerate}
+  \item $c'(d)\le c(d)$ almost surely for all $d\ge 0$;
+  \item $c(\cdot)$ is a stationary Markov chain with kernel $K_x$;
+  \item $c'(\cdot)$ is a stationary Markov chain with kernel $K'_x$ \emph{with respect to the joint filtration} $\cF_d:=\sigma((c'(r),c(r)):0\le r\le d)$, i.e., $\PP(c'(d+1)=k\mid\cF_d)=K'_x(c'(d),k)$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[\prv; Co-Adapted Rule-Lowering Theorem]\label{thm:rule}
+Suppose $(K'_x,K_x)$ admits a co-adapted stationary monotone coupling $(c',c)$, and let $\cN,\cN'$ be the corresponding networks with routing $P$ ($\rho(WP)<1$). Then there exists an explicit Markov kernel $\gamma(z,h;h'_0)$ supported on $0\le h'_0\le\min(h,B'_x)$ such that:
+\begin{enumerate}
+  \item \emph{Exact stationary reduction}: Starting from $(z,h)\sim\pi_{\cN}$, drawing $h'_0\sim\gamma(z,h;\cdot)$, setting the height at $x$ to $h'_0$, and stabilizing $h-h'_0$ forced jumps from site $x$ under $\cN'$ yields exact law $\pi_{\cN'}$.
+  \item \emph{Exact history-measure preservation}: Let $\widehat{\cU}_{K_x\to K'_x}$ be the history kernel on $(S_{\mathrm{ext}}\times\{0,\dots,B_x\})\times\cL$ that draws $h'_0\sim\gamma(z,h;\cdot)$, pops the last $h-h'_0$ entries of row $L_x$ (aborting if $|L_x|<h-h'_0$), queues their internal destinations, and stabilizes under $\cN'$ from $(z,h'_0)$ using the right ends of the remaining lists. Then for every $Q\le P$ and $v\in\N_0^I$,
+  \begin{equation}\label{eq:rule_hist}
+    \fM_{\cN}\,\widehat{\cU}_{K_x\to K'_x}=\fM_{\cN'},
+    \qquad
+    \fM_{\cN}\,\big(\widehat{\cU}_{K_x\to K'_x}\circ\cC_{P\to Q,v}^{(\cN')}\big)=\fM_{(\cK',Q)}.
+  \end{equation}
+  \item \emph{Exact coupling $(C)$, fixed-walk $(M)$, and count domination}: When $\cN,\cN'$ are stored-chip networks on $V$, the resulting coupling $(\eta,\xi)$ of $\pi_{\cN}$ and $\pi_{\cN'}$ satisfies
+  \begin{equation}\label{eq:rule_C}
+    \sum_{y\in V}\xi_y\le\sum_{y\in V}\eta_y\quad\text{a.s.},
+    \qquad
+    \E\big[G_P^{\mathsf T}\xi\mid\eta\big]\le G_P^{\mathsf T}\eta,
+    \qquad
+    G_P^{\mathsf T}m_{\cN'}\le G_P^{\mathsf T}m_{\cN}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $\cN_0$ be the transparent-base network obtained by replacing site $x$ with a transparent site ($B_x^{(0)}=0$, forwarding every arrival via $P(x,\cdot)$), with stationary law $\pi_{\cN_0}$ on $S_{\mathrm{ext}}$. Start $\cN_0$ at $Z_0\sim\pi_{\cN_0}$ and run the sequential pass experiment independently of $(c',c)$: for $j=1,2,\dots$, emit one forced jump from site $x$ via $P(x,\cdot)$, stabilize all exterior sites in $I\setminus\{x\}$, and hold all returns to site $x$. Let $Z_j\in S_{\mathrm{ext}}$ be the exterior state and $D_j\in\N_0$ the cumulative number of held returns to $x$ after $j$ passes (with $D_0=0$). Set $B:=B_x$ and define the barrier and two stopping times:
+\[
+  \theta_j:=B+D_j-j,
+  \qquad
+  \tau:=\min\{j\ge 0:c(D_j)\ge\theta_j\},
+  \qquad
+  \tau':=\min\{j\ge 0:c'(D_j)\ge\theta_j\}.
+\]
+
+First, we verify that $\tau\le\tau'<\infty$ a.s., $c(D_\tau)=\theta_\tau$, $c'(D_{\tau'})=\theta_{\tau'}$, $(Z_\tau,c(D_\tau))\sim\pi_{\cN}$, and $(Z_{\tau'},c'(D_{\tau'}))\sim\pi_{\cN'}$. Because $c'(d)\le c(d)$ everywhere, $\tau\le\tau'$; because $c'(d)\ge 0$, $\tau'\le J_0:=\min\{j\ge 0:B+D_j-j\le 0\}$, which is the stabilization time of $B$ forced jumps from $x$ in $\cN_0$ and hence is finite a.s.\ by Lemma~\ref{lem:stab}(2). At $j=0$, $\theta_0-c(0)=B-c(0)\ge 0$ and $\theta_0-c'(0)=B-c'(0)\ge 0$. At each step $j\to j+1$, $\Delta_j:=D_{j+1}-D_j\ge 0$ arrivals increase $c$ (resp.\ $c'$) by at most $\Delta_j$ (since $K_x(h,k)=K'_x(h,k)=0$ for $k>h+1$), so
+\[
+  (\theta_{j+1}-c(D_{j+1}))-(\theta_j-c(D_j))=-1+\big(\Delta_j-(c(D_{j+1})-c(D_j))\big)\ge -1,
+\]
+and likewise for $c'$. Thus $\theta_j-c(D_j)$ and $\theta_j-c'(D_j)$ drop by at most $1$ per step, forcing exact equality $c(D_\tau)=\theta_\tau$ and $c'(D_{\tau'})=\theta_{\tau'}$.
+
+To identify $(Z_\tau,c(D_\tau))\sim\pi_{\cN}$, note that stopping at $\tau$ executes the exact insertion experiment for $\cN$: starting from $(Z_0,c(0))\sim\pi_{\cN_0}\otimes\mu_x$ with $B-c(0)$ forced jumps from $x$, the required number of forced jumps after $d$ returns to $x$ is $B+d-c(d)$ (nondecreasing in $d$ and $\ge d$), so $\tau$ is the least $j$ with $j\ge B+D_j-c(D_j)$. This law is invariant under every addition $A_{e_a}^{\cN}$ ($a\in I$): when adding a chip at $a$ to the inserted experiment, first execute the ordinary $\cN_0$-avalanche of $e_a$, advancing $c$ by the total number $D$ of visits to $x$ during that $\cN_0$-avalanche (including the initial arrival if $a=x$) and holding excess emissions at $x$. Because $c(D)\le B$, the required forced jumps from $x$ satisfy $B+D-c(D)\ge D$, so executing the $\cN_0$-avalanche first is legal by postponement. The exterior ends at $\pi_{\cN_0}$, the shifted chain $\tilde c(\cdot):=c(D+\cdot)$ stays stationary at $\mu_x$ independently of the exterior (as $D$ depends only on the $\cN_0$-avalanche, independent of $c$), and $(B+D-c(D))-D=B-\tilde c(0)$ forced jumps remain at $x$, recovering an exact copy of the insertion experiment. Uniqueness of $\pi_{\cN}$ yields $(Z_\tau,c(D_\tau))\sim\pi_{\cN}$. Identically, $(Z_{\tau'},c'(D_{\tau'}))$ is the insertion experiment for $\cN'$ with $B-B'_x\ge 0$ additional forced jumps from $x$; since every forced jump from $x$ acts by $R_x^{\cN'}=k_x I+\sum_{y}P_{xy}A_{e_y}^{\cN'}$ which preserves $\pi_{\cN'}$, we also have $(Z_{\tau'},c'(D_{\tau'}))\sim\pi_{\cN'}$.
+
+Next, let $\cG_j:=\sigma(\text{first }j\text{ base passes},\ (c'(r),c(r))_{0\le r\le D_j})$. Then $\tau$ is a $\cG_j$-stopping time. Put $h:=c(D_\tau)=\theta_\tau$ and $h'_0:=c'(D_\tau)\le\min(h,B'_x)$. Conditional on $\cG_\tau$, all base passes $j>\tau$ are fresh and independent of $\cG_\tau$, and by the co-adapted Markov property of $c'$, the future trajectory $(c'(D_\tau+d))_{d\ge 0}$ is a fresh $K'_x$-Markov chain started at $h'_0$ and independent of $\cG_\tau$ given $h'_0$. Writing $j=\tau+m$ ($m\ge 0$) and $d=D_{\tau+m}-D_\tau$, the stopping condition for $\tau'$ reads
+\[
+  c'(D_\tau+d)\ge\theta_{\tau+m}=h+d-m
+  \iff m\ge (h-h'_0)+\big(h'_0+d-c'(D_\tau+d)\big),
+\]
+which is precisely ordinary stabilization under $\cN'$ starting from state $(Z_\tau,h'_0)$ with $h-h'_0$ forced jumps from site $x$! Disintegrating $\gamma(z,h;h'_0):=\PP(c'(D_\tau)=h'_0\mid Z_\tau=z,c(D_\tau)=h)$ proves Part~(1).
+
+For Part~(2), let $R^{(\cN')}_{(h-h'_0)e_x}((z,h'_0),y)$ denote the transition probability of stabilizing $h-h'_0$ forced jumps from $x$ under $\cN'$. Fixing $(y,L')\in S'\times\cL$, every preimage $((z,h),L)$ under $\widehat{\cU}_{K_x\to K'_x}$ has $L=L'\cdot M$ where $M$ records the $h-h'_0$ popped forced jumps from $L_x$ followed by the popped stabilization arrows under $\cN'$. Since $\wt_P(L)=\wt_P(L')\wt_P(M)$, summing over all such suffixes $M$ gives $R^{(\cN')}_{(h-h'_0)e_x}((z,h'_0),y)$, and Part~(1) yields
+\begin{align*}
+  (\fM_{\cN}\widehat{\cU}_{K_x\to K'_x})(y,L')
+  &= D_P\,\wt_P(L')\sum_{z,h,h'_0}\pi_{\cN}(z,h)\,\gamma(z,h;h'_0)\,R^{(\cN')}_{(h-h'_0)e_x}\big((z,h'_0),y\big) \\
+  &= D_P\,\pi_{\cN'}(y)\,\wt_P(L')=\fM_{\cN'}(y,L').
+\end{align*}
+Composing on the right with $\cC_{P\to Q,v}^{(\cN')}$ and applying Theorem~\ref{thm:main}(3) gives the second equality in \eqref{eq:rule_hist}.
+
+For Part~(3), in a stored-chip network every chip transition conserves total chips and routing either moves a chip or sends it to a sink, so $\sum_y\xi_y\le\sum_y\eta_y$ pointwise. For any $w\in V$, define $\phi_w(\zeta,q):=\sum_{y\in V}(\zeta_y+q_y)G_P(y,w)$ along the stabilization of $q_0=(h-h'_0)e_x$ from $\zeta_0=(z,h'_0)$. Initially $\zeta_0+q_0=(z,h)=\eta$, so $\phi_w(\zeta_0,q_0)=(G_P^{\mathsf T}\eta)_w$. When one pending chip at $y$ jumps via $P(y,\cdot)$, $\zeta_y+q_y$ decreases by $1$ and $\zeta_u+q_u$ increases by $1$ with probability $P_{yu}$ (by chip conservation at $u$), so the conditional expected change in $\phi_w$ is $-G_P(y,w)+\sum_u P_{yu}G_P(u,w)=-\delta_{yw}\le 0$. Summing over the finite avalanche (Lemma~\ref{lem:stab}(2)) gives $\E[(G_P^{\mathsf T}\xi)_w\mid\eta]=(G_P^{\mathsf T}\eta)_w-\E[\text{jumps from }w\mid\eta]\le(G_P^{\mathsf T}\eta)_w$, and taking expectations gives $G_P^{\mathsf T}m_{\cN'}\le G_P^{\mathsf T}m_{\cN}$.
+\end{proof}
+
+\begin{remark}[\prv; Compatibility with list-dependent Doob weights]
+For a stored-chip pile with excessive weight $H_{\mathrm{pile}}((z,h),q,L)=\1_{\{|L|=q+C(L)+(z,h),\ q+C(L)+f(z,h)\ge 0\}}\1_{\{L\in\cE\}}$ (where $0\le f'_x(h'_0)\le f_x(h)$ whenever $h'_0\le h$, and $\cE$ is prefix-monotone), lowering $h\to h'_0$ and popping $h-h'_0$ arrows from $L_x$ leaves $q+C(L)$ unchanged, decreases $|L_x|$ by $h-h'_0$, and preserves feasibility whenever the post-lowering configuration is feasible. Thus $\widehat{\cU}_{K_x\to K'_x}$ also preserves exact Doob $H$-transforms, proving that all signed hole-filling probabilities, common exit counts, and prefix-monotone list events increase under rule enlargement $K'_x\to K_x$.
+\end{remark}
+
+\begin{corollary}[\prv; Unification of four rule-reduction families]\label{cor:rule_cases}
+The conclusions \textup{(1)--(3)} of Theorem~\ref{thm:rule} hold for all four of the following local rule reductions at any site $x$ (and by iteration, at any subset of sites simultaneously)---via a co-adapted coupling in cases \textup{(1)}, \textup{(2)}, and \textup{(4)}, and directly via local intertwining in case \textup{(3)} (even when $K'_x\not\st K_x$):
+\begin{enumerate}
+  \item \emph{Strassen-ordered chains ($K'_x\st K_x$)}: Whenever $K'_x(h',\cdot)\st K_x(h,\cdot)$ for all $0\le h'\le h$ ($h'\le B'_x$, $h\le B_x$), the monotone quantile coupling $c'(d+1)=F_{K'_x(c'(d),\cdot)}^{-1}(U_{d+1})$, $c(d+1)=F_{K_x(c(d),\cdot)}^{-1}(U_{d+1})$ ($U_{d+1}\sim\mathrm{Unif}[0,1]$ i.i.d.) preserves $c'\le c$ and is co-adapted, and any stationary distribution on $\{h'\le h\}$ has marginals $(\mu'_x,\mu_x)$.
+  \item \emph{Threshold divisor coarsening ($a_1\mid a_2$)}: Although $K_{\mathrm{thr}\,a_1}\not\st K_{\mathrm{thr}\,a_2}$, the deterministic map $c'(d):=c(d)\bmod a_1\le c(d)$ is co-adapted, yielding $\gamma(z,h;\cdot)=\delta_{h\bmod a_1}$: simply stabilizing $\eta\sim\pi_{\mathrm{thr}\,a_2}$ under threshold $a_1$ produces $\pi_{\mathrm{thr}\,a_1}$ exactly.
+  \item \emph{Locally intertwined chains}: Whenever a local lowering kernel $W(h,h'_0)$ ($0\le h'_0\le h$) satisfies the polynomial intertwining $W(s)K'_x(s)=K_x(s)W(s)$, where $W(s)_{h,h'_0}:=W(h,h'_0)s^{h-h'_0}$ and $K(s)_{h,k}:=K(h,k)s^{h+1-k}$, one may take $\gamma(z,h;h'_0)=W(h,h'_0)$ \emph{independently of $z$ and $P$}. This includes:
+  \begin{itemize}
+    \item \emph{ARW sleep-rate lowering} $s_x\to s'_x\le s_x$ inside any heterogeneous abelian network ($W(1,0)=1-s'_x/s_x$, i.e., independently wake a sleeper at $x$ with probability $1-s'_x/s_x$ and stabilize);
+    \item \emph{Equal-eigenvalue $B=1$ chains}: any two irreducible $2\times 2$ chains $K_x,K'_x$ with $\lambda_2(K'_x)=\lambda_2(K_x)$ and $K'_x(0,1)\le K_x(0,1)$ ($W(1,0)=1-K'_x(0,1)/K_x(0,1)=1-\mu'_x(1)/\mu_x(1)$, holding even for negatively correlated non-Strassen pairs with $\lambda_2<0$);
+    \item \emph{Threshold divisors} $a_1\mid a_2$ ($W(h,h\bmod a_1)=1$).
+  \end{itemize}
+  \item \emph{Transparent store removal with independent reserve ($B'_x=0$)}: Setting $c'\equiv 0$ recovers transparent removal; moreover, letting $F(j):=\PP(\tau\le j\mid\text{base experiment})$, drawing $U\sim\mathrm{Unif}(F(\tau-1),F(\tau)]$, and setting $\ell:=\max\{l:U\le\mu_x[l,B_x]\}$ yields $0\le\ell\le h$ with $\ell\sim\mu_x$ independent of the stabilized base (recovering Corollary~3 of \texttt{property.tex} and Theorem~2 of \texttt{retention.tex}).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) Because $U_{d+1}$ is independent of $\cF_d$, $\PP(c'(d+1)=k\mid\cF_d)=K'_x(c'(d),k)$ depends only on $c'(d)$, and $K'_x(h',\cdot)\st K_x(h,\cdot)$ implies $F_{K'_x(h',\cdot)}^{-1}(u)\le F_{K_x(h,\cdot)}^{-1}(u)$ for all $u\in(0,1)$. The finite invariant set $\{(h',h):h'\le h\}$ admits a stationary probability law whose marginals must be the unique stationary laws $\mu'_x,\mu_x$.
+
+(2) Under $\mathrm{thr}_{a_2}$, $c(d+1)=(c(d)+1)\bmod a_2$, so $c'(d+1)=(c(d)+1)\bmod a_1=(c'(d)+1)\bmod a_1$ is deterministic given $c'(d)$, and $c'(d)\le c(d)$.
+
+(3) If $W(s)K'_x(s)=K_x(s)W(s)$, write $\widetilde W_x$ for the network operator that applies $W(h,h'_0)$ at site $x$ and stabilizes the $h-h'_0$ forced jumps under $\cN'$. For any input letter $a\neq x$, $K_a$ acts on $S_{\mathrm{ext}}$ and commutes with $W$; for letter $x$, $W(s)K'_x(s)=K_x(s)W(s)$ means that lowering via $W$ before an arrival at $x$ has the exact same joint law of resulting height and emitted chips as processing the arrival under $K_x$ first and lowering afterwards. By abelian commutation of stabilization, $\widetilde W_x A_{e_a}^{\cN'}=A_{e_a}^{\cN}\widetilde W_x$ for all $a\in I$. Thus $(\pi_{\cN}\widetilde W_x)A_{e_a}^{\cN'}=\pi_{\cN}A_{e_a}^{\cN}\widetilde W_x=\pi_{\cN}\widetilde W_x$, so $\pi_{\cN}\widetilde W_x=\pi_{\cN'}$ by uniqueness. Checking $W(s)K'_x(s)=K_x(s)W(s)$ for $2\times 2$ matrices $K(s)=\bigl(\begin{smallmatrix}s(1-b)&b\\s^2(1-d)&sd\end{smallmatrix}\bigr)$ and $W_q(s)=\bigl(\begin{smallmatrix}1&0\\qs&1-q\end{smallmatrix}\bigr)$ gives the two independent equations $b'=(1-q)b$ and $d'=d-qb$, equivalently $d'-b'=d-b$ ($\lambda_2(K')=\lambda_2(K)$) and $1-q=b'/b=\mu'(1)/\mu(1)$ (which holds for ARW since $\lambda_2=0$).
+
+(4) With $J_l:=\min\{j:\theta_j\le l\}$, the event $\{c(D_{J_l})\ge l\}$ implies $\tau\le J_l$, and since $c(D_{J_l})\sim\mu_x$ independently of the base experiment, $F(J_l)\ge\mu_x[l,B_x]$. Thus $U\le\mu_x[\ell,B_x]\le F(J_\ell)$, forcing $\tau\le J_\ell$ and hence $\ell\le\theta_\tau=h$. Since $U\sim\mathrm{Unif}[0,1]$ conditionally on the entire base experiment, $\ell\sim\mu_x$ is independent of the base experiment, while $F(j)$ depends only on the first $j$ passes so future base passes remain fresh; advancing from $\tau$ to $J_\ell$ stabilizes $(h-\ell)e_x$ to $\pi_{\cN_0}$ conditionally on $\ell$.
+\end{proof}
+
+\subsection{Simultaneous four-way pathwise prefix monotonicity on two-sided stacks}
+For stored-chip networks---and even non-Markovian stationary bounded storage sequences---the unconditioned two-sided stack construction of \texttt{manna.tex} (Theorem~4) and \texttt{feedback.tex} (Theorem~9) upgrades the pairwise comparison to a \emph{simultaneous four-way pathwise prefix coupling} across supply, routing, domain, and local storage rule.
+
+\begin{theorem}[\prv; Simultaneous four-way stack prefix monotonicity]\label{thm:stacks}
+Let $V$ be finite. For each $i\in V$, let $(b_i(k))_{k\in\Z}$ be a stationary sequence in $\{0,\dots,B_i\}$ with forward increments at most one ($b_i(k+1)\le b_i(k)+1$), mutually independent across $i$ and independent of i.i.d.\ arrow stacks $(e_i(m))_{m\le 0}$ with row law $P(i,\cdot)$ ($\rho(P)<1$). Put $R_{b,i}(s_i):=s_i+b_i(-s_i)$ ($s_i\in\Z$), nondecreasing in $s_i$, and let $C_e(q)_j$ count arrows pointing to $j$ among $(e_i(0),\dots,e_i(1-q_i))$ for $q\in\N_0^V$. For any signed supply $a\in\Z^V$, set
+\[
+  \cF_{b,P}(a):=\big\{s\in\Z^V:\ R_b(s)\ge 0\text{ and }s\le a+C_e(R_b(s))\big\}.
+\]
+\begin{enumerate}
+  \item Almost surely $\cF_{b,P}(a)$ is finite and closed under coordinatewise maximum; if nonempty (always true for $a\ge 0$), it has a unique greatest element $s^*=s_{b,P}(a)$, which satisfies $s^*=a+C_e(R_b(s^*))$. Setting $q^*:=R_b(s^*)$, $L_i:=(e_i(0),\dots,e_i(1-q^*_i))$, and $\eta_i:=b_i(-s^*_i)=(\dv L)_i-a_i$, the surviving list $L=L_{b,P,a}$ has exact subprobability law
+  \begin{equation}\label{eq:stacklaw}
+    \PP\big(\cF_{b,P}(a)\neq\emptyset\text{ and }L_{b,P,a}=L\big)
+    =\det(I-P)\,\pi_{b,P}(\dv L-a)\,\wt_P(L).
+  \end{equation}
+  \item Couple any family of storage sequences $b'\le b$ (pointwise on $\Z\times V$), thinnings $Q\le P$ (via one independent uniform per arrow of $e$), domains $U\subseteq V$ (setting $b'_i\equiv 0$, $Q_{i\cdot}=Q_{\cdot i}=0$, $a_i=0$ on $V\setminus U$), and signed supplies $a\le b_{\mathrm{sup}}$ (with $b_{\mathrm{sup}}\ge 0$ on $V\setminus U$). Then $\cF_{b',Q}(a)\subseteq\cF_{b,P}(b_{\mathrm{sup}})$ almost surely. Hence, whenever the smaller system succeeds, the larger system also succeeds and satisfies
+  \[
+    s_{b',Q}(a)\le s_{b,P}(b_{\mathrm{sup}}),
+    \qquad
+    q_{b',Q}(a)\le q_{b,P}(b_{\mathrm{sup}}),
+    \qquad
+    L_{b',Q,a}\preceq L_{b,P,b_{\mathrm{sup}}}
+  \]
+  (with discarded arrows possibly restored on the common prefix).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Since $b_i(k+1)\le b_i(k)+1$, $R_{b,i}(s_i+1)-R_{b,i}(s_i)=1+b_i(-s_i-1)-b_i(-s_i)\ge 0$. Any $s\in\cF_{b,P}(a)$ satisfies $s_i\ge -B_i$ (as $R_{b,i}(s_i)\ge 0$). If $\cF_{b,P}(a)$ were unbounded along a sequence $s^{(m)}$ with $\|s^{(m)}\|_\infty\to\infty$, passing to a subsequence $s^{(m)}/\|s^{(m)}\|_\infty\to u\ge 0$ ($\|u\|_\infty=1$) and applying the strong law of large numbers to each arrow stack $e_i$ gives $u\le P^{\mathsf T}u$, contradicting $(I-P^{\mathsf T})^{-1}=G_P^{\mathsf T}\ge 0$. Closure under coordinatewise maximum holds because $R_b$ and $C_e$ are coordinatewise nondecreasing, so a nonempty $\cF_{b,P}(a)$ has a greatest element $s^*$; since $a+C_e(R_b(s^*))\ge s^*$ is also feasible, $s^*=a+C_e(R_b(s^*))$.
+
+Fix any list $L\in\cL$ with $\dv L-a\ge 0$, and set $q:=|L|$ and $s:=a+C(L)$. Translating $b'_i(k):=b_i(k-s_i)$ and $e'_i(m):=e_i(m-q_i)$, the condition $s=s^*$ holds iff $L_i=(e_i(0),\dots,e_i(1-q_i))$, $b'(0)=q-s=\dv L-a$, and no $s'\in\cF_{b,P}(a)$ exceeds $s$. Because $\cF_{b,P}(a)$ is closed under $\vee$, maximality of $s$ is equivalent to the absence of any $w\in\N_0^V\setminus\{0\}$ with $s+w\in\cF_{b,P}(a)$, i.e., the good event
+\[
+  \cG_P:=\big\{\forall w\in\N_0^V\setminus\{0\},\ w\not\le C'\big(w+b'(-w)-b'(0)\big)\big\},
+\]
+which depends only on nonpositive indices of $(b',e')$, whereas $L$ occupies strictly positive indices $1,\dots,q_i$ of $e'_i$. By stationarity and independence,
+\[
+  \PP(\cF_{b,P}(a)\neq\emptyset,\,L_{b,P,a}=L)=\wt_P(L)\,\PP\big(\cG_P,\,b(0)=\dv L-a\big).
+\]
+For $d\in\N_0^V$, let $S(d):=\sum_{\dv L=d}\wt_P(L)$. In the zero-storage case $b\equiv 0$, $a=0$, $\cG_P$ holds iff the index-zero arrows contain no internal directed cycle, which has probability $\det(I-P)$ by the matrix-tree theorem; summing over all $L$ gives $S(0)=1/\det(I-P)$. For general $d\ge 0$, running $d$ independent $P$-walks to the sink from the ends of any list of divergence $d$ leaves a unique balanced list ($\dv=0$), and conversely concatenating a balanced list with the walks reconstructs $L$ with multiplied weights, so $S(d)=S(0)=1/\det(I-P)$. Summing over all $L$ at $a=0$ gives $\PP(\cG_P)=\det(I-P)$, and the law $\PP(b(0)=\cdot\mid\cG_P)$ equals the stationary pile law $\pi_{b,P}$ (for Markov chains $K_i$, by Theorem~4 of \texttt{manna.tex} or by noting that reducing $a$ by $e_j$ reads an ordinary $P$-avalanche of $e_j$ preserving the law, identifying it as $\pi_P$ by uniqueness).
+
+(2) For any $s\in\cF_{b',Q}(a)$, $b'\le b$ gives $R_b(s)\ge R_{b'}(s)\ge 0$ (extending $s$ by zeros on $V\setminus U$, where $b_{\mathrm{sup}}\ge 0$), and $C_{e'}\le C_e$ with $a\le b_{\mathrm{sup}}$ gives $s\le a+C_{e'}(R_{b'}(s))\le b_{\mathrm{sup}}+C_e(R_b(s))$. Thus $s\in\cF_{b,P}(b_{\mathrm{sup}})$, so $\cF_{b',Q}(a)\subseteq\cF_{b,P}(b_{\mathrm{sup}})$. Taking greatest elements yields $s'\le s$ and $q'=R_{b'}(s')\le R_b(s')\le R_b(s)=q$, hence $L'\preceq L$.
+\end{proof}
+
+\section{Consequences: Domain Bounds, Feedback Records, Covariances, and ARW}\label{sec:conseq}
+
+We collect the principal concrete consequences of Theorems~\ref{thm:main}, \ref{thm:doob}, \ref{thm:rule}, and~\ref{thm:stacks}.
+
+\subsection{Joint exits, hole filling, moving Green potential, and loop soups}
+Consider stored-chip networks on $V$, where $G_P:=(I-P)^{-1}$ and $m_P:=\E_{\pi_P}[\eta]$. For any credit functions $f_i:\{0,\dots,B_i\}\to\N_0$ satisfying $0\le f_i(h)\le h$ and $f_i(k)\le f_i(h)+1$ whenever $K_i(h,k)>0$ (such as full credit $f_i(h)=h$ or zero credit $f_i\equiv 0$), the pile weight
+\[
+  H_f(z,q,L):=\1_{\{|L|=q+C(L)+z,\ q+C(L)+f(z)\ge 0\}}
+\]
+satisfies (E1)--(E2) in Definition~\ref{def:H}. For signed supply $a=a_+-a_-$ ($a_+,a_-\in\N_0^V$), interpreting $a_+$ as extra chips and $a_-$ as holes to be filled by $P$-walks started from $\eta+a_+$ (with $z_i-f_i(z_i)$ compulsory first jumps from each site $i$ before chips may fill a hole at $i$), any list $L$ with $H_f(z,a,L)=1$ decomposes uniquely into a successful hole-filling walk history plus a balanced ($\dv=0$) remainder of total weight $1/\det(I-P)$ (whose directed edge counts form an intensity-$1$ random walk loop soup by $\det(I-P)/\det(I-P_s)=\exp(\sum_{l\ge 1}(\operatorname{tr}P_s^l-\operatorname{tr}P^l)/l)$). Applying Theorem~\ref{thm:doob} and Theorem~\ref{thm:rule} immediately yields:
+
+\begin{corollary}[\prv; Joint exit, hole-filling, and moving Green potential order]\label{cor:exits}
+Let $(K',Q,a)\le(K,P,b)$ (meaning $Q\le P$, $a\le b$, and each site's chain is reduced via a co-adapted monotone coupling). Keep any common exit colours $C=(C_{il})$ with $C\1\le(I-P)\1$.
+\begin{enumerate}
+  \item For any credit $f'\le f$ as above, the success indicator and vector of common exit counts in the signed hole-filling experiment increase jointly in stochastic order from $(K',Q,a)$ to $(K,P,b)$ (with failure placed below all successes).
+  \item At $a=b=0$, letting $Z_T$ count common exits of independent $T$-walks started at $\pi_T$, we have $Z_{(K',Q)}\st Z_{(K,P)}$ jointly, and the moving Green potential satisfies
+  \begin{equation}\label{eq:movG}
+    G_Q^{\mathsf T}m_{(K',Q)}\le G_P^{\mathsf T}m_{(K,P)}.
+  \end{equation}
+  In particular, for fixed routing $Q=P$ and lowered rules $K'\le K$, both $G_P^{\mathsf T}m_{K',P}\le G_P^{\mathsf T}m_{K,P}$ and $\sum_x\eta'_x\st\sum_x\eta_x$ hold.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Part~(1) is Theorem~\ref{thm:doob} composed with Theorem~\ref{thm:rule}(2) (noting that unchanged exit colours in $L'$ persist identically in $L$, and loops contain no sink exits). For Part~(2), at $a=b=0$ there are no holes and success has probability $1$; taking means at a colour of positive mass $k_x$ on $(1-\varepsilon)Q\le(1-\varepsilon)P$ and letting $\varepsilon\downarrow 0$ yields \eqref{eq:movG} even when some rows have zero killing.
+\end{proof}
+
+\subsection{Sharper domain bounds via one-way block-triangular cuts \texorpdfstring{$Q_{\mathrm{half}}$}{Q\_half}}
+When restricting a domain $V=U\sqcup W$ to $U$, deleting all edges between $U$ and $W$ loses the stationary mass on $W$. Making $W$ transparent (Corollary~\ref{cor:rule_cases}(4)) retains full $P$-walks from $W$ but degrades the piles on $W$ to isolated single-site equilibria $\mu_w$. Cutting \emph{only one direction} of crossing edges preserves the full interacting stationary pile $\pi_{P_W}$ on $W$—and applies to \emph{every} finite commuting abelian network without requiring scalar stores!
+
+\begin{proposition}[\prv; Block-triangular product law and sharper domain bound]\label{prop:qhalf}
+Let $(\cK,P)$ be a product of commuting networks on disjoint blocks $V=U_1\sqcup\dots\sqcup U_k$ (so processors on distinct blocks act on disjoint state factors). Define the block-lower-triangular routing matrix $Q_{\mathrm{tri}}\le P$ by zeroing all blocks $P_{U_a,U_b}$ with $a<b$ (keeping $P_{U_a,U_b}$ for $a\ge b$). Then
+\begin{equation}\label{eq:qtri}
+  \pi_{Q_{\mathrm{tri}}}=\pi_{P_{U_1}}\otimes\pi_{P_{U_2}}\otimes\dots\otimes\pi_{P_{U_k}}.
+\end{equation}
+In particular, for a two-block partition $V=U\sqcup W$ and $Q_{\mathrm{half}}:=\bigl(\begin{smallmatrix}P_{UU}&0\\P_{WU}&P_{WW}\end{smallmatrix}\bigr)\le P$, we have $\pi_{Q_{\mathrm{half}}}=\pi_{P_U}\otimes\pi_{P_W}$ and $G_{Q_{\mathrm{half}}}=\bigl(\begin{smallmatrix}G_{P_U}&0\\G_{P_W}P_{WU}G_{P_U}&G_{P_W}\end{smallmatrix}\bigr)$, so for every stored-chip network and every $x\in U$,
+\begin{equation}\label{eq:qhalf_bound}
+  (G_P^{\mathsf T}m_P)_x-(G_{P_U}^{\mathsf T}m_{P_U})_x
+  \ge \sum_{w\in W}\big(G_{P_W}P_{WU}G_{P_U}\big)_{w,x}\,m_{P_W}(w)
+      +\sum_{l=1}^{B_x}\big(\pi_P(\eta_x\ge l)-\pi_{P_U}(\eta_x\ge l)\big)_+.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+To verify \eqref{eq:qtri}, it suffices by Lemma~\ref{lem:stab}(3) to show that $\nu:=\bigotimes_{a=1}^k\pi_{P_{U_a}}$ is invariant under $A_{e_i}^{Q_{\mathrm{tri}}}$ for every $i\in U_r$ ($1\le r\le k$). Start from $\eta=(\eta^{(1)},\dots,\eta^{(k)})\sim\nu$ and add one chip at $i\in U_r$. Under $Q_{\mathrm{tri}}$, chips can only move to blocks of smaller or equal index. Stabilize block $U_r$ first, holding all exits into $U_1,\dots,U_{r-1}$ as a random vector $Y$: the new state on $U_r$ has law $\pi_{P_{U_r}}$, independent of $(\eta^{(1)},\dots,\eta^{(r-1)},\eta^{(r+1)},\dots,\eta^{(k)})$. Next stabilize $U_{r-1}$ with its held input $Y_{U_{r-1}}$, holding further exits into $U_1,\dots,U_{r-2}$: conditional on the finalized blocks $U_r,\dots,U_k$ and the held vector $Y_{U_{r-1}}$, the fresh state $\eta^{(r-1)}\sim\pi_{P_{U_{r-1}}}$ is invariant under every $A_v^{P_{U_{r-1}}}$, so the new state on $U_{r-1}$ still has law $\pi_{P_{U_{r-1}}}$ independently of $U_r,\dots,U_k$. Inducting downward through $U_{r-2},\dots,U_1$ proves $\nu A_{e_i}^{Q_{\mathrm{tri}}}=\nu$.
+
+For \eqref{eq:qhalf_bound}, fix $x\in U$ and compare $Q_{\mathrm{half}}\le P$ using holes at $x$ alone with credit $f_x(h)$ chosen so that $h-f_x(h)$ counts levels $l\le h$ where $\pi_P(\eta_x\ge l)>\pi_{P_U}(\eta_x\ge l)$ (this satisfies $0\le f_x(h)\le h$ and $f_x(k)\le f_x(h)+1$). Because $\pi_{Q_{\mathrm{half}}}=\pi_{P_U}\otimes\pi_{P_W}$, the marginal at $x$ under $Q_{\mathrm{half}}$ equals $\pi_{P_U}(\eta_x\in\cdot)$. Under $P$, a chip at $y$ hits $x$ with probability $G_P(y,x)/G_P(x,x)$ (reduced by $1/G_P(x,x)$ when a compulsory first jump from $x$ is required); under $Q_{\mathrm{half}}$, the corresponding probabilities use $G_{Q_{\mathrm{half}}}(y,x)/G_{Q_{\mathrm{half}}}(x,x)$ with $G_{Q_{\mathrm{half}}}(x,x)=G_{P_U}(x,x)\le G_P(x,x)$. Summing the tail inequality of Corollary~\ref{cor:exits}(1) over $k\ge 1$ holes at $x$ gives
+\[
+  \frac{(G_P^{\mathsf T}m_P)_x-\E_{\pi_P}[\eta_x-f_x(\eta_x)]}{G_P(x,x)}
+  \ge \frac{(G_{Q_{\mathrm{half}}}^{\mathsf T}m_{Q_{\mathrm{half}}})_x-\E_{\pi_{P_U}}[\eta_x-f_x(\eta_x)]}{G_{P_U}(x,x)}.
+\]
+Multiplying by $G_P(x,x)\ge G_{P_U}(x,x)$ (both sides are nonnegative, as they are expectations of nonnegative hit counts) and noting $\E_{\pi_P}[\eta_x-f_x(\eta_x)]-\E_{\pi_{P_U}}[\eta_x-f_x(\eta_x)]=\sum_{l=1}^{B_x}(\pi_P(\eta_x\ge l)-\pi_{P_U}(\eta_x\ge l))_+$ yields \eqref{eq:qhalf_bound}.
+\end{proof}
+
+Comparing \eqref{eq:qhalf_bound} with the transparent-removal bound of \texttt{property.tex} eq.~(11) (which has $\sum_{w\in W}G_P(w,x)\bar\mu_w$ in place of $\sum_{w\in W}(G_{P_W}P_{WU}G_{P_U})_{w,x}m_{P_W}(w)$): the two bounds are complementary and may be combined by taking their maximum at each $x\in U$. Whenever $W$ is strongly coupled internally with weak return $U\to W$ so $m_{P_W}\gg\bar\mu_W$ and $G_{Q_{\mathrm{half}}}(w,x)\approx G_P(w,x)$, \eqref{eq:qhalf_bound} is strictly sharper: for example, on the 5-site SSM network in \texttt{work/attack\_mark\_and\_revM.py} (Section~C), $v_P-v_U\approx(0.7771,1.9398)$, while the transparent-removal bound gives $(0.5184,1.2961)$ and \eqref{eq:qhalf_bound} gives $(0.7125,1.7813)$ (\num).
+
+\subsection{Single-stream feedback records and surviving covariance signs}
+Specializing Lemma~\ref{lem:single} and Corollary~\ref{cor:exits} to rank-one perturbations recovers the class-wide record law, past-maximum total count law, and every surviving covariance sign.
+
+\begin{proposition}[\prv; Single-stream records, past-maximum counts, and covariance signs]\label{prop:fb_cov}
+Let $(\cK,Q)$ be a stored-chip network on $V$ with killing $k=(I-Q)\1$ and Green matrix $G_Q=(I-Q)^{-1}$.
+\begin{enumerate}
+  \item \emph{Strict record law and past-maximum count law}: Let $P_t=Q+tcb^{\mathsf T}$ where $0\le c\le k$, $b$ is a probability row vector on $V$, $p:=bG_Q c$, and $0\le t\le 1$ with $tp<1$ (so $\theta:=D_{P_t}/D_Q=1-tp>0$). Run a two-sided stationary $Q$-chain $(\eta_r)_{r\in\Z}$ driven by i.i.d.\ single-chip additions from $b$, marking each exit from $i$ independently with probability $tc_i/k_i$ (letting $F_{-k}$ count marks during steps $-k+1,\dots,0$). Then
+  \begin{equation}\label{eq:record}
+    \PP(E_0)=\theta,\qquad \PP(\eta_0\in\cdot\mid E_0)=\pi_{P_t},
+    \qquad E_0:=\big\{k-F_{-k}>0\ \forall k\ge 1\big\}.
+  \end{equation}
+  When every exit is marked ($c=k$, $p=1$) and $0<t<1$, letting $(g_j)_{j\in\Z}$ be i.i.d.\ $\mathrm{Geom}(t)$ on $\N_0$ ($\PP(g_j=l)=t(1-t)^l$) independent of the trajectory and $G_0^*=0$, $G_k^*=g_0+\dots+g_{1-k}$, the total chip count $N:=\sum_{x\in V}\eta_x$ under $\pi_{P_t}$ satisfies
+  \begin{equation}\label{eq:pastmax}
+    N\overset{d}{=}\max_{k\ge 0}\big(N_{-k}-G_k^*\big),
+    \qquad\text{hence }N(\pi_Q)\st N(\pi_{P_t}).
+  \end{equation}
+  \item \emph{Sampler eigenfunction duality and surviving covariance signs}: Let $(\xi,J)$ be produced by the exact sampler for $(\cK,Q)$ (starting from $r_x\sim\mu_x$ independent and releasing $B_x-r_x$ chips per site, counting sink exits $J_i$ from $i$). For an independent addition of one chip at $j\in V$ to $\xi\sim\pi_Q$, write $\zeta$ for the terminal pile, $X_i$ for exits from $i$, $H_\xi(j,w)$ for expected emissions from $w$ given $\xi$, and $L_w(\xi):=(G_Q^{\mathsf T}\xi)_w$. Writing $D_{iw}^j:=(\partial_{Q_{ij}}m_Q)^{\mathsf T}G_Q e_w$ for rows with $k_i>0$, we have:
+  \begin{align}
+    k_i D_{iw}^j &= -\Cov\big(X_i,L_w(\zeta)\big) = -\Cov\big(J_i,H_\xi(j,w)\big),\label{eq:cov1}\\
+    k_i k_w\big(D_{iw}^j+D_{wi}^j\big) &= \E\big[X_i(X_w-\1_{\{i=w\}})\big]\ge 0 \qquad (k_i,k_w>0),\label{eq:cov1sym}\\
+    \sum_{i,w\in V} v_i v_w\,\Cov_{\pi_Q}\big(L_i(\xi),H_\xi(j,w)\big) &= \tfrac{1}{2}\E\Big[\big(v^{\mathsf T}G_Q^{\mathsf T}(\xi-\zeta)\big)^2\Big]\ge 0 \qquad (v\in\R^V).\label{eq:cov2psd}
+  \end{align}
+  In particular, the first covariance sign holds on the diagonal ($D_{ii}^j\ge 0$), which implies the $i$th coordinate of fixed-walk $(M)$ along any rank-one row enlargement $Q+se_i b^{\mathsf T}$ ($s\in[0,1]$):
+  \begin{equation}\label{eq:rank1M}
+    \big(G_Q^{\mathsf T}(m_{Q+e_ib^{\mathsf T}}-m_Q)\big)_i\ge 0.
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Write $T_{k}[m]$ for the $S\times S$ matrix of $k$ i.i.d.\ $b$-additions under $Q$ producing $m$ marks, and $S_0:=\sum_{k\ge 0}T_k[k]$. Adjoin an auxiliary transparent distributor site $o$ ($B_o=0$, $W_{oo}=1$) to $V$, forming $Q_{\mathrm{aug}}:=\bigl(\begin{smallmatrix}Q&0\\b^{\mathsf T}&0\end{smallmatrix}\bigr)\le P_{\mathrm{aug}}:=\bigl(\begin{smallmatrix}Q&tc\\b^{\mathsf T}&0\end{smallmatrix}\bigr)$ on $V\cup\{o\}$. Eliminating transparent site $o$ gives $\pi_{P_{\mathrm{aug}}}=\pi_{P_t}\otimes\delta_0$, $\pi_{Q_{\mathrm{aug}}}=\pi_Q\otimes\delta_0$, $D_{P_{\mathrm{aug}}}=D_{P_t}$, and $D_{Q_{\mathrm{aug}}}=D_Q$. Evaluating Theorem~\ref{thm:main}(3) for $\cC_{P_{\mathrm{aug}}\to Q_{\mathrm{aug}},0}$ at the empty list $L'=\emptyset$ (where each cut arrow $i\to o$ in the consumed suffix $M$ queues one chip at $o$, which forwards via $b$ into $Q$, and becomes a marked exit at $i$ of weight $tc_i$) immediately yields $D_{P_t}\pi_{P_t}S_0=D_Q\pi_Q$, i.e., $\theta\pi_{P_t}S_0=\pi_Q$. On the two-sided stationary $b$-driven chain, $k-F_{-k}\to+\infty$ as $k\to\infty$ a.s.\ (by the drift $1-tp>0$ and \eqref{eq:walktail}). Let $K\ge 0$ be the largest integer with $K-F_{-K}=0$ (which exists a.s.\ since upward backward steps $k\mapsto k+1$ increase $k-F_{-k}$ by at most $1$ and $0-F_0=0$). Then $E_{-K}$ holds at time $-K$, and the segment from $-K$ to $0$ has $K$ additions and $K$ marks. Writing $\nu(z):=\PP(E_0,\eta_0=z)$, the Markov property and stationarity give $\pi_Q=\nu S_0$. Since $S_0=I+JS_0$ (splitting at the first $k\ge 1$ with $k=F_k$, where $J$ is strictly substochastic because $k-F_k\to+\infty$ a.s.), $S_0$ is invertible, hence $\nu=\theta\pi_{P_t}$, proving \eqref{eq:record}.
+
+When $c=k$ and $0<t<1$ (with $q=1-t$), total exits in steps $-k+1,\dots,0$ equal $k+N_{-k}-N_0$ by chip conservation. Reading the i.i.d.\ $\mathrm{Bernoulli}(t)$ return coins on past exits in reverse chronological order identifies the number of failures before the $k$th success as $G_k^*$, independent of $(N_r)_{r\in\Z}$, so $E_0=\{k+N_{-k}-N_0<k+G_k^*\ \forall k\ge 1\}=\{N_0>D\}$, where $M_j:=\max_{k\ge 0}(N_{j-k}-(g_j+\dots+g_{j+1-k}))$ and $D:=M_{-1}-g_0$. Note $N_0\le N_{-1}+1\le M_{-1}+1$ (one addition raises total chips by at most $1$) and $M_0=\max(N_0,D)$. Setting $h_l:=\PP(M_0=l)$ and $f_l:=\PP(N_0=l,\,N_0>D)$ for $l\in\{0,\dots,\sum_x B_x\}$, partitioning $\{M_0=l\}$ gives $f_l=h_l-\PP(D=l)+\PP(D=l,\,N_0>l)$. On $\{N_0>l\}$, $M_{-1}\ge N_0-1\ge l$; using $\PP(g_0=m)=(t/q)\PP(g_0>m)$ conditionally on $(M_{-1},N_0)$ gives $\PP(D=l,\,N_0>l)=(t/q)\PP(D<l,\,N_0>l)=(t/q)(\PP(D<l)-\PP(M_0<l)-f_l)$. By stationarity of $M$, $\PP(D<l)-\PP(M_0<l)=\PP(M_{-1}\ge l,\,g_0>M_{-1}-l)=\sum_{m\ge l}h_m q^{m-l+1}=(q/t)\PP(D=l)$. Substituting yields $f_l=h_l-(t/q)f_l$, so $f_l=(1-t)h_l$, hence $\PP_{\pi_{P_t}}(N=l)=f_l/(1-t)=h_l=\PP(M_0=l)$, proving \eqref{eq:pastmax}.
+
+(2) For \eqref{eq:cov1}, consider $P_\varepsilon=Q+\varepsilon e_i e_j^{\mathsf T}$. By Lemma~\ref{lem:single}, $(1-\varepsilon G_Q(j,i))\pi_{P_\varepsilon}S_0(\varepsilon)=\pi_Q$. Expanding $S_0(\varepsilon)=I+(\varepsilon/k_i)B_j+O(\varepsilon^2)$, where $B_j(z,y):=\E_z[X_i\1_{\{\zeta=y\}}]$ (the $m\ge 2$ terms have total norm $O(\varepsilon^2)$ by \eqref{eq:exptail}), and differentiating at $\varepsilon=0^+$ yields $k_i\partial_{Q_{ij}}\pi_Q=\E[X_i]\pi_Q-\pi_Q B_j$ (since $\E[X_i]=k_i G_Q(j,i)$). Testing against $L_w$ gives $k_i D_{iw}^j=-\Cov(X_i,L_w(\zeta))$. For the second equality, $(J+X,\zeta)$ is the exit-state pair of the sampler with one extra chip at $j$, while routing that extra chip on a fresh $Q$-walk first shifts the stationary height chains independently of the walk and leaves a fresh sampler, showing $(J+X,\zeta)\overset{d}{=}(J'+W_j,\xi')$ with $W_j$ an independent exit indicator of a $Q$-walk from $j$. Thus $\E[(J_i+X_i)f(\zeta)]=\E[J_i f(\xi)]+k_i G_Q(j,i)\pi_Q(f)$, i.e., $-\Cov(X_i,f(\zeta))=\E[J_i(A_j f(\xi)-f(\xi))]$. Taking $f=L_w$ and using chip conservation $A_j L_w(\xi)-L_w(\xi)=G_Q(j,w)-H_\xi(j,w)$ proves \eqref{eq:cov1}.
+
+Similarly, completing the terminal pile $\zeta$ with fresh $Q$-walks (exit vector $Z$) shows $X+Z\overset{d}{=}W_j+Z'$ ($W_j\perp Z'\overset{d}{=}Z$). Equating second factorial moments $\E[(X_i+Z_i)(X_w+Z_w-\1_{\{i=w\}})]=\E[(W_{j,i}+Z'_i)(W_{j,w}+Z'_w-\1_{\{i=w\}})]$ and noting $\E[W_{j,i}(W_{j,w}-\1_{\{i=w\}})]=0$ (a single walk exits at most once!), $\E[X_i]=\E[W_{j,i}]$, and $\E[Z_w\mid\text{avalanche}]=k_w L_w(\zeta)$ gives
+\[
+  \E[X_i(X_w-\1_{\{i=w\}})]=-\Cov(X_i,Z_w)-\Cov(X_w,Z_i)=k_i k_w(D_{iw}^j+D_{wi}^j),
+\]
+proving \eqref{eq:cov1sym}. For \eqref{eq:rank1M}, set $P_s=Q+s e_i b^{\mathsf T}$ ($s\in[0,1]$). By the Sherman--Morrison resolvent identity, $G_{P_s}e_i=(1-s b^{\mathsf T}G_Q e_i)^{-1}G_Q e_i$ is a positive scalar multiple of $G_Q e_i$; integrating $\sum_j b_j D_{ii}^j(P_s)\ge 0$ over $s\in[0,1]$ gives \eqref{eq:rank1M}. Finally, by conservation $H_\xi(j,w)=G_Q(j,w)+L_w(\xi)-\E[L_w(\zeta)\mid\xi]$ and stationarity $\zeta\overset{d}{=}\xi$, contracting against $v_i v_w$ gives
+\[
+  \E\big[(v^{\mathsf T}L(\xi))(v^{\mathsf T}(L(\xi)-L(\zeta)))\big]
+  =\tfrac{1}{2}\E\big[(v^{\mathsf T}(L(\xi)-L(\zeta)))^2\big]\ge 0,
+\]
+proving \eqref{eq:cov2psd}.
+\end{proof}
+
+\subsection{Why ARW upgrades list monotonicity to configuration monotonicity}
+Why does general stochastic abelian monotonicity live on jump lists $L$ rather than configurations $\eta=\dv L$? Because $\eta_i=|L_i|-C_i(L)$ is a \emph{difference} of two increasing list functionals; restoring arrows increases both $|L_i|$ and $C_i(L)$, and their difference can drop (Section~\ref{sec:counterexamples}). In ARW, an additional algebraic rank-one identity collapses the history of visits at each site $i$ to its last visit, upgrading the infinitesimal edge derivative to coordinatewise configuration monotonicity. For completeness, we include the short self-contained proof.
+
+\begin{proposition}[\prv; ARW configuration monotonicity via rank-one memorylessness]\label{prop:arw}
+Suppose every site $i\in V$ runs ARW with sleep probability $s_i\in(0,1)$ and $q_i:=1-s_i$. Let $\lambda_a^P$ be the law of stabilizing active input $a\in\N_0^V$ from the empty pile under $P$. If $Q\le P$ and $0\le a\le b$, then $\lambda_a^Q\st\lambda_b^P\st\pi_P$ and $\pi_Q\st\pi_P$ in the coordinatewise order on $\{0,1\}^V$ (including nested domains $U\subseteq V$ by padding $Q$ with zeros on $V\setminus U$).
+\end{proposition}
+
+\begin{proof}
+Fix $P$ and write $A_i:=A_{e_i}^P$, $R_i:=k_i I+\sum_j P_{ij}A_j$ (forced jump from $i$), and $F_i$ for inserting a sleeper at vacant $i$. Write $\delta_T$ for the point mass on the pile with sleepers on $T\subseteq V$. Because each visit to $i$ makes a fresh independent sleep choice, stabilizing $n\ge 1$ arrivals at height $h$ forces $n+h-1$ jumps before the final sleep trial, yielding the rank-one memoryless relations
+\begin{equation}\label{eq:arw_alg}
+  A_i(A_i-R_i)=0,
+  \qquad
+  \delta_T A_i=\delta_T(s_i F_i+q_i R_i)\quad (i\notin T),
+  \qquad
+  \lambda_{\1}^P=\pi_P.
+\end{equation}
+(Indeed $\delta_{T\cup\{i\}}A_i=\delta_T A_i R_i$, multiplying the second identity by $A_i$ proves $A_i^2=A_i R_i$ on vacant-$i$ rows and hence on all rows; $\lambda_{\1}^P$ is invariant under every $A_i$ since holding one active per site while routing all surplus chips to the sink leaves $\1$.)
+
+For any $z\in[0,1]$ weighting a chosen exit colour, let $\lambda_a(z)$ be the weighted terminal law and $C_i(z)$ the weighted operator on $V\setminus\{i\}$ for one forced jump from $i$ and stabilization discarding all returns to $i$. For a row $\lambda$, write $\lambda_i^h$ ($h\in\{0,1\}$) for its slice at height $h$ on $V\setminus\{i\}$, and define $D_i(z)$ by $(\lambda D_i(z))_i^0:=\lambda_i^0-(q_i/s_i)\lambda_i^1 C_i(z)$ and $(\lambda D_i(z))_i^1:=0$. Stabilizing $V\setminus\{i\}$ while holding all arrivals to $i$ and iteratively running forced jumps until one active chip remains at $i$ (summing over the last trial $\tau$) shows that visited paths contribute $s_i\tau$ to slice $1$ and $q_i\tau C_i(z)$ to slice $0$, which cancel under $D_i(z)$; hence $\lambda_a(z)D_i(z)$ is the exact weighted law of paths that never visit $i$ (counting initial chips at $i$ as visits). Letting $D_i:=D_i(1)$ and $D_j^{(i)}$ be the operator with visits to $i$ forbidden, we obtain $(I-D_i)(A_i-R_i)=0$ (on $\lambda_a^P$, the visited part ends with a factor $A_i$, so \eqref{eq:arw_alg} kills $A_i-R_i$; the laws $\lambda_a^P$ span all rows by $\delta_{T\cup\{i\}}=\delta_T(A_i-q_i R_i)/s_i$) and $D_i D_j^{(i)}=D_j D_i^{(j)}$ ($i\neq j$, both retaining paths avoiding $\{i,j\}$).
+
+Let $\mathcal{K}_+:=\{\lambda\ge 0:\lambda D_i\ge 0\ \forall i\in V\}$. Every $\lambda_a^P$ lies in $\mathcal{K}_+$, as does $\nu:=\lambda_a'(1)$ (since $\lambda_a(z)D_i(z)\ge 0$ is nondecreasing in $z$ and $D_i'(1)\le 0$ entrywise). For any $\lambda\in\mathcal{K}_+$, we have $0\le\lambda D_i\le\lambda$, and $M_i:=I-s_i D_i$ preserves $\mathcal{K}_+$ because $D_i^2=D_i$ and $\lambda D_i D_j\le\lambda D_i D_j^{(i)}=\lambda D_j D_i^{(j)}\le\lambda D_j$ ($i\neq j$). Now \eqref{eq:arw_alg} and $(I-D_i)(A_i-R_i)=0$ give
+\[
+  \lambda A_i=s_i\lambda D_i F_i+\lambda M_i R_i.
+\]
+Thus we can couple $\lambda$ below $\lambda A_i$ (differing by at most one sleeper): split $\lambda$ into $s_i\lambda D_i$ (where we insert a sleeper at vacant $i$) and $\lambda M_i$ (where the active chip takes one $P$-step, staying unchanged on exit and iterating on the continuing row $\in\mathcal{K}_+$ at its new site, with unfinished mass after $m$ steps $\le\|\lambda\|_1(P^m\1)_i\to 0$). Iterating gives $\lambda_a^P\st\lambda_b^P\st\lambda_{b+\1}^P=\pi_P$. Finally, for an edge $P+t e_i e_j^{\mathsf T}$ ($k_i>0$), marking exits at $i$ with probability $t/k_i$ gives $\partial_t\lambda_a^{P+t e_i e_j^{\mathsf T}}|_{0+}=k_i^{-1}\nu(A_j-I)$ with $\nu\in\mathcal{K}_+$, which is nonnegative on every increasing function by the coupling just proved. Integrating edge by edge (using continuity at endpoints) gives $\lambda_a^Q\st\lambda_a^P$ and, at $a=\1$, $\pi_Q\st\pi_P$.
+\end{proof}
+
+\begin{remark}
+As observed in \texttt{feedback.tex} (Section~10), splitting a capacity-$b$ site into $b$ independent ARW copies extends Proposition~\ref{prop:arw} to every birth-death chain with $K(h,h+1)=u(1-h/b)$, $K(h,h-1)=vh/b$ ($u,v>0$, $u+v\le 1$). Combined with Corollary~\ref{cor:rule_cases}(3) (ARW sleep-rate lowering), this characterizes the exact subclass where configuration order holds.
+\end{remark}
+
+\section{Exact Rational Counterexamples and Remaining Open Questions}\label{sec:counterexamples}
+
+We summarize the sharp boundary separating what Theorem~\ref{thm:main} proves from the stronger fixed-walk conjectures that fail, together with exact rational certificates verified in \texttt{work/certify\_paper.py} and the status of the remaining open questions.
+
+\subsection{Why fixed-walk \texorpdfstring{$(M)$, $(C)$, $(\mathrm{Cov}\,1)$, and $(FB)$}{(M), (C), (Cov 1), and (FB)} fail}
+On a common vertex set $V$ with $Q\le P$, writing $v_T:=G_T^{\mathsf T}m_T$ for the moving Green potential, algebraic rearrangement gives
+\begin{equation}\label{eq:Msplit}
+  G_Q^{\mathsf T}(m_P-m_Q)=(v_P-v_Q)-G_Q^{\mathsf T}(P-Q)^{\mathsf T}v_P.
+\end{equation}
+Corollary~\ref{cor:exits}(2) proves $v_P-v_Q\ge 0$ universally across the entire Manna class. However, the subtracted term $G_Q^{\mathsf T}(P-Q)^{\mathsf T}v_P$—the cost of continuing walks across restored edges—can outweigh $v_P-v_Q$ in non-monotone rules such as SSM, where restored returns trigger parity-flipping discharges on existing occupied patterns.
+
+\begin{proposition}[\prv; Exact rational counterexamples to $(M)$, $(C)$, $(\mathrm{Cov}\,1)$, and $(FB)$]\label{prop:cex}
+All four counterexamples below are for SSM ($B_i=1$, toggle rule) and are certified exactly over $\mathbb{Q}$ in \texttt{work/certify\_paper.py} (originally constructed in \texttt{inputs/codex/manna/feedback.tex}, Theorem~4 and Propositions~6--7):
+\begin{enumerate}
+  \item \emph{Directed induced-domain and edge $(M)$ fail}: Set $a=1/8$, $s=7/8$, $U=\{0,1,2\}$, and
+  \[
+    P_{\mathrm{dir}}=\begin{pmatrix}0&a&0&0\\s&0&a&0\\0&s&0&a\\a&0&0&0\end{pmatrix},
+    \qquad Q=(P_{\mathrm{dir}})_{UU},
+    \qquad R=Q+a e_2 e_0^{\mathsf T}.
+  \]
+  Writing $d_{\mathrm{ind}}:=m_{P_{\mathrm{dir}}}|_U-m_Q$ and $d_{\mathrm{edge}}:=m_R-m_Q$, exact rational solution gives
+  \begin{align*}
+    10^6\,\1^{\mathsf T}d_{\mathrm{ind}} &\approx -33.556950 < 0,
+    & 10^6\,(G_Q^{\mathsf T}d_{\mathrm{ind}})_0 &\approx -60.790479 < 0,\\
+    10^6\,\1^{\mathsf T}d_{\mathrm{edge}} &\approx -298.368732 < 0,
+    & 10^6\,(G_Q^{\mathsf T}d_{\mathrm{edge}})_0 &\approx -520.792838 < 0.
+  \end{align*}
+  In particular, both induced-domain $(M)$ and edge $(M)$ fail, mean total chip count drops, and nonlinear monotone boundary feedback $(FB)$ fails (since $Q\le R$ is a linear monotone feedback).
+  \item \emph{First covariance $(\mathrm{Cov}\,1)$ fails on a reversible base}: On the reversible $3$-site path $Q=(P_{\mathrm{dir}})_{UU}$,
+  \[
+    \Cov\big(J_2,H_\xi(0,0)\big)=\frac{31199905547}{49870092480000}\approx +6.256236\times 10^{-4} > 0,
+  \]
+  violating the conjectured sign $\Cov(J_i,H_\xi(j,w))\le 0$ (and explaining $D_{20}^0<0$ via \eqref{eq:cov1}).
+  \item \emph{Reversible edge $(M)$ fails}: Take $Q_{\mathrm{rev}}$ on the $4$-site path $\{0,1,2,3\}$ with right step $1/20$ and left step $19/20$, and form $P_{\mathrm{rev}}$ by adding $P_{30}=1/20$ and $P_{03}=1/137180$ (both matrices are reversible with common detailed-balance weights $\mu_i=19^{-i}$). With $d_{\mathrm{rev}}:=m_{P_{\mathrm{rev}}}-m_{Q_{\mathrm{rev}}}$,
+  \[
+    10^6\,\1^{\mathsf T}d_{\mathrm{rev}}\approx -0.697338 < 0,
+    \qquad
+    10^6\,(G_{Q_{\mathrm{rev}}}^{\mathsf T}d_{\mathrm{rev}})_0\approx -1.126639 < 0.
+  \]
+  \item \emph{Reversible induced-domain $(C)$ fails}: On the $4$-site reversible path $P_{\mathrm{path}}$ with right probabilities $(1/2,7/8,1/500)$ and left probabilities $(1/10,499/500,1)$, and $U=\{0,1,2\}$, $Q=(P_{\mathrm{path}})_{UU}$, all entries of $G_Q^{\mathsf T}(m_{P_{\mathrm{path}}}|_U-m_Q)$ are positive, yet
+  \[
+    10^{10}\big(\pi_{P_{\mathrm{path}}}(\eta|_U=0_U)-\pi_Q(\eta=0_U)\big)\approx +31239.525564 > 0.
+  \]
+  This rules out any coupling $(\xi,\eta)$ of $\pi_Q$ and $\pi_{P_{\mathrm{path}}}|_U$ satisfying $\E[G_Q^{\mathsf T}\xi\mid\eta]\le G_Q^{\mathsf T}\eta$, since $\eta=0_U$ would force $\xi=0_U$ and hence $\pi_{P_{\mathrm{path}}}(0_U)\le\pi_Q(0_U)$.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Why single-vertex reversible induced enlargements resist the edge mechanism}
+Why did Proposition~\ref{prop:cex}(3) break reversible \emph{edge} $(M)$, yet fail to immediately break reversible \emph{induced-domain} $(M)$? Consider attempting to mimic $P_{\mathrm{rev}}$ on $U=\{0,1,2,3\}$ (with reversible weights $\mu_i=q^i$, $q=r/s$) by adding a new vertex $w$ bridging $3\leftrightarrow w\leftrightarrow 0$ via conductances $c_{3w},c_{w0}$ and total weight $\mu_w\ge c_{3w}+c_{w0}$. The negative cycle amplitude along $0\to 1\to 2\to 3\to w\to 0$ scales as $r^3 P_{3w}P_{w0}$. By detailed balance, however, bridging through an induced vertex $w$ incurs mandatory positive two-step self-excursions $3\to w\to 3$ ($P_{3w}P_{w3}=c_{3w}^2/(\mu_3\mu_w)$) and $0\to w\to 0$ ($P_{0w}P_{w0}=c_{w0}^2/(\mu_0\mu_w)$), whose geometric mean satisfies
+\[
+  \sqrt{(P_{3w}P_{w3})(P_{0w}P_{w0})}
+  =\frac{c_{3w}c_{w0}}{\sqrt{\mu_0\mu_3}\,\mu_w}
+  =\sqrt{\frac{\mu_3}{\mu_0}}\,P_{3w}P_{w0}
+  =\frac{1}{(rs)^{3/2}}\cdot r^3 P_{3w}P_{w0}
+  \ge 8\,r^3 P_{3w}P_{w0}.
+\]
+Thus, unlike a direct edge $3\leftrightarrow 0$ (which creates no self-excursions), Cauchy--Schwarz forces at least one self-excursion to dominate the directed cycle amplitude by a factor of at least $(rs)^{-3/2}\ge 8$.
+
+\subsection{Remaining open questions and numerical summary}
+Table~\ref{tab:status} summarizes the exact status of all properties and conjectures across the Manna class.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Statement / Property & Status & Reference / Evidence \\
+\midrule
+Canonical history measure $\fM_P\cC_{P\to Q,v}=\fM_Q$ & \prv & Theorem~\ref{thm:main} \\
+Pointwise functoriality $\cC_{P\to R,v_1}\cC_{R\to Q,v_2}=\cC_{P\to Q,v_1+v_2}$ & \prv & Theorem~\ref{thm:main} \\
+List-dependent Doob $H$-transforms \& duality & \prv & Cor.~\ref{cor:dual}, Thm.~\ref{thm:doob} \\
+Co-adapted rule lowering ($K'\st K$, $a_1\mid a_2$, ARW rates) & \prv & Thm.~\ref{thm:rule}, Cor.~\ref{cor:rule_cases} \\
+Simultaneous $4$-way stack prefix order $(a,P,U,b)$ & \prv & Theorem~\ref{thm:stacks} \\
+Moving Green $G_Q^{\mathsf T}m_Q\le G_P^{\mathsf T}m_P$ \& $Q_{\mathrm{half}}$ bound & \prv & Cor.~\ref{cor:exits}, Prop.~\ref{prop:qhalf} \\
+Records, past-max counts, sym.\ Cov1, PSD Cov2 & \prv & Proposition~\ref{prop:fb_cov} \\
+ARW / split-ARW configuration monotonicity & \prv & Proposition~\ref{prop:arw} \\
+Directed/rev.-edge $(M)$, rev.\ $(C)$, $(\mathrm{Cov}\,1)$, $(FB)$ & \textsc{Disproved} & Prop.~\ref{prop:cex}; \texttt{certify\_paper.py} \\
+Rev.\ induced $(M)$: $G_{P_U}^{\mathsf T}(m_P|_U-m_{P_U})\ge 0$ & \cj & \num; \texttt{attack\_mark\_and\_revM.py} \\
+Entrywise Cov2: $\Cov_\pi(L_i(\xi),H_\xi(j,w))\ge 0$ & \cj & \num; \texttt{attack\_cov2.py} \\
+Single-site mark $Z_h(\pi_P|_U)\succeq_{\mathrm{st}} Z_h(\pi_{P_U})$ & \cj & \num; \texttt{attack\_mark\_and\_revM.py} \\
+\bottomrule
+\end{tabular}
+\caption{Summary of proved theorems, exact disproofs, and surviving open conjectures across the Manna class (scripts in \texttt{work/}).}
+\label{tab:status}
+\end{table}
+
+The three surviving open problems are supported by targeted adversarial hill climbs (all evaluated with exact sparse solves in \texttt{engine.py} and verified against floating-point artifacts):
+\begin{enumerate}
+  \item \emph{Reversible induced-domain $(M)$} (\cj): For reversible $P$ and induced $U\subset V$, does $G_{P_U}^{\mathsf T}(m_P|_U-m_{P_U})\ge 0$ always hold? General reversible-conductance hill climbs on $4$-site ($|U|=3$, SSM/$\mathrm{thr}_3$/non-monotone $B=1$) and $5$-site ($|U|=3,4$, SSM) networks yielded minimum values $\ge -9.2\times 10^{-14}$ (machine precision; \texttt{work/attack\_mark\_and\_revM.py}).
+  \item \emph{Entrywise positivity of the second covariance} (\cj): Does $\Cov_{\pi_P}((G_P^{\mathsf T}\eta)_i,H_\eta(j,w))\ge 0$ hold for every triple $(i,j,w)$? Adversarial 3000-step hill climbs on $3$-site SSM, non-monotone $B=1$ chains, and sparse $4$-site SSM yielded raw minima $\ge -2.7\times 10^{-17}$ (\texttt{work/attack\_cov2.py}).
+  \item \emph{Single-site mark domination} (\cj, from \texttt{comparison.tex}): For $U=V\setminus\{x\}$ and $h=G_{P_U}P_{Ux}\in[0,1]^U$, does $Z_h(\pi_{P_U})\st Z_h(\pi_P|_U)$ hold (without adding the return count from site $x$)? Hill climbs on $3$- and $4$-site directed networks with SSM, $\mathrm{thr}_3$, mixed rules ($\mathrm{SSM}+\mathrm{thr}_4$), and self-loops yielded minimum tail differences $\ge -1.2\times 10^{-14}$ and minimum mean differences $\ge -3.1\times 10^{-20}$ (\texttt{work/attack\_mark\_and\_revM.py}).
+\end{enumerate}
+
+\end{document}
+

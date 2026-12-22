@@ -1,0 +1,331 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\law}{\mathcal L}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\cov}{\operatorname{Cov}}
+
+\title{Stationary avalanche moments under a change of weight}
+\date{Working note}
+\begin{document}
+\maketitle
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\noindent\textbf{Status.} The results in this note are \textsc{proved}.
+We use the finite history and marking formulas from Part A of
+\texttt{results/eight.pdf}. The comparisons below retain a positive
+function of the stationary pile, with no dependence on the ratio
+of its maximum to its minimum.
+
+\section{A comparison including the starting or ending weight}
+Use fixed thresholds $a_i\in\{2,\ldots,b\}$ on a finite transient
+network with transition matrix $P$, stable pile $\eta$ with
+stationary law $\pi$, and ordinary independent future jumps.
+Let $W$ be a strictly positive function of the heights. For a
+nonnegative input row $h$ write $\eta_h$ for the terminal pile.
+Let $X(h)$ be the sum of nonnegative rewards for the jumps,
+including exits, with weights determined by the directed step.
+The weights may be vectors. In particular these sums are additive
+in successive experiments, and the combined sums are independent
+of the legal order on common lists.
+
+Fix a nonnegative column $v$ and nonnegative step costs $c_{ij}$
+with $v_\partial=0$ at the sink. Require
+\begin{align}
+    B(h)&=h v+\sum_{i\to j\ \text{used}} c_{ij},&
+    r_{ij}&=c_{ij}+v_i-v_j\ge0,\label{cost}\\
+    \log W(\eta_h)-\log W(\eta)&\le B(h).\label{growth}
+\end{align}
+The condition must hold for all input vectors almost surely.
+There is no charge for heights in the comparison process.
+A branching walk starts from the input chips. A particle at $i$
+has $a_i$ children with probability $1/a_i$ and zero otherwise,
+independently. Each child takes a fresh ordinary jump, ceasing
+to reproduce if killed. Write $R$ for the total $r$ cost on these
+jumps and $Y$ for the vector of rewards corresponding to $X$.
+Write $\E_{\rm br}$ for the expectation with this starting input.
+
+\begin{theorem}\label{weighted}
+Let $\Phi$ be a power series with nonnegative coefficients, finite
+on the nonnegative orthant. It is nondecreasing and directionally convex, that is,
+$\Phi(x+y)-\Phi(x)$ is nondecreasing in $x$ for each $y\ge0$.
+Then
+\begin{align}
+      \E W(\eta)e^{B(h)}\Phi(X(h))
+      &\le (\pi W)\E_{\rm br}e^R\Phi(Y).\label{weightedin}
+\end{align}
+The same right side bounds $\E W(\eta_h)\Phi(X(h))$.
+If \eqref{growth} holds in absolute value, the same right side
+also bounds $\E W(\eta_h)e^{B(h)}\Phi(X(h))$.
+\end{theorem}
+\begin{proof}
+Put $L(h,z)=\E W(\eta)e^{B(h)}\Phi(z+X(h))$ for $z\ge0$.
+We first check the inequality for the initial weight. For three
+successive inputs $l,h,g$, denote their $B$ values by $B_l,B_h,B_g$
+and their $X$ values by $X_l,X_h,X_g$. In
+$L(l+h+g,z)-L(l+h,z)$ the integrand is
+\[
+ W(\eta)e^{B_l} e^{B_h}
+ \left(e^{B_g}\Phi(z+X_l+X_h+X_g)-\Phi(z+X_l+X_h)\right).
+\]
+The parentheses are nonnegative and nondecreasing in $X_l$.
+We may therefore lower bound the difference by using
+$W(\eta_l)$ in place of $W(\eta)e^{B_l}$ and zero in place of
+$X_l$. The resulting expectation is $L(h+g,z)-L(h,z)$ by
+stationarity and freshness. Thus
+\[
+ L(h+e_i,z)\le (1-1/a_i)L(h,z)+L(h+a_i e_i,z)/a_i .
+\]
+In the last term topple these $a_i$ chips first, leaving the
+initial heights unchanged. With $d$ the row of surviving children,
+$u$ the batch reward and $r$ the total batch cost in \eqref{cost},
+the last $L$ is $\E[e^r L(h+d,z+u)]$. This identity uses
+$a_i v_i+\sum c_{ij}=dv+r$. These inequalities give exactly one
+step of the branching comparison.
+
+To justify iteration, first note that for $W=1$ and any
+polynomial in $(B,X)$ with nonnegative coefficients the usual
+branching comparison holds with $(R,Y)$ on the other side.
+Indeed retain an additional nonnegative offset in the cost
+coordinate. The same successive-input argument works just by
+discarding the first rewards and costs from the increment, and
+the same batch identity adds $r$ to this offset. Explore one
+particle at a time until extinction. The polynomial expectations
+at any pending population are bounded by a polynomial in its
+size and the offsets, by continuing each of the finitely many
+chips in the pile and population as a walk to killing. Thus
+the stopped terms are dominated by a polynomial in the total
+branching population, with all moments finite on the fixed
+transient graph as in Part A, Section 6 of
+\texttt{results/eight.pdf}. This proves the unweighted polynomial
+comparison, and positive expansion gives the unweighted
+exponential comparison with arbitrary fixed offsets.
+
+Now suppose the right side in \eqref{weightedin} is finite.
+At intermediate times the stopped terms, which are $L$ at the
+remaining population and current reward offset multiplied by
+the exponential of the accumulated branching cost, are bounded
+by $\max W$ times the conditional expectation of
+$e^R\Phi(Y)$ given the exploration. This is precisely the
+unweighted comparison just proved, since the remaining particles
+have independent continuations. Thus the terms are uniformly
+integrable. They form a submartingale by the one-step calculation
+and at extinction equal $(\pi W)e^R\Phi(Y)$. This gives
+\eqref{weightedin}. The terminal bound without $e^{B(h)}$ follows
+from \eqref{growth}.
+
+For the last assertion use the terminal weight in $L$. In the
+difference $L(l+h+g,z)-L(h+g,z)$ subtract the experiment
+comprising the last two inputs, using stationarity after $l$.
+The integrand is then
+\[
+ W(\eta_{l+h+g}) e^{B_g} e^{B_h}
+ \left(e^{B_l}\Phi(z+X_l+X_h+X_g)-\Phi(z+X_h+X_g)\right).
+\]
+Discard $X_g$ and lower bound the first two factors together by
+$W(\eta_{l+h})$. This proves the same convexity. The batch
+identity is unchanged since the terminal height after stabilization
+is independent of the legal order, and the same domination
+applies.
+\end{proof}
+
+\section{Estimates for small costs on a lattice}
+Let $d\ge5$, $V\subset\Z^d$ finite, and $P$ dominated by simple
+walk with remaining mass killed. Denote the two Green matrices by
+$G$ on $V$ and $G_0$ on $\Z^d$ respectively. Extend nonnegative
+weights by zero outside $V$. We use the usual lattice Green
+bounds $G_0(i,j)\asymp(1+|i-j|)^{2-d}$ and
+$G_0^2(i,j)\asymp(1+|i-j|)^{4-d}$, for example by the simple
+walk heat kernel and local central limit bounds and summation
+over the allowed parity. Constants may depend on $d,b$.
+
+Suppose $0\le r_{ij}\le w_i$, put $g=G_0w$ and assume
+\begin{equation}\label{small}
+                 \|G_0 g\|_\infty\le\epsilon_0
+\end{equation}
+for a sufficiently small constant $\epsilon_0(d,b)>0$.
+Write $N_y$ for departures at $y$ in the branching walk and
+$\E_i$ for its expectation from one particle at $i$.
+\begin{lemma}\label{br}
+One has
+\begin{align}
+  \E_i e^R &\le 1+C g_i,\\
+  \E_i[e^R N_y]&\le C G_0(i,y),\\
+  G(x,x)\le \E_x[e^R N_x]&\le G(x,x)+C g_x .
+\end{align}
+\end{lemma}
+\begin{proof}
+We use the Green bound
+\[
+       G_0(i,j)G_0(j,k)\le C G_0(i,k)(G_0(i,j)+G_0(j,k)),
+\]
+which follows by considering the larger of the two distances.
+In particular $G_0(g^2)\le C\epsilon_0 g$ by substituting
+$g=G_0 w$ in one factor. For a single ancestor let
+$T_i=\E_i e^R$. The recursion has map
+\[
+       t_i\ \longmapsto\
+       1+\frac{(\sum_j p_{ij} e^{r_{ij}}t_j)^{a_i}-1}{a_i}
+\]
+where $p$ includes killing and $t_\partial=1$. For
+$t=1+4g$ the linear contribution above one is bounded by
+$w_i+4(Pg)_i$ but the quadratic error need not be absorbed
+at sites where $w_i=0$. Use instead
+$t=1+2g+K G_0(g^2)$ on $V$, with $K$ fixed large and
+$\epsilon_0$ small enough that $t\le1+3g$. The map is bounded by
+$1+w_i+(P(t-1))_i+C g_i^2$ since $g_i\le\epsilon_0$ and
+$(Pg)_i\le g_i$. This gives a supersolution for $K\ge C$.
+Iteration from one proves the first assertion.
+
+Write $d_i=\sum_j p_{ij} e^{r_{ij}}T_j$ including the sink.
+Then the mean tilted offspring matrix, in the recursion for
+weighted total numbers, is
+$K(i,j)=d_i^{a_i-1} e^{r_{ij}}P(i,j)$ on $V$. Here we reuse
+$K$ for a matrix. It satisfies
+\[
+      0\le K(i,j)-P(i,j)\le C g_i P(i,j).
+\]
+Let $H=\sum_{n\ge0}K^n$. This series is bounded entrywise
+by $C G_0$. Indeed expand at the first occurrence of $K-P$
+and iterate, using
+$G(K-P)G_0\le C\epsilon_0 G_0$ by the displayed Green bound
+and $P G_0\le G_0$. Marking a departure at $y$ gives
+\[
+                 \E_i[e^R N_y]=H(i,y)d_y^{a_y}.
+\]
+In fact the branch carrying the mark gets precisely the matrix
+weights above and the other children have their ordinary
+exponential moments. The $a_y$ choices of a departure cancel
+the reproduction probability $1/a_y$. All sums are nonnegative.
+Finally $H-G=G(K-P)H$ on $V$, whence
+\[
+       0\le H(x,x)-G(x,x)
+          \le C\sum_j G_0(x,j)^2 g_j\le C' g_x .
+\]
+For the last inequality, substitute $g=G_0 w$ and use
+$\sum_j G_0(x,j)^2\le C$ and
+$\sum_j G_0(x,j)G_0(j,k)\le C$ in the Green bound. This
+proves the result since $1\le d_y^{a_y}\le1+Cg_y$.
+\end{proof}
+
+\section{Removing a site and charging a path}
+Let $W$ on $V$ satisfy
+\begin{equation}\label{lip}
+ |\log W(\eta)-\log W(\xi)|\le
+                      \sum_i u_i|\eta_i-\xi_i|,\qquad u\ge0 .
+\end{equation}
+In smaller domains evaluate $W$ with zeros at all omitted sites.
+Use $w=2u$ in Lemma~\ref{br} and assume \eqref{small}.
+For a set $A\subset V$ let $P_A$ be the restriction and
+$\pi_A$ the corresponding stationary law, with $G_A$ the Green
+matrix. Write $\pi_A^W$ for the probability with density
+$W/(\pi_A W)$ relative to $\pi_A$. This density can also be
+used on histories with the indicated pile at the reference cut.
+
+\begin{theorem}\label{remove}
+Uniformly in $A\subset V$,
+\begin{equation}
+   \frac{\pi_A W}{\pi_V W}\le
+        \exp\left(C\sum_{x\in V\setminus A}g_x\right).
+                                                        \label{ratio}
+\end{equation}
+Moreover under $\pi_V^W$ the expected number of departures from
+$y$ after adding one chip at $i$ is at most $C G_0(i,y)$.
+The same estimate holds for the number on undoing this input.
+At $i=y$ the two bounds may be replaced by $G(i,i)+Cg_i$.
+\end{theorem}
+\begin{proof}
+In \eqref{cost} take $v=u$ and $c_{ij}=u_i+u_j$, giving
+$r_{ij}=2u_i$. The absolute bound in \eqref{growth} follows
+by charging all departures and arrivals separately, even for
+partial legal stabilizations when comparing heights at sites
+already stable. The assertions for visits follow from
+Theorem~\ref{weighted} and Lemma~\ref{br}, using the terminal
+version for undoing since the ordinary history law is preserved
+by stabilization and its inverse.
+
+To delete $x$, add at $x$ from stationarity and count each
+departure from $x$ as a mark, in the recursive order of
+Part A, Lemma 2 of \texttt{results/eight.pdf}. On the remaining
+sites the pile at the pause before delivery is stationary
+there, under the mark measure normalized by $G(x,x)$.
+The value of $W$ at this pause with zero at $x$ is at most
+$W(\eta)\exp((b-1)u_x+B(e_x))$. Indeed at the remaining sites
+the arrivals and departures already used are bounded by their
+final totals. Thus with $N_x$ counting departures in the
+sandpile,
+\[
+ G(x,x)\pi_{V\setminus\{x\}} W
+       \le e^{(b-1)u_x}\E[W(\eta)e^{B(e_x)}N_x]
+       \le e^{(b-1)u_x}(\pi_V W)(G(x,x)+C g_x).
+\]
+The same bound holds on every smaller graph with the original
+$g$. Iteration gives \eqref{ratio}.
+\end{proof}
+
+A related fact is useful without deleting sites. For $h$ arbitrary
+and a nonnegative jump reward $X$, one has
+\begin{equation}
+ \E_{\pi_V^W}[e^{B(h)} X(h)]
+       \le C e^{C h g}\, h G_0 f,\qquad
+ f_i=\max_j\{\text{reward at step }i\to j\}.
+                                                        \label{mixed}
+\end{equation}
+Indeed use Theorem~\ref{weighted}, the first two bounds of
+Lemma~\ref{br} and independence between branching families.
+The same holds for the removed jumps of a reverse input, with
+$B$ calculated on those jumps with cost $hu$ added.
+
+\begin{corollary}\label{walkpath}
+Let $(X_n)_{n\ge0}$ be free walk from $z$. In any finite path
+of distinct sites chosen from these visits, delete an arbitrary
+subset of the sites from $V$, giving $A$. For every fixed
+$p\ge1$, with $\epsilon_0$ taken small enough depending also on
+$p$,
+\[
+        \E_z\left[\left(\frac{\pi_A W}{\pi_V W}\right)^p\right]
+                         \le 1+C_p (G_0g)_z .
+\]
+The choice may depend on the entire walk and further randomness.
+\end{corollary}
+\begin{proof}
+Use \eqref{ratio} and bound the exponent by $Cp\sum_{n\ge0} g_{X_n}$.
+For a $k$th power order the $k$ times, using $k!$ as an upper
+bound on permutations. Successive walk sums give at most
+$k!(G_0g)_z\|G_0g\|_\infty^{k-1}$ by the Markov property,
+also allowing ties. Sum the exponential series.
+\end{proof}
+
+For example let $H$ be a finite family of centers at mutual
+distances at least $4L$ satisfying $|H\cap B_t(y)|\le C_0t^\delta$
+for all $y$ and $t\ge1$, using maximum norm balls.
+Suppose $d\ge7$, $0<\delta<d-6$ and
+\[
+       u_i\le \lambda L^{2-d}\sum_{z\in H}\one_{B_L(z)}(i).
+\]
+Then $\|G_0^2u\|_\infty\le C\lambda L^{6-d+\delta}$.
+Indeed each box within distance $2L$ contributes at most
+$C\lambda L^{2-d}L^4$. Centers at distance in $[t,2t]$
+for dyadic $t\ge2L$ contribute at most
+$C\lambda L^2 t^{4-d+\delta}$ together, which sums to the
+claimed bound. Thus the smallness condition permits a growing
+$\lambda$ as $L$ increases. In this example the weights can be
+exponentials of a sum of linear functions of the heights with
+the indicated absolute coefficient bounds, including a separate
+truncation of each linear function by a Lipschitz map of constant
+one. These estimates compare expectation ratios. A bound on the
+centered exponential moment itself is a separate question.
+
+\input{work/weightedlower-section.tex}
+\input{work/weighteddim-section.tex}
+\end{document}

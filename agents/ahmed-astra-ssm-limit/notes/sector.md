@@ -1,0 +1,11 @@
+# A zero-free sector is impossible on the line
+
+PROVED. Let V be an interval of length n, H the number of holes in stationary SSM, and F_n(z)=E z^H. There exists a constant a>0 such that, in each open complex neighborhood of [a,1], all sufficiently long intervals have a zero of F_n. In particular there can be no uniform zero-free sector around the positive ray. This excludes multivariate right-half-plane stability even for the ordinary simple lattice.
+
+Indeed by work/spin.tex Corollary 6 and Theorem 7, P(H=0)=1/((n+1)Z(0)), and every individual configuration has probability at most P(H=0). The interval determinant (n+1)/2^n follows by the tridiagonal recursion. For each of floor(n/2) disjoint adjacent pairs we may independently include a balanced list consisting of two internal arrows in each direction, giving Z(0)≥(1+1/16)^floor(n/2). The binomial entropy estimate now gives E H≥cn for some fixed c>0 and large n. Also P(H=0)≥2^{-n} since keeping every chip in the stationary sampler is sufficient. By markov-windows.tex Theorem 1.1, Var H=o(n).
+
+Choose a with c log a<−log 2. Suppose there is an infinite subsequence with no zeros in a neighborhood of [a,1]. On a fixed bounded open rectangle around [log a,0] sufficiently narrow, g_n(z)=n^{-1} log F_n(exp z) has a holomorphic branch equal to zero at zero. The real part is bounded above by max(0,Re z). Thus the functions form a normal family there, by the Borel–Carathéodory inequality on disks and continuation along a chain of disks (equivalently map a bounding half-plane to the unit disk and use Montel and the normalization). Take a limit g. It is real on the real line, g'(0)≥c, g''(0)=0 and Re g(z)≤g(Re z) by the triangle inequality. The real restriction is convex by the variance formula.
+
+If the Taylor series at zero had a first nonlinear term b z^k, convexity would give b>0 and k even, k≥4. On z=r exp(2πi/k) this term has real part b r^k, strictly larger than b (Re z)^k, a contradiction for small r. Thus g(z)=g'(0)z throughout. At log a this is less than −log 2, impossible by the lower bound on P(H=0).
+
+The same argument applies to the joint height generating polynomial specialized to one variable by taking reciprocals. It does not exclude analyticity of ratios for fixed local events at some particular real values.

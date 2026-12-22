@@ -1,0 +1,110 @@
+\section{Two stabilizations using the same lists}
+Let $X(h)$ again be a nonnegative jump reward in stationarity,
+using the same initial state, height paths and jump lists for all
+nonnegative inputs $h$. For a signed integer vector $h$ write
+\[
+            D(h)=X(h^+)-X(h^-),\qquad
+            L_c(h)=\E(D(h)-c)_+\qquad(c\in\Z),
+\]
+where $h=h^+-h^-$ is the decomposition into positive and negative
+parts, taken coordinatewise. In distribution $D(h)$ equals
+$X(a)-X(b)$ whenever $a-b=h$ and $a,b\ge0$. In fact stabilize
+the common input $a\wedge b$ first, and use stationarity and the
+fresh unused instructions. As elsewhere $e_\partial=0$.
+
+\begin{theorem}\label{orderedjump}
+Suppose $i$ has fixed threshold $r$ and its only possible
+destinations are one vertex $j$ and the sink. Suppose the reward
+on a step to $j$ is at least that on a step to the sink, with a
+fixed reward for each destination. Allow arbitrary Markov stores
+and arbitrary nonnegative rewards elsewhere. Let $(J_l,w_l)$
+be $r$ independent destinations and rewards drawn from row $i$.
+Then for every signed input $h$ and integer $c$,
+\[
+     L_c(h+r e_i)\ \le\
+       \E_{J,w}\,L_{c-\sum_{l=1}^r w_l}
+                  \left(h+\sum_{l=1}^r e_{J_l}\right).
+\]
+Equality holds for $h\ge0$. The inequality also holds with an
+arbitrary convex function of at most polynomial growth in place
+of the positive part in the definition of $L_c$.
+\end{theorem}
+
+\begin{proof}
+Write $h=a-b$ with $a,b\ge0$. Compare two runs using the common
+lists, the first with input $a+r e_i$, the second with $b$.
+In the first run the first $r$ jumps from $i$ can be taken
+immediately, restoring the threshold site to its initial height
+before processing their destinations. Keep the second run unchanged.
+We claim that giving the first run $r$ extra independent instructions
+at the beginning of row $i$, with the entire original list still
+following them, can only increase the expectation of the convex
+test of the difference. This implies the result since these extra
+instructions are exactly the compulsory jumps on the right side.
+
+First, exchanging a death followed later by a live jump in row $i$
+to put the live jump earlier can only increase total reward in
+either run. Indeed, at every prefix the new deliveries are at
+least the old ones, coordinatewise, and the prefix reward does
+not decrease. By induction all old legal sends can still be
+performed since the required sends are nondecreasing in arrivals.
+Any additional sends only add nonnegative reward.
+
+To implement the extra instructions, take a large integer $n$,
+label the original slots $1,2,\ldots$, and in the first run
+alone move the block $n+1,\ldots,n+r$ in front of the first
+$n$ slots, preserving the order within the two blocks.
+Do this by adjacent transpositions, each reversing two labels
+which until then occur in their original increasing order in both
+runs. At each transposition condition on all other instructions
+and the unordered pair at these labels. If the two differ, both
+orders are equally likely. Write $U_+\ge U_-$ and $V_+\ge V_-$
+for the rewards in the two runs just before the transposition
+when the live jump has the earlier or later label, respectively.
+The two pairings before the exchange have like signs. The two
+after it have opposite signs. For a convex $\Phi$,
+\[
+ \Phi(U_+-V_+-c)+\Phi(U_--V_--c)
+ \le \Phi(U_+-V_--c)+\Phi(U_--V_+-c)
+\]
+by increasing differences in the argument of $\Phi$. This proves
+the assertion for the block move.
+
+As $n\to\infty$ the joint reward law after the move tends to the
+claimed law with a fresh initial block. Indeed up to $n$ slots
+of the original list in each run, the block is independent of
+all shared instructions used. The probability of needing more
+vanishes and the two marginal reward laws have exponential tails,
+uniformly in $n$ since each individual list is iid. Hence
+expectations of the stated tests converge. For $h\ge0$ take $b=0$,
+when the unchanged second reward is zero and the first marginal
+already suffices.
+\end{proof}
+
+\begin{proposition}\label{fork}
+With two live destinations the inequality in
+Theorem~\ref{orderedjump} can fail on a directed acyclic network,
+even with threshold two at every vertex and no reward for either
+destination.
+\end{proposition}
+\begin{proof}
+Use vertices $i,j,k,x$. Each jump out of $i$ chooses $j$ or $k$
+fairly. All jumps from $j,k$ go to $x$, and all jumps from $x$
+die. Count departures from $x$. The stable bits are independent
+fair bits in stationarity, since each bit is toggled by an input
+determined by the data strictly upstream and any external inputs.
+Take $a=2e_x$, $b=2e_i+e_j+e_k$, $h=a-b$ and $c=0$.
+In $h+2e_i=2e_x-e_j-e_k$ the positive part of the difference
+is two exactly when both $j,k$ start vacant. Thus the left side
+is $1/2$.
+
+For the right side let $u,v$ be the initial bits at $j,k$.
+In the first run the extra independent pair either splits, giving
+total $2+2(u+v)$ at the observed counter of departures, or goes
+together, giving four. In the second the pair from $i$ either
+splits, giving four, or goes together, giving $2+2(u+v)$.
+The choices of split are independent fair bits. The two totals
+differ only when both split or both go together and $u=v$.
+The first exceeds the second by two with probability $1/8$,
+so the right side is $1/4$.
+\end{proof}

@@ -1,0 +1,139 @@
+\section{Extension to dimensions five and six}
+The loss of two dimensions in the diagonal convolution in the
+previous proof can be avoided. We give a second argument that
+uses a numerical inequality for the free Green function, with a
+finite rational verification below.
+\begin{lemma}\label{offdiag}
+For $d\ge5$,
+\[
+          \rho=\sum_{y\ne0}G_0(0,y)^2<1.
+\]
+\end{lemma}
+\begin{proof}
+Let $p_{2n}(d)$ be the free return probability at time $2n$.
+By Fourier inversion it is the $2n$th moment of the average of
+$d$ independent copies of the cosine of a uniform angle on
+$[-\pi,\pi]$. It decreases with $d$ by Jensen's inequality,
+writing the average of $d+1$ variables as an average over the
+$d$-subsets. We need
+\[
+       G_0^2(0,0)=\sum_{n\ge0}(2n+1)p_{2n}(d).
+\]
+For $d=5,6$ use symmetry to restrict the cosine average to
+nonnegative values and double the integral. Where some angle
+has absolute value at least $\pi/2$, the integrand there is
+at most $\exp(-2n/d)$. Otherwise use
+$1-\cos\theta\ge4\theta^2/\pi^2$ by concavity of sine on
+$[0,\pi/4]$ and Gaussian integration on the whole space. Thus
+\[
+ p_{2n}(d)\le 2(3/4)^n+2\left(\frac{d\pi}{32 n}\right)^{d/2},
+                         \qquad n\ge1 .
+\]
+Using $\pi<22/7$, the second term is at most
+$(3/8)n^{-5/2}$ at $d=5$ and $(1/2)n^{-3}$ at $d=6$.
+The geometric contribution for $n>36$ after multiplication
+by $2n+1$ is at most $.016$ by direct summation. The remaining
+contributions are at most $.252$ and $.029$, respectively,
+by integration from 36.
+
+Through $n=36$ the sums are less than $181/100$ and
+$152/100$, respectively. Here is the complete finite calculation,
+given as pseudocode using only integers. $C(i,j)$ denotes
+the binomial coefficient.
+\begin{verbatim}
+for (d,cap) in [(5,181),(6,152)]:
+    a[n] = 1 for n = 0,...,36
+    repeat d-1 times:
+        b[n] = sum(C(n,j)^2*a[j], j=0,...,n) for n = 0,...,36
+        a = b
+    s = sum((2*n+1)*C(2*n,n)*a[n]*(2*d)^(72-2*n), n=0,...,36)
+    check 100*s < cap*(2*d)^72
+\end{verbatim}
+Indeed $a[n]$ is the sum of squared multinomial coefficients
+over compositions into $d$ nonnegative counts, obtained by
+first choosing the total in the other coordinates. A returning
+walk takes $n$ positive steps and as many negative ones in
+matching counts per coordinate, so $C(2n,n)a[n]$ counts it.
+For $d=5$ subtract $G_0(0,0)^2\ge(1+1/10)^2$ from the upper
+bound on $G_0^2(0,0)$. For every $d\ge6$ use the bound at six
+and subtract at least one. Both give the claim.
+\end{proof}
+
+\begin{theorem}\label{dime}
+Theorem~\ref{both} holds for all $d\ge5$.
+\end{theorem}
+\begin{proof}
+All parts of Lemma~\ref{charged} hold in these dimensions,
+as does the approximate additivity at the start of the proof
+of Theorem~\ref{both}. In the following argument $V$ can be
+any subdomain of the original graph, with $W$ using zero heights
+on all removed sites. Keep the original upper bound $g=2G_0u$
+throughout. Fix $x\in V$ and set
+\[
+       r=\frac{\pi_{V\setminus\{x\}}W}{\pi_V W},
+       \qquad f_i=\E_{\pi_V^W}N_x(e_i).
+\]
+The comparison at a mark at $x$ from $e_x$ gives
+\[
+              f_x=G(x,x)r+O(g_x),
+\]
+since its proof only used Lemma~\ref{charged} and the summation
+of $G_0(x,z)^2g_z$. The batch identity and approximate additivity
+likewise give
+\[
+              f_x=1+\sum_{i\in V}P(x,i)f_i+O(g_x).
+\]
+For each such neighbor $i$, apply the lower comparison with the
+pause on a path $D$ from $i$ to $x$ in the proof of
+Theorem~\ref{both}, but keep the smaller expectation itself.
+It gives
+\[
+       f_i\ge
+       \int \frac{\pi_{V\setminus D}W}{\pi_V W}
+             \exp\left(-(b-1)\sum_{j\in D}u_j\right)
+                                 d\mathcal M_{ix}(D)-C g_x .
+\]
+Here the error follows from Lemma~\ref{charged}, since
+$L(i,z)\le C L(x,z)$.
+
+Let $d_j$ be the maximum of
+$(1-\pi_{A\setminus\{j\}}W/\pi_A W)_+$ over all subdomains $A$
+of the original graph containing $j$, and zero elsewhere.
+Every path just used contains $x$. Delete $x$ first, then
+the remaining sites. The integrand before the path measure
+is bounded below by
+\[
+           r\left(1-\sum_{j\in D\setminus\{x\}}d_j
+                          -(b-1)\sum_{j\in D}u_j\right)
+\]
+by the product bound for numbers in $[0,1]$. In the measure
+summed with $P(x,i)$ the mass of all paths is $G(x,x)-1$.
+For $j\ne x$ the mass of paths through $j$ is at most
+$G_0(x,j)^2$, by counting all visits before erasure and
+including the first step from $x$. In particular the total
+charge from the $u_j$ terms before multiplication by $r$
+is $O(g_x)$.
+
+When $r\le1$ the two formulas for $f_x$ now imply
+\[
+       1-r\le C g_x+\sum_{j\ne x}G_0(x,j)^2 d_j.
+\]
+Maximize also at $x$. Thus $d\le Cg+K d$ for the nonnegative
+kernel $K(x,j)=G_0(x,j)^2\one_{\{j\ne x\}}$, where in this
+inequality $d$ denotes the vector of deficits. Its entries are
+bounded by one, and $\|K\|_{\infty\to\infty}=\rho<1$ by
+Lemma~\ref{offdiag}. Moreover
+\[
+ \sum_{n\ge1} K^n(x,j)\le C(1+|x-j|)^{4-2d}.
+\]
+Indeed some step in an $n$-step term has length at least
+$|x-j|/n$. Sum all other steps at cost $\rho^{n-1}$ and
+bound this step by $C n^{2d-4}(1+|x-j|)^{4-2d}$, with $n$
+choices of step. Sum over $n$. Since the displayed upper
+bound is at most $C G_0(x,j)^2$, iteration gives $d_x\le Cg_x$,
+using the calculation at the end of Lemma~\ref{br}. Together
+with Theorem~\ref{remove}, this proves the two-sided deletion
+estimate on reducing $\epsilon_0$ as necessary. The rest of
+the proof of Theorem~\ref{both}, using the path comparison for
+general $i,y$, is unchanged.
+\end{proof}

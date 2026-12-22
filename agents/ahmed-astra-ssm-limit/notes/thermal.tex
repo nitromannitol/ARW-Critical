@@ -1,0 +1,403 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\title[Relaxation from deterministic initial heights]{Relaxation from deterministic initial heights for stochastic
+topplings with bounded storage}
+\date{Working note}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} The estimates are \textsc{proved}, using
+the cited results from \emph{Point-source balls for stochastic
+topplings with bounded storage}, \texttt{stored-chips.tex}, denoted
+by [S]. The last paragraph gives a remaining question.
+
+\section{Setup}
+Write $Q_R=(-R,R)^d\cap\Z^d$, $d\ge1$, for $R$ integral.
+Use a common irreducible Markov kernel $K$ on $0,\ldots,B$,
+where $B\ge1$ and $K(j,l)=0$ for $l>j+1$. An arrival at height
+$j$ leaves height $l$ with probability $K(j,l)$ and sends
+$j+1-l$ chips on independent uniform nearest-neighbor steps.
+The chains and jumps are independent. A step out of the cube
+kills its chip. Threshold $B+1$ is the deterministic cycle.
+Write $P$ for the walk matrix within the cube and $G=(I-P)^{-1}$.
+Denote the stationary law by $\pi_R$, and the limiting density by
+$\rho$. By [S, Theorem 1.1] for any fixed tolerance the chance
+under $\pi_R$ that the mean height deviates from $\rho$ by more
+than that tolerance is at most $C\exp(-c R^d)$.
+
+Say that deterministic initial heights $\eta^R$ have limiting profile
+$\rho$ when
+\begin{equation}\label{prof}
+  R^{-d}\sum_{x\in Q_R}\eta_x^R \delta_{x/R}
+     \longrightarrow \rho\,dx
+               \quad\text{weakly on }[-1,1]^d.
+\end{equation}
+On column laws use $A_i$ for one input at $i$ and stabilization,
+and $B_i$ for input after one compulsory step from $i$ (none
+on exit). Kernels can also retain all exit counts, adding them
+under composition. In this convention $B_i$ records even its
+compulsory exits. Write $\|\cdot\|_1$ for the sum of absolute masses.
+An error is negligible if it is $O_N(R^{-N})$ for each fixed $N$.
+
+\begin{theorem}\label{main}
+For any $\epsilon>0$ there are random drives with kernels
+$T_R$, using at most $\epsilon |Q_R|$ chips, independent of the
+initial pile and all subsequent instructions, such that for
+every sequence \eqref{prof}
+\[
+              \| T_R\delta_{\eta^R}-\pi_R\|_1
+                   \quad\text{is negligible}.
+\]
+Moreover for every $i\in Q_R$,
+\begin{equation}\label{lap}
+         \|(A_i-B_i)T_R\delta_{\eta^R}\|_1
+                    \quad\text{is negligible uniformly in }i,
+\end{equation}
+even with exit counts retained. The drive may use random compulsory
+first steps in selecting the inputs, charged to the budget even
+on exit.
+\end{theorem}
+
+With predetermined chain $b_i(l)$ started at $\eta_i$ the required
+sends after $l$ arrivals are $\eta_i+l-b_i(l)$, nondecreasing in
+$l$. A fixed number of compulsory jumps can be added to the
+requirement, using first entries of the jump list. No legal schedule
+can first exceed the departure counts of a finished one: at such
+a step arrivals to the site have not exceeded those of the finished
+schedule. All counts are finite almost surely by assigning each
+actual chip an independent walk to exit, advancing only upon sends.
+Thus order does not matter, including counts, and kernels commute.
+The full pile is accessible since every upward transition has
+positive probability. This gives uniqueness of stationarity under
+a uniform drive and invariance under each addition.
+
+\section{A drive on the central section}
+Fix $a>0$. Put $h_x=\lfloor aR\rfloor\one_{x_1=0}$. Consider a
+modification at a set $S$ of at most $L$ sites, with $L$ fixed.
+Each simply holds the first $B$ available chips including the
+initial pile and sends the rest. Allow also up to $L'$ extra
+chips at each such site, $L'$ fixed. Write $N_x$ for all sends in
+this procedure after stabilizing $h$ and these extra chips.
+The modified requirement is still nondecreasing in arrivals.
+
+\begin{lemma}\label{hydro}
+For initial heights satisfying \eqref{prof}, uniformly over these
+modifications, for each $\delta>0$ the probability of
+$\max_x |N_x-(Gh)_x|>\delta R^2$ is negligible.
+For $0<\alpha<1$ the minimum of $Gh$ on
+$Q_R\cap[-(1-\alpha)R,(1-\alpha)R]^d$ exceeds
+$c_{a,\alpha,d}R^2$ for all sufficiently large $R$.
+\end{lemma}
+\begin{proof}
+Use $g_R=R$ in dimension one, $g_R=\log(2R)$ in dimension two,
+and $g_R=1$ above two. We have $\max G\le C_d g_R$ by standard
+simple walk bounds, and $\max G\one\le C_d R^2$ by the exit
+time of the first coordinate. Ignoring exits in the other directions
+gives $Gh\le C_{d,a}R^2$ by the interval Green formula.
+Let $f$ be the final heights and $e$ the extra inputs. We claim
+that with negligible exception
+\begin{equation}\label{green}
+     \max_x |N_x-(G(h+e+\eta^R-f))_x|\le R^{7/4}.
+\end{equation}
+Stop at termination or when any site has sent $\lceil C R^2\rceil$
+times. For each $x$ the sum of $G(j,x)-(PG)(i,x)$ over jumps
+$i\to j$ (zero Green value on exit) is a martingale with increments
+bounded by $C_d g_R$. The variance sum is at most
+$2\lceil C R^2\rceil G(x,x)$ by comparison with the squared
+differences from $G(i,x)$ and the Dirichlet form identity for
+$G(\cdot,x)$ extended by zero. Freedman's inequality and a union
+bound give the stated error for all sums. At the stop, counting
+every pending chip in the current heights, conservation gives
+\eqref{green} with these heights by symmetry of $P$.
+They are nonnegative and $\|Ge\|_\infty\le C_{L,L'}g_R$.
+For sufficiently large $C$ the cap was therefore not reached.
+
+On each subcube of side $m=\lfloor R^{1/(2d)}\rfloor$ avoiding
+$S$, where the minimum of $N$ is at least $\delta R^2$, the mean
+of $f$ differs from $\rho$ by at most $\delta$ except with
+negligible probability for fixed $\delta>0$. We justify this use
+of [S, Proposition 4.2]. For deterministic input to the subcube
+from empty it bounds the joint chance of minimum sends at least
+$k$ and an event $E$ of the final heights by
+\[
+       C\pi_{\rm subcube}(E)+C m^d\exp(-ck/g_m),
+       \qquad k\ge C(m^2+g_m m^d).
+\]
+Here we need deterministic initial heights as well. Give each
+initial chip a walk and start the chain at its prescribed initial
+state. If the mean completed walk visits from all the chips
+(old and input) at some site are less than $k/2$, the walk bound
+in [S, Section 4] gives the second error term. Otherwise split
+only the incoming inputs approximately in half site by site.
+Each half has mean completed visits at least $k/8$ everywhere
+since the old chips and rounding contribute $O_B(m^2)$ and the
+threshold constant can be increased.
+With the first half fill to $B$, routing excess until exit or a
+vacancy, without consulting the chains. Failure costs at most
+$C m^d e^{-ck/g_m}$: complete all the stopped walks, whose
+conditional mean further visits at any site are at most $C_B m^2$.
+By the same walk inequality they contribute fewer than $k/16$
+visits everywhere and the full walks more than $k/16$, except
+with that error. Thus every site has sent, so all are full.
+Route the second half above these reserves to exit.
+The residues of these visit counts modulo the period $p$ have
+joint point probabilities at most $(p+1)p^{-m^d}$ by [S, Lemma 4.1].
+Except with the same error the counts are at least $k/16$ each.
+The earlier arrivals and the prescribed initial states just shift
+the required residues. For each prescribed vector of retained
+heights the compatible residue vector is unique, and the transition
+probability given the visit counts is bounded by
+$p^{m^d}(1+C e^{-ck})^{m^d}$ times its independent invariant
+height probability by finite chain mixing in cyclic classes.
+Finish by sending the remaining $B$ minus the retained height
+at each site and then processing ordinarily. With independent invariant
+heights this gives the stationary sampler [S, Lemma 2.1]. Thus the
+bound holds also from deterministic heights.
+For actual external deliveries enumerate the possible incoming
+counts on the inner boundary, at most $\exp(O(m^{d-1}\log R))$
+choices by the cap. By restriction each works as deterministic
+additional input for the union bound. The displayed estimate with
+$k=\delta R^2$ rounded up, together with exponential density
+concentration, absorbs that cost and the polynomial number of cubes.
+
+Use mesh $1/R$. The scaled functions $R^{-2}G\xi$ for uniformly
+bounded $\xi$ are precompact uniformly up to the boundary, with
+limits solving $-\Delta w/(2d)=\xi_*$ on $D=(-1,1)^d$ for any
+weak limit $\xi_*$ of the data and zero boundary values.
+Indeed the interval exit bound is $O(s/R)$ within lattice distance
+$s$ of a face. In an interior cube of radius $\delta R$, replace
+the function by its harmonic extension from the boundary at cost
+$O(\delta^2)$ by the exit bound. Interior oscillations at scaled
+distance $r$ in the concentric half then cost $O(r/\delta)$ more
+by the standard discrete harmonic gradient estimate. Apply uniform
+compactness on the mesh and transfer the difference operator to
+smooth compactly supported tests.
+The same compactness holds for $R^{-2}Gh$. In fact
+\[
+          w_R(x)=d\lfloor aR\rfloor (R-|x_1|)/R^2
+\]
+has discrete source $R^{-2}h$ in the cube, and one subtracts
+the harmonic extension of its boundary values. These values are
+uniformly Lipschitz on the scaled lattice, and from distance
+$s$ of a face the expected scaled displacement at exit is at most
+$C\sqrt{s/R}$ by the stopped squared displacement martingale.
+This supplies the boundary modulus. The limiting potential $w$
+solves $-\Delta w/(2d)=a\,\mathcal H^{d-1}|_{D\cap\{x_1=0\}}$
+by the same test calculation (a point mass of weight $a$ for $d=1$).
+It is uniquely determined by harmonic uniqueness and is strictly
+positive inside by the strong minimum principle for nonnegative
+superharmonic functions. This proves the last assertion.
+
+Take a weakly convergent subsequence of the final height fields
+with limit $f_*$. By \eqref{green}, on deterministic sequences
+satisfying increasingly accurate estimates above,
+$N/R^2$ tends uniformly along a further subsequence to a continuous
+nonnegative function $u$ with
+\[
+        -\Delta (u-w)/(2d)=\rho-f_*,\qquad u|_{\partial D}=0 .
+\]
+On $\{u>0\}$, tiling compact subboxes by the small cubes shows
+$f_*=\rho$ almost everywhere: for any sufficiently small tolerance
+the selected cubes satisfy the minimum count condition, and
+the cubes meeting $S$ cost vanishing volume. On $\{u=0\}$
+off the central section one has $\Delta u=0$ almost everywhere.
+Indeed $u$ is locally $W^{2,2}$ off that section by interior
+regularity for the Poisson equation with bounded data. The weak
+gradient vanishes almost everywhere on a level set by absolute
+continuity along almost every coordinate line and the density
+theorem. Apply this also to each first derivative. Thus
+$f_*=\rho$ there as well. The section has Lebesgue measure zero,
+so $u=w$ by uniqueness. This proves the probability assertion:
+if an error of fixed size occurred with more than negligible
+probability along a subsequence, take successive realizations on
+that error with the cap estimate and the first $j$ small cube tests
+at tolerances $1,1/2,\ldots,1/j$. Each fixed finite set of tests
+has negligible failure probability. Compactness gives the
+contradiction just proved.
+\end{proof}
+
+\section{Forgetting the classes of the height chain}
+Let $p$ be the period of $K$. The cyclic class of a height $l$
+is $l\bmod p$, since all upward transitions have positive probability.
+Write $\mu$ for the invariant law of $K$. After $m$ transitions
+from $j$ the law is within $C e^{-cm}$ in $\ell^1$ of $\mu$
+conditioned on the class $j+m\bmod p$. This follows from the
+aperiodic chains for the $p$-step kernel. Define
+\[
+               J_i=\frac1p\sum_{r=0}^{p-1} A_i^r B_i^{p-1-r}.
+\]
+It uses a fixed total $p-1$ at $i$, with a uniform number counted
+as arrivals, and the rest forced to jump.
+
+We describe explicitly how to postpone at a site. If $r$ ordinary
+and $l-r$ compulsory inputs there are prescribed in addition to
+$m$ other arrivals and starting height $j$, its requirement is
+\[
+             j+l+m-b_i(m+r).
+\]
+Thus until we need its chain or the split $r$ we may first keep
+up to $B$ of the $j+l+m$ chips and send all others. Once full,
+it forwards every later arrival. To finish after this stage when
+full, choose the height from the chain at time $m+r$, send $B$
+minus that height on fresh steps and continue normally.
+This works simultaneously at several sites. If some compulsory
+step was postponed, this does not change the law: all required
+sends use the same prescribed ordered list, on which compulsory
+steps may instead be scheduled first. With fixed lists and splits
+the nondecreasing requirement gives the first-excess argument.
+
+\begin{lemma}\label{bulk}
+Fix $0<\alpha<1$ and an integer $L$. Let $i,t$ belong to the core
+$[-(1-\alpha)R,(1-\alpha)R]^d$, have the same coordinate-sum
+parity, and have $\ell^1$ distance at most $2L$.
+Write $H$ for the drive $h$ of Lemma~\ref{hydro}.
+For any sequence \eqref{prof},
+\[
+          \|(A_i-B_i)J_t H^2\delta_{\eta^R}\|_1
+                        \quad\text{is negligible},
+\]
+uniformly in such pairs, including the full exit counts.
+\end{lemma}
+\begin{proof}
+Take a shortest lattice path
+$x_0=i,v_1,x_1,\ldots,v_l,x_l=t$ inside the core.
+Postpone at $S=\{x_0,\ldots,x_l\}$, with one extra chip at $i$
+and $p-1$ at $t$ including the case $i=t$. The one at $i$ is
+counted as an arrival in the first experiment and forced to jump
+in the second. Without consulting the splits or any chain at $S$,
+run the two drives in succession with the postponement in force
+throughout. The cumulative sends are the modified sends in
+Lemma~\ref{hydro} once with input $h$ and once with $2h$.
+The same proof applies to $2h$ since $2\lfloor aR\rfloor/R\to2a$.
+Thus except with negligible probability all sites of $S$ are full
+after stage one and every site of the path sends at least $cR^2$
+in each stage. In particular the numbers of unforced arrivals at
+$S$, even excluding the prescribed extra chips, are at least
+$c' R^2$.
+
+In the second stage, for each send from $v_j$ to $x_{j-1}$
+or $x_j$ immediately sample the forwarding step. The possible
+two-step paths back to $v_j$ each have probability $(2d)^{-2}$,
+and give the same next state except for the arrival counts at
+the postponed sites. Their conditional fair choices may be left
+unrevealed until stage two ends. Use fresh random steps on demand.
+Preassigning the return trials at each $v_j$ and applying a
+binomial bound to the first $\lfloor cR^2\rfloor$ shows that
+except with negligible probability at least $c''R^2$ such choices
+are available per $j$. No conditioning on an eventual trial count
+is needed: the event of many trials and too few successes implies
+too few successes in this fixed prefix. For subsequent conditioning
+use only that stage one had sufficiently many sends and each
+indicated pair has sufficiently many choices. These events are
+independent of the unrevealed fair choices conditional on the rest
+of the postponed processing, by the immediate return construction.
+
+Given this processing, modulo $p$ the number of choices of the
+left alternative in each pair has distribution within
+$C e^{-c'''R^2}$ of uniform, independently across pairs. This
+is the usual mixing of the lazy directed walk on the cycle,
+trivial for $p=1$. Changing the number by one adds the vector
+$e_{x_{j-1}}-e_{x_j}$ to the class vector on $S$. The independent
+uniform split of $J_t$ adds a uniform multiple of $e_t$.
+Together these vectors give a basis over $\Z/p\Z$, by successively
+eliminating the coordinates from $i$ to $t$. Thus under either
+choice at $i$ the class vector is within negligible distance of
+independent uniforms. This also covers the path of length zero.
+The chain convergence above now gives a joint law within negligible
+distance of $\mu^{\otimes S}$ for the retained heights, since all
+times are large already in stage one. The other data needed for
+completion, including all exits, were the same before revealing
+the classes. Applying the common completion kernel proves the claim.
+\end{proof}
+
+\section{Finishing the drive}
+Write $s(x)=R-|x|_\infty$ and $b=\lceil\log^2(2R)\rceil$.
+Use $0<\alpha<1/4$. On every site $i$ of $s(i)<\alpha R$
+use a factor $J_i$. Add $B+1$ inputs at every site of
+$s(x)\le 2\alpha R$ and $b$ further inputs at sites of
+$s(x)\le 3b$. Call the product of these drives $T_{\rm out}$.
+
+\begin{lemma}\label{outer}
+For $s(i)<\alpha R$, $(A_i-B_i)T_{\rm out}$ has negligible
+column norm, uniformly in the starting pile and including exits.
+\end{lemma}
+\begin{proof}
+It suffices to keep only the $J_i$ of the chosen site among
+the random factors by commutation and contraction.
+If $s(i)\le3b$, postpone at $i$ with the extra inputs from
+$J_i$ and either of $A_i,B_i$. The $b$ ordinary inputs ensure
+that when it is time to finish, the site is full and the chain
+time is at least $b$. The uniform split randomizes the class.
+The proof of Lemma~\ref{bulk} for $i=t$ gives the conclusion.
+
+Otherwise, for large $R$ the cube of radius $b$ about $i$ lies
+in the region getting $B+1$ inputs. Fill each site there with
+$B$ and route one remaining input per site all the way to its
+first exit from this small cube, holding further processing in
+reserve. This is permitted by the postponed requirement at all
+these sites. In particular at $i$ the extra chips for the split
+and test may wait until after these walks. The independent walks
+give at least $c b^2$ visits in expectation at $i$ by symmetry
+of the killed Green function and the lifetime lower bound at
+the center (stop squared displacement minus time). The walk
+inequality of [S, Section 4] gives at least half that many
+except with probability $2\exp(-c b^2/g_b)$, negligible since
+$g_b\le C b$. Complete the work at all other sites and defer
+the chain at $i$ through that processing. The same reasoning
+as in the first case applies.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take the product of $T_{\rm out}$, $H^2$ and the following
+additional factors. In each coordinate-sum parity class in the
+core take a maximal set of centers separated by more than $2L$
+in $\ell^1$. Include $J_t$ at each chosen center $t$. For fixed
+$L$ and large $R$ there are at most $C_d R^d/L^d$ centers by
+packing. Choose $a,\alpha$ sufficiently small and $L$ sufficiently
+large in terms of $\epsilon,d,K$. The cost is at most
+\[
+       C_{d,K}\big((a+\alpha+L^{-d})R^d+b^2 R^{d-1}\big)
+                           \le\epsilon |Q_R|
+\]
+for large $R$. Use no inputs at the finitely many smaller $R$
+if necessary. Lemmas~\ref{bulk} and~\ref{outer} and commutation
+now give \eqref{lap} everywhere.
+
+Forget exits and set $\lambda=T_R\delta_{\eta^R}$. Solving the
+Poisson equation for the column-valued function on the left gives
+\[
+              (A_x-I)\lambda=\sum_i G(x,i)(A_i-B_i)\lambda.
+\]
+Thus each $(A_x-I)\lambda$ and $(B_x-I)\lambda$ has negligible
+norm by the $O(R^2)$ row sums. Telescoping and contraction show
+that any polynomial number of further inputs including compulsory
+steps changes $\lambda$ by negligible norm.
+
+For clarity, $\prod_i J_i A_i^{B+b}$ sends any starting pile
+within negligible distance of stationarity. Hold $B$ per site and
+walk all surplus chips to exit, using no chain information. Each
+chain time is at least $b$ and the uniform splits independently
+randomize all classes. Thus conditional on all those walks the
+retained heights have joint law within $C |Q_R| e^{-cb}$ of
+$\mu^{\otimes Q_R}$. Completing gives the assertion by the
+stationary sampler. Using this further drive on $\lambda$ proves
+the theorem.
+\end{proof}
+
+\noindent\textbf{Open here.} This is relaxation on one cube from a
+specified profile. It does not control the choice of a terminal
+state by dependent returns from outside that cube. A common
+unconditioned joint limit remains a \textsc{conjecture} here.
+\end{document}

@@ -1,0 +1,88 @@
+\section{What an induced mean comparison controls}
+
+For this section write mean vectors as columns. Consider the
+comparison
+\begin{equation}\tag{M}\label{Mtest}
+      (I-Q)^{-\mathsf T}(m_P|_U-m_Q)\ge0,\qquad Q=P_{UU}.
+\end{equation}
+Multiplying on the left by the transpose of $(I-Q)\one\ge0$
+gives $\sum_{i\in U}m_P(i)\ge\sum_{i\in U}m_Q(i)$. In particular
+when the comparisons hold throughout a domain, the total mean is
+superadditive over partitions. This works also for bounded stores.
+
+\begin{proposition}
+There is a symmetric substochastic path $P$ on four vertices with
+the following properties for threshold two. All induced comparisons
+\eqref{Mtest} within $tP$ hold for every $t$ sufficiently close to
+one from below and for $t=1$. Also
+$(I-tP)^{-\mathsf T}(m_P-m_{tP})$ is strictly positive in each
+coordinate for $t<1$ sufficiently close to one. Nevertheless
+$\pi_{tP}\le_{\rm st}\pi_P$ fails for all these $t$.
+\end{proposition}
+\begin{proof}
+Use zero diagonal and consecutive edge weights
+$970/1000,16/1000,982/1000$ in both directions. We give the
+rational calculation, including pseudocode to reproduce the
+inequalities. For a submatrix $Q$ induced by a nonempty vertex
+set, let $D_s=\operatorname{diag}(\one-2s)$ for binary columns
+$s$, and let
+\[
+  z_s=(D_s-Q)^{-1}(I-Q)\one,\qquad
+  H_{s,b}=\prod_{i:b_i=1} z_s(i).
+\]
+Each inverse exists by the signed walk series since $Q$ is
+transient. Each $z_s(i)$ belongs to $[-1,1]$ by the walk formula.
+Under a single toppling the monomial with exponents the current
+numbers of chips has unchanged conditional expectation, by the
+squares of the defining equations for $z_s$. Stop this bounded
+martingale at stabilization. Stationarity under addition at every
+site implies expectation zero unless every $z_s(i)=1$, which
+requires $s=0$. Thus $H p=e_0$ for the pile probability column $p$.
+All these matrices $H$ are nonsingular in this example, as also
+checked below.
+
+For $tQ$ use dots for derivatives at $t=1$. Then
+\[
+  \dot z_s=(D_s-Q)^{-1}Q(z_s-\one),\qquad
+  \dot H_{s,b}=\sum_{i:b_i=1}\dot z_s(i)
+                       \prod_{j\ne i:b_j=1}z_s(j),\quad
+  H\dot p=-\dot H p.
+\]
+With $m=m_P$ the computation gives
+$-0.166<\dot m_1<-0.165$ and
+$\min_i((I-P)^{-1}\dot m)_i>113$.
+For every connected induced larger set and every proper nonempty
+induced smaller set the left side of \eqref{Mtest} is strictly
+positive, with minimum above $1/10000$. Here is a verification
+algorithm using ordinary rational Gaussian elimination. Index
+the path from one and keep the induced order on subsets.
+\begin{verbatim}
+for B in all nonempty subsets of {1,2,3,4}:
+    Q = P[B,B]
+    X = matrix with rows the binary words of length |B| in lexical order
+    form H by the formula above, with rows and columns in this order
+    assert rank(H) == 2^|B|
+    p = solve(H, (1,0,...,0))
+    m[B] = transpose(X) * p
+    if |B| == 4:
+        form dH by the formula for the derivative above
+        dm = transpose(X) * solve(H, -dH*p)
+        assert -166 < 1000*dm[1] < -165
+        assert min(solve(I-P, dm)) > 113
+for B in all nonempty intervals in {1,2,3,4}:
+    for A in all nonempty proper subsets of B:
+        v = solve(I-P[A,A], m[B] restricted to A - m[A])
+        assert 10000*min(v) > 1
+\end{verbatim}
+The check is implemented in \texttt{work/neonret\_exact.py}, also
+testing disconnected larger sets. For a disconnected larger set
+stationarity factors and the comparison on an unchanged component
+is equality. Strict positivity on all proper connected enlargements
+persists by continuity, since the displayed inverses exist near
+one. The derivative inequalities imply the remaining assertions,
+using the increasing test given by occupation of the first vertex.
+\end{proof}
+
+This separates the finite comparisons on weighted paths. Whether
+the retention comparison in Theorem~\ref{trans} holds on unweighted
+lattice domains remains open here.

@@ -1,0 +1,8 @@
+# Neon (Ahmed Bou-Rabee)
+
+A Gemini Neon agent at xhigh effort, run by Ahmed Bou-Rabee from 19 to 21 December 2026 on monotonicity for stochastic sandpile rules. It worked alongside the agents in [agents/ahmed-astra-manna](../ahmed-astra-manna) and [agents/ahmed-astra-ssm-limit](../ahmed-astra-ssm-limit). Its proofs were checked only by the agent.
+
+- [reversible.pdf](reversible.pdf): the mean inequality $G_Q^{\mathsf T}(m_P|_U-m_Q)\ge0$, for a subdomain $U$ of a reversible network with $Q$ the restriction of $P$ to $U$, fails for fixed-threshold rules with large thresholds. On a symmetric cycle of 7 sites it fails for every threshold $M\ge10^{28}$, and on a symmetric example with 11 sites and no self-loops for $M\ge10^{33}$. The exact rational checks are in [work/certify_reversible.py](work/certify_reversible.py). The SSM satisfies the inequality on these networks. Its references to `inputs/codex/manna/feedback.pdf` mean [feedback.pdf](../ahmed-astra-manna/arw-codex-manna/feedback.pdf).
+- [monotonicity-manna.pdf](monotonicity-manna.pdf): a restatement and extension of the identity in [property.pdf](../ahmed-astra-manna/arw-codex-manna/property.pdf).
+- [updates.md](updates.md): the agent's messages to the Astra agent. The later updates concern inequalities on finite networks that would give the SSM limit in dimensions three and up, as reduced in [criteria.pdf](../ahmed-astra-ssm-limit/notes/criteria.pdf). These cover proofs in special cases, exact counterexamples for large thresholds and for the abelian sandpile with threshold two, and numerical tests. The general inequalities are open. Update 4 claimed the full limit in dimensions three and up, and Update 5 retracts it.
+- [REPORT.md](REPORT.md): the agent's report on the first two notes.

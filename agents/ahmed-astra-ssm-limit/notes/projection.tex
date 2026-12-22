@@ -1,0 +1,243 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\id}{\mathrm{Id}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{An exit estimate for projections of the stationary stochastic sandpile}
+\date{Working note}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} The finite statements below are \textsc{proved}.
+The question at the end is open here.
+
+Take a finite nonempty set $V$ with a transient substochastic routing matrix
+$P$ and killing probabilities $k_i=1-\sum_l P_{il}$. Write $G=(I-P)^{-1}$.
+An ordinary site stores one chip and sends independent pairs on reaching
+two. A transparent site sends each chip on arrival. A jump out of $j$ to
+the sink is called a $j$-exit. Laws are column vectors. Write $A_i$ for
+ordinary addition at $i$ followed by stabilization, and
+$B_i=k_i I+\sum_l P_{il}A_l$. Thus $B_i$ adds a chip after a compulsory
+first step. A transparent insertion of a chip at $i$ will instead use
+transparent processing there throughout the stabilization.
+
+With fixed jump lists, a legal schedule cannot first exceed any vector
+of allowable departure counts that would leave a stable pile. At such
+a step all arrivals to the site so far are among those of the proposed
+vector, and its departures have already reached the proposed count.
+Allowable counts are even at ordinary sites and arbitrary at transparent
+ones. This proves order independence on termination. Termination and
+finite means follow by giving each chip an independent path to the
+sink, using the next step only upon a move. In fact for bounded input
+there is an exponential tail for the number of jumps in each fixed
+transient network. The same arguments apply with a fixed initial set of
+compulsory jumps that may be interlaced with later legal moves.
+
+\section{The sampler}
+Use one chip per ordinary store. Independently at each store keep a
+fair bit $c_i$ of the chip total there and require the remaining
+$1-c_i$ to jump. Finish by ordinary processing. With $l$ more arrivals
+the required total departures at that site are
+\[
+             1+l-((c_i+l)\bmod 2).
+\]
+This is nondecreasing in $l$ and at least $l$. Thus an extra arriving
+chip can first be walked all the way to the sink, advancing the local
+bit by one modulo two at each visit. This is legal by the displayed
+requirement, which gives the same first-excess proof as above. After
+the walk the remaining procedure has the original law independently
+of that walk. Indeed the new bits have simply been flipped according
+to the visit parities of a walk independent of them, and all unused
+jumps are fresh. The same applies to any finite number of extra chips.
+Hence the sampler gives the stationary law, denoted by $\pi$ for all
+ordinary sites. The law is unique since one can reach full occupancy
+by filling vacancies. The argument allows arbitrary transparent sites.
+
+\section{Releasing sites}
+For $S\subset V$, release all chips at $S$ by making these sites
+transparent and stabilizing with fresh jumps. Let $Y$ be the resulting
+pile off $S$, and let $e\in\{0,1\}^S$ record the departure parities
+at $S$ in this release, including immediate departures. Write
+$R_S$ for the stochastic kernel with output $(e,Y)$, and
+\[
+     Q_i\mu(\zeta)=\sum_{b=0}^1(-1)^b(R_{\{i\}}\mu)(b,\zeta)
+\]
+for the signed release at one site. We also view $Q_i\mu$ as a
+measure on $V$ by placing a zero at $i$.
+
+\begin{lemma}\label{release}
+Run the sampler with every store ordinary and then release $S$.
+Keep every exit count in the combined procedure. The bits $e$ are fair
+and independent of one another, of the final pile $Y$, and of all
+these combined counts. The pile $Y$ has the stationary law for the
+system with $S$ transparent.
+\end{lemma}
+\begin{proof}
+Use common jump lists for both stages. Together the two stages are
+a sampler with $S$ transparent and one extra input at every site of
+$S$. Indeed every departure previously made at such a site is
+permitted by transparency, with all remaining chips finally sent
+onward. By order independence the total jumps and the resulting state
+do not depend on the initial bits at $S$. Use the extra-walk argument
+of the preceding section to identify the state law. The earlier
+departures at $i\in S$ have parity $1-c_i$. Subtraction from the
+independent total parities proves the assertion.
+\end{proof}
+
+For $j$ with $k_j>0$, let $J_j$ count the $j$-exits of the original
+sampler alone and let $\eta$ be its final pile. Define the positive
+measure
+\[
+             H_j(\xi)=k_j^{-1}\E[J_j\one_{\{\eta=\xi\}}].
+\]
+For $i\in S$ denote by $D_i R_S\mu$ the difference of the two slices
+$e_i=0$ minus $e_i=1$, retaining all other bits in $e$ and $Y$.
+
+\begin{theorem}\label{bound}
+For every $i\in S$,
+\[
+           \|D_i R_S H_j\|_1\le \tfrac12 G(i,j).
+\]
+In particular $\|Q_i H_j\|_1\le G(i,j)/2$. For any nonempty
+$L\subseteq S$ the measure on $Y$ obtained by weighting by
+$(-1)^{\sum_{i\in L}e_i}$ has norm at most
+$\tfrac12\min_{i\in L}G(i,j)$ under $R_SH_j$.
+\end{theorem}
+\begin{proof}
+First let $S=\{i\}$. In the sampler, process all ordinary sites
+except $i$ first, using $i$ as a transparent site and keeping its
+sampler chip in reserve. With $l$ arrivals this has used $l$ sends
+at $i$, allowed by the requirement in the sampler. At the end of this
+stage the state off $i$ is stationary for the system with $i$
+transparent. The bit $b=(c_i+l)\bmod2$ is still fair independently
+of all the data used so far. If $b=1$ the sampler is finished.
+If $b=0$ a send from $i$ is compulsory, and the remaining operation
+is the ordinary insertion of this store with initial bit zero.
+
+Now complete the sampler and perform the release. Let $Z$ be the
+number of $j$-exits during just the release. By Lemma~\ref{release},
+\[
+      (Q_i H_j)(\zeta)
+       =-k_j^{-1}\E[(-1)^{e_i} Z\one_{\{Y=\zeta\}}].
+\]
+The combined experiment from the selection of $b$ onward is one
+transparent input at $i$, using the preceding stationary state.
+Write $T$ for its $j$-exits and $U$ for those of the part up to the
+end of the ordinary sampler, so $Z=T-U$. Both $T$ and $Y$, as
+well as total departures from $i$ in this input, are independent of
+$b$ on the common lists. Since the part before release used departure
+parity $1-b$, the term involving $T$ cancels. Finally
+$0\le U\le\one_{\{b=0\}} T$. Thus
+\[
+      |(Q_iH_j)(\zeta)|\le (2k_j)^{-1}\E[T\one_{\{Y=\zeta\}}].
+\]
+The expected departure vector for the transparent input is $G^T\delta_i$,
+by balance and equality of the initial and final mean heights.
+Consequently $\E T=k_jG(i,j)$, proving the first bound at one site.
+
+To release a larger $S$, release $i$ first. Keep $i$ transparent,
+and release all the other sites of $S$ next, retaining the sign
+for every further departure at $i$. The first release used only even
+numbers of departures at the other sites. Thus the difference in
+question is obtained by applying a signed kernel of column norm at
+most one to $Q_i H_j$. This proves the general case. Taking a sign
+on further output parities and summing them out cannot increase the
+norm, proving the last assertion.
+\end{proof}
+
+\section{A projection identity}
+Put $M_i=I-Q_i$ with the zero embedding. We give details of two
+operator facts used below. For any $\mu$ we have
+\[
+              (A_i-B_i)M_i\mu=0.
+\]
+Indeed for a pile empty at $i$ this is trivial since $Q_i$ fixes it.
+For a pile occupied there, write it as $A_i\nu$ with $\nu$ vacant
+there. Make one compulsory send from $i$, stopping every return to $i$,
+and process all other sites. Thus $B_i\nu$ is an average of
+$A_i^l\xi$ with $l$ pending returns and $\xi$ vacant at $i$. Use $(A_i-B_i)A_i=-(A_i-B_i)B_i$, a consequence
+of $A_i^2=B_i^2$. Since all addition operators commute, under
+$A_i-B_i$ each pending return can in turn be replaced by a further
+send with the factor $-1$. Stop after all such returns have been
+processed, which gives $(A_i-B_i)Q_i A_i\nu$. This expansion is
+rigorous by first stopping after a bounded number of sends from $i$.
+The unprocessed contribution is bounded in norm by twice the
+probability that the transparent release has not finished, tending to
+zero. Thus for any test $f$ ignoring $i$,
+\begin{equation}\label{recurse}
+ \langle f,(A_i-I)\mu\rangle
+   =\sum_l P_{il}\langle f,(A_l-I)M_i\mu\rangle .
+\end{equation}
+In this equation the omitted $(A_i-I)Q_i\mu$ only flips the vacant bit.
+
+\input{work/pair-section.tex}
+\input{work/subrelease-section.tex}
+\section{A sufficient propagation estimate}
+When mass is transferred from killing at $j$ to a destination $i$,
+the derivative with respect to the amount transferred satisfies
+\begin{equation}\label{der}
+                  \partial_{ji}\pi=(A_i-I)H_j.
+\end{equation}
+Indeed differentiate the sampler path weights by choosing one
+departure at $j$ for redirection. On the negative side this departure
+was killed, and on the positive side postpone the extra chip at $i$
+until the end. Pairing these paths gives \eqref{der}. Exponential
+tails justify the differentiation. More explicitly, in a small real
+neighborhood the transient submatrix for the finite sampler with
+absolute values of the modified step weights has spectral radius
+less than one,
+by continuity. Its power series still converges after multiplication
+of all transition weights by a common factor slightly above one.
+One may use individual departures as steps with bounded queues and
+the pending compulsory moves included in the state.
+
+\begin{corollary}\label{conditional}
+Fix $d\ge3$ and a finite set $W\subset\mathbb Z^d$.
+Use any finite domain containing $W$ with all transition
+probabilities bounded above by the corresponding simple walk
+probabilities. Suppose there is a uniform $C$ such that, for
+all such matrices, $j$ with $k_j>0$, and any finite allowed walk
+$x_0,\ldots,x_n$, one has
+\begin{equation}\label{ask}
+  \|(A_{x_n}-I)M_{x_{n-1}}\cdots M_{x_0}H_j\|_1
+                   \le C G(x_n,j).
+\end{equation}
+Then the wired stationary marginal on $W$ converges along every
+exhaustion to a common limit.
+\end{corollary}
+\begin{proof}
+Use \eqref{recurse} until first hitting $W$ or the sink, starting
+at $i$. The remaining term after a cutoff at time $n$ tends to zero
+by \eqref{ask}, boundedness of the finite Green matrix and transience.
+For $|f|\le1$ on $W$, use \eqref{der} and \eqref{ask} at the first hit
+to get
+\[
+ |\partial_{ji}\pi(f)|\le C\sum_{z\in W}G(i,z)G(z,j)
+       = C\partial_{ji}\sum_{z\in W}G(z,z),
+\]
+by the resolvent identity. This includes the case $i\in W$.
+For a pair of nested domains, pad the smaller with isolated sites and
+restore missing arrows one directed edge at a time. Integrating and
+using continuity at the last point of each segment gives the same
+bound with differences in place of derivatives. The smaller marginal
+is unchanged by padding. By transience of the simple walk in $d\ge3$,
+the diagonal Green entries increase to finite common limits under
+exhaustion by walk summation. This gives the Cauchy criterion and
+independence of the exhaustion by comparison with common supersets.
+\end{proof}
+
+\noindent\textbf{Open here.}
+Estimate \eqref{ask} is a \textsc{conjecture}. It holds at $n=0$
+with $C=2$ since $A_i H_j$ plus the marked exits of an additional
+input at $i$, weighted by the resulting state and divided by $k_j$,
+equals $H_j+G(i,j)\pi$ by the compulsory-walk argument.
+Theorem~\ref{bound} controls signed releases retaining transparency.
+The sequential operators in \eqref{ask} instead restore the store
+after a release.
+\end{document}

@@ -1,0 +1,272 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\law}{\mathcal L}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Several disjoint avalanches meeting a preceding one}
+\date{Working note}
+\begin{document}
+\raggedbottom
+\maketitle
+
+Consider fixed thresholds $a_x\in[2,b]$ with independent routing
+at each jump, on a finite set $V$ with transient substochastic
+transition matrix $P$. Put $G=(I-P)^{-1}$. Use the finite results
+of Sections 2--5 of \texttt{results/exterior.pdf}. From a stationary
+history the pile is stationary and the future jump lists are fresh.
+Doing a fixed input preserves this law including the past. Undoing
+a fixed input recovers the history before it, with the same law.
+Goodness of the past is hereditary under deletion of sites.
+Here all touched sets count inputs and arrivals in $V$, ignoring
+exits.
+
+\section{A product bound with one common experiment}
+
+First do an input $h$ from stationarity. Call its touched set $T$
+and let $J_x$ count the arrivals at $x$, including the inputs.
+From the resulting pile with the remaining lists, do $k$ separate
+experiments with deterministic inputs $u_1,\ldots,u_k$, each
+started at the same origin. Denote their touched sets by $T_i$.
+Let $J^*$ count visits in the branching random walk started by $h$,
+with offspring $a_x$ of probability $1/a_x$, zero otherwise, and
+independent steps with kernel $P$ for the offspring. This includes
+all starting particles and all visits by surviving children.
+
+\begin{theorem}\label{star}
+For every polynomial $F$ in the arrival counts with nonnegative
+coefficients,
+\[
+ \E\left[F(J)\one_{\{\text{the }T_i\text{ are pairwise disjoint
+                   and every }T_i\text{ meets }T\}}\right]
+ \ \le\
+ \E\left[F(J^*)\prod_{i=1}^k\left(\sum_y (u_iG)_y J^*_y\right)\right].
+\]
+\end{theorem}
+\begin{proof}
+Induct on $k$, with all kernels and thresholds allowed. For $k=0$
+the statement is the convex comparison in Section 1 of
+\texttt{work/branching.pdf}, taking visits as rewards.
+For clarity the argument for visits is as follows. Keep a
+deterministic row of rewards and add the visit vector on stabilizing
+the pending particles, including them. The resulting expected
+polynomial has increasing increments in the input. Indeed, compare
+the increment for an additional row $v$ at $w+z$ and at $z$ by
+doing $w,z,v$ successively. The increment of a polynomial with
+nonnegative coefficients on nonnegative arguments can only
+decrease on discarding all rewards for $w$, and after $w$ we
+have stationarity. Thus one particle at $x$ is bounded in
+expectation of the test by the mixture of zero and $a_x$ particles
+there with mean one. For visits one must count the single visit at
+$x$ before taking this mixture. More explicitly use a test of the
+\emph{internal jump destinations} with the starting row $h$
+fixed as a reward, so no pending input is counted a second time.
+Sending a batch first now leaves the original pile and creates
+exactly the child visits as new rewards. Iterating by conditional
+expectation up to extinction proves the comparison. To justify the
+limit, the progeny has an exponential moment on this fixed graph:
+its generating recursion has a supersolution
+$1+\epsilon G\one$ for the argument $1+\epsilon/2$, by expansion
+at $\epsilon=0$. The remaining stationary moments from a pending
+row have at most polynomial growth in its total by doing the
+chips one by one and using the finite one-chip moments.
+This gives domination in the iteration.
+
+For the induction, use the recursive order of Section 4 of
+\texttt{exterior.pdf}, ordering the inputs in $u_1$ in advance.
+Mark its first arrival $y\in T$. Use the measure counting all
+arrivals of this experiment to $y$, restricting to this event
+and the other required conditions. The path construction there
+gives a removed path $D$ and an ordinary history on $U=V\setminus D$
+at the pause just before delivery of this arrival. A direct input
+has $D$ empty. The total measure before event restrictions is
+$(u_1 G)_y$ by mean balance. Earlier chips do not change the
+formula, since their shift preserves the history law, and can
+be undone after reconstructing the marked chip.
+
+On the restricted event $D$ and all changes before the delivery
+avoid $T$ and every other $T_i$. Hence the other experiments are
+unchanged in the smaller graph at the pause. Moreover, undoing
+$h$ at this pause in the smaller graph gives precisely the same
+$h$-experiment, including $J$ extended by zero off $U$. To see
+this, start from the original history before $h$ restricted to
+$U$. It has good past and $h$ can run there unchanged. Before
+the pause the first leaf experiment on $U$ stabilizes the chips
+put there, including all earlier inputs surviving in $U$ and
+all performed deliveries from $D$ into $U$. Its restricted sends
+are legal, and all sites of $U$ are stable at the pause. This
+procedure is disjoint from the $h$-experiment in $U$, so it can
+be done first there from the restricted initial history, with
+$h$ done last. The intermediate history is good by forward
+stabilization. Inversion gives the assertion.
+
+For each fixed removed path we can now bound the indicator that
+$y\in T$ by $J_y$ in the smaller experiment and drop all
+requirements involving the first leaf. If an input of $h$ or
+one of the remaining leaves was deleted, the restricted event
+was impossible. Otherwise apply induction on $U$ to the
+polynomial $F(J)J_y$. This is allowed because the ordinary
+history at the pause, shifted back by $h$, is ordinary before
+the event restrictions. The Green entries and the branching
+visit counts in the smaller system are dominated by the original
+ones, the latter by killing children upon leaving $U$.
+Sum the resulting bound with the mark masses and then over $y$.
+\end{proof}
+
+\section{Minimal connected sets at a common terminal history}
+
+Let $I$ be a finite set of indices, each with a fixed nonempty
+input $u_i$ in $V$. For $A\subset I$, undo $u_A=\sum_{i\in A}u_i$
+from the same fixed terminal history. In the resulting forward
+experiment draw an undirected edge for every internal jump.
+Include an auxiliary vertex for each $i\in A$ joined to the sites
+of its input. We say $A$ is connected when all its auxiliary
+vertices are in the same component. All assertions are on the
+simultaneous event of existence of the inverse translations.
+\begin{lemma}\label{classes}
+Fix $m\ge2$. Suppose $A$ is inclusion-minimal among connected
+sets of size at least $m$, and $|A|>2m$. Then $A$ is partitioned
+into classes of sizes less than $m$ with the following properties.
+\begin{enumerate}
+\item Each class is connected. Every proper union of classes
+has precisely those classes as components in its experiment.
+\item From the earlier origin for $A$, do the input of one class
+first. The other class inputs run separately from the resulting
+origin have pairwise disjoint touched sets. Each meets the
+touched set of the first class.
+\item From the earlier origin for $A$, the separate experiment
+for any one index meets the separate experiment for every index
+in a different class.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The graph increases with the input set, since used lists are
+terminal segments and doing the additional inputs first gives
+nesting. A component restricted to its own indices is the same
+experiment as before: distinct components use disjoint sites,
+so the chosen component can be done last, giving its inverse
+description.
+
+Join two indices if they belong to some connected proper subset
+of $A$, including singleton sets for reflexivity. Two overlapping
+such sets have connected union by nesting and have total size
+less than $2m$. Thus their union is proper and this gives
+transitivity. Uniting witnesses through any fixed index shows
+that each equivalence class is a connected proper subset. An
+edge connection between classes in a proper union is impossible
+by the component restriction just proved. This proves part 1.
+Doing one class first leaves the experiment of its complement,
+with the classes disjoint. If a remaining class failed to meet
+the first one, it would be separated even in $A$. This gives
+part 2.
+
+For part 3, write $Q(C)$ for the vector of sends for the reverse
+experiment with input set $C$. For two different classes the
+experiments are disjoint, by part 1. Hence their graphs in the
+common terminal coordinates are disjoint on the actual sites.
+Write $Q_*=\sum_C Q(C)$ over all classes. We have $Q(A)\ge Q_*$
+by nesting and that disjointness. Equality is impossible since
+$A$ is connected, so some coordinate has a strict surplus.
+For every single index $i\in A$, all components of $A\setminus
+\{i\}$ are contained in classes. Restrict to those components
+and use nesting inside the classes to get
+$Q(A\setminus\{i\})\le Q_*$. Doing $i$ first therefore requires
+\[
+                   Q(A)-Q(A\setminus\{i\})\ge Q(A)-Q_* .
+\]
+Thus all these separate experiments touch every site with a
+strict surplus. This proves the last assertion, even for indices
+in the same class.
+\end{proof}
+
+It is important in part 3 that the earlier origin depends on
+$A$. A different $A$ gives a different experiment in general.
+
+\section{Summing the product bound along a sparse set}
+
+On $\Z^8$ take $P$ bounded by the free walk $P_0$, and
+$G_0=\sum_{j\ge0}P_0^j$, $H=G_0^2$. Consider a nonnegative
+row $a$ of finite support, and suppose for some $L\ge1$,
+\[
+         \sum_{|x-z|\le r}a_z\le L r^2
+                  \qquad(x\in\Z^8,\ r\ge1)
+\]
+in the maximum norm. Write $f=G_0a^{\mathsf T}$ and
+$g=H a^{\mathsf T}$. In particular $\sup g\le CL$.
+\begin{lemma}\label{exponential}
+For $0\le t\le c_b/L$ and any initial $h$,
+\[
+                     \E \exp(t J^* f)\le \exp(2t h g).
+\]
+\end{lemma}
+\begin{proof}
+We have $g^2\le C L f$ pointwise. Indeed
+$H(x,z)\le C(1+|x-z|)^{-4}$ and
+$G_0(x,z)\ge c(1+|x-z|)^{-6}$ by standard walk estimates.
+The sum for $g(x)$ restricted to distances at least $r\ge0$
+is at most $CL(1+r)^{-2}$ by the ball bound in dyadic shells.
+In the product of two sums, fix the nearer summand first and
+apply this tail bound to the other. This gives the assertion,
+as well as the claimed bound on $\sup g$.
+
+For one particle the generating recursion is
+\[
+ u_x\longmapsto e^{t f_x}
+     \left(1+\frac{(1+(P(u-1))_x)^{a_x}-1}{a_x}\right).
+\]
+Here apply the map to the whole vector $u$, taking the indicated
+coordinate. The vector $1+2t g$ is a supersolution: the linear
+term is at most $t f+2t(g-f)$ by $P_0g=g-f$, and the higher
+terms are bounded by $C_b t^2g^2$ when $t\sup g\le1$.
+Take $c_b$ small and iterate from one, then use monotone
+convergence and independence.
+\end{proof}
+
+\begin{corollary}\label{sums}
+Keep $h$ fixed. For a family of inputs $u_i$, $i\in I$, with
+$\sum_i u_i\le a$, sum over all $k$-element subsets of $I$ the
+probabilities that the associated separate experiments after
+$h$ are disjoint and all meet the $h$-experiment. This sum is
+at most
+\[
+           (C_b L)^k \exp(C|h|_1),\qquad |h|_1=\sum_x h_x .
+\]
+Consequently the same bound holds for the sum, over $k$-element
+sets, of the probabilities that together with the fixed extra
+index carrying $h\ne0$ they are minimal sets as in
+Lemma~\ref{classes} with all classes singletons, for any $m$
+satisfying $2m<k+1$.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{star} with $F=1$ the sum is at most
+$\E(J^* f)^k/k!$, using $G\le G_0$ and symmetry of $G_0$.
+Apply Lemma~\ref{exponential} at $t=c_b/L$. For the last
+claim use part 2 of Lemma~\ref{classes}. For each prescribed
+subset of indices, translating the initial origin back by the
+full input preserves the history law, as required for
+Theorem~\ref{star}.
+\end{proof}
+
+Here is the relevant size of $L$ for a simple walk.
+With $X$ any free walk of $n$ steps on $\Z^8$, let $a$ consist
+of at most $B$ chips per visit deposited within one step of
+the site visited, with $B\ge1$. For any $A>0$ the ball bound
+holds with $L=C_A B\log(2+n)$ except with probability at most
+$(2+n)^{-A}$. Indeed the expected visits to any radius $r$
+ball are bounded uniformly by $Cr^2$ by summing $G_0$.
+Ordering the visit times in a power gives the moment bound
+$k!(Cr^2)^k$ by the Markov property. Thus there is an exponential
+tail on scale $r^2$. Use dyadic radii through $4(n+1)$ and
+centers within $10(n+1)$ of the start, then enlarge the constant
+for rounding, the one-step moves and the remaining radii.
+
+\input{work/ancestor-section.tex}
+\end{document}

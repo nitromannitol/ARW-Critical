@@ -1,0 +1,700 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[hmargin=.92in,vmargin=.84in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,booktabs,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{145273}
+\definecolor{rust}{HTML}{AB4023}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink]{hyperref}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\dd}{\partial}
+\newcommand{\wt}{\mathrm{wt}}
+\newcommand{\st}{\preceq_{\rm st}}
+\newcommand{\proved}{\textsc{Proved}}
+\newcommand{\B}{\mathcal B}
+\DeclareMathOperator{\diag}{diag}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title[Cutting returns in a stationary history]{Cutting returns in a stationary history\\of a stochastic abelian network}
+\date{}
+\begin{document}
+\maketitle
+\raggedbottom
+\noindent
+\emph{Cutting returns in a stationary history and stabilizing the freed chips
+from the ends of the jump lists leaves exactly the smaller stationary history,
+independent of the equilibrium share set aside at a removed store.}
+
+\smallskip
+Here is the statement for a sandpile. A chip arriving at $i$ changes the height
+$h\in\{0,\ldots,B_i\}$ to $k\le h+1$ by an irreducible Markov chain with
+invariant law $\mu_i$. A fixed threshold $r$ cycles through
+$0,\ldots,r-1$. The site sends $1+h-k$ chips independently by row $i$
+of a finite substochastic matrix $P$, with the rest going to a sink $\dd$.
+Assume $\rho(P)<1$. Write $\pi_P$ for the stationary pile under addition
+and stabilization. A stationary history of supply $b\ge0$ consists of
+$\eta\sim\pi_P$ and ordered lists of arrows, one row per site. Given $\eta$,
+draw the lists with probability proportional to the product of the arrow
+probabilities, subject to
+\[
+ \#\{\text{arrows out of }i\}-\#\{\text{arrows into }i\}=\eta_i+b_i.
+\]
+Equivalently, use independent walks and a loop soup as in Section~\ref{walks}.
+
+To reduce $P$ to $Q\le P$ and $b$ to $0\le a\le b$, independently turn each
+$i\to j$ into $i\to\dd$ with probability $1-Q_{ij}/P_{ij}$.
+Queue a chip at every old head $j$ of a cut arrow, and queue $b-a$.
+Stabilize on the pile by taking each required jump from the right end of
+its row. The new pile and all remaining prefixes have the stationary history
+law for $Q,a$. Even a cut arrow that stays on a list contributes to the queue.
+
+\begin{center}
+\vspace{2pt}\begin{tikzpicture}[x=1cm,y=.54cm, font=\small,>=Stealth,
+ cell/.style={draw=ink,fill=ink!5,minimum width=6mm,minimum height=4.7mm,inner sep=0pt},
+ gone/.style={cell,draw=rust,dashed,text=rust,fill=rust!4}]
+ \foreach \xx/\titletext/\pile in {0/before/110,4.35/{cut $x\to y$}/110,8.7/after/101}{
+  \begin{scope}[shift={(\xx,0)}]
+   \node[anchor=west] at (-.14,1.18) {\titletext\qquad$\pile$};
+   \foreach \k/\letter in {0/x,-1.13/y,-2.26/z}
+     \node at (.17,\k) {$\letter$};
+  \end{scope}}
+ \node[cell] at (1,0) {$y$};
+ \node[cell] at (1,-1.13) {$z$};
+ \node[cell] at (1.62,-1.13) {$\dd$};
+ \node[cell] at (1,-2.26) {$\dd$};
+ \draw[->,ink] (2.55,-1.13)--(3.78,-1.13);
+ \node[cell,text=rust] at (5.35,0) {$\dd$};
+ \node[gone] at (5.35,-1.13) {$z$};
+ \node[gone] at (5.97,-1.13) {$\dd$};
+ \node[cell] at (5.35,-2.26) {$\dd$};
+ \draw[->,rust] (7.08,-1.13)--(6.39,-1.13);
+ \node[rust,anchor=south] at (7.05,-.93) {queue $y$};
+ \draw[->,ink] (7.5,-1.13)--(8.23,-1.13);
+ \node[cell,text=rust] at (9.7,0) {$\dd$};
+ \node[cell] at (9.7,-2.26) {$\dd$};
+ \node[ink,anchor=west] at (10.1,-1.13) {empty row};
+\end{tikzpicture}\par\vspace{5pt}
+
+\parbox{.91\linewidth}{\small\textbf{Figure 1.} In the stochastic sandpile (SSM)
+heights alternate between zero and one. The chip queued at $y$ dislodges
+the chip there. The pair jumps to $\dd$ and $z$. The two piles are incomparable.}
+\end{center}
+
+If a site $x$ is to forward every future arrival, first reserve $\ell\le\eta_x$
+chips there by the rule in Section~\ref{stores}. Walk these chips to the sink
+using the uncut lists, ignoring storage. Empty $x$ and include
+$\eta_x-\ell$ arrivals there in the queue above. Then $\ell\sim\mu_x$
+independently of the whole remaining history. All mathematical claims in
+this note are \proved\ unless marked otherwise.
+
+\section{The identity}
+Write laws as rows and counts and means as columns. An input letter $i$ changes a finite state $z$ to $y$ and
+emits a bounded vector $d$ of output counts with probability $K_i(z,y,d)$.
+Require the matrix polynomials $\sum_d K_i(\cdot,\cdot,d)s^d$ to commute.
+With returns suppressed, the uniform average $\bar K$ of the $n$ kernels $K_i^0$ (put $s=\1$)
+is irreducible. Its invariant law $\mu$ is common to all of them by
+commutation. Write $W_{il}$ for the mean number of outputs of type $l$
+from $i$ under $\mu$. Each output independently returns as an input
+or goes to the sink by its row of $P$. Assume $\rho(WP)<1$. Set
+\[
+ D_P=\det(I-WP),\qquad A^P_v=\text{transition matrix for stabilizing }v\in\N^n.
+\]
+Write $\pi_P$ for the common stationary law. A pile has $W=I$ by conservation.
+
+For lists $L$ of destinations at each output type let $|L|$ be the vector of
+lengths, $C(L)$ the counts of internal deliveries and $\wt_P(L)$ the product
+of the entry probabilities. Sink arrows may carry colours. At signed integer supply $a$
+and initial law $\lambda$, give $(z,L)$ weight
+\begin{equation}\label{record}
+ \B_{P,a}(\lambda;z,L)=D_P\lambda(z)H_z(a+C(L),|L|)\wt_P(L).
+\end{equation}
+The finite nonnegative numbers $H_z(t,u)$ vanish if any output count is
+negative or any input count is below a fixed lower bound. Require
+\begin{equation}\label{H}
+ H_z(t,u)\ \ge\ \sum_{y,d}K_i(z,y,d)H_y(t-e_i,u-d)
+ \qquad\text{for every }i .
+\end{equation}
+For ordinary histories take the probability of $u$ emissions on the
+prescribed open input $t\ge0$, zero elsewhere. For the pile on page one
+take $\1_{\{u=t+z\}}$. Conservation gives \eqref{H} even at negative $t$.
+
+\begin{theorem}\label{main}
+Prepare a label $\ell$, state $z$ and pending letters $v\ge0$ with finite
+joint law $\Lambda$ and label marginal $\nu$. Suppose
+\begin{equation}\label{prep}
+ \sum_{z,v}\Lambda(\ell,z,v)A^P_v(z,\cdot)=\nu(\ell)\pi_P .
+\end{equation}
+In words, ordinary stabilization before any cuts gives stationarity
+conditional on the label. For $Q\le P$ and signed supplies $a\le b$, start
+with weight $D_P\Lambda(\ell,z,v)H_z(t,u)\wt_P(L)$, where
+$t=b+v+C(L)$ and $u=|L|$. Cut as on page one, queuing all old heads
+together with $v+b-a$. Select a pending $i$ using only the queue,
+the state and previous steps, without inspecting the unpopped lists
+or their counts. Choose $y,d$ with probabilities
+\[
+ K_i(z,y,d)\frac{H_y(t-e_i,u-d)}{H_z(t,u)}
+\]
+and declare failure with the missing probability. Update the state,
+subtract $e_i,d$ from $t,u$, pop the $d$ arrows from the ends of the rows
+and queue their internal deliveries. At exhaustion, for each individual
+prefix family $L'$ and state $y$,
+\begin{equation}\label{cut}
+ \boxed{\quad\text{weight left at }(\ell,y,L')
+        =\nu(\ell)\,\B_{Q,a}(\pi_Q;y,L').\quad}
+\end{equation}
+This holds before conditioning on success. Condition \eqref{prep} is
+necessary for \eqref{cut} to hold for all these choices.
+
+More precisely, mark each cut arrow with its old head $j$, a sink colour
+of weight $P_{lj}-Q_{lj}$ in row $l$. Write $T_w[d]$ for stabilization
+under $Q$ from input $w$ with exactly $d$ marks, left at the sink.
+For a prefix with $r$ marks the same identity before averaging over
+the starting state reads
+\begin{equation}\label{full}
+ \begin{gathered}
+ \text{weight at }(\ell,y,L')=
+ D_P H_y(a+C(L'),|L'|)\wt_Q(L')
+ \sum_{z,v}\Lambda(\ell,z,v) S_{v+b-a+r}(z,y),\\
+ S_w=\sum_{d\ge0} T_{w+d}[d]= A^P_w S_0 .
+ \end{gathered}
+\end{equation}
+Count marks by old head in $d,r$ and $\wt_Q$. Formula \eqref{full} holds for any $\Lambda$.
+\end{theorem}
+
+\begin{proof}
+\emph{Stabilization.}
+Let $w_i(z)$ be the expected output row for letter
+$i$ from $z$, and $\bar K$ the average open kernel. Comparing the two
+orders of $i,j$ gives
+$(I-K_j^0)w_i=(I-K_i^0)w_j$.
+Solve
+\[
+ (I-\bar K)U=n^{-1}\sum_i(w_i-W_i),\qquad \mu U=0 .
+\]
+Then $(I-K_j^0)U=w_j-W_j$, since the difference is harmonic for
+$\bar K$ with mean zero. For $g=(I-WP)^{-1}\1$, pending counts dotted
+with $g$ plus $U(z)Pg$ have drift $-1$ per step, bounded increments
+and a lower bound. By Azuma's inequality applied up to exhaustion or step $k$,
+the chance of lasting $k$ steps decays exponentially at fixed input. Legal orders have the same laws of totals and
+final state, including routing colours. Indeed, for paths terminating
+within $k$ steps, induct on $k$, serving two different proposed first
+letters in either order before the rest. Commutation applies to the pair,
+and the induction hypothesis to the suffixes. Pass to the limit.
+The uniform stabilized drive has a single closed class. Otherwise take
+an open word joining two closed classes, serve it first and postpone
+its returns. Finishing from the second class contradicts closure of
+the first. Commutation gives common stationarity.
+
+\emph{No cuts.} The $H$ ratios cancel on every successful path.
+Given the prefix, append any ordinary stabilization of $v+b-a$ ending
+at its state, in reverse order in each row. This restores the input
+balance and every denominator is positive by \eqref{H} read
+backwards whenever the final weight is positive. Thus the coefficient
+of the prefix, apart from $D_PH_y\wt_P$, is
+$\sum_{z,v}\Lambda(\ell,z,v)A^P_{v+b-a}(z,y)$.
+Taking ordinary $H$, empty prefix and $a=b=0$ proves necessity.
+
+\emph{Normalization.} For ordinary $H$ and stationary start with $v=0$, the total weight
+divided by $D_P$ is independent of nonnegative supply. Indeed the
+no-cut operation just proved loses no mass when reducing such a supply
+to zero. The remaining $t$ is the queue plus the remaining internal
+deliveries, so the open recursion is an equality at each step.
+The same observation works with cuts. Finiteness and the common
+normalization can be seen by averaging over supplies in $[1,N]^n$.
+The average divided by $D_P$ is
+\[
+ N^{-n}\sum_{t\ge0}\PP_{\pi_P}\{t-C_P(t)\in[1,N]^n\},
+\]
+where $C_P(t)$ counts deliveries in open processing of $t$.
+The corrector $U$ shows that $C_P(t)-(WP)^Tt$ is a bounded endpoint
+term plus a sum of $|t|_1$ bounded martingale differences (coordinate
+by coordinate). Dotting with $g$ gives an exponentially small tail for
+$|t|_1>2N\sum_i g_i$, even after summing the polynomially many vectors
+of each size. The same bound gives finiteness for any fixed supply and
+initial state. On the bounded scale $t/N\to s$ the scaled deliveries
+converge in probability to $(WP)^Ts$. Integrate the grid step functions
+and ignore the preimages of the faces, of measure zero. The limit is
+the volume of $(I-(WP)^T)^{-1}[0,1]^n$, namely $1/D_P$, because the
+inverse is nonnegative. Thus the stationary ordinary mass is one.
+
+\emph{Counting the erased arrows.}
+The sums defining $S_w$ in \eqref{full} are finite. Restoring all marks gives balance at $P,w$.
+For fixed coloured lists and processed totals the contributing paths
+form a subset of the open processing paths with those totals. Indeed
+the initial queue is specified by the marks, and one can follow its
+legal order until exhaustion, completing any unused prescribed counts
+afterwards. The open bound just proved applies, also for coloured arrows.
+
+Since the marked generating matrices multiply under addition of inputs,
+we may regard each single $Q$ stabilization as one step emitting marks. Then
+\[
+ S_w=A^P_w S_0,\qquad S_{e_j}=\sum_k S_k T_{e_j}[k].
+\]
+For the first equality prescribe $w+d$ steps with $d$ marks.
+Serve $w$ and its descendants first, returning their marks. Along any
+contributing path the remaining prescribed counts equal the pending
+letters plus the marks yet to be produced. Thus this order is available
+until its queue empties. Commutation permits the adaptive order by the
+same finite induction as above. This first part is an ordinary $P$ stabilization by
+postponement. The remainder has as many steps of each type as marks. Conversely concatenate the two paths. For the second
+equality split off the last step $j$ and sum over its marks $k$.
+It follows that $\pi_P S_w=\pi_P S_0$ and
+$\pi_P S_0=\pi_P S_0 A^Q_{e_j}$ for every $j$, so this row is a
+constant times $\pi_Q$.
+
+\emph{The surviving prefix.} Fix a coloured prefix with $r$ marks. If the erased part has $d$ marks,
+the actual queue starts at $b-a+r+v+d$. On summing over erased parts
+the same cancellation of $H$ gives \eqref{full}. Every path counted
+there reconstructs the correct queue, marks and balance by appending
+its arrows. By \eqref{prep} the sum over $z,v$ reduces to
+$\nu(\ell)(\pi_P S_0)(y)$, independently of the marks. To find the
+constant use ordinary histories at zero supply, $v=0$ and initial
+law $\pi_P$. No mass is lost, so both normalizations give
+$D_P\pi_P S_0=D_Q\pi_Q$. Forgetting the marks gives \eqref{cut}.
+\end{proof}
+
+\noindent\emph{Keeping the starting state.}
+We will need the same calculation before averaging over $\pi_P$.
+Without a cut the output from \eqref{record} at $b$ is
+$\B_{P,a}(\lambda A^P_{b-a})$, with no pending letters at the start.
+With a cut, split off the first $w$ prescribed inputs in \eqref{full}.
+For $k$ marks in this part the remaining $d$ inputs emit $d-k$ marks.
+Summing gives $S_w=\sum_k T_w[k] S_k$. Hence
+\begin{equation}\label{feedback}
+ A^P_w=\sum_k T_w[k] A^P_k .
+\end{equation}
+Indeed substitute $S_k=A^P_k S_0$ and cancel $S_0$. To justify cancellation,
+give every mark a formal factor $p$, also when returned in $A^P$.
+Both decompositions preserve the number of marks and $S_0$ has constant
+term $I$. Set $p=1$ by nonnegative convergence. These decompositions
+also preserve all ordinary sink counts. Thus we may weight particular
+exits, even by zero. Formula \eqref{feedback} says to stabilize with
+the cut in place, then put back the old heads of the marked exits.
+
+\section{Walks, holes and demands}\label{walks}
+Fix a pile $z$. At site $i$ choose an integer function with
+\begin{equation}\label{f}
+ 0\le f_i(h)\le h,\qquad f_i(k)\le f_i(h)+1
+ \quad\text{on each allowed transition }h\to k.
+\end{equation}
+Allow $f_i(z_i)$ chips to start at $i$. Require the others to make one
+independent jump first. Add $a_i^+$ chips and place $a_i^-$ holes at $i$.
+Walk the chips until each fills one vacant hole or exits, counting the
+starting position after any compulsory jump. A hole consumes one chip.
+If all demands are filled, record the counts of any chosen exit colours,
+including exits on compulsory jumps. Otherwise record $\bot$, below every
+vector. Order successful outcomes coordinatewise. Write $T_{P,f,a}(\lambda)$ for the law of this outcome from
+$z\sim\lambda$. Use the same part of the killing probability in each
+row for each recorded colour on both sides.
+
+\begin{corollary}\label{demand}
+For $Q\le P$, $a\le b$ and $v\ge0$,
+\[
+ T_{Q,f,a}(\pi_Q)\st T_{P,f,b}(\pi_P),\qquad
+ T_{P,f,a}(\lambda A^P_v)\st T_{P,f,a+v}(\lambda).
+\]
+In particular the probability of filling all holes increases. Ordinary
+hole filling takes $f_i(h)=h$. Taking $f_i=0$ requires a first jump
+from every stored chip.
+\end{corollary}
+\begin{proof}
+Take $H_z(t,u)=\1_{\{u=t+z,\ t+f(z)\ge0\}}$. Conservation and
+\eqref{f} give \eqref{H}, since a positive successor weight forces
+the predecessor weight to be one. Thus \eqref{record} requires
+\[
+ |L|-C(L)=z+a,\qquad |L|\ge z-f(z).
+\]
+Pop the compulsory jumps first, then cancel chips against holes at
+their locations. The divergence of the remaining lists now equals the
+remaining chips minus holes. Send a chip from any positive coordinate.
+Its row has an arrow, and the equality persists. When no positive
+coordinate remains, every coordinate is zero, since their sum counts
+remaining sink arrows. Hence every demand was filled.
+
+Conversely append any successful walk history, in reverse order per row,
+to arbitrary balanced lists (zero divergence). Reading it back in the
+same order recovers precisely those walks. Their probabilities multiply
+by the balanced list weights, whose sum is $1/D_P$ by the one-state
+processor passing every input straight through, at supply zero.
+Thus \eqref{record} gives exactly the successful part of the experiment.
+The argument works for any fixed legal choice of walkers.
+The cut or the no-cut calculation leaves only prefixes and creates
+no retained colour. Send all missing mass to $\bot$, including any
+unsuccessful upper outcomes. This gives both couplings.
+\end{proof}
+
+\noindent\emph{Why require a first jump?}
+Send $0,1$ to $2$ and $2$ to the sink. Compare the uniform law on
+$100,010$ with the uniform law on $111,001$. For one ordinary hole at
+$0,1,2$ the chances are $1/2,1/2,1$ under either law. The first law
+can never fill two holes. Yet if all chips must jump first, one hole at
+$2$ is filled with probability one under the first law and $1/2$ under
+the second. This separates the tests on arbitrary pile laws.
+
+\smallskip
+\noindent\emph{Cycle popping and the loop soup.}
+Balanced lists have probability $D_P\wt_P(L)$ under cycle popping
+on independent stacks. Indeed if any balanced arrows remain, each head
+with an incoming arrow has an outgoing one. Following the next arrows
+therefore finds a cycle, whose deletion preserves balance. After these
+lists are popped, the independent next arrows are acyclic with probability
+$D_P$ by the matrix-tree theorem. The abelian property of cycle popping
+gives the claim. Multiplying each internal edge probability by a variable
+to form $P_s$ gives the edge count generating function
+\[
+ \frac{\det(I-P)}{\det(I-P_s)}
+ =\exp\left(\sum_{j\ge1}\frac{\operatorname{tr}(P_s^j)-\operatorname{tr}(P^j)}{j}\right).
+\]
+These are exactly the counts of a random walk loop soup of intensity one.
+Each rooted closed walk of length $j$ has independent Poisson multiplicity
+with mean its weight divided by $j$. Given the counts, orders are uniform
+independently in each row, also after adjoining the successful walks above,
+since all restrictions and weights then depend only on counts. For
+nonnegative supply there is always success and every transition in the
+cut procedure is possible whenever its local probability is positive,
+since $t$ is the queue plus remaining deliveries plus $a$. This proves
+the assertion on page one with all stores retained. For a smaller domain
+pad its matrix by isolated sites, use zero supply there and discard their
+rows. No jumps connect those rows to the smaller domain.
+
+\section{Removing a store}\label{stores}
+\begin{corollary}\label{store}
+Suppose an independent store at input $x$ passes $1+h-k$ copies of $x$
+to the base processor on a transition $h\to k$. Assume both networks
+satisfy the hypotheses of Section~1, as they do for piles with $x$
+transparent in the base. In the stationary enlarged
+system one can choose $\ell\le h$ given the current state alone so that
+$\ell\sim\mu_x$ and releasing $h-\ell$ inputs into the base satisfies
+\eqref{prep}. In particular the stabilized base and $\ell$ are independent.
+\end{corollary}
+\begin{proof}
+Start the base at $\pi_P$ and use an independent stationary store chain
+$c(d)$ with capacity $B$ and law $\mu_x$. Out of $B$ chips keep $c(0)$
+and pass the excess. The number of required passes after $d$ incoming
+letters is $B+d-c(d)$, nondecreasing and at least $d$. This gives the
+stationary inserted law. Indeed, for any extra input, first perform
+its ordinary base avalanche, passing every arrival to the store and
+holding excess passes for later. The inequality just given permits
+this order. The base endpoint has law $\pi_P$ and the shift of the
+store chain depends only on that base experiment. Its shifted chain
+is stationary independently of the endpoint. Serving the excess now
+recovers the insertion experiment. This is legal by postponement and
+commutation, since store and base instructions act on separate states.
+Termination follows from the transparent run with $B$ extra inputs.
+
+Pass one $x$ at a time into the base, finishing all other work and
+holding returns to $x$. Let $D_j$ be the cumulative number held after
+$j$ passes, including $D_0=0$. The entire experiment may be generated
+independently of $c$. Put
+\[
+ \theta_j=B+D_j-j,\qquad
+ J_l=\min\{j:\theta_j\le l\},\qquad
+ \tau=\min\{j:c(D_j)\ge\theta_j\}.
+\]
+At $J_l$ this is ordinary base stabilization of $(B-l)e_x$.
+The barrier drops by at most one and required passes never decrease,
+so insertion stops at $\tau\le J_0$ with $h=c(D_\tau)=\theta_\tau$.
+Conditional on the base experiment let $F$ be the distribution
+function of $\tau$. Randomize uniformly in $(F(\tau-1),F(\tau)]$ to
+get $U$, and set $\ell=\max\{l:U\le\mu_x[l,B]\}$. Testing at $J_l$
+gives $F(J_l)\ge\mu_x[l,B]$, hence $\tau\le J_\ell$ and $\ell\le h$
+(the barrier first reaches $\ell$ at $J_\ell$). The label is independent
+of the entire base experiment since $U$ is conditionally uniform.
+Yet $F(j)$ uses only the first $j$ passes. Thus the decision leaves
+future base randomness fresh. Continuing from $\tau$ to $J_\ell$ is
+ordinary stabilization of $(h-\ell)e_x$ and ends at law $\pi_P$
+conditional on $\ell$. Disintegrate the decision given the inserted
+state to obtain the promised kernel. With $v=(h-\ell)e_x$ we have
+proved \eqref{prep}.
+\end{proof}
+
+For page one the base passes every arrival at $x$ straight through.
+Given the pile and $\ell$, we may start by walking $\ell$ chips from
+$x$ to the sink. The factorization in Section~\ref{walks} leaves precisely
+the lists of divergence $b+z+(h-\ell)e_x$, where $z$ has zero at $x$.
+Now \eqref{cut} applies. If we skip these walks, use $b+\ell e_x$ and
+$a+\ell e_x$ in that label's slice. Then the final pile still has the right
+law but its lists have extra supply $\ell e_x$. Even one SSM site with
+immediate killing distinguishes the conventions. At zero supply $\ell=h$
+almost surely there, and the untrimmed list has length $h$.
+
+\subsection*{A domain comparison}
+Let $U\subset V$, $W=V\setminus U$, $Q\le P_{UU}$. Use demands and
+recorded colours on $U$. In the smaller experiment we can first send
+independent heights $H_i\sim\mu_i$ at all $i\in W$ on full $P$-walks
+to fill holes or exit. Keep their exit counts and run the $Q$ experiment
+from an independent $\pi_Q$ for the remaining holes. The combined outcome
+is dominated by the original $P$ outcome from $\pi_P$.
+
+Indeed remove the stores in $W$ successively, keeping the same routing.
+At each step apply the second comparison in Corollary~\ref{demand}
+conditional on the current pile and reserve, with $v$ the released excess
+and all reserves so far included as extra supplies. Since there are no
+holes at the removed sites, a compulsory first step there makes no
+difference. Thus the right side is the experiment before removal. By
+Corollary~\ref{store} all reserves are independent of each other and of
+the final stationary pile. The remaining sites see the trace
+\[
+ R=P_{UU}+P_{UW}(I-P_{WW})^{-1}P_{WU}
+\]
+by following each jump to its next visit to $U$ or death. Run the
+reserve walks first. Conditional on them, tracing the remaining walks,
+including any compulsory first step, gives the $R$ experiment. The first
+comparison in Corollary~\ref{demand} applies since $Q\le R$.
+
+For example let $G_P=(I-P)^{-1}$, $m_P=\E_{\pi_P}\eta$ and
+$v_P=G_P^{\mathsf T}m_P$. At $x\in U$ this gives
+\begin{equation}\label{pot}
+ v_P(x)-v_Q(x)\ \ge\
+ \sum_{i\in W} G_P(i,x)\E H_i+
+ \sum_{l=1}^{B_x}\big(\pi_P(\eta_x\ge l)-\pi_Q(\eta_x\ge l)\big)_+ .
+\end{equation}
+Indeed $k$ holes at $x$ test the $k$th tail of the number of distinct
+walkers hitting $x$. A walk from $i$ hits with probability
+$G_P(i,x)/G_P(x,x)$, reduced by $1/G_P(x,x)$ for a compulsory jump
+from $x$. Multiply the mean comparison by $G_P(x,x)\ge G_Q(x,x)$
+and choose $h-f_x(h)$ to count levels $l\le h$ with positive tail gain.
+This choice satisfies \eqref{f}.
+
+\section{Activated random walk}
+For ARW both rows of the height chain are $(q_i,s_i)$, with $s_i\in(0,1)$
+and $q_i=1-s_i$. Write $\lambda_a^P$ for stabilization of active input
+$a\ge0$ on the empty pile. Order stable piles by inclusion of sleepers.
+
+\begin{corollary}\label{arw}
+If $Q\le P$ and $0\le a\le b$, then
+$\lambda_a^Q\st\lambda_b^P\st\pi_P$ and $\pi_Q\st\pi_P$.
+One extra active chip admits an inclusion coupling differing by at most
+one sleeper. These statements include nested domains.
+\end{corollary}
+
+\begin{proof}
+We use the cut calculation \eqref{feedback} twice, first at all returns
+to a site and then at a small part of a single edge. The extra ARW fact
+is that each visit gives a fresh sleep decision.
+
+Fix $P$ and set $A_i=A^P_{e_i}$, $k_i=1-\sum_jP_{ij}$.
+Let $R_i=k_i I+\sum_jP_{ij}A_j$ send a chip on a forced jump,
+and let $F_i$ insert a sleeper at a vacant $i$. Write $\delta_S$
+for the point mass at the pile with sleepers on $S$.
+After $n\ge1$ arrivals to height $h$, there have been $n+h$ chips
+available and only the last sleep decision matters. We may send
+$n+h-1$ chips and leave one active to decide later. Intermediate
+decisions cancel from the total number sent. In particular
+\begin{equation}\label{fresh}
+ A_i^2=A_i R_i,\qquad
+ \delta_S A_i=\delta_S(s_i F_i+q_i R_i)\quad(i\notin S).
+\end{equation}
+Indeed $\delta_{S\cup\{i\}}A_i=\delta_S A_i R_i$ for $i\notin S$
+by the extra compulsory jump. Applying $A_i$ to the second formula
+and commuting it with $R_i$ proves the first on vacant rows,
+then the same extra jump proves it on occupied rows. Also
+$A^P_{\1}$ sends every state to $\lambda_{\1}^P$. Hold one active per
+site while all surplus chips walk to the sink by compulsory jumps.
+Thus $\lambda_{\1}^P=\pi_P$.
+
+\smallskip
+\noindent\emph{Cut all arrivals to $i$.}
+Give each exit of a chosen colour weight $z\in[0,1]$. Let $\lambda_a(z)$
+be the resulting terminal measure and $C_i(z)$ the matrix on the other
+sites for one forced jump from $i$ and subsequent stabilization,
+discarding every path that returns to $i$. Include all exit weights.
+For a row $\lambda$ write $\lambda_i^h$ for its slice at height $h$,
+with coordinate $i$ omitted. Define $D_i(z)$ by
+\[
+ (\lambda D_i(z))_i^0=\lambda_i^0-(q_i/s_i)\lambda_i^1C_i(z),
+ \qquad (\lambda D_i(z))_i^1=0 .
+\]
+Then $\lambda_a(z)D_i(z)$ is exactly the weighted law of paths that
+never visit $i$, counting initial active chips as visits.
+
+Indeed in \eqref{feedback} stabilize the exterior and hold all arrivals to
+$i$, including initial ones. If any are held, send compulsory jumps and
+stabilize the exterior, holding returns, until one active remains at $i$.
+At this trial let $\tau$ be the row of exterior states with weights
+accumulated so far. Endings here contribute $s_i\tau$ to slice one and
+$q_i\tau C_i(z)$ to slice zero. Every return after a failed sleep leads
+to another trial. Summing over the last trial cancels precisely the
+visited part under $D_i(z)$. Termination and finite mean follow from
+the avalanche bound, since each failed trial emits a jump. The same
+argument works with visits to other specified sites forbidden, by
+giving those jumps weight zero.
+
+Write $D_i=D_i(1)$ and use $D_j^{(i)}$ for the analogous operation with $i$
+forbidden, embedding the result with $i$ vacant. We obtain
+\begin{equation}\label{proj}
+ (I-D_i)(A_i-R_i)=0,\qquad
+ D_iD_j^{(i)}=D_jD_i^{(j)}\quad(i\ne j).
+\end{equation}
+To see the first equality on $\lambda_a^P$, its visited part in
+\eqref{feedback} has a final factor $A_i$, since at least one chip
+was held there. Use \eqref{fresh}. Both orders in the second equality
+retain exactly the paths avoiding both sites. These rows suffice, since
+the active laws span all rows. Induct over sets of sleepers using
+$\delta_{S\cup\{i\}}=\delta_S(A_i-q_iR_i)/s_i$ for $i\notin S$ and
+commutation of additions.
+
+\smallskip
+\noindent\emph{Add one active chip.}
+Consider all rows $\lambda\ge0$ satisfying $\lambda D_i\ge0$ for every $i$.
+They include each $\lambda_a^P$ and also $\nu=\lambda_a'(1)$, the law
+weighted by the number of chosen exits. Indeed the avoidance identity
+has a right side with nonnegative coefficients, and $D_i'(1)\le0$
+entrywise. There are at most $\sum_i a_i$ exits.
+
+For such rows $0\le\lambda D_i\le\lambda$. Moreover $M_i=I-s_iD_i$
+preserves the same inequalities. Indeed $D_i^2=D_i$, and for $i\ne j$,
+\[
+ \lambda D_iD_j\le\lambda D_iD_j^{(i)}
+   =\lambda D_jD_i^{(j)}\le\lambda D_j .
+\]
+Forbidding $i$ removes terms from the subtracted kernel, giving the
+first inequality. Now \eqref{fresh} and \eqref{proj} give
+\[
+ \lambda A_i=s_i\lambda D_i F_i+\lambda M_i R_i .
+\]
+Split the original mass into $s_i\lambda D_i$ and $\lambda M_i$.
+On the first part insert one sleeper in the upper pile. On the second,
+walk the active chip one step, leaving both piles unchanged at death,
+and repeat with the continuing row at its new site. The unfinished mass
+after $n$ steps is at most $\|\lambda\|_1(P^n\1)_i$. This couples
+$\lambda$ to $\lambda A_i$ as asserted. Iteration and adding $\1$
+give input order and the bound by $\pi_P$.
+
+\smallskip
+\noindent\emph{Restore an edge.}
+When $k_i>0$, redirect mass $t$ of killing at $i$ to $j$. In
+\eqref{feedback} mark each old death at $i$ with probability $t/k_i$.
+Two or more marks cost $O(t^2)$, and one mark adds at $j$ in the new
+network. Hence, with $\nu$ weighted by deaths at $i$,
+\[
+ \left.\frac{d}{dt}\lambda_a^{P+t e_i e_j^{\mathsf T}}\right|_{0+}
+      = k_i^{-1}\nu(A_j-I).
+\]
+This is nonnegative on increasing functions by the coupling just proved.
+For fixed mass, absorption uses a finite transient matrix, so its
+probabilities are continuous and differentiable along each admissible
+edge segment by matrix inversion. Restore the edges one at a time,
+using continuity at endpoints. For a domain pad the smaller walk by
+isolated sites, use zero input there for active laws, and restrict to
+the old sites for stationary laws.
+\end{proof}
+
+\section{What the identity cannot give}
+In SSM a single site sending straight to the sink ends occupied after one
+addition to the empty pile and vacant after two. Its stationary occupation
+is $1/2$. This rules out both ARW input conclusions. The following exact
+comparisons concern stationary SSM.
+
+\smallskip
+\noindent\emph{The interval.}
+Use simple symmetric walk killed on leaving $\{0,\ldots,n-1\}$. From
+$n=7$ to $n=8$ the stationary occupation of site zero drops from
+$(.60328712,.60328713)$ to $(.60315934,.60315935)$, while that of site
+one increases. Even the mean at a fixed endpoint can therefore fall
+along nested intervals.
+
+\smallskip
+\noindent\emph{Occupations and potentials.}
+Write $d=m_P|_U-m_Q$. In \eqref{pot} each pile uses its own walk.
+The proposed inequality (M) uses the smaller walk on both means and asks
+for $G_Q^{\mathsf T}d\ge0$.
+On sites numbered from zero set $a=1/8$, $U=\{0,1,2\}$ and
+\[
+ P=\begin{pmatrix}0&a&0&0\\1-a&0&a&0\\0&1-a&0&a\\a&0&0&0\end{pmatrix},
+ \qquad Q=P_{UU}.
+\]
+The entries of $10^6 d$ lie respectively in $(-102,-101)$,
+$(-84,-83)$ and $(151,152)$. Neither pile dominates the other.
+Moreover $10^6\1^{\mathsf T}d\in(-34,-33)$ and
+$10^6(G_Q^{\mathsf T}d)_0\in(-61,-60)$. Even mean count and (M) fail.
+
+\smallskip
+\noindent\emph{Reversible walks.}
+On the four-site path let the right probabilities be
+$(1/2,7/8,1/500)$ and the left probabilities at $1,2,3$ be
+$(1/10,499/500,1)$. Again $Q=P_{UU}$. All entries of $G_Q^{\mathsf T}d$ are positive, yet
+\[
+ 10^{10}\big(\pi_P(\eta|_U=0)-\pi_Q(\eta=0)\big)\in(31239,31240).
+\]
+Thus even count order fails. This also rules out (C), a coupling
+of $\xi\sim\pi_Q$ and $\eta\sim\pi_P|_U$ with
+$\E[G_Q^{\mathsf T}\xi\mid\eta]\le G_Q^{\mathsf T}\eta$,
+since $\eta=0$ would force $\xi=0$.
+
+For a reversible \emph{edge} enlargement take $Q$ on the four-site path
+with right and left probabilities $1/20,19/20$, killing steps off the
+path. Add $P_{30}=1/20$ and $P_{03}=1/137180$ at the expense of killing.
+Both walks have reversible weights $19^{-i}$. On all four sites
+$10^9(G_Q^{\mathsf T}(m_P-m_Q))_0\in(-1127,-1126)$.
+This settles the edge version of (M). The reversible induced-domain
+version remains a \textsc{conjecture} here.
+
+\smallskip
+\noindent\emph{The proposed exit covariance sign.}
+Sample the stationary pile $\xi$ for the three-site $Q$ from the example with $a=1/8$ by starting
+each site at an independent $\mu_i$ height and sending the unused part of
+its capacity. This is the insertion argument of Section~\ref{stores}
+at all sites at once. Any extra input can walk to the sink first, since
+$B_i+d-c_i(d)\ge d$ at every site. The resulting shifts of the independent
+stationary chains depend only on those walks. Let $J_2$ count sampler
+exits at $2$, and $H_\xi$ be the conditional expected jumps from $0$
+upon adding at $0$. Then
+\[
+ \operatorname{Cov}(J_2,H_\xi)
+ =-a(G_Q^{\mathsf T}\dd_{Q_{20}}m_Q)_0
+ =\frac{31199905547}{49870092480000}>0 .
+\]
+Indeed marking a sampler exit as in \eqref{feedback} gives the same
+derivative as in the ARW proof, with $\nu$ weighted by $J_2$.
+By conservation the conditional expected change of
+$(G_Q^{\mathsf T}\xi)_0$ on adding at zero is $G_Q(0,0)-H_\xi$,
+of mean zero.
+
+\smallskip
+\noindent\emph{Exact verification.}
+For each matrix $T$ above and each sign vector $\sigma$ put $S=\diag(\sigma)$
+and compute
+\[
+ (I-ST)z_\sigma=S(I-T)\1,\qquad
+ F_{\sigma,h}=\prod_{i:h_i=1}z_{\sigma,i},\qquad F\pi_T^{\mathsf T}=e_{\1}.
+\]
+The walk expansion gives $|z_{\sigma,i}|\le1$. The product with exponents
+equal to chip counts is a bounded martingale during topplings, since
+$z_{\sigma,i}^2$ equals the squared expected factor after one jump.
+Invariance under every addition forces mean zero unless $z_\sigma=\1$,
+which requires $\sigma=\1$. This proves the last system.
+
+On the seven-site interval there are 108 distinct rows among 128.
+Each duplicate has a unique zero coordinate $z_{\sigma,i}$. Replace that
+duplicate by the derivative of its row with respect to $z_\sigma$ in
+direction $(I-ST)^{-1}e_i$, keeping right side zero. Indeed the linear
+equations at $j\ne i$ persist along this direction. At $i$ both sides
+of the squared equation have derivative zero. Thus the differentiated
+product is again a martingale, bounded at fixed total mass. Differentiating
+the addition factor gives the old product times a constant, of mean zero,
+so invariance forces mean zero for the new row as well.
+
+For the covariance calculation
+solve $(I-SQ)\dot z_\sigma=\sigma_2(z_{\sigma,0}-1)e_2$ and
+$F\dot\pi^{\mathsf T}=-\dot F\pi^{\mathsf T}$ by the product rule.
+In lexicographic order ($+$ first), pivot in each column on the first
+available nonzero entry, normalize that row and clear all other rows.
+This gives $2^n$ pivots for each $n$-site $F$ here. The rational
+calculations are in \texttt{work/certificate.py}, \texttt{work/revedge.py}
+and \texttt{work/property\_interval.py}.
+
+\smallskip
+\noindent\small\textit{Sources.}
+This proof combines the lists in \texttt{feedback.tex}, the reserve of
+x1 (\texttt{retention.tex}, Theorem 2) and the weighted cuts, compulsory
+jumps and three-site test of x2 (\texttt{comparison.tex}, Theorems 1 and 3 and Corollary 5).
+The ARW argument uses the avoidance and addition ideas in
+\texttt{monotonicity-max-principle.tex}, \texttt{monotonicity.tex} and
+\texttt{rewards.tex}.
+\end{document}

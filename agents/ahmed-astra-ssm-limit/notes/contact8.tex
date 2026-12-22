@@ -1,0 +1,488 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\law}{\mathcal L}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\title[Meeting probabilities in dimension eight]{Meeting probabilities of stationary avalanches\\ in dimension eight}
+\date{Working note}
+\begin{document}
+\raggedbottom
+\maketitle
+
+We work with fixed thresholds $a_x\in[2,b]$ on finite graphs.
+Each toppling sends $a_x$ chips, independently routed. We use the
+finite theory with marked sends in Sections 2--5 of
+\texttt{results/exterior.pdf}. In particular, each deterministic
+input preserves stationarity, and an ordinary history has a
+stationary pile and fresh future lists. Undoing a prescribed input
+preserves this history law. Unless otherwise specified two
+experiments use the same initial stationary pile and the same lists
+from the same origins. Write $T(h)$ for the set touched by the
+stabilization of a nonnegative integer input row $h$, counting
+every input and every arrival, including any specified exit labels.
+
+\section{An avoidance inequality on finite graphs}
+
+For any transient substochastic transition matrix $P$ let
+$\mathcal R(h)$ be the set visited by an independent branching
+random walk with initial particles $h$. At $x$ a particle has
+$a_x$ children with probability $1/a_x$, and none otherwise.
+Each child takes one independent step from $x$, stopping on
+exit. The set includes the starting points and the specified
+exit labels. Its expected total number of particles at ordinary
+sites is $\sum_x (hG)_x$ with $G=(I-P)^{-1}$, so the process
+dies out almost surely.
+
+\begin{theorem}\label{avoid}
+For any two inputs $h,k$ and fixed sets $E,F$,
+\begin{align*}
+ &\PP\big((E\cup T(h))\cap(F\cup T(k))=\varnothing\big)\\
+ &\hspace{20mm}\le
+ \PP\big((E\cup\mathcal R(h))\cap(F\cup\widehat{\mathcal R}(k))
+                =\varnothing\big),
+\end{align*}
+where the two branching processes on the right are independent.
+\end{theorem}
+\begin{proof}
+Fix $E,F,k$ and call the probability on the left $p(h,E)$.
+For inputs $u,v\ge0$,
+\[
+       p(h+u,E)-p(h+u+v,E)\le p(h,E)-p(h+v,E).
+\]
+Indeed, by nesting of the touched sets, the left difference is the
+probability of avoidance through $h+u$ but failure on adding $v$.
+Do $u$ first. On the event in question its touched set avoids
+$F\cup T(k)$, hence the $k$ experiment can be reproduced unchanged
+from the history after $u$. From that history $h$ avoids and
+$h+v$ fails the test, with the same $E$. Dropping all further
+requirements proves the inequality by stationarity.
+
+Set $E'=E\cup\{x\}$. Since $x$ is certainly touched upon adding
+there, the inequality gives
+\[
+ p(h+e_x,E)=p(h+e_x,E')
+ \le (1-1/a_x)p(h,E')+(1/a_x)p(h+a_xe_x,E').
+\]
+In the last probability send the batch first. This leaves the
+same initial heights with fresh remaining lists. If $T(k)$
+touches $x$ the test fails in any event, and whether it does
+can be decided without the list at $x$. Otherwise $T(k)$ is
+unchanged. Thus the last probability is the average of
+$p(h+u,E'\cup J)$ where $u,J$ are the surviving children and
+the set of marked exits from these independent steps.
+This proves the submartingale inequality for exploring the
+first branching process one particle at a time, using the
+remaining particles as the input and the exposed vertices as
+additional points in $E$. By bounded convergence it permits
+replacement by $\mathcal R(h)$, independent of the second
+experiment. Conditional on this set repeat the argument for $k$.
+\end{proof}
+
+\section{Application to a first shared arrival}
+
+From now on $d=8$, distances are in the maximum norm, and
+$P_0$ denotes the simple walk on $\Z^8$. On a finite set $V$
+take $P(x,z)=p(x)P_0(x,z)$ for $x,z\in V$, $0\le p\le1$.
+An attempted step to a neighbor outside $V$ may count as a
+touch at that neighbor, but a killing before the step does not.
+Take $p=0$ outside $V$. Constants below can depend on $b$.
+
+\begin{theorem}\label{eight}
+There are $c,C>0$ such that for every such system,
+\[
+ \PP(T(h)\cap T(k)\ne\varnothing)
+ \ \le\ C\sum_{v,w\in V}
+ \frac{h_v k_w}{(1+|v-w|)^4\,\log^c(2+|v-w|)} .
+\]
+\end{theorem}
+
+We reduce to one input in each experiment. Indeed the inequality
+for $p$ in Theorem~\ref{avoid} with $E=F=\varnothing$ gives
+subadditivity of the meeting probability in each input separately.
+
+Start one experiment at $v$, the other at $w$. Use the recursive
+order of Section 4 of \texttt{exterior.pdf}, holding returns at a
+site while stabilizing the successive destinations of its sends
+off that site. Run the first experiment to completion, stopping
+the second at its first arrival at any site touched by the first.
+Count the stopping arrival before processing it. Suppose this
+happens at $y\notin\{v,w\}$. Both arrivals at $y$, the first
+in the first experiment and the stopping one in the second, are
+made by jumps. For each of two walks from $v,w$ to $y$ omit the
+last step before taking chronological loop erasure. Denote the two
+resulting paths, also viewed as sets, by $D_1,D_2$. Use the
+ordinary product of transition probabilities as walk weight,
+summing over all lengths and using $p(x)P_0(x,y)$ for a final step
+from $x$ even if $y$ is an exit label.
+
+\begin{lemma}\label{pairmark}
+The probability of this first contact at $y$ is at most the sum of
+the two-walk weights times the following factors. Use only paths
+$D_1,D_2$ disjoint from one another and avoiding $y$. On
+$U=V\setminus(D_1\cup D_2)$ take two independent branching processes.
+Each is started by a separate trial at each site of its own path.
+With probability $1-1/a_x$ at $x$, launch one step with the
+original kernel, keeping a particle only on arrival in $U$.
+All trials are independent. Use the factor
+\[
+  \PP(\text{the two processes have disjoint ranges in } U),
+\]
+with the branching walks killed on leaving $U$. One may restrict
+the trials to any subsets of the two paths chosen from the walks.
+\end{lemma}
+\begin{proof}
+Sum over marks of the first arrival in the first experiment.
+Here and below the first-arrival condition is a restriction
+on the measure counting \emph{all} the marks. By Lemma 2 and the
+path formula in Section 4 of \texttt{exterior.pdf}, a marked send
+to $y$ has the indicated first walk weight. Given its erasure,
+at the pause before delivering that jump the history on the
+complement of $D_1$ is ordinary. The rows on $D_1$ have
+independent stationary phases and ordinary directions except
+for slot one prescribed along the marked path, including the
+final step to $y$. These rows are independent of the complement.
+The second experiment up to the stopping arrival is unchanged on
+this smaller graph since it has used no sites touched in the first.
+We may therefore mark the stopping jump in the ordinary history of
+the smaller graph, using the identical formula. The restriction
+to walks staying off $D_1$ can only reduce the sum. Thus, before
+imposing the event conditions, we have the two marked paths
+with independent data on their rows and an independent ordinary
+history on $U$. Path vertices necessarily were touched prior
+to the respective arrivals, which gives the stated exclusions.
+
+For each path site the number $l_x$ of sends before its marked
+slot, within the corresponding experiment, is congruent to its
+independent uniform phase modulo $a_x$. Indeed the send count
+to any arrival index $s$ in the marked coordinates is
+$S(s)=s-c_x(s)$, with $c_x(s)=(c_x(0)+s)\bmod a_x$ the cyclic
+height, and $l_x=-S(\tau_x)$ with $\tau_x$ the original time.
+Hence slot zero at this site is among the earlier sends if
+$c_x(0)\ne0$. These slots give precisely the indicated launch
+trials, before the restrictions.
+
+On the restricted event the two earlier procedures have disjoint
+touched sets, omitting their final deliveries to $y$. In particular
+no earlier chip of one entered the other path. Restrict the
+procedures to $U$. They stabilize the destinations in $U$ of
+the respective earlier sends on the paths, without any other
+input there. They are legal, and at each pause the complement
+of the corresponding path is stable. Thus on $U$ they can be
+performed successively from the original restricted history,
+giving the ordinary history at the second pause. The initial
+restriction has a good past by heredity. Consequently undoing
+the sum of the earlier inputs on $U$ from the second pause
+recovers exactly these used lists. This follows also by applying
+the inverse-translation identity of \texttt{exterior.pdf} separately
+to the two restricted procedures.
+
+Now undo only the two specified trial inputs together from that
+pause. They are subinputs. By monotonicity the used lists are
+terminal portions of the preceding lists. In particular, sites
+used by the two earlier procedures still form disjoint groups,
+and all retained arrows in $U$ from either group stay in that
+group. In the forward stabilization of the trial inputs from
+this new earlier origin neither group can reach the other,
+by first excess for their combined input. Without the event
+restrictions this earlier history is ordinary conditional on
+the paths and trials, by preservation for fixed inputs.
+The disjointness probability is therefore at most the one in
+the statement by Theorem~\ref{avoid}, proving the lemma.
+\end{proof}
+
+\section{A sufficient geometric condition at one scale}
+
+Write $G_0=\sum_{j\ge0}P_0^j$ and $H=G_0^2$. We use the standard
+simple walk heat kernel bound and local central limit theorem.
+In particular, for $r=|x-z|$,
+\[
+ G_0(x,z)\asymp (1+r)^{-6},\quad
+ H(x,z)\le C(1+r)^{-4},\qquad
+ \sup_{x,z}P_0^j(x,z)\le C(1+j)^{-4}.
+\]
+These estimates also follow by summing the Gaussian heat kernel
+bound, with the lower bound by summing over times of the appropriate
+parity between $r^2$ and $2r^2$ for $r$ large.
+
+Let $t$ be a large even integer. Assign to each vertex in each
+erased path one index in the original walk at which that vertex
+was visited, counting \emph{backwards} with index zero at $y$.
+Let $D_i[t]$ consist of vertices with assigned index between $t/2$
+and $4t$, endpoints included. Put $D=D_1\cup D_2$. Fix positive
+constants $K,M,\delta$ with $K,M\ge1$, $\delta<1$.
+For $i=1,2$ require at least $\delta t$ vertices $x\in D_i[t]$
+satisfying
+\begin{align}
+ &|x-y|\le K\sqrt t,\qquad
+       \sum_{z\in D}G_0(x,z)\le M,                                      \label{dist}\\
+ &\sum_{z\in D\setminus D_i[t]}G_0(x,z)+
+           \sum_{z\in D}\sum_{h\ge t}P_0^h(x,z)\le\varepsilon,           \label{loss}\\
+ &\PP_x^P(\text{survive }4t\text{ steps in }V)\ge 1-\varepsilon.         \label{survive}
+\end{align}
+The last probability allows visits to $D$. We will take
+$\varepsilon>0$ sufficiently small depending on $K$.
+Call such a scale good.
+\begin{lemma}\label{brwint}
+For a good scale use the launch trials of Lemma~\ref{pairmark}
+at $D_i[t]$ alone. The two independent processes intersect in
+$U$ with probability at least $c/\log t$, with $c>0$ depending
+only on the fixed constants and $b$.
+\end{lemma}
+\begin{proof}
+Let $B=\{z:|z-y|\le\sqrt t\}$. Count particles in each branching
+process at times $2t$ through $4t$, with the first step of a
+successful launch counted as time one. Write $N_i(z)$ for their
+counts at $z$ and put these counts zero outside $U$. The expected
+counts are obtained by summing the one-particle transition
+probabilities, including the probability of the launch, by
+criticality.
+
+For each side choose $S_i$ of size $\lceil\delta t\rceil$ among
+the specified $x$. A free walk from each of them has expected
+visits to each $z\in B$ during $[3t,4t]$ at least $c_K t^{-3}$
+by the local central limit theorem, including both parities in
+the time interval. Impose survival through each counted time
+and require the last visit to $D$ through that time to be before
+$t$ and at a point of $D_i[t]$. This loses at most
+$2\varepsilon(t+1)$ in total expected visits per start, by
+\eqref{loss}--\eqref{survive} and the union bound. Consequently
+at all but at most $|B|/4$ of the sites of $B$ the remaining sum
+over $S_i$ is at least $|S_i|c_K t^{-3}/2$, taking $\varepsilon$
+sufficiently small. This uses $|B|\ge c t^4$.
+
+Decompose these remaining visits according to the last visit to
+$D$, say at $z'\in D_i[t]$. Their preceding weight, summed over
+all starts and all possible last-visit times, is bounded by
+\[
+                     \sum_{x\in S_i}G_0(x,z')\le C M.
+\]
+In fact choose a nearest $x_0\in S_i$ to $z'$. Then
+$|x-x_0|\le2|x-z'|$ for every $x\in S_i$ and use \eqref{dist}
+at $x_0$. After this last visit, count only walks that leave
+into $U$ and stay there until the counted time. Their lengths
+after the visit are in $[2t,4t]$. Each sum of these final
+transition probabilities over all such lengths is bounded by
+twice the corresponding contribution to $\E N_i(z)$, because
+the trial probability is at least $1/2$. Combining the estimates
+gives $\E N_i(z)\ge c t^{-2}$ on at least three quarters of $B$
+for each $i$. Independence now gives
+\[
+              \E J\ge c,\qquad J=\sum_{z\in B}N_1(z)N_2(z).
+\]
+
+For completeness, for each process
+\[
+   \E[N_i(z)N_i(z')]\le C\big(t^{-4}+t^{-2}H(z,z')\big).
+\]
+The total mean at each point is at most $C t^{-2}$ since there
+are at most $4t+1$ starts, each contributing at most $Ct^{-3}$
+by the heat kernel estimate. This controls distinct starts in
+the product. Pairs with one particle descending from the other,
+including equality, contribute at most $C t^{-2}G_0(z,z')$
+by criticality. For pairs of relatives in different branches,
+split at their last common ancestor. Each particle there contributes
+at most $C_b$ times the product of the two remaining free walk
+visit sums from its location, by conditioning on offspring and
+using independence. For a split before time $t$, each of the
+remaining sums is at most $Ct^{-3}$ and the total expected number
+of possible ancestors is $O(t^2)$. For later splits the expected
+number of possible ancestors at each position is $O(t^{-2})$,
+again by the heat kernel bound. Summing the unrestricted product
+of Green entries over positions gives $H(z,z')$ as required.
+The launch itself has at most one child, so no split there
+requires a further term.
+
+By independence, squaring this bound and summing over $B^2$
+gives $\E J^2\le C\log t$, since the sum of $(1+|z-z'|)^{-8}$
+over the second position is $O(\log t)$. The assertion follows
+from Cauchy--Schwarz.
+\end{proof}
+
+\section{Many good scales on the two walks}
+
+Put $r=|v-w|$, assumed large. Suppose both $r_1=|v-y|$
+and $r_2=|w-y|$ are at least $\sqrt r$. Write $v_1=v,v_2=w$ and
+$W_i=(1+r_i)^{-6}$. Set
+\[
+ N=\lfloor r^{1/4}\rfloor,\qquad
+ m=\lfloor(\log_{16} N)/3\rfloor,\qquad t_l=16^l.
+\]
+Refer to the measure in Lemma~\ref{pairmark} before the avoidance
+factor, allowing all pairs of walks and then restricting to the
+indicated disjoint paths. Its total mass is at most $C W_1W_2$
+by the free Green bound. At a scale $t=t_l$ use indices in
+$[t,2t]$ for possible vertices. We show that the conditions of
+Lemma~\ref{brwint} apply frequently, with fixed constants.
+
+\begin{lemma}\label{scales}
+There exist $K,M,\delta$ and $\varepsilon$ as above such that for
+any consecutive block of $q$ indices $l$ between $\lceil\sqrt m\rceil$
+and $m$, except for measure at most
+\[
+                         C W_1W_2(q^{-1}+m^{-2}),
+\]
+at least half the scales in the block are good.
+\end{lemma}
+\begin{proof}
+View both walks in reverse from $y$, writing $Y^i_j$ for
+their positions. Each has at least $N$ steps. Its first $N$
+steps cost at most the measure of free steps times the factors
+$p$ at the \emph{arrival} sites. The continuation from $Y_N^i$
+to $v_i$ has total weight at most $C W_i$ even discarding all
+killing since $N<r_i/2$. Thus for events on the two prefixes
+probability bounds for independent free walks, or the same walks
+killed at arrival, yield the corresponding bounds on measure
+with the extra factor $C W_1 W_2$.
+
+We record a bound for the remaining steps. Given the prefixes,
+for any $x$ within $2t$ of $y$ the integral of
+$\sum_{h\ge N}G_0(x,Y^i_h)$ over the continuations of walk $i$,
+including its terminal term, is at most
+\[
+ \sum_z G_0(x,z)\sum_{h\ge0}P_0^h(Y_N^i,z)G_0(z,v_i)
+\]
+but here the initial segment from $x$ to $Y_N^i$ might return
+near $x$. To obtain a uniform small bound we instead condition
+only through $n_0=\lfloor N/2\rfloor$ on both walks. In the
+resulting display replace $Y_N^i$ by $Y_{n_0}^i$ and use only
+$h\ge N-n_0$. The bound is then $C W_i N^{-2}$. Indeed on
+$|z-y|\le r_i/2$ bound $G_0(z,v_i)$ by $C W_i$. On the
+remainder bound $G_0(x,z)$ by $C W_i$. In each region the
+sum with the remaining Green entry is bounded by
+$C\sum_{h\ge N/2}\sum_{j\ge0}(1+h+j)^{-4}\le C'N^{-2}$.
+We use this latter estimate for $x=Y^i_k$, $t\le k\le2t$,
+which is measurable at $n_0$ on both walks. It also applies
+to the tail on the other walk with this choice of $x$.
+
+We first verify the required numbers of retained vertices
+and the potential bounds. For fixed $l$ put $t=t_l$ and
+$L=\lfloor t^{1/4}\rfloor$. On a free walk, at a given
+$k\in[t,2t]$, with probability at least a constant $a>0$
+the following two local conditions hold.
+\begin{enumerate}
+\item Within indices $[k-L,k+L]$ the three portions strictly
+before $k$, the singleton $k$, and strictly after $k$ visit
+pairwise disjoint sets of sites.
+\item The sum $\sum_{|h-k|\le L}G_0(Y_k,Y_h)$ is at most $M-1$.
+\end{enumerate}
+For the first assertion the two walks from $Y_k$ in opposite
+time directions have independent increments with free walk law.
+Prescribe their first $J$ steps straight in opposite directions.
+Even if continued forever the expected number of visits of the
+two continuations to the opposite prescribed pieces, including
+the origin, is $O(J^{-5})$. The expected number of intersections
+of the continuations, counting pairs, is $O(J^{-4})$ by $H$.
+Choose $J$ large. The second local assertion then holds jointly
+with probability bounded below by taking $M$ large, since
+$\sum_{h\ge0}\E G_0(Y_k,Y_{k+h})=H(0,0)<\infty$ and the
+backward sum has the same bound. The local indicators depend
+only on increments in the indicated windows. Their sum has
+variance $O(t L)$, so at least $at/2$ indices qualify except
+with probability $O(L/t)$, by Chebyshev's inequality.
+
+To extend the disjointness test to the whole walk, the probability
+of an equality across one of the two cuts with an index outside
+the local window, up to time $N$, is at most
+$C\sum_{h\ge L} h(1+h)^{-4}\le C'L^{-2}$ for each $k$.
+For an equality involving a time beyond $N$ it suffices to
+sum the continuation estimate over at most $2t+1$ indices
+up to $k$, since $G_0$ is at least one at zero. Thus the latter
+exception has measure at most $C W_1W_2 t N^{-2}$ per $k$.
+When the full disjointness holds the vertex survives loop
+erasure because the walk splits at both neighboring cuts.
+It occurs only once, so its assigned index is $k$.
+
+For clarity, the omitted terms of the local potential at $Y^i_k$
+have integral, in units $W_1W_2$, at most
+\[
+                  C(L^{-2}+t^{-2}+N^{-2}).
+\]
+For the same walk through time $N$ use
+$\sum_{h\ge L}\sum_{j\ge0} C(1+h+j)^{-4}$ in both directions.
+For the other walk use independence, summing
+$C(1+k+h+j)^{-4}$ over $h,j\ge0$.
+For both remaining tails use the continuation estimate.
+The expected sum in the second term of \eqref{loss} has bound
+$C(t^{-2}+N^{-2})$ in the same units, since the same summations
+now use $j\ge t$. All these are upper bounds using every visit,
+including repetitions, before erasure. The local window is in
+$[t/2,4t]$. If a vertex in that window has its assigned index
+outside this larger interval, its contribution to the first
+term of \eqref{loss} is covered by the omitted terms at the
+assigned occurrence. Thus Markov's inequality and the preceding
+disjointness estimates show that at least $at/4$ distinct
+vertices of each path pass the retention test, the potential
+bound and \eqref{loss}, except on measure at most
+$C_\varepsilon W_1W_2 t^{-1/2}$, for each fixed scale.
+The sum over the allowed scales is $O_\varepsilon(W_1W_2 m^{-2})$.
+
+We verify the remaining two conditions. For a free walk put
+\[
+       Z_l=t_l^{-1/2}
+            \max_{0\le h\le2t_l}|Y_h-y|.
+\]
+By the maximal inequality $\E Z_l^2\le C$. For $l<j$
+replace $Z_j$ by the rescaled maximum measured from $Y_{2t_l}$
+over the remaining interval through $2t_j$. This variable is
+independent of $Z_l$ and the absolute error is at most
+$(t_l/t_j)^{1/2} Z_l$, by the triangle inequality. Consequently
+$|\operatorname{Cov}(Z_l,Z_j)|\le C4^{l-j}$. The sum in the block
+has variance at most $Cq$. Choosing $K$ sufficiently large, the
+number of scales with $Z_l>K$ is at most $q/16$ except with
+probability $O(1/q)$ by Chebyshev. Apply separately to the two
+walks. This fixes $K$ and hence we can fix $\varepsilon$.
+
+For survival use the reversed walk with killing at arrival.
+If any index in $[t,2t]$ fails \eqref{survive}, stop at the
+first such position \emph{before} testing the killing on arrival.
+Conditional on reaching it the probability of surviving the
+arrival and the next $4t$ steps is at most $1-\varepsilon$.
+In fact the first $4t$ of these $4t+1$ killing factors are
+exactly those of the walk killed before stepping, evaluated
+on the fresh continuation from that position. Membership in
+$V$ at step $4t$ is required by the last factor. The latest
+time in this test is $6t$, before the next scale starts.
+The strong Markov property at successive such failures shows
+that surviving the prefix with more than $q/16$ failing scales
+has probability at most $(1-\varepsilon)^{q/16}$. This applies
+to each walk. Combining the bounds and taking $\delta=a/4$
+proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{eight}]
+Continue first with $y$ at distances at least $\sqrt r$ from
+both sources. Use consecutive blocks of $l$ of the form
+$[2^j,2^{j+1})$ entirely inside
+$[\lceil\sqrt m\rceil,m]$. The total exception in
+Lemma~\ref{scales} is at most $CW_1W_2 m^{-1/2}$. Otherwise
+\[
+       \sum_{l:\,t_l\ {\rm good}}\frac1{\log t_l}
+                         \ \ge\ c\log m
+\]
+for $m$ sufficiently large, by summing a positive constant per
+block. The trial sets of each path used at the different scales
+are disjoint by the index convention. Conditional on the walks,
+in the comparison by branching processes the meetings between
+the corresponding two groups at each scale are therefore independent
+events. Lemmas~\ref{pairmark} and~\ref{brwint} bound the first
+contact probability at $y$ by $C W_1W_2 m^{-c}$ for some $c>0$.
+Here $m$ is comparable to $\log r$. Summing over $y$ costs at
+most $C r^{-4}(\log r)^{-c}$ by the estimate for $H$.
+
+The remaining $y$ can use the first-contact bound in Lemma 3 of
+\texttt{exterior.pdf}, including any direct arrivals, with each
+mean bounded by the free Green entry. Within $\sqrt r$ of one
+source the sum is $O(r^{-6} r)$ by the pointwise Green estimate.
+This suffices since $r$ is large. For bounded $r$ enlarge the
+constant and apply the subadditivity already proved.
+\end{proof}
+\end{document}

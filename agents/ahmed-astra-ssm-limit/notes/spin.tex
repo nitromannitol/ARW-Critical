@@ -1,0 +1,676 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\proved}{\textsc{Proved}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Returning to full occupancy in the stochastic sandpile}
+\date{Working note}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} All mathematical assertions through the corollaries
+are \proved. The question at the end is open here.
+
+Fix $d\ge1$. Write $P=P_V$ for the simple random walk transition matrix
+on a nonempty finite $V\subset\Z^d$, with killing on departure. At a
+toppling two chips make independent steps. For a finite vector $H\ge0$
+of integer inputs write $|H|=\sum_i H_i$. A finite set $J$ of holes is
+identified with its indicator. When the supports lie in $V$ set
+\[
+ K_V(H,J)=\PP\{\text{stabilization of }\one_V-J+H
+                      \text{ ends at }\one_V\}.
+\]
+Use zero for $K_V(H,J)$ if $J$ is not contained in $V$. The distance
+and balls below use the maximum norm.
+
+\begin{theorem}\label{main}
+For each fixed $H$ the whole row $K_V(H,\cdot)$ converges in $\ell^1$
+on finite subsets of $\Z^d$ along any exhaustion, to the same row.
+It is supported in the limit on $|J|=|H|$. On this layer the individual
+entries are nondecreasing in $V$. In fact, for $m=|H|\ge1$ and
+$V$ containing the support $A$ of $H$, there are constants depending
+only on $m,d$ such that, with $\alpha=1/(d+3)$,
+\begin{align}
+ \sum_{J:\ J\not\subset B_r(A)}K_V(H,J)&\le C\exp(-cr^{\alpha}),\label{eqfar}\\
+ \sum_{J:\ |J|<m}K_V(H,J)&\le C\exp(-cr^{\alpha})
+                   \quad\text{if } B_r(A)\subset V.\label{eqexit}
+\end{align}
+Here $B_r(A)$ is the union over $x\in A$ of the closed balls of radius $r$.
+\end{theorem}
+
+\section{List weights}
+Use independent ordered lists of arrows from each site. The weight of
+a finite family of lists is the product of the probabilities of the arrows.
+Arrows to the sink are allowed. Write $q_i$ for row lengths and $C_i$ for
+the counts of arrows with head $i$. For integer $s$ let $Z_V(s)$ sum
+the weights of the lists with $q-C=s$ and all $q_i$ even.
+
+For a substochastic transient matrix $T$ the unrestricted sum of the
+weights of balanced lists, with $q=C$ and no parity condition, is
+$\det(I-T)^{-1}$. This is the MacMahon master theorem applied to
+$\prod_j(\sum_l T_{jl}x_l)^{q_j}$ and coefficient $x^q$, summed
+over $q$ (or first insert a variable for total length).
+Absolute convergence also permits multiplying row $i$ by a sign
+$\sigma_i$ if $T=P$. Consequently, for $\Sigma=\diag(\sigma_i)$,
+\begin{equation}\label{spin}
+ Z_V(0)=2^{-|V|}\sum_{\sigma\in\{-1,1\}^V}D(\sigma)^{-1},\qquad
+ D(\sigma)=\det(I-\Sigma P)>0 .
+\end{equation}
+Indeed $|(\Sigma P)^n|\le P^n$ entrywise, so the determinant stays
+nonzero on the segment from $0$ to $\Sigma P$.
+We write $\langle\cdot\rangle_V$ for the spin law with weights $D^{-1}$.
+
+\begin{lemma}\label{lists}
+One has $K_V(H,J)=Z_V(H-J)/Z_V(0)$. Equivalently start the $H$ chips,
+one at a time in a fixed order, on ordinary independent walks. Each walk
+stops on exiting or on finding a still unfilled hole, including at its
+starting site. In the latter case fill the hole. Write $N_x$ for the
+total number of steps out of $x$. Then
+\begin{equation}\label{walk}
+ K_V(H,J)=
+ \E_{\rm walks}\!\left[
+   \one_{\{\text{all holes filled}\}}\left\langle
+                 \prod_x\sigma_x^{N_x}\right\rangle_V\right].
+\end{equation}
+\end{lemma}
+\begin{proof}
+For lists of divergence $H-J$, stabilize $\one_V-J+H$ using arrows
+from the starts of the lists, with fixed tie breaking. The proposed
+departures $q$ would leave every site full. At a first excess of this
+vector the site in question can hold at most one chip, as all arrivals
+up to this point are among those prescribed. Thus no excess occurs.
+The differences from $q$ give remaining even lists of divergence
+equal to the final pile minus $\one_V$. This vector is nonpositive
+and its sum counts the remaining sink arrows, so it vanishes. Conversely
+a successful stabilization followed by any such balanced remainder
+reconstructs one family of lists. The stabilization on fresh stacks
+terminates almost surely since the sum of the remaining expected
+lifetimes of the chips has drift $-2$ per toppling. The first excess
+argument applied between stabilizations also proves order independence.
+Multiplication of the weights now proves the first assertion.
+
+Instead read the same lists as ordinary walks in the indicated order.
+The remaining divergence equals current chips minus remaining holes
+after local cancellations. A chip needing a step can therefore always
+take one. At termination the same sum argument proves success. Conversely
+each success can be followed by an arbitrary balanced remainder with
+row parities $N\bmod 2$. Its weight sum divided by $Z_V(0)$ equals
+the correlation in \eqref{walk} by the sign filter in \eqref{spin}.
+This also proves finiteness.
+\end{proof}
+
+\begin{lemma}\label{gks}
+Every spin product has nonnegative expectation, nondecreasing under
+enlargement of $V$.
+\end{lemma}
+\begin{proof}
+The log weight is
+\[
+ -\log D(\sigma)=\sum_{l\ge1}\frac1l\operatorname{tr}((\Sigma P)^l)
+               =\sum_{B\subset V} a_B\prod_{i\in B}\sigma_i,
+\]
+with all $a_B\ge0$ by grouping closed walks by the vertices of odd
+departure count. The sums converge absolutely. Enlargement adds only
+nonnegative coefficients if the new spins are first adjoined as free
+spins. Expanding the exponential under independent fair spins gives
+nonnegativity. For completeness the derivative of a correlation in a
+coefficient is a covariance of two products. With two independent
+copies $\sigma,\tau$ it is half the expectation of the product of their
+two differences. Set $u_i=(\sigma_i+\tau_i)/2$ and
+$v_i=(\sigma_i-\tau_i)/2$. Each product difference expands with
+nonnegative coefficients in $u,v$, as does the doubled weight since
+the sums of products have only even numbers of $v$ factors. Under
+the underlying two independent fair spin fields every monomial in
+$u,v$ has nonnegative expectation, by sign symmetry and $u_i v_i=0$.
+This proves the covariance inequality.
+\end{proof}
+
+For $|H|=|J|$ a success has no killed walks. Couple by common walk
+paths in the two domains. Every old success persists with the same
+paths and its weight increases by Lemma~\ref{gks}. This proves the
+monotonicity in Theorem~\ref{main}.
+
+\section{Uniform estimates on the spins}
+The following estimate includes the recurrent cases. In it a segment
+with spacing two includes all intervening lattice sites in $V$.
+
+\begin{lemma}\label{stretch}
+For any such segment $z,z+2e_1,\ldots,z+2(n-1)e_1$ the probability
+that its $n$ indicated spins are all equal is at most $C e^{-cn}$,
+with constants depending only on $d$.
+\end{lemma}
+\begin{proof}
+Fix every spin except at $x$. Let
+\[
+ r_x=\E_x\left[\one_{\{T<\tau\}}\prod_{t=1}^{T-1}\sigma_{X_t}\right],
+\]
+where $T$ is the first positive return to $x$ and $\tau$ is the first
+exit. The Schur complement at $x$ gives $D(\sigma)$ equal to the
+deleted determinant times $1-\sigma_x r_x$, by the walk expansion
+on $V\setminus\{x\}$. Thus the ratio of the weight after flipping $x$
+to that before is at least $(1-|r_x|)/2$.
+
+If one can follow a simple path from $x$ of length at most $L$ to
+the sink, or to an endpoint $u$ of a nearest-neighbor edge $uv$ with
+opposite signs and $u,v\ne x$, then $1-|r_x|\ge c_d/L$.
+Indeed the probability to hit that target or the sink before returning
+is at least $1/(2dL)$, by the electrical network formula for escape
+and the path resistance bound, with unit conductances and separate
+boundary edges. At $u$ the remaining signed hitting expectation $a$
+(including the sign of the departure site and excluding the final
+$x$) satisfies
+\[
+ |a|\le (1-p)/(1+p),\qquad p=(2d)^{-2}.
+\]
+The first two steps $u,v,u$ contribute $-pa$, and the rest contribute
+at most $1-p$ in absolute value. Stopping at the target gives the claim.
+
+Fix the common sign and extend the segment backwards by steps of two
+for as long as both new sites of the step belong to $V$ and the new
+indicated spin has that sign. Split the event according to the number
+$b\ge0$ of such extensions. Denote the resulting $n+b$ indicated
+sites in order by $z_0,\ldots,z_{n+b-1}$. Immediately to the left
+of $z_0$ within two steps is either a sink edge or an edge of different
+signs (possibly incident to $z_0$). Leave $z_0$ unchanged.
+
+Starting at index $0$ choose successive gaps in $\{2,\ldots,M\}$
+and flip the spins at the successive partial sums of the gaps, in
+increasing order. Use exactly $k=\lfloor(n+b-1)/M\rfloor$ gaps.
+Every new flip after a gap $l$ has a weight ratio at least $c_*/l$
+for a fixed $c_*>0$. For the first flip use the preceding boundary
+or sign change. For later flips there is a sign change in the two
+steps from the last flipped site to the preceding indicated site,
+which was left unchanged. The path length is at most $2l+2$ in
+both cases. The images for fixed $b$ and common sign are disjoint
+for distinct gap sequences, since the changed positions are visible
+there. For each fixed choice the operation is injective. Sum the
+weights over all these images and choose $M$ so large that
+$\sum_{l=2}^M c_*/l\ge2$. The event with this $b$ and sign has
+probability at most $2^{-k}$. Summing over $b$ and the two signs gives
+the result.
+\end{proof}
+
+\section{Cancellation along a long walk}
+Let $U\subset V$ be arbitrary. Put $T_U=\Sigma_U P_U$, with the
+signs restricted from $V$, and use zero for rows outside $U$.
+For $\alpha=1/(d+3)$, $x\in V$ and $r\ge1$ we claim
+\begin{equation}\label{decay}
+ \left\langle\sum_y |T_U^r(x,y)|\right\rangle_V
+                   \le C\exp(-cr^{\alpha})
+\end{equation}
+for integer $r$. In fact the same bound holds if we take a supremum
+over $U$ inside the brackets.
+
+For a positive integer $L$ call a site
+bad if the segment from it through $2L e_1$ in the positive direction
+is in $V$ and its indicated spins, at spacing two, are equal. By
+Lemma~\ref{stretch} the probability for a fixed site is at most $C e^{-c L}$.
+Outside this event there is either an exit at distance at most $2L$
+or a pair $y-e_1,y+e_1$ of opposite spins with $y$ within $2L$.
+One can go to $y$ and then take the two-step path via either neighbor
+back to $y$, giving opposite signs for equal probabilities. If any of
+these sites lies outside $U$, the walk can instead be lost from $U$.
+More precisely, take the first site outside $U$ or the indicated $y$
+along the segment, according to which comes first. The unrestricted
+walk has probability at least $c L^{-d}$ to be at that site at time
+$4L^2$ or $4L^2+1$, by the simple walk local central limit theorem with
+the correct parity (adjust the constant at bounded $L$). Any path
+already leaving $U$ loses its full weight. For the paths still inside
+that end at $y$, the two opposite continuations cancel even after a
+common arbitrary suffix, or at least one continuation leaves $U$.
+It follows that for $b=4L^2+3$ and each site that is not bad,
+\[
+             \sum_y |T_U^b(x,y)|\le 1-c L^{-d}.
+\]
+Within $r$ steps the walk stays in $B_r(x)$. By a union bound and
+iteration of this row norm estimate, using the bound one for any
+remainder, we obtain
+\[
+ \left\langle\sup_U\sum_y|T_U^r(x,y)|\right\rangle_V
+ \le C(2r+1)^d e^{-cL}+(1-cL^{-d})^{\lfloor r/b\rfloor}.
+\]
+Choosing $L=\lceil r^{1/(d+3)}\rceil$ gives a stretched exponential
+with exponent $1/(d+3)$.
+
+\begin{proof}[Proof of Theorem~\ref{main}, conclusion]
+Fix the order of the $m$ walks. In \eqref{walk} specify the outcome of
+each one, meaning the hole filled, or exit. There are at most
+$(m+1)^m$ choices since no success is possible for $|J|>m$. This fixes
+the remaining holes at every stage. At fixed spins the signed weight
+of this specification is a product of $m$ signed walk probabilities
+of absolute value at most one. If one of these walks has its specified
+target at distance at least $s$ from its start, it must spend its first
+$s-1$ steps in $U$, the domain minus the currently unfilled holes.
+This also holds for a specified exit if the start lies at distance
+at least $s$ from $V^c$. A start on an unfilled hole cannot give the
+specified distant outcome. Otherwise, conditioning on the position
+at that time, the absolute value of this walk's signed probability
+is at most the row norm in \eqref{decay} at $r=s-1$.
+
+If $s=\max_{j\in J}\operatorname{dist}(j,A)$ is positive,
+at least one such distant walk is required. The number of possible
+sets with this value is polynomially bounded in $s$ with constants
+depending only on $m,d$. Thus summation using \eqref{decay} and
+adjustment of the constants gives \eqref{eqfar}. For \eqref{eqexit}
+first discard the sets in \eqref{eqfar}. Only polynomially many
+candidates in $r$ remain. Each success must have an exit and the
+same argument applies. Convergence now follows from the monotonicity
+on the equal-size layer and these two estimates. If $H=0$, the only
+possible success has $J=\varnothing$ and then occurs surely.
+\end{proof}
+
+\section{What follows for stationary probabilities}
+Write $\pi_V$ for stationarity under addition at a uniformly random
+site followed by stabilization. It is unique since one can reach the
+full pile by additions to vacancies, and it gives that pile positive
+probability. Commutation of additions by the first excess argument
+gives stationarity under any fixed addition as well. Put
+$w_V(J)=\pi_V(\one_V-J)/\pi_V(\one_V)$ for $J\subset V$, zero otherwise.
+\begin{corollary}\label{rows}
+We have $0\le w_V(J)\le1$, and
+\begin{equation}\label{finite}
+                 \sum_J K_V(H,J)\, w_V(J) =1 .
+\end{equation}
+Every pointwise subsequential limit of these ratios satisfies
+\begin{equation}\label{infinite}
+         \sum_{J:\,|J|=|H|} K_\infty(H,J)\, w(J)=1
+                 \qquad\text{for every fixed }H .
+\end{equation}
+\end{corollary}
+\begin{proof}
+The finite identity tests stationarity against full occupancy. Its
+diagonal term when $H=J$ has coefficient one. Pass to the limit using
+Theorem~\ref{main} and boundedness. There are only countably many
+finite sets, so simultaneous subsequential limits exist.
+\end{proof}
+
+\begin{corollary}
+With $D_V=\det(I-P)$ one has
+\[
+ \pi_V(\one_V)^{-1}=2^{|V|}D_V Z_V(0).
+\]
+\end{corollary}
+\begin{proof}
+Take $b\in\{0,1\}^V$ and add one chip per site, first making a
+compulsory jump with each chip for which $b_i=1$. This mixture of
+ordinary additions, independent of the starting state, preserves
+stationarity. Let $Z_V^b(s)$ use row-length parity $b$ instead of
+zero. Starting with holes $J$, the chance to end full now equals
+$Z_V^b(\one_V-J)/Z_V(0)$. Indeed any list of this divergence and
+parity can first pay for the required jumps, since $q_i\ge b_i$.
+Read those jumps and the remaining even stabilization as before.
+The remainder is balanced and even, and conversely any such remainder
+works. Summing the full-occupancy identities over $b$ gives
+\[
+ 2^{|V|} \pi_V(\one_V)Z_V(0)
+     =\sum_J\pi_V(\one_V-J)\sum_b Z_V^b(\one_V-J) = D_V^{-1}.
+\]
+The last sum over $b$ removes all parity restrictions. Its value follows
+by first running ordinary walks from the nonnegative divergence to
+the sink and then summing over balanced lists.
+\end{proof}
+
+\section{A limit for ratios of individual configurations}
+
+\begin{theorem}\label{ratios}
+For every finite $J\subset\Z^d$ the ratio $w_V(J)$ converges along
+every exhaustion to a common value $w_\infty(J)$. Hence for each
+fixed finite set $A$ the law on $A$ conditional on all sites outside
+$A$ being occupied has a common limit.
+\end{theorem}
+
+Use common independent infinite lists of arrows, one list at every
+lattice site, turning arrows leaving the domain into sink arrows.
+Write $C_V(q)$ for the arrivals from the first $q_i$ arrows per row.
+For $H\in\N^V$ take the greatest nonnegative even vector satisfying
+\begin{equation}\label{max}
+             q\le H+C_V(q)
+\end{equation}
+and call it $q_V(H)$. It exists almost surely. Indeed the candidates
+are closed under maximum, contain zero, and are bounded by the
+strong law. Otherwise a normalized subsequence would give
+$0\ne v\ge0$ with $v\le P^{\mathsf T}v$, contradicted by transience.
+These events are simultaneous since the family is countable.
+The vectors increase under increases in $H$ or in the domain, using
+zero extension. For the greatest vector, the vector
+$J=H+C_V(q)-q$ is binary, as otherwise we could increase a coordinate
+by two.
+
+Put $a_V(J)=\PP(q_V(J)=0)$. For any prescribed list family
+of even lengths $q$ and divergence $H-J$, its probability of being
+exactly the lists read by $q_V(H)$ equals its weight times $a_V(J)$.
+Indeed an increase is possible precisely if the unused lists admit
+a nonzero solution of \eqref{max} with input $J$, by closure under
+maximum. In particular
+\begin{equation}\label{factor}
+             a_V(\varnothing)=1/Z_V(0).
+\end{equation}
+Here $H=0$ forces $J=0$ by summing the conservation equations.
+
+We verify the stationary interpretation directly. Fix a binary $J$
+and a vector $t\ge0$ of additional integer inputs. Take the displayed
+lists of $q=q_V(J+t)$, with $J'=J+t+C_V(q)-q$. On the pile
+$\one_V-J'$ add $t$ and stabilize by reading these lists from their
+ends. The vector $q$ would leave $\one_V-J$, so first excess bounds
+the legal departures by $q$. If $p$ is the vector of unused lengths,
+the terminal pile is
+\[
+                     \one_V-J+p-C_V(p).
+\]
+Thus $p\le J+C_V(p)$. Conversely $p'=q_V(J)$ satisfies $p'\le q$.
+Using only the last $q-p'$ arrows would leave
+$\one_V-J+p'-C_V(p')\le\one_V$. First excess again implies $p\ge p'$.
+Hence every arrow is used exactly on $\{q_V(J)=0\}$.
+All possible legal histories from $\one_V-J'$ via $t$ ending at
+$\one_V-J$, with fixed tie breaking, can be reversed row by row for
+this computation. Each has the required divergence, and using it
+up as the greatest lists costs its weight times $a_V(J')$ by the
+preceding factorization. Summing gives
+\[
+ a_V(J)=\sum_{J'}a_V(J')\,
+       \PP(\one_V-J'\xrightarrow{\ t\ }\one_V-J).
+\]
+By uniqueness and \eqref{factor}, $a_V(J)=w_V(J)/Z_V(0)$.
+
+\begin{lemma}\label{balanced}
+The counts $q_V(0)_x$ have bounded means uniformly in $V,x$.
+\end{lemma}
+\begin{proof}
+Their lists have the normalized even balanced weights by
+\eqref{factor}. Multiply row $x$ by a scalar and differentiate the
+sign filter \eqref{spin} at one. This gives
+\[
+     \E q_V(0)_x
+       =\left\langle \sum_{n\ge1} T_V^n(x,x)\right\rangle_V .
+\]
+Indeed marking each departure at $x$ in the log determinant cancels
+the factor $1/n$ by cyclically rotating a walk. All series are
+absolutely convergent in a neighborhood of one at fixed finite
+volume by transience. Apply \eqref{decay} and sum.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ratios}]
+After the greatest balanced lists, the unused independent lists
+are conditioned on $q_V(0)=0$ by the factorization above. Thus
+\begin{equation}\label{local}
+ w_V(J)=\PP\{q_V(J)=q_V(0)\}
+       =\PP\{q_V(J)_i=q_V(0)_i\ \text{for all }i\in J\}.
+\end{equation}
+For the first equality, an increase from the balanced lists is possible
+exactly when the new lists admit a nonzero vector for input $J$, and
+$q_V(J)=0$ implies $q_V(0)=0$ in those new lists. For the second,
+an increase supported outside $J$ would itself have to satisfy
+\eqref{max} for input zero in the unused lists, which is impossible.
+
+At each site the supremum of the counts for zero input over all finite
+domains is finite almost surely by monotonicity along cubes, cofinality
+and Lemma~\ref{balanced}. For input $J$ the supremum exists with
+infinity allowed. At each $i\in J$ the two counts therefore eventually
+agree or eventually differ, with the same outcome along any exhaustion.
+Taking expectations proves convergence. Conditioning as stated in the
+theorem uses only $J\subset A$ and divides by a sum containing
+$w_V(\varnothing)=1$.
+\end{proof}
+
+\section{Local finiteness of the greatest vectors}
+\begin{theorem}\label{finitecounts}
+For each fixed $H$ all the increasing counts $q_V(H)_x$ have finite
+limits almost surely along exhaustions. Their means are bounded by a
+constant depending only on $d,|H|$.
+\end{theorem}
+\begin{proof}
+It suffices to bound the means. Fix $m=|H|>0$. By the factorization
+above, the law of the read lists for each possible residual $J$ has
+weights $w_V(J)/Z_V(0)$ times the list weights. Use the ordinary
+walk decomposition in Lemma~\ref{lists}, specifying which hole each walk
+fills or whether it exits. Now prescribe also the individual lengths
+$n_1,\ldots,n_m$, of sum $N$. For fixed spins let $F(\sigma)$ be
+the signed probability of these prescribed walks (the expectation of
+the sign product times their event). The total weight for this
+specification, divided by $Z_V(0)$ and before the factor $w_V(J)$,
+is $\langle F\rangle_V$. Its contribution weighted by the length
+at $x$ of the \emph{balanced remainder} after the walks is
+\[
+                \left\langle F\sum_{l\ge1} T_V^l(x,x)\right\rangle_V .
+\]
+This follows by marking row $x$ only in the balanced lists with the
+prescribed parity, exactly as in Lemma~\ref{balanced}.
+The contribution of the walk steps themselves is at most
+$N\langle F\rangle_V$, since these weights before using the sign
+filter are nonnegative.
+
+For $N>0$ at least one of the walks has length $\ge N/m$. Apply
+\eqref{decay} up to its penultimate step as in the proof of
+Theorem~\ref{main}. With enlarged constants this gives
+$\langle |F|\rangle_V\le C\exp(-cN^\alpha)$ also for $N=0$.
+As both $|F|$ and $|T_V^l(x,x)|$ are at most one, Cauchy--Schwarz
+and \eqref{decay} bound each term in the last display by
+$C\exp(-c(N^\alpha+l^\alpha))$ in absolute value. For fixed $N$,
+all holes lie within $N$ of the support of $H$. Thus there are only
+polynomially many sets, specifications and length vectors, with the
+polynomial depending only on $m,d$. Sum the bounds, using $w_V(J)\le1$.
+\end{proof}
+
+\section{Stationary histories with a prescribed terminal configuration}
+
+\begin{theorem}\label{histories}
+For every finite $I$, $w_\infty(I)>0$. Consider a stationary pile in
+$V$ followed by any fixed finite sequence of nonnegative finite inputs,
+stabilizing after each. Condition on ending with holes exactly $I$.
+The law of the initial hole set and the whole ordered history of
+topplings and their arrows then converges in total variation, with
+fixed tie breaking independent of the domain. The limit is supported
+on finite histories on $\Z^d$ with no exits. A history from hole set
+$J$ ending at $I$ has limiting probability
+\[
+             \frac{w_\infty(J)}{w_\infty(I)}(2d)^{-2n}
+\]
+if it is legal and complete and contains $n$ topplings.
+\end{theorem}
+\begin{proof}
+First prove positivity. For $k=|I|>0$ put $m=2k+1$. Choose $r$ large
+enough that the bound in \eqref{eqfar} is less than $1/2$, and take
+$H$ to consist of $m$ chips at a site $x$ so far to the right that
+$B_r(x)$ lies in the half-space $U$ strictly to the right of $I$
+in the first coordinate. By \eqref{infinite} and $w_\infty\le1$,
+some $J\subset B_r(x)$ of size $m$ has $w_\infty(J)>0$.
+Color the lattice by the parity of the coordinate sum. Keep $2k$ of
+the holes, an even number of each color, and fill the other by adding
+one chip.
+
+Create the holes in $I$ successively. At each desired site add one
+chip, giving a pair to be moved. A pair can be carried along any
+finite path by sending both chips to the next site at every step,
+without changing the heights it passes over. In $U$ choose two
+remaining holes of the same color at minimum distance in the
+nearest-neighbor graph among such pairs. Take a shortest path in $U$
+between them, with vertices $v_0,\ldots,v_{2l}$. The internal
+even-indexed sites are all occupied by minimality. Bring the moving
+pair to $v_1$ and split it between $v_0,v_2$. This fills $v_0$.
+If $l>1$, there is now a pair at $v_2$. Send it to $v_3$, leaving
+$v_2$ vacant, and split between $v_2$ and $v_4$. Continue in this
+way until filling both vacancies at the last split. These operations
+work for either height at the odd-indexed sites. The net change is
+the new vacancy in $I$ and the filling of two vacancies in $U$.
+All choices can be fixed in advance. This gives a transition of
+fixed positive probability by a prescribed sequence of additions
+in every sufficiently large domain. Invariance implies
+$w_V(I)\ge c w_V(J)$ for some $c>0$, proving the assertion.
+
+For the history statement, record the actual directions even at
+exits. First take $I=\varnothing$ and write $H$ for the sum of all
+inputs. For every fixed finite history without exits from holes $J$
+to full occupancy its conditional probability is eventually
+$w_V(J)(2d)^{-2n}$. For fixed $J$ of size $|H|$, the sum of the
+unweighted history probabilities $(2d)^{-2n}$ is
+$K_\infty(H,J)$. Indeed such histories are the increasing union
+along an exhaustion of the successful finite histories, which must
+have no exits by conservation, and the probability in each volume
+uses only the total input by commutation. Thus the limiting
+probabilities sum to one by \eqref{infinite}. On a countable space
+this implies convergence in total variation, by first retaining a
+finite set of arbitrarily large limiting mass.
+
+Now append one final stage adding $I$ and condition on ending full.
+The event of having holes precisely $I$ just before this last stage
+has conditional probability $w_V(I)$ by stationarity, since in
+that case filling uses no topplings. Restricting to this event and
+discarding the last stage gives the stated result since the limiting
+probability is positive.
+\end{proof}
+
+\section{Rates and separation}
+The following argument controls dependence on distant arrows even
+when the walk on the lattice is recurrent. Let
+$\gamma=1/(2d+6)$.
+
+\begin{lemma}\label{spatial}
+Write $c_V(S)=\langle\prod_{i\in S}\sigma_i\rangle_V$.
+For finite $U\subset V$ with $S\subset U$ and
+$V\cap B_R(S)\subset U$ one has
+\[
+ |c_V(S)-c_U(S)|\le C\exp(-cR^\gamma)
+\]
+uniformly in $S,U,V$, with constants depending only on $d$.
+\end{lemma}
+\begin{proof}
+The empty set is trivial. At a site $x\in S$ the conditional mean
+of $\sigma_x$ given all other spins is $r_x$ from
+Lemma~\ref{stretch}, since the two weights are proportional to
+$(1-\sigma_x r_x)^{-1}$. Thus, with $T$ the first positive return of
+an ordinary walk to $x$ and $\tau$ its first exit, one has
+\begin{equation}\label{spinrec}
+ c_V(S)=\E_x\big[\one_{\{T<\tau\}}\,
+ c_V((S\setminus\{x\})\mathbin{\triangle}O)\big],
+\end{equation}
+where $O$ is the set of sites visited an odd number of times
+strictly between times $0$ and $T$. For any integer $L\ge2$, terms
+with $T>L$ in \eqref{spinrec} have total at most
+$C\exp(-cL^\alpha)$. Indeed for each $T=n>L$, multiply the signed
+walk sum by the product of the other spins in $S$ and then take the
+spin expectation. Between the first step out of $x$ and the final
+step back there are $n-2$ steps in $V\setminus\{x\}$. The first
+step carries no sign, and the last signed step has weight bounded
+in absolute value by one. Apply \eqref{decay} to the middle portion,
+sum over $n$, and use nonnegativity from Lemma~\ref{gks}.
+
+The sum of the coefficients with $T\le L$ is at most
+$1-c/\sqrt L$. Indeed, take a first step in the positive first
+coordinate direction, then keep this coordinate positive through
+time $L$ in the unrestricted lattice. Conditional on the times of
+steps on this axis after the first, the probability of staying
+positive is at least that for $L$ steps of a simple symmetric walk
+started at one. This is at least $c/\sqrt L$ by the reflection
+principle and the central binomial coefficient estimate.
+
+Iterate the truncated identity $k=\lfloor R/L\rfloor$ times, always
+choosing a marked site by a fixed ordering and stopping at the
+empty set. The expansions in $U,V$ have identical short-walk
+coefficients since every visited site is within $kL$ of $S$.
+The total error from ignoring longer walks is at most
+$2kC\exp(-c L^\alpha)$. The total coefficient of the unfinished
+terms is at most $(1-c/\sqrt L)^k$, with all correlations bounded
+by one. Take $L=\lfloor\sqrt R\rfloor$ for $R\ge4$, and adjust the
+constants at small distances.
+\end{proof}
+
+\begin{theorem}\label{rates}
+Fix an input $H$ with $m=|H|>0$ and support $A$. For $U\subset V$
+containing $B_R(A)$ the following quantities are bounded by
+$C_m\exp(-c_m R^\gamma)$, with constants depending only on $m,d$.
+\begin{enumerate}
+\item The $\ell^1$ distance between $K_U(H,\cdot)$ and
+$K_V(H,\cdot)$.
+\item The probability that $q_V(H)-q_V(0)$ has support outside
+$B_R(A)$, meaning that its support is not contained in $B_R(A)$.
+\item The probability, on the common lists, that
+$q_U(H)-q_U(0)\ne q_V(H)-q_V(0)$ after extension by zero.
+\end{enumerate}
+In particular for finite nonempty $J$ and $U\supset B_R(J)$,
+\[
+ |w_U(J)-w_\infty(J)|\le C_{|J|}\exp(-c_{|J|}R^\gamma).
+\]
+For two nonempty sets $I,J$ at distance at least $R$, with
+$|I|+|J|\le m$, one has
+\[
+ |w_\infty(I\cup J)-w_\infty(I)w_\infty(J)|
+       \le C_m\exp(-c_m R^\gamma).
+\]
+\end{theorem}
+\begin{proof}
+Consider first sets $J$ of size $m$ contained in $B_R(A)$.
+In \eqref{walk} keep only paths of total length at most $R/2$.
+These paths are the same in both domains, and all their signs are
+in $B_{R/2}(A)$. The difference in the two weighted sums for each
+$J$ is bounded by Lemma~\ref{spatial}, since the unsigned path
+probabilities sum to at most one. The estimate in
+Theorem~\ref{finitecounts} for $\langle |F|\rangle_V$ and the
+polynomial count of specifications show that the ignored lengths
+cost at most $C_m\exp(-c_m R^\alpha)$ even after summation over $J$.
+There are polynomially many sets inside $B_R(A)$.
+Apply \eqref{eqfar} and \eqref{eqexit} to the remaining sets, proving
+part 1.
+
+For part 2, put $W=B_R(A)$ and use the lists read by $q_V(H)$
+with residual $J$. Read them backwards to stabilize $\one_V-J+H$.
+As in the proof of the stationary interpretation, the unused prefix
+has lengths $q_V(0)$. The law of this stabilization history, including
+$J$, is that from Theorem~\ref{histories} with terminal full occupancy.
+Indeed each legal history can be preceded in the lists by an arbitrary
+balanced even prefix. After summing over that prefix its weight is
+multiplied by $Z_V(0)a_V(J)=w_V(J)$. For $J\subset W$ with
+$|J|=m$, the history weight before this multiplier for successes in
+$V$ using an arrow out of $W$ is precisely
+$K_V(H,J)-K_W(H,J)$. This uses conservation, since success in either
+domain requires no losses. Every toppling outside $W$ requires such
+an arrow. The result follows from part 1, $w_V\le1$ and
+\eqref{eqfar}--\eqref{eqexit}.
+
+For $x\in B_{R/2}(A)$,
+\[
+ 0\le \E(q_V(0)_x-q_U(0)_x)\le C\exp(-cR^\gamma).
+\]
+Indeed in the series in Lemma~\ref{balanced} discard terms with
+$n>R/4$ using \eqref{decay}. The other terms sum over the same
+paths, to which Lemma~\ref{spatial} applies with distance $R/4$.
+By monotonicity and integrality the prefixes of the two balanced
+vectors agree throughout $B_{R/2}(A)$ except with the claimed
+small probability after a union bound. By part 2 in each domain,
+the two differences of greatest vectors are supported inside
+$B_{R/2}(A)$ with the same error bound. On both good events, each
+difference is a feasible vector for input $H$ on the other's lists
+after the balanced prefix, since all rows used for the increase
+are identical. The inequality outside the support of the increase
+holds automatically, and on the support the old prefixes balance.
+Each difference is greatest for this problem on the unused lists.
+This proves part 3.
+
+The bound for $w$ follows from \eqref{local} and part 3 by taking
+$V$ to infinity. For the last estimate, take disjoint boxes around
+the two sets, more precisely the union of their two neighborhoods
+of radius $\lfloor R/4\rfloor$. For $R\ge4$ there is no edge between
+these neighborhoods, so the ratio factors in their union by
+\eqref{local}. Apply the bound three times and enlarge the constant
+for smaller $R$.
+\end{proof}
+
+\noindent\textbf{Open here.}
+The ratios in Theorem~\ref{ratios} compare configurations with all
+other sites occupied. In particular
+\[
+ \pi_V(\eta|_A=0)=
+       \frac{\sum_{J\supseteq A}w_V(J)}{\sum_{J}w_V(J)}
+\]
+sums also over sets growing with the domain. The fixed-input estimates
+do not justify taking limits in this quotient. Exhaustion-independent
+convergence of unconditioned local probabilities is a \textsc{conjecture}
+in this note.
+\end{document}

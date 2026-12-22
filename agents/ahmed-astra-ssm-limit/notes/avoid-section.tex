@@ -1,0 +1,143 @@
+\section{Avoidance and the normalization by a Green minor}
+\label{avoid}
+All assertions in this section are \textsc{proved} unless identified
+as questions. Fix a finite transient substochastic matrix $P$ on $V$.
+Put $D_P=\det(I-P)$, $G_P=(I-P)^{-1}$. Write $A=V\setminus S$,
+$Q=P_{AA}$ and $k_i=1-\sum_{j\in V}P_{ij}$ for the actual killing.
+Use column notation for $g=(I-Q)^{-1}k|_A$, the probabilities of
+death before entering $S$. Then
+$\det G_P[S,S]=D_Q/D_P$ by the complementary minor identity.
+
+\begin{proposition}\label{avoidall}
+Fix $\sigma\in\{0,1\}^S$. For the two-chip rule the quantity
+\[
+ \frac{\E_{\pi_P}[\one_{\{\eta|_S=\sigma\}}
+                       \prod_{i\in A} g_i^{\eta_i}]}
+      {\det G_P[S,S]}
+\]
+is nonincreasing on enlarging the domain or increasing entries
+outside the rows indexed by $S$, provided the rows in $S$ are
+unchanged, including their killing.
+\end{proposition}
+\begin{proof}
+Use independent fair parity bits $b_i$ and direction lists and take
+the greatest nonnegative lengths $q$ satisfying
+$q_i\equiv b_i\bmod 2$ and $q\le\one+C(q)$. Indeed $b$ is feasible,
+and the strong law and the maximum argument of Theorem~\ref{wordlimit}
+apply. The residual $u=q-C(q)$ is binary by maximality. A specified
+family of lists with binary divergence $u$ is selected with probability
+\[
+                 D_P\,\pi_P(u)\,\mathrm{wt}_P(L).
+\]
+It requires its own parities, and absence of any even increase in
+the unused tails with supply $\one-u$. This is precisely goodness
+at $u$ as in Theorem~\ref{wordlimit}. The tails give $2^{|V|}D_P
+\pi_P(u)$ and the parities cancel the first factor.
+
+Require no incoming arrows at $S$, and at each $x\in S$ exactly
+$\sigma_x$ arrows in its list, all to death. These requirements
+persist on shortening, since $b_x=\sigma_x$ fixes the minimum length,
+and replacing arrows by deaths never creates an incoming arrow.
+Common lists give the order. To compute the probability, on $A$ sum
+over lists with divergence $u|_A$ avoiding arrows into $S$.
+Each walk from one of these chips read until death must avoid $S$.
+At any stage the remaining divergence is the vector of live walkers,
+so there is always an arrow where needed. Any collection of such
+walks with any balanced remainder reconstructs a unique family in
+the given order of the walkers. The balanced sum is $1/D_Q$ by
+the MacMahon master theorem. Thus the sum is
+$D_Q^{-1}\prod_{i\in A} g_i^{u_i}$. Multiply by the weights in $S$
+and sum to get the displayed quantity times
+$\prod_{x\in S}k_x^{\sigma_x}$. For zero factors first multiply
+the rows in $S$ in both networks by $1-\epsilon$ and take
+$\epsilon\downarrow0$ by continuity of the finite sampler.
+\end{proof}
+
+\begin{proposition}\label{failvacancy}
+For a single site and $\sigma=0$, deleting the product of avoidance
+probabilities in Proposition~\ref{avoidall} can reverse the comparison,
+even for induced enlargement.
+\end{proposition}
+\begin{proof}
+Use sites $0,1,2,3$ and matrix
+\[
+   P=\frac1{10000}
+     \begin{pmatrix}
+     0&9980&0&19\\8739&0&0&0\\2&3&0&9994\\6262&0&113&0
+     \end{pmatrix}.
+\]
+Adjoin site $4$ with new entries $2\to4$ of weight $10^{-5}$
+and $4\to3$ of weight $10^{-3}$, obtaining $P'$. All rows have
+positive killing. With $v(T)=\pi_T(\eta_0=0)/G_T(0,0)$,
+\[
+                         v(P')-v(P)>37\cdot 10^{-16}.
+\]
+Here and below the subscript zero denotes the first coordinate.
+The following reproduction algorithm uses exact fractions as in
+the signed monomial computation for \eqref{Mtest}.
+\begin{verbatim}
+for T in [P,P']:
+    X = binary vectors of length n = number of rows of T, lexical order
+    for s in X:
+        z = solve(diag(1-2*s)-T, (I-T)*ones(n))
+        for b in X:
+            H[s,b] = product of z[i] over i with b[i] = 1
+    assert rank(H) == 2^n
+    p = solve(H, first coordinate vector of length 2^n)
+    g = solve(I-T, first coordinate vector of length n)
+    v[T] = sum(p[b] for b in X if b[0] == 0) / g[0]
+assert 10^16 * (v[P']-v[P]) > 37
+\end{verbatim}
+See \texttt{work/neoncheck.py}, using rounded entries of the example
+in \texttt{work/checkloc.py} in the adjacent Manna workspace.
+\end{proof}
+
+\subsection*{Fixing the parities}
+For binary $x,r$ on $A$, let $K(x,r)$ be the probability that the
+pile $x+\one-r$ stabilizes to $\one$ in $A$ without an exit to $S$.
+More explicitly we distinguish the original killing $k$ from the
+other exits, with probabilities $\sum_{j\in S}P_{ij}$, which end
+the test in failure. Let $\bar K$ have all exits allowed.
+For each fixed $r$ consider the greatest nonnegative even lengths
+$q\le H+C(q)$ in $V$ for $H|_S=0$, $H|_A=\one-r$. Let $p_P(r)$ be
+the probability of no incoming arrow at $S$ in these lists.
+
+\begin{proposition}\label{paritymark}
+The probability $p_P(r)$ is nonincreasing on increasing entries
+of $P$ or adding sites with arbitrary extensions of $r$. One has
+\[
+  p_P(r)
+     = \frac{2^{|S|}}{\det G_P[S,S]\,\pi_Q(\one)}
+                   \sum_x\pi_P(\one_S,x)\,K(x,r).
+\]
+In particular, for any solution $W$ to $K W=\one$ one has
+\[
+  \frac{\pi_P(\eta|_S=\one_S)}{\det G_P[S,S]}
+                   =2^{-|S|}\pi_Q(\one)\sum_r W(r)p_P(r).
+\]
+\end{proposition}
+\begin{proof}
+Monotonicity follows from the simultaneous maxima on common lists.
+No incoming arrow at $S$ also forces zero lengths there. The residual
+$u=\one-H-C(q)+q$ is binary with $u|_S=\one_S$ on the event.
+Any specified lists satisfying these restrictions have probability
+$2^{|V|}D_P\pi_P(u)$ times their weight by goodness of the unused
+tails. On $A$ the even lists have divergence $x-r$ for $x=u|_A$.
+Their total weight is $K(x,r)Z_Q$, where $Z_Q$ is the total weight
+of balanced even lists. Indeed the prescribed lists suffice for
+ordinary stabilization by first excess since the proposed lengths
+would leave the pile full. The unused lists then have divergence
+equal to the final pile minus $\one$, hence nonpositive, with
+nonnegative sum, hence zero. Conversely any successful stabilization
+with any balanced even remainder gives such lists. Finally
+$Z_Q^{-1}=2^{|A|}D_Q\pi_Q(\one)$ by the same maximum construction
+at zero supply, for which all the selected lists are balanced.
+These facts give the two identities.
+\end{proof}
+
+For $\bar K$ the solution $W(r)=\pi_Q(\one-r)/\pi_Q(\one)$ follows
+from stationarity on adding $x$. For $K$ this argument loses all
+histories with forbidden exits. Even a positive solution for $K$
+would require a comparison across the varying weights to deduce
+a comparison for the normalized full-occupancy probability, which
+is open here.

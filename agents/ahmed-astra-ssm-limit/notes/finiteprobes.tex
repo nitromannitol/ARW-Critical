@@ -1,0 +1,287 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\law}{\mathcal L}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Local tests by expected departures}
+\date{Working note}
+\begin{document}
+\maketitle
+\textbf{Status.} The finite statements and implications are
+\textsc{proved}. The convergence of the tested means for the
+ordinary wired laws is open in the dimensions still under study.
+
+\section{A finite basis}
+
+Let $D$ be the vertex set of a finite connected undirected
+graph. All heights are binary and the toppling threshold is two.
+A test uses a transient substochastic matrix $Q$ on $D$. Each
+sent chip takes an independent $Q$ step, disappearing at a
+missing step. Given a fixed pile $\eta$ on $D$ and integral
+$h\ge0$, let $N_w(h)$ denote the number of chips sent by $w$
+in the stabilization of $\eta+h$. Put
+\[
+        n_{w,h}(\eta)=\E_\eta N_w(h),\qquad
+        g=(I-Q)^{-1}.
+\]
+These are finite since one can follow individual chips on
+independent walks to absorption, stopping at their last storage.
+More explicitly, assign individual chips independent walk
+instructions, choose two present chips at an unstable site and
+advance each by a single step. Every jump made counts toward
+the sum of the independent walk lengths to absorption. A legal
+order samples the right conditional step probabilities. Usual
+least action proves uniqueness in the site-list representation.
+Indeed if a legal sequence were first to exceed some stabilizing
+counts, then at that site it would have used exactly the stated
+count before the next toppling, and could have received no more
+than in the stabilizing counts, a contradiction.
+
+\begin{theorem}\label{basis}
+The following two choices of test suffice to span all real
+functions of the pile, including the constant function among
+the generators in each assertion.
+\begin{enumerate}
+\item For each $w$ orient a spanning tree toward $w$. Use one
+kernel for this $w$ that sends to the parent with any fixed
+probability in $(0,1/2)$ at each nonroot, and kills otherwise.
+At $w$ kill every step. Use the differences
+$n_{w,h+e_w}-n_{w,h}$ for $h_w=1$, $h_j\in\{1,2\}$ elsewhere.
+\item Use one common generic reversible kernel $Q$ on the graph
+and take $n_{w,h}$ for all $w$ and $h\in\{1,2\}^D$.
+More precisely, parametrize $Q(i,j)=a_{ij}/b_i$ on edges,
+with $a_{ij}=a_{ji}>0$ and $b_i>\sum_j a_{ij}$, with all
+other entries zero. The assertion holds outside the zero set
+of a nonzero polynomial in these parameters.
+\end{enumerate}
+In particular on any connected lattice window, in the second
+assertion the kernel can have only nearest-neighbor steps, each
+of probability strictly less than $1/(2d)$ but as close as desired
+to that value. It can also have all those probabilities arbitrarily
+small.
+\end{theorem}
+
+\begin{proof}
+For the first assertion process the tree from leaves to root.
+Let $\eta'$ be the final pile with input $h$. Before using the
+extra chip at $w$, all other sites have finished, so
+\[
+     n_{w,h+e_w}-n_{w,h}
+             =2\E_\eta\eta'_w
+             =1-\E_\eta(-1)^{\eta'_w}.
+\]
+Let $p_j$ denote the send probability to the parent. Make the
+following family of vectors $z$. Put $z_w=-1$ and recursively choose
+\[
+             z_j=\epsilon_j(1-p_j+p_j z_{\operatorname{par}(j)}),
+                  \qquad \epsilon_j\in\{-1,1\}.
+\]
+At each nonroot vertex the expression in parentheses is strictly
+between zero and one. Then
+\begin{equation}\label{tree}
+             \E_\eta(-1)^{\eta'_w}
+                  =\sum_z c_z z^{\eta+h},\qquad c_z\ne0,
+       \qquad z^l=\prod_i z_i^{l_i}.
+\end{equation}
+Indeed a factor $z_i$ per arrival at $i$ means a factor
+$t=1-p_j+p_j z_i$ per chip sent at its child $j$ after
+averaging the destinations. If $m$ chips in all are available
+at $j$, counting the initial pile, its contribution is
+\[
+   t^{2\lfloor m/2\rfloor}
+        =\tfrac{1+t^{-1}}2 t^m+
+                       \tfrac{1-t^{-1}}2(-t)^m .
+\]
+Apply this identity successively, starting with the parity test
+at the root. No coefficient vanishes.
+
+The matrix with rows indexed by $z$ and columns by binary
+vectors $l$ on the nonroot sites, of entries
+$\prod_{j\ne w}z_j^{l_j}$, is invertible. A polynomial multilinear
+in nonroot variables that vanishes at all these points must be zero.
+Vary just the sign at a leaf. Both coefficients in the polynomial
+in that leaf variable vanish at every possible point of the
+smaller tree. Induct, the empty set being immediate. The matrix
+with exponents one and two is also invertible by multiplication
+of the rows by nonzero constants. In \eqref{tree} vary $h$ first,
+then use the matrix with binary exponents in $\eta$. This gives
+every function of the form $(-1)^{\eta_w}F(\eta|_{D-w})$.
+Products of signs on nonempty sets are included by choosing $w$
+in each set. With the constant, these are the full orthogonal
+basis on the binary cube.
+
+For the common kernel assertion let $A_h$ act on functions
+by expected evaluation at the terminal pile. Use one vector
+$z=z(S)$ for every subset $S\subseteq D$, choosing the unique
+solution of
+\[
+ z_i=s_i(k_i+\textstyle\sum_j Q(i,j)z_j),\qquad
+ s_i=(-1)^{\one_{\{i\in S\}}},\quad k_i=1-\textstyle\sum_jQ(i,j).
+\]
+The inverse exists by the Neumann series since absolute values
+of matrix powers are bounded by $Q^l$ for the corresponding
+power $l$. Iterating the affine equation from zero shows that
+$|z_i|\le1$. Define $F_S(\eta)=z(S)^\eta$ with $0^0=1$.
+Then
+\[
+                   A_hF_S=z(S)^h F_S .
+\]
+In fact, the product of the factors of all chips, with a factor
+one for each absorbed chip, has unchanged conditional expectation
+at a toppling by the squared equation. Stop this bounded martingale
+at stabilization. The $F_S$ form a basis generically since the
+evaluation determinant is rational in the parameters and at
+$Q=0$ it is the determinant of the sign basis. Similarly all
+entries of all $z$ are generically nonzero and the matrix of
+$z(S)^h$ with $h\in\{1,2\}^D$ is generically invertible by row
+multiplication.
+
+Let $U_w(\eta)=(\eta g)_w=\sum_S c_{S,w} F_S(\eta)$.
+Expected balance gives
+\begin{equation}\label{response}
+    n_{w,h}=(hg)_w+(I-A_h)U_w
+         =(hg)_w+\sum_{S\ne\varnothing}
+                         c_{S,w}(1-z(S)^h)F_S .
+\end{equation}
+For the balance each chip sent from $i$ contributes a $Q(i,j)$
+chance of reaching $j$ in that step, by freshness, and the
+counts are integrable. Thus the equality holds also at the
+directed tree kernels.
+
+For a fixed nonempty $S$, choose $w\in S$. We claim $c_{S,w}$
+is generically nonzero. At the directed tree for this $w$ the
+evaluation determinant is still nonzero, by the same leaf
+elimination proof now including the two root signs. The vectors
+with root sign minus are exactly those in \eqref{tree}. By
+\eqref{response} the coefficient of $F_S$ in the response difference
+of the first assertion is
+\[
+              c_{S,w} z(S)^h(1-z_w(S)).
+\]
+By \eqref{tree} it is nonzero, so $c_{S,w}\ne0$ at the
+directed kernel. This kernel lies in the closure of the reversible
+kernels under consideration. For example set $b_i=\epsilon^{l_i}$
+at depth $l_i$ from the root, set the conductance of each tree
+edge to $p_j b_j$ with $j$ the child, and give every other
+edge conductance $\epsilon^{|D|+1}$. For small positive $\epsilon$
+all row sums are less than one and the required convergence
+holds. Continuity at the directed kernel proves the claim about
+the rational function of the reversible parameters.
+
+Exclude the finitely many exceptional zero sets of numerators
+and denominators, taking their product. The constant corresponds
+to $S=\varnothing$ and $z(\varnothing)^h=1$. Thus subtracting
+each nonconstant row of the input matrix from its constant row
+and keeping the constant row yields another invertible matrix.
+Using \eqref{response} with its known constant removed for each
+$h$ isolates all $c_{S,w}F_S$ in the span. Varying $w$ and adding
+the constant gives the claim. The two open sets of parameters
+in the lattice assertion are nonempty, by taking all $b_i=1$
+and suitable equal positive edge weights before making a small
+perturbation. Neither is contained in a proper polynomial zero set.
+\end{proof}
+
+\begin{corollary}
+In every dimension, it suffices for the joint local limit of the
+wired sandpile to have the following comparison for every connected
+finite window $D$. Choose one of the families of Theorem~\ref{basis}.
+For each individual mean $n_{w,h}$ used, including both terms
+of any difference, suppose its expectation on the restriction
+of the growing stationary pile is nondecreasing under inclusion
+from some volume onward. One can also allow a correction depending
+on the volume with an exhaustion-independent finite limit, and
+either sense of monotonicity separately for each test.
+\end{corollary}
+\begin{proof}
+Every individual test is bounded, being on a finite space.
+The hypotheses yield convergence on the directed set of finite
+domains by the supremum or infimum property, and removal of
+the correction. Linear combinations give the pattern indicators
+on $D$ by the theorem. Every finite set lies in such a $D$.
+Consistency passes to the limits since each smaller probability
+is a finite sum.
+\end{proof}
+
+\section{A limitation in directed graphs}
+
+A related possible comparison lets the test itself use the smaller
+network and compares to its exact stationary mean. Write $U=V-x$,
+$Q=P_{UU}$, let $\pi_P$ and $\pi_Q$ be the respective stationary
+pile laws and let $q$ be the restriction of $\pi_P$ to $U$.
+Define
+\[
+  J(h,w) = \E_q n_{w,h}-(hg)_w
+         = (q-q A_h) U_w .
+\]
+Here $D=U$ and $(hg)_w=\E_{\pi_Q}n_{w,h}$ by stationarity.
+If $J(h,w)\ge0$, the expected loss of departures at $w$ from
+holding $x$ throughout the addition of $h$ in the $P$ system
+started from $\pi_P$ is at most
+$(hG)_x G(x,w)/G(x,x)$, where $G=(I-P)^{-1}$ and $h_x=0$.
+Indeed the loss is $(hG)_w-(hg)_w-J(h,w)$, and first hitting
+$x$ gives the difference of Green terms.
+
+\begin{proposition}
+Even without self loops, $J(h,w)$ can be negative for a directed
+two-chip system. On sites $0,1,2,3$ use
+\[
+       P=\frac1{20}\begin{pmatrix}
+           0&18&1&0\\18&0&0&1\\1&0&0&0\\10&0&0&0
+       \end{pmatrix},
+   \qquad x=3,\quad h=e_2,\quad w=0 .
+\]
+Then $-0.002215<J(h,w)<-0.002213$.
+\end{proposition}
+\begin{proof}
+Here is a reproducible finite rational calculation. In each
+system form the matrix $F$ with entries $F_{S,\eta}=F_S(\eta)$
+from the proof above, with the applicable jump matrix.
+Both matrices are nonsingular. For the larger system solve
+$F p=e_\varnothing$ for the pile probability column. This is
+the stationary law since every nonempty $S$ has a coordinate
+$z_i(S)\ne1$ and stationarity implies zero mean of $F_S$.
+For clarity, a common stationary law exists because repeated
+additions can reach the full pile from anywhere by filling
+vacancies. The chain choosing every site with positive probability
+has a unique stationary law. The individual additions commute
+by least action and preserve it by uniqueness.
+
+Sum over bit 3 to get the column $q^{\mathsf T}$. On the smaller
+system solve $F r=\operatorname{diag}(z_2(S))F q^{\mathsf T}$.
+Then $r=(q A_h)^{\mathsf T}$ by the martingale identity. The
+following pseudocode specifies all arithmetic and the sign checks.
+\begin{verbatim}
+For each matrix M = P, Q:
+    For each binary vector B in lexicographic order:
+        L = diag(1 - 2 B_i)
+        z[B] = solve(I - L M, L (1 - M 1))
+        F[B,eta] = product(z[B,i] for i with eta[i]=1)
+    For P solve for p as above and add consecutive pairs
+    For Q solve for r as above
+g0 = solve(I - Q, unit vector at site 0)
+a = sum((q[eta] - r[eta]) * (eta dot g0) for eta in U piles)
+Check -2215 < 1000000 a < -2213
+\end{verbatim}
+One can use the first nonzero pivot and clear the column in
+every other row at each solve. The exact result from
+\texttt{work/heldexact.py}, with numerator and denominator
+written on separate lines, is
+\[
+ -\frac{4170525658785869825131869849639958996400356548601}
+       {1883697591499227486905158095695202568519766448000000}.
+\]
+The reference value $(hg)_w$ is $4/15$.
+\end{proof}
+This counterexample concerns a directed extension of a test on
+the smaller network. It gives no counterexample for ordinary
+wired lattice domains.
+\end{document}

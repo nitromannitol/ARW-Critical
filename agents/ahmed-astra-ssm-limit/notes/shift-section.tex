@@ -1,0 +1,133 @@
+\section{A version for bounded Markov storage}
+At $i$ choose a finite irreducible height chain on $0,\ldots,b_i$.
+From height $a$ an arrival changes it to $b\le a+1$ and sends
+$a+1-b$ chips with independent destinations by row $i$.
+Use independent chains and independent jump lists. In this section
+keep the notation for ordinary walks and stationary rewards. We prove
+a second moment bound for this greater generality.
+
+Use a chain path $c_j(0),c_j(1),\ldots$ starting at the current height.
+After $m$ arrivals the required number of sends at $j$ is
+$m+c_j(0)-c_j(m)$, nondecreasing in $m$. First excess still proves
+the abelian property, with sends processed individually. The
+walk argument for termination still applies, since each send uses a
+chip present. On stabilization the unused randomness is fresh given
+the current heights. The upper stable pile is accessible since
+irreducibility requires a positive chance of ascent at each lower
+height. This gives common stationarity as before. In particular
+$\E X_h^w=hp$ by balance.
+
+For $t\ge0$ an integer, write $X^*_{h,t}$ for the rewards of
+$t$ compulsory sends from $i$ (using extra chips), followed by
+stabilization of their destinations and $h$ from stationarity.
+These sends do not advance the height chain at $i$ and their own
+rewards count.
+\begin{lemma}\label{sorted}
+Fix $i$, $b=b_i$. If $\Phi$ is nondecreasing, directionally convex
+and of polynomial growth, then
+\[
+ \E\Phi(X_{h+e_i})-\E\Phi(X_h)\le
+          \E\Phi(X^*_{h,2b+1})-\E\Phi(X^*_{h,2b}).
+\]
+\end{lemma}
+\begin{proof}
+Use common initial heights, chains and lists throughout. A set of
+used arrows means a set of pairs (site, index), a prefix in each row.
+Let $U_t$ be the set for $h+t e_i$ and $V_t$ the set for the experiment
+with $t$ compulsory sends and $h$. Put a superscript $0$ on the sets
+for $h=0$. Write $r(A)$ for the sum of rewards in a set.
+Both families increase in $t$, and
+\begin{equation}\label{inter}
+                 U_t\subset V_{t+b},\qquad V_t\subset U_{t+b}.
+\end{equation}
+Indeed at a common count $m$ of other arrivals (including $h_i$)
+the send requirements at $i$ are
+$t+m+c_i(0)-c_i(m+t)$ and $t+m+c_i(0)-c_i(m)$.
+Adding $b$ to $t$ in either makes it at least the other. Apply the
+first excess argument. This also proves \eqref{inter} with superscripts.
+
+Fix a positive integer $N$. Order the arrows of $U_N\setminus U_0$
+in blocks $U_{t+1}\setminus U_t$, $0\le t<N$, with arbitrary order
+within each block. Start a set $A$ at $U_0$ and insert the ordered
+arrows one by one. For an arrow $e$ in block $t$ charge
+\[
+          \Phi(r(A\setminus U_t^0)+r(e))-\Phi(r(A\setminus U_t^0))
+\]
+just before inserting $e$. Each original block has expected total
+charge $\E\Phi(X_{h+e_i})-\E\Phi(X_h)$. This follows by telescoping
+and stabilizing the first $t e_i$ first.
+
+Assign an arrow label $s=-1$ if the arrow belongs to $V_0$, otherwise
+the least $s\ge0$ such that it belongs to $V_{s+1}$. The label exists
+by \eqref{inter}, and $|s-t|\le b$ for an arrow from block $t$.
+We sort by this label using the following rule, which only increases
+the sum of charges. Select the earliest arrow of minimum label among
+the still unsorted arrows and move it to the front of that remaining
+list by adjacent swaps. In each swap of consecutive arrows, give both
+the earlier arrow's excluded set. The excluded sets on the unsorted
+list increase by inclusion, so this first change cannot lower a
+charge, by \eqref{dcx}. With the same excluded set, reversing two
+arrows preserves their charge sum by telescoping. This set is in the
+prefix before both, since all arrows previously preceding the earlier
+arrow in the original list are either still before it or already
+sorted. All unselected arrows retain their original excluded sets and
+order. The selected arrow now excludes $U_{t_0}^0$ for the earliest
+block $t_0$ still represented before the selection.
+
+For label $s\ge 2b$, every block still represented has index at
+least $s-b$. The excluded set therefore contains $V_{s-2b}^0$ by
+\eqref{inter}. At the start of this label the inserted set, including
+$U_0$, is contained in $V_s$. Thus by \eqref{dcx} the total charge
+for this label is at most
+\[
+   \Phi(r(V_{s+1}\setminus V_{s-2b}^0))
+        -\Phi(r(V_s\setminus V_{s-2b}^0)).
+\]
+Indeed one may start the label at $V_s$, use the common smaller
+exclusion and complete the missing insertions at the end using
+nonnegativity of the charges. The expectation of this bound is the
+right side of the lemma, by processing $s-2b$ compulsory sends
+with their stabilizations first. This leaves the pile stationary
+and the lists fresh. To justify this order for the common prefixes,
+count all compulsory sends of a run in its initial requirement.
+The shorter run uses only permitted sends, and the remaining
+requirements equal those of the remaining compulsory sends and
+inputs at the new state.
+
+Labels below $2b$ have total charge at most
+$\Phi(r(U_{3b+1}))-\Phi(0)$ by dropping all exclusions and using
+\eqref{inter} and monotonicity. This has finite expectation independent
+of $N$. The largest label is at most $N-1+b$. Divide the comparison
+by $N$ and let $N$ tend to infinity.
+\end{proof}
+
+\begin{corollary}\label{stored}
+For bounded Markov storage,
+\[
+  \cov(X_h^w,X_h^v)
+  \le hK(w,v)+4\sum_j(hG)_j b_j p_j q_j .
+\]
+\end{corollary}
+\begin{proof}
+Let $C_i$ again denote the covariance of the two step rewards plus
+their respective continuation means, and let $A(h)$ denote the
+covariance on the left. Use Lemma~\ref{sorted} for the product.
+Conditional on the first $m$ compulsory jumps, with surviving input
+$L_m$, the remaining covariance is $A(h+L_m)$, and the conditional
+means have covariance $m C_i$ before conditioning. The unconditional
+means of the totals are $hp+m p_i$ and $hq+m q_i$. Subtracting
+the products of means in the lemma thus gives, with
+$u_i(h)=A(h+e_i)-A(h)$ and $J$ a further independent jump destination,
+\[
+ u_i(h)\le C_i+4b_i p_iq_i+\E u_J(h+L_{2b_i}),
+ \qquad u_\partial=0.
+\]
+Iterate along a walk killed on exit, using fresh compulsory jumps
+at each step. After $n$ steps the input has grown by at most
+$2n\max_j b_j$. On the fixed finite graph $A$ has polynomial growth
+by the individual walk bound, and survival has an exponential tail.
+The remainder tends to zero. Since $GC=K$, this bounds $u_i(h)$
+uniformly, and summing along any succession of inputs proves the
+claim.
+\end{proof}
+

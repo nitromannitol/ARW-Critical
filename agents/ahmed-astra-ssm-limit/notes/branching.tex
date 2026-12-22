@@ -1,0 +1,257 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Stationary stochastic sandpile avalanches and a branching random walk}
+\date{Working note}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} The results below are \textsc{proved}. We
+work in finite volume. The last paragraph describes a remaining
+infinite-volume question.
+
+\section{The comparison}
+Let $V$ be a finite nonempty set. Let $P$ be substochastic on $V$
+with spectral radius less than one, and $G=(I-P)^{-1}$.
+Complete the rows with exits to a sink. Distinct exit labels are allowed.
+Each jump $e$ earns a prescribed vector $r(e)\in[0,\infty)^k$,
+with finitely many jump types. At $i$ the threshold is an integer
+$a_i\ge1$. A toppling sends $a_i$ chips independently by the row at $i$.
+A chip that exits is lost. From a stationary stable pile, input a vector
+$h\in\N^V$, stabilize and let $X_h$ be the sum of all the rewards.
+We view input vectors as rows, and write $e_i$ for the unit input.
+
+Stabilization is independent of schedule, including its rewards,
+when using fixed lists of jumps. No legal schedule can first exceed
+any vector of allowed toppling counts leaving stable heights, since
+at the proposed excess the arrivals at that site are bounded by those
+of the proposed vector. Each finite input terminates with an exponential
+tail on a fixed graph, by giving each chip an independent path to exit
+and using a step only when needed. The addition kernels commute. From
+any state one can fill all deficits to the upper stable heights with
+prescribed additions. Thus stationarity for a uniform drive is unique
+and is preserved by every addition. Denote this law by $\pi$.
+
+Start an independent branching random walk from $h$. At $i$ a particle
+has $a_i$ children with probability $1/a_i$, otherwise none.
+Each child makes one independent jump from $i$, earning its reward,
+and continues unless it has exited. Write $Y_h$ for its total reward.
+The mean numbers of particles over all generations, including the
+initial population, are $hG$. Thus the process dies out almost surely.
+All moments of its total size are finite. Indeed the generating
+functions for total particle counts from one particle, through a
+finite depth, iterate the map
+\[
+  u_i\longmapsto z\left(1-1/a_i+
+       \frac1{a_i}\big(k_i+(Pu)_i\big)^{a_i}\right),
+    \qquad k_i=1-\sum_j P_{ij}.
+\]
+For small $\epsilon>0$, $u=\one+\epsilon G\one$ is a strict
+supersolution at $z=1+\epsilon/2$, by expansion to first order.
+Iteration from $\one$ and monotone convergence give an exponential
+moment for the count. The jumps are bounded by a fixed multiple
+of this count.
+
+Call a function $\Phi$ on the nonnegative orthant directionally
+convex if
+\begin{equation}\label{dcx}
+ \Phi(x+y+z)-\Phi(x+y)\ge \Phi(x+z)-\Phi(x)
+                      \qquad(x,y,z\ge0).
+\end{equation}
+This includes products of two coordinates and functions of a
+nonnegative linear combination through a convex scalar function.
+
+\begin{theorem}\label{brw}
+For every directionally convex $\Phi$ of at most polynomial growth,
+\[
+                     \E\Phi(X_h)\le\E\Phi(Y_h).
+\]
+The means are equal.
+\end{theorem}
+\begin{proof}
+For a constant vector $c\ge0$ put $F(h,c)=\E\Phi(c+X_h)$.
+Its increments in $h$ are increasing. To see this, stabilize successive
+inputs $l,h,g$ and call the respective rewards $U,W,Z$. Then
+\[
+ F(l+h+g,c)-F(l+h,c)
+  =\E[\Phi(c+U+W+Z)-\Phi(c+U+W)]
+  \ge F(h+g,c)-F(h,c).
+\]
+Indeed discard $U$ by \eqref{dcx}, and use stationarity after the
+first input. In particular,
+\[
+ F(h+e_i,c)\le (1-1/a_i)F(h,c)+F(h+a_i e_i,c)/a_i.
+\]
+For the last term send one whole batch first. This leaves the same
+random initial pile with fresh remaining jumps. With $L$ the input
+vector of the surviving children and $Z$ the reward of all $a_i$
+jumps, that term before division by $a_i$ is $\E F(h+L,c+Z)$.
+Thus in exploring the branching process one particle at a time,
+$F$ of the pending population and reward so far is a submartingale.
+
+For fixed $V$ the absolute value of $F(h,c)$ is polynomially
+bounded in $|h|_1+|c|_1+1$ by the walk bound on stabilization.
+All the stopped values are dominated by a polynomial in the
+total particle count and the fixed initial data. At extinction
+the value is $\Phi(Y_h)$, proving the inequality by dominated
+convergence. Apply it to both signs of a linear function to get
+equality of the means.
+\end{proof}
+
+\section{Moments and lower tails}
+Use two scalar nonnegative rewards $w,v$, with superscripts denoting
+the corresponding sums. Write $R_i^w,R_i^v$ for the sums on the
+\emph{same ordinary walk} started at $i$, and $p_i,q_i$ for their
+respective means. Thus $\E X_h^w=hp$. Alternatively this follows
+by balance: the row of expected stationary sends is $hG$ since
+mean heights agree at the two ends of stabilization.
+Define
+\[
+  B_i(w,v)=\sum_j G(i,j)(a_j-1)p_jq_j,\qquad
+  K_i(w,v)=\cov(R_i^w,R_i^v).
+\]
+\begin{corollary}\label{moment}
+One has
+\begin{align*}
+ \cov(X_h^w,X_h^v)&\le h(K(w,v)+B(w,v)),\\
+ \E e^{-tX_h^w}&\le
+     \exp\left(-t hp+\tfrac12 t^2
+          \sum_i h_i\big[\E(R_i^w)^2+B_i(w,w)\big]\right),\quad t\ge0.
+\end{align*}
+In particular for a count $X$ of specified exits, with ordinary
+exit probabilities $p_i$, put
+$M=hp$ and $D=M+\sum_j(hG)_j(a_j-1)p_j^2$. If $M>0$, then
+\[
+             \PP(X\le M-s)\le\exp(-s^2/(2D)),\qquad s\ge0.
+\]
+\end{corollary}
+\begin{proof}
+For a step from $i$ with endpoint $j$, put $p_j=q_j=0$ at the sink.
+Let $C_i$ be the covariance of $w(e)+p_j,v(e)+q_j$ over that step.
+Conditioning on it gives $K=C+PK$. In the branching process the
+conditional covariance within the subtrees contributes the same
+linear propagation. The covariance of their conditional means
+plus the first jumps contributes $C_i+(a_i-1)p_i q_i$, by the mean
+one and variance $a_i-1$ of the offspring count and independence of
+the steps. Thus from one particle the covariance is $K_i+B_i$.
+Independence of the initial families, Theorem~\ref{brw} on the
+product, and equality of means give the first result.
+Apply the theorem to $e^{-tu}$, factor the branching expectation
+over the initial particles and use $e^{-x}\le1-x+x^2/2$ for
+$x\ge0$ and $1+y\le e^y$. The stated bound follows by Markov's
+inequality with $t=s/D$, since an exit indicator is binary on a walk.
+\end{proof}
+
+\begin{corollary}\label{cover}
+Let $d\ge3$, let $V$ be any finite lattice domain with simple walk
+killed on exit, and let $1\le a_i\le a$.
+Let $U$ be the cube of radius $L\ge2$ in maximum norm about $o$
+and suppose the cube of radius $2L$ is in $V$. In stationarity
+add $n$ chips at $o$. For each $x\in U$ the probability of fewer
+than $c n L^{2-d}$ departures there is at most
+\[
+   \exp\left(-\frac{c n L^{2-d}}{b_d(L)}\right),\qquad
+ b_d(L)=\begin{cases}
+ L&d=3,\\
+ \log(2L)&d=4,\\
+ 1&d\ge5 .
+ \end{cases}
+\]
+The constant depends only on $d,a$. In particular for any fixed
+$k$ and $A>0$, $C_{k,A,d,a} L^{d-2} b_d(L)\log(2L)$ inputs,
+rounded up, suffice to give at least $k\log(2L)$ departures
+simultaneously throughout $U$ with failure probability at most $L^{-A}$.
+\end{corollary}
+\begin{proof}
+Reward departures from $x$. Apply Theorem~\ref{brw} to
+$e^{-tX}$, then discard from the branching system all particles on
+their first exit from the cube of radius $2L$, including their future
+progeny. This can only increase the exponential. In the rest of this
+proof $G$ refers to simple walk in just this larger cube. Thus the
+second assertion of Corollary~\ref{moment} applies with this $G$ on the
+right, by the same calculation for the smaller branching system.
+We have $p_y=G(y,x)$ and
+$\E(R_o^w)^2\le C_d p_o$ by the geometric count on a hit.
+Write $r=1+|o-x|$ in maximum norm. The standard simple walk Green
+estimates give $G(y,z)\le C_d(1+|y-z|)^{2-d}$ and
+$G(o,x)\ge c_d r^{2-d}$. For the latter, the free Green estimate
+minus its upper bound at exit suffices when $r\le c'_d L$ for small
+enough $c'_d$. For other points use the discrete Harnack inequality
+on a chain of a bounded number of balls of radii comparable to $L$
+along the segment from $o$ to $x$, away from $o$, starting in the region
+already estimated. The function of the second argument is harmonic
+there by symmetry. Bounded $L$ can be included by changing constants.
+Also
+\[
+       \sum_y G(o,y)G(y,x)^2\le C_d r^{2-d} b_d(L).
+\]
+Within $r/3$ of $x$ sum squared Green entries in shells, giving
+at most $C b_d(L)$, times $C r^{2-d}$. Within $r/3$ of $o$
+the bound is $C r^{6-2d}$. For the rest up to distance $3r$ it
+is the same by volume. Beyond $3r$ a dyadic shell of radius $s$
+costs at most $C s^{6-2d}$. In dimension three the resulting
+$C(1+\log(L/r))$ bound (with the logarithm replaced by its positive
+part) is at most $C' L/r$. In higher dimensions the sum is at most
+$C r^{6-2d}$. The estimate also holds for bounded $r$ by the same
+outer sum. The lower tail calculation with $s=np_o/2$ now gives
+the result. A union bound proves the simultaneous assertion.
+\end{proof}
+
+\input{work/terminal-section.tex}
+\input{work/shift-section.tex}
+\input{work/mixing-section.tex}
+\input{work/potential-section.tex}
+\input{work/poisson-section.tex}
+\input{work/sweep-section.tex}
+\input{work/mask-section.tex}
+\input{work/variation-section.tex}
+\input{work/poiscost-section.tex}
+\input{work/poissondrive-section.tex}
+\input{work/levelgreen-section.tex}
+\input{work/smoothpotential-section.tex}
+\input{work/localmode-section.tex}
+\input{work/incrementboot-section.tex}
+\input{work/blockmix-section.tex}
+\input{work/averagedinverse-section.tex}
+\input{work/depth-section.tex}
+\input{work/innerdrive-section.tex}
+\input{work/sparsecomparison-section.tex}
+\input{work/listdrive-section.tex}
+\input{work/grid-section.tex}
+\input{work/currency-section.tex}
+\input{work/pattern-section.tex}
+\input{work/shared-section.tex}
+\input{work/four-section.tex}
+\input{work/three-section.tex}
+\input{work/threeboot-section.tex}
+\input{work/signedflux-section.tex}
+\input{work/align-section.tex}
+\input{work/twoflows-section.tex}
+\input{work/flowpath-section.tex}
+\input{work/boundaryvariance-section.tex}
+\input{work/markcut-section.tex}
+\input{work/marklower-section.tex}
+\input{work/markdelay-section.tex}
+\input{work/markharmonic-section.tex}
+\input{work/contact-section.tex}
+\input{work/crossing-section.tex}
+\input{work/localaval-section.tex}
+\input{work/backwardlocal-section.tex}
+\input{work/exterior-section.tex}
+\input{work/signedmix-section.tex}
+\input{work/signedresponse-section.tex}
+\noindent\textbf{Open here.} These constraints for reweighted piles
+do not establish uniqueness of the unweighted local law. The
+exhaustion problem remains a \textsc{conjecture} here.
+\end{document}
