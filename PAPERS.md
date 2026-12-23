@@ -1,6 +1,6 @@
 # Papers
 
-Every paper in this repository, 201 in all, grouped by the topics of the [README](README.md#what-is-known-by-topic) and, within each topic, by subject. The last section collects papers on more specialized questions from the physics literature. Each entry says what the paper proves and gives the date it was found and its TeX source. Most papers also have a check file, which holds the agent's own line-by-line verification. Papers marked **self-contained** prove what they use or cite only the published literature; the others may cite other papers here. The works cited are listed in the [README](README.md#references).
+Every paper in this repository, 202 in all, grouped by the topics of the [README](README.md#what-is-known-by-topic) and, within each topic, by subject. The last section collects papers on more specialized questions from the physics literature. Each entry says what the paper proves and gives the date it was found and its TeX source. Most papers also have a check file, which holds the agent's own line-by-line verification. Papers marked **self-contained** prove what they use or cite only the published literature; the others may cite other papers here. The works cited are listed in the [README](README.md#references).
 
 The papers are stored in two folders: [results](results) holds eighteen self-contained papers from 12 and 13 December 2026, and [supplementary](supplementary) holds the rest, in one folder per topic.
 
@@ -10,7 +10,7 @@ The papers are stored in two folders: [results](results) holds eighteen self-con
 - [4. High dimensions and one active particle among sleepers](#4-high-dimensions-and-one-active-particle-among-sleepers) (32 papers)
 - [5. Regular trees](#5-regular-trees) (12 papers)
 - [6. Stochastic sandpiles](#6-stochastic-sandpiles) (16 papers)
-- [7. The abelian sandpile](#7-the-abelian-sandpile) (34 papers)
+- [7. The abelian sandpile](#7-the-abelian-sandpile) (35 papers)
 - [8. Rotor walk](#8-rotor-walk) (18 papers)
 - [Questions from the physics literature](#questions-from-the-physics-literature) (8 papers)
 
@@ -294,6 +294,10 @@ Lionel Levine's project 6.
 - [aggregate-density](supplementary/abelian-sandpile/aggregate-density.pdf). The abelian sandpile grown from $M$ grains at the origin of the square lattice does not have the stationary density: the limiting ratio of $M$ to the number of toppled sites, or of visited sites, is greater than $43/20=2.15$, strictly above the stationary mean height $17/8$. The proof combines an integral of a Hessian determinant with a computer-assisted inequality whose integer verifier and data are in the paper. The same separation holds for divisible ricepiles with renewal gaps 1 and 2 when gaps of 2 are rare enough. It builds on [renewal-shapes](supplementary/stochastic-sandpile/renewal-shapes.pdf). (found 16 December 2026 · [TeX](supplementary/abelian-sandpile/aggregate-density.tex) · [check](supplementary/abelian-sandpile/aggregate-density-check.md))
 - [partial-sites](supplementary/abelian-sandpile/partial-sites.pdf). In the divisible sandpile on $\mathbb Z^d$, $d\ge2$, started from mass $m>0$ at the origin, every final mass is zero or one exactly when $m=1$ or $m=2d+1$. For $m>2d+1$ at least $2d$ sites are partially filled, with equality when $m=2d^2+d+1$. It builds on Levine and Peres (2009). These statements also have Lean proofs in [laplacian-growth-lean](https://github.com/nitromannitol/laplacian-growth-lean), which do not check the text. (found 20 December 2026 · **self-contained** · [TeX](supplementary/abelian-sandpile/partial-sites.tex) · [check](supplementary/abelian-sandpile/partial-sites-check.md))
 - [cluster-ball](supplementary/abelian-sandpile/cluster-ball.pdf). On a supercritical bond percolation cluster of $\mathbb Z^d$, $d\ge2$, the sandpile with $n$ grains at one vertex converges, rescaled by $n^{1/d}$, to a ball with a deterministic density, with a limit profile for the odometer. A second and shorter proof of Bou-Rabee's ball theorem on the cluster. (found 13 December 2026 · [TeX](supplementary/abelian-sandpile/cluster-ball.tex) · [check](supplementary/abelian-sandpile/cluster-ball-check.md))
+
+### Deterministic configurations
+
+- [cone-stabilizability](supplementary/abelian-sandpile/cone-stabilizability.pdf). For $m>1$, the divisible sandpile with mass $m$ on every site of the lattice cone $\{y\ge a|x|\}\subset\mathbb Z^2$ stabilizes exactly when $a\ge m+\sqrt{m^2-1}$. Sufficiency is Lemma 6.3 of Levine, Murugan, Peres and Ugurcan (2016); the converse is the cone part of their Conjecture 6.4. For truncated cones the rescaled odometers converge to the solution of an obstacle problem. (found 25 September 2026 · **self-contained** · [TeX](supplementary/abelian-sandpile/cone-stabilizability.tex) · [check](supplementary/abelian-sandpile/cone-stabilizability-check.md))
 
 ### Avalanches
 
