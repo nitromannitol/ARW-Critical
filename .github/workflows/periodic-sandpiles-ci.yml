@@ -1,0 +1,70 @@
+name: periodic-sandpiles CI
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lean/periodic-sandpiles/**'
+      - '.github/workflows/periodic-sandpiles-ci.yml'
+  pull_request:
+    paths:
+      - 'lean/periodic-sandpiles/**'
+      - '.github/workflows/periodic-sandpiles-ci.yml'
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: lean/periodic-sandpiles
+
+jobs:
+  build:
+    name: Build and axiom audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Reclaim runner disk space
+        shell: bash
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup || true
+          df -h /
+
+      - name: Enlarge swap
+        shell: bash
+        run: |
+          sudo swapoff -a || true
+          sudo rm -f /mnt/lean-swapfile
+          sudo fallocate -l 16G /mnt/lean-swapfile
+          sudo chmod 600 /mnt/lean-swapfile
+          sudo mkswap /mnt/lean-swapfile
+          sudo swapon /mnt/lean-swapfile
+          free -h
+
+      - name: Set up Lean and fetch the Mathlib cache
+        uses: leanprover/lean-action@v1
+        with:
+          build: false
+          use-mathlib-cache: true
+          lake-package-directory: lean/periodic-sandpiles
+
+      - name: Build the libraries without any warning
+        shell: bash
+        run: |
+          set -o pipefail
+          lake build 2>&1 | tee build.log
+          if grep -iE '^error|^warning|declaration uses .sorry|sorryAx' build.log; then
+            echo "The library build must have no error, no warning (linter warnings included) and no incomplete proof."
+            exit 1
+          fi
+
+      - name: Axiom audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean Audit/Axioms.lean 2>&1 | tee axioms.log
+          python3 scripts/check_axioms.py axioms.log
