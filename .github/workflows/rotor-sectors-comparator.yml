@@ -1,0 +1,236 @@
+name: rotor-sectors comparator
+
+# Runs leanprover/comparator on the pair of FourSectorsAudit/. It checks that Solution proves theorems whose types, with
+# all definitions below them, are those of Challenge, which imports only Mathlib; that only the permitted axioms are used;
+# and that the Lean kernel (replay) and the independent nanoda kernel accept the proofs. Runs when this folder changes, or by hand.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lean/rotor-sectors/**'
+      - '.github/workflows/rotor-sectors-comparator.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rotor-sectors-comparator-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  COMPARATOR_REV: "575674928e239f5bc452aab72d1dd7b0f1326494"  # leanprover/comparator
+  LEAN4EXPORT_REV: "v4.32.0"                                  # MUST match ./lean-toolchain
+  NANODA_REV: "6ae1f0cd962f081f6c423454c5da729d841236a7"      # ammkrn/nanoda_lib
+  LANDRUN_REV: "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4"     # Zouuup/landrun
+
+defaults:
+  run:
+    working-directory: lean/rotor-sectors
+
+jobs:
+  build:
+    name: Build the library and the audit pair
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Reclaim runner disk space
+        shell: bash
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc \
+                      /usr/local/.ghcup /usr/local/share/powershell \
+                      /usr/share/swift /usr/local/share/boost || true
+          df -h /
+
+      - name: Challenge and solution state the same theorems
+        run: python3 -I scripts/check_pair.py
+
+      - name: Prefetch the pinned Lean toolchain with retries
+        run: python3 scripts/prefetch_toolchain.py
+
+      - name: Set up Lean and fetch the Mathlib cache
+        uses: leanprover/lean-action@v1
+        with:
+          build: false
+          lake-package-directory: lean/rotor-sectors
+          use-mathlib-cache: true
+
+      - name: Restore build artifacts (from the CI workflow)
+        uses: actions/cache/restore@v6.1.0
+        with:
+          path: |
+            lean/rotor-sectors/.lake/build
+            lean/rotor-sectors/.lake/packages/AlignedRotor/.lake/build
+            lean/rotor-sectors/.lake/packages/LaplacianGrowth/.lake/build
+            lean/rotor-sectors/.lake/packages/lattice-probability/.lake/build
+          key: rotor-sectors-lake-build-v2-${{ hashFiles('lean/rotor-sectors/lean-toolchain', 'lean/rotor-sectors/lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: |
+            rotor-sectors-lake-build-v2-${{ hashFiles('lean/rotor-sectors/lean-toolchain', 'lean/rotor-sectors/lake-manifest.json') }}-
+
+      - name: Build the library and the audit pair
+        run: lake build FourSectors FourSectorsAudit
+
+      - name: Save the build for the comparator jobs
+        uses: actions/cache/save@v6.1.0
+        with:
+          path: |
+            lean/rotor-sectors/.lake/build
+            lean/rotor-sectors/.lake/packages/AlignedRotor/.lake/build
+            lean/rotor-sectors/.lake/packages/LaplacianGrowth/.lake/build
+            lean/rotor-sectors/.lake/packages/lattice-probability/.lake/build
+          key: rotor-sectors-comparator-build-${{ hashFiles('lean/rotor-sectors/lean-toolchain', 'lean/rotor-sectors/lake-manifest.json') }}-${{ github.sha }}-${{ github.run_id }}
+
+  tools:
+    name: Build the verification tools
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout (for the toolchain check)
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Restore verification tools
+        id: tools-cache
+        uses: actions/cache/restore@v6.1.0
+        with:
+          path: ~/tools
+          key: cmp-tools-${{ env.COMPARATOR_REV }}-${{ env.LEAN4EXPORT_REV }}-${{ env.NANODA_REV }}-${{ env.LANDRUN_REV }}
+
+      - name: Install elan
+        if: steps.tools-cache.outputs.cache-hit != 'true'
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build comparator
+        if: steps.tools-cache.outputs.cache-hit != 'true'
+        run: |
+          git clone https://github.com/leanprover/comparator ~/tools/comparator
+          git -C ~/tools/comparator checkout "$COMPARATOR_REV"
+          cd ~/tools/comparator && lake build
+
+      - name: Build lean4export (toolchain-matched)
+        if: steps.tools-cache.outputs.cache-hit != 'true'
+        run: |
+          git clone https://github.com/leanprover/lean4export ~/tools/lean4export
+          git -C ~/tools/lean4export checkout "$LEAN4EXPORT_REV"
+          test "$(cat ~/tools/lean4export/lean-toolchain)" = "$(cat lean-toolchain)" \
+            || { echo "lean4export toolchain does not match project toolchain"; exit 1; }
+          cd ~/tools/lean4export && lake build
+
+      - name: Set up Go (for landrun)
+        if: steps.tools-cache.outputs.cache-hit != 'true'
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+
+      - name: Build landrun (static)
+        if: steps.tools-cache.outputs.cache-hit != 'true'
+        run: |
+          git clone https://github.com/Zouuup/landrun ~/tools/landrun-src
+          git -C ~/tools/landrun-src checkout "$LANDRUN_REV"
+          mkdir -p ~/tools/bin
+          cd ~/tools/landrun-src && CGO_ENABLED=0 go build -o ~/tools/bin/landrun ./cmd/landrun
+
+      - name: Build nanoda
+        if: steps.tools-cache.outputs.cache-hit != 'true'
+        run: |
+          command -v rustup >/dev/null || {
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
+              | sh -s -- -y --profile minimal --default-toolchain none
+            . "$HOME/.cargo/env"
+          }
+          export PATH="$HOME/.cargo/bin:$PATH"
+          rustup toolchain install stable --profile minimal
+          git clone https://github.com/ammkrn/nanoda_lib ~/tools/nanoda_lib
+          git -C ~/tools/nanoda_lib checkout "$NANODA_REV"
+          cd ~/tools/nanoda_lib && PATH="$HOME/.cargo/bin:$PATH" cargo +stable build --release
+
+      - name: Save verification tools
+        if: steps.tools-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6.1.0
+        with:
+          path: ~/tools
+          key: cmp-tools-${{ env.COMPARATOR_REV }}-${{ env.LEAN4EXPORT_REV }}-${{ env.NANODA_REV }}-${{ env.LANDRUN_REV }}
+
+  comparator:
+    name: Comparator
+    needs: [build, tools]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Reclaim runner disk space
+        shell: bash
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc \
+                      /usr/local/.ghcup /usr/local/share/powershell \
+                      /usr/share/swift /usr/local/share/boost || true
+          df -h /
+
+      - name: Prefetch the pinned Lean toolchain with retries
+        run: python3 scripts/prefetch_toolchain.py
+
+      - name: Set up Lean and fetch the Mathlib cache
+        uses: leanprover/lean-action@v1
+        with:
+          build: false
+          lake-package-directory: lean/rotor-sectors
+          use-mathlib-cache: true
+
+      - name: Restore the build of this run
+        uses: actions/cache/restore@v6.1.0
+        with:
+          path: |
+            lean/rotor-sectors/.lake/build
+            lean/rotor-sectors/.lake/packages/AlignedRotor/.lake/build
+            lean/rotor-sectors/.lake/packages/LaplacianGrowth/.lake/build
+            lean/rotor-sectors/.lake/packages/lattice-probability/.lake/build
+          key: rotor-sectors-comparator-build-${{ hashFiles('lean/rotor-sectors/lean-toolchain', 'lean/rotor-sectors/lake-manifest.json') }}-${{ github.sha }}-${{ github.run_id }}
+          fail-on-cache-miss: true
+
+      - name: Restore verification tools
+        uses: actions/cache/restore@v6.1.0
+        with:
+          path: ~/tools
+          key: cmp-tools-${{ env.COMPARATOR_REV }}-${{ env.LEAN4EXPORT_REV }}-${{ env.NANODA_REV }}-${{ env.LANDRUN_REV }}
+          fail-on-cache-miss: true
+
+      - name: Prove the landrun sandbox is enforcing
+        shell: bash
+        run: |
+          set -euo pipefail
+          probe="${RUNNER_TEMP:-/tmp}/landrun-escape-probe"
+          rm -f "$probe"
+          "$HOME/tools/bin/landrun" --best-effort --ro / --rw /dev -ldd -add-exec -- /bin/true
+          "$HOME/tools/bin/landrun" --best-effort --ro / --rw /dev -ldd -add-exec \
+            -- /bin/sh -c "echo escaped > '$probe'" || true
+          if [ -e "$probe" ]; then
+            echo "landrun did NOT enforce: a write outside the sandbox succeeded."
+            exit 1
+          fi
+          echo "landrun is enforcing: the out-of-sandbox write was refused."
+
+      - name: Run the comparator
+        env:
+          COMPARATOR_LOGS: ${{ runner.temp }}/comparator-logs
+        run: bash scripts/run_comparators.sh
+
+      - name: Upload comparator logs
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: rotor-sectors-comparator-logs
+          path: ${{ runner.temp }}/comparator-logs/*.log
+          if-no-files-found: warn
