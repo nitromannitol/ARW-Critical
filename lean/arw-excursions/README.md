@@ -165,7 +165,9 @@ python3 -I scripts/check_axioms.py
 ```
 
 Apart from the intentional `sorry`s of `ArwExcursionsAudit/Challenge.lean`, the files of this folder build without
-warnings.
+warnings. The libraries it requires give three warnings, which are not changed here:
+in `ArwMonotonicity/Sampling.lean` an unreferenced variable name, in `ArwMonotonicity/Root.lean` a deprecated lemma
+name, and in `ArwMonotonicity/BeforeCone.lean` an unused simp argument.
 
 ## Licence
 
