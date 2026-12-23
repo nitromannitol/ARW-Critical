@@ -1,21 +1,23 @@
-# three-connected: check of the whole proof and referee report
+# transient-plane-graphs: check of the whole proof and referee report
 
-This check was written by an AI model. No person has checked the proof. Part 1 is the own check of the agent that wrote the text. Part 2 is a referee report by a separate AI agent. Both cover counterexample.tex and three-connected.tex, so the two check files have the same two parts.
+This check was written by an AI model. No person has checked the proof. The text [transient-plane-graphs.tex](transient-plane-graphs.tex), SHA-256 `fb5cd4c975b8792c9521facb3c2f77f3afc3ec889691aace08afc6322eba57db`, was put together by script from two texts. The merged text as a whole was compared with its sources and was not checked again.
 
-SHA-256 of the two texts:
+| In this text | Checked source, SHA-256 | The same source as published before, SHA-256 |
+|---|---|---|
+| Sections 1-5 | `cd4c968fc509043e9e4fc82d499b2445000ed5a882513d507a45031ba90065ab` | `fef44affc4c0039e2de8cce27d1eab182d749dd58582be5c83e032b0a61a6640` |
+| Sections 6-10 | `375a1604894df741c98c69dee5cbdd210fc0a4e8112050400d85eaeb2e74a112` | `ea2a71bbe56c87212b6cf7e01af6db3eb50849fff2cfbd2ff6329d5d349bcaab` |
 
-- [counterexample.tex](counterexample.tex): checked source `cd4c968fc509043e9e4fc82d499b2445000ed5a882513d507a45031ba90065ab`, file here `fef44affc4c0039e2de8cce27d1eab182d749dd58582be5c83e032b0a61a6640`.
-- [three-connected.tex](three-connected.tex): checked source `375a1604894df741c98c69dee5cbdd210fc0a4e8112050400d85eaeb2e74a112`, file here `ea2a71bbe56c87212b6cf7e01af6db3eb50849fff2cfbd2ff6329d5d349bcaab`.
+The checks state no checksum; the records of the run list the checksums in the second column for the sources that were checked, which were not edited after the checks. The published files differed from them only by three comment lines at the top, the label on every page, the notice on page 1 and the section "Provenance of this text".
 
-The checks state no checksum; the records of the run list these for the checked sources, which were not edited after the checks. The files here differ from them only by three comment lines at the top, the label on every page, the notice on page 1 and the section "Provenance of this text". Line numbers below refer to the checked source; between the title and the bibliography add 12 to find the line in the file here (before the title, add 5).
+What differs from the checked sources in this text: the two are one text with one preamble, title page, notice, bibliography and section on provenance; the abstract is that of the first text with one sentence added about the second; the second text stands under the heading "A three-connected example"; its references to the first text ("the main note", its file name, "supplement") point to sections and statements of this text; three section labels were added for these references; and the paper of Bou-Rabee and Peres, cited in the first source as a supplied manuscript, is cited in its posted version, arXiv:2608.23545v1. No statement and no proof was changed.
 
-In the text below, names of files that are not in this repository are now plain words. Nothing else was changed.
+Below, Part 1 is the own check of the agent that wrote the two sources and Part 2 is a referee report by a separate AI agent; both cover both sources, and they are given once. Line numbers in them refer to the checked sources. To find a line in [transient-plane-graphs.tex](transient-plane-graphs.tex), add 16 for Sections 1-5 and add 321 for Sections 6-10 (lines of the two bodies only). What the checks call the supplement, and its section 4, are Sections 6-10 and Section 10 here. In the text below, names of files that are not in this repository are plain words, and the names of the two source files are section numbers. Nothing else was changed.
 
 **Part 1: check of the whole proof**
 
 # Whole-proof check of the harmonic counterexample
 
-I checked the complete argument in `counterexample.tex` (Theorem 1 and Lemma 2) against the active goal, the definitions in the supplied paper and the finite tests below. The verdict is **pass**. The proof is analytic and does not depend on a computation.
+I checked the complete argument in Sections 1-5 (Theorem 1 and Lemma 2) against the active goal, the definitions in the supplied paper and the finite tests below. The verdict is **pass**. The proof is analytic and does not depend on a computation.
 
 ## 1. Scope
 
@@ -81,7 +83,7 @@ The second script branches only on newly used rotor schedules and checks each qu
 
 ## 8. Check of the separate three-connected construction
 
-I also checked the strengthened theorem and the smaller examples in `three-connected.tex`. This supplement only uses the main proof through the stated closed-prefix properties, Lemma 2, the connected-set bound and the final zero-one argument. **Verdict for the supplement is pass.**
+I also checked the strengthened theorem and the smaller examples in Sections 6-10. This supplement only uses the main proof through the stated closed-prefix properties, Lemma 2, the connected-set bound and the final zero-one argument. **Verdict for the supplement is pass.**
 
 ### Graph and connectivity
 
@@ -137,8 +139,8 @@ I ran a further script, which is not in this repository, for an additional check
 
 | Manuscript | Verdict |
 |---|---|
-| [Main proof](counterexample.pdf), Theorem 1 | **PROVED** |
-| [Supplement](three-connected.pdf), including §4 | **PROVED** |
+| Main proof (Sections 1-5), Theorem 1 | **PROVED** |
+| Supplement (Sections 6-10), including §4 | **PROVED** |
 
 Both examples disprove the proposed general recurrence statement. For each graph, almost every initial configuration gives transience from **every** start simultaneously. The supplement also establishes three-vertex-connectivity, minimum degree three, the smaller parameter choices and the stated lower bound on linear range. I found no fatal or serious error. The main abstract should specify a **closed prefix**. I give an example showing why below.
 
@@ -154,7 +156,7 @@ The constructions meet these requirements as checked below. They leave open the 
 
 ## Main proof
 
-Line numbers in this section refer to [counterexample.tex](counterexample.tex).
+Line numbers in this section refer to Sections 1-5.
 
 ### Drawing and rotor order, lines 29–157
 
@@ -206,7 +208,7 @@ Consequently the transience event is invariant under grid translations. Finitely
 
 ## Supplement
 
-Line numbers here refer to [three-connected.tex](three-connected.tex). The references to the main note at lines 23–25, 164–165, 186–193 and 216–218 require the prefix argument, Lemma 2, the rooted-set count and the start and translation arguments checked above. I verify the changed hypotheses below.
+Line numbers here refer to Sections 6-10. The references to the main note at lines 23–25, 164–165, 186–193 and 216–218 require the prefix argument, Lemma 2, the rooted-set count and the start and translation arguments checked above. I verify the changed hypotheses below.
 
 ### Graph and deletion test, lines 27–92
 
