@@ -1,6 +1,6 @@
 # early: check of the whole proof and referee report
 
-This check was written by an AI model. No person has checked the proof. Part 1 is the own check of the agent that wrote the text. Part 2 is a referee report by a separate AI agent; it covers the four texts early, logarithmic, reverse and overlap, so their check files have the same Part 2.
+This check was written by an AI model. No person has checked the proof. Part 1 is the own check of the agent that wrote the text. Part 2 is a referee report by a separate AI agent; it covers the four texts early, logarithmic, reverse and overlap. The last three are now Parts I, III and II of [planar-avalanches.tex](planar-avalanches.tex), whose check file gives the same report; where logarithmic.tex, reverse.tex and overlap.tex are named below, they are those parts, and line numbers refer to their checked sources.
 
 [early.tex](early.tex): checked source `aee3007a75455e780670aac6471f8f4b126de828b42d4050fac79e64d019c1b1`, file here `14ba67e9d1de721b20052e6efc8b73ce040ad6a3711f6d1b2a7d4cc326e1aacf`. The referee report lists this checksum for the source that it read. The file here differs from the checked source only by three comment lines at the top, the label on every page, the notice on page 1, the section "Provenance of this text" and the document data.
 
