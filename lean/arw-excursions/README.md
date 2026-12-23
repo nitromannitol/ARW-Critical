@@ -83,6 +83,12 @@ of [`arw-density`](../arw-density). The probability bound is on the outer measur
 
 ## How the proof differs from the text
 
+* The bound on the number of shell sites that are reached is proved another way (`ArwExcursions/Shell.lean`). The text
+  bounds the chance of leaving the ball during a trial by an exponential martingale, stopped when the particle sleeps or
+  crosses a level, and multiplies one factor for each trial. The Lean proof uses one potential: the exponential of `s`
+  times the number of reached shell sites, times, while a trial is running, a function of the starting site and the
+  present site of its particle. It is zero once a reached site leaves the ball, and its mean does not increase at any
+  single instruction.
 * The union over the radius `m` is bounded by comparison with `Σ m⁻²`, where the text groups the terms dyadically.
 * For the inner radius the text compares volumes over a cap around a coordinate vector. The Lean proof counts lattice
   points of the same layer over the same cap.
