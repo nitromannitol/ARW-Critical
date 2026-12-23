@@ -18,7 +18,7 @@ The comparator checks that both files state the same theorems with the same defi
 `propext`, `Classical.choice` and `Quot.sound` are used, and that the Lean kernel and nanoda, an independent implementation of
 the kernel, accept the proofs.
 
-From this folder:
+From the folder `lean/rotor-sectors`:
 
 ```bash
 lake build FourSectors FourSectorsAudit
