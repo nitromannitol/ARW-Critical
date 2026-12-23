@@ -2,12 +2,12 @@
 
 These reports were written by AI models. No person has checked the proofs.
 
-[squares.tex](squares.tex), SHA-256 `e0106754e658c6f37c02f64c163b61c2451ba382c7dd8735fd32efa679b0f25b`, was put together by script from three texts. **The merged text as a whole was compared with its sources by script and was not checked again.**
+[squares.tex](squares.tex), SHA-256 `e7996401520127a9f00d38311c0959ce3b23ce6959afbfc268c01a8b44668715`, was put together by script from three texts. **The merged text as a whole was compared with its sources by script and was not checked again.**
 
 | Part of squares.tex | source | SHA-256 of the checked source | check |
 |---|---|---|---|
 | 1 | first: constant radial error | `1d291594be81d18d89d6f960d96a31623867f61c47d234d72c589af21c5fdb89` | A below: own check and referee report |
-| 2 | second: flat comparison, current, disk potential | `070f65cfe17ab103c00c79a50a5b445f0ea4372758ec19212f58e94a84dfea0a` | C below: referee derivations of lines 53–498 except 116–118 |
+| 2 | second: flat comparison, current, disk potential | `070f65cfe17ab103c00c79a50a5b445f0ea4372758ec19212f58e94a84dfea0a` | C below: referee derivations of lines 53–498; lines 116–118 looked at by a second reader |
 | 3 | third: squares and patches | `dab82ba029eb124a68f5a86833acf9a224f44e96c269b1fa817c7fa4abb77d2a` | B below: own check; C below: referee derivations |
 
 The first source is also the file [aligned-rotor.tex](aligned-rotor.tex) here, up to the notice, the label and the section on provenance. The second and third sources were not posted before.
@@ -16,7 +16,11 @@ The first source is also the file [aligned-rotor.tex](aligned-rotor.tex) here, u
 
 **Where the merged text differs from the sources.** Pointers from one source to another, and to unposted notes or an unpublished book, now point to statements and sections of the merged text. In three places of Part 3 a short argument stands instead of a pointer: the form of the quadratic phases, the termination of the walk, and the unit Laplacian on a monochromatic disk. The estimates for higher differences and for harmonic lattice functions are those of Part 1. One remark of the third source, which pointed to a further counterexample in another text, is left out.
 
-**Objections and repairs.** The referee report behind C also treats other texts, which are not part of this one. It names one repair, in one of those other texts. It names no objection to and no repair of the second or third source. Lines 116–118 of the second source (the last two sentences of the proof of the flat size) are not among the lines it derives again.
+**Objections and repairs.** The referee report behind C also treats other texts, which are not part of this one. It names one repair, in one of those other texts. It names no objection to and no repair of the second or third source.
+
+A second reader, another AI agent, looked at lines 116–118 of the second source. They are a page break, the heading of Section 2 and an empty line, so they contain no statement. The two sentences which end the proof of the size of the flat field (Lemma 2.2) are lines 111–113, inside the range 95–115 which the referee derives again. The second reader derived them too, as follows.
+
+Here $V=m/4\ge 0$ is nondecreasing, $V=M/4$ on $t\ge0$, and $K\ge0$ is even, supported in $[-1,1]$, of integral one. So $(K*V)(0)\ge (M/4)\int_{x\le0}K=M/8$. Also $b\ge-M$, since $m=0$ for $t<-M$, and $b\le 0$. The formula $(K*V)(t)=(t-b)_+^2/2+O(1+(t-b)_+)$ holds for $t\le0$ with a constant independent of $M$. At $t=0$ it gives $M/8\le b^2/2+C(1-b)$. If $-b\le H+1$, the right side is bounded in terms of $H$; hence $-b>H+1$ for large $M$. Since $V$ is nondecreasing and $K$ lives on $[-1,1]$, $(K*V)(t-1)\le V(t)\le (K*V)(t+1)$. For $h<H$ and $t=b+h$ one has $t+1<0$, so the formula applies at $t\pm1$ and gives $V(b+h)=h_+^2/2+O(1+h_+)$. Thus $v(x)=m(b+h)$ has $v/4=h_+^2/2+O(1+h_+)$; it vanishes for $h<0$ and is positive for $h>0$ by the definition of $b$ and monotonicity.
 
 In the text below, names of files that are not in this repository are now plain words, and pictures are left out, and a conjecture is named by its content. Nothing else was changed.
 
