@@ -2,7 +2,7 @@
 
 This report is by Claude Opus 5.6, an AI model that did not write the text. No person has checked the proof.
 
-[cone-stabilizability.tex](cone-stabilizability.tex): source read by the reader `5a3e14865f5faa10c8e06ba8d4d3226511596051b91bb5a202bbd5d6d761eba4`, file here `c89ad7fc5962398bc74f954d86051d14eb1d3766878e32d535ea31c57f1b3526`. Line numbers in the report refer to the source. The section of the report on a Lean formalization is left out; nothing else in it is changed.
+[cone-stabilizability.tex](cone-stabilizability.tex): source read by the reader `5a3e14865f5faa10c8e06ba8d4d3226511596051b91bb5a202bbd5d6d761eba4`, file here `14d0982baf9e0bcc17548399005c67a6e4d20744ce5c41a24ffc1695d364f214`. Line numbers in the report refer to the source. The section of the report on a Lean formalization is left out; nothing else in it is changed.
 
 The file here differs from that source by three comment lines at the top, the label at the top of each page, the notice on page 1, the section "Provenance of this text" and the document data, and by the changes listed below.
 
@@ -12,6 +12,7 @@ The file here differs from that source by three comment lines at the top, the la
 - Finding 1: the statements about Levine, Murugan, Peres and Ugurcan were compared with arXiv:1501.07258v2 and agree with it. Their cone is $\{x\ge0,\ |y|\le bx\}$ with $b\in(0,1]$, which a rotation by $90^\circ$ turns into $C_a$ with $a=1/b$; Lemma 6.3 gives stabilization if $2mb/(1+b^2)\le1$, Conjecture 6.4 asserts the converse and also has a line-source assertion, and Proposition 2.5 is the least action principle for the same Laplacian and the same notion of stabilization. The volume, pages and DOI agree with the publisher's record. The journal version itself was not compared. So those sentences of the text are unchanged.
 - Finding 2: the script is not available, so the numerical section (lines 716 to 754 of the source) is removed.
 - A search of arXiv and hexagonmath.org on 23 December 2026 found no other proof of the necessity direction.
+- The section "Provenance of this text" said that there is no Lean proof of the text. It now says that Theorem 1 has a Lean proof by another route, in `lean/cone-stabilizability`. The reader has not seen that proof.
 
 ---
 

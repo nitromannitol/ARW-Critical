@@ -290,7 +290,7 @@ Lionel Levine's project 6.
 
 ### Deterministic configurations
 
-- [cone-stabilizability](supplementary/abelian-sandpile/cone-stabilizability.pdf). For $m>1$, the divisible sandpile with mass $m$ on every site of the lattice cone $\{y\ge a|x|\}\subset\mathbb Z^2$ stabilizes exactly when $a\ge m+\sqrt{m^2-1}$. Sufficiency is Lemma 6.3 of Levine, Murugan, Peres and Ugurcan (2016); the converse is the cone part of their Conjecture 6.4. For truncated cones the rescaled odometers converge to the solution of an obstacle problem. (found 25 September 2026 · **self-contained** · [TeX](supplementary/abelian-sandpile/cone-stabilizability.tex) · [check](supplementary/abelian-sandpile/cone-stabilizability-check.md))
+- [cone-stabilizability](supplementary/abelian-sandpile/cone-stabilizability.pdf). For $m>1$, the divisible sandpile with mass $m$ on every site of the lattice cone $\{y\ge a|x|\}\subset\mathbb Z^2$ stabilizes exactly when $a\ge m+\sqrt{m^2-1}$. Sufficiency is Lemma 6.3 of Levine, Murugan, Peres and Ugurcan (2016); the converse is the cone part of their Conjecture 6.4. For truncated cones the rescaled odometers converge to the solution of an obstacle problem. (found 25 September 2026 · **self-contained** · [TeX](supplementary/abelian-sandpile/cone-stabilizability.tex) · [check](supplementary/abelian-sandpile/cone-stabilizability-check.md) · [Lean, for Theorem 1](lean/cone-stabilizability))
 
 ### Avalanches
 
