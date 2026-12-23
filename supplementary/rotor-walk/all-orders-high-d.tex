@@ -1,0 +1,1571 @@
+% produced-by: Astra (Ahmed Bou-Rabee), GPT-6.3 Astra
+% summary: In all large dimensions, for every cyclic order common to all sites, the rotor walk on Z^d with independent uniform initial rotors is transient and its range divided by time converges almost surely to a positive constant.
+% cites-repo: none
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[final]{microtype}
+\usepackage{xcolor}
+\definecolor{link}{RGB}{13,70,105}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,
+ pdftitle={Uniform rotors in high dimensions with an arbitrary common cyclic order}]{hyperref}
+\usepackage[shortlabels]{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\setcounter{tocdepth}{1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\dimh}{D_*}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Fil}{\mathcal F}
+\newcommand{\Cc}{\mathsf C}
+\newcommand{\Hh}{\mathsf H}
+\newcommand{\Rel}{\operatorname{Rel}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\projCap}{\operatorname{Cap}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Q}{\mathcal Q}
+\allowdisplaybreaks[2]
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageUpperLeft{\put(\LenToUnit{0.5\paperwidth},\LenToUnit{-0.42in}){\makebox[0pt]{\footnotesize\sffamily\color{red!55!black}AI-generated text, not verified by any person \textbullet\ see page 1 for the notice and for how to cite it}}}}
+\title{Uniform rotors in high dimensions with\\ an arbitrary common cyclic order}
+\author{}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\vspace{-2.2em}
+\begin{abstract}
+We prove almost-sure transience and an almost-sure law of large numbers with
+positive speed for the range of the iid-uniform rotor walk on \(\Z^d\),
+for all sufficiently large \(d\), uniformly over all cyclic orders common to
+the lattice. We analyze a fixed-dimensional projection, keeping the actual sites
+for rotor updates. An edge colouring gives sufficiently frequent exits in
+every projected coordinate direction. Allowing one further direction of
+projection to vary with the time horizon removes the need for a symmetry
+hypothesis on the order.
+An estimate for the number of discoveries in a fibre, followed by a
+deterministic estimate for repeated departures, lets us use projected
+escape probabilities even though the fibres are infinite.
+We obtain a coupling with independent pieces that controls both steps
+and indicators of first visits.
+\end{abstract}
+
+\begin{center}
+\fcolorbox{red!55!black}{red!3}{\parbox{0.93\textwidth}{\small
+\textbf{AI-generated and unverified.} The statements and proofs in this text were written by AI models and have been checked only by AI models. No person has verified the proofs. The text was produced under the direction of Ahmed Bou-Rabee, who ran the AI agents and released the result. Bou-Rabee is not its author and does not take responsibility for its correctness or clarity. Phrases such as ``we prove'' are the models' wording and are claims, not verified results. The section \emph{Provenance of this text} at the end says how the text was produced and what has been checked.\par\smallskip
+\textbf{How to cite this text.} Do not cite this text as a paper by Bou-Rabee. Cite it as follows:\par\smallskip
+{\leftskip=1.5em\relax AI-generated text, unverified. \emph{Uniform rotors in high dimensions with an arbitrary common cyclic order.} Produced with AI agents run by A.~Bou-Rabee. Version of 12 December 2026. \url{https://github.com/nitromannitol/ARW-Critical}\par}\smallskip
+A BibTeX entry is in the section \emph{Provenance of this text} at the end.}}
+\end{center}
+\tableofcontents
+
+\section{Statement and approach}
+
+Let \(q=2d\) and let \(a_0,\ldots,a_{q-1}\) list the signed coordinate
+vectors of \(\Z^d\) in any order \(\sigma\) (indices modulo \(q\)).
+Use this same cyclic order at every site. Initially the indices of the
+rotors are independent and uniform modulo \(q\). At time \(t\), with the
+walker at \(X_t\), increase that site's index by one modulo \(q\) and take
+the step in the resulting direction. Put \(X_0=0\).
+
+\begin{theorem}\label{thm:main}
+There is a finite \(d_0\) such that for all \(d\ge d_0\) and all \(\sigma\), almost surely
+every site is visited only finitely often, and
+\[
+ \lim_{n\to\infty}\frac{|\{X_0,\ldots,X_n\}|}{n}=v_{d,\sigma}
+ \qquad\text{for a deterministic }v_{d,\sigma}>0.
+\]
+Moreover \(\inf_\sigma v_{d,\sigma}\to1\) as \(d\to\infty\).
+\end{theorem}
+Our threshold is existential. The argument leaves open the question
+in small dimensions, including \(d=3\). This is a self-contained
+extension of the accompanying proof for the order with opposite
+directions half a cycle apart.
+
+We use the approach of Elboim and Kozma \cite{EK}, especially their
+concatenation, capacity and local adversary arguments in Sections 3, 5
+and 6. We give the estimates needed here in full. The main issues for
+rotors are that on a second visit the step is already determined, and
+the small parameter comes from increasing the dimension itself. The
+planar theorem of Bou-Rabee and Peres \cite{BP} concerns a different
+dimension regime.
+
+Here are some features of the proof.
+\begin{itemize}
+\item We work with the whole walk, including all returns. At a first
+visit, up to a hit on the earlier trace, a walk driven by unused random
+variables agrees exactly with a walk started in a new environment.
+When the same statement holds for two histories, the walks can agree
+after translation even on later repeated visits within the new piece.
+\item We label sites by points of a fixed \(\Z^D\), by rounding a
+linear projection with steps bounded by one in sup norm. The projection
+can be chosen to cancel the expected displacement at a designated time.
+We show how to pass to shorter times with the same projection. All
+boxes, occupation estimates for a new walk, and capacity estimates
+are in label space. Small-ball probabilities with a
+substantial loss in the exponent will suffice. This lets us obtain all
+the needed analytic estimates by elementary independent-block arguments.
+\item The projection has infinite fibres. A departure from a new
+site has a fixed positive chance of projecting to each neighbouring
+fibre. We bound the loss to previously discovered destinations by
+summing conditional probabilities over \emph{distinct sources}.
+Moreover, a fixed number of successive exits from a given site
+suffices to reach all axial neighbours in label space. These two facts propagate a bound on
+occupation from an empty fibre to its neighbourhood. We will find such
+empty fibres within sublogarithmic distances.
+\item For initializing the argument we allow a bound on the
+\emph{physical} number of sites as an alternative to a sparse
+\emph{projected} trace at each radius. This permits a fixed, arbitrarily
+large finite starting interval for the induction as \(d\) tends to
+infinity. The physical bound used there will have no effect on the
+thresholds in the induction step.
+\end{itemize}
+
+We use two induction assertions. The first bounds the effect of
+forgetting the history at one deterministic time on the rest of a
+path. The second gives many first visits with a sparse past in every
+short window, even in a local walk with arbitrary boundary entries.
+Section~\ref{sec:coupling} uses the second assertion at a smaller
+scale to prove the first. Sections~\ref{sec:fibres}--\ref{sec:blocks}
+give the local argument. Section~\ref{sec:finish} orders the induction
+and derives the almost-sure results.
+
+\section{Projection, coupling and local walks}\label{sec:setup}
+
+\subsection{A family of projections}
+Fix throughout
+\[
+ D=2048,\qquad \dimh=D+1,\qquad \kappa=50,\qquad p=D/8,\qquad d\ge 4\dimh.
+\]
+Use \(B(u,s)=\{y\in\Z^D:\norm{y-u}\le s\}\)
+and \(B(s)=B(0,s)\). Distances between labels and sets of labels are
+in the sup norm. All intervals of times are understood to contain
+integer times. Neighbours in either lattice are axial neighbours.
+
+We first construct a linear \(A_*:\Z^d\to\Z^{\dimh}\) sending all
+directions to signed coordinate vectors. We require that
+each signed image direction occur in any \(8\dimh\) consecutive
+directions of the cycle, and have probability at least \(1/(4\dimh)\)
+for a uniform physical direction, with all these probabilities
+converging to \(1/(2\dimh)\) uniformly in \(\sigma\).
+
+To do this divide the list into \(\floor{d/\dimh}\) consecutive blocks
+of length \(2\dimh\), adding the even remainder to the last block.
+Make a multigraph with the blocks as vertices. For each pair of opposite
+directions join their blocks by an edge, allowing loops. All degrees are
+even, so orientation along Euler circuits balances the indegree and
+outdegree at each vertex. Distinguish the tail and head occurrences even
+for a loop. Form a bipartite multigraph on tail and head copies of
+the blocks. Every vertex has degree \(\dimh\) except possibly the last
+copy on each side, where the two degrees are equal and in
+\([\dimh,2\dimh)\). In case of excess, on each side split this vertex
+into one of degree \(\dimh\) and a vertex of the remaining degree. Add
+parallel edges between the two residual vertices to bring their degrees
+to \(\dimh\). The resulting regular bipartite multigraph is a union of
+\(\dimh\) perfect matchings by Hall's theorem and induction. Colour
+by matching, then remove the added edges and undo the splits.
+
+An edge of colour \(i\) sends its physical direction at the tail to
+\(e_i\) and the one at the head to \(-e_i\). This defines a linear map.
+Every block contains all signed image directions and all but possibly one
+contain each exactly once. Since block lengths are less than
+\(4\dimh\), this proves all the claimed properties of \(A_*\).
+
+We use \(P=Q A_*\) where \(Q:\R^{\dimh}\to\R^D\) sends all but
+one standard basis vector to the standard basis of \(\R^D\) in order
+and sends the remaining vector to any \(w\in[-1,1]^D\). Write
+\[
+ \pi(x)=\floor{P x},\qquad Y_t=\pi(X_t)
+\]
+with coordinatewise floor. These labels take steps of sup norm at
+most one, possibly diagonal or zero. Above any label, each particular
+axial neighbour is still reached with probability at least
+\(1/(4\dimh)\) by a uniform physical step. Every \(8\dimh\) consecutive
+exits from one physical site include such a step to each axial neighbour.
+Every label has a lift since the retained axial steps can be taken
+exactly, without rounding.
+
+For the walk from \(0\) let \(\mu_j=\E P X_j\). Call the projection
+admissible at horizon \(T\ge1\) if \(\norm{\mu_T}\le\sqrt T\).
+There is always a deterministic such projection. Take
+\(b=\E A_*X_T\), select a coordinate \(i\) maximizing \(|b_i|\), and
+send \(e_i\) to the negative of the list of remaining coordinates
+divided by \(b_i\), or to zero if \(b=0\). Then \(\mu_T=0\).
+This definition only uses a finite expectation of the original walk.
+
+\subsection{Driving variables}
+Take a sequence \((U_j)_{j\ge0}\) of independent uniform physical directions.
+A walk in a new environment, which we call a virgin walk, can be run as
+follows. At time \(t\) let
+\[
+ F_t=\ind\{X_t\notin\{X_j:0\le j<t\}\},\qquad
+ V_t=X_{t+1}-X_t .
+\]
+If \(F_t=1\), take \(V_t=U_t\). Otherwise take the cyclic successor of
+the last exit direction used at \(X_t\), ignoring \(U_t\). This gives
+exactly the required law by revealing each initial phase at its first
+use. In fact the first exit is uniform since advancement is a
+permutation, and a history through arrival at a new site uses only
+phases of earlier departure sites. Equality of all finite path laws
+gives equality of the infinite path laws. The construction is
+translation covariant in physical space.
+A labelled virgin path from \(z\in\Z^D\) with offset
+\(\alpha\in[0,1)^D\) means the process
+\[
+ Y^{z,\alpha}_j=z+\floor{\alpha+P X^0_j},
+\]
+where \(X^0\) is a virgin walk from zero. This includes a start at
+any lift \(x\) of \(z\) by using \(\alpha=P x-\pi(x)\).
+The offset need not have a lift. In concatenating pieces we keep
+the fractional part at the split and apply the new displacements to
+the unrounded position. Thus the error in the labels of two paths
+is at most one plus their unrounded error in sup norm.
+
+For a split of \(n\) steps after \(m\) steps, compare the virgin walk
+with a concatenation driven by the same variables. The latter uses
+a virgin walk for \(m\) steps, then forgets all history and uses a
+virgin walk for \(n-m\) steps from the split position. In the second
+piece freshness is tested only against earlier slots of that piece.
+The two sequences of increments and indicators are independent, since
+each is a function of its own time variables, regardless of its
+starting position. Count a disagreement at time \(j<n\) if the pair \((V_j,F_j)\)
+differs between the two constructions. Each disagreement changes the
+difference of unrounded projected positions by at most two in sup norm.
+
+We use a parameter \(0<a\le 10^{-3}\), chosen in
+Section~\ref{sec:choice}. Our first induction assertion is
+\[
+\tag{\(\Cc(n)\)}\label{eq:C}
+ \text{For each split,}\qquad
+ \PP(\text{more than }n^a\text{ disagreements})
+ \ \le\ \exp\{-0.01(\log n)^2\}.
+\]
+Here and below logarithms are natural. We write \(\Cc_{\le T}\)
+for all these assertions up to \(T\). For each fixed \(N\), \(\Cc_{\le N}\)
+holds for sufficiently large \(d\). Indeed, in a physical simple random
+walk driven by the \(U_j\), the probability of a repeat through \(N\)
+steps is at most \(N(N+1)/(2q)\), by conditioning on each next step.
+In the absence of repeats every piece uses these very steps.
+Also the path \(A_*X_j\) at any fixed horizon converges in total
+variation as \(d\to\infty\) to simple random walk on \(\Z^{\dimh}\),
+by this same comparison and the convergence of the step probabilities.
+The bound is uniform in the common order. It remains valid after
+applying the same \(Q\), adding any offset and taking floors on
+both sides.
+
+\subsection{Local walks with arbitrary entries}\label{subsec:local}
+For a projected cube \(B(v,6R)\), \(R\) a positive integer, take the whole physical inverse image under \(\pi\) as the domain. At each time we record one
+departure from a site of the domain. At the first time an adversary
+may choose any site in the domain. After any step ending in the domain
+we must continue from its endpoint. After a step leaving the domain the
+adversary chooses the next site arbitrarily above the inner vertex
+boundary \(\{y:\norm{y-v}=6R\}\). All rotors in the domain retain their
+current states. The adversary, called a demon in \cite{EK}, may use the
+whole recorded history and independent external randomness, with no
+access to unrevealed rotor variables. We can always consider infinite
+streams of departures. In a finite restriction only failures witnessed
+on the available prefix will count.
+
+In this local process \(X_t,Y_t\) denote the site of departure and its label. On an exit, the recorded direction is the actual direction
+used before re-entry. A time \(t\) will also be called a slot. We use
+the filtration \(\Fil_t\) just before choosing the departure direction
+in slot \(t\), with \(X_t\) already known. We call a slot fresh if
+\(F_t=1\), using the same earlier-site test as for a virgin walk.
+One may construct the entire local process using the independent
+\(U_j\) as before, and independent randomness for the entry decisions.
+We may include that external randomness and all \(U_j,\ j<t\), in
+\(\Fil_t\). At any finite stopping slot \(t\), conditionally on this
+history, the sequence starting with \(U_t\) is still iid uniform.
+This follows by splitting according to each possible value of the
+stopping slot. Only fresh departures use the corresponding variables.
+
+Restriction to a smaller cube strictly inside the larger one retains
+the slots with starting site over
+that cube and the exit directions at those slots. Its entry decisions
+are admissible. More precisely, before the next retained slot, all
+decisions and moves outside the smaller domain can be simulated with
+external randomness and the retained history. The first retained site
+may be anywhere and subsequent new entries are over the inner vertex
+boundary, by the step bound in sup norm. If the outer process never re-enters, this finite restriction
+can be extended with arbitrary legal entry decisions for testing upper
+bounds on witnessed failures. Equivalently one can use the conditional
+value argument in Lemma~\ref{lem:product}, which works directly with
+finite prefixes. These observations apply also to restriction of a
+virgin walk. In particular the use of local walks always preserves one
+rotor per physical site.
+
+\subsection{Relaxed slots}
+For a history through the site \(X_t\) let
+\[
+ A_t=\{Y_j:0\le j\le t\},\qquad
+ N_t(U)=|\{X_j:0\le j\le t,\ Y_j\in U\}|
+ \quad(U\subseteq\Z^D).
+\]
+Thus \(N_t\) counts distinct physical sites. Fix two integers
+\(s_0,M\ge1\), to be chosen in that order.
+\begin{definition}\label{def:rel}
+A slot \(t\) is \(R\)-relaxed if it is fresh and, for each integer
+\(1\le s\le R\), at least one of the following two conditions holds.
+\begin{align}
+ N_t(B(Y_t,s))&\le M, \label{eq:phys}\\
+ s\ge s_0\qquad\text{and}\qquad
+ |A_t\cap B(Y_t,s)|&\le s^\kappa . \label{eq:proj}
+\end{align}
+We write \(\Rel(R)\) for this set of slots and allow \(R=\infty\).
+\end{definition}
+For the local walk with centre \(v\), define
+\[
+ h_R=\ceil{R^{a/4}},\quad S_R=\ceil{R^2(\log R)^3},\quad
+ \tau_R=\inf\{n:\sum_{0\le t<n}\ind_{\{Y_t\in B(v,R)\}}\ge S_R\}
+\]
+with the convention \(\inf\varnothing=\infty\). Our second assertion,
+for integers \(R\ge R_0\) with \(R_0\) sufficiently large, is the
+following bound for each fixed projection admissible at \(4R^2\),
+each fixed centre and each admissible strategy.
+\begin{equation}
+\tag{\(\Hh(R)\)}\label{eq:H}
+\PP\left(
+\begin{array}{c}
+\text{for all }t\text{ with }Y_t\in B(v,R),\ t+h_R\le\tau_R,\\
+|[t,t+h_R)\cap\Rel(R)|\ge 0.9h_R+1
+\end{array}
+\right)\ \ge\ 1-\exp\{-(\log R)^2\}.
+\end{equation}
+These windows stay inside the domain as \(h_R\le R\) for the radii used.
+Failure is witnessed at a finite prefix even when \(\tau_R=\infty\).
+The extra \(1\) in the count of relaxed slots will pay for a small
+set of discarded times when packing a large window with smaller ones.
+
+We will prove \(\Cc(n)\) at time \(n\) of a strong induction, and
+\(\Hh(R)\) at time \(4R^2\). First we derive consequences of
+\(\Cc_{\le T}\). Unless specified, constants in those estimates can
+depend on \(D\) but are uniform in \(T,d,a\) in the stated ranges.
+We use \(C,c\) for positive constants that may change at different
+occurrences. All sufficiently large lower bounds on \(d\) in the proof
+will be finite and independent of the induction horizon.
+
+\subsection{Restrictions to disjoint cubes}
+
+\begin{lemma}[Local failure probabilities]\label{lem:product}
+Suppose \(\Hh(r)\) holds and the fixed projection is admissible at
+\(4r^2\). In a larger local walk consider a finite
+collection of disjoint projected cubes \(B(v_i,6r)\), \(1\le i\le k\),
+each strictly inside the larger domain with no outer re-entry point
+in it. For each cube restrict the departures to its inverse image.
+The probability that all \(k\) restrictions witness failure of the
+window condition of \(\Hh(r)\) is at most
+\[
+ \exp\{-k(\log r)^2\}.
+\]
+This holds also for restrictions of a virgin walk.
+\end{lemma}
+\begin{proof}
+For each cube assign to a finite local history of completed departures
+the supremum, over all legal future entry choices, of the probability
+of ever witnessing failure, retaining the entire history. A strategy
+may depend on all future observations as they become available.
+This value is one after failure and is at most
+\(\exp(-(\log r)^2)\) at the empty history. Histories are countable
+and one may equivalently take an increasing limit of finite future
+horizons, since failure is witnessed by a finite prefix.
+
+Given any admissible next site, the expected value after its departure
+is at most the present value. Indeed one could choose that site when
+a choice is allowed, then follow arbitrarily close to optimal strategies
+separately for each possible observed direction. When the site is forced,
+the same comparison uses the forced continuation.
+The direction is deterministic on an old site and uniform on a fresh
+one, even given the whole larger history up to that departure, since
+all previous departures at this physical site were retained.
+
+Track each value using the recorded local departures. At a global slot
+the site is known before its direction is read. At most one cube can be
+updated and the preceding conditional inequality applies. Thus the
+product of the values is a nonnegative supermartingale. The chance that
+all failures have been witnessed by any fixed time is bounded by its
+initial value, and taking an increasing limit proves the result.
+\end{proof}
+
+\section{Consequences of concatenation}\label{sec:analytic}
+
+Assume \(\Cc_{\le T}\). All virgin paths used in this section have at
+most \(T\) steps. We derive estimates with thresholds independent of
+\(a\in(0,10^{-3}]\). We take \(d\) sufficiently large, uniformly in the
+allowed orders.
+
+\subsection{Moments and independent pieces}
+
+Fix any projection in the family. Use the centered unrounded path
+\(\Xi_j=P X_j-\mu_j\) from zero. For any given split of a virgin path
+of \(n\) steps the maximum unrounded projected
+position error \(E_n\) in concatenating satisfies
+\begin{equation}\label{eq:L4}
+ \|E_n\|_{L^4}
+ \le 2n^{a}+2n\exp\{-0.0025(\log n)^2\}\le C n^{1/1000}.
+\end{equation}
+Let \(\gamma=1/1000\). By taking expectations,
+\[
+ \norm{\mu_{i+j}-\mu_i-\mu_j}\le C(i+j)^\gamma,\qquad i+j\le T .
+\]
+For each time through the split comparison the difference of the
+corresponding means is bounded by \(\E E_n\). Thus \eqref{eq:L4}
+with right hand side \(C n^\gamma\) also holds for \(\Xi\) compared
+to the concatenation of two independent centered paths.
+
+\begin{lemma}[Mean displacement]\label{lem:mean}
+For \(1\le j\le T\),
+\begin{equation}\label{eq:mean}
+ \norm{\mu_j-(j/T)\mu_T}\le C j^\gamma .
+\end{equation}
+In particular a projection admissible at \(T\) is admissible at
+every sufficiently large integer \(j\le T/4\).
+\end{lemma}
+\begin{proof}
+Put \(b_j=\mu_j-(j/T)\mu_T\) and let \(B=\max_{0\le j\le T}\norm{b_j}\).
+For \(j\le T/2\) doubling gives
+\(\norm{b_j}\le B/2+C T^\gamma/2\).
+For \(j>T/2\) use \(b_T=0\) and the preceding estimate on \(T-j\)
+to get \(\norm{b_j}\le B/2+3C T^\gamma/2\).
+Thus \(B\le 3C T^\gamma\).
+Starting from \(j\), iterate
+\(\norm{b_j}\le\norm{b_{2j}}/2+C(2j)^\gamma/2\)
+until the index exceeds \(T/2\). The errors sum to \(O(j^\gamma)\)
+by a geometric series and the final term is \(O(jT^{\gamma-1})\).
+This gives \eqref{eq:mean}. Under admissibility at \(T\),
+\(\norm{\mu_j}\le j/\sqrt T+Cj^\gamma\),
+which gives the last assertion.
+\end{proof}
+
+The following repeated use of the split bound will be convenient.
+For a deterministic partition of the \(n\) steps into consecutive pieces, compare
+the path with independent virgin pieces on the same time variables.
+Split off the first piece, then split off the next from the remaining
+virgin path, and continue. All comparisons are of virgin paths driven by
+the indicated suffixes of the original independent variables. Thus
+if there are at most \(k\) splits and all lengths being split are at
+least \(n^{1/2}\), then except on an event of probability at most
+\begin{equation}\label{eq:repeat}
+ k\exp\{-0.0025(\log n)^2\},
+\end{equation}
+at most \(kn^a\) pairs \((V_j,F_j)\) differ and the maximum unrounded
+projected error is at most \(2kn^a\). For the comparison of centered
+paths, the error is at most \(Ckn^\gamma\), by adding also the
+differences of means for each split. This uses a union bound and the
+triangle inequality for the number of unequal pairs.
+
+\begin{lemma}\label{lem:moments}
+Let \(e\) be any Euclidean unit vector in \(\R^D\). For \(1\le n\le T\),
+\begin{equation}\label{eq:moment}
+ \frac{n}{2\dimh}\le \E(e\cdot \Xi_n)^2\le 2n,\qquad
+ \E\left[\max_{0\le j\le n}\norm{\Xi_j}^4\right]\le C n^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put \(v_j=\E(e\cdot \Xi_j)^2\) and split \(n\ge2\) into
+\(m=\floor{n/2}\) and \(k=n-m\). By centering, independence and
+\eqref{eq:L4},
+\[
+ \left|\sqrt{v_n/n}-\sqrt{(v_m+v_k)/n}\right|\le C n^{-0.499}.
+\]
+The second square root lies between \(\sqrt{v_m/m}\) and
+\(\sqrt{v_k/k}\). On any branch of repeated halving the total error
+from lengths greater than \(n_0\) is at most \(C' n_0^{-0.499}\),
+as each child has length at most \(2/3\) of the parent's length.
+Take \(n_0\) large enough to make this at most \(1/(10\sqrt{\dimh})\).
+For simple random walk in \(\Z^{\dimh}\) followed by \(Q\), the
+one-step covariance is \((I+ww^{\mathsf T})/\dimh\), with eigenvalues
+in \([1/\dimh,1]\). For the fixed lengths through \(n_0\), total
+variation comparison before applying \(Q\) makes the normalized
+standard deviations within \(1/(10\sqrt{\dimh})\) of the corresponding
+ones for this simple walk, uniformly in \(e,Q\) for large \(d\).
+Indeed the projected variables at fixed times are uniformly bounded.
+This proves the variance bounds.
+
+For \(w_j=\E(e\cdot \Xi_j)^4\), \eqref{eq:L4} gives
+\[
+ w_n^{1/4}\le (w_m+w_k+6v_mv_k)^{1/4}+C n^{1/1000}.
+\]
+Inductively \(w_n\le K n^2\) for a large constant \(K\), since
+\(m^2+k^2\le(5/9)n^2\) and
+\((5K/9+C')^{1/4}+C\le K^{1/4}\) for large \(K\).
+In particular \(\|\norm{\Xi_n}\|_{L^4}\le C\sqrt n\).
+For \(0\le i<j\le n\), splitting at \(i\) in the path of length \(j\)
+now gives
+\[
+ \|\norm{\Xi_j-\Xi_i}\|_{L^4}\le C\big(\sqrt{j-i}+n^{1/1000}\big).
+\]
+Pad the path by constancy to the next power of two \(N<2n\) (take
+\(N=n\) if it is a power of two). At level \(b\) divide \([0,N]\)
+into \(2^b\) equal intervals of integer length. The \(L^4\) norm of
+the largest increment in sup norm at that level is at most
+\(C2^{b/4}(\sqrt{N2^{-b}}+n^{1/1000})\) by summing fourth moments.
+Each initial segment is a union of at most one such interval per level.
+Summing the bounds for \(0\le b\le\log_2 N\) gives \(C\sqrt n\).
+\end{proof}
+
+\subsection{Small balls and tubes}
+
+\begin{lemma}\label{lem:small}
+For \(1\le n\le T,\ H\ge0\) and any \(u\in\R^D\),
+\begin{equation}\label{eq:small}
+ \PP(\norm{\Xi_n-u}\le H)
+ \le C\left((H/\sqrt n)^D+n^{-p}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We may take \(n\) large. Use \(k=\floor{n^{1/4}}\) independent pieces of
+length \(m=\floor{n/k}\) and a remainder of length less than \(k\).
+By \eqref{eq:repeat}, except at probability at most \(C n^{-p}\),
+\(\Xi_n\) is within \(Ckn^\gamma+2k\) of the sum \(Z\) of the \(k\) full
+centered displacements. The centered remainder costs at most \(2k\).
+
+Write \(\phi_m(\xi)=\E\exp(i\xi\cdot \Xi_m)\). Applying the fourth-order
+cosine bound to the difference of two independent copies and using
+Lemma~\ref{lem:moments} gives, with \(|\cdot|_2\) the Euclidean norm,
+\[
+ |\phi_m(\xi)|^2\le 1-cm|\xi|_2^2+Cm^2|\xi|_2^4.
+\]
+In particular \(|\phi_m(\xi)|\le\exp(-c' m|\xi|_2^2)\)
+on \(|\xi|_2\le c''/\sqrt m\).
+Use the nonnegative function
+\(f(x)=\prod_{i=1}^D(\sin x_i/x_i)^2\), with the value at zero in
+each factor defined by continuity. It is bounded below by a positive
+constant on the unit cube. The identity
+\(\sin t/t=\frac12\int_{-1}^1\exp(ist)\,ds\)
+represents \(f\) by a bounded Fourier density on \([-2,2]^D\).
+Taking \(L=\max\{H+Ckn^\gamma+2k,C_1\sqrt m\}\), with \(C_1\) large, yields
+\[
+ \PP(\norm{Z-u}\le L)
+ \le C\E f((Z-u)/L)
+ \le C L^D\int_{|\xi|_2\le c''/\sqrt m}
+              \exp(-c'km|\xi|_2^2)\,d\xi
+ \le C L^D n^{-D/2}.
+\]
+Since \(Ckn^\gamma+2k=O(\sqrt m)\) and \(m=O(n^{3/4})\), this proves
+\eqref{eq:small}.
+\end{proof}
+
+\begin{lemma}[Following a tube]\label{lem:tube}
+For each \(L_0<\infty,\ \rho>0\), there exist \(c>0\) and \(n_1\)
+such that for every \(n_1\le n\le T\) and every \(L_0\)-Lipschitz
+function \(f:[0,1]\to\R^D\) in sup norm with \(f(0)=0\),
+\[
+ \PP\left(\max_{0\le j\le n}
+     \norm{\Xi_j-\sqrt n f(j/n)}\le\rho\sqrt n\right)\ge c.
+\]
+\end{lemma}
+\begin{proof}
+First, for all sufficiently large \(n\le T\), uniformly for
+\(\norm{u}\le4\),
+\begin{equation}\label{eq:endpoint}
+ \PP(\norm{\Xi_n/\sqrt n-u}<1/2)\ge c_1>0.
+\end{equation}
+To see uniformity, use the decomposition of Lemma~\ref{lem:small}.
+The difference \(\Xi_n/\sqrt n-Z/\sqrt n\) tends to zero in
+probability, uniformly under our hypotheses. Write
+\(\Sigma_m=\E[\Xi_m \Xi_m^{\mathsf T}]/m\), with eigenvalues in
+\([1/(2\dimh),2]\). For each bounded set of frequencies \(\xi\),
+Taylor expansion with the uniform third moment bound gives
+\[
+ \phi_m(\xi/\sqrt n)=
+ 1-\frac{m}{2n}\xi^{\mathsf T}\Sigma_m\xi
+ +O(|\xi|_2^3(m/n)^{3/2}).
+\]
+As \(km/n\to1\) and \(k\to\infty\), raising this to the \(k\)-th
+power gives
+\(\exp(-\xi^{\mathsf T}\Sigma_m\xi/2)+o(1)\) uniformly on that set.
+Take a fixed smooth \(0\le g\le1\) of positive integral supported in
+the open cube of radius \(1/4\) about zero. Fourier inversion gives
+\[
+ \E g(Z/\sqrt n-u)=\E g(G_m-u)+o(1),
+ \qquad G_m\sim\mathcal N(0,\Sigma_m).
+\]
+Indeed the Fourier transform of \(g\) is integrable by repeated
+integration by parts, and the translation by \(u\) contributes only
+a phase. On \(\norm{x}\le5\) the densities of \(G_m\) have a common
+positive lower bound by the eigenvalue bounds. This proves
+\eqref{eq:endpoint} after allowing an error of \(1/4\) in replacing
+\(Z/\sqrt n\) by \(\Xi_n/\sqrt n\).
+
+Now split the time into a fixed large number \(J\) of independent
+centered virgin pieces of lengths \(m_i\in\{\floor{n/J},\ceil{n/J}\}\)
+summing to \(n\). In the concatenation, require the position at each
+piece endpoint to be within \(\sqrt{n/J}\) of the prescribed path.
+Given the preceding endpoint condition, the needed displacement to the
+next target, divided by \(\sqrt{m_i}\), has norm at most 4 for \(J\)
+large depending on \(L_0\) and then \(n\) large. Thus the next endpoint
+condition has conditional probability at least \(c_1\).
+By Lemma~\ref{lem:moments}, the probability that the piece ever moves
+more than \(\rho\sqrt n/8\) from its start is at most
+\(C/(\rho^4 J^2)\). Choose \(J\) so this is less than \(c_1/2\) and
+so the preceding endpoint error and the movement of the target over
+a piece are each at most \(\rho\sqrt n/8\).
+The concatenation follows the tube with radius \(\rho\sqrt n/2\)
+with probability at least \((c_1/2)^J\).
+For this fixed \(J\), \eqref{eq:repeat} transfers the claim to \(\Xi\),
+as the error is \(o(\sqrt n)\) outside an event of probability \(o(1)\).
+\end{proof}
+
+\begin{corollary}[Labels]\label{cor:labels}
+Lemma~\ref{lem:small} holds for \(Y_n^{z,\alpha}\) for every
+projection. Lemma~\ref{lem:tube} holds for \(Y_j^{z,\alpha}-z\)
+when the projection is admissible at \(T\). The estimates are uniform
+in \(z,\alpha\).
+\end{corollary}
+\begin{proof}
+For the small ball translate by \(z+\mu_n\) and enlarge \(H\) by
+one for rounding. The added \(O(n^{-D/2})\) is absorbed by \(O(n^{-p})\).
+For the tube use the centered lemma with radius parameter \(\rho/2\)
+and target \(f(s)-s\sqrt n\,\mu_T/T\). This has Lipschitz constant
+at most \(L_0+1\). By \eqref{eq:mean} the total extra error through
+time \(n\) is at most \(Cn^\gamma+1\le \rho\sqrt n/2\) for large \(n\).
+\end{proof}
+
+For the corresponding simple walk in \(\Z^{\dimh}\) followed by \(Q\),
+the same tube estimate for labels holds uniformly in \(Q,\alpha\).
+Indeed the preceding moment and tube proofs apply with independent
+pieces exactly, zero means, and the same covariance bounds.
+
+\subsection{Entering an empty cube}
+
+Write \(Y^z=Y^{z,\alpha}\) with arbitrary offset throughout the next lemma.
+The following estimate is used to move a starting point from the trace
+into a nearby empty region. Its exponent can be very large.
+
+\begin{lemma}\label{lem:entry}
+Suppose the projection is admissible at \(T\).
+There are \(\beta\ge1\) and \(\ell_0\), independent of \(a\), with
+the following property for sufficiently large \(d\).
+Let \(\ell\ge\ell_0\) be a power of two with \(\ell^2\le T\).
+Suppose \(z\) is outside \(B(y,\ell)\) and has a neighbour inside it.
+There is a deterministic integer \(m=m(z,y,\ell)\in
+[\ell^2/16,\ell^2]\) such that
+\begin{equation}\label{eq:enter}
+ \PP\big(Y^z_j\in B(y,\ell)\ (1\le j\le m),\
+                Y^z_m\in B(y,\ell/2)\big)\ge \ell^{-\beta}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Call \(\ell-\norm{w-y}\) the depth of \(w\).
+At depth at least \(b\), where \(b\le\ell/4\) is a sufficiently large
+power of two, one can move to depth at least \(3b\) by a line segment
+of length at most \(2b\) in sup norm, by clamping coordinates to the
+smaller cube. A virgin piece of \(b^2\) steps has probability at least
+\(p_0>0\) of staying within \(b/4\) of this segment traversed at constant
+speed, by Corollary~\ref{cor:labels}. The same holds for the labels
+of the corresponding simple walk, decreasing \(p_0\) if necessary.
+The estimate is uniform for the offset carried from any preceding
+piece when the new piece uses independent variables. Take \(p_0<1\).
+An additional error of \(b/4\) still keeps the piece inside the cube
+and gives final depth at least \(2b\).
+
+Take a large fixed dyadic \(b_0\ge 2D\). Choose a prescribed path from
+\(z\) taking one step into the cube and then clamping coordinates
+successively to depth at least \(b_0\). This takes a deterministic
+\(m_{b_0}\le1+Db_0\) steps. For \(b=b_0,2b_0,\ldots,\ell/4\) put
+\(m_{2b}=m_b+b^2\). Since \(m_{b_0}\le b_0^2\), induction gives
+\(b^2\le m_{2b}\le 2b^2\le(2b)^2\), and
+\(m_{\ell/2}\) is in the required range. Denote by \(u_b\) the
+probability of staying inside from step 1 through \(m_b\) and ending at
+depth at least \(b\). By concatenation at \(m_b\) and the line-segment
+estimate, for the projected virgin path
+\begin{equation}\label{eq:entryrec}
+ u_{2b}\ge p_0 u_b-\exp\{-c(\log b)^2\}.
+\end{equation}
+Here the label error \(2m_{2b}^a+1\le b/4\) for \(b_0\) large and the
+exceptional probability is unconditional. The estimates hold for all
+our choices of \(a\).
+
+To initialize \eqref{eq:entryrec}, in simple random walk in
+\(\Z^{\dimh}\) there is probability at least
+\(c_0=(2\dimh)^{-(1+Db_0)}\) of following the prescribed path in
+labels using only the retained axial directions. By independence of
+pieces and the uniform tube estimate for every carried offset, its
+corresponding probabilities are at least \(c_0 p_0^{\log_2(b/b_0)}\). Choose a fixed dyadic
+\(b_1\ge b_0\) so large that for \(b\ge b_1\) the error probability
+in \eqref{eq:entryrec} is at most
+\[
+ (p_0/2)(c_0/2)(p_0/2)^{\log_2(b/b_0)}.
+\]
+For \(d\) sufficiently large, the total variation comparison at the
+fixed horizon \(2b_1^2\) gives
+\(u_{b_1}\ge(c_0/2)p_0^{\log_2(b_1/b_0)}\) for every \(\ell\ge 4b_1\)
+and allowed starting point, uniformly in the offset and \(Q\), by
+the comparison before applying either \(Q\) or rounding.
+Now \eqref{eq:entryrec} yields
+\(u_b\ge(c_0/2)(p_0/2)^{\log_2(b/b_0)}\) through \(b=\ell/2\).
+This implies \eqref{eq:enter} with a fixed \(\beta\).
+\end{proof}
+
+\subsection{Exponents}\label{sec:choice}
+
+Having fixed \(\beta\), we henceforth use
+\begin{equation}\label{eq:exponents}
+ \theta=\frac{1}{100(D+\beta+1)},\qquad
+ a=\theta/100,\qquad
+ \delta=\frac{a}{100D}.
+\end{equation}
+In particular \(\theta(D+\beta)<1/100\). Estimates from now on may
+depend on these fixed numbers. The horizon \(T\) will always be stated
+when we use \(\Cc_{\le T}\).
+
+\section{Coupling at relaxed times}\label{sec:coupling}
+
+\begin{lemma}\label{lem:avoid}
+Given \(\eta>0\), take \(s_0\) sufficiently large depending on \(\eta\).
+For every fixed \(M\), take \(d\) sufficiently large depending also on
+\(M\). Suppose \(\Cc_{\le T}\) holds. Use any projection,
+regardless of admissibility. At a slot \(t\in\Rel(R)\),
+given its history, start a physical virgin path at \(X_t\).
+With probability at most \(\eta\), at some step \(1\le k\le T\)
+it is at a site of the past \(\{X_j:j<t\}\) and its projection at
+that step lies in \(B(Y_t,R)\). The same holds for \(R=\infty\).
+\end{lemma}
+\begin{proof}
+Take \(s_0\ge2\). At step \(k\) use the test of Definition~\ref{def:rel} at radius
+\(s=\min\{k,R\}\), since label steps have sup norm at most one.
+If \eqref{eq:proj} holds then \(k\ge s_0\) and the probability is
+at most \(C k^{\kappa-p}\) by Corollary~\ref{cor:labels}. The same bound works
+when \(k\ge s_0\) and \(M\le k^\kappa\) by \eqref{eq:phys} if necessary.
+Choose \(s_0\) so the sum of these bounds is at most \(\eta/2\).
+For each remaining term there are at most \(M\) possible physical sites
+and \(k\le K:=s_0+\ceil{M^{1/\kappa}}\). A physical simple random walk
+has probability at most \(M/q\) to be at one of them, by its last step.
+The probability of a repeat in that simple random walk by \(K\)
+is at most \(K(K+1)/(2q)\). Using the simple random walk comparison for
+the virgin path gives a total bound \(K(M/q+K(K+1)/(2q))\) for
+these remaining terms. This is at most \(\eta/2\) for large \(d\).
+\end{proof}
+
+The virgin path in this lemma can be generated from the future time
+variables. If it avoids the past and stays inside the local domain, the
+actual continuation agrees with it up to the indicated time.
+Indeed, starting from a fresh slot, any site used for departure during
+agreement either is new in both paths or has exactly the same preceding
+exits in the new segment. This also proves equality of the freshness
+indicators during agreement. In a local walk, the condition of staying
+in the domain ensures there is no re-entry choice during this time.
+
+Take \(\eta<1/8\), subject to one further upper bound, independent of
+\(s_0,M\), in Section~\ref{sec:blocks}. We call the choices of
+\(s_0\) and the lower bound on \(d\) in Lemma~\ref{lem:avoid}
+the avoidance conditions.
+
+\begin{proposition}\label{prop:Cstep}
+Under the avoidance conditions, for all sufficiently large \(n\),
+\(\Cc(n)\) follows from \(\Cc_{\le n-1}\) and
+\(\Hh(r)\) for \(r=\floor{\sqrt n/4}\).
+Here the lower bound on \(n\) may depend on \(s_0\) and \(R_0\), and
+is independent of \(M\). We require \(r\ge R_0\).
+\end{proposition}
+\begin{proof}
+Choose a deterministic projection admissible at \(4r^2\). For a virgin
+walk of length at most \(n\), use labels relative to its starting label
+and restrict to the local domains centred at all points in \(B(n)\)
+in these coordinates. The argument is uniform in the physical start.
+The probability of any witnessed failure of the local assertion is at
+most \((2n+1)^D\exp(-(\log r)^2)\).
+Here we used Lemma~\ref{lem:product} for one domain at a time.
+For large \(n\), \(S_r\ge n\). Every complete window of \(h_r\)
+slots stays in the domain centred at its first position, and the whole
+projected \(r\)-neighbourhood of every slot in the window lies there.
+Its earlier local trace, including all physical sites above these
+neighbourhoods, is therefore fully recorded in that restriction.
+For radii \(s>r\), \eqref{eq:proj} holds since \(r\ge s_0\)
+and \(r^\kappa\ge n+1\). Consequently, except on the indicated event,
+every complete window of \(h_r\) slots has at least \(0.9h_r\)
+slots in \(\Rel(\infty)\).
+
+Compare now with the concatenation after \(m\). Apply this density
+estimate to the full walk and to the virgin second piece with its own
+history, conditioning for the latter estimate only on its starting
+position before using the independent suffix. Each complete window in the common time interval \([m,n)\)
+then has a slot relaxed for both. To use this fact without conditioning
+on the density event, look from \(m\) for the first simultaneously relaxed
+slot. Start a trial there, comparing both continuations to a common
+virgin path translated to their respective starting positions and using
+the same future time variables. End the trial just before the first
+departure at a hit on either of the two earlier traces, or at time \(n\)
+if no such departure is needed. In the former case look again for a
+simultaneously relaxed slot starting from the hit time.
+
+The search uses only the two histories so far, and the end of a failed
+trial is detected at the first hit without reading any subsequent variable.
+All starts are therefore stopping times in the driving variables observed
+before the respective slots. By Lemma~\ref{lem:avoid} the conditional chance
+of ending a trial by such a hit is at most \(2\eta\). The two physical starts can have different offsets. We compare
+physical directions and freshness, with each avoidance estimate using
+its own offset. The projection need only be admissible for the window
+estimate, since Lemma~\ref{lem:avoid} works for every projection.
+Only steps through
+\(n-1\) of a virgin comparison are needed. The probability of at least
+\(J=\ceil{(\log n)^2}\) failed trials is at most \((2\eta)^J\), by
+iteration. On the two density events, each search, including a possible
+final incomplete search, leaves at most \(h_r\) slots unaccounted for.
+All pairs during a trial agree. Thus with fewer than \(J\) failed trials
+there are at most \((J+1)h_r\le n^a\) disagreements for large \(n\).
+The probability of the exceptional events is at most
+\[
+ 2(2n+1)^D\exp(-(\log r)^2)+(2\eta)^J\le \exp(-0.01(\log n)^2).
+\]
+This proves the assertion for each split.
+\end{proof}
+
+\section{Discoveries in fibres and the finite start}\label{sec:fibres}
+
+In a local walk, for a projected point \(u\) and the slots \(0\le j<n\)
+write \(D_n(u)\) for the number of distinct physical sites over \(u\)
+used in these slots, and \(L_n(u)\) for the number of slots over \(u\).
+The following two estimates require no induction hypothesis.
+
+\begin{lemma}\label{lem:fibre}
+For any two neighbouring projected points \(u,v\) in the local cube and
+\(b\ge1\), with probability at least \(1-\exp(-b)\), simultaneously
+for all finite \(n\),
+\begin{equation}\label{eq:discovery}
+ D_n(u)\le C\big(D_n(v)+b+1\big).
+\end{equation}
+Deterministically, for all \(n\),
+\begin{equation}\label{eq:load}
+ L_n(u)\le 8\dimh\big(D_n(u)+L_n(v)+1\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+At a fresh departure over \(u\), count a success if its destination is
+over \(v\) and has never been visited. Write \(I_j\) for the success
+indicator, zero at other slots, and \(p_j=\E(I_j\mid\Fil_j)\).
+For a fresh departure from \(x\) over \(u\),
+\[
+ p_j\ \ge\ \frac1{4\dimh}
+ -\frac1q\#\{w:w\sim x,\ \pi(w)=v,\ w\in\{X_i:0\le i\le j\}\}.
+\]
+In summing the subtractions through slot \(n-1\), each physical \(w\)
+already seen over \(v\) can be counted for at most \(q\) sources, because
+a source contributes only at its first departure. Thus pathwise
+\begin{equation}\label{eq:debt}
+ \sum_{j<n}p_j\ge D_n(u)/(4\dimh)-D_n(v),\qquad
+ \sum_{j<n}I_j\le D_n(v)+1.
+\end{equation}
+The last \(1\) covers a destination reached by the final step. Such
+steps into \(v\) stay in the domain.
+
+Put \(\lambda=1-\exp(-1)\). The nonnegative process
+\[
+ \exp\left(\lambda\sum_{j<n}p_j-\sum_{j<n}I_j\right)
+\]
+is a supermartingale starting at one since
+\(\E(\exp(-I_j)\mid\Fil_j)=1-\lambda p_j\le\exp(-\lambda p_j)\).
+With probability at least \(1-\exp(-b)\) it never reaches \(\exp(b)\),
+by stopping at the first crossing up to a finite horizon and then
+letting that horizon increase. Together with \eqref{eq:debt} this gives
+\eqref{eq:discovery}.
+
+At each site over \(u\), every \(8\dimh\) consecutive exits include a step
+into the fibre over \(v\). Summing over the sites above \(u\), the
+number of such steps is at least \(L_n(u)/(8\dimh)-D_n(u)\) and at most
+\(L_n(v)+1\). The subtraction accounts for one incomplete group
+per source. This proves \eqref{eq:load}.
+\end{proof}
+
+In particular, if \eqref{eq:discovery} holds on a nearest-neighbour path
+of length \(m\) from \(u\) to \(w\) in the projected cube (oriented in
+that direction), then
+\begin{equation}\label{eq:propagate}
+ 1+b+D_n(u)+L_n(u)
+ \le C^{m}\big(1+b+D_n(w)+L_n(w)\big).
+\end{equation}
+This follows by combining the two inequalities at each edge.
+Notice that \(C\) is independent of \(d\).
+
+\begin{proposition}[Finite start for the local estimate]\label{prop:base}
+Fix any finite interval of radii \(R_0\le R\le R_*\) on which
+\(h_R\le R\) and \(h_R\ge 10\). We can choose one finite \(M\) and
+then \(d\) sufficiently large so that \(\Hh(R)\) holds at all these
+radii, for any \(s_0\).
+\end{proposition}
+\begin{proof}
+Use labels relative to the centre. At a given \(R\) take \(b\) sufficiently
+large that \eqref{eq:discovery} holds simultaneously on all ordered
+neighbouring pairs of the projected cube with failure probability at
+most \(\tfrac12\exp(-(\log R)^2)\). This uses a finite union bound in
+dimension \(D\). For every finite \(n\le\tau_R\), \(L_n(0)\le S_R\).
+By \eqref{eq:propagate} from each point to 0 and summation over the
+cube we obtain \(n\le K_R\) for a deterministic finite \(K_R\)
+independent of \(d\) and of the adversary. On this event \(\tau_R\)
+is finite and at most \(K_R\). Increase these bounds to one integer
+\(K\) for the finite interval and take \(M=K\).
+
+Take \(q>K\). At the first use of each site in the first \(K\) slots
+consider the list of its next \(K\) destinations including this first
+one. They are distinct. With probability at least \(1-C K^4/q\)
+all these lists are disjoint from one another and avoid the initial
+site. Indeed when a new source is selected, all the earlier lists are
+known and the first direction at that source is uniform. Each specified
+entry of its list has conditional probability at most \(1/q\) to equal
+each prescribed site. There are at most \(K^2\) earlier entries, and we
+take the union bound over list indices and slots. No conditioning on
+\(\tau_R\le K\) is used here.
+
+On the two good events, every slot before \(\tau_R\) strictly inside
+the cube is fresh. Such a visit, except at time zero, is an actual
+step destination, since the adversary can re-enter only at the boundary.
+No destination can occur twice or equal the initial site. Every tested
+window lies strictly inside the cube, and \eqref{eq:phys} holds
+throughout at all required radii. Since \(h_R\ge 10\), this proves
+\(\Hh(R)\) for all the fixed radii by making \(d\) sufficiently large. These
+bounds on failure probability apply separately to each projection
+with the same constants.
+\end{proof}
+
+\section{Escape trials and projected capacity}\label{sec:capacity}
+
+We next work toward \(\Hh(R)\) for large \(R\). Use labels relative to its centre.
+Throughout this section assume \(\Cc_{\le 4R^2}\) and use a projection
+admissible at \(4R^2\).
+The estimates on the projected trace will be uniform in the local
+adversary without any assumption on relaxation of the local walk.
+
+\subsection{A bound for repeated trials}
+
+\begin{lemma}\label{lem:trials}
+Select increasing stopping slots \(\sigma_j<\tau_R\) using the
+pre-departure filtration, putting absent slots equal to \(\infty\).
+Let \(p_j\in[0,1]\) be known at \(\sigma_j\), zero if absent.
+Suppose that, given \(\Fil_{\sigma_j}\) at a finite slot, with probability
+at least \(p_j\) either \(\sigma_{j+1}=\infty\) or the interval
+\([\sigma_j,\sigma_{j+1})\) contains at least \(R^2\) slots over \(B(R)\).
+Then for \(H>0\),
+\begin{equation}\label{eq:trial}
+ \PP\left(\sum_j p_j>H\right)
+ \le\exp\{1+S_R/R^2-(1-\e^{-1})H\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write \(I_j\) for the indicated progress event at a finite slot and
+zero at an absent slot. It is measurable at \(\sigma_{j+1}\), allowing
+the full history at infinity. In any prefix \(\sum I_j\le 1+S_R/R^2\).
+The conditional estimate in the proof of Lemma~\ref{lem:fibre} gives
+\(\E\exp\{\sum_{j\le k}((1-\e^{-1})p_j-I_j)\}\le1\) by iteration.
+This proves \eqref{eq:trial} for each finite prefix and hence for
+the series. Only progress in the gap before the next trial is counted.
+The path events used to guarantee progress may have overlapping
+time intervals.
+\end{proof}
+
+\subsection{The escape probabilities}
+
+Use the following notation with integer \(r\).
+\[
+ r_{\min}=\ceil{\sqrt{\log R}},\qquad
+ u\in B(2R),\qquad r_{\min}\le r\le R,\qquad
+ \Lambda=B(u,r),\quad \Lambda^+=B(u,2r).
+\]
+For \(A\subseteq B(6R)\) and \(z\in A\cap\Lambda^+\), let
+\(p_{u,r}(z,A)\) be the infimum over \(\alpha\in[0,1)^D\) of the probability
+that the labelled virgin path \(Y^z=Y^{z,\alpha}\) satisfies all
+three requirements
+\begin{align}
+ Y^z_j&\in B(5R)\setminus A &&(1\le j\le 2R^2),\label{eq:escape1}\\
+ Y^z_j&\in B(R) &&(R^2\le j\le 2R^2),\label{eq:escape2}\\
+ Y^z_j&\notin\Lambda^+ &&(r^4\le j\le 2R^2).\label{eq:escape3}
+\end{align}
+An empty time requirement is vacuous. Put
+\[
+ \projCap_{u,r}(A)=\sum_{z\in A\cap\Lambda^+}p_{u,r}(z,A).
+\]
+Only the individual probabilities need to decrease on extending \(A\).
+
+\begin{lemma}[Upper bound along the local walk]\label{lem:capup}
+With failure probability at most \(\exp(-c(\log R)^4)\), for all
+\(u,r\) as above and all \(t<\tau_R\),
+\begin{equation}\label{eq:capup}
+ \projCap_{u,r}(A_t)\le r^4(\log R)^4 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix \(u,r\). For each residue class of times modulo \(r^4\), take all slots
+\(i<\tau_R\) in that class at which a projected point in \(\Lambda^+\)
+is visited for the first time. Use the weight \(p_{u,r}(Y_i,A_i)\)
+known before departure. At such a slot the physical site is fresh.
+We can run a virgin comparison from the current site with future
+variables. The escape probability for that particular lift is at least
+the weight by the infimum over offsets. On \eqref{eq:escape1} it avoids the projected history,
+so agrees throughout with the local walk and makes no exit from the
+domain. By \eqref{eq:escape3} no next selected slot in the class can
+occur through time \(i+2R^2\), also when \(r^4>2R^2\) by spacing.
+Thus \eqref{eq:escape2} guarantees the progress of
+Lemma~\ref{lem:trials}.
+
+Apply that lemma with \(H=(\log R)^4\) and sum the exceptional
+probabilities over the polynomially many choices of \(u,r\) and
+residue class. Every \(z\in A_t\cap\Lambda^+\) was counted at its first
+visit, when the trace was a subset of \(A_t\). Its weight there is at
+least \(p_{u,r}(z,A_t)\). Summing the bounds over the \(r^4\) residue
+classes proves the claim simultaneously in \(t\).
+\end{proof}
+
+\subsection{A deterministic lower bound for sparse projected sets}
+
+\begin{lemma}\label{lem:caplow}
+Suppose \(A\subseteq B(6R)\) and
+\begin{equation}\label{eq:thin}
+ |A\cap B(v,s)|\le s^\kappa+1
+ \quad (v\in B(2R),\ r_{\min}\le s\le R,\ s\ \text{integer}).
+\end{equation}
+For every \(u,r\) as above, for large \(R\),
+\begin{equation}\label{eq:caplow}
+ |A\cap\Lambda|\le 1+r^3\projCap_{u,r}(A).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We give the details of the comparison, in particular how the costs
+depend on the local radius \(r\). Constants and size thresholds in this
+proof are independent of \(u,r,R,A\).
+
+\smallskip
+\noindent\emph{Step 1. Paths separating from \(A\).}
+Fix \(x\in A\cap\Lambda\) and put \(t_0=\floor{r^2/8}\).
+With probability at least a constant \(c_2>0\) the virgin path \(Y^x=Y^{x,0}\)
+has the following properties.
+\begin{align}
+ Y^x_j&\in B(x,r/4) &&(0\le j\le t_0),\label{eq:early}\\
+ Y^x_j&\in B(2.98R) &&(t_0\le j\le3R^2),\label{eq:outer}\\
+ Y^x_j&\in B(R/2) &&(0.9R^2\le j\le3R^2),\label{eq:inner}\\
+ \dist(Y^x_j,A)&>4j^{2\theta} &&(t_0\le j\le3R^2),\label{eq:thinavoid}\\
+ \dist(Y^x_j,\Lambda^+)&>4j^{2\theta} &&(r^4/2\le j\le3R^2).\label{eq:late}
+\end{align}
+Here \(\dist\) denotes sup norm distance.
+
+First impose the first three requirements using two independent pieces.
+In the first \(t_0\) steps follow, to within \(r/32\), a line from \(x\)
+to the point obtained by moving each coordinate toward zero by \(r/8\)
+or until it reaches zero. At its end the norm is at most
+\(2R+r-r/8+r/32\le 2.907R\).
+On the independent second piece follow a line from this actual endpoint
+to zero, arriving at time \(\floor{3R^2/4}\) of the full path and then
+staying near zero, with tolerance \(R/32\). Both events have probability
+bounded below, the second conditionally on the first, by
+Corollary~\ref{cor:labels} since the rescaled slopes are bounded
+and the offset at the split can be arbitrary.
+Use \(\Cc(3R^2)\) at \(t_0\) to transfer to \(Y^x\), at position cost
+\(2(3R^2)^a+1=o(R)\) on the second piece and zero on the first, outside
+an event of probability \(o(1)\). The stated margins suffice.
+
+For \eqref{eq:thinavoid}, on \eqref{eq:outer} points of \(A\) within
+\(4j^{2\theta}\) of \(Y^x_j\) must be in \(B(3R)\), since
+\((3R^2)^{2\theta}=o(R)\). Also they are within \(r+j+4j^{2\theta}\)
+of \(u\), hence within \(3j\) for large \(r\) since \(j\ge t_0\).
+If \(3j\le R\), \eqref{eq:thin} bounds the number of candidates by
+\(Cj^\kappa\). If \(3j>R\), cover \(B(3R)\) by a bounded number of
+radius \(R\) cubes with centres in \(B(2R)\) to get the same bound.
+The number of projected points in all their \(4j^{2\theta}\)
+neighbourhoods is at most \(Cj^{\kappa+2\theta D}\). By the point
+bound in Corollary~\ref{cor:labels} the probability of failure of
+\eqref{eq:thinavoid} together with \eqref{eq:outer} is at most
+\[
+ C\sum_{j\ge t_0} j^{\kappa+2\theta D-p}=o(1)
+ \qquad(r\to\infty).
+\]
+These and similar sums majorize only the terms through the indicated
+horizon, with numerical upper bounds summed to infinity.
+For \eqref{eq:late}, since \(j\ge r^4/2\), use Corollary~\ref{cor:labels}
+directly on the cube of radius \(2r+4j^{2\theta}\le C j^{1/4}\)
+about \(u\). The error is at most
+\(C\sum_{j\ge r^4/2}(j^{-D/4}+j^{-p})=o(1)\).
+This proves the claim. Denote the event \eqref{eq:early}--\eqref{eq:late}
+by \(G_x\).
+
+\smallskip
+\noindent\emph{Step 2. The last exit at distance \(\ell\).}
+Take \(\ell\) to be the largest power of two at most \(r^\theta\).
+On \(G_x\) let
+\[
+ t=1+\max\{j\le3R^2:\dist(Y^x_j,A)\le\ell\},\qquad y=Y^x_t .
+\]
+This is defined because \(x\in A\), and \(\ell+1\le t\le t_0\) by
+the step bound and \eqref{eq:thinavoid}. Also \(y\in B(u,5r/4)\),
+\(B(y,\ell)\cap A=\varnothing\), and the preceding point is at distance at most \(\ell\) from \(A\).
+Join that point to \(y\) by an axial path that changes each differing
+coordinate once. On this path take the first \(w\) at distance
+greater than \(\ell\) from \(A\), with predecessor \(w'\). Then
+\(\norm{w-y}\le1\). If \(z\in A\) satisfies \(\norm{z-w'}\le\ell\),
+then \(z\) is outside the empty cube \(B(w,\ell)\) and its axial
+neighbour \(z+(w-w')\) is inside. For each possible \(y\) fix
+deterministically one such pair \(w=w(y),z=z(y)\) using only \(A,y,\ell\),
+by choosing among all pairs with \(\norm{w-y}\le1\), \(B(w,\ell)\)
+empty of \(A\), and \(z\in A\) having an axial neighbour inside.
+In particular \(z\in A\cap\Lambda^+\), since \(\ell+2<3r/4\).
+A given \(z\) serves at most \(C\ell^D\) different points \(y\).
+
+\smallskip
+\noindent\emph{Step 3. Independent prefixes and a common continuation.}
+Fix \(x,t,y\) as above and write \(G_{x,t,y}\) for the part of \(G_x\)
+with this last exit time and point. We do not condition on
+\(G_{x,t,y}\). Use independent first pieces of lengths \(t\) and
+\(m=m(z,w,\ell)\) from Lemma~\ref{lem:entry}, respectively for \(Y^x\)
+and \(Y^z=Y^{z,\alpha}\) with any fixed \(\alpha\). Then supply both paths with the same independent sequence
+of time variables for their respective continuations, preserving each
+path's own history. From this last sequence also run a virgin path
+with unrounded projected displacements \(W_s\) from 0. Use enough variables for \(Y^x\) to time
+\(3R^2\) and \(Y^z\) to time \(2R^2\). Here \(t+2R^2\le3R^2\).
+
+Except on an event of probability at most \(\exp(-c(\log r)^2)\),
+for all integers \(0\le s\le 2R^2-m\),
+\begin{align}
+ \norm{Y^x_{t+s}-Y^x_t-W_s}&\le 2(t+s)^a+1,\label{eq:err1}\\
+ \norm{Y^z_{m+s}-Y^z_m-W_s}&\le 2(m+s)^a+1.\label{eq:err2}
+\end{align}
+Indeed apply \(\Cc(t+s)\) and \(\Cc(m+s)\) for the respective splits
+allowing one unit for rounding in each estimate, and use a union
+bound over \(s\). The sum of
+\(\exp(-0.01(\log j)^2)\) from \(j\ge b\) is at most
+\(\exp(-c(\log b)^2)\) for large \(b\), by comparison to
+\(j^{-2}\exp(-0.005(\log b)^2)\). Both starting lengths are
+at least a positive power of \(r\). In particular there is no factor
+depending on \(R\) in this error bound.
+
+Let \(E\) be the entry event in \eqref{eq:enter} for \(Y^z\).
+On \(G_{x,t,y}\cap E\) with \eqref{eq:err1}--\eqref{eq:err2} the two
+translated endpoints satisfy
+\begin{equation}\label{eq:paired}
+ \norm{Y^z_{m+s}-Y^x_{t+s}}
+ \le \ell/2+3+2(t+s)^a+2(m+s)^a .
+\end{equation}
+The extra three units cover the two rounding errors and
+\(\norm{w-y}\le1\). Until time \(m\) the positive steps of \(Y^z\) are in the empty
+cube, contained in \(B(5R)\). If \(t+s\le t_0\), the right hand side of
+\eqref{eq:paired} is less than \(\ell\) for large \(r\), as
+\(m\le\ell^2\) and \(2a<\theta\). By the last exit, \(Y^x_{t+s}\)
+is at distance greater than \(\ell\) from \(A\).
+If \(j=t+s\ge t_0\), that right hand side is less than \(j^{2\theta}\)
+for large \(r\), since \(m\le t_0\) and \(\ell\le r^\theta\).
+Use \eqref{eq:thinavoid} in this case. The errors are \(o(R)\)
+throughout, so \eqref{eq:early} and \eqref{eq:outer} imply the required
+outer containment. When \(m+s\ge R^2\), we have \(t+s\ge 0.9R^2\)
+for large \(R\), and \eqref{eq:inner} applies. When \(m+s\ge r^4\)
+we can use \eqref{eq:late}, since \(t+s\ge r^4-m\ge r^4/2\).
+Thus \(Y^z\) satisfies \eqref{eq:escape1}--\eqref{eq:escape3}.
+
+The event \(E\) is independent of the entire \(Y^x\), while the event
+\(Y^x_t=y\) is independent of the entire \(Y^z\).
+In detail, \(G_{x,t,y}\cap E\) has probability at least
+\(\ell^{-\beta}\PP(G_{x,t,y})\). Outside the error event it implies
+both \(Y^x_t=y\) and successful escape by \(Y^z\).
+Hence the probability of the intersection is bounded above by
+\(\PP(Y^x_t=y)\) times the escape probability at offset \(\alpha\),
+plus the error probability. The lower bound and the error bound are
+uniform in \(\alpha\), so taking the infimum proves
+\begin{equation}\label{eq:transport}
+ \ell^{-\beta}\PP(G_{x,t,y})
+ \le \PP(Y^x_t=y)\,p_{u,r}(z(y),A)+\exp(-c(\log r)^2).
+\end{equation}
+Both independences are between the indicated disjoint driving
+variables. Histories after a split are compared by \(\Cc\), with its
+exceptional probability paid before restricting to the last exit.
+
+\smallskip
+\noindent\emph{Step 4. Summation.}
+For each \(t,y\),
+\(\sum_{x\in A\cap\Lambda}\PP(Y^x_t=y)\le1\) by translation invariance
+of the label displacement law with offset zero. There are at most \(r^2\) times,
+and at most \(C\ell^D\) choices of \(y\) per \(z\).
+The total number of triples \(x,t,y\) is polynomial in \(r\) with
+fixed exponent, as both \(x\) and \(y\) lie in \(B(u,2r)\).
+Summing \eqref{eq:transport} therefore gives
+\[
+ c_2|A\cap\Lambda|\le
+ C r^2\ell^{D+\beta}\projCap_{u,r}(A)+o(1).
+\]
+This implies \eqref{eq:caplow} since \(\theta(D+\beta)<1/100\)
+and \(r_{\min}\to\infty\). All errors in this comparison were for a fixed
+deterministic \(A\), with uniform bounds, so the resulting inequality
+holds for every set in \eqref{eq:thin}.
+\end{proof}
+
+\subsection{Holes and occupation}
+
+\begin{proposition}\label{prop:holes}
+Assume \(\Cc_{\le 4R^2}\). For large \(R\), the following two
+conclusions hold together with probability at least
+\(1-\exp(-c(\log R)^4)\).
+\begin{enumerate}[(i)]
+\item For every \(t<\tau_R,\ u\in B(2R)\) and integer \(r_{\min}\le r\le R\),
+\begin{equation}\label{eq:noheavy}
+ |A_t\cap B(u,r)|\le r^\kappa.
+\end{equation}
+\item At every \(u\in B(2R)\) the total number of slots over \(u\)
+before \(\tau_R\) is at most
+\begin{equation}\label{eq:occupation}
+ \exp(C\sqrt{\log R}) .
+\end{equation}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Use first the simultaneous event of Lemma~\ref{lem:capup}.
+If \eqref{eq:noheavy} first fails at time \(t<\tau_R\), then
+\(A_t\) satisfies \eqref{eq:thin}, since each slot adds at most
+one projected point. At a violating cube Lemma~\ref{lem:caplow} gives
+\[
+ r^\kappa<|A_t\cap B(u,r)|
+ \le 1+r^7(\log R)^4\le1+r^{15},
+\]
+which is impossible for large \(R\). This proves (i).
+
+Use also Lemma~\ref{lem:fibre} with \(b=(\log R)^4\) on all
+ordered neighbouring pairs of the local cube. This costs at most
+\(\exp(-c(\log R)^4)\) by a union bound. For any finite
+\(1\le n\le\tau_R\), at most \(r_{\min}^\kappa\) projected points of
+\(B(u,r_{\min})\) occur in the first \(n\) slots. Since \(D>\kappa\)
+there is a point \(w\) there with \(L_n(w)=0\). Apply
+\eqref{eq:propagate} along a path of at most \(D r_{\min}\) steps inside
+that cube. It gives
+\[
+ L_n(u)\le C^{D r_{\min}}(1+(\log R)^4)
+ \le\exp(C'\sqrt{\log R}).
+\]
+This bound for all such finite \(n\) proves (ii), also when
+\(\tau_R=\infty\).
+\end{proof}
+
+\section{Many relaxed slots in local walks}\label{sec:blocks}
+
+We prove the large-radius induction step for \(\Hh(R)\).
+As in Section~\ref{sec:capacity}, use a fixed projection admissible
+at \(4R^2\), with labels relative to the centre.
+
+The first assertion concerns a set of candidate slots, regardless
+of whether the cubes around them overlap. It fixes the remaining
+smallness condition on the avoidance error \(\eta\).
+
+\begin{lemma}\label{lem:union}
+Assume \(\Cc_{\le 4R^2}\) and the avoidance conditions.
+Let \(1\le r\le R/30\) and let \(U\subseteq B(1.6R)\) be the union of
+\(k\ge1\) boxes of radius \(2r\). There are constants \(c_3,C_3>0\)
+such that at any \(R\)-relaxed slot \(t\) with \(Y_t\in U\), given
+\(\Fil_t\), with probability at least \(c_3\) we have
+\begin{align}
+ Y_{t+j}&\in B(R) \qquad(R^2\le j\le 2R^2),\label{eq:spend}\\
+ \sum_{j=0}^{2R^2}\ind_{\{Y_{t+j}\in U\}}&<J,\qquad
+ J=\ceil{C_3 r^2 k^{8/D}}.\label{eq:union}
+\end{align}
+This holds for all large \(R\) if \(\eta\) is sufficiently small
+depending only on the tube estimate.
+\end{lemma}
+\begin{proof}
+For a virgin walk from \(X_t\), write \(y=Y_t\).
+Follow the line in projection from \(y\) to \(y/2\) up to time \(R^2\)
+and then stay near \(y/2\) up to \(2R^2\), with tolerance \(R/10\).
+By Corollary~\ref{cor:labels} the probability is at least a fixed \(c_4>0\).
+The projection stays in \(B(y,R)\subset B(6R)\) and satisfies
+\eqref{eq:spend}. Fix
+\begin{equation}\label{eq:eta}
+ 0<\eta<\min(1/8,c_4/4).
+\end{equation}
+By Lemma~\ref{lem:avoid} the loss for contact with the earlier
+physical trace on this tube is at most \(\eta\).
+
+For the virgin walk, Corollary~\ref{cor:labels} bounds the expected count in
+\eqref{eq:union} by
+\[
+ 1+\sum_{j\ge1}\min\{1,Ck(r^D j^{-D/2}+j^{-p})\}
+ \le C'(r^2 k^{2/D}+k^{1/p})\le C'' r^2 k^{8/D}.
+\]
+Indeed for \(\alpha>1,\ A\ge1\) split the sum of
+\(\min(1,A j^{-\alpha})\) at \(A^{1/\alpha}\).
+Choose \(C_3\) so the loss for a count at least \(J\) is at most
+\(c_4/4\), by Markov's inequality. On the remaining event the virgin
+comparison gives the actual continuation, so we can take \(c_3=c_4/2\).
+\end{proof}
+
+\begin{proposition}\label{prop:Hstep}
+For all sufficiently large \(R\), set \(r=\ceil{R^\delta}\).
+Assume \(r\ge R_0,\ r\ge s_0\), the avoidance conditions including
+\eqref{eq:eta}, \(\Cc_{\le4R^2}\) and \(\Hh(r)\).
+Then \(\Hh(R)\) holds. The size threshold for \(R\) can be chosen
+independently of \(M\).
+\end{proposition}
+\begin{proof}
+Take \(R\) large enough that \(r_{\min}\le r\le R/30\). Since
+\(\Cc_{\le4R^2}\) holds, Lemma~\ref{lem:mean} makes the same projection
+admissible at \(4r^2\), increasing the threshold if necessary.
+This is why \(\Hh(r)\) applies to restrictions with the same labels.
+Use the grid of centres
+\[
+ \Q=(r\Z)^D\cap B(1.5R),\qquad K=\ceil{(\log R)^6}.
+\]
+The cubes \(B(v,r)\), \(v\in\Q\), cover \(B(R+h_R)\) and each
+\(B(v,6r)\) lies strictly inside \(B(6R)\).
+Call \(v\) bad if the restriction to \(B(v,6r)\) witnesses a
+failure of the local condition at radius \(r\). Otherwise call it good.
+Call \(v\) exhausted if there are at least \(S_r\) slots over
+\(B(v,r)\) before \(\tau_R\).
+
+On the event of Proposition~\ref{prop:holes}, whenever a complete
+local test window starting over \(B(v,r)\) is taken before
+\(\tau_R\), a locally \(r\)-relaxed slot in that window is
+\(R\)-relaxed globally in the larger walk. Indeed the window stays
+over \(B(v,2r)\), the positions are in \(B(2R)\), and all the earlier
+sites above each required \(r\)-neighbourhood were retained in the
+restriction. This includes all visits to the current physical site.
+For integer radii \(s>r\) through \(R\), \eqref{eq:noheavy} gives
+\eqref{eq:proj}. In using local windows here, there is no time
+compression within the window because \(h_r\le r\).
+
+\smallskip
+\noindent\emph{Few bad centres.}
+Partition \(\Q\) by the residue classes of \(v/r\) modulo 14
+coordinatewise. Within each class the cubes \(B(v,6r)\) are disjoint.
+If there are at least \(K\) bad centres, some class contains at least
+\(k_0=\ceil{K/14^D}\) of them. By Lemma~\ref{lem:product} and a
+union bound the probability is at most
+\[
+ 14^D |\Q|^{k_0}\exp(-k_0(\log r)^2)
+ \le \exp(-c(\log R)^8)
+\]
+for sufficiently large \(R\). Here \(\log|\Q|\le C\log R\) whereas
+\(\log r\ge\delta\log R\).
+
+\smallskip
+\noindent\emph{Few good exhausted centres.}
+Take any fixed set of \(K\) distinct centres, if there are that many,
+and let \(U\) be the union of their cubes \(B(v,2r)\). It is contained
+in \(B(1.6R)\). Suppose all of them are good and exhausted and the
+event of Proposition~\ref{prop:holes} holds. Each supplies at least
+\(S_r-h_r\) starts, among its first \(S_r\) visits, for windows of
+\(h_r\) slots completed by the time of those \(S_r\) visits. More
+precisely, one may take the first \(S_r-h_r\) visits, as there remain
+at least \(h_r\) visits after each such start. The windows are valid
+both for the smaller budget and before \(\tau_R\). Each has at least
+\(0.9h_r\) globally \(R\)-relaxed slots, all over \(U\). A slot is
+in at most \(h_r\) such windows per centre, and in the doubled
+cubes of at most \(5^D\) centres. Consequently the total number
+of \(R\)-relaxed slots over \(U\) before \(\tau_R\) is at least
+\begin{equation}\label{eq:many}
+ c K S_r.
+\end{equation}
+
+Without conditioning on these events, select the first \(R\)-relaxed
+slot over \(U\) before \(\tau_R\). After selecting \(\sigma_i\),
+take for \(\sigma_{i+1}\) the next such slot \(t\) for which
+\([\sigma_i,t)\) contains at least \(J\) slots over \(U\), using
+\eqref{eq:union} with \(k=K\). End the selection if there is no
+further such slot. These are stopping slots. By Lemma~\ref{lem:union}
+each selected slot has conditional probability at least \(c_3\) of
+progress in Lemma~\ref{lem:trials}. In fact on the event in
+Lemma~\ref{lem:union} the next selection, if any, must come after
+\(2R^2\) steps have elapsed and \eqref{eq:spend} has occurred.
+
+Each selection accounts for at most \(J\) eligible slots before the
+next selection or the end. Hence \eqref{eq:many} forces at least
+\(c K S_r/J\) selections. Their total weight with \(p_i=c_3\) at
+each finite selection is then at least
+\[
+ c'K^{1-8/D}(\log r)^3 .
+\]
+By Lemma~\ref{lem:trials}, taking a threshold half this large,
+the probability for this fixed family, on the event of
+Proposition~\ref{prop:holes}, is at most
+\(\exp(-c K^{1-8/D}(\log r)^3)\). The union bound costs at most
+\(|\Q|^K\le\exp(C K\log R)\). Since \(3+6(1-8/D)>8\), the resulting
+probability is at most \(\exp(-c(\log R)^8)\) for large \(R\).
+
+\smallskip
+\noindent\emph{Filling a window.}
+Except on a combined event of probability at most
+\(\exp(-c(\log R)^4)\), Proposition~\ref{prop:holes} holds and fewer
+than \(2K\) centres are bad or exhausted. Call their inner cubes
+exceptional. By \eqref{eq:occupation} the total number of slots
+before \(\tau_R\) above the union of exceptional cubes is bounded by
+\begin{equation}\label{eq:exception}
+ B_*:=2K(2r+1)^D\exp(C\sqrt{\log R})=R^{a/100+o(1)} .
+\end{equation}
+Here the exponent comes from \(D\delta=a/100\).
+
+Take any \([t,t+h_R)\) in the assertion of \(\Hh(R)\). All its slots
+are over \(B(R+h_R)\). Scan from left to right. Skip slots above
+exceptional cubes one by one. At any other slot for which at least
+\(h_r\) slots remain including that slot, choose a covering inner
+cube of a good unexhausted centre and take the next \(h_r\) slots as
+one interval, starting at that slot. This interval is fully recorded
+in the restriction and within its smaller budget, since even up to the
+end of the large window there are fewer than \(S_r\) visits to that
+inner cube. It has at least \(0.9h_r+1\) globally \(R\)-relaxed slots.
+At the end discard fewer than \(h_r\) leftover slots. For the number
+\(m\) of intervals taken,
+\[
+ mh_r\ge h_R-B_*-h_r,\qquad
+ m\ge (h_R-B_*-h_r)/h_r\gg B_*+h_r+1.
+\]
+The last ratio tends to infinity after division by \(B_*+h_r+1\)
+because \(h_R=R^{a/4+o(1)}\),
+\(h_r=R^{\delta a/4+o(1)}\) and \eqref{eq:exception} holds.
+It follows that \(m(0.9h_r+1)\ge0.9h_R+1\).
+This holds for all the tested windows simultaneously. The combined
+exceptional probability is below \(\exp(-(\log R)^2)\) for large
+\(R\), proving \(\Hh(R)\).
+\end{proof}
+
+\section{Closing the induction and proving the range law}\label{sec:finish}
+
+\subsection{Order of choices}
+
+We spell out how to obtain a single finite lower bound on the dimension.
+\begin{enumerate}
+\item Fix \(D,\kappa,p\) as in Section~\ref{sec:setup}.
+The estimates of Section~\ref{sec:analytic} under \(\Cc_{\le T}\)
+are uniform over \(0<a\le 10^{-3}\) once \(d\) exceeds a fixed
+bound. In particular the finite comparisons in
+Lemmas~\ref{lem:moments} and \ref{lem:entry} only require fixed
+horizons. Use the resulting \(\beta\) to set \(\theta,a,\delta\)
+by \eqref{eq:exponents}.
+\item The constant \(c_4\) in Lemma~\ref{lem:union} comes from
+Corollary~\ref{cor:labels} alone. Choose \(\eta\) by \eqref{eq:eta}, and
+then \(s_0\) by Lemma~\ref{lem:avoid}. Fix \(R_0\ge s_0\) large
+enough that \(10\le h_R\le R\) for all \(R\ge R_0\).
+\item Choose \(n_*\) so that the size conditions in
+Proposition~\ref{prop:Cstep} hold for \(n>n_*\), including
+\(\floor{\sqrt n/4}\ge R_0\). Choose \(R_*\ge R_0\) so that
+all size conditions in Proposition~\ref{prop:Hstep} hold for
+\(R>R_*\), including \(R_0\le\ceil{R^\delta}<R\)
+and the size requirement for Lemma~\ref{lem:mean} at the smaller
+horizon.
+These choices are independent of \(M\). Indeed the only use of \(M\)
+in the two steps, apart from inheritance of the local test on the same
+set of sites, is through the prescribed fixed error \(\eta\) in
+Lemma~\ref{lem:avoid}. In particular \eqref{eq:thin} is an assertion
+about the projected trace which was obtained at a first violation
+using \(\Cc_{\le 4R^2}\) alone.
+\item Apply Proposition~\ref{prop:base} on \([R_0,R_*]\), fixing \(M\).
+Finally increase the lower bound on \(d\) to ensure that proposition,
+the avoidance conditions with this \(M\), and \(\Cc_{\le n_*}\) by
+the fixed-time comparison in Section~\ref{sec:setup}, as well as all
+earlier dimension requirements.
+\end{enumerate}
+
+For each such \(d\), use strong induction on integer \(n\ge1\).
+At time \(n\) prove \(\Cc(n)\), using the finite start or
+Proposition~\ref{prop:Cstep}. The required smaller local assertion
+has index \(4\floor{\sqrt n/4}^2<n\). Then, if \(n=4R^2\) with
+\(R\ge R_0\), prove \(\Hh(R)\) by the finite start or
+Proposition~\ref{prop:Hstep}. The latter can now use \(\Cc_{\le n}\)
+and the local assertion at \(r<R\), already available.
+All statements about local walks bound failure for each fixed
+admissible projection. No simultaneous event over projections has
+been used. This proves all the assertions.
+
+\subsection{Transience}
+
+Fix any one projection, the same for every time. For any fixed
+\(z\in\Z^D\), Corollary~\ref{cor:labels} gives
+\(\sum_{n\ge1}\PP(Y_n=z)\le C\sum_{n\ge1}n^{-p}<\infty\).
+Almost surely every projected point is visited only finitely often,
+by countability. This proves transience in physical space as well.
+
+As a consequence we can also bound the first return directly. Writing
+\(T_0^+=\inf\{j>0:X_j=0\}\), we have
+\[
+ \PP(T_0^+<\infty)\le\sum_{j\ge1}\PP(X_j=0)
+ \le\sum_{j\ge1}\min\left\{\frac{j(j+1)}{2q},\,Cj^{-p}\right\}
+ \ \longrightarrow\ 0\qquad(d\to\infty).
+\]
+In fact a return by \(j\) requires a first repeat by \(j\), for which
+the physical simple random walk comparison applies. The second bound
+in the minimum uses \(X_j=0\Rightarrow Y_j=0\) and is summable
+uniformly in \(d\).
+
+\subsection{Convergence of the range}
+
+Put \(Z_n=\sum_{j=0}^{n-1} F_j\) and \(f(n)=\E Z_n\).
+Here \(Z_n=|\{X_0,\ldots,X_{n-1}\}|\).
+Since \(\Cc(n)\) counts disagreements of the freshness indicators,
+\begin{equation}\label{eq:add}
+ |f(n)-f(m)-f(n-m)|
+ \le n^a+n\exp(-0.01(\log n)^2)\le C n^{1/1000}
+\end{equation}
+for all splits, uniformly in \(d\) above our threshold.
+For each \(n\ge1\), the sequence \(2^{-j}f(2^jn)\) converges by
+summing \eqref{eq:add} over doublings. Its limit \(g(n)\) satisfies
+\(|f(n)-g(n)|\le C' n^{1/1000}\).
+Applying \eqref{eq:add} to multiples by \(2^j\), dividing by \(2^j\)
+and taking limits shows \(g(n+m)=g(n)+g(m)\).
+Thus \(g(n)=v_{d,\sigma} n\), with \(0\le v_{d,\sigma}\le 1\). In particular
+\begin{equation}\label{eq:uniformv}
+ |f(n)/n-v_{d,\sigma}|\le C' n^{-0.999}.
+\end{equation}
+
+For the almost-sure statement take \(k=\floor{n^{1/4}}\) pieces of
+length \(m=\floor{n/k}\) and a remainder as in
+Lemma~\ref{lem:small}. Outside the exceptional event of
+\eqref{eq:repeat}, \(Z_n\) differs from the sum of the \(k\)
+independent virgin \(Z_m\)'s by at most \(kn^a+k\).
+The sum has mean \(kf(m)\) and variance at most \(km^2\).
+After division by \(n\), its mean tends to \(v_{d,\sigma}\) and the variance
+is \(O(n^{-1/4})\). On the subsequence \(n=j^8\), Chebyshev's
+inequality and the first Borel--Cantelli lemma, also for the
+summable errors in \eqref{eq:repeat}, give \(Z_n/n\to v_{d,\sigma}\) almost
+surely. Since \(Z_n\) is nondecreasing and consecutive terms of the
+time subsequence have ratio tending to one, the convergence holds at
+all times.
+
+For positivity one can use directly the window estimate in the proof
+of Proposition~\ref{prop:Cstep}. With \(r=\floor{\sqrt n/4}\), the
+probability tends to one that each complete window of \(h_r\) slots
+has at least \(0.9h_r\) fresh slots. Taking disjoint successive windows
+gives \(Z_n\ge0.9(n-h_r)\) on this event. Taking expectations and
+using \eqref{eq:uniformv} gives \(v_{d,\sigma}\ge0.9\), since \(h_r=o(n)\).
+Moreover, for every fixed \(n\), \(f(n)/n\to 1\) as \(d\to\infty\)
+uniformly in \(\sigma\) by the physical simple random walk comparison.
+The uniform bound
+\eqref{eq:uniformv} shows \(\inf_\sigma v_{d,\sigma}\to1\). The range including \(X_n\)
+differs from \(Z_n\) by at most one, completing the proof of
+Theorem~\ref{thm:main}.
+
+\section*{Provenance of this text}
+
+\textbf{How the text was produced.} It was written on 12 December 2026 by an AI agent (GPT-6.3 Astra) run by Ahmed Bou-Rabee. The method follows Elboim and Kozma \cite{EK}.
+
+\textbf{This copy.} It differs from the checked source only by three comment lines at the top, the label at the top of each page, the notice on page 1 and this section. No statement and no proof was changed. The SHA-256 of the checked source is
+\begin{center}\footnotesize\texttt{46ca508dab8ea22d57a3eee71201ecf3675304f565d8de53a74fc6d2b46d6fe9}.\end{center}
+
+\textbf{What has been checked.} The only check of the whole text is that of the agent that wrote it, in the file \texttt{all-orders-high-d-check.md} beside this text. No separate referee report covers this text as a whole: the referee of the companion paper on paired orders compared the two sources and gave no separate verdict on this one. No person has verified the proofs, and there is no formal proof of them.
+
+\textbf{How to cite this text.} Do not cite this text as a paper by Bou-Rabee, who is not its author. Cite it as an AI-generated text, with the repository and the version date:
+\begin{verbatim}
+@misc{ai-rotor-all-orders,
+  author       = {{AI-generated text, unverified}},
+  title        = {Uniform rotors in high dimensions with an arbitrary
+                  common cyclic order},
+  howpublished = {\url{https://github.com/nitromannitol/ARW-Critical}},
+  note         = {Produced with AI agents run by A. Bou-Rabee.
+                  Version of 12 December 2026},
+  year         = {2026}
+}
+\end{verbatim}
+The double braces around the author make BibTeX print it as a single label.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BP}
+A. Bou-Rabee and Y. Peres,
+\emph{Eulerian walkers on \(\Z^2\) have range exponent \(2/3\)},
+\href{https://arxiv.org/abs/2608.23545v1}{arXiv:2608.23545v1}, 2026.
+\bibitem{EK}
+D. Elboim and G. Kozma,
+\emph{Once-reinforced random walk in high dimensions},
+\href{https://arxiv.org/abs/2601.17972v1}{arXiv:2601.17972v1}, 2026.
+\end{thebibliography}
+\end{document}
