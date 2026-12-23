@@ -1,0 +1,49 @@
+import RandomSandpile.Defs.Odometer
+import RandomSandpile.Proofs.Sec3.RecurrentOfToppled
+import RandomSandpile.Proofs.Sec5.HarnackQuadratic
+import RandomSandpile.Proofs.Sec5.MuBounded
+import RandomSandpile.Proofs.Sec5.MuConvergenceRestrict
+import RandomSandpile.Proofs.Sec6.StrictConcavityBall
+import RandomSandpile.Proofs.Sec7.Compactness
+import RandomSandpile.Proofs.Sec7.ConfinementLayer
+import RandomSandpile.Proofs.Sec7.MainTheoremUInterior
+import RandomSandpile.Proofs.Sec7.OneDimToppling
+import RandomSandpile.Proofs.Sec7.PegdenSmartRegularityFinite
+import RandomSandpile.Proofs.Sec9.OpenBoundaryMaxPrinciple
+import RandomSandpile.Proofs.Sec9.RecurrentCommonZero
+import RandomSandpile.Proofs.Sec9.RecurrentInteriorMax
+import RandomSandpile.Proofs.Sec9.RecurrentLowerConvergence
+import RandomSandpile.Proofs.Sec9.RecurrentMonotone
+import RandomSandpile.Proofs.Sec9.RecurrentMuStar
+import RandomSandpile.Proofs.Sec9.RecurrentToppledComparison
+import RandomSandpile.Steps.Sec5.MuConvergence
+
+/-!
+The axioms of the library facts that the proofs use.
+-/
+
+#print axioms RandomSandpile.isLeast_freeOdometer
+#print axioms RandomSandpile.isLeast_openOdometer_of_finite
+#print axioms RandomSandpile.toppledNoForbidden
+#print axioms RandomSandpile.harnackQuadratic
+#print axioms RandomSandpile.supGradVolumeLe
+#print axioms RandomSandpile.stabilizingRestrict
+#print axioms RandomSandpile.StrictConcavityBall.isLipschitzDomain_ball
+#print axioms RandomSandpile.freeOdometerLapBound
+#print axioms RandomSandpile.freeOdometerUpperBound_of_oneDim
+#print axioms RandomSandpile.neg_le_lap_freeOdometer
+#print axioms RandomSandpile.card_le_volume
+#print axioms RandomSandpile.FreeMaxPrinciple.freeOdometer_finite_support
+#print axioms RandomSandpile.FreeMaxPrinciple.freeOdometer_restrict_locLegal
+#print axioms RandomSandpile.FreeMaxPrinciple.isLegal_of_isLeast_univ
+#print axioms RandomSandpile.oneDimToppling
+#print axioms RandomSandpile.PegdenSmartRegularity.freeOdometer_stabilizing_nonempty
+#print axioms RandomSandpile.OpenMaxPrinciple.div_pow_tendsto_zero
+#print axioms RandomSandpile.OpenMaxPrinciple.openOdometer_isLegal
+#print axioms RandomSandpile.recurrent_common_zero
+#print axioms RandomSandpile.ae_recurrent_ball_mass_vanishing
+#print axioms RandomSandpile.muStarRecurrent_convergence
+#print axioms RandomSandpile.muRecurrentBar_mono
+#print axioms RandomSandpile.recurrentMuStarEquality
+#print axioms RandomSandpile.isRecurrentFunction_of_toppled_locLegal
+#print axioms RandomSandpile.measurable_of_eqOn_finite
