@@ -8,9 +8,11 @@ def statements(f):
 c, s = statements("Challenge.lean"), statements("Solution.lean")
 names = ["ArwExcursionsAudit." + n for n, _ in c]
 cfg = json.loads((D / "comparator.json").read_text())
-files = ("Challenge.lean", "Vocabulary/Excursions.lean", "Vocabulary/Density.lean", "Vocabulary/Network.lean")
+files = ("Challenge.lean", "Vocabulary/Excursions.lean", "Vocabulary/PointSource.lean", "Vocabulary/Density.lean",
+         "Vocabulary/Network.lean")
 imports = [re.findall(r"^import (\S+)", (D / f).read_text(), re.M) for f in files]
 good = (len(c) == 2 and c == s and cfg["theorem_names"] == names and cfg["enable_nanoda"] is True
-        and imports == [["ArwExcursionsAudit.Vocabulary.Excursions"], ["ArwExcursionsAudit.Vocabulary.Density"],
+        and imports == [["ArwExcursionsAudit.Vocabulary.Excursions"], ["ArwExcursionsAudit.Vocabulary.PointSource"],
+                        ["ArwExcursionsAudit.Vocabulary.Density"],
                         ["ArwExcursionsAudit.Vocabulary.Network"], ["Mathlib"]])
 print(f"pair: {'OK' if good else 'DIFFERENT'} ({len(c)} theorems)"); sys.exit(not good)

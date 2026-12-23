@@ -11,6 +11,7 @@ is restated. To read what is claimed, the challenge and the vocabulary are enoug
 | --- | --- |
 | `Challenge.lean` | The theorem and the fact that its measure is a probability, each with the intentional `sorry` of a challenge. **Read this file**, with the vocabulary. |
 | `Vocabulary/Excursions.lean` | The definitions of this library that the statements use. |
+| `Vocabulary/PointSource.lean` | The definitions of the point source (`PointSource.lean`) that they use. |
 | `Vocabulary/Density.lean` | The definitions of [`arw-density`](../../arw-density) that they use. |
 | `Vocabulary/Network.lean` | The definitions of [`arw-monotonicity`](../../arw-monotonicity) that they use. |
 | `Solution.lean` | The same statements, proved from the library. |
