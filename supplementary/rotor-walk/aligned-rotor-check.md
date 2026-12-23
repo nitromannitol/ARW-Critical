@@ -4,7 +4,7 @@ This check was written by an AI model. No person has checked the proof. Part 1 i
 
 The source that was checked has SHA-256 `1d291594be81d18d89d6f960d96a31623867f61c47d234d72c589af21c5fdb89`. The check states no checksum; the closing notes of the run that wrote it record this one for the source it reviewed. The file [aligned-rotor.tex](aligned-rotor.tex) here has SHA-256 `d8e327d68d74f0a91bd6181355b0749e07e532609ff503ad673ed2f17520abb6`. It differs from the checked source by three comment lines at the top, the label on every page, the notice on page 1, the section "Provenance of this text" and the document data. In addition: sentences referring to unposted notes are removed or reworded, and the heading no longer calls the text a research manuscript.
 
-In the text below, names of files that are not in this repository are now plain words. Nothing else was changed.
+In the text below, names of files that are not in this repository are now plain words, and a conjecture is named by its content, without the name of a person. Nothing else was changed.
 
 **Part 1: check of the whole proof**
 
@@ -489,7 +489,7 @@ The decisive step is (28). Many consecutive scales can have essentially the same
 
 ## Statement and match to the question
 
-Here is the setup and theorem from `proof.tex`, lines 47–65, with only the boldface markup changed.
+Here is the setup and theorem from the checked source, lines 47–65, with only the boldface markup changed.
 
 Start \(n\) particles at the origin of \(\mathbb Z^2\). Release them one at
 a time. A particle stops at the first unoccupied vertex it reaches.
@@ -511,11 +511,11 @@ for every positive integer \(n\),
  \ \subseteq\ B(0,r+C)\cap\mathbb Z^2 .
 \]
 
-The brief asks for Nair's recorded uniform constant-distance circularity conjecture. The model in the notes on the inputs and §1 of the patch note below agrees in lattice, alignment, advance rule and order. The patch note uses the same radius in §3. The circularity note discusses the two inclusions in §§7 and 12 and also uses the center \((1/2,-1/2)\). The records give no separate more restrictive formal statement of Nair's conjecture. The theorem gives both requested inclusions for all positive integers and strengthens the inner one to positive departures. The alternate center costs at most one by the triangle inequality since its norm is \(1/\sqrt{2}\). The same slack handles equality conventions. No claim about a particular small constant, a moment bound, or a rotor pattern is required.
+The brief asks for the recorded uniform constant-distance circularity conjecture. The model in the notes on the inputs and §1 of the patch note below agrees in lattice, alignment, advance rule and order. The patch note uses the same radius in §3. The circularity note discusses the two inclusions in §§7 and 12 and also uses the center \((1/2,-1/2)\). The records give no separate more restrictive formal statement of the constant-distance circularity conjecture. The theorem gives both requested inclusions for all positive integers and strengthens the inner one to positive departures. The alternate center costs at most one by the triangle inequality since its norm is \(1/\sqrt{2}\). The same slack handles equality conventions. No claim about a particular small constant, a moment bound, or a rotor pattern is required.
 
 ## Sources and applicability
 
-Line numbers below refer to `proof.tex`. I distinguished what can be verified in the supplied sources from what the manuscript proves afresh.
+Line numbers below refer to the checked source. I distinguished what can be verified in the supplied sources from what the manuscript proves afresh.
 
 * **Circularity note, §10** (128–129, 203–262). In the circularity note, lines 321–375, the face curl is \(1-m(f)\). The right-face count and Euler's formula prove the energy inequalities for a disk of faces with fired corners. A simple circuit in a filled square encloses such a disk. For signed counts, the manuscript proves its own version from the prefix formula and acyclicity. The note leaves a question about holes open. The proof avoids that question by decomposing the perturbation into simple directed circuits and paths in a full rectangle.
 * **Patch note, §4** (129–130, 683–694). In the patch note, lines 272–292, (4.2) is the stated Hessian, with \(P=U_r/4\) and \(\zeta=z/r\ne0\). Direct differentiation of (4.1) proves it. All applications stay away from zero. No identification of a real rotor patch with a quadratic phase, or assumption about convergence in §3 of that note, enters the proof.
@@ -646,4 +646,4 @@ I found no fatal or serious issues. The following are minor.
 
 ## Coverage
 
-I checked the mathematical text of `proof.tex` line by line from the model and overview (47–135) through §§1–6 and the appendix (137–1491), including the estimates referenced across sections. I read the brief, both READMEs and the cited parts of the circularity and Hessian notes, checking the relevant formulas and proofs there. I skimmed unrelated parts of those notes and searched the other two patch records for scope. I used the numbered Markdown companions for spot checks only. I skimmed the TeX formatting and diagram, and did not independently check the PDF rendering or reproduce project experiments. The external source limitation is recorded above.
+I checked the mathematical text of the checked source line by line from the model and overview (47–135) through §§1–6 and the appendix (137–1491), including the estimates referenced across sections. I read the brief, both READMEs and the cited parts of the circularity and Hessian notes, checking the relevant formulas and proofs there. I skimmed unrelated parts of those notes and searched the other two patch records for scope. I used the numbered Markdown companions for spot checks only. I skimmed the TeX formatting and diagram, and did not independently check the PDF rendering or reproduce project experiments. The external source limitation is recorded above.

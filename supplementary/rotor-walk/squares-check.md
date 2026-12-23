@@ -2,6 +2,8 @@
 
 These reports were written by AI models. No person has checked the proofs.
 
+In the reports below, names of files that are not in this repository are plain words, and a conjecture is named by its content, without the name of a person.
+
 [squares.tex](squares.tex), SHA-256 `e7996401520127a9f00d38311c0959ce3b23ce6959afbfc268c01a8b44668715`, was put together by script from three texts. **The merged text as a whole was compared with its sources by script and was not checked again.**
 
 | Part of squares.tex | source | SHA-256 of the checked source | check |
@@ -531,7 +533,7 @@ for every positive integer \(n\),
  \ \subseteq\ B(0,r+C)\cap\mathbb Z^2 .
 \]
 
-The brief asks for Nair's recorded uniform constant-distance circularity conjecture. The model in the notes on the inputs and §1 of the patch note below agrees in lattice, alignment, advance rule and order. The patch note uses the same radius in §3. The circularity note discusses the two inclusions in §§7 and 12 and also uses the center \((1/2,-1/2)\). The records give no separate more restrictive formal statement of the constant-distance circularity conjecture. The theorem gives both requested inclusions for all positive integers and strengthens the inner one to positive departures. The alternate center costs at most one by the triangle inequality since its norm is \(1/\sqrt{2}\). The same slack handles equality conventions. No claim about a particular small constant, a moment bound, or a rotor pattern is required.
+The brief asks for the recorded uniform constant-distance circularity conjecture. The model in the notes on the inputs and §1 of the patch note below agrees in lattice, alignment, advance rule and order. The patch note uses the same radius in §3. The circularity note discusses the two inclusions in §§7 and 12 and also uses the center \((1/2,-1/2)\). The records give no separate more restrictive formal statement of the constant-distance circularity conjecture. The theorem gives both requested inclusions for all positive integers and strengthens the inner one to positive departures. The alternate center costs at most one by the triangle inequality since its norm is \(1/\sqrt{2}\). The same slack handles equality conventions. No claim about a particular small constant, a moment bound, or a rotor pattern is required.
 
 ## Sources and applicability
 
