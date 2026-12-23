@@ -10,7 +10,7 @@ A check for [leanprover/comparator](https://github.com/leanprover/comparator): f
 | `Solution.lean` | The same theorems, proved by the library. |
 | `comparator.json` | The names of the theorems and the permitted axioms. |
 
-`sectors`, `unique`, `rate` and `proportions` are the four theorems of this repository. `release` is proved in
+`sectors`, `unique`, `rate` and `proportions` are the four theorems of this folder. `release` is proved in
 [Aligned-Rotor-Aggregation](https://github.com/nitromannitol/Aligned-Rotor-Aggregation): every released particle stops, so
 that the first entries are about a process that exists.
 
@@ -18,7 +18,7 @@ The comparator checks that both files state the same theorems with the same defi
 `propext`, `Classical.choice` and `Quot.sound` are used, and that the Lean kernel and nanoda, an independent implementation of
 the kernel, accept the proofs.
 
-From the root of the repository:
+From this folder:
 
 ```bash
 lake build FourSectors FourSectorsAudit

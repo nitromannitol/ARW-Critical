@@ -12,6 +12,8 @@ they are between particles. The first particle stays at the origin.
 
 Every other site `z` is entered for the first time by a step east, north, west or south.
 
+From which direction is a site far from the origin first entered?
+
 **The four sectors.** For every `ε > 0` there is an `R` such that for every site `z` with `|z| ≥ R`, with `θ` its angle in
 `(−π, π]`, the step that first enters `z` goes
 
