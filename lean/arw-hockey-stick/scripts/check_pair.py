@@ -1,0 +1,16 @@
+#!/usr/bin/env python3
+"""Fail unless Challenge.lean and Solution.lean state the same theorems in the same order, comparator.json names exactly
+these theorems, and the challenge depends on nothing but Mathlib."""
+import json, pathlib, re, sys
+D = pathlib.Path(__file__).resolve().parent.parent / "ArwHockeyAudit"
+def statements(f):
+    return re.findall(r"^theorem (\S+) :\n(.*?) := by$", (D / f).read_text(), re.M | re.S)
+c, s = statements("Challenge.lean"), statements("Solution.lean")
+names = ["ArwHockeyAudit." + n for n, _ in c]
+cfg = json.loads((D / "comparator.json").read_text())
+files = ("Challenge.lean", "Vocabulary/Hockey.lean", "Vocabulary/Density.lean", "Vocabulary/Network.lean")
+imports = [re.findall(r"^import (\S+)", (D / f).read_text(), re.M) for f in files]
+good = (len(c) == 6 and c == s and cfg["theorem_names"] == names and cfg["enable_nanoda"] is True
+        and imports == [["ArwHockeyAudit.Vocabulary.Hockey"], ["ArwHockeyAudit.Vocabulary.Density"],
+                        ["ArwHockeyAudit.Vocabulary.Network"], ["Mathlib"]])
+print(f"pair: {'OK' if good else 'DIFFERENT'} ({len(c)} theorems)"); sys.exit(not good)
