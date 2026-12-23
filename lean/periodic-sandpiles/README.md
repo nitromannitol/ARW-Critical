@@ -6,8 +6,9 @@
 A formalization in Lean 4 with Mathlib. Author: Ahmed Bou-Rabee.
 
 The library holds two independent results about the abelian sandpile. Neither takes a hypothesis or assumes a result
-from the literature. Both use only the axioms `propext`, `Classical.choice` and `Quot.sound`. This repository holds no
-paper on either of them; the statements are given here.
+from the literature. Both use only the axioms `propext`, `Classical.choice` and `Quot.sound`. AI-generated, unverified
+texts on them are in this repository: [spherical](../../supplementary/abelian-sandpile/spherical.pdf), which treats every dimension `d >= 2` where the Lean result is the case
+`d = 4`, and [irrational-square](../../supplementary/abelian-sandpile/irrational-square.pdf). No person has compared the Lean statements with the texts.
 
 ## A ball limit for a sandpile on a periodic graph
 

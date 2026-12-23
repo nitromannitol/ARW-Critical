@@ -1,0 +1,657 @@
+% produced-by: AI agents run by Ahmed Bou-Rabee
+% summary: For each d >= 2 there is a periodic graph on which the single-source sandpile has a ball as its limiting toppled set.
+% cites-repo: none
+\documentclass[11pt,a4paper]{article}
+\usepackage[width=164mm,top=24mm,bottom=22mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newpxtext,newpxmath}
+\usepackage[scale=0.94,semibold]{sourcesanspro}
+\usepackage{microtype,booktabs,enumitem,fancyhdr,titlesec}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\definecolor{ink}{HTML}{173147}
+\definecolor{teal}{HTML}{006D70}
+\definecolor{grain}{HTML}{197378}
+\definecolor{copper}{HTML}{BA4C1D}
+\definecolor{thin}{HTML}{B5CBD0}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal,
+  pdftitle={A spherical sandpile on an undirected periodic graph},
+  pdfsubject={A single source on the empty background}]{hyperref}
+\setlength{\parindent}{0pt}
+\linespread{1.065}
+\setlength{\parskip}{5.5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlist[itemize]{leftmargin=1.35em,topsep=2pt,parsep=0pt,itemsep=3pt}
+\setlist[enumerate]{leftmargin=1.45em,topsep=2pt,parsep=0pt,itemsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\running}[1]{\fancyhead[R]{\sffamily\small\color{teal}#1}}
+\fancyhead[L]{\sffamily\small\color{ink}A spherical sandpile on an undirected periodic graph}
+\fancyfoot[C]{\sffamily\small\color{ink}\thepage}
+\fancypagestyle{front}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\sffamily\color{ink}\fontsize{18}{21}\selectfont\bfseries}{\thesection}{0.55em}{}
+\titlespacing*{\section}{0pt}{0pt}{8pt}
+\newcommand{\lead}[1]{\textsf{\textbf{\color{teal}#1.}}\enspace}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Latt}{\mathcal L}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\dH}{d_{\mathrm H}}
+\newcommand{\fignote}[2]{\par{\small\sffamily\color{ink}\textbf{\color{teal}Figure #1.}\enspace #2\par}}
+\newcommand{\LP}{\href{https://arxiv.org/pdf/0704.0688\#page=7}{Levine and Peres, \S2}}
+\newcommand{\FR}{\href{https://arxiv.org/pdf/math/0702450\#page=9}{Fey-den Boer and Redig, Theorem 4.3}}
+\newenvironment{cellmask}[2]{%
+ \begin{minipage}[t]{0.323\linewidth}\centering
+ \def\maskmass{#2}
+ \begin{tikzpicture}[x=1cm,y=1cm]
+ \def\maskR{#1}
+ \path[use as bounding box](-2.38,-2.36) rectangle (2.38,2.36);
+ \pgfmathsetmacro{\cellsize}{2.06/\maskR}
+ \begin{scope}[scale=\cellsize]
+}{%
+ \end{scope}
+ \draw[copper,line width=0.85pt] (0,0) circle (2.06);
+ \end{tikzpicture}\par\vspace{-1pt}
+ {\small$N=\maskmass$}
+ \end{minipage}\ignorespaces}
+\newcommand{\maskrow}[3]{%
+ \foreach \xs in {#2,...,#3}{%
+   \filldraw[fill=grain,draw=grain!65!white,line width=.25pt]
+     (\xs-0.5,#1-0.5) rectangle (\xs+0.5,#1+0.5);}}
+\newcommand{\partialcell}[2]{%
+ \filldraw[fill=grain!28!white,draw=grain!65!white,line width=.25pt]
+ (#1-0.5,#2-0.5) rectangle (#1+0.5,#2+0.5);}
+\newcommand{\nextsection}[2]{\clearpage\running{#1}\section{#2}}
+\raggedbottom
+\hypersetup{pdftitle={A spherical sandpile on an undirected periodic graph},pdfauthor={AI-generated text, unverified},pdfsubject={AI-generated, unverified},pdfkeywords={AI-generated, unverified}}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageUpperLeft{\put(\LenToUnit{0.5\paperwidth},\LenToUnit{-0.42in}){\makebox[0pt]{\footnotesize\sffamily\color{red!55!black}AI-generated text, not verified by any person \textbullet\ see page 1 for the notice and for how to cite it}}}}
+\begin{document}
+\thispagestyle{front}
+\pdfbookmark[1]{The counterexample}{claim}
+{\fontsize{23}{27}\selectfont\bfseries\color{ink}
+A spherical sandpile\\[1pt]on an undirected periodic graph\par}
+\vspace{2pt}
+{\large\sffamily\color{teal}One source, zero background, and a real analytic limiting boundary\par}
+
+\begin{center}
+\fcolorbox{red!55!black}{red!3}{\parbox{0.95\textwidth}{\footnotesize
+\textbf{AI-generated and unverified.} The statements and proofs in this text were written by AI models and have been checked only by AI models. No person has verified the proofs. The text was produced under the direction of Ahmed Bou-Rabee, who ran the AI agents and released the result. Bou-Rabee is not its author and does not take responsibility for its correctness or clarity. Phrases such as ``we prove'' or ``I checked'' are the models' wording and are claims, not verified results. The section \emph{Provenance of this text} at the end says how the text was produced and what has been checked.\par\smallskip
+\textbf{How to cite this text.} Do not cite this text as a paper by Bou-Rabee. Cite it as follows:\par\smallskip
+{\leftskip=1.5em\relax AI-generated text, unverified. \emph{A spherical sandpile on an undirected periodic graph.} Produced with AI agents run by A.~Bou-Rabee. Version of 12 December 2026. \url{https://github.com/nitromannitol/ARW-Critical}\par}\smallskip
+A BibTeX entry is in the section \emph{Provenance of this text} at the end.}}
+\end{center}
+\vspace{5pt}
+
+\lead{Theorem}
+For each $d\ge2$ there exists a connected locally finite simple undirected graph
+with a free cocompact action of $\Z^d$ on which the single-source sandpile has
+a ball as its limiting toppled set. In unit period coordinates, put
+\[
+ k=2d,\qquad M=3k,\qquad K=kM+k,\qquad D=k(k+1)M.
+\]
+For $N$ chips at a single vertex of cell zero and no other chips, let $T_N$ be
+the set of vertices that topple at least once. Then, with $\omega_d$ the
+volume of the unit ball,
+\[
+ \boxed{\displaystyle
+ \dH\!\left(N^{-1/d}T_N,\ \overline B\big(0,(D K\omega_d)^{-1/d}\big)\right)
+ = O_d\!\left(N^{-1/(2d)}\right).}
+\]
+The limiting outer boundary is a sphere. This disproves universal failure
+of $C^2$ regularity even with zero background. The rank-two example has $241$
+vertices per cell and its limiting disk has area $1/12480$.
+
+\vspace{3pt}
+\begin{center}
+% n=5200  N=1248000  sending cells=89  partial=0  sends=83342
+\begin{cellmask}{5.6418958355}{1\,248\,000}
+\maskrow{-5}{-1}{1}
+\maskrow{-4}{-3}{3}
+\maskrow{-3}{-4}{4}
+\maskrow{-2}{-4}{4}
+\maskrow{-1}{-5}{5}
+\maskrow{0}{-5}{5}
+\maskrow{1}{-5}{5}
+\maskrow{2}{-4}{4}
+\maskrow{3}{-4}{4}
+\maskrow{4}{-3}{3}
+\maskrow{5}{-1}{1}
+\end{cellmask}
+% n=20800  N=4992000  sending cells=373  partial=0  sends=1327316
+\begin{cellmask}{11.2837916710}{4\,992\,000}
+\maskrow{-10}{-4}{4}
+\maskrow{-9}{-6}{6}
+\maskrow{-8}{-7}{7}
+\maskrow{-7}{-8}{8}
+\maskrow{-6}{-9}{9}
+\maskrow{-5}{-9}{9}
+\maskrow{-4}{-10}{10}
+\maskrow{-3}{-10}{10}
+\maskrow{-2}{-10}{10}
+\maskrow{-1}{-10}{10}
+\maskrow{0}{-10}{10}
+\maskrow{1}{-10}{10}
+\maskrow{2}{-10}{10}
+\maskrow{3}{-10}{10}
+\maskrow{4}{-10}{10}
+\maskrow{5}{-9}{9}
+\maskrow{6}{-9}{9}
+\maskrow{7}{-8}{8}
+\maskrow{8}{-7}{7}
+\maskrow{9}{-6}{6}
+\maskrow{10}{-4}{4}
+\end{cellmask}
+% n=83200  N=19968000  sending cells=1557  partial=7  sends=21192700
+\begin{cellmask}{22.5675833419}{19\,968\,000}
+\maskrow{-22}{-2}{2}
+\maskrow{-21}{-7}{7}
+\maskrow{-20}{-9}{9}
+\maskrow{-19}{-11}{11}
+\maskrow{-18}{-13}{13}
+\maskrow{-17}{-14}{14}
+\maskrow{-16}{-15}{15}
+\maskrow{-15}{-16}{16}
+\maskrow{-14}{-17}{17}
+\maskrow{-13}{-18}{18}
+\maskrow{-12}{-18}{18}
+\maskrow{-11}{-19}{19}
+\maskrow{-10}{-19}{19}
+\maskrow{-9}{-20}{20}
+\maskrow{-8}{-20}{20}
+\maskrow{-7}{-21}{21}
+\maskrow{-6}{-21}{21}
+\maskrow{-5}{-21}{21}
+\maskrow{-4}{-21}{21}
+\maskrow{-3}{-21}{21}
+\maskrow{-2}{-22}{22}
+\maskrow{-1}{-22}{22}
+\maskrow{0}{-22}{22}
+\maskrow{1}{-22}{22}
+\maskrow{2}{-22}{22}
+\maskrow{3}{-21}{21}
+\maskrow{4}{-21}{21}
+\maskrow{5}{-21}{21}
+\maskrow{6}{-21}{21}
+\maskrow{7}{-21}{21}
+\maskrow{8}{-20}{20}
+\maskrow{9}{-20}{20}
+\maskrow{10}{-19}{19}
+\maskrow{11}{-19}{19}
+\maskrow{12}{-18}{18}
+\maskrow{13}{-18}{18}
+\maskrow{14}{-17}{17}
+\maskrow{15}{-16}{16}
+\maskrow{16}{-15}{15}
+\maskrow{17}{-14}{14}
+\maskrow{18}{-13}{13}
+\maskrow{19}{-11}{11}
+\maskrow{20}{-9}{9}
+\maskrow{21}{-7}{7}
+\maskrow{22}{-2}{2}
+\partialcell{-13}{-18}
+\partialcell{-18}{-13}
+\partialcell{18}{-13}
+\partialcell{-18}{13}
+\partialcell{18}{13}
+\partialcell{-13}{18}
+\partialcell{13}{18}
+\end{cellmask}
+\end{center}
+\vspace{-4pt}
+\fignote{1}{Computed toppled cells in rank two, in the same scaled coordinates.
+The circle is the limiting boundary. Each square is one period cell.
+The seven lighter squares at right made only part of a cycle. The source
+is the hub and the direction order is east, west, north, south.}
+
+\medskip
+\lead{How the graph works}
+The graph uses ordinary topplings. A vertex may fire when its height is at
+least its degree and sends one chip along each incident edge. We choose a
+legal order in which groups in a cell fire cyclically. Every group sends
+chips in all directions. Exactly one neighboring cell records the move at
+its detectors. The transmitters absorb the
+other incoming chips. After each completed move their heights differ from
+the detector heights in the same group by at most $2d$ chips.
+
+Sections 1--4 prove the theorem for a source at a hub, which already suffices
+for the counterexample. Section 5 treats every source vertex. Both arguments
+bound the actual toppled sites, including the outermost partial cycles.
+
+\nextsection{Construction}{Matching the cells}
+
+Index the signed coordinate unit vectors by $e_i$ for $i\in I=\{0,\ldots,k-1\}$.
+Let $\bar i$ denote the index with $e_{\bar i}=-e_i$. In each cell $x\in\Z^d$
+place one hub $H(x)$ and the following vertices for each $i\in I$,
+\[
+ A_i(x,a)\quad(1\le a\le M),\qquad
+ B_i(x,a,j)\quad(1\le a\le M,\ j\in I).
+\]
+We call $A_i$ the detectors of group $i$ and $B_i$ its transmitters.
+Each group has $M(k+1)=D/k$ vertices. All $D$ nonhub vertices are
+called ordinary vertices.
+
+\lead{Within a cell}
+Join the hub to every ordinary vertex. For each $i$, join all $A_i$ to
+all $B_i$. On $A_i$ use any simple $i$-regular graph, the same in every
+cell. For instance, divide the labels into two copies of $\Z/(M/2)\Z$
+and join label $a$ in the first to $a+s$ in the second for $0\le s<i$.
+This works since $M$ is even and $i<M/2$. Within $B_i$, join two
+vertices precisely when their $a$ labels differ.
+
+\lead{Between cells}
+Use the following unordered pairs for all the indicated indices.
+\begin{equation}\label{eq:edges}
+\begin{aligned}
+ B_i(x,a,j)&\sim A_j(x+e_i,a),\\
+ B_i(x,a,j)&\sim B_{\bar i}(x+e_s,a,j) &&(s\ne i).
+\end{aligned}
+\end{equation}
+The second line lists each pair from both ends. Count it once, since
+the reverse is indexed by $\bar s\ne\bar i$. There are no other edges.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,
+ title/.style={font=\small\sffamily\bfseries,text=ink},
+ cell/.style={rounded corners=3pt,draw=thin,fill=thin!9},
+ row/.style={font=\small,inner sep=3.5pt},
+ wire/.style={draw=teal,line width=0.95pt}]
+ \draw[cell] (-6.8,-1.35) rectangle (-1.65,1.35);
+ \draw[cell] (1.65,-1.35) rectangle (6.8,1.35);
+ \node[title] at (-4.23,1.01) {Cell $x$};
+ \node[title] at (4.23,1.01) {Cell $x+e_s$};
+ \foreach \y in {0.48,-0.17,-0.82}
+   {\draw[wire] (-1.9,\y)--(1.9,\y);
+    \fill[teal] (-1.9,\y) circle (1.65pt) (1.9,\y) circle (1.65pt);}
+ \node[row] at (-4.35,0.48) {$A_j(a)$};
+ \node[row] at (4.35,0.48) {$B_{\bar s}(a,j)$};
+ \node[row] at (-4.35,-0.17) {$B_s(a,j)$};
+ \node[row] at (4.35,-0.17) {$A_j(a)$};
+ \node[row] at (-4.35,-0.82) {$B_i(a,j),\quad i\ne s$};
+ \node[row] at (4.35,-0.82) {$B_{\bar i}(a,j),\quad\bar i\ne\bar s$};
+\end{tikzpicture}
+\end{center}
+\vspace{-5pt}
+\fignote{2}{The perfect matching across one interface. Each line represents
+the family of edges with matching labels shown on that row. Both endpoints
+of every edge can send chips.}
+
+Each $A_i(x,a)$ has the external neighbor $B_{\bar s}(x+e_s,a,i)$ in
+direction $s$. By \eqref{eq:edges}, every $B_i$ also has exactly one
+neighbor in each direction. The degrees are therefore
+\begin{equation}\label{eq:degrees}
+\begin{aligned}
+ \deg H   &=D,\\
+ \deg A_i &=1+kM+i+k=K+1+i,\\
+ \deg B_i &=1+M+k(M-1)+k=K+2k+1.
+\end{aligned}
+\end{equation}
+This is a simple graph. Each cell is connected through its hub, and every
+two adjacent cells communicate. Translation of labels $x$ gives a free
+action with $D+1$ vertex orbits. One may draw the vertices with any fixed
+distinct offsets inside a half-open unit cube. Edges may cross.
+
+\lead{The graph in rank two}
+Here $k=4$, $M=12$, $K=52$ and $D=240$. In each of the four groups
+there are $12$ detectors of degree $53+i$ and $48$ transmitters of degree
+$61$. When an entire group $i$ fires once, $60$ chips go to each adjacent
+cell. Of the $60$ going in direction $i$, exactly $48$ reach detectors,
+one at every detector of the destination cell. In the other directions
+all $60$ reach transmitters.
+
+\nextsection{Exact dynamics}{A legal cyclic order}
+
+\lead{The auxiliary rule}
+Start with $n$ particles at zero in $\Z^d$. A cell holding more than $K$
+may send one particle. Each cell uses the directions $e_0,\ldots,e_{k-1}$
+in order, repeating the cycle. Once a cell sends it retains at least $K$
+forever. Thus at most $n/K$ cells ever send. An infinite run would have
+some cell sending infinitely often. All its neighbors would receive
+infinitely often and, by bounded mass, send infinitely often as well.
+Connectivity gives a contradiction.
+
+At any stage let $F(x)=kq(x)+r(x)$ be the number of sends from $x$, with
+$0\le r(x)<k$. Write $\delta_0$ for the indicator of zero. Define the outgoing counts, incoming count and current height by
+\begin{equation}\label{eq:counts}
+ \begin{aligned}
+ b_i(x)&=\one_{\{i<r(x)\}},\qquad v_i(x)=q(x)+b_i(x),\\
+ J(x)&=\sum_{s\in I}v_{\bar s}(x+e_s),\qquad h(x)=n\delta_0(x)+J(x)-F(x).
+ \end{aligned}
+\end{equation}
+At termination $0\le h\le K$, with $h=K$ on $S=\{F>0\}$.
+
+\lead{Simulation}
+Place $Dn$ chips at $H(0)$ and topple it $n$ times. At this point and
+after each simulated send the toppling counts will be
+\begin{equation}\label{eq:encode}
+ u(H(x))=n\delta_0(x)+q(x),\qquad
+ u(A_i(x,a))=u(B_i(x,a,j))=v_i(x).
+\end{equation}
+These hold initially. At such a stage the hub has $M(k+1)r(x)$ chips,
+since it has received $M(k+1)F(x)$ and used $Dq(x)$ of those returns.
+
+At each detector its internal edges other than the hub have equal
+counts at their two ends. Thus the height of every $A_i(x,a)$ is exactly
+\begin{equation}\label{eq:det}
+ \begin{aligned}
+ a_i(x)&=n\delta_0(x)+q(x)+J(x)-(k+1)v_i(x)\\
+       &=h(x)+r(x)-(k+1)b_i(x).
+ \end{aligned}
+\end{equation}
+At $B_i(x,a,j)$ only the incoming sum from outside changes. All groups
+in a neighboring cell differ in their counts by at most one. Every
+transmitter therefore has height between $a_i(x)-k$ and $a_i(x)+k$.
+
+For a send at $x$ take $i=r(x)$. Every $A_i$ there has $h(x)+i\ge K+1+i$
+chips. Topple them once each in any order. Each is legal since earlier
+firings can only help. Every $B_i$ there now has at least
+\[
+ a_i(x)-k+M\ \ge\ K+1-k+M=\deg B_i
+\]
+chips. Topple them once each. If $i=k-1$ the hub reaches $D$ chips, so
+topple it once. Otherwise leave it alone. This realizes \eqref{eq:encode}
+for the next stage. Other unstable vertices may wait.
+
+At termination $a_i\le K+i$ when $i\ge r$, and $a_i\le K-2$ when
+$i<r$. Thus the detectors are stable. Each transmitter has at most
+$K+2k-1$ chips and is stable. The hub is stable as well.
+
+\lead{Least action}
+Any legal sequence is bounded by any nonnegative integer counts leaving all
+heights below degree. At a first excess the vertex already has its proposed
+count and no neighbor has exceeded its count, so the firing is illegal.
+This proves uniqueness of the stabilized counts. For $n>K$, the projection
+of $T_{Dn}$ is exactly $S$, since $0\in S$. Every vertex of every cell
+with $q>0$ fires.
+
+\lead{Physical chip counts}
+Each send moves $D/k$ chips to each adjacent cell. At a completed
+stage the total in cell $x$ is $D(n\delta_0(x)+k^{-1}\sum_s
+(F(x+e_s)-F(x)))$, which need not equal $Dh(x)$. The simulation only
+needs the height formula \eqref{eq:det} at the detectors.
+
+\nextsection{Lattice comparison}{The full cycles and a radial function}
+
+We now estimate the actual sending set. Subtracting $K$ from the auxiliary
+heights gives the rotor-router model with background $-K$. Convergence
+in volume of its particle cluster is proved in \FR. We need
+bounds on every sender, since a thin extension can have negligible volume.
+Set
+\[
+ m=n/K,\qquad R=(m/\omega_d)^{1/d},\qquad
+ \Latt f(x)=\frac1k\sum_{i\in I} f(x+e_i)-f(x).
+\]
+All estimates below hold for large $n$, with constants depending only on $d$.
+Write $B_s(x)$ for the open ball of radius $s$ about $x$. We will prove
+\begin{equation}\label{eq:target}
+ \{|x|<R-C\sqrt R\}\ \subset\ \{q>0\}\ \subset\ S\
+ \subset\ \{|x|<R+C\sqrt R\}.
+\end{equation}
+Here and below sets described by cell radii are subsets of $\Z^d$.
+
+\lead{The error is a divergence}
+At termination, \eqref{eq:counts} and $\sum_i b_i=r$ give
+\begin{equation}\label{eq:div}
+ k\Latt q=h-n\delta_0+E,\qquad
+ E(x)=\sum_{i\in I}\big(b_i(x)-b_i(x-e_i)\big).
+\end{equation}
+Since $|E|\le k$, we have $\Latt q\ge(K-k)/k>0$ on $S$ away from zero.
+On the complement $q=0$ and $\Latt q\ge0$ by nonnegativity.
+
+Use the lattice Green function $g$ with $\Latt g=-\delta_0$, the negative
+potential kernel in dimension two. We use the estimates in \LP,
+equations (1)--(4). As $|x|\to\infty$,
+\begin{equation}\label{eq:green}
+ g(x)=\begin{cases}
+  -(2/\pi)\log|x|+c+O(|x|^{-2}),&d=2,\\
+  2|x|^{2-d}/((d-2)\omega_d)+O(|x|^{-d}),&d\ge3.
+ \end{cases}
+\end{equation}
+In particular $|g(z)-g(z-e_i)|\le C(1+|z|)^{1-d}$. Every $b_i$ is
+supported on $S$ of size at most $m$. By \eqref{eq:div} the convolution
+$g*E$ sums such first differences over those sites. The unit shells
+up to distance $R$ cost $O(R)$ in total. The farther sites cost
+$O(m R^{1-d})=O(R)$. Consequently
+\begin{equation}\label{eq:P}
+ P=\frac{kq+g*E}{K},\qquad
+ \Latt P=h/K-m\delta_0,\qquad |P-kq/K|\le CR .
+\end{equation}
+
+\lead{Radial comparison}
+As in \LP, let $\gamma(x)=|x|^2+mg(x)-c_R$ with
+$\gamma(\lfloor R\rfloor e_0)=0$. Then $\Latt\gamma=1-m\delta_0$ and
+\begin{equation}\label{eq:rad}
+\begin{aligned}
+ \gamma&\ge-C &&\text{everywhere},\\
+ |\gamma|&\le C &&\text{if } \big||x|-R\big|\le1,\\
+ \gamma(x)&\ge c_1(R-|x|)^2-C &&\text{if } |x|\le R
+\end{aligned}
+\end{equation}
+for some $c_1>0$. Indeed, for $|x|\ge R/3$, \eqref{eq:green} gives a
+radial main term with error $O(1)$. Its derivative is $2s-2R^d s^{1-d}$
+at radius $s$, zero at $R$. Its second derivative is at least two and
+bounded near $R$, proving the estimates there with $c_1=1$. On $|x|<R/3$
+apply the minimum principle to $\gamma-|x|^2$, which is superharmonic.
+On outside neighbors the lower bound just proved gives
+$\gamma-|x|^2\ge R^2-2R(R/3+1)-O(1)$. Thus $\gamma\ge R^2/4$ in the
+inner ball for large $R$.
+
+\nextsection{Conclusion for a hub}{From full cycles to every toppled site}
+
+\lead{The inner ball}
+By \eqref{eq:P}, $P-\gamma$ is superharmonic everywhere and harmonic
+wherever $h=K$, in particular on $S$. On the exterior neighbors of the ball
+$|x|<R$, this difference is at least $-CR$ by $q\ge0$ and \eqref{eq:rad}.
+The minimum principle yields
+\[
+ kq/K\ge\gamma-CR\qquad (|x|<R).
+\]
+Together with \eqref{eq:rad} this proves the inner inclusion
+of \eqref{eq:target}. In fact $q\ge cR^2$ for $|x|\le R/3$.
+
+\lead{The outer shell}
+On the complement of $S$, $q=0$ and $\gamma\ge-C$, so $P-\gamma\le CR$.
+The maximum principle on the finite set $S$ gives $kq/K\le\gamma+CR$
+everywhere. Thus $q=O(R)$ on the unit shell $\big||x|-R\big|\le1$.
+Since $q$ has finite support and is subharmonic off zero, the same bound
+holds for $|x|\ge R$. On a lattice annulus with inner radius $R$
+and outer radius beyond the support, the exterior neighbors have either
+the shell bound or value zero.
+
+\lead{Partial cycles}
+Let $x\in S$ with $|x|>R+2$, and set $s=(|x|-R)/2$. By \eqref{eq:div}
+the function
+\[
+ f(y)=q(y)-\frac{K-k}{2k}|y-x|^2
+\]
+is strictly subharmonic on $S\cap B_s(x)$. It is nonnegative at $x$,
+even if $x$ has sent fewer than $k$ particles. Thus $f$ has a strictly
+positive value at some exterior neighbor $y$ of that set. This forces
+$q(y)>0$ and hence $y\in S$. Therefore $s\le |y-x|\le s+1$, and
+$|y|\ge |x|-s-1>R$. At this site $q(y)=O(R)$, so $s^2=O(R)$. This
+proves the outer inclusion of \eqref{eq:target}.
+
+\lead{All integer masses}
+For $N=Dn$, the radius in \eqref{eq:target} is
+\[
+ R_N=\left(\frac{N}{DK\omega_d}\right)^{1/d}.
+\]
+For general $N$, compare with $D\lfloor N/D\rfloor$ and the next multiple.
+A finite stabilizer at the larger mass bounds all legal firings at the
+smaller one by least action, so finite stabilization and monotonicity
+hold throughout. The two comparison radii differ by $o(1)$.
+
+Every vertex of each cell inside $R_N-C\sqrt{R_N}$ topples and no vertex
+outside $R_N+C\sqrt{R_N}$ topples. For each point in the ball, move it radially
+into the smaller ball by at most $C\sqrt{R_N}+2\sqrt d$ and round its
+coordinates there. The rounded cell is full. Conversely, the outer bound
+contains every toppled vertex up to a bounded offset. After dividing by
+$N^{1/d}$ the Hausdorff error is $O_d(N^{-1/(2d)})$. The entire limiting set is a
+closed ball. Its exterior is connected and unbounded, with real analytic
+boundary.\hfill$\square$
+
+\medskip
+{\small\sffamily\color{ink}
+\textbf{References}\par
+A. Fey-den Boer and F. Redig.
+\href{https://arxiv.org/pdf/math/0702450\#page=9}{Limiting shapes for deterministic centrally seeded growth models}.
+arXiv:math/0702450, \S2.1 and Theorem 4.3.\par
+L. Levine and Y. Peres.
+\href{https://arxiv.org/pdf/0704.0688\#page=7}{Strong spherical asymptotics for rotor-router aggregation and the divisible sandpile}.
+arXiv:0704.0688, \S2, equations (1)--(4).\par}
+
+\nextsection{Changing the source}{A source at any vertex}
+
+Let $z$ be an ordinary vertex of cell zero and $\sigma=Dn\delta_z$.
+For a graph function write $Lf(v)=\sum_{w\sim v}(f(w)-f(v))$, without
+normalization. We first distribute the mass equally over the $D$ ordinary
+vertices of the source cell. We then compare with the one-site source
+using integer functions supported near zero. A change of input with
+zero cell sum can be spread with an exponentially small residual. Only
+a logarithmic number of steps is needed before the remaining error is
+comparable to rounding.
+
+\lead{Uniform auxiliary inputs}
+For an integer function $a$ of finite support on cells, write $[a]$ for
+$a(x)$ chips on \emph{each} ordinary vertex of $x$, zero on hubs.
+We allow negative heights in the auxiliary configurations.
+
+Start the cyclic rule with $a$. Its positive mass $\sum_x h(x)_+$ never
+increases, and a sender still retains at least $K$. This gives finite
+termination as before. The simulation in Section 2 works without any
+initial hub firing. Replace $n\delta_0$ by $a$ in $h$ and in
+\eqref{eq:det}. The hub has count $q$, and its returns are unchanged.
+The legality and terminal checks use only the lower bound on $h$ when
+sending and the upper bound at termination. The exact graph odometer is
+\[
+ V_a(H(x))=q(x),\qquad V_a(A_i(x,\cdot))=V_a(B_i(x,\cdot,\cdot))=v_i(x).
+\]
+
+Put $b=D+1$. Let $\ell\ge1$ be an integer of order at most $\log n$ to
+be chosen below. With $E_\ell=\{x:|x|\le\ell\}$ set
+\[
+ a_\pm=n\delta_0+p_\pm,\qquad p_\pm=\pm b\one_{E_\ell},\qquad V_\pm=V_{a_\pm}.
+\]
+Keep $R=(n/(K\omega_d))^{1/d}$. We claim the following bounds, uniform
+over the vertices of each indicated cell.
+\begin{equation}\label{eq:uniform}
+ \begin{aligned}
+ V_\pm&\ge cR^2&&(|x|\le R/3),\\
+ V_\pm&\ge 1&&(|x|<R-C\sqrt R),\\
+ V_\pm&=0&&(|x|>R+C\sqrt R).
+ \end{aligned}
+\end{equation}
+
+Indeed $|S|\le (n+O(\ell^d))/K$ by the bound on positive mass.
+Every first send outside $E_\ell$ has an earlier adjacent send.
+Tracing these events backwards shows that $S$ lies in a ball of radius
+$O(n)$ about zero. Use \eqref{eq:div} with $a_\pm$ in place of $n\delta_0$
+and put
+\[
+ P=(kq+g*E-g*p_\pm)/K.
+\]
+Then $\Latt P=h/K-(n/K)\delta_0$. Throughout an $O(n)$ ball containing
+$S$, the comparison ball and all their outside neighbors we still have
+$|P-kq/K|=O(R)$. The first convolution has the same shell bound as before.
+The second is $O(\ell^d\log(2+n))=o(R)$ by \eqref{eq:green}. This controls
+even the logarithmic kernel in dimension two.
+
+Both finite-domain comparisons of Section 4 apply, giving the same
+quadratic lower bound at the center and $q=O(R)$ on the unit shell. The
+outer argument uses subharmonicity only beyond the central input region,
+where \eqref{eq:div} is unchanged. This proves \eqref{eq:uniform}.
+
+\clearpage\running{Changing the source}
+\pdfbookmark[2]{Comparison at the source cell}{transfer}
+{\fontsize{17}{21}\selectfont\sffamily\bfseries\color{ink}Comparison at the source cell\par}
+\medskip
+\lead{Redistribution}
+On the ordinary vertices remove the hubs and write $L_*$ for the Laplacian
+of the resulting graph. Set
+\[
+ P_*=I-(I-L_*)/D,\qquad \theta=1-1/D.
+\]
+By \eqref{eq:degrees}, $D$ bounds every full degree. Thus $P_*$ has
+nonnegative entries and row sums $\theta$. It preserves the subspace of
+functions with zero sum in each cell. The internal edges cancel in the
+cell sum and each adjacent cell is matched perfectly across the interface.
+
+On the ordinary vertices let $w=\sigma-[n\delta_0]$. Its cell sums are zero.
+Choose $\ell=O(\log n)$ with $Dn\theta^\ell\le1$, and set
+\[
+ f=\frac1D\sum_{t=0}^{\ell-1}P_*^t w
+\]
+on ordinary vertices and zero at the hubs. Since each step moves at most one
+cell, $f$ is supported in $E_{\ell-1}$. It has $Lf=0$ on hubs by the cell
+sums. At ordinary vertices the series telescopes, giving
+\[
+ Lf=(L_*-I)f=-w+P_*^\ell w,\qquad
+ \|P_*^\ell w\|_\infty\le \theta^\ell\|w\|_\infty\le1 .
+\]
+Put $f_+=\lfloor f\rfloor$ and $f_-=\lfloor-f\rfloor$. Flooring changes
+the Laplacian by at most the degree at an ordinary vertex and can only
+decrease it at a hub. Indeed each rounding error is in $(-1,0]$ and the hub
+errors are zero. The changes vanish outside $E_\ell$. With $b=D+1$ we get
+\begin{equation}\label{eq:move}
+ \sigma+L f_+\le[a_+],\qquad [a_-]+L f_-\le\sigma.
+\end{equation}
+
+\lead{Nonnegativity}
+For a vertex $v$ of cell $x$ put $\phi(v)=|x|^2-\one_{\{v=H(x)\}}$.
+Then $L\phi=k-1$ at ordinary vertices and $D$ at hubs. If $LW\le D+b$ on
+the cells of $E_\ell$, the function $W-(D+b)\phi$ is superharmonic there.
+Its minimum is bounded below by the minimum over the exterior graph
+neighbors $\partial_v E_\ell$. Their cell radii are at most $\ell+1$ and
+$\phi\ge-1$ everywhere. Hence
+\begin{equation}\label{eq:min}
+ \min_{E_\ell}W\ge\min_{\partial_v E_\ell}W-C_\ell,\qquad
+ C_\ell=(D+b)((\ell+1)^2+1)=o(R^2).
+\end{equation}
+
+By \eqref{eq:move}, $W=V_++f_+$ satisfies $\sigma+LW\le\deg-1$. Its
+exterior boundary minimum is at least $cR^2$ by \eqref{eq:uniform}.
+By \eqref{eq:min} it is nonnegative everywhere. This integer stabilizer has
+finite support, so $\sigma$ stabilizes with odometer $u\le W$.
+
+In reverse, $W'=u+f_-$ satisfies $[a_-]+LW'\le\deg-1$, so $LW'\le D+b$.
+It equals $u$ off $E_\ell$. Thus \eqref{eq:min} first gives $W'\ge-C_\ell$.
+Add the global integer constant $C_\ell$ and use least action to obtain
+$V_-\le W'+C_\ell$. The first-excess argument allows an upper test of
+infinite support. On the exterior boundary this gives $u\ge cR^2-C_\ell$.
+A second use of \eqref{eq:min} gives $W'\ge cR^2-2C_\ell>0$ inside.
+Now least action gives $V_-\le W'$ without the constant.
+
+Therefore $V_-\le u\le V_+$ outside $E_\ell$. Applying \eqref{eq:min}
+to $u$ itself also gives $u>0$ inside. This proves the same bounds for
+the source $z$. Comparing consecutive multiples of $D$ concludes the proof.
+\hfill$\square$
+\section*{Provenance of this text}
+
+\textbf{How the text was produced.} It was written on 12 December 2026 by AI agents run by Ahmed Bou-Rabee; the records at hand do not name the model. 
+
+\textbf{This copy.} It differs from the checked source only by three comment lines at the top, the label at the top of each page, the notice on page 1, this section and the document data. The figure file \texttt{masks.tex} that the source reads is written out in this file. No statement and no proof was changed. The SHA-256 of the checked source is
+\begin{center}\footnotesize\texttt{18a83b7054748b935481ec6bc6d74852eed686d72b35c706df92f893f5d1ed86}.\end{center}
+
+\textbf{What has been checked.} A separate AI agent wrote a referee report which gives the verdict ``proved''; it is in the file \texttt{spherical-check.md} beside this text. The results also have Lean proofs, in the folder \texttt{lean/periodic-sandpiles} of the repository; the Lean code does not check the text. No person has verified the proofs.
+
+\textbf{How to cite this text.} Do not cite this text as a paper by Bou-Rabee, who is not its author. Cite it as an AI-generated text, with the repository and the version date:
+\begin{verbatim}
+@misc{ai-spherical,
+  author       = {{AI-generated text, unverified}},
+  title        = {A spherical sandpile on an undirected periodic
+                  graph},
+  howpublished = {\url{https://github.com/nitromannitol/ARW-Critical}},
+  note         = {Produced with AI agents run by A. Bou-Rabee.
+                  Version of 12 December 2026},
+  year         = {2026}
+}
+\end{verbatim}
+The double braces around the author make BibTeX print it as a single label.
+
+\end{document}
