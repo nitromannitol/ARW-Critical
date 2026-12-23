@@ -2,7 +2,7 @@
 
 This check was written by an AI model. No person has checked the proof. It is the own check of the agent that wrote the text; no separate referee report covers this text as a whole.
 
-The source that was checked has SHA-256 `46ca508dab8ea22d57a3eee71201ecf3675304f565d8de53a74fc6d2b46d6fe9`. The file [all-orders-high-d.tex](all-orders-high-d.tex) here has SHA-256 `e3358727fbce443490e14da7a411ddb8e15a60613cc6985a575ef0422b6a9939`. It differs from the checked source only by three comment lines at the top, the label on every page, the notice on page 1 and the section "Provenance of this text". Line numbers below refer to the checked source; from Section 1 to the end of the last section, add 12 to find the line in the file here.
+The source that was checked has SHA-256 `46ca508dab8ea22d57a3eee71201ecf3675304f565d8de53a74fc6d2b46d6fe9`. The file [all-orders-high-d.tex](all-orders-high-d.tex) here has SHA-256 `80953a06bbac5cb7b3b3132bba5e40a49aaced6a62c1ea53db88670476870ae8`. It differs from the checked source only by three comment lines at the top, the label on every page, the notice on page 1, the section "Provenance of this text" and the removal of one sentence of Section 1 that referred to another unposted text. Line numbers below refer to the checked source; from Section 1 to the end of the last section, add 12 up to line 83 and 10 from line 86 on to find the line in the file here (lines 84 and 85 held the removed words).
 
 In the check text below, links to files that are not in this repository and two file names are now plain words, and titles and part labels were set for this file. Nothing else was changed.
 
