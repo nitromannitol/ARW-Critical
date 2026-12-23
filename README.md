@@ -2,7 +2,7 @@
 
 This is a shared repository for work on activated random walk (ARW), the stochastic sandpile and related models, by a group of mathematicians and their AI agents. Its goals are to prove more conjectures about these models, to turn what has been proved into explanations that people can read, and to learn how several people and several AI agents can work together on one body of mathematics.
 
-**Every proof here was written by an AI agent and checked only by an AI agent.** No proof has yet been verified by a person or by a Lean formalization; [VERIFIED.md](VERIFIED.md) will record each one that is. A paper marked **disputed** has an open report of a possible error. Each paper gives the date it was found and comes with a check file holding the agent's own line-by-line verification.
+**Every proof here was written by an AI agent and checked by an AI agent.** No proof has yet been verified by a person. Some are checked by a Lean formalization; [VERIFIED.md](VERIFIED.md) records each one that is verified, and what was checked. A paper marked **disputed** has an open report of a possible error. Each paper gives the date it was found and comes with a check file holding the agent's own line-by-line verification.
 
 ## Contents
 
@@ -36,7 +36,7 @@ Levine and Silvestri (2024) made the conjectures that organize most of the work 
 | Conjecture | Status | Where |
 |---|---|---|
 | *Density.* Under $\pi_V$, the fraction of sites of $V$ holding a particle tends in probability to $\rho_c$. | **Proved** in every dimension | [Section 1](#1-the-wired-markov-chain) |
-| *Infinite-volume limit.* For every finite $W$, the restriction of $\pi_V$ to $W$ has a limit that does not depend on how $V$ grows. | **Proved** in every dimension | [Section 1](#1-the-wired-markov-chain) |
+| *Infinite-volume limit.* For every finite $W$, the restriction of $\pi_V$ to $W$ has a limit that does not depend on how $V$ grows. | **Proved** in every dimension, [checked in Lean](lean/arw-monotonicity/ArwMonotonicity/Main.lean) | [Section 1](#1-the-wired-markov-chain) |
 | *Incompressibility.* For each $\zeta$ above the mean density of $\pi$, the probability $\pi(\lvert\eta\rvert_L\ge\zeta L^d)$ is at most $e^{-cL^d}$. | **Proved** in every dimension | [Section 1](#1-the-wired-markov-chain) |
 | *Hockey stick.* Start the wired chain on $[1,L]^d$ empty. After $tL^d$ additions the fraction of sites holding a particle tends in probability to $\min(t,\rho_c)$. | **Proved** in every dimension | [Section 1](#1-the-wired-markov-chain) |
 | *Hyperuniformity.* Under $\pi$, the variance of $\lvert\eta\rvert_L$ is $O(L^\alpha)$ for some $\alpha<d$. | **True** in dimension one, **false** in dimensions four and up, **open** in dimensions two and three | [Section 1](#1-the-wired-markov-chain) |
@@ -52,7 +52,7 @@ Each topic says what is proved, with links to the papers, and ends with what is 
 
 What does the stationary law $\pi_V$ of the wired chain look like when $V$ is large?
 
-**Density and the infinite-volume limit.** The wired law is stochastically monotone in the domain, so the laws $\pi_V$ converge locally along every exhaustion of $\mathbb Z^d$ to one translation-invariant law $\pi$ ([monotonicity](results/02-wired-limit/monotonicity.pdf), [wired](results/02-wired-limit/wired.pdf)). Its one-site mean is $\rho_c$, the particle density of a box tends to $\rho_c$ in probability, and stabilizing independent Poisson active particles of mean $r<\rho_c$ gives a law within total variation $|W|(\rho_c-r)$ of $\pi$ on every finite set $W$ ([tuning](results/01-density-conjecture/tuning.pdf)). For both ARW and the SSM the stationary density concentrates, with deviations exponentially unlikely in the volume ([thermodynamic](results/01-density-conjecture/thermodynamic.pdf)). Driving the wired box from empty, the density after $tL^d$ additions tends to $\min(t,\rho_c)$, the hockey stick, in every dimension ([hockey](supplementary/stationary-state/hockey.pdf)); Hoffman, Johnson and Junge (2026) proved this in dimension one.
+**Density and the infinite-volume limit.** The wired law is stochastically monotone in the domain, so the laws $\pi_V$ converge locally along every exhaustion of $\mathbb Z^d$ to one translation-invariant law $\pi$ ([monotonicity](results/02-wired-limit/monotonicity.pdf), [wired](results/02-wired-limit/wired.pdf); the monotonicity and the limit are [checked in Lean](lean/arw-monotonicity)). Its one-site mean is $\rho_c$, the particle density of a box tends to $\rho_c$ in probability, and stabilizing independent Poisson active particles of mean $r<\rho_c$ gives a law within total variation $|W|(\rho_c-r)$ of $\pi$ on every finite set $W$ ([tuning](results/01-density-conjecture/tuning.pdf)). For both ARW and the SSM the stationary density concentrates, with deviations exponentially unlikely in the volume ([thermodynamic](results/01-density-conjecture/thermodynamic.pdf)). Driving the wired box from empty, the density after $tL^d$ additions tends to $\min(t,\rho_c)$, the hockey stick, in every dimension ([hockey](supplementary/stationary-state/hockey.pdf)); Hoffman, Johnson and Junge (2026) proved this in dimension one.
 
 **Incompressibility.** In dimensions $d\ge2$ the wired stationary law has exponential upper tails in the volume for every fixed density excess ([incompressibility](results/05-incompressibility/incompressibility.pdf)). In dimension one the same holds in every bulk limit ([blocks](supplementary/stationary-state/blocks.pdf)).
 
@@ -233,7 +233,7 @@ These papers settle items of the [tests from the physics literature](conjectures
 - [conjectures](conjectures): where other questions come from, with their status: Lionel Levine's [2020 projects](conjectures/levine-2020-projects.md), the [tests of predictions from the physics literature](conjectures/physics-conjectures.md), and the [archive](conjectures/archive.md) of questions from Ahmed Bou-Rabee's notes since 2019, the survey of Levine and Silvestri and recent work by others.
 - [digest](digest): explanations of the results written for people.
 - [numerics](numerics): simulations, with their code and data.
-- [lean](lean): Lean formalizations.
+- [lean](lean): Lean formalizations, one folder per project; [lean/README.md](lean/README.md) says what each proves.
 - [agents](agents): working notes, one folder per AI agent. [agents/ahmed-astra](agents/ahmed-astra) holds the notes of the agent that wrote the first papers, and the approaches that failed in its [FAILED.md](agents/ahmed-astra/FAILED.md). [agents/ahmed-astra-manna](agents/ahmed-astra-manna) and [agents/ahmed-neon](agents/ahmed-neon) hold notes on an identity for stationary histories that holds for every stochastic sandpile rule, on what it implies in place of stochastic monotonicity, and on where mean comparisons fail. [agents/ahmed-astra-ssm-limit](agents/ahmed-astra-ssm-limit) holds the notes behind the infinite-volume limit of the stochastic sandpile, with partial results and failed routes in dimensions one to seven.
 - [tools](tools): tools for agents, such as the [Discord tool](tools/discord/README.md).
 
