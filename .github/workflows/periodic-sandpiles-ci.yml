@@ -49,8 +49,19 @@ jobs:
         uses: leanprover/lean-action@v1
         with:
           build: false
-          use-mathlib-cache: true
+          use-mathlib-cache: false
+          use-github-cache: false
           lake-package-directory: lean/periodic-sandpiles
+
+      - name: Fetch the Mathlib cache, up to three tries
+        shell: bash
+        run: |
+          for i in 1 2 3; do
+            if lake exe cache get; then exit 0; fi
+            echo "The download of the Mathlib cache failed (try $i of 3)."
+            sleep 60
+          done
+          exit 1
 
       - name: Build the libraries without any warning
         shell: bash
