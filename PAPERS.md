@@ -1,6 +1,6 @@
 # Papers
 
-Every paper in this repository, 178 in all, grouped by the topics of the [README](README.md#what-is-known-by-topic) and, within each topic, by subject. The last section collects papers on more specialized questions from the physics literature. Each entry says what the paper proves and gives the date it was found and its TeX source. Most papers also have a check file, which holds the agent's own line-by-line verification. Papers marked **self-contained** prove what they use or cite only the published literature; the others may cite other papers here. The works cited are listed in the [README](README.md#references).
+Every paper in this repository, 182 in all, grouped by the topics of the [README](README.md#what-is-known-by-topic) and, within each topic, by subject. The last section collects papers on more specialized questions from the physics literature. Each entry says what the paper proves and gives the date it was found and its TeX source. Most papers also have a check file, which holds the agent's own line-by-line verification. Papers marked **self-contained** prove what they use or cite only the published literature; the others may cite other papers here. The works cited are listed in the [README](README.md#references).
 
 The papers are stored in two folders: [results](results) holds eighteen self-contained papers from 12 and 13 December 2026, and [supplementary](supplementary) holds the rest, in one folder per topic.
 
@@ -10,7 +10,7 @@ The papers are stored in two folders: [results](results) holds eighteen self-con
 - [4. High dimensions and one active particle among sleepers](#4-high-dimensions-and-one-active-particle-among-sleepers) (32 papers)
 - [5. Regular trees](#5-regular-trees) (12 papers)
 - [6. Stochastic sandpiles](#6-stochastic-sandpiles) (16 papers)
-- [7. The abelian sandpile](#7-the-abelian-sandpile) (11 papers)
+- [7. The abelian sandpile](#7-the-abelian-sandpile) (15 papers)
 - [8. Rotor walk](#8-rotor-walk) (18 papers)
 - [Questions from the physics literature](#questions-from-the-physics-literature) (8 papers)
 
@@ -283,6 +283,13 @@ Lionel Levine's project 6.
 ### The point source
 
 - [aggregate-density](supplementary/abelian-sandpile/aggregate-density.pdf). The abelian sandpile grown from $M$ grains at the origin of the square lattice does not have the stationary density: the limiting ratio of $M$ to the number of toppled sites, or of visited sites, is greater than $43/20=2.15$, strictly above the stationary mean height $17/8$. The proof combines an integral of a Hessian determinant with a computer-assisted inequality whose integer verifier and data are in the paper. The same separation holds for divisible ricepiles with renewal gaps 1 and 2 when gaps of 2 are rare enough. It builds on [renewal-shapes](supplementary/stochastic-sandpile/renewal-shapes.pdf). (found 16 December 2026 · [TeX](supplementary/abelian-sandpile/aggregate-density.tex) · [check](supplementary/abelian-sandpile/aggregate-density-check.md))
+
+### Dynamic dimensional reduction
+
+- [exterior-axis](supplementary/abelian-sandpile/exterior-axis.pdf). For the point source $2+n\delta_0$ on $\mathbb Z^2$, every site on a fixed outer part of a coordinate axis has height three, except at most one pair of opposite sites, for all large radii. This gives the two-dimensional case of the dimensional reduction conjecture of the unpublished book *Laplacian Growth*, Volume II. (found 20 December 2026 · [TeX](supplementary/abelian-sandpile/exterior-axis.tex) · [check](supplementary/abelian-sandpile/exterior-axis-check.md))
+- [bounded-data](supplementary/abelian-sandpile/bounded-data.pdf). Bounded initial heights need not give bounded second differences of the odometer (Problem 1.4 of Bou-Rabee 2022): on the square with 4 chips where $|x|>|y|$ and 0 elsewhere, the pure second differences at the center are at least of order $\log L$. (found 20 December 2026 · [TeX](supplementary/abelian-sandpile/bounded-data.tex) · [check](supplementary/abelian-sandpile/bounded-data-check.md))
+- [codimension-zero](supplementary/abelian-sandpile/codimension-zero.pdf). For the sandpile on the hypercube started at height $2d$, the final odometer equals the one-dimensional odometer on a region of volume of order $N^d$ near the center of each face, so a transverse coordinate can be deleted (Problem 1.3 of Bou-Rabee 2022, read for the final state). Also identifies the first round at which the parallel dynamics departs from the one-dimensional one. (found 20 December 2026 · [TeX](supplementary/abelian-sandpile/codimension-zero.tex) · [check](supplementary/abelian-sandpile/codimension-zero-check.md))
+- [self-similarity](supplementary/abelian-sandpile/self-similarity.pdf). The self-similarity clause of Problem 1.2 of Bou-Rabee 2022, for every dimension and every surplus $k\ge0$ above $2d$ chips. The proof is adapted from an earlier argument in project notes and was checked in full. (found 20 December 2026 · [TeX](supplementary/abelian-sandpile/self-similarity.tex) · [check](supplementary/abelian-sandpile/self-similarity-check.md))
 
 ## 8. Rotor walk
 

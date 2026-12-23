@@ -40,7 +40,8 @@ is there, in the folder `paper/corrected-arxiv`.
 > (Problem 1.4);
 > *An exterior interval of exact dimensional reduction for the planar point-source sandpile*
 > (point source).
-> Produced with AI agents run by A. Bou-Rabee. Versions of 20 December 2026. Not posted.
+> Produced with AI agents run by A. Bou-Rabee. Versions of 20 December 2026.
+> The texts are in this repository: [self-similarity](../../supplementary/abelian-sandpile/self-similarity.pdf), [codimension-zero](../../supplementary/abelian-sandpile/codimension-zero.pdf), [bounded-data](../../supplementary/abelian-sandpile/bounded-data.pdf), [exterior-axis](../../supplementary/abelian-sandpile/exterior-axis.pdf).
 
 AI models wrote these texts, and no person has verified their proofs. AI agents directed by Ahmed
 Bou-Rabee wrote the Lean statements and proofs of the further results, and the Lean kernel checks
