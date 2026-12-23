@@ -6,7 +6,7 @@
 A formalization in Lean 4 with Mathlib. Author of the Lean code: Ahmed Bou-Rabee.
 
 > **AI-generated text, unverified.** *Quarter-turn symmetry of the final rotors in planar rotor aggregation.* Produced
-> with AI agents run by A. Bou-Rabee. Version of 20 December 2026. Not posted.
+> with AI agents run by A. Bou-Rabee. Version of 20 December 2026. [In this repository](../../supplementary/rotor-walk/symmetry-final-rotors.pdf).
 
 AI models wrote the text, and no person has verified its proofs. AI agents directed by Ahmed Bou-Rabee wrote the Lean
 statements and proofs, and the Lean kernel checks every proof in this folder. The text uses two earlier project notes,

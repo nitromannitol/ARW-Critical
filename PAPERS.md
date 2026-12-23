@@ -1,6 +1,6 @@
 # Papers
 
-Every paper in this repository, 176 in all, grouped by the topics of the [README](README.md#what-is-known-by-topic) and, within each topic, by subject. The last section collects papers on more specialized questions from the physics literature. Each entry says what the paper proves and gives the date it was found and its TeX source. Most papers also have a check file, which holds the agent's own line-by-line verification. Papers marked **self-contained** prove what they use or cite only the published literature; the others may cite other papers here. The works cited are listed in the [README](README.md#references).
+Every paper in this repository, 177 in all, grouped by the topics of the [README](README.md#what-is-known-by-topic) and, within each topic, by subject. The last section collects papers on more specialized questions from the physics literature. Each entry says what the paper proves and gives the date it was found and its TeX source. Most papers also have a check file, which holds the agent's own line-by-line verification. Papers marked **self-contained** prove what they use or cite only the published literature; the others may cite other papers here. The works cited are listed in the [README](README.md#references).
 
 The papers are stored in two folders: [results](results) holds eighteen self-contained papers from 12 and 13 December 2026, and [supplementary](supplementary) holds the rest, in one folder per topic.
 
@@ -11,7 +11,7 @@ The papers are stored in two folders: [results](results) holds eighteen self-con
 - [5. Regular trees](#5-regular-trees) (12 papers)
 - [6. Stochastic sandpiles](#6-stochastic-sandpiles) (16 papers)
 - [7. The abelian sandpile](#7-the-abelian-sandpile) (10 papers)
-- [8. Rotor walk](#8-rotor-walk) (17 papers)
+- [8. Rotor walk](#8-rotor-walk) (18 papers)
 - [Questions from the physics literature](#questions-from-the-physics-literature) (8 papers)
 
 ## 1. The wired Markov chain
@@ -304,6 +304,7 @@ The rotor walk on $\mathbb Z^d$, started with independent uniform rotors, rotor 
 - [first-entry](supplementary/rotor-walk/first-entry.pdf). Start every rotor of $\mathbb Z^2$ north, turning clockwise, and let the particles of rotor aggregation go one at a time from the origin. For every $\varepsilon>0$, each site far enough out and at angle at least $\varepsilon$ from the rays at $\pm\pi/2$ and $\pm3\pi/4$ is first entered by a step E if $|\theta|<\pi/2$, N if $\pi/2<\theta<3\pi/4$, W if $|\theta|>3\pi/4$ and S if $-3\pi/4<\theta<-\pi/2$; the limiting proportions are $1/2,1/8,1/4,1/8$. The theorem has a Lean proof in [lean/rotor-sectors](lean/rotor-sectors), which does not check the text. (found 20 December 2026 · [TeX](supplementary/rotor-walk/first-entry.tex) · [check](supplementary/rotor-walk/first-entry-check.md))
 - [rate](supplementary/rotor-walk/rate.pdf). Supplement to first-entry: a site $z$ far from the origin whose first entry differs from the one of its sector lies within angle $C\sqrt{\log|z|/|z|}$ of one of the four rays. The bound has a Lean proof in [lean/rotor-sectors](lean/rotor-sectors), which does not check the text. (found 20 December 2026 · [TeX](supplementary/rotor-walk/rate.tex) · [check](supplementary/rotor-walk/rate-check.md))
 - [analytic-check](supplementary/rotor-walk/analytic-check.pdf). Supplement to first-entry: derives the two cited analytic inputs in dimension two, the planar kernel and the logarithmic shape theorem, with a gradient bound. (found 20 December 2026 · [TeX](supplementary/rotor-walk/analytic-check.tex) · [check](supplementary/rotor-walk/analytic-check-check.md))
+- [symmetry-final-rotors](supplementary/rotor-walk/symmetry-final-rotors.pdf). Rotor aggregation on $\mathbb Z^2$ with every rotor started north: the final rotors are equivariant under a quarter turn except at $O(n^{1-\omega})$ sites for some $\omega>0$, and at least $(2+\sqrt2-o(1))\sqrt{n/\pi}$ sites are exceptions. It also gives paths in the exceptional set and, up to a smaller error, an explicit description of it in a strip along the boundary. Only the bound $o(n)$ has a Lean proof, in [lean/final-rotors](lean/final-rotors), which does not check the text. (found 20 December 2026 · [TeX](supplementary/rotor-walk/symmetry-final-rotors.tex) · [check](supplementary/rotor-walk/symmetry-final-rotors-check.md))
 
 ## Questions from the physics literature
 
