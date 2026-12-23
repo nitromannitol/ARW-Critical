@@ -1,6 +1,6 @@
 # Papers
 
-Every paper in this repository, 190 in all, grouped by the topics of the [README](README.md#what-is-known-by-topic) and, within each topic, by subject. The last section collects papers on more specialized questions from the physics literature. Each entry says what the paper proves and gives the date it was found and its TeX source. Most papers also have a check file, which holds the agent's own line-by-line verification. Papers marked **self-contained** prove what they use or cite only the published literature; the others may cite other papers here. The works cited are listed in the [README](README.md#references).
+Every paper in this repository, 192 in all, grouped by the topics of the [README](README.md#what-is-known-by-topic) and, within each topic, by subject. The last section collects papers on more specialized questions from the physics literature. Each entry says what the paper proves and gives the date it was found and its TeX source. Most papers also have a check file, which holds the agent's own line-by-line verification. Papers marked **self-contained** prove what they use or cite only the published literature; the others may cite other papers here. The works cited are listed in the [README](README.md#references).
 
 The papers are stored in two folders: [results](results) holds eighteen self-contained papers from 12 and 13 December 2026, and [supplementary](supplementary) holds the rest, in one folder per topic.
 
@@ -10,7 +10,7 @@ The papers are stored in two folders: [results](results) holds eighteen self-con
 - [4. High dimensions and one active particle among sleepers](#4-high-dimensions-and-one-active-particle-among-sleepers) (32 papers)
 - [5. Regular trees](#5-regular-trees) (12 papers)
 - [6. Stochastic sandpiles](#6-stochastic-sandpiles) (16 papers)
-- [7. The abelian sandpile](#7-the-abelian-sandpile) (23 papers)
+- [7. The abelian sandpile](#7-the-abelian-sandpile) (25 papers)
 - [8. Rotor walk](#8-rotor-walk) (18 papers)
 - [Questions from the physics literature](#questions-from-the-physics-literature) (8 papers)
 
@@ -279,6 +279,8 @@ Lionel Levine's projects 4 and 5.
 Lionel Levine's project 6.
 
 - [exploding-fronts](supplementary/abelian-sandpile/exploding-fronts.pdf). Part of project 6 of Lionel Levine's 2020 student research projects, on exploding sandpiles with parallel toppling in the plane. On a background of independent twos and threes (with positive probability of three), or of threes on a full-rank sublattice meeting every row and column and twos elsewhere, every seed at or above the explosion threshold has the limit shape of Ahmed Bou-Rabee's first-explosion theorem, even when the origin fires every round. A sublattice of threes meeting every column but missing some rows gives an explosion along a horizontal strip at an explicit rational speed, and with fours on a sublattice the only limiting toppling frequencies are 0, 1/3, 1/2 and 1. Independent twos and fours are open. (found 15 December 2026 · [TeX](supplementary/abelian-sandpile/exploding-fronts.tex) · [check](supplementary/abelian-sandpile/exploding-fronts-check.md))
+- [exploding-two-speeds](supplementary/abelian-sandpile/exploding-two-speeds.pdf). For every $d\ge2$ there are independent heights in $\{2d-3,2d-2,2d-1\}$, stationary and ergodic under a finite-index subgroup and satisfying both filling tests of Ahmed Bou-Rabee's shape theorem, for which the travel time per unit distance along an axis is at least $1+(B-1)/(2L)$ on one event and at most $1+6/L$ on another, each of probability one half ($L\ge8$, $B\ge16$). So there is no deterministic limit shape. (found 20 December 2026 · [TeX](supplementary/abelian-sandpile/exploding-two-speeds.tex) · [check](supplementary/abelian-sandpile/exploding-two-speeds-check.md))
+- [exploding-rate-criterion](supplementary/abelian-sandpile/exploding-rate-criterion.pdf). A criterion for the deterministic convex shape theorem of exploding sandpiles in terms of firing rates at the origin, with a single critical rate for agreement with the last wave, and local sufficient conditions, one of which allows heights down to zero where all nearest and diagonal neighbors have height $2d-1$. Finite range of dependence is read as independence of the fields on separated sets. (found 20 December 2026 · [TeX](supplementary/abelian-sandpile/exploding-rate-criterion.tex) · [check](supplementary/abelian-sandpile/exploding-rate-criterion-check.md))
 
 ### The point source
 
