@@ -40,7 +40,9 @@ unset LEAN_PATH
 lake build ArwDensityAudit
 if [ "$mode" = palomar ]; then
   command -v bwrap >/dev/null || { echo 'Missing command: bwrap (bubblewrap)' >&2; exit 1; }
-  lake comparator --config "$config" 2>&1 | tee "$work/log"
+  # the sandbox must also read the library this folder requires by path
+  ./scripts/sandbox_bwrap.sh "$work/bwrap"
+  COMPARATOR_BWRAP="$work/bwrap" lake comparator --config "$config" 2>&1 | tee "$work/log"
 else
   lake env "${COMPARATOR_BIN:?set COMPARATOR_BIN}" "$config" 2>&1 | tee "$work/log"
 fi

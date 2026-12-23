@@ -77,6 +77,22 @@ jobs:
             fi
           done
           echo "bubblewrap is enforcing: no write left the sandbox."
+          # The comparator's sandbox also holds the folder required by path, read-only, and no other folder.
+          scripts/sandbox_bwrap.sh "$probe/bwrap"
+          here=$(pwd -P)
+          dep=$(cd ../arw-monotonicity && pwd -P)
+          with_dependency() {
+            "$probe/bwrap" --ro-bind / / --tmpfs /home --tmpfs /root --tmpfs /run/user --tmpfs /tmp --dev /dev \
+              --proc /proc --clearenv --ro-bind "$here" "$here" --setenv PATH /usr/bin:/bin \
+              --unshare-all --die-with-parent --new-session --chdir "$here" -- /bin/sh -c "$1"
+          }
+          with_dependency "test -r '$dep/lakefile.toml'" || { echo "The sandbox cannot read the required folder."; exit 1; }
+          if with_dependency "echo escaped > '$dep/escaped'" || [ -e "$dep/escaped" ]; then
+            echo "The required folder is writable in the sandbox."
+            exit 1
+          fi
+          with_dependency "test ! -e '$here/../aligned-rotor'" || { echo "The sandbox shows another folder."; exit 1; }
+          echo "The required folder is read-only in the sandbox, and no other folder is shown."
 
       - name: Run the comparator
         shell: bash
