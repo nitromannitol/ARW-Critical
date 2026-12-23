@@ -1,0 +1,1337 @@
+% produced-by: Astra (Ahmed Bou-Rabee), GPT-6.3 Astra
+% summary: With independent uniform initial rotors, the clockwise rotor walk on the triangular lattice almost surely visits every site infinitely often, from every start.
+% cites-repo: none
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor,eso-pic}
+\AddToShipoutPictureBG{\AtPageUpperLeft{\put(\LenToUnit{0.5\paperwidth},\LenToUnit{-0.42in}){\makebox[0pt]{\footnotesize\sffamily\color{red!55!black}AI-generated text, not verified by any person \textbullet\ see page 1 for the notice and for how to cite it}}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\intr}{\operatorname{int}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\definecolor{walkblue}{HTML}{155988}
+\definecolor{walkred}{HTML}{AB4524}
+\definecolor{walkgreen}{HTML}{207056}
+\title{Recurrence of the clockwise rotor walk\\on the triangular lattice}
+\author{}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\begin{center}
+\fcolorbox{red!55!black}{red!3}{\parbox{0.93\textwidth}{\small
+\textbf{AI-generated and unverified.} The statements and proofs in this text were written by AI models and have been checked only by AI models. No person has verified the proofs. The text was produced under the direction of Ahmed Bou-Rabee, who ran the AI agents and released the result. Bou-Rabee is not its author and does not take responsibility for its correctness or clarity. Phrases such as ``we prove'' are the models' wording and are claims, not verified results. The section \emph{Provenance of this text} at the end says how the text was produced and what has been checked.\par\smallskip
+\textbf{How to cite this text.} Do not cite this text as a paper by Bou-Rabee. Cite it as follows:\par\smallskip
+{\leftskip=1.5em\relax AI-generated text, unverified. \emph{Recurrence of the clockwise rotor walk on the triangular lattice.} Produced with AI agents run by A.~Bou-Rabee. Version of 12 December 2026. \url{https://github.com/nitromannitol/ARW-Critical}\par}\smallskip
+A BibTeX entry is in the section \emph{Provenance of this text} at the end.}}
+\end{center}
+\begin{abstract}
+We prove almost-sure recurrence for independent uniform initial rotors
+on the triangular lattice. We use both directions of the cyclic stacks.
+A directed winding assembled from pieces of test walks blocks the full
+annular input in at least one of the two directions. To produce such
+windings, we join three independent trajectories by first contacts.
+An order argument transfers these contacts to a common environment.
+We use planar crossings, compactness and a translation estimate to
+control contacts without assuming any particular scaling limit for
+the trajectories.
+\end{abstract}
+
+\section{Statement and outline}
+Write $\TT=\ZZ+e^{\pi\mathrm i/3}\ZZ$ with edges of Euclidean length
+one. At each step advance the rotor at the particle's site by one
+position clockwise, then move to the indicated neighbor. The rotor
+stays in its new position.
+
+\begin{theorem}\label{th:main}
+Give every vertex of $\TT$ an independent uniform initial rotor.
+Almost surely, from every starting vertex, the walk visits every
+vertex infinitely often.
+\end{theorem}
+
+This answers the recurrence question for the triangular lattice in
+\emph{Other planar lattices} of Bou-Rabee and Peres~\cite{BP}.
+The proof does not require a bound on the range or an assumption on
+the percolation of paths compatible with the stacks.
+
+Here is the structure of the argument.
+\begin{enumerate}
+\item In a finite annulus we allow test walks from all starting
+vertices, each with the rotors reset. If pieces of the walks join
+up around the hole, cycle popping and a face height give a barrier.
+Three independent walks can be used to find such a winding,
+since at first contacts the portions requiring rotor values can be
+made disjoint.
+\item Suppose recurrence fails. On large scales the probability of
+a winding then tends to zero. Take a possible limiting family of
+nested traces $K_t$ of a single walk, recording also their connected
+pieces. An elementary crossing bound excludes patches in which
+all such pieces are parallel straight sets.
+\item For a rotation $R$ by $120^\circ$ consider the differences
+$K_s-RK_t$. They describe the translations giving a contact. We
+prove that in any open set of such translations we can find a
+smaller open set where actual lattice contacts have positive
+probability even on large subsets of the two independent populations.
+This step deals with contacts that are lost under Hausdorff
+approximation. It uses a planar crossing test and a compactness
+argument for finite Fourier series.
+\item Three copies in cyclic order impose restrictions on those
+difference sets. In particular certain overlaps at four ordered
+times would force a winding. Near the contacts we will use,
+persistent crossings are ruled out. This in turn forces small
+connected pieces to be filled convex sets of prescribed shape.
+\item At two supporting lines of the growing trace, these conclusions
+yield cones inside the difference sets. Avoiding the forbidden overlaps
+would separate the increments of a real coordinate taken over disjoint
+intervals of growth. A pigeonhole argument rules this out.
+\end{enumerate}
+
+\section{A barrier from directed winding}\label{sec:wind}
+Work in the standard triangular lattice with stacks
+$a_v(k)$, $k\in\ZZ$, of period six in clockwise order. The forward
+walk uses $k=0,1,\ldots$, and the backward one uses $k=-1,-2,\ldots$.
+Different test walks always start with the original phases unless
+specified. Take concentric graph-distance balls $B_r\subset B_L$ about the
+origin, with $1\le r<L-1$. The balls are closed regular hexagons of
+lattice sites. In the annulus $D=B_L\setminus B_r$ the sinks are
+$I=B_r$ and $O=B_L^c$. For the full input test send one particle along
+every edge from $I$ into $D$ and run them to the sinks using successive
+entries of the stacks, with no resets. Let $X$ count particles reaching
+$O$ in the forward test, and $Y$ in the backward one. The tests use
+separate copies of the same stacks. A first departure is the advance
+of the given initial rotor. Its direction is therefore also uniform,
+and these directions are independent.
+
+A profile of nonnegative integer counts at vertices of $D$ uses the
+corresponding prefixes of the stacks. Call it balanced when arrivals
+equal departures at each vertex of $D$, counting the specified inputs
+and the departures to the sinks. No directed edge is used twice
+in the full input test, since a first seventh departure
+requires seven arrivals and hence an earlier repeated directed edge.
+Each legal routing terminates and its counts are the least nonnegative
+solution of the balance equations with those inputs. Indeed a legal
+routing cannot first fire a vertex beyond the counts of any solution,
+by counting arrivals there. In particular the test is independent of
+the order, and the response to any subset of the inputs is contained
+in the response to all of them.
+
+At a displayed simple directed cycle $C$ of first forward arrows in $D$, a
+\emph{pop} advances each of its stacks by one without using up any
+input. This preserves both boundary responses. For the forward test,
+if the first particle reaching $C$ reaches it at $v$, it takes the full
+cycle and resumes at $v$ with exactly the changed stacks. In the backward
+test the reverse change is a pop of the same directed cycle using
+the backward stacks after the change. The argument also works with
+the time directions exchanged.
+
+Pop forward cycles until none remain, writing $p(v)$ for the number popped at $v$
+and $F(v)=a_v(p(v))$ for the resulting arrows. Separately do this
+backwards, giving $q(v)$ and $B(v)=a_v(-1-q(v))$. For completeness,
+these counts are well defined. Running a walk to the sinks by
+chronological loop erasure leaves a simple path of displayed arrows,
+and every erased loop is a pop. Indeed, keep the path edges displayed
+until erased. The walk has used exactly the popped arrows plus these
+edges. Its next step, from the tip, uses the first unpopped arrow
+there. This either extends the path or makes a visible cycle with a
+suffix of the path. Such a walk reaches the sinks in finite time,
+since infinite visits to one vertex would force them at every
+neighbor and hence along a path to a sink. Complete the procedure from other
+vertices, stopping upon reaching the sinks or an already rooted path.
+This gives a complete finite pop sequence. Any currently visible cycle
+persists until popped, and intervening pops are disjoint from it.
+Consequently a complete sequence can be arranged to start with any
+legal sequence, by commuting disjoint pops and inducting.
+
+Let $m(v,w)$ be the number of times the arc $v\to w$ occurs in the
+two popped lists together. The directed graph $A$ has as its arcs
+all positive entries of $m$ and all $F,B$ arrows. In particular it
+contains every step of each individual forward or backward walk
+started in $D$ and stopped on or before hitting the sinks. This follows
+from the loop-erasure construction, using that walk first.
+
+\begin{theorem}\label{th:wind}
+If $A$ contains a directed closed walk of nonzero winding about the
+origin in $D$, then $X=0$ or $Y=0$.
+\end{theorem}
+\begin{proof}
+First suppose either pop sequence uses a cycle surrounding $I$.
+An initially displayed clockwise cycle of forward arrows surrounding
+$I$ implies $X=0$. To verify this, use the following feasible profile.
+Use all directed edges inside the curve, both arcs of the cycle and
+both arcs of the interior chords, treating edges at $I$ as input
+and return edges. Use no exterior arcs. At a cycle vertex this is a
+prefix, since the interior sector runs clockwise from the displayed
+arrow to the reverse of the incoming cycle edge. The profile is
+balanced on $D$, so least action gives the assertion. A displayed
+counterclockwise cycle of forward arrows becomes a displayed
+counterclockwise cycle for the backward stacks after one pop, giving
+$Y=0$. Preserving both responses throughout proves the desired result
+in this case, also for cycles in the other sequence.
+
+Suppose then that every pop in both sequences has winding zero.
+Extend $m$ by zero to all other arcs of the plane. We claim
+\begin{equation}\label{eq:symmetric}
+ m(v,w)=m(w,v).
+\end{equation}
+Both pop lists are balanced and their combined list at $v$ runs in
+clockwise order from $-q(v)$ through $p(v)-1$. Take an integer $K$
+larger than every entry of $m$, and put $l=K-m$ on all directed
+edges. Its departures form a consecutive clockwise interval from
+$F$ through $B$, with indices $p(v),\ldots,6K-q(v)-1$ at $v\in D$.
+With $j(v)=\lfloor \sum_w l(v,w)/6\rfloor$,
+the current $J(v,w)=l(v,w)-l(w,v)$ is nonnegative whenever
+$j(v)>j(w)$. In fact both outgoing counts equal their respective integer levels
+or one more. Summing balance over each finite cut $\{j\le a\}$,
+$a<K$, shows that $J$ is zero at unequal levels.
+
+Define a height on triangular faces with increment $J(v,w)$ on
+crossing the spoke $v\to w$ clockwise about $v$. These heights can be obtained by adding the
+negative clockwise winding numbers of all pop cycles about the face
+centers, since $J$ is the negative sum of their currents. A pop
+using the two orientations of one edge contributes zero.
+All faces at either sink have height zero. Each sink is connected
+and disjoint from the cycles, and none of them winds about the
+inner sink. Around each vertex of
+$D$ the height increases weakly on the partial turn of $l$ starting at
+$F$, and decreases weakly afterwards. Indeed on edges of nonzero
+current the integer turn levels agree. For an exact multiple of six,
+all heights around that vertex agree by balance. Hence the minimum
+around a vertex occurs immediately before $F$ and the maximum just
+after $B$. Those faces are incident also to the respective heads,
+so minima do not increase along $F$ and maxima do not decrease along
+$B$. Both forests reach sinks, forcing the entire height to vanish.
+This proves~\eqref{eq:symmetric}.
+
+Let $u$ be the forward full input profile. The pointwise minimum of
+a balanced pop profile and a balanced routing on the same stacks is
+balanced. Indeed, count arc occurrences with multiplicity, using the
+common prefix at each vertex. The common arcs have neither inputs nor
+outputs since the pop profile has none. Their incoming number at
+each site is at most their outgoing number, the minimum of the two
+totals. Equality follows by summing. In particular the backward
+pops truncated at six are balanced, by comparison with the complete
+turn. Deleting them from the full turn on $D$ (all boundary edges
+supplied once) gives a feasible forward profile for the full inner
+input test with additional outer inputs. Thus
+\[
+ u(v)\le 6-\min(q(v),6).
+\]
+Remove the common part of $u$ and $p$ from $u$. This leaves a
+routing of the same inputs to the same outputs, with counts
+$w(v)=(u(v)-p(v))_+$. Where positive it uses the clockwise interval
+from $F(v)$ through at most $B(v)$ on edges of depth $m=0$.
+Indeed $p+q<6$ there, and all unused positions between these two
+arrows are outside both popped lists.
+
+Let $J_w$ be the net current of this residual routing, including
+the inputs and outputs. At a single vertex of $D$ put values on
+the six incident faces by taking increments $J_w(v,x)$ when crossing
+$v\to x$ clockwise. This is consistent by balance. Normalize the
+minimum separately at each vertex to zero. If $w(v)>0$, the values
+increase weakly along its used interval and decrease weakly along
+the rest, so the corner immediately before $F$ is a minimum. The
+values are constant across every positive-$m$ spoke since neither
+direction is used, by~\eqref{eq:symmetric}. Those spokes are just
+the $p+q$ positions strictly between $B$ and $F$ clockwise,
+using all five other spokes if $B=F$. Hence the
+corner immediately after $B$ is also a minimum. For $w(v)=0$ all
+incident values agree by balance. Thus every outgoing $A$ arc has
+an incident face attaining the local minimum at its tail.
+
+Take a closed directed walk in $A$ in $D$, choosing for each step
+one such face. At each successive vertex follow dual edges around
+the vertex from the face chosen on the incoming step to the one on
+the outgoing step. The sum of the increments there is nonpositive,
+since the latter face has value zero. Concatenating gives a closed
+dual walk with total increment at most zero. It has the same winding
+about every sink vertex as the original walk. Indeed, replace each
+primal step by the two segments from its ends to the chosen face
+center in its triangle, and then replace each passage through a
+vertex by the corresponding arc on its dual hexagon. These changes
+avoid the sink vertices.
+
+If the original winding is clockwise with multiplicity $k>0$,
+the sum of the increments is $kX$. To see this, each oriented arc
+of the routing contributes the clockwise winding of the dual walk
+about its tail minus that about its head. This follows by counting
+signed crossings of that arc. Summation cancels every vertex of
+$D$ by balance. The outer sink has winding zero, and the inner
+sink has winding $k$ and total divergence $X$. Thus $X=0$.
+For a walk with opposite winding, interchange the time
+directions and the clockwise convention. The graph $A$ is unchanged,
+giving $Y=0$.
+\end{proof}
+
+\begin{corollary}\label{cor:annuli}
+With iid uniform phases, it suffices for recurrence that along some
+sequence of annuli with inner radii tending to infinity the probability
+of a directed winding in $A$ be bounded below by a positive constant.
+\end{corollary}
+\begin{proof}
+Reflection gives $X$ and $Y$ the same law, so the probability of
+$X=0$ is at least half that lower bound. Choose a disjoint subsequence.
+The events depend only on the phases of their annuli, hence infinitely
+many occur almost surely. A first excursion from any fixed start cannot
+cross any such annulus containing the start in its hole. Up to the
+first return no directed edge repeats, by the earlier argument for
+a first seventh departure, since the start departs only once. Thus the
+used input edges are a subset of those in the test. Even if supplied
+intermittently, their routing up to any proposed first exit is bounded
+by the test counts by least action. A walk trapped in a finite set forever is
+impossible, since a site visited infinitely often sends the particle to
+all neighbors infinitely often. Thus a first return is almost sure.
+Infinitely many such barriers persist under any finite changes, so
+the same reasoning applies on restarting after each return. Propagating
+infinite visits to neighbors proves recurrence from every start.
+\end{proof}
+
+\section{Joining three walks}\label{sec:join}
+
+For $i\in\ZZ/3\ZZ$ let $P_i(0),\ldots,P_i(M_i-1)$ be a finite walk,
+$M_i\ge1$. Write $S_i(t)$ for its vertices at times strictly less
+than $t$, and call the vertex at time $t<M_i$ the tip at that time.
+Suppose each pair of walks meets and no point belongs to all three.
+For $i\ne j$ let $d_{ji}$ be the first time walk $j$ hits the full
+walk $i$.
+
+\begin{lemma}\label{lem:odd}
+At least one of the following occurs.
+\begin{enumerate}
+\item For some orientation of the indexing triangle there are
+$0<t_i<M_i$ such that the $S_i(t_i)$ are disjoint and the tip
+$P_i(t_i)$ belongs to the strictly earlier prefix of the next walk
+in that orientation. There is at most one such triple for each orientation.
+\item For some $i$ the other two walks $j,k$ meet by their respective
+times $d_{ji},d_{ki}$, including the tips.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $f_i(s)$ be the first time in $P_i$ hitting $S_{i+1}(s)$,
+with value $M_i$ if there is no hit. These maps reverse order.
+For $-1\le t\le M_i$ let $g_i(t)$ be the largest $s$ with
+$f_i(s)>t$, or $-1$ for the empty set. Then
+\[
+ f_i(s)>t \quad\Longleftrightarrow\quad s\le g_i(t)
+ \qquad (0\le s\le M_{i+1}).
+\]
+For $0\le t<M_i$, $g_i(t)$ is the first time in $P_{i+1}$
+hitting $S_i(t+1)$, with default $M_{i+1}$.
+
+Write $F=f_0 f_1 f_2$ and $G=g_2 g_1 g_0$, applying the rightmost
+map first. Iterating the equivalence, taking complements at the
+middle step, gives $F(s)>t$ if and only if $s\le G(t)$.
+If $F$ has a fixed point then $t_i=f_i(t_{i+1})$ has a cyclic
+solution. If not, there is an $a$ with $0\le a<M_0$,
+$F(a)>a$ and $F(a+1)\le a$. Thus $G(a)=a$ and
+$t_{i+1}=g_i(t_i)$ has a cyclic solution.
+
+In either system the strictly earlier prefixes are disjoint by
+the first-hit rules, treating a time $-1$ as zero. In fact each
+pair is constrained by one of the equations. A time $-1$ in the
+$g$ equations would occur
+between two maxima, since $g_i(M_i)=-1$ and
+$g_i(-1)=M_{i+1}$. There cannot be two maxima, since the two full
+paths meet. If any $t_i=M_i$, the other two times are at most
+$d_{ji},d_{ki}$ by disjointness, and the two corresponding paths
+meet by these times by their equation. This gives the second
+alternative. Otherwise the $f$ equations give strict targets.
+For the $g$ equations, if $P_{i+1}(t_{i+1})=P_i(t_i)$, then by
+the equation for $t_i$ the same vertex is on $P_{i-1}$, which is
+excluded. Hence the targets are again strict, in the opposite
+orientation. Each receiving prefix is nonempty. Finally, every
+strict solution satisfies the $f$ equations in its own orientation
+by disjointness, and a composition of three order-reversing maps
+has at most one fixed point.
+\end{proof}
+
+When the first alternative holds, start each segment at the vertex
+where the preceding walk hits it, using an occurrence strictly before
+its tip. Follow this walk to its tip, then continue on the next one.
+This gives a directed closed walk, called a splice.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\small,scale=.91,>=Stealth]
+\begin{scope}[shift={(-3.6,0)}]
+  \foreach \ang in {0,60,...,300}{
+    \draw[black!24] (\ang:1.85)--({\ang+60}:1.85);
+    \draw[black!22] (0,0)--(\ang:1.85);
+    \draw[black!36,densely dashed] ({\ang-30}:1.068)--({\ang+30}:1.068);
+  }
+  \foreach \ang in {60,0,-60}{
+    \draw[->,very thick,walkblue] (0,0)--(\ang:1.72);
+  }
+  \draw[<-,very thick,walkred] (0,0)--(-120:1.72);
+  \foreach \ang in {0,-60}{
+    \draw[<-,thick,walkred] ({\ang+5}:0.32)--({\ang+5}:1.60);
+  }
+  \foreach \ang in {120,180}{
+    \draw[line width=2.2pt,black!60] (0,0)--(\ang:1.75);
+  }
+  \fill (0,0) circle (2pt);
+  \foreach \ang in {90,150,210}{
+    \node[fill=white,inner sep=1pt,text=walkgreen] at (\ang:1.068) {$\mathbf 0$};
+  }
+  \foreach \ang in {30,-30,-90}{
+    \node[fill=white,inner sep=1pt] at (\ang:1.068) {$1$};
+  }
+  \node at (60:2.08) {$F$};
+  \node at (-120:2.08) {$B$};
+  \node[below] at (0,-3.14) {Local face values};
+\end{scope}
+\begin{scope}[shift={(3.3,0)}]
+  \draw[fill=black!4,draw=black!30] (0,0) circle (.49);
+  \node at (0,0) {$c$};
+  \foreach \ang/\col/\num in {0/walkblue/0,120/walkred/1,240/walkgreen/2}{
+    \begin{scope}[rotate=\ang]
+      \draw[\col,thin] (1.73,1)--(2.1,1.18)--(2.55,.91);
+      \fill[\col] (2.55,.91) circle (1.7pt);
+      \node[\col] at (2.77,1.04) {$P_{\num}$};
+      \draw[\col,very thick,->] (1.73,1)--(.65,1)--(.34,1.3)--(0,1.02)--(-.55,1.02);
+      \draw[\col,very thick,->] (-.55,1.02)--(-1.17,.89)--(-1.73,1);
+    \end{scope}
+  }
+  \foreach \ang in {30,150,270}{\fill (\ang:2) circle (1.8pt);}
+  \node[below] at (0,-3.14) {Three strict contacts};
+\end{scope}
+\end{tikzpicture}
+\caption{Left, a possible residual routing at one vertex.
+Blue arrows are departures, red arrows are arrivals and the thick
+gray spokes have positive $m$. Every arrow of $A$ has a zero next
+to it. Right, each walk ends on an earlier part of the next one.
+The thick portions give the splice.}
+\label{fig:splice}
+\end{figure}
+
+\begin{lemma}\label{lem:splice}
+Take three independent forward walks, using independent phase fields,
+from predetermined starts. If with probability at least $a$ they
+admit a splice of nonzero winding in $D$, with all three histories
+up to and including their tips in $D$, then in one common environment
+the probability that $A$ has a directed winding is at least $a/2$.
+The walks may be cut off using information about their later behavior.
+\end{lemma}
+\begin{proof}
+Fix an orientation accounting for probability at least $a/2$.
+For each triple of histories up to its tips, the cylinder specifying
+the histories tests disjoint sets of phases across the walks.
+Indeed only departure vertices are queried. The cylinder has the same
+probability in the independent and common models.
+
+Take their union, discarding restrictions on later parts of the
+walks. In either model the cylinders for distinct triples are disjoint
+by uniqueness of the strict equations. To see this even with varying
+cutoffs, two candidate triples on the same infinite walks would both
+solve the strict equations on a single sufficiently long truncation
+of those walks. In the common model all used arcs belong to $A$,
+by the construction in Section~\ref{sec:wind}.
+\end{proof}
+
+\paragraph{Geometry of the starts.}
+Fix a rotation $R$ through $120^\circ$ in either direction. Put three
+copies of a compact set $K$ at
+\begin{equation}\label{eq:places}
+ K,\qquad z+RK,\qquad z+Rz+R^2K .
+\end{equation}
+The rotation center is $c=(1-R)^{-1}z$. If
+$c\notin\conv K$, the three sets are contained in open half-planes
+bounded by lines through $c$, the normals spaced by $120^\circ$.
+Consequently there is no triple intersection. Any splice of curves
+in the three half-planes winds once in absolute value about $c$.
+Indeed choose real arguments about $c$ in the consecutive open
+intervals of length $\pi$ centered on the three inward normals,
+adding or subtracting $2\pi/3$ at each transition of intervals.
+At a contact the arguments agree on the overlap, and the final
+interval is the initial one shifted by $\pm2\pi$. All these properties
+persist for sets sufficiently close to the displayed copies, and for
+centers in a small ball about $c$, by strict separation.
+
+\section{Limits of traces and their connected pieces}\label{sec:traces}
+Suppose henceforth, toward a contradiction, that Theorem~\ref{th:main}
+fails. By Corollary~\ref{cor:annuli}, for any fixed
+$0<\epsilon<C$ the probability of a directed winding in $A$ between
+radii $\lfloor\epsilon N\rfloor$ and $\lceil CN\rceil$ tends to zero.
+This holds for any choice of lattice center by translation invariance.
+
+Run the walk from zero to its first visit at Euclidean distance
+at least $N$, which is finite by the neighbor propagation argument.
+Scale space by $1/N$. A trace is the embedded graph of the traversed
+edges and visited vertices, with edges drawn as closed segments.
+It is contained in the closed Euclidean disk of radius two.
+For a compact nonempty set $K$ in that disk define
+\[
+ b(K)=\int_{|x|\le3} (|x|-\dist(x,K))\,dx .
+\]
+This functional is continuous for the Hausdorff metric and strictly
+increases under proper inclusion. It is zero on $\{0\}$. On the
+full traces it is bounded above and bounded away from zero, by
+compactness or by integrating near the terminal point.
+
+For $t\in\mathcal T=\mathbb Q\cap[0,1]$ record the first prefix
+$K_{N,t}$ where $b$ reaches at least $t$ times its final value.
+Also record $\cK_{N,t}$, the family of all nonempty connected
+subgraphs of this prefix, regarded as compact subsets of the plane.
+The prefix includes its last vertex. The overshoot in $b$ is
+$O(1/N)$ since one step changes the trace by at most $1/N$ in
+Hausdorff distance. Pass to a weakly convergent subsequence of the
+laws of all these records. The space is compact metrizable, using
+Hausdorff metrics also for families and then a countable product.
+Denote limit records by $K_t,\cK_t$. The $K_t$ are nested and
+connected, and $b(K_t)=t b(K_1)$, with $b(K_1)>0$. They extend to a
+Hausdorff continuous nested family on $[0,1]$. Indeed the compact
+one-sided limits agree by inclusion and equality of $b$.
+We use the piece families only at recorded times.
+
+A member of $\cK_t$ will be called a piece. It is connected,
+and $K_t$ itself is a piece. Any piece can be approximated by
+connected subgraphs on any sequence converging to the records.
+We measure the size of a compact set by
+\begin{equation}\label{eq:size}
+ w_L(n)=\max_{x\in L}\ip{n}{x}-\min_{x\in L}\ip{n}{x},
+ \qquad
+ \sigma(L)=\int_{S^1}w_L(n)\,d\nu(n),
+\end{equation}
+where $\nu$ is uniform probability measure. Then
+$2\diam(L)/\pi\le\sigma(L)\le\diam(L)$ by considering a
+diameter chord. For every point of a piece and every smaller
+nonnegative size there is a subpiece of that size containing the
+point. To see this, on the approximating finite connected graphs
+grow from a vertex approximating the point by adding one incident
+edge at a time. Size jumps tend to zero. Take a convergent
+subsequence at the desired size. The same argument works inside a
+specified sequence of approximating subgraphs.
+
+\subsection{Exclusion of parallel straight pieces}
+
+\begin{lemma}\label{lem:thin}
+Almost surely at every recorded time $t>0$, in every open set
+meeting $K_t$, we can choose two nonparallel chords, each of
+a piece contained in the open set.
+\end{lemma}
+\begin{proof}
+We first give a finite box estimate in unscaled lattice units.
+Use rectangular boxes centered at lattice vertices, of half-length
+$L$ and half-width $L/20$, in any orientation. Their two end caps
+consist of the vertices of the box at absolute longitudinal
+coordinate at least $9L/10$, with the respective signs.
+
+Consider the event that there is a nonnegative integer assignment
+to the directed edges within the box with the following properties.
+At each site outside the caps the departures use a prefix of the
+original stacks, and arrivals equal departures. The total divergence
+(departures minus arrivals) on the two caps is $1$ and $-1$ in
+either order. No stack constraint is imposed on the caps.
+For large $L$ this event has probability at most $1/2$.
+Indeed, rotate the box $60^\circ$ around its center. Neither pair of
+caps meets the other box. If both assignments exist, their common
+arcs, with minimum multiplicities, are balanced. At each vertex of
+the overlap their outgoing total is the smaller of the two totals,
+since both lists are prefixes, and the incoming total is at most
+this number. Sum over the overlap to get equality everywhere.
+Subtract those common arcs. The remainders have disjoint vertex
+supports, as at any vertex of the overlap one has no departures
+and hence no arrivals. Yet each remainder contains a path from
+one cap to the other, by the divergence condition. These paths
+must meet. In the overlap parallelogram of the two infinite strips
+of width $L/10$, they cross between the two different pairs of
+opposite sides. Since edges cannot cross without a common vertex,
+this contradicts disjointness. Rotation preserves the
+input law, proving the estimate.
+
+Fix a disk of radius $5\rho$ about $x$ disjoint from the start,
+in scaled units, with $x$ and $\rho>0$ rational in fixed coordinates.
+Consider records for which $K_t$ meets the open disk of radius
+$\rho$ about $x$. For a positive integer $m$ set
+$\ell=\rho/(10m)$. The additional condition that for some unit
+direction $e$ every piece inside the closed disk of radius $5\rho$
+has width strictly less than $\ell/1000$ perpendicular to $e$
+is open in the records. For fixed $e$ the opposite width condition
+is witnessed by a member of a compact family and is closed.
+We can take the union of the open conditions over $e$.
+
+On finite records in this open event there is a visited vertex $y$
+within $2\rho$ of $x$ for all large $N$. Follow the history backwards
+from there to distance $2\rho$ from $y$. This portion stays within
+the large disk, so it stays within $\ell/1000$ of the line through
+$y$ parallel to $e$. Choose the sign of $e$ toward its distant end.
+Place $m$ boxes with scaled half-length $\ell$ at the points
+\[
+ y+(3j-1)\ell e,\qquad 1\le j\le m.
+\]
+We may approximate $y$ within $\ell/10^4$ on a mesh,
+$e$ within $1/(10^5m)$ on a direction mesh, and round the
+centers to lattice points. For all large $N$ these boxes are disjoint
+and contained in the large disk. The portion found above crosses each
+lengthwise, within $\ell/100$ of its middle line.
+
+For clarity, take in one such box the connected component of the
+visited graph restricted to vertices and traversed edges inside the
+box that contains a lengthwise crossing. Its perpendicular width
+relative to $e$ is less than $\ell/1000$, so even with the rounding
+it is separated from the long sides by more than a lattice step.
+All visits to the component begin and end at the caps, apart from
+a possible unfinished last visit. Here a visit is a maximal run of
+successive vertices of the component. Indeed the start is outside,
+and an edge to a vertex of the trace still in the box would belong
+to this component. Take the internal steps in all visits up to and
+including the first passage from one cap to the other within a visit,
+cutting off upon reaching the opposite cap. Such a passage exists
+by the chosen portion of the history. Earlier visits start and end
+in the same cap. These steps give precisely a certificate for the
+finite box event, since at noncap vertices all the departures up
+to the cutoff are included.
+
+Each mesh choice gives $m$ independent box tests. There are $O(m^3)$
+choices, with an absolute bound for fixed disk. The probability is
+at most $O(m^3)2^{-m}$ for all large $N$, and the same upper bound
+holds in the limit by openness. Parallelism of all pieces in the
+disk implies this condition for every $m$. Now use countably many
+disks and recorded times. Any open set meeting the nondegenerate
+continuum $K_t$ contains a disk as above whose smaller disk meets
+it, since $K_t$ has no isolated points.
+\end{proof}
+
+\subsection{Fixing the limiting data}
+Fix records in the support of the limiting law satisfying
+Lemma~\ref{lem:thin} and the preceding compactness properties.
+We can and do pass to a further sequence $N\to\infty$, conditioning
+each path on a neighborhood of these records of radius tending to
+zero. Write $p_N$ for the probability of that neighborhood in the
+original law. Choose the sequence so that, for each fixed rational
+$0<\epsilon<C$, the probability of a winding of $A$ between
+radii $\lfloor\epsilon N\rfloor,\lceil CN\rceil$ is $o(p_N^3)$.
+Indeed for each fixed open neighborhood the liminf of its probability
+is positive, and we may deal with successively more rational pairs.
+
+For the three independent paths, use the conditional law before
+applying the rotations and translations. It follows from
+Lemma~\ref{lem:splice} that the probability of a splice with all
+histories in such an annulus and winding around its hole tends to
+zero. This applies also after averaging over independent random
+starting points, since we may first fix them. In particular, for
+any fixed $T\in\mathcal T$ and $z$ with $(1-R)^{-1}z\notin\conv K_T$,
+this applies to the three histories through $T$ placed as in
+\eqref{eq:places}, even with independent sufficiently small
+perturbations of their starting points. Round $Nc$ to a lattice point
+as annulus center. Strict separation and boundedness give suitable
+fixed rational radii factors $\epsilon,C$, since graph distance is
+between Euclidean distance and twice that distance.
+A $120^\circ$ rotation of the
+original walk has the original law, so the sampling change costs
+at most the factor $p_N^{-3}$ just allowed for.
+
+\section{Testing contact between two prefixes}\label{sec:contact}
+For $s,t\in\mathcal T$ positive write
+\[
+ P=K_s,\quad Q=R K_t,\qquad D(s,t)=P-Q=\{p-q:p\in P,\ q\in Q\}.
+\]
+Pieces of these sets are understood with the same rotations.
+The displacement $z$ is the translation of the second path relative to
+the first, so $z\in D(s,t)$ means $P\cap(z+Q)\ne\varnothing$.
+When discussing approximating lattice paths we use their actual
+traversed graphs, including the vertices of the specified prefixes.
+Their contacts at lattice translations are vertex contacts.
+
+\begin{lemma}\label{lem:degree}
+Every $D(s,t)$ is the closure of its interior.
+More precisely, if two connected finite graphs in the plane have
+respective nonparallel chord vectors $a,b$, their difference set
+projects onto the torus modulo $\ZZ a+\ZZ b$. This last assertion
+also holds for the limiting pieces and their chords.
+\end{lemma}
+\begin{proof}
+In each graph join the chosen endpoints by a continuous path
+on $[0,1]$. Extend these paths to the real line by
+$f(x+1)=f(x)+a$ and $g(y+1)=g(y)+b$. The map
+$(x,y)\mapsto f(x)-g(y)$ is an invertible linear map plus a
+bounded continuous perturbation and is onto. Indeed, after applying
+the inverse linear map, solving for a preimage of a given point is a
+fixed point problem for a continuous map with bounded range.
+Apply the Brouwer fixed point theorem on a sufficiently large ball.
+Reduction to the unit square gives the projection assertion.
+It passes to limits by choosing approximating chords. For each fixed
+target the integer coefficients needed are bounded, by boundedness
+and independence of the limiting chords.
+
+Given $z=p-q$ one can choose arbitrarily small pieces near $p,q$
+with nonparallel chords, by Lemma~\ref{lem:thin}. The difference
+of these two compact pieces has interior, since finitely many
+translates cover a fundamental parallelogram. These interiors can
+be found arbitrarily close to $z$.
+\end{proof}
+
+We say a displacement has a \emph{persistent contact} for $(s,t)$ if
+some neighborhood of it gives intersections of the two approximating
+prefixes for all sufficiently large $N$, for all our conditioned
+paths, whenever the relative lattice displacement after scaling lies
+in that neighborhood. These displacements form an open subset of
+$D(s,t)$. We will need an implication of their absence.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+\begin{scope}[shift={(-3.6,0)}]
+  \foreach \ang/\col in {0/walkblue,60/walkred}{
+    \begin{scope}[rotate=\ang]
+      \fill[\col!6] (-2.7,-.19) rectangle (2.7,.19);
+      \draw[\col] (-2.7,-.19) rectangle (2.7,.19);
+      \foreach \s in {-1,1}{
+        \fill[\col!45] ({\s*2.7},-.19) rectangle ({\s*2.43},.19);
+      }
+      \draw[very thick,\col,->] (-2.56,-.05)--(-1.97,.085)--(-.85,-.04)--(-.22,.08)--(.61,.01)--(1.3,-.09)--(2.55,.04);
+    \end{scope}
+  }
+  \node[below] at (0,-2.56) {Two crossing boxes};
+\end{scope}
+\begin{scope}[shift={(3,0)}]
+  \draw[black!40,dashed] (-2.42,-1.85)--(2.42,-1.85);
+  \draw[black!40,dashed] (-2.42,1.85)--(2.42,1.85);
+  \draw[walkred,very thick] (.75,-1.85)--(.47,-1.47)--(.6,-1.17)--(-.97,-.45)--(-.7,.03)--(.77,.51)--(.6,1.12)--(.05,1.37)--(-.18,1.85);
+  \draw[walkblue,very thick] (-1.58,1.13)--(-1.64,.69)--(.54,.2)--(.41,-.22)--(1.36,-.75)--(1.48,-1.23);
+  \draw[walkblue,densely dashed,->] (-1.58,1.13)--(-2.6,1.13);
+  \draw[walkblue,densely dashed,->] (1.48,-1.23)--(2.6,-1.23);
+  \fill[walkblue] (-1.58,1.13) circle (2pt);
+  \fill[walkblue] (1.48,-1.23) circle (2pt);
+  \node[walkred,right] at (.77,.94) {$V$};
+  \node[walkblue,left] at (-1.35,.46) {$U$};
+  \node[below] at (0,-2.56) {The strip test};
+\end{scope}
+\end{tikzpicture}
+\caption{Left, simultaneous certificates in rotated boxes would leave
+two disjoint crossings after subtraction of their common arcs.
+Right, the marked points of $U$ lie strictly on opposite sides of
+$V$ at their respective heights, forcing a persistent contact.}
+\label{fig:boxes}
+\end{figure}
+
+\begin{lemma}\label{lem:shape}
+Let $p\in P$, $q\in Q$, and suppose an open neighborhood of $p-q$
+has no persistent contact. In sufficiently small neighborhoods of $p$
+and $q$, pieces of either prefix of the same sufficiently small
+positive size are translates of a common compact convex set of
+nonempty interior. All sufficiently small sizes occur in both
+neighborhoods. The neighborhoods and upper bound on size can be
+chosen uniformly given a lower bound on the radius of the open
+neighborhood of $p-q$ and on the sizes of $P,Q$.
+\end{lemma}
+\begin{proof}
+Choose open disks about $p,q$ small enough that all their differences
+lie in the prescribed neighborhood. When considering compact pieces
+inside these disks, we may use any placement forcing a persistent
+contact of the pieces. Its displacement must belong to their
+difference set by passage to the limit. Approximating connected
+graphs exist uniformly over the conditioned paths by convergence
+of the piece families. We give the details of two crossing tests.
+
+\smallskip
+\noindent\textit{Widths.}
+The width functions of any two pieces, one in each disk, must be
+pointwise comparable. Otherwise choose two linear coordinates in
+which their spans have opposite strict comparisons. They are
+independent since parallel coordinates would give the same comparison.
+Translate to match the midpoints of the two pairs of projection
+intervals. The piece of larger first span crosses the full second
+span of the other in one direction, and the other crosses in the
+transverse direction. More explicitly, in the rectangle given by
+centered intervals of lengths strictly between the two spans on
+each axis, the approximating graphs contain
+paths joining opposite sides in the two directions, by restricting
+paths between extreme points. The strict inequalities persist in a
+neighborhood of the translation. The paths must intersect, by the
+planar crossing property of a rectangle. This is a persistent
+contact.
+
+Take sizes up to a common positive upper bound sufficiently small
+that subpieces of each such size through $p,q$ fit in the disks.
+The size bound after~\eqref{eq:size} permits this uniformly.
+At any such size the comparable width functions must agree since
+their integrals agree. They agree also within each side by comparison
+with the other side. This common width function cannot be that of a
+segment at a positive size. Otherwise a piece of that size on one
+side has subpieces of every smaller size on the same line. Thus
+all pieces in both disks at these smaller sizes are parallel
+straight sets, contradicting Lemma~\ref{lem:thin} on a still smaller
+disk.
+
+\smallskip
+\noindent\textit{Convex hulls.}
+Suppose a piece $U$ in one disk has strictly smaller vertical span
+than a piece $V$ in the other, in some orthonormal coordinates.
+Translate $U$ vertically so its span lies strictly inside that of
+$V$. There is a horizontal shift putting $U$ inside $\conv V$.
+In fact one can put every point of $U$ between the extreme
+abscissas of $V$ at its height. Each point prescribes a closed
+bounded interval of shifts, since $V$ is connected. If they have
+no common point, two intervals are strictly separated. Choose a
+shift between them. One point is now strictly left of all of $V$
+at its height and the other strictly right at its height. These
+conditions persist under small perturbations of the sets and the
+shift, by compactness. For the connected approximating graphs,
+extend from the two points horizontally outwards to the far sides
+of a rectangle. Together with a path in the translated graph of
+$U$ this gives a crossing between those sides in the open band
+between the vertical extremes of the graph of $V$. It must meet a
+path between those extremes. The horizontal extensions are disjoint
+from that graph, so this again forces a persistent contact.
+
+For pieces of equal size, replace one by subpieces of sizes
+increasing strictly to that size. For each smaller piece some
+direction gives a strictly shorter span than the fixed piece.
+Apply the preceding containment with that direction vertical and
+pass to a subsequence. The convex hulls of the subpieces converge
+to the full hull by inclusion and convergence of their sizes.
+Here a proper inclusion between compact convex sets strictly
+increases the size, by separation and continuity of support functions.
+Thus the two original convex hulls are translates by equality of
+sizes. This holds on the same side too by comparison across the disks.
+
+\smallskip
+\noindent\textit{Filling the hull.}
+Write $C_s$ for any representative of the common convex hull of
+size $s$, taking $C_0=\{0\}$. For $r<s$ put
+\[
+ T_{r,s}=\{d:d+C_r\subset C_s\}.
+\]
+This compact convex set satisfies
+\begin{equation}\label{eq:mink}
+ C_s=T_{r,s}+C_r,\qquad \sigma(T_{r,s})=s-r .
+\end{equation}
+Indeed a piece with hull $C_s$ (after translation) has, through a
+maximizing point in any prescribed direction, a subpiece of size
+$r$. To choose the point, maximize over the piece itself. Its
+subpiece hull is a translate of $C_r$. Equality of support functions
+gives the first formula, and widths add under Minkowski sum.
+Furthermore for each particular parent piece, the offsets of
+\emph{actual} subpiece hulls attain the support value of $T_{r,s}$
+in every direction, by the very same maximizing argument.
+
+Take a mesh $0=s_0<\cdots<s_k=s$ and a point $x\in C_s$.
+By~\eqref{eq:mink} write $x$ as a sum of vectors
+$d_i\in T_{s_{i-1},s_i}$. Starting with the given piece, choose
+successively nested subpieces of these decreasing sizes. Write
+$d'_i$ for the actual offset chosen at step $i$, relative to the
+current hull. At step $i$, proceeding from $k$ down to $1$, put
+$e_i=\sum_{j>i}(d'_j-d_j)$. Choose an offset minimizing
+$\ip{e_i}{d'_i}$ on $T_{s_{i-1},s_i}$. This is attainable by
+an actual subpiece, and gives $\ip{e_i}{d'_i-d_i}\le0$. Thus
+$|e_{i-1}|^2\le |e_i|^2+|d'_i-d_i|^2$. The final point
+$x'=\sum_i d'_i$ belongs to the given piece, and
+\[
+ |x'-x|^2\le\sum_i \diam(T_{s_{i-1},s_i})^2
+ \ \le\ \frac{\pi^2}4\,s\max_i(s_i-s_{i-1})
+\]
+by the size bound. Letting the mesh tend to zero shows that $x$
+belongs to the piece, by compactness. This proves the lemma.
+\end{proof}
+
+\section{A translation estimate}\label{sec:translation}
+A population below consists of a conditioned walk and, independently,
+a uniform translation by a lattice point in a fixed open disk in
+scaled units. We use the same terminology after rotating a walk.
+All populations sampled together are independent. A pair event has
+the \emph{rectangle property} if for every $\eta>0$ there is
+$\delta>0$ such that, for all sufficiently large $N$, the event
+occurs on a set of product probability at least $\delta$ within
+any product of two subpopulations of probabilities at least $\eta$
+each. Restrictions can involve both a path and its translation.
+
+\begin{lemma}\label{lem:translation}
+Let $V$ be nonempty open in $\intr D(s,t)$. There is a nonempty
+open $V'\subset V$ with the following property. Fix any two
+translation disks whose closed disks have all relative displacements
+in $V'$. Contact of the two prefixes at $(s,t)$ has the rectangle
+property. The prefixes have the orientations $P,Q$ of
+Section~\ref{sec:contact}. The disk centers may also vary with $N$
+and converge to the prescribed centers. This follows by enclosing
+the disks in slightly larger fixed ones and using the positive
+limiting fractions of their lattice sites.
+\end{lemma}
+\begin{proof}
+If $V$ contains a persistent contact, take a smaller open neighborhood
+where contact is forced. Otherwise we will prove the property on $V$
+itself. This case requires some care since small perturbations of two
+limiting sets may destroy a given contact.
+
+If the assertion fails, pass to a subsequence with two subpopulations
+as in the definition but with probability of contact inside their
+product tending to zero. We may choose deterministic path samples and
+retain positive fractions of the two translation disks, still with
+contact probability tending to zero for independent translations
+in the retained sets. Indeed in each population a positive fraction
+of paths retain at least half the stated probability lower bound
+as a fraction of translations. Average over pairs of these paths.
+
+Use axial coordinates for lattice sites. Write $A_N,B_N$ for the
+retained sets of translations in unscaled units. Work in the finite
+group $G_N=(\ZZ/(MN)\ZZ)^2$ with $M$ a fixed large integer, chosen
+so the sets, their differences and all path differences have
+unambiguous representatives in a central box. Both sets have uniform
+measure bounded away from zero. The function
+\[
+ H_N(d)=\frac1{|G_N|}\sum_{x\in G_N}
+       \mathbf 1_{A_N}(x)\mathbf 1_{B_N}(x+d)
+\]
+has mean bounded away from zero. Let $L_N$ denote the set of lattice
+differences of the vertex sets of the two deterministic prefixes,
+in the same unscaled units, first minus second. Our contrary assumption
+gives
+\begin{equation}\label{eq:nocont}
+ \frac1{|G_N|}\sum_{d\in L_N}H_N(d)\longrightarrow0.
+\end{equation}
+
+\paragraph{A compact representation of the correlations.}
+Use characters with values in $\RR/\ZZ$, writing their exponentials
+for the complex Fourier functions. By the convolution formula,
+Cauchy--Schwarz and Parseval, the Fourier coefficients of $H_N$
+have sum of absolute values at most one, with normalized counting
+measure. Order the characters by decreasing absolute coefficient,
+padding by zero terms. Define $\Psi_N$ to take a point of $G_N$
+to the countable torus with first two coordinates
+$d/(MN)\pmod{1}$ and remaining coordinates these ordered characters.
+The first two coordinates specify the ordinary scaled position
+$d/N$ modulo $M$, called the spatial projection.
+
+Pass to subsequences on which the compact image subgroups converge
+in Hausdorff distance to $G$, the image measures of uniform measure
+converge weakly to $\lambda$, and each ordered coefficient converges.
+Then $G$ is a compact subgroup. The probability $\lambda$ has full
+support on $G$, since it is supported there and is invariant under
+translation by each of its points, by approximation. The spatial
+projection of $G$ is onto, and the projection is open. In fact the
+inverse image of the projection of a relatively open set is open,
+being its sum with the kernel, and a continuous surjection from a
+compact space to a Hausdorff space is a quotient map.
+
+Let $H$ on the countable torus be the series with the limiting
+coefficients and corresponding coordinate exponentials. Its
+coefficients are absolutely summable, so it is continuous. We have
+\begin{equation}\label{eq:L2}
+ \|H_N-H\circ\Psi_N\|_{L^2(G_N)}\longrightarrow0 .
+\end{equation}
+Indeed the sum of squares of the coefficients beyond rank $k$ is
+at most $1/(k+1)$, controlling the original tails in $L^2$,
+while the limiting series has uniformly small tails.
+Thus $H$ on $G$ is real and nonnegative and has positive integral.
+At every point of $G$ where it is positive the spatial projection
+belongs to the difference of the two closed translation disks,
+second minus first, by~\eqref{eq:L2} and full support. In particular
+this projection is in $V$.
+
+\paragraph{Finding actual contacts in a neighborhood of positive correlation.}
+Choose $g\in G$ with $H(g)>0$ and write $z$ for its spatial projection.
+Choose a finite list of coordinates, including the spatial ones, and
+$\gamma>0$ such that $\operatorname{Re}H$ is bounded below by a
+positive number whenever these coordinates are within $\gamma$
+of those of $g$ in circular distance. The corresponding smaller
+neighborhood of radius $\gamma/4$ in $G$ projects onto a set containing
+a neighborhood of $z$.
+
+Take a contact $z=p-q$ of the limits. Lemma~\ref{lem:shape} applies
+since $V$ contains no persistent contacts. We will use very small
+connected pieces near $p,q$ in the two prefixes. Color an unscaled
+lattice vertex according to bins of length at most $\gamma/100$
+in the selected coordinates of its $\Psi_N$ image. The number of
+colors is bounded independently of $N$.
+
+We detail a selection argument. In an arbitrarily small open disk
+about $p$, consider sequences of connected subgraphs of the first
+prefix, on arbitrary further subsequences, whose scaled limits have
+positive diameter and are contained in the disk. Such sequences
+exist by the piece properties. Among them choose one using a minimum
+number of colors, passing to a subsequence with a fixed palette.
+In every nondegenerate limiting subpiece obtained within those
+graphs, vertices of any one color of the palette are dense in
+the limit. More precisely their distances to any prescribed point
+of that subpiece tend to zero. Otherwise on a further subsequence
+grow connected subgraphs from near the point to a fixed small
+positive diameter in the missing-color neighborhood. They give
+a smaller palette, a contradiction. Repeat the selection for the
+second prefix about $q$, keeping the first selection.
+
+Choose within these two graph sequences connected subgraphs converging
+to pieces of the same sufficiently small positive size. One can grow
+them to the desired size and pass to a subsequence. Their limits
+are translates of the same convex body $C$ of nonempty interior,
+by Lemma~\ref{lem:shape}. Choose $a,b\in C-C$ maximizing
+$|\det(a,b)|>0$. Both are chords, and every vector of $C-C$ has
+both coordinates of absolute value at most one in this basis.
+Choose corresponding lattice chords $a_N,b_N$ in the first and second
+subgraphs respectively, in unscaled units, using one color for both
+ends of each chord. Thus $a_N/N\to a$, $b_N/N\to b$, and the selected
+coordinates of $\Psi_N(a_N)$ and $\Psi_N(b_N)$ are within
+$\gamma/100$ of zero. For large $N$ every difference within each
+scaled subgraph has coordinates bounded by two in the basis
+$a_N/N,b_N/N$.
+
+Let $d_N^0$ be a difference of vertices, first subgraph minus second,
+with $d_N^0/N\to d^0$. By choosing the original disks small, we
+ensure that the whole parallelogram
+$d^0+[0,1]a+[0,1]b$ lies in the spatial projection of the smaller
+neighborhood of $g$. Fix a nonempty open disk with closure inside
+this parallelogram's interior. A positive fraction of $d\in G_N$
+have $d/N$ in this open disk and $\Psi_N(d)$ within $\gamma/4$
+of $g$ in the selected coordinates. This follows from weak
+convergence and full support on the nonempty relatively open set.
+
+For each such $d$, Lemma~\ref{lem:degree} gives an intersection of
+the two subgraphs at a lattice displacement
+\[
+ d'=d+i a_N+j b_N,\qquad |i|,|j|\le 6.
+\]
+Indeed the coordinates of $d-d_N^0$ in the unscaled chord basis
+are in $[0,1]$ for large $N$, and every subgraph difference between
+the two sides differs from $d_N^0$ by coordinates of absolute value
+at most four. The intersection is at a lattice vertex, since edges
+of the triangular tiling can meet only at endpoints or by coincidence.
+Hence $d'\in L_N$. There are at most $13^2$ preimages per $d'$,
+and its selected coordinates are within $\gamma$ of those of $g$.
+We have found a positive fraction of the group in $L_N$ with
+$\operatorname{Re}H\circ\Psi_N$ bounded below. By~\eqref{eq:L2}
+and $H_N\ge0$ this contradicts~\eqref{eq:nocont}.
+\end{proof}
+
+\section{Restrictions on the difference sets}\label{sec:restrictions}
+
+Fix a terminal time $T\in\mathcal T$, $T>0$, and let
+\[
+ \cU_T=\{z:(1-R)^{-1}z\notin\conv K_T\}.
+\]
+All times in this section are positive recorded times at most $T$.
+For three paths with positions and small independent perturbations
+as in~\eqref{eq:places}, write $E_i(s,t)$ for the event that prefix
+$s$ of path $i$ meets prefix $t$ of path $i+1$. In coordinates
+rotated back by $R^{-i}$ their nominal relative displacement is
+$z$, for all three pairs. Thus whenever $z$ varies in an open
+subset of $\intr D(s,t)$, we can shrink the open set to obtain the
+rectangle property of Lemma~\ref{lem:translation} simultaneously
+for the three events. Choose the perturbation disks small enough
+that all relative displacements stay in that open set. We can do
+this successively for any finite list of requirements on an open
+set in their common interior. Outside a closed difference set,
+contact is impossible for sufficiently small perturbations and all
+large $N$ by Hausdorff convergence.
+
+We use the following elementary counting observation. On three
+independent populations, ask for an event on each of the three pairs.
+If two events have the rectangle property and the third has probability
+bounded below, then their simultaneous occurrence has probability
+bounded below. Indeed for a positive proportion of points on one
+side of the third pair, its section has measure bounded below.
+Discard points whose section on the other incident pair is too small.
+By the rectangle property applied with the whole opposite population,
+the discarded proportion can be made smaller than half the preceding
+proportion. Between the two remaining sections the final pair event
+has mass bounded below, proving the observation. It applies also on
+any subsequence.
+
+\begin{proposition}\label{prop:restrictions}
+The following hold under our assumption that recurrence fails.
+\begin{enumerate}
+\item\label{it:sym}
+$D(s,t)\cap\cU_T=D(t,s)\cap\cU_T$.
+\item\label{it:persist}
+There is no persistent contact at $(s,t)$ or $(t,s)$ in
+$\cU_T\setminus D(s,s)$ for $s<t$.
+\item\label{it:overlap}
+For $a<u\le v<b$, the open set
+\begin{equation}\label{eq:overlap}
+ \big(\cU_T\cap\intr D(a,b)\cap\intr D(u,v)\big)
+       \setminus\big(D(a,v)\cup D(u,u)\big)
+\end{equation}
+is empty.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For the first assertion, suppose there is a point in the first set
+and not the second. Lemma~\ref{lem:degree} gives a nonempty open
+set inside $D(s,t)$ with the same exclusion. Apply the translation
+lemma and the counting observation to obtain the three $E_i(s,t)$
+with probability bounded below, while all $E_i(t,s)$ are absent.
+If the second alternative of Lemma~\ref{lem:odd} held at $i$, then
+path $i+1$ hits $i$ by its prefix $t$, and path $i-1$ hits $i$
+by its prefix $s$. Those two must therefore meet within these
+prefixes, giving $E_{i+1}(t,s)$. Thus we have a splice, contrary
+to the vanishing probability in Section~\ref{sec:traces}.
+Interchanging $s,t$ proves equality.
+
+For the second assertion suppose one of the two contacts were
+persistent. In a small open neighborhood we would have that contact
+on every pair. By the first assertion and the translation lemma,
+we may require the other contact also on every pair with probability
+bounded below. The second alternative of Lemma~\ref{lem:odd} would
+now require a meeting of two prefixes $s$, which is excluded.
+
+For the last assertion, from the alleged open set choose a smaller
+one giving the rectangle property for both orders of both positive
+requirements $(a,b)$ and $(u,v)$. This is possible by the first
+assertion. Take the three populations with small translation disks
+as above. On pair $0,1$ the event
+\begin{equation}\label{eq:both}
+ E_0(a,b)\cap E_0(b,a)
+\end{equation}
+must have probability bounded below. Otherwise, on a subsequence
+its probability tends to zero, and so does that of the corresponding
+double event on each other pair, by rotational identity of the
+populations. Here one can take the disks identically sized, centered
+at $0,z,z+Rz$, respectively, on the scaled lattice, with the
+following convention. Use lattice approximations $z_N\to z$ in
+scaled units as the actual nominal displacements and rotate the
+disk of perturbations about zero for each copy. This gives exactly
+the same pair law. The three events $E_i(a,b)$ have simultaneous
+probability bounded below, and without any double event the three
+$E_i(b,a)$ are absent. The first part of the proof then yields the
+same contradiction.
+
+We can now require~\eqref{eq:both} together with $E_1(u,v)$ and
+$E_2(v,u)$ with probability bounded below, by the counting observation.
+The table lists the two prefixes that would have to meet in the
+second alternative of Lemma~\ref{lem:odd}.
+\[
+\begin{array}{c|c|c}
+  i & \text{bounds on the other two first contacts with }i
+    & \text{required event}\\ \hline
+ 0 & 1\text{ by }a,\quad 2\text{ by }v & E_1(a,v)\\
+ 1 & 2\text{ by }v,\quad 0\text{ by }a & E_2(v,a)\\
+ 2 & 0\text{ by }u,\quad 1\text{ by }u & E_0(u,u)
+\end{array}
+\]
+All are excluded by~\eqref{eq:overlap} and the first assertion.
+The resulting splice is again impossible with probability bounded
+below.
+\end{proof}
+
+\section{Two supporting lines and the contradiction}\label{sec:end}
+For a vector $n$ set
+\[
+ h_t(n)=\max_{x\in K_t}\ip{n}{x}.
+\]
+This is continuous jointly in the time and the vector. In time it
+is nondecreasing. Every $K_t$ for $t>0$ has a convex hull of nonempty
+interior by nesting and Lemma~\ref{lem:thin}.
+
+\begin{lemma}\label{lem:directions}
+There are a choice of $R$, recorded times $0<S<T$ and an open arc
+of unit normals $n$ with the following properties. Write
+$m=-R^{-1}n$, one of the two directions at $60^\circ$ from $n$.
+Then
+\begin{equation}\label{eq:strict}
+ h_S(n)<h_T(n),\qquad h_S(n)+h_S(m)>h_T(n+m).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose a direction in which the support grows from zero to a positive
+value, and take the first time $r$ of reaching a strictly intermediate
+value. In the convex hull of $K_r$ consider the supporting face for
+that direction. If either neighboring direction at $60^\circ$ has
+disjoint supporting face, take these two directions. Otherwise pick
+a point of the original face also supporting a neighboring direction.
+Its normal cone on the unit circle is a closed arc of length less than
+$\pi$, containing both directions. Take $n$ inside this arc sufficiently
+near one end that the direction $m$ a further $60^\circ$ beyond $n$
+is outside the arc. The point is then the unique maximizer for $n$,
+so the two faces are disjoint. The maximum at $n$ has not been
+attained at any earlier time, since this point was on the original
+face.
+
+In both cases $h_r(n)+h_r(m)>h_r(n+m)$ by disjointness.
+Take $S$ recorded just before $r$, then $T$ recorded sufficiently
+near $r$ at or after it. Continuity gives~\eqref{eq:strict}, and
+also its persistence on an open arc.
+\end{proof}
+
+\paragraph{Equality of the support increments.}
+For any direction in the arc and recorded $s,t\in[S,T]$, choose
+maximizers $p_s$ at $n$ in $K_s$ and $q_t$ at $m$ in $K_t$.
+Then $z=p_s-Rq_t$ maximizes the projection on $n$ of $D(s,t)$
+and satisfies
+\[
+ \ip{n+m}{(1-R)^{-1}z}=\ip{n}{z}
+   =h_s(n)+h_t(m)>h_T(n+m).
+\]
+Thus $z\in\cU_T$. Proposition~\ref{prop:restrictions}(\ref{it:sym})
+and its application with the times interchanged give
+\begin{equation}\label{eq:support}
+ h_s(n)+h_t(m)=h_t(n)+h_s(m)
+ \quad\text{throughout the open arc}.
+\end{equation}
+
+Now fix $n$ in the arc so that both maximizers are unique at every
+recorded time in $[S,T]$. Such directions exist since a plane convex
+body has at most countably many nontrivial exposed segments, by
+disjointness of their relative interiors on its rectifiable boundary.
+Since $p_s-Rq_t$ also belongs to $D(t,s)$, equality of the
+maximum heights in~\eqref{eq:support} forces it to be that set's
+unique maximizing point. Thus
+\[
+ p_s-Rq_t=p_t-Rq_s.
+\]
+Write $b_0=p_s+Rq_s$, independent of $s$, and $h_s=h_s(n)$,
+$\kappa=\ip{n}{b_0}$. The supporting point and height of $D(s,t)$
+are now
+\begin{equation}\label{eq:sum}
+ z_{s,t}=p_s+p_t-b_0,\qquad
+ \ip{n}{z_{s,t}}=h_s+h_t-\kappa .
+\end{equation}
+
+\paragraph{A common convex body.}
+Choose a nondegenerate closed interval $J$ strictly inside
+$(h_S,h_T)$. In what follows use recorded times $s$ with $h_s\in J$.
+Such heights are dense in $J$ by continuity.
+Consider the pairs of times
+\[
+ (s,T),\qquad(S,s),\qquad(S,T).
+\]
+For each ordered pair $(i,j)$ on this list, a disk of uniform
+positive radius around $z_{i,j}$ lies in
+$\cU_T\setminus D(i,i)$. Indeed~\eqref{eq:strict} gives a uniform
+margin for $\cU_T$, and the excess of height above $D(i,i)$
+is $h_j-h_i$, bounded below by the distance of $J$ from the
+endpoints of $(h_S,h_T)$. Proposition~\ref{prop:restrictions}(\ref{it:persist})
+rules out persistent contact throughout those disks.
+
+By Lemma~\ref{lem:shape} we may take a single sufficiently small
+positive size and obtain translated copies of one compact convex
+body $C$ of nonempty interior as follows. Each $K_s$ contains such
+a copy through $p_s$ and each $R K_s$ contains one through $R q_s$.
+Indeed the first comparison identifies all the former shapes with
+that at $R q_T$, the second all the latter with that at $p_S$, and
+the third identifies these two. Sizes are uniform since the parent
+sets have sizes bounded below by $\sigma(K_S)>0$.
+
+Let $c_+$ and $c_-$ be the maximizer and minimizer on $C$ for $n$.
+They are unique, since the corresponding translates touch the
+supporting lines at unique points of their parent sets. In particular
+$R q_t$ minimizes projection on $n$ in $R K_t$.
+Subtracting the translated copies gives
+\begin{equation}\label{eq:body}
+ D(s,t)\supset z_{s,t}-(c_+-c_-)+(C-C).
+\end{equation}
+Use coordinates $H(x)=\ip{n}{x}$ and $X(x)=\ip{e}{x}$, with a unit
+vector $e$ perpendicular to $c_+-c_-$. These are independent since
+$H(c_+-c_-)>0$. As $C-C$ contains an open ball about zero,
+convexity in~\eqref{eq:body} gives constants $\lambda,\theta>0$
+such that for each of our pairs $\intr D(s,t)$ contains
+\begin{equation}\label{eq:cone}
+ 0<H(z_{s,t})-H(x)<\lambda,\qquad
+ |X(x)-X(z_{s,t})|<\theta\big(H(z_{s,t})-H(x)\big).
+\end{equation}
+Decrease $\lambda$ if necessary so these cones lie in $\cU_T$,
+using the fixed margin in~\eqref{eq:strict}.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth,scale=.98]
+  \draw[->,black!80] (-4,-.35)--(-4,3.82) node[above] {$H$};
+  \draw[->,black!80] (-4,-.35)--(6,-.35) node[right] {$X$};
+  \fill[walkblue,opacity=.14] (-1.2,3.1)--(-2.347,0)--(-.053,0)--cycle;
+  \draw[walkblue,thick] (-2.347,0)--(-1.2,3.1)--(-.053,0);
+  \fill[walkred,opacity=.14] (1,2.12)--(.216,0)--(1.784,0)--cycle;
+  \draw[walkred,thick] (.216,0)--(1,2.12)--(1.784,0);
+  \node[above,walkblue] at (-1.2,3.1) {$z_{a,b}$};
+  \node[above,walkred] at (1,2.12) {$z_{u,v}$};
+  \draw[black!55] (-4,0)--(5.85,0);
+  \node[left] at (-4,0) {$L$};
+  \draw[dashed,black!50] (-4,1.06)--(5.85,1.06);
+  \draw[very thick,walkblue] (-1.955,1.06)--(-.445,1.06);
+  \draw[very thick,walkred] (.608,1.06)--(1.392,1.06);
+  \draw[dotted] (-1.2,3)--(-1.2,0);
+  \draw[dotted] (1,2)--(1,0);
+  \draw[<->] (-1.2,.73)--(1,.73);
+  \draw[<->,walkblue] (-3.1,0)--(-3.1,3.1) node[midway,right] {$d_2$};
+  \draw[<->,walkred] (2.15,0)--(2.15,2.12) node[pos=.7,right,fill=white,inner sep=1pt] {$d_1$};
+  \node[above] at (4.52,1.14) {$L+\tfrac12\min(d_1,d_2)$};
+\end{tikzpicture}
+\caption{Above the height $L$, an overlap would give the forbidden
+configuration of Proposition~\ref{prop:restrictions}.
+The separation of the two marked intervals bounds the horizontal
+distance between the cone axes.}
+\label{fig:cones}
+\end{figure}
+
+\paragraph{Separation of increments.}
+Take four disjoint open subintervals of $J$, in increasing order,
+of equal positive length less than $\lambda$ and less than any gap
+between them. In two different subintervals take pairs of times
+$a<u$ and $v<b$, respectively, with
+$h_a<h_u<h_v<h_b$. Put
+\[
+ d_1=h_u-h_a,\qquad d_2=h_b-h_v,\qquad
+ L=h_a+h_v-\kappa,\qquad x_s=X(p_s).
+\]
+The cones for $(a,b)$ and $(u,v)$ have top heights $L+d_2$ and
+$L+d_1$. The set $D(a,v)$ has height at most $L$, and $D(u,u)$
+has strictly smaller maximum height since $h_v-h_u>h_u-h_a$.
+Thus the two cones cannot overlap above height $L$, by
+Proposition~\ref{prop:restrictions}(\ref{it:overlap}).
+At height $L+\tfrac12\min(d_1,d_2)$ the two open intervals
+in~\eqref{eq:cone} each have half-length at least
+$\tfrac12\theta\min(d_1,d_2)$. Their centers are
+$x_a+x_b-X(b_0)$ and $x_u+x_v-X(b_0)$. Consequently
+\begin{equation}\label{eq:separate}
+ |(x_u-x_a)-(x_b-x_v)|\ \ge\ \theta\min(d_1,d_2).
+\end{equation}
+
+\paragraph{Counting.}
+In each of the four subintervals choose $k$ recorded times with
+heights at least $d/k$ apart, for a fixed $d>0$ independent of $k$.
+Replace each $x_s$ by its bin $\lfloor k x_s/\eta\rfloor$ with
+$0<4\eta<\theta d$. There are only $O(k)$ possible bins since the
+trace is bounded. Two groups with repeated bins would contradict
+\eqref{eq:separate}, by using a pair in the same bin from each.
+Thus three groups each have $k$ distinct bins.
+
+Map a triple of bins $(i,j,l)$, one from each of those three groups,
+to $(j-i,l-i)$. For large $k$ the $k^3$ triples have only $O(k^2)$
+images. Two different triples with the same image give the same
+nonzero change in all three bin coordinates. Order each of the
+three pairs by increasing time. At least two changes still have the
+same sign, and so the same value. Their real increments differ by
+at most $2\eta/k$, again contradicting~\eqref{eq:separate}.
+This contradiction proves Theorem~\ref{th:main}.\hfill$\square$
+
+\section*{Provenance of this text}
+
+\textbf{How the text was produced.} It was written on 12 December 2026 by an AI agent (GPT-6.3 Astra) run by Ahmed Bou-Rabee. The manuscript of Bou-Rabee and Peres which the text cites as supplied is posted as arXiv:2608.23545; the version that was supplied may differ from the posted one.
+
+\textbf{This copy.} It differs from the checked source only by three comment lines at the top, the label at the top of each page, the notice on page 1, one folder name removed from the bibliography and this section. No statement and no proof was changed. The SHA-256 of the checked source is
+\begin{center}\footnotesize\texttt{9665370f4a29ef28c306e9cb84e518ef1c369210e033e1afef68a2160a0de7b1}.\end{center}
+
+\textbf{What has been checked.} The agent that wrote the text checked the whole argument (the file \texttt{recurrence-check.md} beside this text, part 1), and a separate AI agent (GPT Astra at high effort, according to the name of its report file) wrote a referee report (part 2), whose verdict is that the theorem is proved, with three minor points. After these checks the text was edited to meet the three points; two of the edits change steps of proofs and were not checked again. This copy is the version that was checked and does not have these edits, so the three points still apply to it. No person has verified the proofs, and there is no formal proof of them.
+
+\textbf{How to cite this text.} Do not cite this text as a paper by Bou-Rabee, who is not its author. Cite it as an AI-generated text, with the repository and the version date:
+\begin{verbatim}
+@misc{ai-rotor-triangular-recurrence,
+  author       = {{AI-generated text, unverified}},
+  title        = {Recurrence of the clockwise rotor walk on the
+                  triangular lattice},
+  howpublished = {\url{https://github.com/nitromannitol/ARW-Critical}},
+  note         = {Produced with AI agents run by A. Bou-Rabee.
+                  Version of 12 December 2026},
+  year         = {2026}
+}
+\end{verbatim}
+The double braces around the author make BibTeX print it as a single label.
+
+\begin{thebibliography}{9}
+\bibitem{BP} A. Bou-Rabee and Y. Peres,
+\emph{Eulerian walkers on $\mathbb Z^2$ have range exponent $2/3$},
+supplied manuscript \texttt{rotor.tex}, problem
+\emph{Other planar lattices}.
+\end{thebibliography}
+\end{document}
