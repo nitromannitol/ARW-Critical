@@ -1,6 +1,6 @@
 # Papers
 
-Every paper in this repository, 171 in all, grouped by the topics of the [README](README.md#what-is-known-by-topic) and, within each topic, by subject. The last section collects papers on more specialized questions from the physics literature. Each entry says what the paper proves and gives the date it was found and its TeX source. Most papers also have a check file, which holds the agent's own line-by-line verification. Papers marked **self-contained** prove what they use or cite only the published literature; the others may cite other papers here. The works cited are listed in the [README](README.md#references).
+Every paper in this repository, 173 in all, grouped by the topics of the [README](README.md#what-is-known-by-topic) and, within each topic, by subject. The last section collects papers on more specialized questions from the physics literature. Each entry says what the paper proves and gives the date it was found and its TeX source. Most papers also have a check file, which holds the agent's own line-by-line verification. Papers marked **self-contained** prove what they use or cite only the published literature; the others may cite other papers here. The works cited are listed in the [README](README.md#references).
 
 The papers are stored in two folders: [results](results) holds eighteen self-contained papers from 12 and 13 December 2026, and [supplementary](supplementary) holds the rest, in one folder per topic.
 
@@ -11,7 +11,7 @@ The papers are stored in two folders: [results](results) holds eighteen self-con
 - [5. Regular trees](#5-regular-trees) (12 papers)
 - [6. Stochastic sandpiles](#6-stochastic-sandpiles) (16 papers)
 - [7. The abelian sandpile](#7-the-abelian-sandpile) (10 papers)
-- [8. Rotor walk](#8-rotor-walk) (12 papers)
+- [8. Rotor walk](#8-rotor-walk) (14 papers)
 - [Questions from the physics literature](#questions-from-the-physics-literature) (8 papers)
 
 ## 1. The wired Markov chain
@@ -285,7 +285,7 @@ Lionel Levine's project 6.
 
 ## 8. Rotor walk
 
-The rotor walk on $\mathbb Z^d$, started with independent uniform rotors, and on doubly periodic plane graphs. The texts are AI-generated and unverified.
+The rotor walk on $\mathbb Z^d$, started with independent uniform rotors, rotor aggregation on $\mathbb Z^2$, and the rotor walk on doubly periodic plane graphs. The texts are AI-generated and unverified.
 
 - [all-orders-high-d](supplementary/rotor-walk/all-orders-high-d.pdf). Take one cyclic order of the $2d$ directions, the same at every site. There is a finite $d_0$ such that for all $d\ge d_0$ and every such order, almost surely every site is visited only finitely often and the number of distinct sites visited by time $n$, divided by $n$, converges to a positive constant; that constant tends to one as $d\to\infty$, uniformly in the order. No separate referee report covers this text as a whole. (found 12 December 2026 · [TeX](supplementary/rotor-walk/all-orders-high-d.tex) · [check](supplementary/rotor-walk/all-orders-high-d-check.md))
 - [rotor-range](supplementary/rotor-walk/rotor-range.pdf). The case where opposite directions are half a turn apart in the cyclic order. For all large $d$ the walk is transient and its range grows linearly with a positive speed $v_d\to1$, and with $q=2d$ one has $v_d=1-1/q-1/q^2+O(q^{-3})$ and probability $1/q+2/q^2+O(q^{-3})$ of a return to the origin. (found 12 December 2026 · [TeX](supplementary/rotor-walk/rotor-range.tex) · [check](supplementary/rotor-walk/rotor-range-check.md))
@@ -299,6 +299,8 @@ The rotor walk on $\mathbb Z^d$, started with independent uniform rotors, and on
 - [three-connected](supplementary/rotor-walk/three-connected.pdf). Supplement to counterexample: such a graph can be taken with minimum degree three and connected after the deletion of any two vertices. There are smaller examples, and on all of them the number of sites visited by time $t$ grows linearly. (found 12 December 2026 · [TeX](supplementary/rotor-walk/three-connected.tex) · [check](supplementary/rotor-walk/three-connected-check.md))
 - [recurrence](supplementary/rotor-walk/recurrence.pdf). On the triangular lattice with independent uniform initial rotors, almost surely the clockwise rotor walk from every start visits every vertex infinitely often. (found 12 December 2026 · [TeX](supplementary/rotor-walk/recurrence.tex) · [check](supplementary/rotor-walk/recurrence-check.md))
 - [symmetry](supplementary/rotor-walk/symmetry.pdf). Supplement to recurrence: the same holds on every doubly periodic plane graph with an automorphism reversing the cyclic orders and another preserving them that acts on the periods by a rotation of order three or four. No separate referee report covers this text. (found 12 December 2026 · [TeX](supplementary/rotor-walk/symmetry.tex) · [check](supplementary/rotor-walk/symmetry-check.md))
+- [aligned-rotor](supplementary/rotor-walk/aligned-rotor.pdf). Rotor aggregation on $\mathbb Z^2$ with every rotor started north and turning clockwise: there is an absolute constant $C$ such that the occupied set after $n$ particles lies between the balls of radius $\sqrt{n/\pi}-C$ and $\sqrt{n/\pi}+C$. The theorem also has a [formal proof in Lean](lean/aligned-rotor). (found 11 December 2026 · [TeX](supplementary/rotor-walk/aligned-rotor.tex) · [check](supplementary/rotor-walk/aligned-rotor-check.md))
+- [random-rotors](supplementary/rotor-walk/random-rotors.pdf). Rotor aggregation on $\mathbb Z^2$ with independent uniform initial rotors: with $r=\sqrt{n/\pi}$, almost surely the inner and outer radial errors are at most $C\log\log r$ for all large $n$, and both are at least $(1/\pi-o(1))\log\log r$, so bounded error fails. No separate referee report covers this text. (found 12 December 2026 · [TeX](supplementary/rotor-walk/random-rotors.tex) · [check](supplementary/rotor-walk/random-rotors-check.md))
 
 ## Questions from the physics literature
 
