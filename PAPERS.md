@@ -1,6 +1,6 @@
 # Papers
 
-Every paper in this repository, 184 in all, grouped by the topics of the [README](README.md#what-is-known-by-topic) and, within each topic, by subject. The last section collects papers on more specialized questions from the physics literature. Each entry says what the paper proves and gives the date it was found and its TeX source. Most papers also have a check file, which holds the agent's own line-by-line verification. Papers marked **self-contained** prove what they use or cite only the published literature; the others may cite other papers here. The works cited are listed in the [README](README.md#references).
+Every paper in this repository, 190 in all, grouped by the topics of the [README](README.md#what-is-known-by-topic) and, within each topic, by subject. The last section collects papers on more specialized questions from the physics literature. Each entry says what the paper proves and gives the date it was found and its TeX source. Most papers also have a check file, which holds the agent's own line-by-line verification. Papers marked **self-contained** prove what they use or cite only the published literature; the others may cite other papers here. The works cited are listed in the [README](README.md#references).
 
 The papers are stored in two folders: [results](results) holds eighteen self-contained papers from 12 and 13 December 2026, and [supplementary](supplementary) holds the rest, in one folder per topic.
 
@@ -10,7 +10,7 @@ The papers are stored in two folders: [results](results) holds eighteen self-con
 - [4. High dimensions and one active particle among sleepers](#4-high-dimensions-and-one-active-particle-among-sleepers) (32 papers)
 - [5. Regular trees](#5-regular-trees) (12 papers)
 - [6. Stochastic sandpiles](#6-stochastic-sandpiles) (16 papers)
-- [7. The abelian sandpile](#7-the-abelian-sandpile) (17 papers)
+- [7. The abelian sandpile](#7-the-abelian-sandpile) (23 papers)
 - [8. Rotor walk](#8-rotor-walk) (18 papers)
 - [Questions from the physics literature](#questions-from-the-physics-literature) (8 papers)
 
@@ -283,6 +283,15 @@ Lionel Levine's project 6.
 ### The point source
 
 - [aggregate-density](supplementary/abelian-sandpile/aggregate-density.pdf). The abelian sandpile grown from $M$ grains at the origin of the square lattice does not have the stationary density: the limiting ratio of $M$ to the number of toppled sites, or of visited sites, is greater than $43/20=2.15$, strictly above the stationary mean height $17/8$. The proof combines an integral of a Hessian determinant with a computer-assisted inequality whose integer verifier and data are in the paper. The same separation holds for divisible ricepiles with renewal gaps 1 and 2 when gaps of 2 are rare enough. It builds on [renewal-shapes](supplementary/stochastic-sandpile/renewal-shapes.pdf). (found 16 December 2026 · [TeX](supplementary/abelian-sandpile/aggregate-density.tex) · [check](supplementary/abelian-sandpile/aggregate-density-check.md))
+
+### Avalanches
+
+- [early](supplementary/abelian-sandpile/early.pdf). Add one grain at the origin to the stationary abelian sandpile on $\mathbb Z^2$. There are $a,c>0$ such that, except with probability $CR^{-a}$, no site outside the box of radius $R$ topples in the first $1+\lfloor c\log R\rfloor$ waves of the avalanche. The later waves are not covered. (found 20 December 2026 · [TeX](supplementary/abelian-sandpile/early.tex) · [check](supplementary/abelian-sandpile/early-check.md))
+- [logarithmic](supplementary/abelian-sandpile/logarithmic.pdf). A shorter proof that the radius $\rho$ and the total number of topplings $Q$ of that avalanche satisfy $P(\rho>R)+P(Q>R)\le C(\log(2+R))^{-a}$ for some $a>0$. The bound on the radius is Theorem 1.1 of Bou-Rabee, [arXiv:2610.13940v2](https://arxiv.org/abs/2610.13940v2). (found 20 December 2026 · [TeX](supplementary/abelian-sandpile/logarithmic.tex) · [check](supplementary/abelian-sandpile/logarithmic-check.md))
+- [reverse](supplementary/abelian-sandpile/reverse.pdf). For some $a,\delta>0$, the last $\lfloor(\log R)^{1+\delta}\rfloor$ waves of that avalanche reach outside the box of radius $R$ with probability at most $CR^{-a}$. This gives another proof of a logarithmic bound for the whole avalanche. It builds on [logarithmic](supplementary/abelian-sandpile/logarithmic.pdf) and [overlap](supplementary/abelian-sandpile/overlap.pdf). (found 20 December 2026 · [TeX](supplementary/abelian-sandpile/reverse.tex) · [check](supplementary/abelian-sandpile/reverse-check.md))
+- [overlap](supplementary/abelian-sandpile/overlap.pdf). On a finite graph, the probability of dissipation from one site to another equals the expected minimum of the losses from separate additions at the two sites to the same recurrent sandpile, with any third site as sink; the resulting matrix is symmetric and positive semidefinite. In the plane, a power tail for the avalanche radius is equivalent to the decay of a second moment. That decay is open. (found 20 December 2026 · [TeX](supplementary/abelian-sandpile/overlap.tex) · [check](supplementary/abelian-sandpile/overlap-check.md))
+- [interface](supplementary/abelian-sandpile/interface.pdf). For two connected root sets in a planar lattice patch, a uniform spanning forest has an inverse logarithmic bound on the contacts of one color with the other set, when the squares around the tested sites are intact. The abstract is to be read with these intactness conditions. (found 21 December 2026 · [TeX](supplementary/abelian-sandpile/interface.tex) · [check](supplementary/abelian-sandpile/interface-check.md))
+- [resistance](supplementary/abelian-sandpile/resistance.pdf). For the stationary avalanche on $\mathbb Z^2$, $P(\rho\ge R)+P(Q\ge R)\le C/\log(2+R)$, and the last $\lfloor c\log^2R\rfloor$ waves reach distance $R$ with probability at most $CR^{-a}$. A power tail for the whole avalanche is open. It builds on [interface](supplementary/abelian-sandpile/interface.pdf), [logarithmic](supplementary/abelian-sandpile/logarithmic.pdf), [overlap](supplementary/abelian-sandpile/overlap.pdf) and [reverse](supplementary/abelian-sandpile/reverse.pdf). (found 21 December 2026 · [TeX](supplementary/abelian-sandpile/resistance.tex) · [check](supplementary/abelian-sandpile/resistance-check.md))
 
 ### Dynamic dimensional reduction
 
