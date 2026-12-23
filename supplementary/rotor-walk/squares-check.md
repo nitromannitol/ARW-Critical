@@ -476,8 +476,8 @@ I checked three possible mismatches between the estimates.
   of Section 6. Thus no threshold depends on the length or number
   of intervals encountered.
 
-I also ran the supplementary finite checks in the project script
-\(\texttt{work/check\_finite.py}\). The circuit inequality passed
+I also ran the supplementary finite checks in a script of the
+project which is not in this repository. The circuit inequality passed
 on all 100,352 acyclic assignments on a three-by-three vertex grid.
 For all 1,260 simple oriented rim paths on the five-by-five grid
 with strictly internal intermediate vertices, the worst excess
@@ -1329,7 +1329,7 @@ For $\mu=1_{\{h\ge1\}\setminus A}$, $\Delta W=\mu+\operatorname{div}b'$ with bou
 
 #### C. Confinement
 
-P 880–906 now follows by testing occupancy half a radius l outward to give $d\ge l/3$. If $d\le2l$, plane depth differs from d by $O(l^2/r)$ and the square error is $O(l)$. Otherwise apply the same comparison with radius $d/2$, error $O(d)$, and P 4 for the affine correction at radius $l/8$. P 907–948: on a monochromatic disk of radius l the equal prefixes give $\Delta U=1$ on inner stencils. Approximate near the outer shell by this plane square and in deeper bulk by P 7. Switching Hessian by $O(1/L_0)$ costs $O(l)$ for $l\le L_0$. The harmonic error then has second differences $O(1/l)$. At radii at least $r/2$ the resulting inverse squares for growing l lie in a finite separated set. Using the interior subsquare near a farthest corner for a square reaching $3r/4$ and $l=\min(\lfloor t/200\rfloor,L_0)$ gives $t/r\lesssim1/l$ as in [06 edge](../06/edge.md), so $t=O(L_0)$. For a phase square the matrix is exactly $M_w$, so $|W|=O(1)$ and the distance bound is $O(L^2/t)$.
+P 880–906 now follows by testing occupancy half a radius l outward to give $d\ge l/3$. If $d\le2l$, plane depth differs from d by $O(l^2/r)$ and the square error is $O(l)$. Otherwise apply the same comparison with radius $d/2$, error $O(d)$, and P 4 for the affine correction at radius $l/8$. P 907–948: on a monochromatic disk of radius l the equal prefixes give $\Delta U=1$ on inner stencils. Approximate near the outer shell by this plane square and in deeper bulk by P 7. Switching Hessian by $O(1/L_0)$ costs $O(l)$ for $l\le L_0$. The harmonic error then has second differences $O(1/l)$. At radii at least $r/2$ the resulting inverse squares for growing l lie in a finite separated set. Using the interior subsquare near a farthest corner for a square reaching $3r/4$ and $l=\min(\lfloor t/200\rfloor,L_0)$ gives $t/r\lesssim1/l$ as in the referee notes on the edge estimates, so $t=O(L_0)$. For a phase square the matrix is exactly $M_w$, so $|W|=O(1)$ and the distance bound is $O(L^2/t)$.
 
 ### Earlier derivation notes, used where identified (their line numbers are those of an earlier version of the third source)
 

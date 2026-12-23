@@ -454,8 +454,8 @@ I checked three possible mismatches between the estimates.
   of Section 6. Thus no threshold depends on the length or number
   of intervals encountered.
 
-I also ran the supplementary finite checks in the project script
-\(\texttt{work/check\_finite.py}\). The circuit inequality passed
+I also ran the supplementary finite checks in a script of the
+project which is not in this repository. The circuit inequality passed
 on all 100,352 acyclic assignments on a three-by-three vertex grid.
 For all 1,260 simple oriented rim paths on the five-by-five grid
 with strictly internal intermediate vertices, the worst excess
