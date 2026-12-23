@@ -1,6 +1,6 @@
 # Papers
 
-Every paper in this repository, 186 in all, grouped by the topics of the [README](README.md#what-is-known-by-topic) and, within each topic, by subject. The last section collects papers on more specialized questions from the physics literature. Each entry says what the paper proves and gives the date it was found and its TeX source. Most papers also have a check file, which holds the agent's own line-by-line verification. Papers marked **self-contained** prove what they use or cite only the published literature; the others may cite other papers here. The works cited are listed in the [README](README.md#references).
+Every paper in this repository, 187 in all, grouped by the topics of the [README](README.md#what-is-known-by-topic) and, within each topic, by subject. The last section collects papers on more specialized questions from the physics literature. Each entry says what the paper proves and gives the date it was found and its TeX source. Most papers also have a check file, which holds the agent's own line-by-line verification. Papers marked **self-contained** prove what they use or cite only the published literature; the others may cite other papers here. The works cited are listed in the [README](README.md#references).
 
 The papers are stored in two folders: [results](results) holds eighteen self-contained papers from 12 and 13 December 2026, and [supplementary](supplementary) holds the rest, in one folder per topic.
 
@@ -9,7 +9,7 @@ The papers are stored in two folders: [results](results) holds eighteen self-con
 - [3. Subcritical behavior](#3-subcritical-behavior) (9 papers)
 - [4. High dimensions and one active particle among sleepers](#4-high-dimensions-and-one-active-particle-among-sleepers) (32 papers)
 - [5. Regular trees](#5-regular-trees) (12 papers)
-- [6. Stochastic sandpiles](#6-stochastic-sandpiles) (16 papers)
+- [6. Stochastic sandpiles](#6-stochastic-sandpiles) (17 papers)
 - [7. The abelian sandpile](#7-the-abelian-sandpile) (26 papers)
 - [8. Rotor walk](#8-rotor-walk) (11 papers)
 - [Questions from the physics literature](#questions-from-the-physics-literature) (8 papers)
@@ -230,6 +230,8 @@ The manuscript of 13 November 2026 poses the five problems. The later drafts com
 ### The oriented sandpile
 
 - [heat-domain](supplementary/stochastic-sandpile/heat-domain.pdf). In the oriented stochastic sandpile, where a site with at least three chips sends three chips independently and uniformly to its three forward neighbors in the next layer, start $n$ chips at the origin in one space and one time dimension. After scaling space by $n^{-1/3}$ and time by $n^{-2/3}$, the set of sites that topple converges almost surely to a heat ball of area one, and the emitted mass has the obstacle limit of the divisible pile of capacity one. This proves [conjecture 4](CONJECTURES.md#4-a-heat-ball-limit-for-the-oriented-stochastic-sandpile). (found 15 December 2026 · **self-contained** · [TeX](supplementary/stochastic-sandpile/heat-domain.tex) · [check](supplementary/stochastic-sandpile/heat-domain-check.md))
+
+- [directed-limit](supplementary/abelian-sandpile/directed-limit.pdf). In the deterministic directed sandpile on $\mathbb Z_{\ge0}\times\mathbb Z^d$, a site with more than $2d$ chips sends one chip to each of $2d+1$ sites in the next layer: the site with the same position and its $2d$ neighbors. Start $n$ chips at the origin on a random background which is stationary and ergodic in space and time, bounded below, and has at most $2d-1$ chips at every site. Then almost surely, with space scaled by $n^{-1/(d+2)}$ and time and the odometer by $n^{-2/(d+2)}$, the odometer converges to a nonrandom limit, uniformly on compact sets away from the starting point. The limit odometer minus the fundamental solution of the limiting heat equation is the least solution of a parabolic obstacle problem, and the rescaled final configurations converge weakly-$*$. An example in $d=1$, with a periodic background under a uniform random shift which has $2d$ chips at some sites, shows why the bound is $2d-1$: there a limit need not be the least solution. (found 23 December 2026 · **self-contained** · [TeX](supplementary/abelian-sandpile/directed-limit.tex) · [check](supplementary/abelian-sandpile/directed-limit-check.md))
 
 ### Spinner sandpiles
 

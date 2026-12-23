@@ -1,0 +1,1452 @@
+% produced-by: AI agents run by Ahmed Bou-Rabee, Claude Opus 5.6
+% summary: The directed sandpile on Z_{>=0} x Z^d, started from n chips at the origin on a stationary ergodic background with at most 2d-1 chips per site, has a nonrandom scaling limit, the least solution of a parabolic obstacle problem.
+% cites-repo: none
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1.1in,headheight=14pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+% Label on every page, also on the first one.
+\newcommand{\ailabel}{AI-generated text, not verified by any person}
+\newcommand{\aiheads}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyhead[C]{\footnotesize\ailabel}\fancyfoot[C]{\footnotesize\thepage}}
+\fancypagestyle{aipage}{\aiheads}
+\fancypagestyle{firstpage}{\aiheads}
+\fancypagestyle{plain}{\aiheads}
+\pagestyle{aipage}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\Sym}{\mathcal{S}_d}                  % real symmetric d x d matrices
+\newcommand{\T}{\mathbf{T}}                       % the toppling operator
+\newcommand{\pb}{\partial_{\mathrm{p}}}           % parabolic boundary
+\newcommand{\Nb}{\mathcal{N}}                     % the 2d+1 parents of a point
+\newcommand{\Sig}{\overline{\Sigma}}              % the constraint set
+\newcommand{\Dom}{\mathcal{E}}                    % closed half space without the origin
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\interior}{int}
+
+\title{Convergence of directed sandpiles}
+\author{}
+
+\begin{document}
+
+\begin{abstract}
+We prove that the directed sandpile on $\Z_{\ge0}\times\Z^d$, started from $n$ chips at the origin and a bounded stationary ergodic background with at most $2d-1$ chips at every site, has a nonrandom scaling limit.  The limit is the least solution of a parabolic obstacle problem.
+\end{abstract}
+
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\small\textbf{Notice.} This is an AI-generated text.  It follows an unpublished manuscript of Ahmed Bou-Rabee.  He directed the agents and is not the author of this text.\par\smallskip
+\textbf{How to cite this text.} Do not cite this text as a paper by Bou-Rabee. Cite it as: AI-generated text, unverified. \emph{Convergence of directed sandpiles.} Produced with AI agents run by A.~Bou-Rabee. Version of 23 December 2026. \url{https://github.com/nitromannitol/ARW-Critical}. A BibTeX entry is in the section \emph{Provenance of this text} at the end.}}
+\end{center}
+
+\section{Introduction}
+
+\subsection{The model}
+Fix $d\ge1$.  Points of $\Z\times\Z^d$ are written $(t,x)$, and $y\sim x$ means that $x$ and $y$ are nearest neighbors in $\Z^d$.  In the directed sandpile on $\Z_{\ge0}\times\Z^d$ a site $(t,x)$ which holds more than $2d$ chips topples: it loses $2d+1$ chips, one of them goes to $(t+1,x)$, and one goes to each of the $2d$ sites $(t+1,y)$ with $y\sim x$.  We start from a background $\eta$ and add $n$ chips at the origin $(0,0)$.
+
+The background is a random field $\eta=(\eta(t,x))_{(t,x)\in\Z\times\Z^d}$ with values in $\Z$.  We write $\PP$ and $\EE$ for probability and expectation, and we assume throughout that
+\begin{enumerate}
+\item[(H1)] $\eta$ is stationary and ergodic under the group of all translations of $\Z\times\Z^d$;
+\item[(H2)] there are integers $\eta_{\min}\le\eta_{\max}\le 2d$ such that, almost surely, $\eta_{\min}\le\eta(t,x)\le\eta_{\max}$ for all $(t,x)$.
+\end{enumerate}
+The background may take negative values.  Only its restriction to $\Z_{\ge0}\times\Z^d$ enters the sandpile.  Our theorem has the stronger hypothesis $\eta_{\max}\le2d-1$.  The case $\eta_{\max}=2d$ is discussed in Example~\ref{ex:critical}.
+
+Chips move only from one time to the next.  Hence the number $v_n(t,x)$ of topplings at $(t,x)$ is determined layer by layer: $v_n(t,\cdot)=0$ for $t<0$, and for $t\ge0$
+\begin{equation}\label{eq:odometer}
+v_n(t,x)=\biggl\lfloor\frac1{2d+1}\Bigl(\eta(t,x)+n\delta_0(t,x)+v_n(t-1,x)+\sum_{y\sim x}v_n(t-1,y)\Bigr)^{+}\biggr\rfloor ,
+\end{equation}
+where $\delta_0$ is the indicator function of $(0,0)$ and $a^+=\max(a,0)$.  The function $v_n$ is the \emph{odometer}.  In terms of the operator
+\begin{equation}\label{eq:T}
+\T f(t,x)=-(2d+1)f(t,x)+f(t-1,x)+\sum_{y\sim x}f(t-1,y)
+\end{equation}
+the final configuration is
+\begin{equation}\label{eq:final}
+s_n=\T v_n+\eta+n\delta_0\qquad\text{on }\Z_{\ge0}\times\Z^d .
+\end{equation}
+
+\subsection{The scaling}
+Let $\Phi_n$ be the solution of $\T\Phi_n=-n\delta_0$ on $\Z_{\ge0}\times\Z^d$ with $\Phi_n=0$ for $t<0$.  Thus
+\begin{equation}\label{eq:Phin}
+\Phi_n(t,x)=\frac{n}{2d+1}\,p_t(x)\qquad(t\ge0),
+\end{equation}
+where $p_t(x)$ is the probability that the random walk on $\Z^d$ which starts from $0$, and whose steps are uniformly distributed on $\{0,\pm e_1,\dots,\pm e_d\}$, is at $x$ at time $t$.  Put
+\[
+w_n=v_n-\Phi_n,\qquad R_n=n^{1/(d+2)},
+\]
+and define, for real $t\ge0$ and $x\in\R^d$,
+\begin{equation}\label{eq:rescaled}
+\bar w_n(t,x)=R_n^{-2}\,w_n\bigl(\lfloor R_n^2t\rfloor,\lfloor R_nx\rfloor\bigr),\qquad
+\bar s_n(t,x)=s_n\bigl(\lfloor R_n^2t\rfloor,\lfloor R_nx\rfloor\bigr).
+\end{equation}
+The integer part of a vector is taken in each coordinate.  Let
+\[
+\Dom=\bigl([0,\infty)\times\R^d\bigr)\setminus\{(0,0)\}.
+\]
+By Lemma~\ref{lem:heat} below, the functions $R_n^{-2}\Phi_n(\lfloor R_n^2t\rfloor,\lfloor R_nx\rfloor)$ converge locally uniformly in $\Dom$ to
+\begin{equation}\label{eq:Phi}
+\Phi(t,x)=\frac1{2d+1}\Bigl(\frac{2d+1}{4\pi t}\Bigr)^{d/2}\exp\Bigl(-\frac{(2d+1)|x|^2}{4t}\Bigr)\quad(t>0),\qquad \Phi(0,x)=0\quad(x\ne0).
+\end{equation}
+
+\subsection{The result}
+Let $\Sym$ be the space of real symmetric $d\times d$ matrices with its usual order.  We call a set $\Sigma\subset\Sym\times\R$ \emph{monotone} if
+\begin{equation}\label{eq:monotone}
+(M,h)\in\Sigma,\ M'\le M,\ h'\ge h\quad\text{imply}\quad(M',h')\in\Sigma .
+\end{equation}
+Let $\Sigma\subset\Sym\times\R$ be closed and monotone, let $U\subset\R\times\R^d$ be open, and let $v\in C(U)$.  We say that $(D^2v,\partial_tv)\in\Sigma$ in $U$ if
+\[
+(D^2\varphi(z),\partial_t\varphi(z))\in\Sigma\quad\text{whenever }\varphi\in C^\infty(U)\text{ and }v-\varphi\text{ has a local minimum at }z\in U .
+\]
+We say that $(D^2v,\partial_tv)\in\partial\Sigma$ in $U$ if, in addition,
+\[
+(D^2\varphi(z),\partial_t\varphi(z))\notin\interior\Sigma\quad\text{whenever }\varphi\in C^\infty(U)\text{ and }v-\varphi\text{ has a local maximum at }z\in U .
+\]
+These are the usual definitions in the sense of viscosity.  If $v$ is smooth, then they say that the pair $(D^2v,\partial_tv)$ is at every point of $U$ in $\Sigma$, respectively in $\partial\Sigma$.
+
+\begin{theorem}\label{thm:main}
+Let $d\ge1$, and let $\eta$ satisfy \textup{(H1)} and \textup{(H2)} with $\eta_{\max}\le2d-1$.  There are a nonrandom closed monotone set $\Sig\subset\Sym\times\R$ and a nonrandom function $\bar w\in C(\Dom)$ with the following properties.
+\begin{enumerate}
+\item[(i)] Almost surely, $\bar w_n\to\bar w$ uniformly on every compact subset of $\Dom$.
+\item[(ii)] The function $w=\bar w$ satisfies
+\begin{equation}\label{eq:obstacle}
+\left\{\begin{aligned}
+&w\ge-\Phi\quad\text{in }\Dom,\\
+&\bigl(D^2(w+\Phi),\partial_t(w+\Phi)\bigr)\in\Sig\quad\text{in }(0,\infty)\times\R^d,\\
+&\liminf_{z\to(0,0)}w(z)\ge0.
+\end{aligned}\right.
+\end{equation}
+It is the least such function: if $w\in C(\Dom)$ satisfies \eqref{eq:obstacle}, then $w\ge\bar w$ in $\Dom$.
+\item[(iii)] In the open set $\{(t,x)\in\Dom:t>0,\ \bar w(t,x)+\Phi(t,x)>0\}$ the constraint is saturated, that is, $\bigl(D^2(\bar w+\Phi),\partial_t(\bar w+\Phi)\bigr)\in\partial\Sig$.
+\item[(iv)] Almost surely, $\bar s_n\to\bar s$ weakly-$*$ in $L^\infty((0,\infty)\times\R^d)$, where
+\[
+\bar s=\bigl(\Delta-(2d+1)\partial_t\bigr)\bar w+\EE[\eta(0,0)]
+\]
+in the sense of distributions in $(0,\infty)\times\R^d$.
+\end{enumerate}
+\end{theorem}
+
+The function $\bar w+\Phi$ is the limit of the rescaled odometers.  The last line of \eqref{eq:obstacle} is the trace of the $n$ chips at the origin.  It cannot be left out: the function $w=-\Phi$, which belongs to the odometer $0$, satisfies the first two lines because $\eta\le2d$ (see the end of Section~\ref{sec:constraint}), and it is the least function which satisfies the first line.
+
+The proof follows the method which Armstrong and Smart~\cite{AS14} introduced for elliptic equations in nondivergence form and which Lin and Smart~\cite{LS15} extended to parabolic equations.  For undirected sandpiles with a random background it was used in~\cite{BR21}.  For undirected sandpiles started from $n$ chips at the origin the convergence is due to Pegden and Smart~\cite{PS13}.
+
+\subsection{The case \texorpdfstring{$\eta_{\max}=2d$}{of a background with maximum 2d}}
+For $\eta_{\max}=2d$ the convergence of $\bar w_n$ is open in this text.  By Lemma~\ref{lem:compactness}~(iii) it is still true that almost surely every sequence of integers $n\to\infty$ has a subsequence along which $\bar w_n$ converges.  But a limit need not be the least function which satisfies \eqref{eq:obstacle}.  Here $\Sig$ is the set \eqref{eq:Sigma}, which is defined for every background with (H1) and (H2).
+
+\begin{example}\label{ex:critical}
+Let $d=1$, and let $\eta_0:\Z\times\Z\to\{0,1,2\}$ be the function which has period $132$ in $t$ and period $8$ in $x$ and is given by
+\[
+\eta_0(t,x)=\begin{cases}
+2&\text{if }0\le t<48\text{ and }8\mid x+t,\text{ or if }48\le t<96\text{ and }8\mid x-t,\\
+1&\text{at all other points with }0\le t<96,\\
+0&\text{if }96\le t<132 .
+\end{cases}
+\]
+Let $\eta=\eta_0(\,\cdot+Y)$, where $Y$ is uniformly distributed on $\{0,\dots,131\}\times\{0,\dots,7\}$.  Then (H1) is true, and (H2) is true with $\eta_{\max}=2=2d$.  Almost surely the following holds.  If a subsequence of $\bar w_n$ converges to $\bar w$ locally uniformly in $\Dom$, then there is a function $w\in C(\Dom)$ which satisfies \eqref{eq:obstacle} and which is smaller than $\bar w$ at some points.
+\end{example}
+
+\begin{proof}
+We use Section~\ref{sec:sandpile} and two facts from the later sections.  First, almost surely every limit $\bar w$ as in the example satisfies \eqref{eq:obstacle}.  This is Lemma~\ref{lem:limits}~(iii).  Second, almost surely $(M,h)\in\Sig$ if there are $p\in\R^d$ and a supersolution $f$ in $\{t>0\}$ such that $f(t,x)-\frac12x\cdot Mx-ht-p\cdot x$ is bounded.  This is Lemma~\ref{lem:one-event}~(iii).  Both lemmas are proved for all backgrounds with (H1) and (H2), and the example is not used in their proofs.  Since every value of $Y$ has positive probability, both facts are true for every value of $Y$.  A \emph{solution} is a function which is both a subsolution and a supersolution.
+
+\emph{One step.}  Let $f$ be a solution and $\delta=f(t-1,x+1)-2f(t-1,x)+f(t-1,x-1)$.  By \eqref{eq:recursion}, $f(t,x)-f(t-1,x)$ is the integer part of $(\eta(t,x)+\delta)/3$.  For $|\delta|\le1$ this means that
+\begin{equation}\label{eq:one-step}
+f(t,x)-f(t-1,x)=\begin{cases}
+1&\text{if }\eta(t,x)=2\text{ and }\delta=1,\\
+-1&\text{if }\eta(t,x)=0\text{ and }\delta=-1,\\
+0&\text{otherwise.}
+\end{cases}
+\end{equation}
+
+\emph{A solution of slope $\frac12$ goes down.}  Let $Y=0$, and let $f$ be the solution in $\{t>0\}$ with $f(0,x)=\lfloor x/2\rfloor$.  Then $f(t,x+8)=f(t,x)+4$.  We claim that $f(t,x+1)-f(t,x)\in\{0,1\}$.  Suppose that this is true at time $t-1$.  If $f(t-1,x+1)=f(t-1,x)$, then by \eqref{eq:one-step} the value at $x$ does not increase in the next step, and the value at $x+1$ does not decrease.  If $f(t-1,x+1)=f(t-1,x)+1$, then the value at $x$ does not decrease, and the value at $x+1$ does not increase.  Moreover, all changes in one step have the same sign, because $\eta(t,\cdot)\ge1$ or $\eta(t,\cdot)=0$.  Hence the claim is true at time $t$.
+
+Let $F(t,x)=f(t,x)-\frac x2$, and let $a_t$ be the mean and $b_t$ the maximum of the function $F(t,\cdot)$, which has period $8$.  Since $F(t,x+1)-F(t,x)=\pm\frac12$, we have $b_t-2\le a_t\le b_t$.  If $\eta(t,\cdot)\ge1$, then $f$ increases at most at the points with $\eta(t,x)=2$, which are one in eight, and so $a_t\le a_{t-1}+\frac18$.  If $\eta(t,\cdot)=0$, then $f$ decreases at every point where $F(t-1,\cdot)$ is maximal, because $\delta=-1$ there, and so $b_t\le b_{t-1}-\frac12$.  Hence between the times $132k$ and $132(k+1)$ the mean $a_t$ falls by at least $\frac{36}2-2-\frac{96}8=4$.  Up to additive constants there are only finitely many functions $F(t,\cdot)$.  So there are $i<j$ and an integer $D\ge4(j-i)$ with $f(132j,\cdot)=f(132i,\cdot)-D$.  It follows that $f(t,x)-\frac x2+\kappa t$ is bounded for $\kappa=D/(132(j-i))$.  By the second fact, $(0,-\kappa)\in\Sig$, and $\kappa>0$.
+
+\emph{Isolated steps move to the lower side.}  Let $Y$ be arbitrary.  We say that $f(t,\cdot)$ has a \emph{step down} at $X$ if the values at $X-1$ and $X$ are equal and the values at $X+1$ and $X+2$ are equal and smaller by $1$.  The reflection $x\mapsto-x$ turns a step down at $X$ into a \emph{step up} at $-X$.  Suppose that $f(t-1,\cdot)$ is constant except for such steps, whose mutual distances are at least $2$.  By \eqref{eq:one-step} a step down at $X$ goes to $X+1$ if $\eta(t,X+1)=2$, it goes to $X-1$ if $\eta(t,X)=0$, and otherwise it stays.  Let $X(t)$ be the position of a step down.  In the first part of a period, where $\eta_0=2$ for $8\mid x+t$, the step moves for the first time after at most $8$ units of time and then again after every $7$ units, so that $X$ increases by at least $6$.  In the second part, where $\eta_0=2$ for $8\mid x-t$, it moves for the first time after at most $8$ units and then in every unit, so that $X$ increases by at least $41$.  In the third part $X$ decreases by $36$.  So $X$ increases by at least $11$ in a full period.  An interval of time consists of the end of a period, in which $X$ decreases by at most $36$, of full periods, and of the beginning of a period, after which $X$ is not smaller than before.  Hence
+\begin{equation}\label{eq:step-moves}
+X(t)-X(t')\ge-36\qquad\text{and}\qquad X(t)-X(t')\ge\tfrac1{12}(t-t')-58\qquad\text{for }t\ge t' .
+\end{equation}
+The reflection $x\mapsto-x$ exchanges the first two parts of a period.  Therefore \eqref{eq:step-moves} is also true for $-X(t)$, if $X(t)$ is the position of a step up.
+
+\emph{No limit vanishes at infinity.}  Let $Y$ be arbitrary, and let $\bar w$ be a limit as in the example.  By Lemma~\ref{lem:odometer}~(ii), $v_n$ is a supersolution in $\{t>0\}$.  Since $\eta_{\min}=0$, the number in \eqref{eq:C0} is $C_0=\frac23$, and Lemma~\ref{lem:compactness}~(i) gives $|w_n|\le t+1$.  Let $t_0=\lfloor R_n^2/10\rfloor$.  For $0<t\le\frac15$ we have $\Phi(t,0)=(12\pi t)^{-1/2}\ge0.36$.  Hence, by Lemma~\ref{lem:heat}~(iii), $\Phi_n(t,0)\ge0.35\,R_n^2$ for all large $n$ and $t_0\le t\le2t_0$, and so
+\[
+v_n(t,0)\ge\Phi_n(t,0)-t-1\ge t_0\qquad\text{for }t_0\le t\le2t_0 .
+\]
+Let $X(t)$, $t\ge t_0$, be the position of a step down with $X(t_0)=0$.  The background has period $8$ in $x$, so that steps down at $X(t)+40j$, $j\in\Z$, all move in the same way.  Hence $g(t,x)=-\lceil(x-X(t))/40\rceil$ is a solution in $\{t>t_0\}$.  We compare $g$ with $v_n$ in $A=\{(t,x):t_0<t\le2t_0,\ x>0\}$.  On $\pb A$ we have $g\le v_n$, because $g(t_0,x)\le0\le v_n(t_0,x)$ for $x\ge0$, and $g(t,0)=\lfloor X(t)/40\rfloor\le t-t_0\le t_0\le v_n(t,0)$ for $t_0\le t\le2t_0$.  By Lemma~\ref{lem:comparison}~(i) and \eqref{eq:step-moves}, for all $x\ge0$,
+\[
+v_n(2t_0,x)\ge g(2t_0,x)\ge\frac{X(2t_0)-x}{40}-1\ge\frac{t_0}{480}-\frac x{40}-3 .
+\]
+With steps up we get in the same way $v_n(2t_0,x)\ge\frac{t_0}{480}-\frac{|x|}{40}-3$ for $x\le0$.  Let $b=\lfloor t_0/480\rfloor-3$, and let $u$ be the solution in $\{t>2t_0\}$ with $u(2t_0,x)=b-\lfloor|x|/40\rfloor$.  Since $v_n$ is integer-valued, $v_n\ge u$ at time $2t_0$, and therefore at all later times.  The function $u(2t_0,\cdot)$ has steps down at $39,79,\dots$ and steps up at $-39,-79,\dots$.  Steps of the same kind keep their distance, and by \eqref{eq:step-moves} the $j$-th step down is always at a point $\ge40j-37$ and the $j$-th step up at a point $\le-(40j-37)$.  So the mutual distances are always at least $6$, and $u(t,x)\ge b-|x|/40-1$ for all $t\ge2t_0$.  We divide by $R_n^2$ and let $n\to\infty$ along the subsequence.  By Lemma~\ref{lem:heat}~(iii) the rescaled odometers converge to $\bar v=\bar w+\Phi$, and so
+\[
+\bar v(t,x)\ge\tfrac1{4800}\qquad\text{for all }t\ge\tfrac15\text{ and }x\in\R .
+\]
+
+\emph{A smaller function.}  Since $|w_n|\le t+1$, we have $|\bar w|\le t$, and so $\bar v\le2+\Phi\le3$ for $1\le t\le2$.  Let $B(t)=(3+\kappa(2-t))^+$.  Let $v=\bar v$ for $t\le1$ and $v=\min(\bar v,B)$ for $t\ge1$.  Since $B(t)\ge3$ for $t\le2$, we have $v=\bar v$ for all $t\le2$.  Hence $v$ is continuous in $\Dom$ and nonnegative, and $(D^2v,\partial_tv)\in\Sig$ for $0<t<2$ by the first fact.  Let $z$ be a point with $t>1$, and let $v-\varphi$ have a local minimum at $z$.  If $v(z)=\bar v(z)$, then $\bar v-\varphi$ has a local minimum at $z$, because $v\le\bar v$, and $(D^2\varphi(z),\partial_t\varphi(z))\in\Sig$ by the first fact.  If $v(z)=B(t)$, then $B-\varphi$ has a local minimum at $z$.  Since $B$ does not depend on $x$ and $B(t)+\kappa t$ is nondecreasing, $D^2\varphi(z)\le0$ and $\partial_t\varphi(z)\ge-\kappa$.  By \eqref{eq:monotone} and $(0,-\kappa)\in\Sig$ it follows again that $(D^2\varphi(z),\partial_t\varphi(z))\in\Sig$.  So $w=v-\Phi$ satisfies the first two lines of \eqref{eq:obstacle}.  It satisfies the last line because $w=\bar w$ for $t\le2$.  For $t\ge2+3/\kappa$ we have $v=0<\bar v$, that is, $w<\bar w$.
+\end{proof}
+
+\section{The sandpile}\label{sec:sandpile}
+
+\subsection{Subsolutions and supersolutions}
+We also write $z$ for a point $(t,x)\in\Z\times\Z^d$.  The \emph{parents} of $z=(t,x)$ are the $2d+1$ points of
+\[
+\Nb(z)=\{(t-1,y):y=x\text{ or }y\sim x\},
+\]
+so that
+\begin{equation}\label{eq:Tparents}
+\T f(z)=\sum_{z'\in\Nb(z)}f(z')-(2d+1)f(z)=\sum_{z'\in\Nb(z)}\bigl(f(z')-f(z)\bigr).
+\end{equation}
+For $A\subset\Z\times\Z^d$ let
+\[
+\pb A=\Bigl(\bigcup_{z\in A}\Nb(z)\Bigr)\setminus A,\qquad \overline A=A\cup\pb A .
+\]
+We call $\pb A$ the \emph{parabolic boundary} of $A$.  If $f$ is defined on $\overline A$, then $\T f$ is defined on $A$.
+
+\begin{definition}\label{def:subsuper}
+Let $A\subset\Z\times\Z^d$ and $\zeta:A\to\Z$.  An integer-valued function $f:\overline A\to\Z$ is a \emph{subsolution in $A$ for $\zeta$} if $\T f+\zeta\ge0$ in $A$, and a \emph{supersolution in $A$ for $\zeta$} if $\T f+\zeta\le2d$ in $A$.  If $\zeta=\eta$, we do not mention $\zeta$.
+\end{definition}
+
+\begin{lemma}[Quadratic functions]\label{lem:quadratic}
+Let $M\in\Sym$, $h\in\R$, $p\in\R^d$, $c\in\R$, and let $f(t,x)=\frac12x\cdot Mx+ht+p\cdot x+c$.  Then
+\[
+\T f=\Tr M-(2d+1)h\qquad\text{on }\Z\times\Z^d .
+\]
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:Tparents}, $\T f(t,x)$ is the sum of $f(t-1,x+e)-f(t,x)=\frac12e\cdot Me+e\cdot(Mx+p)-h$ over the $2d+1$ vectors $e\in\{0,\pm e_1,\dots,\pm e_d\}$.  The terms which are linear in $e$ cancel, and $\sum_e\frac12e\cdot Me=\sum_{i=1}^de_i\cdot Me_i=\Tr M$.
+\end{proof}
+
+\begin{lemma}[Comparison]\label{lem:comparison}
+Let $A\subset\Z\times\Z^d$ be a nonempty set on which $t$ is bounded from below, and let $\zeta:A\to\Z$.  Let $u$ be a subsolution and $v$ a supersolution in $A$ for $\zeta$.
+\begin{enumerate}
+\item[(i)] If $u\le v$ on $\pb A$, then $u\le v$ in $A$.
+\item[(ii)] Let $\ell(t,x)=a\cdot x+b$ with $a\in\Z^d$ and $b\in\Z$.  Then $u+\ell$ is a subsolution and $v+\ell$ is a supersolution in $A$ for $\zeta$.  In particular, if $u\le v+\ell$ on $\pb A$, then $u\le v+\ell$ in $A$.
+\item[(iii)] $\sup_{\overline A}(u-v)=\sup_{\pb A}(u-v)$.
+\item[(iv)] For every $g:\pb A\to\Z$ there is exactly one function $f:\overline A\to\Z$ which is equal to $g$ on $\pb A$ and which is both a subsolution and a supersolution in $A$ for $\zeta$.  It is determined by
+\begin{equation}\label{eq:recursion}
+f(z)=\biggl\lfloor\frac1{2d+1}\Bigl(\zeta(z)+\sum_{z'\in\Nb(z)}f(z')\Bigr)\biggr\rfloor\qquad(z\in A).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $z\in A$ and suppose first that $u\le v$ on $\Nb(z)$.  By \eqref{eq:Tparents} and Definition~\ref{def:subsuper},
+\[
+(2d+1)u(z)\le\zeta(z)+\sum_{z'\in\Nb(z)}u(z'),\qquad
+(2d+1)v(z)\ge\zeta(z)-2d+\sum_{z'\in\Nb(z)}v(z').
+\]
+We subtract these inequalities and get
+\[
+(2d+1)\bigl(u(z)-v(z)\bigr)\le2d+\sum_{z'\in\Nb(z)}\bigl(u(z')-v(z')\bigr)\le2d<2d+1 .
+\]
+Since $u(z)-v(z)$ is an integer, it follows that $u(z)\le v(z)$.
+
+Now let $t\ge t_0$ on $A$, with $t_0\in\Z$.  We show by induction on $k\ge t_0-1$ that $u\le v$ at all points of $\overline A$ with $t\le k$.  For $k=t_0-1$ these points belong to $\pb A$, and there $u\le v$ by assumption.  Let $k\ge t_0$, let the claim be true for $k-1$, and let $z\in\overline A$ be a point with $t=k$.  If $z\in\pb A$, then $u(z)\le v(z)$ by assumption.  If $z\in A$, then $\Nb(z)\subset\overline A\cap\{t=k-1\}$, so that $u\le v$ on $\Nb(z)$, and $u(z)\le v(z)$ by the first step.
+
+(ii) Lemma~\ref{lem:quadratic} with $M=0$ and $h=0$ gives $\T\ell=0$.  Hence $\T(u+\ell)=\T u$ and $\T(v+\ell)=\T v$.  Since $a$ and $b$ are integral, $u+\ell$ and $v+\ell$ are integer-valued.  The last claim is (i) for $u$ and $v+\ell$.
+
+(iii) The set $\pb A$ is not empty, because the parents of a point of $A$ with the least time do not belong to $A$.  Let $b=\sup_{\pb A}(u-v)$.  If $b=\infty$, there is nothing to prove.  Otherwise $b$ is an integer, because $u-v$ is integer-valued, and (ii) with $\ell=b$ gives $u-v\le b$ in $A$.
+
+(iv) Let $z\in A$ and $m=\zeta(z)+\sum_{z'\in\Nb(z)}f(z')$.  The inequalities $0\le\T f(z)+\zeta(z)\le2d$ say that $0\le m-(2d+1)f(z)\le2d$, that is, $f(z)$ is the quotient in the division of $m$ by $2d+1$ with remainder.  Hence they are equivalent to \eqref{eq:recursion}.  The parents of $z$ belong to $\overline A$ and have a smaller time than $z$, and $t$ is bounded from below on $A$.  So \eqref{eq:recursion} and the values of $f$ on $\pb A$ determine exactly one function $f$, by induction on $t$.
+\end{proof}
+
+\begin{remark}\label{rem:opposite}
+In Lemma~\ref{lem:comparison} the two functions satisfy opposite inequalities, and this is needed.  Let $v$ be a supersolution in a finite nonempty set $A$, and let $z\in A$ be a point with the greatest time in $A$.  Then $z$ is not a parent of a point of $A$, and therefore $v+1_{\{z\}}$ is again a supersolution in $A$.  It is equal to $v$ on $\pb A$ and greater than $v$ at $z$.  So there is no comparison between two supersolutions, and in the same way there is none between two subsolutions.
+\end{remark}
+
+\subsection{The random walk}\label{sec:walk}
+Let $S_0=0,S_1,S_2,\dots$ be the random walk in \eqref{eq:Phin}, so that $p_k(y)=\PP(S_k=y)$.  If $(t,x)\in\Z\times\Z^d$, then $(t-1,x+S_1)$ is uniformly distributed on the parents of $(t,x)$.  Hence \eqref{eq:Tparents} says that
+\begin{equation}\label{eq:walk}
+\EE\bigl[f(t-1,x+S_1)\bigr]=f(t,x)+\frac1{2d+1}\,\T f(t,x) .
+\end{equation}
+
+\begin{lemma}[Random walk]\label{lem:walk}
+Let $k\ge1$ and $r\ge0$ be integers.
+\begin{enumerate}
+\item[(i)] For every $\lambda>0$ we have $\PP\bigl(\max_{0\le j\le k}|S_j|\ge\lambda\bigr)\le k/\lambda^2$.
+\item[(ii)] For every $x\in\Z^d$ we have
+\begin{equation}\label{eq:walk-l1}
+\sum_{y\in\Z^d}\bigl|p_{k+r}(y-x)-p_k(y)\bigr|\le\frac{2d\,(|x|+\sqrt r\,)}{\sqrt k} .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The steps are independent with mean $0$, and the mean square of their length is $2d/(2d+1)$.  Hence $\EE|S_k|^2\le k$, and (i) is Doob's inequality for the submartingale $|S_j|^2$.
+
+(ii) We first show for $i=1,\dots,d$ and all $k\ge0$ that $p_k(y)$ is an even function of $y_i$ and that it is nonincreasing in $|y_i|$.  This is clear for $k=0$.  Suppose that it is true for some $k$.  Since
+\[
+(2d+1)\,p_{k+1}(y)=p_k(y)+\sum_{j=1}^d\bigl(p_k(y+e_j)+p_k(y-e_j)\bigr),
+\]
+$p_{k+1}$ is even in $y_i$, and
+\begin{multline*}
+(2d+1)\bigl(p_{k+1}(y)-p_{k+1}(y+e_i)\bigr)=p_k(y-e_i)-p_k(y+2e_i)\\
++\sum_{j\ne i}\bigl(p_k(y+e_j)-p_k(y+e_j+e_i)+p_k(y-e_j)-p_k(y-e_j+e_i)\bigr) .
+\end{multline*}
+Let $y_i\ge0$.  Then $|y_i-1|\le|y_i+2|$ and $|y_i|\le|y_i+1|$, and therefore the right side is nonnegative.  So the claim is true for $k+1$.
+
+Let $k\ge1$ and let $y'\in\Z^d$ be a point with $y'_i=0$.  On the line $\{y'+je_i:j\in\Z\}$ the function $p_k$ is even in $j$, nonincreasing in $|j|$, and $0$ for large $|j|$.  Hence the sum of $|p_k(y+e_i)-p_k(y)|$ over the points $y$ of this line is $2p_k(y')$, and
+\[
+\sum_{y\in\Z^d}|p_k(y+e_i)-p_k(y)|=2\sum_{y'\in\Z^d,\,y'_i=0}p_k(y')=2\,\PP(S_k\cdot e_i=0) .
+\]
+The number $S_k\cdot e_i$ is the sum of $k$ independent random variables with the characteristic function $\chi(\theta)=1-\frac2{2d+1}(1-\cos\theta)$.  Let $|\theta|\le\pi$.  Then $1-\cos\theta\ge2\theta^2/\pi^2$, and so $\chi(\theta)\le1-\frac{4\theta^2}{\pi^2(2d+1)}\le e^{-\theta^2/(10d)}$.  Moreover $\chi(\theta)\ge1-\frac4{2d+1}\ge-\frac13\ge-e^{-\theta^2/(10d)}$.  Therefore
+\[
+\PP(S_k\cdot e_i=0)=\frac1{2\pi}\int_{-\pi}^{\pi}\chi(\theta)^k\,d\theta\le\frac1{2\pi}\int_{\R}e^{-k\theta^2/(10d)}\,d\theta=\sqrt{\frac{10\,d}{4\pi k}}\le\sqrt{\frac dk} .
+\]
+We can go from $0$ to $x$ in at most $\sqrt d\,|x|$ steps of the form $\pm e_i$.  Hence the last two formulas give
+\[
+\sum_{y\in\Z^d}|p_k(y-x)-p_k(y)|\le\sqrt d\,|x|\cdot2\sqrt{\frac dk}=\frac{2d\,|x|}{\sqrt k} .
+\]
+This is \eqref{eq:walk-l1} for $r=0$.  Finally $p_{k+r}(y-x)=\sum_{w\in\Z^d}p_r(w)\,p_k(y-x-w)$.  By the case $r=0$ the left side of \eqref{eq:walk-l1} is therefore at most
+\[
+\sum_{w\in\Z^d}p_r(w)\,\frac{2d\,|x+w|}{\sqrt k}=\frac{2d}{\sqrt k}\,\EE|x+S_r|\le\frac{2d}{\sqrt k}\bigl(|x|+\sqrt r\,\bigr),
+\]
+because $\EE|S_r|\le(\EE|S_r|^2)^{1/2}\le\sqrt r$.
+\end{proof}
+
+\subsection{The odometer}\label{sec:odometer}
+The next lemma collects what we use about the odometer $v_n$ and the final configuration $s_n$.  If the background is negative at some points, then $v_n$ need not be a subsolution at the points where it is $0$.  Therefore $v_n$ is compared in (iii) only with nonnegative functions.
+
+\begin{lemma}[Odometer]\label{lem:odometer}
+Let $n\ge1$, and fix a realization of $\eta$ which satisfies the bounds in \textup{(H2)}.
+\begin{enumerate}
+\item[(i)] In $\Z_{\ge0}\times\Z^d$ we have $s_n\le2d$.  Moreover, $s_n\ge0$ at all points with $v_n>0$, and $s_n\ge\eta$ at all points with $v_n=0$.  Hence
+\begin{equation}\label{eq:sn-bound}
+|s_n|\le2d+|\eta_{\min}|\quad\text{and}\quad|\T w_n|=|s_n-\eta|\le2d+|\eta_{\min}|\qquad\text{in }\Z_{\ge0}\times\Z^d .
+\end{equation}
+\item[(ii)] The function $v_n$ is a supersolution in $\Z_{\ge0}\times\Z^d$, both for $\eta$ and for $\eta+n\delta_0$.  It is a subsolution for $\eta+n\delta_0$ in the set $\{v_n>0\}$.
+\item[(iii)] Let $A\subset\Z_{\ge0}\times\Z^d$ be nonempty, and let $g$ be a supersolution in $A$ for $\eta+n\delta_0$ with $g\ge0$ in $A$.  If $v_n\le g$ on $\pb A$, then $v_n\le g$ in $A$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $z\in\Z_{\ge0}\times\Z^d$ and put
+\[
+m=\eta(z)+n\delta_0(z)+\sum_{z'\in\Nb(z)}v_n(z') .
+\]
+By \eqref{eq:odometer}, $v_n(z)$ is the integer part of $m^+/(2d+1)$, and by \eqref{eq:final} and \eqref{eq:Tparents} we have $s_n(z)=m-(2d+1)v_n(z)$.  If $v_n(z)>0$, then $m>0$, and $s_n(z)$ is the remainder in the division of $m$ by $2d+1$.  Hence $0\le s_n(z)\le2d$.  If $v_n(z)=0$, then $m^+\le2d$ and $s_n(z)=m$.  Hence $s_n(z)\le2d$, and $s_n(z)\ge\eta(z)$ because $v_n\ge0$.
+
+This proves the first three inequalities, and the bound for $|s_n|$ follows.  Since $\T\Phi_n=-n\delta_0$, \eqref{eq:final} gives $\T w_n=\T v_n+n\delta_0=s_n-\eta$ in $\Z_{\ge0}\times\Z^d$.  Here $s_n-\eta\le2d-\eta_{\min}$.  At the points with $v_n>0$ we have $s_n-\eta\ge-\eta_{\max}\ge-2d$, and at the points with $v_n=0$ we have $s_n-\eta\ge0$.
+
+(ii) By \eqref{eq:final}, $\T v_n+\eta+n\delta_0=s_n$.  So the claims for $\eta+n\delta_0$ are the inequalities $s_n\le2d$ in $\Z_{\ge0}\times\Z^d$ and $s_n\ge0$ in $\{v_n>0\}$, which we proved in (i).  Since $n\delta_0\ge0$, it also follows that $\T v_n+\eta\le2d$.
+
+(iii) Let $B=\{z\in A:v_n(z)>g(z)\}$, and suppose that $B$ is not empty.  Since $g\ge0$ in $A$, we have $v_n>0$ in $B$.  By (ii), $v_n$ is a subsolution in $B$ for $\eta+n\delta_0$, and $g$ is a supersolution in $B$ for $\eta+n\delta_0$.  Let $z'\in\pb B$.  Then $z'$ is a parent of a point of $A$ and does not belong to $B$.  Hence $z'\in\pb A$ or $z'\in A\setminus B$, and in both cases $v_n(z')\le g(z')$.  Now Lemma~\ref{lem:comparison}~(i) gives $v_n\le g$ in $B$.  This contradicts the definition of $B$.
+\end{proof}
+
+If $(0,0)\notin A$, then $\eta+n\delta_0=\eta$ in $A$.  In this case $v_n$ is a subsolution in $A$ if $v_n>0$ in $A$, and (iii) is true for every supersolution $g$ in $A$ with $g\ge0$.  For $A=\Z_{\ge0}\times\Z^d$ we have $\pb A=\{-1\}\times\Z^d$, and there $v_n=0$.  So (ii) and (iii) contain the usual characterization of the odometer: $v_n$ is the least function $g\ge0$ with integer values on $\Z_{\ge-1}\times\Z^d$ which satisfies $\T g+\eta+n\delta_0\le2d$ in $\Z_{\ge0}\times\Z^d$.
+
+\subsection{The fundamental solution}\label{sec:heat}
+The next lemma collects what we use about the functions $\Phi_n$ and $\Phi$ in \eqref{eq:Phin} and \eqref{eq:Phi}.  We give the proof, which is standard, because we need the convergence in (iii) also near the points $(0,x)$ with $x\ne0$.
+
+\begin{lemma}[Fundamental solution]\label{lem:heat}
+The functions $p_k$, $\Phi_n$ and $\Phi$ have the following properties.
+\begin{enumerate}
+\item[(i)] There is a constant $C$ which depends only on $d$ such that for all $y\in\Z^d$
+\begin{equation}\label{eq:gauss}
+p_k(y)\le C\,k^{-d/2}\exp\Bigl(-\frac{|y|^2}{8dk}\Bigr)\ \ (k\ge1)\qquad\text{and}\qquad p_k(y)\le\frac C{|y|^d}\ \ (k\ge0,\ y\ne0).
+\end{equation}
+\item[(ii)] Let $g(a)=\bigl(\frac{2d+1}{4\pi}\bigr)^{d/2}e^{-(2d+1)|a|^2/4}$ for $a\in\R^d$.  Then
+\[
+\lim_{k\to\infty}\,\sup_{y\in\Z^d}\,\bigl|k^{d/2}p_k(y)-g(k^{-1/2}y)\bigr|=0 .
+\]
+\item[(iii)] The function $\Phi$ is continuous in $\Dom$, and the functions $R_n^{-2}\Phi_n(\lfloor R_n^2t\rfloor,\lfloor R_nx\rfloor)$ converge to $\Phi(t,x)$ uniformly on every compact subset of $\Dom$ as $n\to\infty$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $\theta\in\R^d$ let
+\[
+\chi(\theta)=\EE\bigl[e^{i\theta\cdot S_1}\bigr]=1-\frac2{2d+1}\sum_{j=1}^d(1-\cos\theta_j) .
+\]
+Let $B=[-\pi,\pi]^d$ and $c=\frac2{\pi^2d(2d+1)}$.  We claim that $|\chi(\theta)|\le e^{-c|\theta|^2}$ for $\theta\in B$.  Since $1-\cos\theta_j\ge2\theta_j^2/\pi^2$, we have $\chi(\theta)\le1-\frac{4|\theta|^2}{\pi^2(2d+1)}\le1-c|\theta|^2\le e^{-c|\theta|^2}$.  On the other side, $\chi(\theta)\ge1-\frac{4d}{2d+1}=-1+\frac2{2d+1}$, and $c|\theta|^2\le\frac2{2d+1}$ because $|\theta|^2\le\pi^2d$.  Hence $\chi(\theta)\ge-(1-c|\theta|^2)\ge-e^{-c|\theta|^2}$.
+
+Let $k\ge1$.  The characteristic function of $S_k$ is $\chi^k$.  We write $p_k(y)$ as its Fourier coefficient and substitute $\theta=k^{-1/2}\xi$.  This gives the first part of
+\begin{equation}\label{eq:fourier}
+k^{d/2}p_k(y)=\frac1{(2\pi)^d}\int_{\sqrt k\,B}\chi(k^{-1/2}\xi)^k\,e^{-ik^{-1/2}\xi\cdot y}\,d\xi,\qquad
+\bigl|\chi(k^{-1/2}\xi)^k\bigr|\le e^{-c|\xi|^2} .
+\end{equation}
+The second part is the claim, and it is true for $\xi\in\sqrt k\,B$.
+
+(i) By \eqref{eq:fourier} there is a constant $C_1$ which depends only on $d$ such that $p_k(y)\le C_1k^{-d/2}$ for all $k\ge1$ and $y\in\Z^d$.  Each coordinate $S_k\cdot e_j$ is the sum of $k$ independent random variables with mean $0$ and values in $[-1,1]$, and if $|S_k|\ge\lambda$, then $|S_k\cdot e_j|\ge\lambda/\sqrt d$ for some $j$.  Hence Hoeffding's inequality gives
+\[
+\PP(|S_k|\ge\lambda)\le2d\,e^{-\lambda^2/(2dk)}\qquad(\lambda\ge0).
+\]
+Let $k\ge2$, and write $k=k_1+k_2$ with integers $k_1,k_2\ge k/3$.  For all $w\in\Z^d$ we have $|w|\ge\frac12|y|$ or $|y-w|\ge\frac12|y|$.  Therefore
+\begin{align*}
+p_k(y)=\sum_{w\in\Z^d}p_{k_1}(w)\,p_{k_2}(y-w)
+&\le C_1k_2^{-d/2}\,\PP\bigl(|S_{k_1}|\ge\tfrac12|y|\bigr)+C_1k_1^{-d/2}\,\PP\bigl(|S_{k_2}|\ge\tfrac12|y|\bigr)\\
+&\le4d\,C_1\Bigl(\frac3k\Bigr)^{d/2}e^{-|y|^2/(8dk)} .
+\end{align*}
+For $k=1$ the first inequality in \eqref{eq:gauss} is true with $C=e$, because $p_1(y)=0$ for $|y|>1$.  The second inequality follows from the first one for $k\ge1$, because $u^{d/2}e^{-u/(8d)}$ is a bounded function of $u=|y|^2/k>0$.  For $k=0$ it is true because $p_0(y)=0$ for $y\ne0$.
+
+(ii) We have $\chi(\theta)=1-\frac{|\theta|^2}{2d+1}+O(|\theta|^4)$ as $\theta\to0$.  Hence $\chi(k^{-1/2}\xi)^k\to e^{-|\xi|^2/(2d+1)}$ as $k\to\infty$ for every $\xi\in\R^d$.  By the bound in \eqref{eq:fourier} and dominated convergence,
+\[
+\int_{\R^d}\Bigl|1_{\sqrt k\,B}(\xi)\,\chi(k^{-1/2}\xi)^k-e^{-|\xi|^2/(2d+1)}\Bigr|\,d\xi\longrightarrow0 .
+\]
+The last factor in the integral in \eqref{eq:fourier} has modulus $1$.  Therefore, uniformly in $y\in\Z^d$,
+\[
+k^{d/2}p_k(y)-\frac1{(2\pi)^d}\int_{\R^d}e^{-|\xi|^2/(2d+1)}\,e^{-ik^{-1/2}\xi\cdot y}\,d\xi\longrightarrow0 .
+\]
+By the formula for the Fourier transform of a Gaussian function, the second term is $g(k^{-1/2}y)$.
+
+(iii) Since $n=R_n^{d+2}$, \eqref{eq:Phin} and \eqref{eq:Phi} say that
+\begin{equation}\label{eq:Phi-scaled}
+R_n^{-2}\Phi_n(k,y)=\frac{R_n^d}{2d+1}\,p_k(y)\quad(k\ge0),\qquad \Phi(t,x)=\frac{t^{-d/2}}{2d+1}\,g(t^{-1/2}x)\quad(t>0).
+\end{equation}
+Let $K\subset\Dom$ be compact.  For $(t,x)\in K$ we write $k=\lfloor R_n^2t\rfloor$ and $y=\lfloor R_nx\rfloor$.
+
+Let $\tau>0$, and consider first the points of $K$ with $t\ge\tau$.  At these points $R_n^{-2}k\to t$ and $R_n^{-1}y\to x$ uniformly.  Hence $k\to\infty$ and $k^{-1/2}y\to t^{-1/2}x$ uniformly.  Since $g$ is bounded and uniformly continuous, (ii) gives
+\[
+R_n^d\,p_k(y)=(R_n^{-2}k)^{-d/2}\,k^{d/2}p_k(y)\longrightarrow t^{-d/2}g(t^{-1/2}x)
+\]
+uniformly.  By \eqref{eq:Phi-scaled} this is the convergence in (iii) on the set $K\cap\{t\ge\tau\}$.
+
+Next we consider small $t$.  Since $K$ is compact and does not contain $(0,0)$, there are $r,\tau_0>0$ such that $|x|\ge r$ at all points of $K$ with $t\le\tau_0$.  For all large $n$ we have $|y|\ge R_nr-\sqrt d\ge\frac12R_nr$ at these points.  Let $0<\tau\le\tau_0$ and $t\le\tau$.  If $k=0$, then $p_k(y)=0$.  If $k\ge1$, then $\sigma=R_n^{-2}k$ belongs to $(0,\tau]$, and (i) gives
+\[
+R_n^d\,p_k(y)\le C\sigma^{-d/2}\exp\Bigl(-\frac{r^2}{32d\sigma}\Bigr).
+\]
+By \eqref{eq:Phi} the function $\Phi(t,x)$ is $0$ for $t=0$, and for $0<t\le\tau$ it has the same bound with $\sigma=t$, if $C$ is large.  So at the points of $K$ with $t\le\tau$ both functions $R_n^{-2}\Phi_n(k,y)$ and $\Phi(t,x)$ are for all large $n$ at most
+\[
+\omega(\tau)=C\sup_{0<\sigma\le\tau}\sigma^{-d/2}\exp\Bigl(-\frac{r^2}{32d\sigma}\Bigr),
+\]
+and $\omega(\tau)\to0$ as $\tau\to0$.  Together with the first part this proves the uniform convergence on $K$.  The bound for $\Phi$ also shows that $\Phi$ is continuous at the points $(0,x)$ with $x\ne0$.  At the points with $t>0$ this is clear from \eqref{eq:Phi}.
+\end{proof}
+
+By \eqref{eq:Phi} the function $(2d+1)\Phi$ is the heat kernel of the equation $(2d+1)\partial_tu=\Delta u$.  In particular, $\Phi$ is smooth for $t>0$, and there $(\Delta-(2d+1)\partial_t)\Phi=0$.
+
+\subsection{Compactness}\label{sec:compactness}
+We show that the functions $\bar w_n$ in \eqref{eq:rescaled} have locally uniform limits.  We use only that $\T w_n$ is bounded.  Let
+\begin{equation}\label{eq:C0}
+C_0=\frac{2d+|\eta_{\min}|}{2d+1} .
+\end{equation}
+
+\begin{lemma}[Compactness]\label{lem:compactness}
+Fix a realization of $\eta$ which satisfies the bounds in \textup{(H2)}.
+\begin{enumerate}
+\item[(i)] For all $n\ge1$ and all $(t,x)\in\Z_{\ge0}\times\Z^d$ we have $|w_n(t,x)|\le C_0(t+1)$.
+\item[(ii)] For all $n\ge1$ and all $(t,x),(t',x')\in\Z_{\ge0}\times\Z^d$ with $t\le t'$ we have
+\begin{equation}\label{eq:modulus}
+|w_n(t',x')-w_n(t,x)|\le C_0\Bigl(4d\bigl(|x'-x|+\sqrt{t'-t}\,\bigr)\sqrt t+t'-t+2\Bigr) .
+\end{equation}
+\item[(iii)] Every sequence of integers $n\to\infty$ has a subsequence along which $\bar w_n$ converges uniformly on every compact subset of $[0,\infty)\times\R^d$.  Every such limit $\bar w$ is continuous in $[0,\infty)\times\R^d$ and satisfies, for all $(t,x),(t',x')\in[0,\infty)\times\R^d$ with $t\le t'$,
+\begin{equation}\label{eq:limit-bounds}
+|\bar w(t,x)|\le C_0t,\qquad
+|\bar w(t',x')-\bar w(t,x)|\le C_0\Bigl(4d\bigl(|x'-x|+\sqrt{t'-t}\,\bigr)\sqrt t+t'-t\Bigr) .
+\end{equation}
+Moreover $\bar w\ge-\Phi$ in $\Dom$, and along the same subsequence
+\begin{equation}\label{eq:odometer-limit}
+R_n^{-2}\,v_n\bigl(\lfloor R_n^2t\rfloor,\lfloor R_nx\rfloor\bigr)\longrightarrow\bar w(t,x)+\Phi(t,x)
+\end{equation}
+uniformly on every compact subset of $\Dom$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Fix $n\ge1$ and let $g=-\frac1{2d+1}\T w_n$ in $\Z_{\ge0}\times\Z^d$.  By \eqref{eq:sn-bound} we have $|g|\le C_0$.  By \eqref{eq:walk},
+\[
+w_n(t,x)=g(t,x)+\sum_{y\in\Z^d}p_1(y-x)\,w_n(t-1,y)\qquad(t\ge0),
+\]
+and $w_n(-1,\cdot)=0$.  Since $\sum_{y'\in\Z^d}p_1(y'-x)\,p_k(y-y')=p_{k+1}(y-x)$, it follows by induction on $t\ge0$ that
+\begin{equation}\label{eq:duhamel}
+w_n(t,x)=\sum_{j=0}^t\,\sum_{y\in\Z^d}p_{t-j}(y-x)\,g(j,y) .
+\end{equation}
+
+(i) For every $j$ the numbers $p_{t-j}(y-x)$, $y\in\Z^d$, are nonnegative and have the sum $1$.  So (i) follows from \eqref{eq:duhamel} and $|g|\le C_0$.
+
+(ii) Let $r=t'-t$.  By \eqref{eq:duhamel},
+\begin{multline*}
+w_n(t',x')-w_n(t,x)=\sum_{j=0}^{t-1}\,\sum_{y\in\Z^d}\bigl(p_{t'-j}(y-x')-p_{t-j}(y-x)\bigr)g(j,y)\\
++\sum_{j=t}^{t'}\,\sum_{y\in\Z^d}p_{t'-j}(y-x')\,g(j,y)-g(t,x) .
+\end{multline*}
+The sum over $j=t,\dots,t'$ has absolute value at most $C_0(r+1)$, and $|g(t,x)|\le C_0$.  In the first sum we write $k=t-j$, so that $1\le k\le t$ and $t'-j=k+r$.  By Lemma~\ref{lem:walk}~(ii),
+\[
+\sum_{y\in\Z^d}\bigl|p_{k+r}(y-x')-p_k(y-x)\bigr|=\sum_{y\in\Z^d}\bigl|p_{k+r}\bigl(y-(x'-x)\bigr)-p_k(y)\bigr|\le\frac{2d\,(|x'-x|+\sqrt r\,)}{\sqrt k} .
+\]
+Since $\sum_{k=1}^tk^{-1/2}\le2\sqrt t$, the first sum has absolute value at most $4d\,C_0(|x'-x|+\sqrt r\,)\sqrt t$.  Together this is \eqref{eq:modulus}.
+
+(iii) Let $(t,x),(t',x')\in[0,\infty)\times\R^d$ with $t\le t'$.  We apply (i) and (ii) to the points $(\lfloor R_n^2t\rfloor,\lfloor R_nx\rfloor)$ and $(\lfloor R_n^2t'\rfloor,\lfloor R_nx'\rfloor)$.  Here $\lfloor R_n^2t'\rfloor-\lfloor R_n^2t\rfloor\le R_n^2(t'-t)+1$, the square root of this number is at most $R_n\sqrt{t'-t}+1$, and $|\lfloor R_nx'\rfloor-\lfloor R_nx\rfloor|\le R_n|x'-x|+\sqrt d$.  After division by $R_n^2$ we get
+\begin{equation}\label{eq:rescaled-modulus}
+\begin{aligned}
+|\bar w_n(t,x)|&\le C_0(t+R_n^{-2}),\\
+|\bar w_n(t',x')-\bar w_n(t,x)|&\le C_0\Bigl(4d\bigl(|x'-x|+\sqrt{t'-t}\,\bigr)\sqrt t+t'-t\Bigr)+\varepsilon_n(t),
+\end{aligned}
+\end{equation}
+where $\varepsilon_n(t)=C_0\bigl(4d(\sqrt d+1)R_n^{-1}\sqrt t+3R_n^{-2}\bigr)$.  The number $\varepsilon_n(t)$ is nondecreasing in $t$, and $\varepsilon_n(t)\to0$ as $n\to\infty$.
+
+Let a sequence $n\to\infty$ be given, and let $D$ be the set of all points of $[0,\infty)\times\R^d$ with rational coordinates.  For every $q\in D$ the numbers $\bar w_n(q)$ are bounded, by the first line of \eqref{eq:rescaled-modulus}.  Hence by a diagonal argument there is a subsequence along which $\bar w_n(q)$ converges for all $q\in D$.  From now on $n$ and $m$ belong to this subsequence.  Let $T,\varepsilon>0$ and $K=[0,T]\times[-T,T]^d$.  Since $D\cap K$ is dense in $K$, the second line of \eqref{eq:rescaled-modulus} gives a finite set $D_0\subset D\cap K$ which does not depend on $n$ and has the following property: for every $z\in K$ there is $q\in D_0$ with $|\bar w_n(z)-\bar w_n(q)|\le\varepsilon+\varepsilon_n(T)$ for all $n$.  Therefore
+\[
+\sup_K|\bar w_n-\bar w_m|\le2\varepsilon+\varepsilon_n(T)+\varepsilon_m(T)+\max_{q\in D_0}|\bar w_n(q)-\bar w_m(q)| ,
+\]
+and this is at most $3\varepsilon$ for all large $n$ and $m$.  So $\bar w_n$ converges uniformly on $K$.  Since $T$ is arbitrary, this proves the convergence on all compact subsets of $[0,\infty)\times\R^d$.  For every limit $\bar w$ we let $n\to\infty$ in \eqref{eq:rescaled-modulus} and get \eqref{eq:limit-bounds}, and by \eqref{eq:limit-bounds} the function $\bar w$ is continuous.
+
+Finally, $v_n=w_n+\Phi_n$.  Hence \eqref{eq:odometer-limit} follows from the convergence of $\bar w_n$ and Lemma~\ref{lem:heat}~(iii).  Since $v_n\ge0$, the limit $\bar w+\Phi$ is nonnegative in $\Dom$, that is, $\bar w\ge-\Phi$.
+\end{proof}
+
+By \eqref{eq:limit-bounds} every limit $\bar w$ in Lemma~\ref{lem:compactness} satisfies $\bar w(z)\to0$ as $z\to(0,0)$.  So it satisfies the first and the last line of \eqref{eq:obstacle}.  Moreover, for (i) of Theorem~\ref{thm:main} it is now enough to show that, almost surely, all these limits are equal to one nonrandom function.
+
+\section{A monotone quantity}\label{sec:monotone}
+
+We define two quantities, one which controls subsolutions and one which controls supersolutions.  They are the analogues of those in~\cite{AS14,LS15} for random equations and in~\cite{BR21} for undirected sandpiles.
+
+In this section $A\subset\Z\times\Z^d$ is always finite and nonempty.  Then $\overline A$ is finite and, as we saw in the proof of Lemma~\ref{lem:comparison}~(iii), $\pb A$ is not empty.  We write $z=(t,x)$ and $z'=(t',x')$ for points of $\Z\times\Z^d$, and $|E|$ for the Lebesgue measure of a set $E\subset\R^d\times\R$.
+
+\subsection{Slopes}
+
+\begin{definition}\label{def:slopes}
+Let $u:\overline A\to\R$ and $z\in A$.  The set $\partial^+(u,z,A)$ consists of all $(p,\lambda)\in\R^d\times\R$ such that
+\begin{alignat}{2}
+u(z')&\le p\cdot x'+\lambda&\qquad&\text{for all }z'\in\overline A\text{ with }t'<t,\label{eq:slope-before}\\
+u(z)&\ge p\cdot x+\lambda,&&\label{eq:slope-at}\\
+u(z')-p\cdot x'&\le u(z)-p\cdot x&&\text{for all }z'\in\overline A\text{ with }t'=t.\label{eq:slope-same}
+\end{alignat}
+The set $\partial^-(u,z,A)$ consists of all $(p,\lambda)$ for which the three opposite inequalities hold.  In other words,
+\begin{equation}\label{eq:slope-minus}
+\partial^-(u,z,A)=-\,\partial^+(-u,z,A).
+\end{equation}
+We put $\partial^\pm(u,A)=\bigcup_{z\in A}\partial^\pm(u,z,A)$.
+\end{definition}
+
+Thus $(p,\lambda)\in\partial^+(u,z,A)$ means the following.  At all times before $t$ the function $u$ is at most $p\cdot x'+\lambda$.  At the point $z$ it is at least $p\cdot x+\lambda$, and among the points with time $t$ the difference $u(z')-(p\cdot x'+\lambda)$ is largest at $z$.
+
+\begin{lemma}[Slopes]\label{lem:slopes}
+Let $u:\overline A\to\R$.  The following is true for $\partial^+$ and for $\partial^-$.
+\begin{enumerate}
+\item[(i)] Every set $\partial^\pm(u,z,A)$ with $z\in A$ is a closed convex polyhedron, possibly empty.  If $z_1,z_2\in A$ are different, then $\partial^\pm(u,z_1,A)\cap\partial^\pm(u,z_2,A)$ has measure $0$.  Hence
+\[
+|\partial^\pm(u,A)|=\sum_{z\in A}|\partial^\pm(u,z,A)| .
+\]
+\item[(ii)] Let $\ell(t,x)=q\cdot x+c$ with $q\in\R^d$ and $c\in\R$.  Then $\partial^\pm(u+\ell,z,A)=\partial^\pm(u,z,A)+(q,c)$ for all $z\in A$.
+\item[(iii)] If $z\in B\subset A$, then $\partial^\pm(u,z,A)\subset\partial^\pm(u,z,B)$.  Hence, if $A$ is the union of finitely many nonempty sets $A_j$, then $|\partial^\pm(u,A)|\le\sum_j|\partial^\pm(u,A_j)|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:slope-minus} it is enough to consider $\partial^+$.
+
+(i) The conditions \eqref{eq:slope-before}--\eqref{eq:slope-same} are finitely many linear inequalities for $(p,\lambda)$, none of them strict.  This gives the first claim.  Let $z_1=(t_1,x_1)$ and $z_2=(t_2,x_2)$ be different points of $A$, and let $(p,\lambda)$ belong to both sets.  If $t_1<t_2$, then \eqref{eq:slope-before} for $z=z_2$ and \eqref{eq:slope-at} for $z=z_1$ give $u(z_1)=p\cdot x_1+\lambda$.  If $t_1=t_2$, then $x_1\ne x_2$, and \eqref{eq:slope-same} for $z=z_1$ and for $z=z_2$ gives $p\cdot(x_1-x_2)=u(z_1)-u(z_2)$.  In both cases $(p,\lambda)$ lies in a hyperplane of $\R^d\times\R$ which depends only on $z_1$, $z_2$ and $u$.
+
+(ii) The conditions \eqref{eq:slope-before}--\eqref{eq:slope-same} for $u+\ell$ and $(p+q,\lambda+c)$ are the same as those for $u$ and $(p,\lambda)$.
+
+(iii) Since $\overline B\subset\overline A$, the conditions for $B$ are among the conditions for $A$.  This is the first claim.  Since every $z\in A$ belongs to one of the sets $A_j$, it follows that $\partial^\pm(u,A)\subset\bigcup_j\partial^\pm(u,A_j)$.
+\end{proof}
+
+\subsection{The definition of \texorpdfstring{$\mu$}{mu}}
+For $M\in\Sym$ and $h\in\R$ let
+\begin{equation}\label{eq:QP}
+Q_{M,h}(t,x)=\tfrac12\,x\cdot Mx+ht,\qquad P(t,x)=\tfrac12|x|^2-t .
+\end{equation}
+By Lemma~\ref{lem:quadratic},
+\begin{equation}\label{eq:TQP}
+\T Q_{M,h}=\Tr M-(2d+1)h,\qquad \T P=3d+1 .
+\end{equation}
+
+\begin{definition}\label{def:mu}
+Let $\zeta:A\to\Z$, $M\in\Sym$ and $h,s\in\R$.  We define
+\begin{align}
+\mu(A,\zeta;M,h,s)&=\sup\bigl\{|\partial^+(f-Q_{M,h}+sP,A)|:f\text{ is a subsolution in }A\text{ for }\zeta\bigr\},\label{eq:mu}\\
+\mu^*(A,\zeta;M,h,s)&=\sup\bigl\{|\partial^-(f-Q_{M,h}+sP,A)|:f\text{ is a supersolution in }A\text{ for }\zeta\bigr\}.\label{eq:mustar}
+\end{align}
+If $\zeta=\eta$, we write $\mu(A;M,h,s)$ and $\mu^*(A;M,h,s)$.
+\end{definition}
+
+By Lemma~\ref{lem:comparison}~(iv) both classes of functions are nonempty.  The suprema are taken in $[0,\infty]$.  There is one quantity for each class because the comparison in Lemma~\ref{lem:comparison} is between a subsolution and a supersolution.
+
+\begin{lemma}[Properties of $\mu$]\label{lem:mu}
+Let $\zeta:A\to\Z$, $M\in\Sym$ and $h,s\in\R$.
+\begin{enumerate}
+\item[(i)] \textup{(Duality)} $\mu^*(A,\zeta;M,h,s)=\mu(A,2d-\zeta;-M,-h,-s)$.
+\item[(ii)] \textup{(Translations)} $\mu(y+A,\zeta(\cdot-y);M,h,s)=\mu(A,\zeta;M,h,s)$ for every $y\in\Z\times\Z^d$, and the same is true for $\mu^*$.
+\item[(iii)] \textup{(Subadditivity)} If $A$ is the union of finitely many nonempty sets $A_j$, then
+\[
+\mu(A,\zeta;M,h,s)\le\sum_j\mu(A_j,\zeta;M,h,s),
+\]
+and the same is true for $\mu^*$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Since $\T(-f)+(2d-\zeta)=2d-(\T f+\zeta)$, a function $f$ is a supersolution for $\zeta$ if and only if $-f$ is a subsolution for $2d-\zeta$.  Moreover $-(f-Q_{M,h}+sP)=(-f)-Q_{-M,-h}+(-s)P$, so that by \eqref{eq:slope-minus}
+\[
+|\partial^-(f-Q_{M,h}+sP,A)|=|\partial^+((-f)-Q_{-M,-h}+(-s)P,A)| .
+\]
+We take the supremum over all supersolutions $f$ for $\zeta$.
+
+(ii) By (i) it is enough to consider $\mu$.  Let $y=(r,w)$.  The map $f\mapsto\tilde f=f(\cdot-y)$ is a bijection from the subsolutions in $A$ for $\zeta$ to the subsolutions in $y+A$ for $\zeta(\cdot-y)$.  Let $u=f-Q_{M,h}+sP$ and $\tilde u=\tilde f-Q_{M,h}+sP$.  Since
+\[
+Q_{M,h}(y+z)-Q_{M,h}(z)=Mw\cdot x+Q_{M,h}(y),\qquad P(y+z)-P(z)=w\cdot x+P(y),
+\]
+the function $u'(z)=\tilde u(y+z)$ on $\overline A$ is the sum of $u$ and a function $\ell$ as in Lemma~\ref{lem:slopes}~(ii).  Hence $|\partial^+(u',A)|=|\partial^+(u,A)|$.  By Definition~\ref{def:slopes}, $(p,\lambda)\in\partial^+(\tilde u,y+z,y+A)$ if and only if $(p,\lambda+p\cdot w)\in\partial^+(u',z,A)$.  The linear map $(p,\lambda)\mapsto(p,\lambda+p\cdot w)$ preserves the measure.  So $|\partial^+(\tilde u,y+A)|=|\partial^+(u,A)|$, and the claim follows when we take the supremum over $f$.
+
+(iii) If $f$ is a subsolution in $A$ for $\zeta$, then its restriction to $\overline{A_j}$ is a subsolution in $A_j$ for $\zeta$, because the parents of a point of $A_j$ belong to $\overline{A_j}$.  Hence Lemma~\ref{lem:slopes}~(iii) gives
+\[
+|\partial^+(f-Q_{M,h}+sP,A)|\le\sum_j|\partial^+(f-Q_{M,h}+sP,A_j)|\le\sum_j\mu(A_j,\zeta;M,h,s) .
+\]
+We take the supremum over $f$.  The proof for $\mu^*$ is the same.
+\end{proof}
+
+\subsection{The maximum principle}
+The next lemma is a discrete form of the parabolic maximum principle of Krylov~\cite{K76} and Tso~\cite{T85}.
+
+\begin{lemma}[Maximum principle]\label{lem:abp}
+There is a constant $C$, which depends only on $d$, with the following property.  Let $R>0$ be such that $|x-x'|\le R$ for all $(t,x),(t',x')\in\overline A$.  Then every function $u:\overline A\to\R$ satisfies
+\begin{equation}\label{eq:abp}
+\begin{aligned}
+\max_{\overline A}u&\le\max_{\pb A}u+C\bigl(R^d\,|\partial^+(u,A)|\bigr)^{1/(d+1)},\\
+\min_{\overline A}u&\ge\min_{\pb A}u-C\bigl(R^d\,|\partial^-(u,A)|\bigr)^{1/(d+1)} .
+\end{aligned}
+\end{equation}
+In particular, let $M\in\Sym$, $h,s\in\R$ and $u=f-Q_{M,h}+sP+\ell$, where $\ell(t,x)=q\cdot x+c$ with $q\in\R^d$ and $c\in\R$.  If $f$ is a subsolution in $A$, then
+\begin{equation}\label{eq:abp-mu}
+\max_{\overline A}u\le\max_{\pb A}u+C\bigl(R^d\mu(A;M,h,s)\bigr)^{1/(d+1)} ,
+\end{equation}
+and if $f$ is a supersolution in $A$, then
+\begin{equation}\label{eq:abp-mustar}
+\min_{\overline A}u\ge\min_{\pb A}u-C\bigl(R^d\mu^*(A;M,h,s)\bigr)^{1/(d+1)} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The second line of \eqref{eq:abp} is the first line for $-u$, by \eqref{eq:slope-minus}.  If $u=f-Q_{M,h}+sP+\ell$, then $|\partial^\pm(u,A)|=|\partial^\pm(f-Q_{M,h}+sP,A)|$ by Lemma~\ref{lem:slopes}~(ii).  So \eqref{eq:abp-mu} and \eqref{eq:abp-mustar} follow from \eqref{eq:abp} and Definition~\ref{def:mu}.  It remains to prove the first line of \eqref{eq:abp}.
+
+Let $a=\max_{\overline A}u-\max_{\pb A}u$.  We may assume that $a>0$.  For $p\in\R^d$ let
+\[
+m(p)=\max_{z'\in\overline A}\bigl(u(z')-p\cdot x'\bigr),\qquad b(p)=\max_{z'\in\pb A}\bigl(u(z')-p\cdot x'\bigr).
+\]
+
+\emph{Step 1.  If $b(p)<\lambda\le m(p)$, then $(p,\lambda)\in\partial^+(u,A)$.}  Since $\lambda\le m(p)$, there are points $z'\in\overline A$ with $u(z')-p\cdot x'\ge\lambda$.  Let $t$ be the least time of such a point, and let $z=(t,x)$ be a point at which $u(z')-p\cdot x'$ is largest among all $z'\in\overline A$ with $t'=t$.  Then $u(z)-p\cdot x\ge\lambda>b(p)$.  Hence $z\notin\pb A$, that is, $z\in A$, and \eqref{eq:slope-at} is true.  The condition \eqref{eq:slope-same} is true by the choice of $z$.  By the choice of $t$ we have $u(z')-p\cdot x'<\lambda$ for all $z'\in\overline A$ with $t'<t$, and this gives \eqref{eq:slope-before}.  So $(p,\lambda)\in\partial^+(u,z,A)$.
+
+\emph{Step 2.  If $|p|\le a/(2R)$, then $m(p)-b(p)\ge a/2$.}  Let $z_0=(t_0,x_0)$ be a point of $\overline A$ with $u(z_0)=\max_{\overline A}u$.  For every $z'\in\pb A$ we have $u(z')\le u(z_0)-a$ and $|x'-x_0|\le R$.  Therefore
+\[
+u(z')-p\cdot x'\le u(z_0)-a-p\cdot x_0+|p|R\le u(z_0)-p\cdot x_0-\frac a2\le m(p)-\frac a2 .
+\]
+
+\emph{Step 3.}  Let $\omega_d$ be the volume of the unit ball of $\R^d$.  By the first two steps and Fubini's theorem
+\[
+|\partial^+(u,A)|\ge\int_{\{|p|\le a/(2R)\}}\bigl(m(p)-b(p)\bigr)\,dp\ge\omega_d\Bigl(\frac a{2R}\Bigr)^{d}\,\frac a2=\frac{\omega_d\,a^{d+1}}{2^{d+1}R^d} .
+\]
+This is the first line of \eqref{eq:abp} with $C=2\,\omega_d^{-1/(d+1)}$.
+\end{proof}
+
+Suppose that $R$ is at most a constant times $n$, as for a parabolic cylinder of size $n$.  If $\mu(A;M,h,s)\le\varepsilon n^{d+2}$, then the last term in \eqref{eq:abp-mu} is at most $C'\varepsilon^{1/(d+1)}n^2$, where $C'$ does not depend on $n$ and $\varepsilon$.  For small $\varepsilon$ this is small in comparison with $n^2$, which is the order of $Q_{M,h}$ and $P$ on such a cylinder.  The same is true for $\mu^*$ and \eqref{eq:abp-mustar}.
+
+\subsection{Bounds and monotonicity}
+We write $\#A$ for the number of points of $A$, and $I\in\Sym$ for the identity matrix.
+
+\begin{lemma}[Bounds and monotonicity]\label{lem:bounds}
+Let $\zeta:A\to\Z$, $M\in\Sym$ and $h,s\in\R$.
+\begin{enumerate}
+\item[(i)] Let $k(z)=\zeta(z)+\Tr M-(2d+1)h-(3d+1)s$ for $z\in A$.  By \eqref{eq:TQP} this is $\zeta+\T(Q_{M,h}-sP)$.  Then
+\begin{equation}\label{eq:mu-bound}
+\begin{aligned}
+\mu(A,\zeta;M,h,s)&\le\frac1{2d+1}\sum_{z\in A}\bigl(k(z)^+\bigr)^{d+1},\\
+\mu^*(A,\zeta;M,h,s)&\le\frac1{2d+1}\sum_{z\in A}\bigl((2d-k(z))^+\bigr)^{d+1}.
+\end{aligned}
+\end{equation}
+\item[(ii)] Let $\zeta_0,\zeta_1$ be constants with $\zeta_0\le\zeta\le\zeta_1$ in $A$.  Then $\mu(A,\zeta;M,h,s)$ and $\mu^*(A,\zeta;M,h,s)$ are at most $C\,\#A$, where
+\[
+C=\frac1{2d+1}\bigl(2d+|\zeta_0|+|\zeta_1|+|\Tr M|+(2d+1)|h|+(3d+1)|s|\bigr)^{d+1}.
+\]
+Moreover,
+\begin{equation}\label{eq:mu-zero}
+\begin{alignedat}{2}
+\mu(A,\zeta;M,h,s)&=0&\qquad&\text{if }(3d+1)s\ge\zeta_1+\Tr M-(2d+1)h,\\
+\mu^*(A,\zeta;M,h,s)&=0&&\text{if }(3d+1)s\le\zeta_0-2d+\Tr M-(2d+1)h.
+\end{alignedat}
+\end{equation}
+\item[(iii)] If $M'\in\Sym$ and $h'\in\R$ satisfy $M'\le M$ and $h'\ge h$, then
+\begin{equation}\label{eq:mu-monotone}
+\mu(A,\zeta;M',h',s)\le\mu(A,\zeta;M,h,s),\qquad\mu^*(A,\zeta;M',h',s)\ge\mu^*(A,\zeta;M,h,s).
+\end{equation}
+\item[(iv)] We have $\mu(A,\zeta;M,h,s)=\mu(A,\zeta;M-sI,h+s,0)$, and the same is true for $\mu^*$.  As functions of $s$, $\mu(A,\zeta;M,h,s)$ is nonincreasing and $\mu^*(A,\zeta;M,h,s)$ is nondecreasing.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:mu}~(i) it is enough to prove (i) and (iii) for $\mu$.  Indeed, for the parameters $2d-\zeta,-M,-h,-s$ the function in (i) is $2d-k$, and $M'\le M$, $h'\ge h$ is the same as $-M\le-M'$, $-h\ge-h'$.
+
+(i) Let $f$ be a subsolution in $A$ for $\zeta$, let $u=f-Q_{M,h}+sP$, and let $z=(t,x)\in A$.  Then
+\begin{equation}\label{eq:Tu}
+\T u(z)+k(z)=\T f(z)+\zeta(z)\ge0 .
+\end{equation}
+Let $(p,\lambda)\in\partial^+(u,z,A)$ and put
+\[
+a=u(z)-p\cdot x-\lambda,\qquad a(z')=p\cdot x'+\lambda-u(z')\quad\text{for }z'\in\Nb(z).
+\]
+These $2d+2$ numbers are nonnegative, by \eqref{eq:slope-at} and by \eqref{eq:slope-before}.  Since the sum of $x'-x$ over $z'\in\Nb(z)$ is $0$, \eqref{eq:Tparents} and \eqref{eq:Tu} give
+\begin{equation}\label{eq:contact}
+(2d+1)\,a+\sum_{z'\in\Nb(z)}a(z')=-\T u(z)\le k(z) .
+\end{equation}
+Hence $\partial^+(u,z,A)$ is empty if $k(z)<0$.  Let $k(z)\ge0$.  Then \eqref{eq:contact} gives $0\le a\le k(z)/(2d+1)$ and $0\le a(z')\le k(z)$ for all $z'\in\Nb(z)$.  For $i=1,\dots,d$ the definition of $a(z')$ gives
+\[
+2p_i=u(t-1,x+e_i)-u(t-1,x-e_i)+a(t-1,x+e_i)-a(t-1,x-e_i) .
+\]
+So $p_i$ lies in an interval of length $k(z)$ which depends only on $u$ and $z$.  For given $p$, the number $\lambda=u(z)-p\cdot x-a$ lies in an interval of length $k(z)/(2d+1)$.  By Fubini's theorem we have in both cases
+\begin{equation}\label{eq:contact-mass}
+|\partial^+(u,z,A)|\le\frac1{2d+1}\bigl(k(z)^+\bigr)^{d+1} .
+\end{equation}
+We sum over $z\in A$, use Lemma~\ref{lem:slopes}~(i), and take the supremum over $f$.
+
+(ii) By the definition of $k$, both $k$ and $2d-k$ are at most $2d+|\zeta_0|+|\zeta_1|+|\Tr M|+(2d+1)|h|+(3d+1)|s|$.  So the first claim follows from (i).  The first condition in \eqref{eq:mu-zero} implies that $k\le0$ in $A$, and the second one implies that $k\ge2d$ in $A$.  In both cases the sum in \eqref{eq:mu-bound} is $0$.
+
+(iii) Let $f$ be a subsolution in $A$ for $\zeta$, let $u=f-Q_{M,h}+sP$ and $g=Q_{M,h}-Q_{M',h'}$, so that $u+g=f-Q_{M',h'}+sP$.  Let $N=M-M'\ge0$, let $z=(t,x)\in A$, and put
+\[
+\ell(t',x')=g(z)+Nx\cdot(x'-x) .
+\]
+For all $z'=(t',x')$ with $t'\le t$ we have
+\[
+g(z')-\ell(z')=\tfrac12(x'-x)\cdot N(x'-x)+(h'-h)(t-t')\ge0 ,
+\]
+and $g(z)=\ell(z)$.  If we replace $g$ by $\ell$ in the conditions \eqref{eq:slope-before}--\eqref{eq:slope-same} for the function $u+g$ at the point $z$, then the left sides of \eqref{eq:slope-before} and \eqref{eq:slope-same} do not increase, and the values at $z$ do not change.  Hence, by Lemma~\ref{lem:slopes}~(ii),
+\[
+\partial^+(u+g,z,A)\subset\partial^+(u+\ell,z,A)=\partial^+(u,z,A)+\bigl(Nx,\,g(z)-Nx\cdot x\bigr) .
+\]
+So $|\partial^+(u+g,z,A)|\le|\partial^+(u,z,A)|$ for all $z\in A$.  We sum over $z\in A$ and use Lemma~\ref{lem:slopes}~(i).  This gives
+\[
+|\partial^+(f-Q_{M',h'}+sP,A)|\le|\partial^+(f-Q_{M,h}+sP,A)|\le\mu(A,\zeta;M,h,s) ,
+\]
+and we take the supremum over $f$.
+
+(iv) By \eqref{eq:QP} we have $P=Q_{I,-1}$ and therefore $Q_{M,h}-sP=Q_{M-sI,h+s}$.  This is the first claim.  If $s\le s'$, then $M-s'I\le M-sI$ and $h+s'\ge h+s$, and the second claim follows from (iii).
+\end{proof}
+
+For $\zeta=\eta$ we can take $\zeta_0=\eta_{\min}$ and $\zeta_1=\eta_{\max}$ in (ii), by (H2).  Then the constant $C$ and the conditions in \eqref{eq:mu-zero} do not depend on the realization of $\eta$.
+
+\subsection{The ergodic limit}
+For $R>0$ and $W\subset\R\times\R^d$ let
+\begin{equation}\label{eq:scaled-set}
+W^R=\bigl\{(t,x)\in\Z\times\Z^d:(R^{-2}t,R^{-1}x)\in W\bigr\} .
+\end{equation}
+A \emph{box} is a set $W=(a_0,b_0]\times(a_1,b_1]\times\dots\times(a_d,b_d]\subset\R\times\R^d$ with real numbers $a_i<b_i$.  The number of integers in an interval $(a,b]$ differs from $b-a$ by less than $1$.  Hence
+\begin{equation}\label{eq:count}
+\lim_{R\to\infty}R^{-(d+2)}\,\#W^R=|W|\qquad\text{for every box }W,
+\end{equation}
+where $|W|$ is the Lebesgue measure of $W$.
+
+\begin{lemma}[Ergodic limit]\label{lem:ergodic}
+Let $M\in\Sym$ and $h,s\in\R$.  There are nonrandom numbers $\bar\mu(M,h,s)$ and $\bar\mu^*(M,h,s)$ in $[0,\infty)$ such that, almost surely, for every box $W$,
+\begin{equation}\label{eq:ergodic}
+\lim_{R\to\infty}\frac{\mu(W^R;M,h,s)}{\#W^R}=\bar\mu(M,h,s),\qquad
+\lim_{R\to\infty}\frac{\mu^*(W^R;M,h,s)}{\#W^R}=\bar\mu^*(M,h,s) .
+\end{equation}
+Here $R$ tends to infinity through the real numbers.
+\end{lemma}
+
+This is a subadditive ergodic theorem with several parameters, as in~\cite{AK81}.  We give a proof, because the sides of the sets $W^R$ grow at different rates, $W$ need not contain the origin, and $R$ is real.  The proof is short because $\mu$ and $\mu^*$ are bounded and are defined for all finite sets.
+
+\begin{proof}
+We fix $M,h,s$ and write $m(A)$ for $\mu(A;M,h,s)$.  The proof for $\mu^*$ is the same, because we use only (H1) and the properties \eqref{eq:m}, which $\mu^*$ has as well.  Let $m(\emptyset)=0$.  For $y\in\Z\times\Z^d$ let $\theta_y\eta=\eta(\,\cdot+y)$, and let $m(A,\theta_y\eta)$ be the value of $m(A)$ for the background $\theta_y\eta$.  Let $C$ be the constant of Lemma~\ref{lem:bounds}~(ii) for $\zeta_0=\eta_{\min}$ and $\zeta_1=\eta_{\max}$.  By Lemma~\ref{lem:bounds}~(ii) and Lemma~\ref{lem:mu}~(iii) and~(ii), almost surely
+\begin{equation}\label{eq:m}
+0\le m(A)\le C\,\#A,\qquad m\Bigl(\bigcup_jA_j\Bigr)\le\sum_jm(A_j),\qquad m(y+A)=m(A,\theta_y\eta)
+\end{equation}
+for all finite sets $A$, all finite families of finite sets $A_j$, and all $y$.  Since $m(A)$ is a function of the finitely many integers $\eta(z)$ with $z\in A$, it is a random variable, and by (H1) it has the same distribution as $m(y+A)$.
+
+For $k\ge1$ let $B_k=\{0,1,\dots,k-1\}^{1+d}\subset\Z\times\Z^d$, and let
+\[
+\gamma=\inf_{k\ge1}\frac{\EE[m(B_k)]}{\#B_k}\in[0,C] .
+\]
+We show that almost surely $m(W^R)/\#W^R\to\gamma$ for every box $W$.
+
+\emph{Step 1.  As $k\to\infty$, $m(B_k)/\#B_k\to\gamma$ in $L^1$.}  Let $j\ge1$ and $y\in B_j$.  The cubes $y+jq+B_j$ with $q\in\Z^{1+d}$ form a partition of $\Z\times\Z^d$.  If the cube of a point of $B_k$ is not contained in $B_k$, then the distance of this point from the complement of $B_k$ is less than $j$ in the maximum norm.  There are at most $2(d+1)jk^d$ such points in $B_k$.  Hence \eqref{eq:m} gives
+\[
+m(B_k)\le\sum_{q:\,y+jq+B_j\subset B_k}m(y+jq+B_j)+2(d+1)Cjk^d .
+\]
+We take the average over $y\in B_j$.  Every $z\in\Z\times\Z^d$ is equal to $y+jq$ for exactly one pair $(y,q)$, and $z+B_j\subset B_k$ implies $z\in B_k$.  Therefore
+\[
+\frac{m(B_k)}{\#B_k}\le\frac1{\#B_j}\cdot\frac1{\#B_k}\sum_{z\in B_k}m(B_j,\theta_z\eta)+\frac{2(d+1)Cj}k .
+\]
+By the mean ergodic theorem and (H1), the average over $z\in B_k$ converges in $L^1$ to $\EE[m(B_j)]$ as $k\to\infty$.  It follows that
+\[
+\limsup_{k\to\infty}\EE\Bigl[\Bigl(\frac{m(B_k)}{\#B_k}-\gamma\Bigr)^+\Bigr]\le\frac{\EE[m(B_j)]}{\#B_j}-\gamma .
+\]
+The right side is as small as we like for a suitable $j$, so the left side is $0$.  Since $\EE[m(B_k)]\ge\gamma\,\#B_k$, the expectation of the negative part of $m(B_k)/\#B_k-\gamma$ is at most the expectation of the positive part.  This proves the claim.
+
+\emph{Step 2.  A covering.}  Let $W$ be a box, let $\rho\ge1$ be such that $W\subset[-\rho,\rho]^{1+d}$, and put $K=2(5\rho)^{d+1}/|W|$.  By \eqref{eq:count} there is $R_W\ge1$ such that $\#W^R\ge\frac12|W|R^{d+2}$ for all $R\ge R_W$.  Let $F\subset\Z\times\Z^d$ be a finite set, let a number $R(z)\ge R_W$ be given for every $z\in F$, and let $A_z=z+W^{R(z)}$.  We claim that there is a set $F'\subset F$ such that the sets $A_z$ with $z\in F'$ are pairwise disjoint and
+\begin{equation}\label{eq:covering}
+\#F\le K\sum_{z\in F'}\#A_z .
+\end{equation}
+We choose points $z_1,z_2,\dots$ of $F$ one after the other.  The point $z_{i+1}$ is one with the greatest $R(z)$ among all $z\in F$ for which $A_z$ does not meet $A_{z_1}\cup\dots\cup A_{z_i}$.  We stop when there is no such $z$, and $F'$ is the set of the chosen points.  Let $z\in F$.  Then $A_z$ meets $A_{z_i}$ for some $z_i\in F'$, and we take the least such $i$.  Since $z$ was admitted when $z_i$ was chosen, $R(z)\le R(z_i)$.  Put $R=R(z_i)$.  It follows that $z-z_i$ is one of the points $(t,x)\in\Z\times\Z^d$ with $|t|\le2\rho R^2$ and $|x_l|\le2\rho R$ for $l=1,\dots,d$.  There are at most $(4\rho R^2+1)(4\rho R+1)^d\le(5\rho)^{d+1}R^{d+2}\le K\,\#A_{z_i}$ such points.  We sum over the points of $F'$ and get \eqref{eq:covering}.
+
+\emph{Step 3.  Let $W$ be a box.  Then almost surely $m(W^R)/\#W^R\to\gamma$.}  Let $0<\delta<\varepsilon$, and let $\rho$, $K$ and $R_W$ be as in Step~2.  By Step~1 there is $k$ with $\EE|m(B_k)-\gamma\,\#B_k|\le\delta\,\#B_k$.  The cubes $kq+B_k$ with $q\in\Z^{1+d}$ form a partition $\mathcal J$ of $\Z\times\Z^d$.  For a finite set $A$ let
+\[
+S(A)=\sum_{J\in\mathcal J,\,J\subset A}\bigl|m(J)-\gamma\,\#J\bigr| ,
+\]
+let $e(A)$ be the number of points of $A$ whose cube in $\mathcal J$ is not contained in $A$, and let $e'(A)$ be the number of points in the union of all cubes in $\mathcal J$ which meet both $A$ and its complement.  Then $e(A)\le e'(A)$.  We cover $A$ by the cubes $J\subset A$ and by $e(A)$ single points, and \eqref{eq:m} gives
+\begin{equation}\label{eq:tiling}
+m(A)\le\sum_{J\in\mathcal J,\,J\subset A}m(J)+C\,e(A)\le\gamma\,\#A+S(A)+C\,e(A) .
+\end{equation}
+By the choice of $k$ and by (H1), $\EE[S(A)]\le\delta\,\#A$.
+
+A point which is counted in $e'(z+W^R)$ has distance less than $k$ from $z+W^R$ and from its complement, in the maximum norm.  The set $z+W^R$ is a product of intervals of integers, one with at most a constant times $R^2$ points and $d$ with at most a constant times $R$ points.  Hence $e'(z+W^R)\le cR^{d+1}$ for $R\ge1$, where $c$ depends on $W$ and $k$, but not on $z$ and $R$.  So there is $R_0\ge R_W$ such that
+\begin{equation}\label{eq:layer}
+C\,e'(z+W^R)\le\delta\,\#W^R\qquad\text{for all }z\in\Z\times\Z^d\text{ and }R\ge R_0 .
+\end{equation}
+
+Let $R_1>R_0$, and for $z\in\Z\times\Z^d$ let $G_z$ be the event that
+\[
+\bigl|m(z+W^R)-\gamma\,\#W^R\bigr|>\varepsilon\,\#W^R\qquad\text{for some }R\in[R_0,R_1] .
+\]
+These are finitely many conditions, because there are only finitely many different sets $W^R$ with $R\in[R_0,R_1]$.  By \eqref{eq:m} and (H1), $\PP(G_z)=\PP(G_0)$.  Let $N\ge1$, and let $F$ be the random set of all $z\in B_N$ for which $G_z$ occurs.  For $z\in F$ let $R(z)\in[R_0,R_1]$ be a number as in the definition of $G_z$, and let $A_z$ and $F'\subset F$ be as in Step~2.  Let $r\ge\rho R_1^2$ be an integer and let $D=\{-r,\dots,N-1+r\}^{1+d}$.  Then $A_z\subset D$ for all $z\in F$.
+
+Let $F'_+$ be the set of all $z\in F'$ with $m(A_z)>(\gamma+\varepsilon)\,\#A_z$, and let $F'_-=F'\setminus F'_+$.  For $z\in F'_+$, \eqref{eq:tiling} and \eqref{eq:layer} give $(\varepsilon-\delta)\,\#A_z\le S(A_z)$.  Since the sets $A_z$ with $z\in F'$ are disjoint subsets of $D$,
+\begin{equation}\label{eq:plus}
+(\varepsilon-\delta)\sum_{z\in F'_+}\#A_z\le S(D) .
+\end{equation}
+For $z\in F'_-$ we have $m(A_z)<(\gamma-\varepsilon)\,\#A_z$.  Let $D'=D\setminus\bigcup_{z\in F'_-}A_z$.  If the cube of a point of $D'$ is not contained in $D'$, then it is not contained in $D$, or it meets both $A_z$ and the complement of $A_z$ for some $z\in F'_-$.  By \eqref{eq:layer} it follows that $C\,e(D')\le C\,e(D)+\delta\sum_{z\in F'_-}\#A_z$.  Now \eqref{eq:m} and \eqref{eq:tiling} for $D'$ give
+\[
+m(D)\le\sum_{z\in F'_-}m(A_z)+m(D')\le\gamma\,\#D-(\varepsilon-\delta)\sum_{z\in F'_-}\#A_z+S(D)+C\,e(D) .
+\]
+We add this inequality to \eqref{eq:plus} and use \eqref{eq:covering}.  The result is
+\[
+(\varepsilon-\delta)\,\#F\le K\bigl(2S(D)+\gamma\,\#D-m(D)+C\,e(D)\bigr) .
+\]
+The set $D$ is a translate of $B_{N+2r}$, so that $\EE[m(D)]\ge\gamma\,\#D$.  We take expectations and get
+\[
+(\varepsilon-\delta)\,\PP(G_0)\,\#B_N\le K\bigl(2\delta\,\#D+C\,e(D)\bigr) .
+\]
+Let $N\to\infty$ while $k$ and $r$ are fixed.  Then $\#D/\#B_N\to1$ and $e(D)/\#B_N\to0$, and therefore $\PP(G_0)\le2K\delta/(\varepsilon-\delta)$.  As $R_1\to\infty$, this gives
+\[
+\PP\Bigl(\Bigl|\frac{m(W^R)}{\#W^R}-\gamma\Bigr|>\varepsilon\text{ for some }R\ge R_0\Bigr)\le\frac{2K\delta}{\varepsilon-\delta} .
+\]
+The constant $K$ depends only on $d$ and $W$, and $\delta\in(0,\varepsilon)$ is arbitrary.  Hence almost surely $|m(W^R)/\#W^R-\gamma|\le\varepsilon$ for all sufficiently large $R$.  We take a sequence $\varepsilon\to0$, and Step~3 is proved.
+
+\emph{Step 4.  All boxes.}  By Step~3 there is an event of probability one on which \eqref{eq:m} is true and $m(W^R)/\#W^R\to\gamma$ for all boxes $W$ with rational $a_i$ and $b_i$.  We fix a realization in this event.  Let $W$ be an arbitrary box and let $\delta>0$.  There are boxes $W_1\subset W\subset W_2$ with rational $a_i$ and $b_i$ such that $|W_2\setminus W_1|\le\delta$.  By \eqref{eq:m}
+\[
+m(W^R)\le m(W_1^R)+C\,\#(W^R\setminus W_1^R),\qquad
+m(W_2^R)\le m(W^R)+C\,\#(W_2^R\setminus W^R) .
+\]
+We divide by $R^{d+2}$ and let $R\to\infty$.  By \eqref{eq:count},
+\[
+\gamma|W_2|-C|W_2\setminus W|\le\liminf_{R\to\infty}\frac{m(W^R)}{R^{d+2}}\le\limsup_{R\to\infty}\frac{m(W^R)}{R^{d+2}}\le\gamma|W_1|+C|W\setminus W_1| .
+\]
+Since $0\le\gamma\le C$, the first and the last term differ from $\gamma|W|$ by at most $C\delta$.  As $\delta$ is arbitrary, $R^{-(d+2)}m(W^R)\to\gamma|W|$, and \eqref{eq:count} gives $m(W^R)/\#W^R\to\gamma$.
+\end{proof}
+
+The event of probability one in Lemma~\ref{lem:ergodic} depends on $(M,h,s)$.  Later we use one event for all rational $M$, $h$ and $s$, and the monotonicity in Lemma~\ref{lem:bounds} for the other parameters.  In the limit Lemma~\ref{lem:bounds} says the following.  For all $M,M'\in\Sym$ and $h,h',s\in\R$ we have
+\begin{equation}\label{eq:mubar-zero}
+\begin{alignedat}{2}
+\bar\mu(M,h,s)&=0&\qquad&\text{if }(3d+1)s\ge\eta_{\max}+\Tr M-(2d+1)h,\\
+\bar\mu^*(M,h,s)&=0&&\text{if }(3d+1)s\le\eta_{\min}-2d+\Tr M-(2d+1)h,
+\end{alignedat}
+\end{equation}
+and
+\begin{equation}\label{eq:mubar-monotone}
+\bar\mu(M',h',s)\le\bar\mu(M,h,s),\qquad\bar\mu^*(M',h',s)\ge\bar\mu^*(M,h,s)\qquad\text{if }M'\le M\text{ and }h'\ge h .
+\end{equation}
+Moreover $\bar\mu(M,h,s)=\bar\mu(M-sI,h+s,0)$ and $\bar\mu^*(M,h,s)=\bar\mu^*(M-sI,h+s,0)$.  As functions of $s$, $\bar\mu$ is nonincreasing and $\bar\mu^*$ is nondecreasing.
+
+\subsection{Contact points}
+Let $u:\overline A\to\R$.  We call $z\in A$ an \emph{upper contact point} of $u$ in $A$ if $\partial^+(u,z,A)$ is not empty, and a \emph{lower contact point} of $u$ in $A$ if $\partial^-(u,z,A)$ is not empty.  The next lemma says that a function which almost attains the supremum in \eqref{eq:mu} for $A=W^R$ has its slopes spread evenly over $W^R$.  In particular, if $\bar\mu(M,h,s)>0$, then such a function has upper contact points in all parts of $W^R$.
+
+\begin{lemma}[Contact points]\label{lem:contact}
+Let $M\in\Sym$ and $h,s\in\R$.  We write $\mu(A)$, $\mu^*(A)$, $\bar\mu$ and $\bar\mu^*$ for $\mu(A;M,h,s)$, $\mu^*(A;M,h,s)$, $\bar\mu(M,h,s)$ and $\bar\mu^*(M,h,s)$, and we put $u_f=f-Q_{M,h}+sP$ for every function $f$.  On the event of Lemma~\ref{lem:ergodic} the following is true.
+\begin{enumerate}
+\item[(i)] Let $V\subset W$ be boxes and let $\theta>0$.  There is a number $R_0$ such that for all $R\ge R_0$ and for every subsolution $f$ in $W^R$ with $|\partial^+(u_f,W^R)|\ge\mu(W^R)-\theta R^{d+2}$ we have
+\begin{equation}\label{eq:contact-spread}
+\sum_{z\in V^R}|\partial^+(u_f,z,W^R)|\ge\bigl(\bar\mu\,|V|-2\theta\bigr)R^{d+2} .
+\end{equation}
+\item[(ii)] Let $V_1,\dots,V_m$ be boxes which are contained in a box $W$.  If $\bar\mu>0$, then for all sufficiently large $R$ there is a subsolution $f$ in $W^R$ such that each of the sets $V_1^R,\dots,V_m^R$ contains an upper contact point of $u_f$ in $W^R$.
+\end{enumerate}
+The same is true for supersolutions, with $\partial^-$, $\mu^*$, $\bar\mu^*$ and lower contact points.
+\end{lemma}
+
+\begin{proof}
+(i) Let $V=\prod_i(a_i',b_i']$ and $W=\prod_i(a_i,b_i]$.  The numbers $a_i'$ and $b_i'$ cut the interval $(a_i,b_i]$ into at most three intervals of the same kind, and one of them is $(a_i',b_i']$.  The products of these intervals are boxes which form a partition of $W$.  One of these boxes is $V$, and we call the others $W_1,\dots,W_k$.  By \eqref{eq:scaled-set}, $W^R$ is the disjoint union of $V^R$ and $W_1^R,\dots,W_k^R$, and by \eqref{eq:count} these sets are not empty if $R$ is large.
+
+Let $f$ be as in (i) and let $u=u_f$.  By Lemma~\ref{lem:slopes}~(i),
+\[
+\sum_{z\in V^R}|\partial^+(u,z,W^R)|=|\partial^+(u,W^R)|-\sum_{j=1}^k\sum_{z\in W_j^R}|\partial^+(u,z,W^R)| .
+\]
+The restriction of $f$ to $\overline{W_j^R}$ is a subsolution in $W_j^R$.  Hence Lemma~\ref{lem:slopes}~(iii) and~(i) and Definition~\ref{def:mu} give
+\[
+\sum_{z\in W_j^R}|\partial^+(u,z,W^R)|\le\sum_{z\in W_j^R}|\partial^+(u,z,W_j^R)|=|\partial^+(u,W_j^R)|\le\mu(W_j^R) .
+\]
+We use this and the assumption on $f$ and get
+\begin{equation}\label{eq:contact-count}
+\sum_{z\in V^R}|\partial^+(u,z,W^R)|\ge\mu(W^R)-\sum_{j=1}^k\mu(W_j^R)-\theta R^{d+2} .
+\end{equation}
+By Lemma~\ref{lem:ergodic} for the boxes $W,W_1,\dots,W_k$ and by \eqref{eq:count},
+\[
+\lim_{R\to\infty}R^{-(d+2)}\Bigl(\mu(W^R)-\sum_{j=1}^k\mu(W_j^R)\Bigr)=\bar\mu\,\Bigl(|W|-\sum_{j=1}^k|W_j|\Bigr)=\bar\mu\,|V| .
+\]
+The numbers in this limit do not depend on $f$.  So there is $R_0$, which does not depend on $f$, such that for all $R\ge R_0$ the first two terms on the right side of \eqref{eq:contact-count} are together at least $(\bar\mu\,|V|-\theta)R^{d+2}$.  This proves \eqref{eq:contact-spread}.
+
+(ii) Choose $\theta>0$ with $2\theta<\bar\mu\,|V_j|$ for $j=1,\dots,m$.  By Lemma~\ref{lem:bounds}~(ii) the number $\mu(W^R)$ is finite.  Hence for every $R$ there is a subsolution $f$ in $W^R$ with $|\partial^+(u_f,W^R)|\ge\mu(W^R)-\theta R^{d+2}$.  If $R$ is large, then we can apply (i) to this $f$ with $V=V_j$ for every $j$.  The left side of \eqref{eq:contact-spread} is then positive, so that $\partial^+(u_f,z,W^R)$ is not empty for some $z\in V_j^R$.
+
+The proof for supersolutions is the same, because Lemmas~\ref{lem:slopes}, \ref{lem:bounds} and~\ref{lem:ergodic} are true for both signs.
+\end{proof}
+
+\subsection{The two quantities are not both positive}
+The two quantities are connected by the comparison between subsolutions and supersolutions.
+
+\begin{lemma}\label{lem:not-both}
+Let $M\in\Sym$, $h\in\R$ and $s_0<s_1$.  Then $\bar\mu(M,h,s_1)=0$ or $\bar\mu^*(M,h,s_0)=0$.
+\end{lemma}
+
+The idea of the proof is as follows.  If both numbers are positive, then Lemma~\ref{lem:contact} gives a subsolution $f$ and a supersolution $g$ in a large cylinder which have contact points near the origin.  Up to affine functions, and at all times before the contact, $f$ lies below $Q_{M,h}-s_1P$ and $g$ lies above $Q_{M,h}-s_0P$.  Hence, up to an affine function, $g-f$ is at least $(s_1-s_0)P$, and this is large on the parabolic boundary of the cylinder.  By comparison $g-f$ is also large in the interior, and this contradicts the contact near the origin.  In~\cite{BR21} the last step uses the Harnack inequality.  Here averages over the random walk are enough.
+
+\begin{proof}
+Suppose that both numbers are positive.  Let $K=144d^3+1$, let
+\[
+C_0=2d+|\eta_{\min}|+|\eta_{\max}|+|\Tr M|+(2d+1)|h|+(3d+1)(|s_0|+|s_1|),
+\]
+and let $L$ be an integer with
+\begin{equation}\label{eq:choice-L}
+L^2\ge128K\qquad\text{and}\qquad L^2>\frac{16\,C_0K}{s_1-s_0} .
+\end{equation}
+Let $W=(-1,0]\times(-1,1]^d$ and $V=(-L^{-2},0]\times(-L^{-1},L^{-1}]^d$.  We fix a realization of $\eta$ which satisfies the bounds in (H2) and for which \eqref{eq:ergodic} is true for all boxes and for the parameters $(M,h,s_0)$ and $(M,h,s_1)$.  From now on $\PP$ and $\EE$ refer only to the random walk of Section~\ref{sec:walk}.  Let $m$ be a positive integer and $R=Lm$.  By \eqref{eq:scaled-set}, $W^R$ is the set of all $(t,x)\in\Z\times\Z^d$ with $-R^2<t\le0$ and $x\in(-R,R]^d$, and $V^R$ is the set of all $(t,x)\in\Z\times\Z^d$ with $-m^2<t\le0$ and $x\in(-m,m]^d$.
+By Lemma~\ref{lem:contact}~(ii), for all large $m$ there are a subsolution $f$ and a supersolution $g$ in $W^R$ and points $z_1=(t_1,x_1)$ and $z_0=(t_0,x_0)$ of $V^R$ such that $z_1$ is an upper contact point of $f-Q_{M,h}+s_1P$ and $z_0$ is a lower contact point of $g-Q_{M,h}+s_0P$ in $W^R$.  We choose
+\[
+(q_1,\lambda_1)\in\partial^+(f-Q_{M,h}+s_1P,z_1,W^R),\qquad(q_0,\lambda_0)\in\partial^-(g-Q_{M,h}+s_0P,z_0,W^R),
+\]
+and define on $\overline{W^R}$ the functions
+\[
+U_1=q_1\cdot x+\lambda_1-(f-Q_{M,h}+s_1P),\qquad U_0=(g-Q_{M,h}+s_0P)-(q_0\cdot x+\lambda_0) .
+\]
+By \eqref{eq:slope-before} and \eqref{eq:slope-at}, and by the opposite inequalities for $\partial^-$, we have for $i=0,1$
+\begin{equation}\label{eq:U-sign}
+U_i(z_i)\le0\qquad\text{and}\qquad U_i(z')\ge0\quad\text{for all }z'\in\overline{W^R}\text{ with }t'<t_i .
+\end{equation}
+Since $-\T f\le\eta$ and $\T g\le2d-\eta$, Lemma~\ref{lem:quadratic} and \eqref{eq:TQP} give
+\begin{equation}\label{eq:U-T}
+\T U_i\le C_0\qquad\text{in }W^R\text{ for }i=0,1 .
+\end{equation}
+
+\emph{Step 1.  Let $\tau=-Km^2$, and let $y\in\Z^d$ with $|y|\le R/2$.  Then}
+\begin{equation}\label{eq:U-large}
+U_0(\tau,y)+U_1(\tau,y)\ge\tfrac14(s_1-s_0)R^2-6dR .
+\end{equation}
+Let $A$ be the set of all points of $W^R$ with $t<\min(t_0,t_1)$.  Let $z'=(t',x')\in\pb A$.  Then $z'\in\overline{W^R}$ and $t'<\min(t_0,t_1)\le0$, and since $z'\notin A$, it follows that $z'\notin W^R$.  Hence $t'\le-R^2$ or $x'\notin(-R,R]^d$, and in both cases $P(z')=\frac12|x'|^2-t'\ge\frac12R^2$.  Let $q=q_0-q_1$ and $c=\lambda_0-\lambda_1$.  On $\overline{W^R}$ we have
+\begin{equation}\label{eq:U-sum}
+U_0+U_1=g-f-(s_1-s_0)P-(q\cdot x+c) .
+\end{equation}
+By \eqref{eq:U-sign} the left side is nonnegative on $\pb A$, and therefore
+\[
+g-f\ge\tfrac12(s_1-s_0)R^2+q\cdot x+c\qquad\text{on }\pb A .
+\]
+Let $a\in\Z^d$ and $b\in\Z$ be the integer parts of $q$ and $c$.  On $\overline{W^R}$ the coordinates of $x$ are at most $R+1\le2R$ in absolute value, so that $q\cdot x+c$ and $a\cdot x+b$ differ by at most $2dR+1\le3dR$.  Hence
+\begin{equation}\label{eq:f-g}
+f+a\cdot x+b-g\le3dR-\tfrac12(s_1-s_0)R^2\qquad\text{on }\pb A .
+\end{equation}
+In $A$ the function $f+a\cdot x+b$ is a subsolution by Lemma~\ref{lem:comparison}~(ii), and $g$ is a supersolution.  By Lemma~\ref{lem:comparison}~(iii) the inequality \eqref{eq:f-g} is true on $\overline A$.  We replace $a\cdot x+b$ by $q\cdot x+c$ again and use \eqref{eq:U-sum}.  This gives
+\[
+U_0+U_1\ge(s_1-s_0)\bigl(\tfrac12R^2-P\bigr)-6dR\qquad\text{on }\overline A .
+\]
+By \eqref{eq:choice-L} we have $Km^2=KR^2/L^2\le\frac18R^2$.  Hence $-R^2<\tau<-m^2<\min(t_0,t_1)$, so that $(\tau,y)\in A$, and $P(\tau,y)=\frac12|y|^2+Km^2\le\frac14R^2$.  This proves \eqref{eq:U-large}.
+
+\emph{Step 2.  Averages of $U_0$ and $U_1$.}  For $i=0,1$ let $k_i=t_i-\tau$, so that $(K-1)m^2<k_i\le Km^2$, and for $y\in\Z^d$ let $\nu_i(y)$ be the probability that $x_i+S_{k_i}=y$ and $|S_j|\le R/4$ for all $j\le k_i$.  By \eqref{eq:choice-L} we have $L\ge4\sqrt d$ and therefore $|x_i|\le\sqrt d\,m\le R/4$.  Hence $\nu_i(y)=0$ if $|y|>R/2$.  We claim that
+\begin{equation}\label{eq:nu}
+\sum_{|y|\le R/2}\nu_i(y)\,U_i(\tau,y)\le C_0Km^2\quad(i=0,1),\qquad\sum_{|y|\le R/2}\min\bigl(\nu_0(y),\nu_1(y)\bigr)\ge\tfrac12 .
+\end{equation}
+
+Let $X_j=(t_i-j,x_i+S_j)$ for $j\ge0$, and let $\sigma$ be the least $j$ with $X_j\notin W^R$.  Since $X_0=z_i\in W^R$, we have $\sigma\ge1$, and $X_j\in\overline{W^R}$ for all $j\le\sigma$.  By \eqref{eq:walk} and \eqref{eq:U-T}, if $j<\sigma$, then the conditional expectation of $U_i(X_{j+1})$ for given $S_1,\dots,S_j$ is at most $U_i(X_j)+C_0$.  Let $\kappa=\min(k_i,\sigma)$.  By induction it follows that
+\[
+\EE[U_i(X_\kappa)]\le U_i(z_i)+C_0k_i\le C_0Km^2 .
+\]
+Since $\kappa\ge1$, we have $U_i(X_\kappa)\ge0$ by \eqref{eq:U-sign}.  If $|S_j|\le R/4$ for all $j\le k_i$, then $X_j\in W^R$ for all $j\le k_i$, because $|x_i+S_j|\le R/2$ and $-R^2<\tau\le t_i-j\le0$.  In this case $\kappa=k_i$ and $X_\kappa=(\tau,x_i+S_{k_i})$.  This proves the first part of \eqref{eq:nu}.
+
+We have $|x_0-x_1|\le2\sqrt d\,m$, $|k_0-k_1|<m^2$ and $\min(k_0,k_1)>(K-1)m^2=144d^3m^2$.  So Lemma~\ref{lem:walk}~(ii) gives
+\[
+\sum_{y\in\Z^d}\bigl|p_{k_0}(y-x_0)-p_{k_1}(y-x_1)\bigr|\le\frac{2d\,(2\sqrt d+1)\,m}{12\,d^{3/2}\,m}\le\frac12 .
+\]
+Since $\min(\alpha,\beta)=\frac12(\alpha+\beta-|\alpha-\beta|)$, the sum of $\min\bigl(p_{k_0}(y-x_0),p_{k_1}(y-x_1)\bigr)$ over $y\in\Z^d$ is at least $\frac34$.  The numbers $p_{k_i}(y-x_i)-\nu_i(y)$ are nonnegative, and by Lemma~\ref{lem:walk}~(i) and \eqref{eq:choice-L} their sum over $y$ is
+\[
+\PP\bigl(|S_j|>R/4\text{ for some }j\le k_i\bigr)\le\frac{16\,k_i}{R^2}\le\frac{16K}{L^2}\le\frac18 .
+\]
+Hence the sum of $\min(\nu_0(y),\nu_1(y))$ is at least $\frac34-\frac18-\frac18=\frac12$.  This proves the second part of \eqref{eq:nu}.
+
+\emph{Step 3.  Conclusion.}  By \eqref{eq:U-sign}, $U_0$ and $U_1$ are nonnegative at the points $(\tau,y)$ with $|y|\le R/2$.  If $m$ is large, then the right side of \eqref{eq:U-large} is positive.  Hence \eqref{eq:nu} and \eqref{eq:U-large} give
+\[
+2C_0Km^2\ge\sum_{|y|\le R/2}\min\bigl(\nu_0(y),\nu_1(y)\bigr)\bigl(U_0(\tau,y)+U_1(\tau,y)\bigr)\ge\tfrac12\Bigl(\tfrac14(s_1-s_0)R^2-6dR\Bigr) .
+\]
+We divide by $R^2=L^2m^2$ and let $m\to\infty$.  The result is $2C_0K/L^2\ge\frac18(s_1-s_0)$, and this contradicts \eqref{eq:choice-L}.
+\end{proof}
+
+\subsection{The constraint set}\label{sec:constraint}
+We first put the maximum principle into the form in which we use it from now on.  Let $W$ be a box, let $M\in\Sym$ and $h,s\in\R$, and let $\varepsilon>0$.  Suppose that $R^{-(d+2)}\mu(W^R;M,h,s)\to0$ as $R\to\infty$.  Then there is a number $R_0$ such that for all $R\ge R_0$, for every subsolution $f$ in $W^R$ and for every function $\ell(t,x)=q\cdot x+c$ with $q\in\R^d$ and $c\in\R$
+\begin{equation}\label{eq:max-flat}
+\max_{\overline{W^R}}\,(f-Q_{M,h}+sP+\ell)\le\max_{\pb W^R}\,(f-Q_{M,h}+sP+\ell)+\varepsilon R^2 .
+\end{equation}
+Suppose that $R^{-(d+2)}\mu^*(W^R;M,h,s)\to0$ as $R\to\infty$.  Then there is a number $R_0$ such that for all $R\ge R_0$, for every supersolution $f$ in $W^R$ and for every such $\ell$
+\begin{equation}\label{eq:min-flat}
+\min_{\overline{W^R}}\,(f-Q_{M,h}+sP+\ell)\ge\min_{\pb W^R}\,(f-Q_{M,h}+sP+\ell)-\varepsilon R^2 .
+\end{equation}
+Indeed, for $R\ge1$ and $(t,x),(t',x')\in\overline{W^R}$ we have $|x-x'|\le C_WR$, where $C_W$ depends only on $W$ and $d$.  So we can use Lemma~\ref{lem:abp} with $C_WR$ in place of $R$, and the last term in \eqref{eq:abp-mu} is
+\[
+C\bigl(C_W^dR^d\,\mu(W^R;M,h,s)\bigr)^{1/(d+1)}=CR^2\bigl(C_W^d\,R^{-(d+2)}\mu(W^R;M,h,s)\bigr)^{1/(d+1)} .
+\]
+The last term in \eqref{eq:abp-mustar} is the same expression with $\mu^*$ in place of $\mu$.
+
+We use these inequalities below for the box $W_0=(0,1]\times(-1,1]^d$.  For $R\ge1$ the point $z_R=(\lfloor R^2\rfloor,0)$ belongs to $W_0^R$, and
+\begin{equation}\label{eq:P-boundary}
+P(z_R)=-\lfloor R^2\rfloor\le-R^2+1,\qquad P\ge-\tfrac12R^2\quad\text{on }\pb W_0^R .
+\end{equation}
+To see the second part, let $(t',x')\in\pb W_0^R$.  Then $0\le t'\le R^2$.  If $t'=0$, then $P(t',x')=\frac12|x'|^2\ge0$.  If $t'>0$, then $x'\notin(-R,R]^d$, because $(t',x')\notin W_0^R$.  Hence $|x'|\ge R$ and $P(t',x')\ge\frac12R^2-R^2$.
+
+\begin{lemma}[One threshold]\label{lem:threshold}
+For all $M\in\Sym$ and $h\in\R$ the numbers
+\[
+s^+=\inf\{s\in\R:\bar\mu(M,h,s)=0\}\qquad\text{and}\qquad s^-=\sup\{s\in\R:\bar\mu^*(M,h,s)=0\}
+\]
+are finite and equal.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:mubar-zero} both sets are nonempty, so that $s^+<\infty$ and $s^->-\infty$.  Hence it is enough to show that $s^+=s^-$.
+
+Suppose that $s^-<s^+$, and choose $s^-<s_0<s_1<s^+$.  By the definition of $s^\pm$ we have $\bar\mu(M,h,s_1)>0$ and $\bar\mu^*(M,h,s_0)>0$.  This contradicts Lemma~\ref{lem:not-both}.
+
+Suppose that $s^+<s^-$, and choose $s^+<s_0<s_1<s^-$.  Since $\bar\mu$ is nonincreasing and $\bar\mu^*$ is nondecreasing in $s$, we have $\bar\mu(M,h,s_0)=0$ and $\bar\mu^*(M,h,s_1)=0$.  We fix a realization for which \eqref{eq:ergodic} is true for the parameters $(M,h,s_0)$ and $(M,h,s_1)$.  By \eqref{eq:count} we can then use \eqref{eq:max-flat} with $s=s_0$ and \eqref{eq:min-flat} with $s=s_1$, both for $W=W_0$, $\ell=0$ and $\varepsilon=\frac18(s_1-s_0)$.  By Lemma~\ref{lem:comparison}~(iv) there is a function $f$ on $\overline{W_0^R}$ which is both a subsolution and a supersolution in $W_0^R$ and which is equal to $\lfloor Q_{M,h}-s_1P\rfloor$ on $\pb W_0^R$.  Let
+\[
+u_i=f-Q_{M,h}+s_iP\quad(i=0,1),\qquad\text{so that}\qquad u_1-u_0=(s_1-s_0)P .
+\]
+On $\pb W_0^R$ we have $-1\le u_1\le0$ and therefore, by \eqref{eq:P-boundary}, $u_0\le-(s_1-s_0)P\le\frac12(s_1-s_0)R^2$.  Now \eqref{eq:min-flat} for the supersolution $f$ and \eqref{eq:max-flat} for the subsolution $f$ give for all large $R$
+\[
+u_1(z_R)\ge-1-\tfrac18(s_1-s_0)R^2,\qquad u_0(z_R)\le\tfrac12(s_1-s_0)R^2+\tfrac18(s_1-s_0)R^2 .
+\]
+We subtract these inequalities and use \eqref{eq:P-boundary} again:
+\[
+-(s_1-s_0)(R^2-1)\ge(s_1-s_0)P(z_R)=u_1(z_R)-u_0(z_R)\ge-1-\tfrac34(s_1-s_0)R^2 .
+\]
+This is false for large $R$.
+\end{proof}
+
+We write $\bar F(M,h)$ for the number $s^+=s^-$ in Lemma~\ref{lem:threshold}.  Since $\bar\mu$ is nonincreasing and $\bar\mu^*$ is nondecreasing in $s$,
+\begin{equation}\label{eq:threshold}
+\begin{alignedat}{3}
+\bar\mu(M,h,s)&>0&\quad&\text{and}\quad&\bar\mu^*(M,h,s)&=0\qquad\text{if }s<\bar F(M,h),\\
+\bar\mu(M,h,s)&=0&&\text{and}&\bar\mu^*(M,h,s)&>0\qquad\text{if }s>\bar F(M,h).
+\end{alignedat}
+\end{equation}
+
+\begin{lemma}[Properties of $\bar F$]\label{lem:Fbar}
+Let $M,M'\in\Sym$ and $h,h',s\in\R$.
+\begin{enumerate}
+\item[(i)] $\bar F(M-sI,h+s)=\bar F(M,h)-s$.
+\item[(ii)] If $M'\le M$ and $h'\ge h$, then $\bar F(M',h')\le\bar F(M,h)$.
+\item[(iii)] $|\bar F(M',h')-\bar F(M,h)|\le\max\bigl(\|M'-M\|,|h'-h|\bigr)$, where $\|\cdot\|$ is the operator norm.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) By the identity after \eqref{eq:mubar-monotone}, for all $s'\in\R$
+\[
+\bar\mu(M-sI,h+s,s')=\bar\mu(M-(s+s')I,h+s+s',0)=\bar\mu(M,h,s+s') .
+\]
+The infimum of all $s'$ for which this is $0$ is $\bar F(M,h)-s$.
+
+(ii) By \eqref{eq:mubar-monotone}, $\bar\mu(M,h,s)=0$ implies $\bar\mu(M',h',s)=0$.
+
+(iii) Let $\delta$ be the right side.  Then $M'\le M+\delta I$ and $h'\ge h-\delta$, and (ii) and (i) give $\bar F(M',h')\le\bar F(M+\delta I,h-\delta)=\bar F(M,h)+\delta$.  We may exchange $(M,h)$ and $(M',h')$.
+\end{proof}
+
+We define the constraint set by
+\begin{equation}\label{eq:Sigma}
+\Sig=\bigl\{(M,h)\in\Sym\times\R:\bar F(M,h)\le0\bigr\} .
+\end{equation}
+It is nonrandom, because $\bar\mu$ and $\bar\mu^*$ are nonrandom.  By Lemma~\ref{lem:Fbar}~(iii) and~(ii) it is closed and monotone in the sense of \eqref{eq:monotone}.  Moreover
+\begin{equation}\label{eq:Sigma-int}
+\interior\Sig=\{\bar F<0\}\qquad\text{and}\qquad\partial\Sig=\{\bar F=0\} .
+\end{equation}
+Indeed, the set $\{\bar F<0\}$ is open and is contained in $\Sig$.  If $\bar F(M,h)=0$, then $\bar F(M+\delta I,h-\delta)=\delta>0$ for all $\delta>0$ by Lemma~\ref{lem:Fbar}~(i), so that $(M,h)$ is not an interior point of $\Sig$.
+
+The next lemma collects what we need about a single realization of $\eta$.  The event in it does not depend on $M$, $h$ and $s$.
+
+\begin{lemma}[One event]\label{lem:one-event}
+There is an event of probability one on which the following is true for all $M\in\Sym$ and all $h,s\in\R$.
+\begin{enumerate}
+\item[(i)] If $s>\bar F(M,h)$, then $R^{-(d+2)}\mu(W^R;M,h,s)\to0$ as $R\to\infty$ for every box $W$.  Hence, for every $\varepsilon>0$, \eqref{eq:max-flat} is true for all large $R$, all subsolutions $f$ in $W^R$ and all $\ell$.
+\item[(ii)] If $s<\bar F(M,h)$, then $R^{-(d+2)}\mu^*(W^R;M,h,s)\to0$ as $R\to\infty$ for every box $W$.  Hence, for every $\varepsilon>0$, \eqref{eq:min-flat} is true for all large $R$, all supersolutions $f$ in $W^R$ and all $\ell$.
+\item[(iii)] If there are $p\in\R^d$ and a supersolution $f$ in $\{t>0\}$ such that $f(t,x)-Q_{M,h}(t,x)-p\cdot x$ is bounded, then $(M,h)\in\Sig$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:ergodic} there is an event of probability one on which \eqref{eq:ergodic} is true for all boxes $W$, all matrices $M\in\Sym$ with rational entries and all rational $h$ and $s$.  We fix a realization in this event.  Let now $M\in\Sym$ and $h,s\in\R$ be arbitrary.
+
+(i) Let $\delta>0$ be such that $\bar F(M,h)+2\delta<s$.  There are a matrix $M'\in\Sym$ with rational entries and rational numbers $h'$ and $s'$ such that
+\[
+M\le M'\le M+\delta I,\qquad h-\delta\le h'\le h,\qquad s-\delta\le s'\le s .
+\]
+By Lemma~\ref{lem:Fbar}~(ii) and~(i), $\bar F(M',h')\le\bar F(M+\delta I,h-\delta)=\bar F(M,h)+\delta<s-\delta\le s'$, and so $\bar\mu(M',h',s')=0$ by \eqref{eq:threshold}.  Lemma~\ref{lem:bounds}~(iii) and~(iv) give
+\[
+\mu(W^R;M,h,s)\le\mu(W^R;M',h',s)\le\mu(W^R;M',h',s') .
+\]
+We divide by $R^{d+2}$ and use \eqref{eq:ergodic} for $(M',h',s')$ and \eqref{eq:count}.
+
+(ii) The proof is the same.  Here $s+2\delta<\bar F(M,h)$, and we choose $M-\delta I\le M'\le M$, $h\le h'\le h+\delta$ and $s\le s'\le s+\delta$.  Then $\bar F(M',h')\ge\bar F(M,h)-\delta>s'$, so that $\bar\mu^*(M',h',s')=0$, and $\mu^*(W^R;M,h,s)\le\mu^*(W^R;M',h',s')$.
+
+(iii) Let $|f-Q_{M,h}-p\cdot x|\le K$ on $\{t\ge0\}$.  Suppose that $\bar F(M,h)>0$.  We choose $0<s<\bar F(M,h)$ and put $u=f-Q_{M,h}+sP-p\cdot x$, so that $|u-sP|\le K$.  Since $W_0^R\subset\{t>0\}$, $f$ is a supersolution in $W_0^R$.  By (ii) we can use \eqref{eq:min-flat} with $W=W_0$, $\ell(t,x)=-p\cdot x$ and $\varepsilon=\frac s4$.  Together with \eqref{eq:P-boundary} this gives for all large $R$
+\[
+K-s(R^2-1)\ge K+sP(z_R)\ge u(z_R)\ge\min_{\pb W_0^R}u-\tfrac s4R^2\ge-K-\tfrac s2R^2-\tfrac s4R^2 .
+\]
+This is false for large $R$.  Hence $\bar F(M,h)\le0$, that is, $(M,h)\in\Sig$.
+\end{proof}
+
+Since $\eta\le2d$, the function $f=0$ is a supersolution.  By Lemma~\ref{lem:one-event}~(iii) it follows that $(0,0)\in\Sig$, and by \eqref{eq:monotone} we have $(M,h)\in\Sig$ for all $M\le0$ and $h\ge0$.
+
+\section{Convergence}\label{sec:convergence}
+
+\subsection{The equation for the limits}\label{sec:equation}
+We show that every limit of the functions $\bar w_n$ satisfies the obstacle problem \eqref{eq:obstacle}, and that the constraint is saturated where the limit of the odometers is positive.  In this subsection $\eta_{\max}=2d$ is allowed.
+
+\begin{lemma}[Equation for the limits]\label{lem:limits}
+There is an event of probability one on which the following is true for every function $\bar w$ on $\Dom$ to which a subsequence of $\bar w_n$ converges uniformly on every compact subset of $\Dom$.  Let $\bar v=\bar w+\Phi$.  Let $z_0=(t_0,x_0)\in(0,\infty)\times\R^d$, $q\in\R^d$, $M\in\Sym$ and $h\in\R$, and for $z=(t,x)$ let
+\[
+\psi(z)=\bar v(z_0)+q\cdot(x-x_0)+Q_{M,h}(z-z_0),\qquad\rho(z)=|x-x_0|^2+|t-t_0| .
+\]
+\begin{enumerate}
+\item[(i)] Suppose that for every $\theta>0$ we have $\bar v\ge\psi-\theta\rho$ at all points with $t\le t_0$ in a neighborhood of $z_0$.  Then $(M,h)\in\Sig$.
+\item[(ii)] Suppose that $\bar v(z_0)>0$ and that for every $\theta>0$ we have $\bar v\le\psi+\theta\rho$ at all points with $t\le t_0$ in a neighborhood of $z_0$.  Then $(M,h)\notin\interior\Sig$.
+\item[(iii)] The function $\bar w$ is continuous in $\Dom$ and satisfies all three lines of \eqref{eq:obstacle}.  In the open set $\{(t,x)\in\Dom:t>0,\ \bar v(t,x)>0\}$ we have $(D^2\bar v,\partial_t\bar v)\in\partial\Sig$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We fix a realization in the event of Lemma~\ref{lem:one-event} which satisfies the bounds in (H2).  Let $\bar w$ be as in the lemma, and let $n$ run through the corresponding subsequence.  By Lemma~\ref{lem:compactness}~(iii) a further subsequence of $\bar w_n$ converges uniformly on every compact subset of $[0,\infty)\times\R^d$, and its limit is equal to $\bar w$ in $\Dom$.  Hence $\bar w$ is continuous in $\Dom$, and there $\bar w\ge-\Phi$ and $|\bar w(t,x)|\le C_0t$.  So $\bar w(z)\to0$ as $z\to(0,0)$, and $\bar w$ satisfies the first and the last line of \eqref{eq:obstacle}.  Let
+\[
+\bar v_n(t,x)=R_n^{-2}\,v_n\bigl(\lfloor R_n^2t\rfloor,\lfloor R_nx\rfloor\bigr) .
+\]
+Since $v_n=w_n+\Phi_n$, Lemma~\ref{lem:heat}~(iii) shows that $\bar v_n\to\bar v$ uniformly on every compact subset of $\Dom$.
+
+\emph{Step 1.  Preparation.}  Let $0<r<\sqrt{t_0/2}$, and write $x_0=(x_{0,1},\dots,x_{0,d})$.  Let
+\[
+W=(t_0-r^2,t_0]\times\prod_{i=1}^d(x_{0,i}-r,x_{0,i}+r],\qquad
+K=[t_0-2r^2,t_0]\times\prod_{i=1}^d[x_{0,i}-2r,x_{0,i}+2r] .
+\]
+The set $K$ is a compact subset of $(0,\infty)\times\R^d$, and $\rho\le(4d+2)r^2$ in $K$.  For $z=(t,x)\in\Z\times\Z^d$ let $\hat z=(R_n^{-2}t,R_n^{-1}x)$.  Then $W^{R_n}=\{z:\hat z\in W\}$ by \eqref{eq:scaled-set}, and $v_n(z)=R_n^2\,\bar v_n(\hat z)$ if $t\ge0$.  For $s\in\R$ let
+\begin{equation}\label{eq:un}
+u_n(z)=R_n^2\bigl(\bar v_n(\hat z)-\psi(\hat z)+sP(\hat z-z_0)\bigr)\qquad(z\in\overline{W^{R_n}}) .
+\end{equation}
+Since $R_n^2Q_{M,h}(\hat z-z_0)=Q_{M,h}\bigl(t-R_n^2t_0,x-R_nx_0\bigr)$ differs from $Q_{M,h}(t,x)$ by a function of the form $q'\cdot x+c'$, and since the same is true for $P$, we have
+\begin{equation}\label{eq:un-form}
+u_n=v_n-Q_{M,h}+sP+\ell_n,\qquad\ell_n(t,x)=q_n\cdot x+c_n\quad\text{with }q_n\in\R^d,\ c_n\in\R .
+\end{equation}
+So $u_n$ is a function as in \eqref{eq:max-flat} and \eqref{eq:min-flat}, with $f=v_n$ and $R=R_n$.
+
+Let $R_n\ge1/r$.  We claim that
+\begin{equation}\label{eq:un-boundary}
+\hat z\in K\quad\text{for }z\in\overline{W^{R_n}},\qquad P(\hat z-z_0)\ge\tfrac12r^2\quad\text{for }z\in\pb W^{R_n} .
+\end{equation}
+The first part is clear for $z\in W^{R_n}$.  Let $z\in\pb W^{R_n}$.  Then $z$ is a parent of a point of $W^{R_n}$.  So $\hat z$ arises from a point of $W$ if we subtract $R_n^{-2}\le r^2$ from the time and change at most one of the other coordinates, by $R_n^{-1}\le r$.  Hence $\hat z\in K$, and the time $\hat t$ of $\hat z=(\hat t,\hat x)$ is smaller than $t_0$.  Moreover $\hat z\notin W$, because $z\notin W^{R_n}$.  If $\hat t\le t_0-r^2$, then $P(\hat z-z_0)\ge t_0-\hat t\ge r^2$.  If $\hat t>t_0-r^2$, then $|\hat x_i-x_{0,i}|\ge r$ for some $i$, and $P(\hat z-z_0)\ge\frac12r^2+t_0-\hat t\ge\frac12r^2$.  This proves \eqref{eq:un-boundary}.
+
+Finally, let $z_n=(\lfloor R_n^2t_0\rfloor,\lfloor R_nx_0\rfloor)$.  In passing from $z_0$ to $\hat z_n$ the time decreases by less than $R_n^{-2}\le r^2$, and every other coordinate decreases by less than $R_n^{-1}\le r$.  Hence $\hat z_n\in W$, that is, $z_n\in W^{R_n}$, and $\hat z_n\to z_0$ as $n\to\infty$.  Moreover $\bar v_n(\hat z_n)=R_n^{-2}v_n(z_n)=\bar v_n(z_0)\to\bar v(z_0)=\psi(z_0)$.  So \eqref{eq:un} gives
+\begin{equation}\label{eq:un-center}
+\lim_{n\to\infty}R_n^{-2}\,u_n(z_n)=0 .
+\end{equation}
+
+\emph{Step 2.  Proof of (i).}  Suppose that $(M,h)\notin\Sig$.  Then $\bar F(M,h)>0$ by \eqref{eq:Sigma}, and we choose $0<s<\bar F(M,h)$.  By the assumption in (i) we can choose $r$ so small that $\bar v-\psi\ge-\frac s8r^2$ in $K$.  For all large $n$ we have $|\bar v_n-\bar v|\le\frac s8r^2$ in $K$.  With \eqref{eq:un} and \eqref{eq:un-boundary} it follows that
+\[
+R_n^{-2}\,u_n\ge-\tfrac s8r^2-\tfrac s8r^2+\tfrac s2r^2=\tfrac s4r^2\qquad\text{on }\pb W^{R_n} .
+\]
+Since $W\subset(0,\infty)\times\R^d$, Lemma~\ref{lem:odometer}~(ii) says that $v_n$ is a supersolution in $W^{R_n}$.  Since $s<\bar F(M,h)$, we can use \eqref{eq:min-flat} with $\varepsilon=\frac s8r^2$, by Lemma~\ref{lem:one-event}~(ii).  By \eqref{eq:un-form} this gives for all large $n$
+\[
+R_n^{-2}\,u_n(z_n)\ge\tfrac s4r^2-\tfrac s8r^2=\tfrac s8r^2>0 .
+\]
+This contradicts \eqref{eq:un-center}.
+
+\emph{Step 3.  Proof of (ii).}  Suppose that $(M,h)\in\interior\Sig$.  Then $\bar F(M,h)<0$ by \eqref{eq:Sigma-int}, and we choose $\bar F(M,h)<s<0$.  Since $\bar v$ is continuous in $\Dom$ and $\bar v(z_0)>0$, we can choose $r$ so small that $\bar v>0$ and $\bar v-\psi\le\frac{|s|}8r^2$ in $K$.  For all large $n$ we have $|\bar v_n-\bar v|\le\frac{|s|}8r^2$ in $K$ and, because $\bar v$ has a positive minimum on $K$, also $\bar v_n>0$ in $K$.  As in Step~2 it follows that
+\[
+R_n^{-2}\,u_n\le\tfrac{|s|}8r^2+\tfrac{|s|}8r^2-\tfrac{|s|}2r^2=-\tfrac{|s|}4r^2\qquad\text{on }\pb W^{R_n} .
+\]
+Moreover $v_n>0$ in $W^{R_n}$, and $(0,0)\notin W^{R_n}$.  So $v_n$ is a subsolution in $W^{R_n}$, by Lemma~\ref{lem:odometer}~(ii).  Since $s>\bar F(M,h)$, we can use \eqref{eq:max-flat} with $\varepsilon=\frac{|s|}8r^2$, by Lemma~\ref{lem:one-event}~(i).  This gives $R_n^{-2}\,u_n(z_n)\le-\frac{|s|}8r^2<0$ for all large $n$, which contradicts \eqref{eq:un-center}.
+
+\emph{Step 4.  Proof of (iii).}  It remains to prove the second line of \eqref{eq:obstacle} and the last claim.  Let $\varphi$ be a smooth function in a neighborhood of a point $z_0=(t_0,x_0)$ with $t_0>0$.  We put $q=D\varphi(z_0)$, $M=D^2\varphi(z_0)$ and $h=\partial_t\varphi(z_0)$.  By Taylor's formula
+\[
+\varphi(z)-\varphi(z_0)=q\cdot(x-x_0)+Q_{M,h}(z-z_0)+o(\rho(z))=\psi(z)-\bar v(z_0)+o(\rho(z))\qquad\text{as }z\to z_0 .
+\]
+If $\bar v-\varphi$ has a local minimum at $z_0$, then $\bar v(z)\ge\bar v(z_0)+\varphi(z)-\varphi(z_0)=\psi(z)+o(\rho(z))$, and (i) gives $(M,h)\in\Sig$.  If $\bar v-\varphi$ has a local maximum at $z_0$ and $\bar v(z_0)>0$, then $\bar v(z)\le\psi(z)+o(\rho(z))$, and (ii) gives $(M,h)\notin\interior\Sig$.
+\end{proof}
+
+In particular, suppose that $\bar v=\psi+o(\rho)$ as $z\to z_0$ with $t\le t_0$, that is, $\bar v$ has a second-order expansion at $z_0$ with the matrix $M$ and the time derivative $h$.  Then $\bar F(M,h)\le0$, and $\bar F(M,h)=0$ if $\bar v(z_0)>0$.  By (iii), every limit $\bar w$ has the properties in the first sentence of (ii) and in (iii) of Theorem~\ref{thm:main}.
+
+\subsection{The support of the limits}\label{sec:support}
+From now on we need the stronger hypothesis $\eta_{\max}\le2d-1$ of Theorem~\ref{thm:main}.  Under this hypothesis every integer-valued function of one coordinate $x_i$ whose second differences are at most $1$ is a supersolution.  We use such functions as barriers and show that the rescaled odometers at times $t\le T$ vanish outside a ball which does not depend on $n$.
+
+\begin{lemma}[Bounded support]\label{lem:support}
+Let $\eta_{\max}\le2d-1$.  For every $T>0$ there is a number $r_T$, which depends only on $d$, $\eta_{\min}$ and $T$, such that the following is true for every realization of $\eta$ which satisfies the bounds in \textup{(H2)}.
+\begin{enumerate}
+\item[(i)] For all $n\ge1$ we have $v_n(t,x)=0$ at all points $(t,x)\in\Z_{\ge0}\times\Z^d$ with $t\le TR_n^2$ and $|x|\ge r_TR_n$.
+\item[(ii)] If a subsequence of $\bar w_n$ converges to $\bar w$ uniformly on every compact subset of $\Dom$, then $\bar w+\Phi=0$ at all points $(t,x)\in\Dom$ with $t\le T$ and $|x|\ge r_T$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) We first define the barrier.  Let $b\in\Z$, and for $j\in\Z$ let $G(j)=\frac12m(m+1)$ with $m=\max(b-j,0)$.  Then $G(j)$ is a nonnegative integer.  If $j\le b$, then $m=b-j\ge0$ and
+\[
+G(j+1)+G(j-1)-2G(j)=\tfrac12(m-1)m+\tfrac12(m+1)(m+2)-m(m+1)=1 .
+\]
+If $j>b$, then $G$ is $0$ at $j-1$, $j$ and $j+1$, and the left side is $0$.  Let $g(t,x)=G(x_1)$.  The parents of $(t,x)$ have the same first coordinate as $(t,x)$, except for the two parents $(t-1,x\pm e_1)$.  Hence \eqref{eq:Tparents} gives
+\[
+\T g(t,x)=G(x_1+1)+G(x_1-1)-2G(x_1)\le1\qquad\text{and}\qquad\T g+\eta\le1+(2d-1)=2d .
+\]
+So $g$ is a supersolution in $\Z\times\Z^d$, and $g\ge0$.
+
+Let $C$ be the constant in \eqref{eq:gauss}, let $C_0$ be the constant in \eqref{eq:C0}, and let $K=C_0(T+1)+C$.  Let $n\ge1$, so that $R_n\ge1$.  We put
+\[
+k=\lceil R_n\rceil,\qquad b=k+\bigl\lceil\sqrt{2K}\,R_n\bigr\rceil,\qquad
+A=\{(t,x)\in\Z_{\ge0}\times\Z^d:t\le TR_n^2,\ x_1>k\},
+\]
+and we compare $v_n$ with $g$ in $A$.  Let $(t',x')\in\pb A$.  Since $(t',x')$ is a parent of a point of $A$, we have $-1\le t'\le TR_n^2$ and $x'_1\ge k$.  Since it does not belong to $A$, we have $t'=-1$ or $x'_1=k$.  If $t'=-1$, then $v_n(t',x')=0\le g(t',x')$.  If $t'\ge0$, then $x'_1=k$ and $|x'|\ge R_n$.  Since $v_n=w_n+\Phi_n$ and $n=R_n^{d+2}$, Lemma~\ref{lem:compactness}~(i), \eqref{eq:Phin} and \eqref{eq:gauss} give
+\[
+v_n(t',x')\le C_0(t'+1)+\frac n{2d+1}\,p_{t'}(x')\le C_0(TR_n^2+1)+\frac{Cn}{R_n^d}\le KR_n^2 .
+\]
+On the other hand, $g(t',x')=G(k)\ge\frac12(b-k)^2\ge KR_n^2$.  Hence $v_n\le g$ on $\pb A$.  Since $(0,0)\notin A$, we have $\eta+n\delta_0=\eta$ in $A$, and Lemma~\ref{lem:odometer}~(iii) gives $v_n\le g$ in $A$.  Now $b>k$, and $G(j)=0$ for $j\ge b$.  So $v_n(t,x)=0$ at all points of $\Z_{\ge0}\times\Z^d$ with $t\le TR_n^2$ and $x_1\ge b$.
+
+Here $b\le(R_n+1)+(\sqrt{2K}\,R_n+1)\le(3+\sqrt{2K})R_n$.  The same proof works for each of the coordinates $\pm x_1,\dots,\pm x_d$ in place of $x_1$.  Therefore $v_n(t,x)=0$ if $t\le TR_n^2$ and $|x_i|\ge(3+\sqrt{2K})R_n$ for some $i$.  This is true if $|x|\ge r_TR_n$ with $r_T=\sqrt d\,(3+\sqrt{2K})$.
+
+(ii) By Lemma~\ref{lem:compactness}~(iii) the function $\bar w$ is continuous in $\Dom$, and \eqref{eq:odometer-limit} is true along a further subsequence.  Let $(t,x)\in\Dom$ with $t\le T$ and $|x|>r_T$.  Then $\lfloor R_n^2t\rfloor\le TR_n^2$, and $|\lfloor R_nx\rfloor|\ge R_n|x|-\sqrt d\ge r_TR_n$ for all large $n$.  By (i) the left side of \eqref{eq:odometer-limit} is $0$ for all large $n$, and so $\bar w(t,x)+\Phi(t,x)=0$.  Since $\bar w$ and $\Phi$ are continuous in $\Dom$, this is also true for $|x|=r_T$.
+\end{proof}
+
+For $\eta_{\max}=2d$ the lemma is false: in Example~\ref{ex:critical} every limit $\bar w+\Phi$ is positive at all points with $t\ge\frac15$.  The lemma gives no bound for the support in the direction of $t$, and we do not need one.
+
+\subsection{Uniqueness and minimality}\label{sec:uniqueness}
+We compare a limit $\bar w$ of the functions $\bar w_n$ with an arbitrary function $w$ which satisfies \eqref{eq:obstacle}.  By Lemma~\ref{lem:limits}~(iii), $w$ may be another limit.  Let $\bar v=\bar w+\Phi$ and $v=w+\Phi$, and suppose that $\bar v>v$ at some point.  If both functions were smooth, we could choose suitable numbers $T,r>0$ and a small number $s>0$ and consider a maximum point of $\bar v-v+sP$ in the cylinder $\{0\le t\le T,\ |x|\le r\}$.  At this point we would have
+\[
+D^2\bar v\le D^2v-sI\qquad\text{and}\qquad\partial_t\bar v\ge\partial_tv+s .
+\]
+By Lemma~\ref{lem:Fbar} it would follow that $\bar F(D^2\bar v,\partial_t\bar v)\le\bar F(D^2v,\partial_tv)-s\le-s$, in contradiction to Lemma~\ref{lem:limits}~(iii).  In general the derivatives need not exist at a maximum point.  The next lemma is a substitute.  Its proof is the method of Jensen~\cite{J88} from the theory of viscosity solutions; see also~\cite{CIL92}.
+
+\begin{lemma}[Good points]\label{lem:good-points}
+Let $\eta_{\max}\le2d-1$, and fix a realization of $\eta$ which satisfies the bounds in \textup{(H2)}.  Let a subsequence of $\bar w_n$ converge to $\bar w$ uniformly on every compact subset of $\Dom$, and let $w\in C(\Dom)$ satisfy the first and the last line of \eqref{eq:obstacle}.  Let $\bar v=\bar w+\Phi$ and $v=w+\Phi$.  If $\bar v>v$ at some point of $\Dom$, then there are a number $\varepsilon>0$, points $z_1,z_2\in(0,\infty)\times\R^d$ and polynomials $\varphi_1,\varphi_2$ in $(t,x)$ with the following properties.
+\begin{enumerate}
+\item[(i)] $\bar v(z_1)>0$, and $\bar v-\varphi_1$ has a local maximum at $z_1$.
+\item[(ii)] $v-\varphi_2$ has a local minimum at $z_2$.
+\item[(iii)] $D^2\varphi_1(z_1)\le D^2\varphi_2(z_2)-\varepsilon I$ and $\partial_t\varphi_1(z_1)\ge\partial_t\varphi_2(z_2)+\varepsilon$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1.  A function with an interior maximum.}  By Lemma~\ref{lem:compactness}~(iii), applied to a further subsequence, $\bar w$ is continuous in $\Dom$, and $\bar w\ge-\Phi$ and $|\bar w(t,x)|\le C_0t$ there.  Hence $\bar v$ and $v$ are continuous and nonnegative in $\Dom$, and $\bar v(0,x)=0$ for $x\ne0$.  Let $z_0=(t_0,x_0)\in\Dom$ be a point with $m=\bar v(z_0)-v(z_0)>0$.  Then $\bar v(z_0)>0$, and so $t_0>0$.  Let $T=t_0+1$, and let $r=r_T$ be the number in Lemma~\ref{lem:support}.  By Lemma~\ref{lem:support}~(ii) we have $\bar v(t,x)=0$ if $t\le T$ and $|x|\ge r$.  Hence $|x_0|<r$.  For $\tau\ge0$ let
+\[
+\Omega_\tau=\{(t,x)\in\R\times\R^d:\tau<t<T-\tau,\ |x|<r-\tau\} ,
+\]
+so that $z_0\in\Omega_0$.  For $s>0$ let
+\[
+\chi(t,x)=s\Bigl(\tfrac12\bigl(|x|^2-r^2\bigr)-t-\frac1{T-t}\Bigr)\quad(t<T),\qquad G=\bar v-v+\chi\quad\text{in }\{(t,x)\in\Dom:t<T\} .
+\]
+We have $\chi\le0$ if $0\le t<T$ and $|x|\le r$.  Since $T-t_0=1$, we also have $\chi(z_0)\ge-s(\frac12r^2+T)$.  We fix $s$ so small that $G(z_0)\ge\frac m2$.
+
+We claim that there is $\tau>0$ with $G\le\frac m8$ in $\Omega_0\setminus\Omega_\tau$.  Otherwise there are points $y_j\in\Omega_0$ with $G(y_j)>\frac m8$ which converge to a point $y=(t',x')$ with $t'=0$, $t'=T$ or $|x'|=r$.  If $t'=T$, then $G(y_j)\to-\infty$, because $G\le\bar v+\chi$ and $\bar v$ is bounded near $y$.  If $y=(0,0)$, then $G(y_j)\le\bar v(y_j)-v(y_j)=\bar w(y_j)-w(y_j)$, and the upper limit of the right side is at most $0$, because $\bar w(y_j)\to0$ and $w$ satisfies the last line of \eqref{eq:obstacle}.  In all other cases $y\in\Dom$, $t'<T$ and $\bar v(y)=0$, and so $G(y_j)\to G(y)=-v(y)+\chi(y)\le0$.  Each case contradicts $G(y_j)>\frac m8$.
+
+We fix such a $\tau$.  Since $G(z_0)\ge\frac m2$, we have $z_0\in\Omega_\tau$.
+
+\emph{Step 2.  Regularization.}  We write $|z|$ and $z\cdot z'$ also for the Euclidean norm and the scalar product in $\R\times\R^d$.  Let $N=\overline{\Omega_{\tau/2}}$.  This is a compact subset of $(0,T)\times\R^d$.  For $\delta>0$ and $z\in\R\times\R^d$ let
+\begin{equation}\label{eq:convolutions}
+a(z)=\max_{z'\in N}\Bigl(\bar v(z')-\frac{|z'-z|^2}{2\delta}\Bigr),\qquad
+b(z)=\min_{z'\in N}\Bigl(v(z')+\frac{|z'-z|^2}{2\delta}\Bigr) .
+\end{equation}
+If we expand the squares, we see that $a(z)+\frac1{2\delta}|z|^2$ and $-b(z)+\frac1{2\delta}|z|^2$ are maxima of affine functions of $z$.  So these two functions are convex in $\R\times\R^d$.
+
+Let $\Lambda$ be an upper bound for $\bar v$ and $v$ in $N$, and let $z\in N$.  Then $a(z)\ge\bar v(z)\ge0$ and $b(z)\le v(z)\le\Lambda$.  Since $\bar v\le\Lambda$ and $v\ge0$ in $N$, every point $z'$ at which the maximum or the minimum in \eqref{eq:convolutions} is attained satisfies $|z'-z|^2\le2\delta\Lambda$.  Moreover, $\bar v$ and $v$ are uniformly continuous in $N$.  So we can fix $\delta$ so small that
+\begin{equation}\label{eq:convolutions-close}
+\sqrt{2\delta\Lambda}<\tfrac\tau2,\qquad \bar v\le a\le\bar v+\tfrac m{16}\quad\text{and}\quad v-\tfrac m{16}\le b\le v\qquad\text{in }N .
+\end{equation}
+Let $H=a-b+\chi$ for $t<T$.  Then $G\le H\le G+\frac m8$ in $N$.  Hence $H(z_0)\ge\frac m2$, and by Step~1 we have $H\le\frac m4$ on $\partial\Omega_\tau$.
+
+\emph{Step 3.  The contact set.}  Let $0<\kappa\le\frac s2$ be so small that $\kappa|z-z'|\le\frac m8$ for all $z,z'\in\Omega_0$.  Let $K$ be the set of all points $z\in\overline{\Omega_\tau}$ for which there is a vector $p\in\R\times\R^d$ with $|p|\le\kappa$ and
+\begin{equation}\label{eq:contact-above}
+H(z')\le H(z)+p\cdot(z'-z)\qquad\text{for all }z'\in\overline{\Omega_\tau} .
+\end{equation}
+For every $p$ with $|p|\le\kappa$ there is such a point $z$, namely a maximum point of $H(z)-p\cdot z$ in $\overline{\Omega_\tau}$.  The set $K$ is compact, because $H$ is continuous.  If $z\in K$, then \eqref{eq:contact-above} with $z'=z_0$ gives
+\begin{equation}\label{eq:contact-high}
+H(z)\ge H(z_0)-\tfrac m8\ge\tfrac{3m}8 .
+\end{equation}
+Since $H\le\frac m4$ on $\partial\Omega_\tau$, it follows that $K\subset\Omega_\tau$.
+
+We show that $K$ has positive Lebesgue measure.  The function $\chi(z)+s\tau^{-3}|z|^2$ is convex for $t\le T-\tau$, because $\partial_t^2\chi=-2s(T-t)^{-3}\ge-2s\tau^{-3}$ there.  Hence, by Step~2, there is $\lambda>0$ such that $H(z)+\frac\lambda2|z|^2$ is convex for $t\le T-\tau$.  Let $z\in K$, and let $p$ be as in \eqref{eq:contact-above}.  Since $z$ is an interior point of the half space $\{t\le T-\tau\}$, the convex function has a supporting affine function at $z$.  So there is $\xi\in\R\times\R^d$ with
+\[
+H(z')\ge H(z)+\xi\cdot(z'-z)-\tfrac\lambda2|z'-z|^2\qquad\text{for all }z'\in\overline{\Omega_\tau} .
+\]
+Together with \eqref{eq:contact-above} this gives $(\xi-p)\cdot(z'-z)\le\frac\lambda2|z'-z|^2$ for all $z'$ near $z$, and therefore $\xi=p$.  So $p=p(z)$ is determined by $z$, and
+\begin{equation}\label{eq:contact-below}
+H(z')\ge H(z)+p(z)\cdot(z'-z)-\tfrac\lambda2|z'-z|^2\qquad\text{for all }z\in K,\ z'\in\overline{\Omega_\tau} .
+\end{equation}
+Let $y_1,y_2\in K$ be points whose distance $\varrho=|y_1-y_2|$ is smaller than the distance between $K$ and $\partial\Omega_\tau$.  Let $e$ be a unit vector, and let $z'=y_1+\varrho e$.  Then $z'\in\Omega_\tau$.  We use \eqref{eq:contact-below} for $z=y_2$ and \eqref{eq:contact-above} first for $z=y_1$ and then for $z=y_2$, and get
+\begin{align*}
+H(y_2)+p(y_2)\cdot(z'-y_2)-\tfrac\lambda2|z'-y_2|^2&\le H(z')\le H(y_1)+p(y_1)\cdot(z'-y_1)\\
+&\le H(y_2)+p(y_2)\cdot(y_1-y_2)+p(y_1)\cdot(z'-y_1) .
+\end{align*}
+Since $|z'-y_2|\le2\varrho$, it follows that $\varrho\,\bigl(p(y_2)-p(y_1)\bigr)\cdot e\le2\lambda\varrho^2$.  Here $e$ is arbitrary, and so $|p(y_2)-p(y_1)|\le2\lambda|y_2-y_1|$.  Thus the map $z\mapsto p(z)$ is Lipschitz continuous on all subsets of $K$ with small diameter, and hence it maps sets of measure $0$ to sets of measure $0$.  Since its image is the ball $\{|p|\le\kappa\}$, the measure of $K$ is not $0$.
+
+\emph{Step 4.  The points $z_1$ and $z_2$.}  By Aleksandrov's theorem~\cite[Section~6.4]{EG92} a convex function on $\R\times\R^d$ has a second-order Taylor expansion at almost every point.  Therefore Steps~2 and~3 give a point $z_*\in K$ at which both $a$ and $b$ have such an expansion.  So there are vectors $p_a,p_b\in\R\times\R^d$ and symmetric matrices $X_a,X_b$ of size $d+1$ such that, as $\zeta\to0$ in $\R\times\R^d$,
+\begin{equation}\label{eq:expansions}
+\begin{aligned}
+a(z_*+\zeta)&=a(z_*)+p_a\cdot\zeta+\tfrac12\,\zeta\cdot X_a\zeta+o(|\zeta|^2),\\
+b(z_*+\zeta)&=b(z_*)+p_b\cdot\zeta+\tfrac12\,\zeta\cdot X_b\zeta+o(|\zeta|^2) .
+\end{aligned}
+\end{equation}
+Let $h_a\in\R$ be the component of $p_a$ which belongs to the variable $t$, and let $M_a\in\Sym$ be the block of $X_a$ which belongs to the variable $x$.  We define $h_b$ and $M_b$ in the same way.  By \eqref{eq:contact-above} the function $H(z)-p(z_*)\cdot z$ has a local maximum at $z_*$.  Since $H=a-b+\chi$, it has a second-order Taylor expansion at $z_*$, in which the linear part is $0$ and the quadratic part is nonpositive.  Moreover $\partial_t\chi\le-s$, $D^2\chi=sI$ and $|p(z_*)|\le\kappa\le\frac s2$.  Therefore
+\begin{equation}\label{eq:good-derivatives}
+h_a-h_b\ge s-\kappa\ge\tfrac s2\qquad\text{and}\qquad M_a-M_b\le-sI .
+\end{equation}
+
+Let $z_1\in N$ and $z_2\in N$ be points at which the maximum in the definition of $a(z_*)$ and the minimum in the definition of $b(z_*)$ are attained.  By Step~2 their distances from $z_*$ are smaller than $\frac\tau2$.  Since $z_*\in\Omega_\tau$, they are interior points of $N$.  Hence $z_1+\zeta\in N$ and $z_2+\zeta\in N$ for all small $\zeta$, and \eqref{eq:convolutions} gives
+\begin{align*}
+a(z_*+\zeta)&\ge\bar v(z_1+\zeta)-\frac{|z_1-z_*|^2}{2\delta}=\bar v(z_1+\zeta)-\bar v(z_1)+a(z_*),\\
+b(z_*+\zeta)&\le v(z_2+\zeta)+\frac{|z_2-z_*|^2}{2\delta}=v(z_2+\zeta)-v(z_2)+b(z_*) .
+\end{align*}
+With \eqref{eq:expansions} we get
+\begin{align*}
+\bar v(z_1+\zeta)&\le\bar v(z_1)+p_a\cdot\zeta+\tfrac12\,\zeta\cdot X_a\zeta+o(|\zeta|^2),\\
+v(z_2+\zeta)&\ge v(z_2)+p_b\cdot\zeta+\tfrac12\,\zeta\cdot X_b\zeta+o(|\zeta|^2) .
+\end{align*}
+We define the polynomials $\varphi_1$ and $\varphi_2$ by
+\[
+\varphi_1(z_1+\zeta)=p_a\cdot\zeta+\tfrac12\,\zeta\cdot X_a\zeta+\tfrac s8|\zeta|^2,\qquad
+\varphi_2(z_2+\zeta)=p_b\cdot\zeta+\tfrac12\,\zeta\cdot X_b\zeta-\tfrac s8|\zeta|^2 .
+\]
+Then $\bar v-\varphi_1$ has a local maximum at $z_1$, and $v-\varphi_2$ has a local minimum at $z_2$.  Moreover $\partial_t\varphi_1(z_1)=h_a$, $\partial_t\varphi_2(z_2)=h_b$, $D^2\varphi_1(z_1)=M_a+\frac s4I$ and $D^2\varphi_2(z_2)=M_b-\frac s4I$.  So \eqref{eq:good-derivatives} gives (iii) with $\varepsilon=\frac s2$.  Finally, $b\ge0$ because $v\ge0$, and $\chi\le0$ in $\Omega_0$.  With \eqref{eq:contact-high} we get
+\[
+\bar v(z_1)\ge a(z_*)=H(z_*)+b(z_*)-\chi(z_*)\ge\tfrac{3m}8>0 .\qedhere
+\]
+\end{proof}
+
+The hypothesis $\eta_{\max}\le2d-1$ was used only for Lemma~\ref{lem:support}~(ii), which says that $\bar v$ vanishes for large $|x|$.  The points $z_1$ and $z_2$ are in general different, but this does no harm, because the set $\Sig$ does not depend on the point.
+
+\begin{lemma}[Uniqueness and minimality]\label{lem:uniqueness}
+Let $\eta$ satisfy \textup{(H1)} and \textup{(H2)} with $\eta_{\max}\le2d-1$.  There is an event of probability one on which the following is true.
+\begin{enumerate}
+\item[(i)] If a subsequence of $\bar w_n$ converges to $\bar w$ uniformly on every compact subset of $\Dom$, and if $w\in C(\Dom)$ satisfies all three lines of \eqref{eq:obstacle}, then $\bar w\le w$ in $\Dom$.
+\item[(ii)] The whole sequence $\bar w_n$ converges uniformly on every compact subset of $\Dom$.  Its limit $\bar w\in C(\Dom)$ is the same function for all realizations in the event.
+\item[(iii)] The function $\bar w$ in \textup{(ii)} satisfies \eqref{eq:obstacle}, and it is the least function in $C(\Dom)$ which satisfies \eqref{eq:obstacle}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We take the event in Lemma~\ref{lem:limits}, intersected with the event that the bounds in (H2) are true.
+
+(i) We fix a realization in the event.  Let $\bar v=\bar w+\Phi$ and $v=w+\Phi$, and suppose that $\bar w>w$ at some point of $\Dom$.  Then $\bar v>v$ at this point.  Let $\varepsilon$, $z_1$, $z_2$, $\varphi_1$ and $\varphi_2$ be as in Lemma~\ref{lem:good-points}, and let
+\[
+M_i=D^2\varphi_i(z_i),\qquad h_i=\partial_t\varphi_i(z_i)\qquad(i=1,2).
+\]
+
+At $z_1$ we use that $\bar w$ is a limit of the functions $\bar w_n$.  By Lemma~\ref{lem:good-points}~(i), $z_1$ belongs to the open set $\{(t,x)\in\Dom:t>0,\ \bar v(t,x)>0\}$, and $\bar v-\varphi_1$ has a local maximum at $z_1$.  In this set $(D^2\bar v,\partial_t\bar v)\in\partial\Sig$ by Lemma~\ref{lem:limits}~(iii).  Hence $(M_1,h_1)\notin\interior\Sig$, and \eqref{eq:Sigma-int} gives $\bar F(M_1,h_1)\ge0$.
+
+At $z_2$ we use only \eqref{eq:obstacle}.  By Lemma~\ref{lem:good-points}~(ii), $v-\varphi_2$ has a local minimum at $z_2\in(0,\infty)\times\R^d$.  Hence $(M_2,h_2)\in\Sig$ by the second line of \eqref{eq:obstacle}, and \eqref{eq:Sigma} gives $\bar F(M_2,h_2)\le0$.
+
+By Lemma~\ref{lem:good-points}~(iii) we have $M_1\le M_2-\varepsilon I$ and $h_1\ge h_2+\varepsilon$.  With Lemma~\ref{lem:Fbar}~(ii) and~(i) we get
+\[
+0\le\bar F(M_1,h_1)\le\bar F(M_2-\varepsilon I,h_2+\varepsilon)=\bar F(M_2,h_2)-\varepsilon\le-\varepsilon .
+\]
+This is a contradiction.  Hence $\bar w\le w$ in $\Dom$.
+
+(ii) We say that $\bar w$ is a \emph{limit} for a realization if a subsequence of $\bar w_n$ converges to $\bar w$ uniformly on every compact subset of $\Dom$.  By Lemma~\ref{lem:compactness}~(iii) there is a limit for every realization in the event, and by Lemma~\ref{lem:limits}~(iii) all these limits belong to $C(\Dom)$ and satisfy \eqref{eq:obstacle}.  Let $\bar w_1$ be a limit for one realization in the event and $\bar w_2$ a limit for the same or for another realization in the event.  Since $\Sig$ is nonrandom, \eqref{eq:obstacle} does not depend on the realization.  So we can use (i) for the realization of $\bar w_1$, with $\bar w=\bar w_1$ and $w=\bar w_2$, and we get $\bar w_1\le\bar w_2$.  In the same way $\bar w_2\le\bar w_1$.  Hence there is a function $\bar w\in C(\Dom)$ which is the only limit for every realization in the event.
+
+Fix a realization in the event, and suppose that $\bar w_n$ does not converge to $\bar w$ uniformly on some compact set $K\subset\Dom$.  Then there are $\delta>0$ and a subsequence along which $\sup_K|\bar w_n-\bar w|\ge\delta$.  By Lemma~\ref{lem:compactness}~(iii) a further subsequence converges uniformly on every compact subset of $\Dom$, and its limit must be $\bar w$.  This is a contradiction.
+
+(iii) The function $\bar w$ in (ii) is a limit, and so it satisfies \eqref{eq:obstacle}.  By (i) we have $\bar w\le w$ for every $w\in C(\Dom)$ which satisfies \eqref{eq:obstacle}.
+\end{proof}
+
+For the set $\Sig$ in \eqref{eq:Sigma}, which is nonrandom, closed and monotone, Lemma~\ref{lem:uniqueness} contains (i) and (ii) of Theorem~\ref{thm:main}, and Lemma~\ref{lem:limits}~(iii) contains (iii) of the theorem.
+
+We did not compare the odometers of two limits with each other.  They may belong to different realizations of the background, and by Remark~\ref{rem:opposite} it would not be enough that both are supersolutions.  Each limit was compared only with the constraint set.  The inequality $\bar F(M_1,h_1)\ge0$ comes from the fact that $v_n$ is a subsolution where it is positive, and for a second limit the inequality $\bar F(M_2,h_2)\le0$ comes from the fact that $v_n$ is a supersolution.
+
+\subsection{The final configuration}\label{sec:final}
+It remains to prove (iv) of Theorem~\ref{thm:main}.  By \eqref{eq:final} and $\T\Phi_n=-n\delta_0$ we have $s_n=\T w_n+\eta$ in $\Z_{\ge0}\times\Z^d$.  In the limit the operator $\T$ becomes $\Delta-(2d+1)\partial_t$, and by the ergodic theorem the background is replaced by its mean.  In the next lemma $\eta_{\max}=2d$ is allowed.  Integrals without a domain are over $(0,\infty)\times\R^d$, and all integrals are with respect to $dt\,dx$.
+
+\begin{lemma}[Final configuration]\label{lem:final}
+There is an event of probability one on which the following is true.  Let a subsequence of $\bar w_n$ converge to $\bar w$ uniformly on every compact subset of $\Dom$.  Then there is a function $\bar s\in L^\infty((0,\infty)\times\R^d)$ such that, along the same subsequence,
+\begin{equation}\label{eq:weak-star}
+\int\bar s_n\,f\longrightarrow\int\bar s\,f\qquad\text{for all }f\in L^1((0,\infty)\times\R^d) .
+\end{equation}
+Moreover $\bar s=\bigl(\Delta-(2d+1)\partial_t\bigr)\bar w+\EE[\eta(0,0)]$ in the sense of distributions in $(0,\infty)\times\R^d$, that is,
+\begin{equation}\label{eq:s-bar}
+\int\bar s\,\varphi=\int\bar w\,\bigl(\Delta\varphi+(2d+1)\partial_t\varphi\bigr)+\EE[\eta(0,0)]\int\varphi\qquad\text{for all }\varphi\in C_c^\infty((0,\infty)\times\R^d) .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\bar\eta_n(t,x)=\eta(\lfloor R_n^2t\rfloor,\lfloor R_nx\rfloor)$.
+
+\emph{Step 1.  The background.}  We show that almost surely
+\begin{equation}\label{eq:eta-mean}
+\lim_{n\to\infty}\int_W\bar\eta_n=\EE[\eta(0,0)]\,|W|\qquad\text{for all boxes }W\subset(0,\infty)\times\R^d .
+\end{equation}
+For finite sets $A\subset\Z\times\Z^d$ let $m(A)=\sum_{z\in A}(\eta(z)-\eta_{\min})$.  By (H2), $m$ has almost surely the properties \eqref{eq:m}, with $C=\eta_{\max}-\eta_{\min}$, and by (H1) we have $\EE[m(A)]=(\EE[\eta(0,0)]-\eta_{\min})\,\#A$.  The proof of Lemma~\ref{lem:ergodic} uses only (H1) and \eqref{eq:m}.  Hence it shows that almost surely $m(W^R)/\#W^R\to\EE[\eta(0,0)]-\eta_{\min}$ as $R\to\infty$, for all boxes $W$.  By \eqref{eq:count} this means that almost surely
+\begin{equation}\label{eq:eta-sum}
+\lim_{R\to\infty}R^{-(d+2)}\sum_{z\in W^R}\eta(z)=\EE[\eta(0,0)]\,|W|\qquad\text{for all boxes }W .
+\end{equation}
+
+Let $W\subset(0,\infty)\times\R^d$ be a box.  For $z=(k,y)\in\Z\times\Z^d$ let $J_n(z)$ be the set of all $(t,x)\in\R\times\R^d$ with $\lfloor R_n^2t\rfloor=k$ and $\lfloor R_nx\rfloor=y$.  These sets form a partition of $\R\times\R^d$.  Each $J_n(z)$ is a product of an interval of length $R_n^{-2}$ for $t$ and $d$ intervals of length $R_n^{-1}$ for the coordinates of $x$, and it contains the point $(R_n^{-2}k,R_n^{-1}y)$.  By \eqref{eq:scaled-set} this point belongs to $W$ if and only if $z\in W^{R_n}$.  Hence in the two sums
+\[
+\int_W\bar\eta_n=\sum_{z\in\Z\times\Z^d}\eta(z)\,|J_n(z)\cap W|\qquad\text{and}\qquad R_n^{-(d+2)}\sum_{z\in W^{R_n}}\eta(z)=\sum_{z\in W^{R_n}}\eta(z)\,|J_n(z)|
+\]
+a point $z$ has different contributions only if $J_n(z)$ meets both $W$ and the complement of $W$.  Then $J_n(z)$ meets the boundary of $W$, and there are at most $cR_n^{d+1}$ such points $z$, where $c$ depends only on $d$ and $W$.  Since $\eta$ is bounded and $|J_n(z)|=R_n^{-(d+2)}$, the two sums differ by at most a constant times $R_n^{-1}$.  So \eqref{eq:eta-mean} follows from \eqref{eq:eta-sum} with $R=R_n$.
+
+\emph{Step 2.  The operator.}  We fix a realization for which \eqref{eq:eta-mean} and the bounds in (H2) are true, and a subsequence of $\bar w_n$ with a limit $\bar w$ as in the lemma.  From now on $n$ belongs to this subsequence.  Let $\varphi\in C_c^\infty((0,\infty)\times\R^d)$.  We put $\varphi=0$ for $t\le0$, and we choose a compact set $K\subset(0,\infty)\times\R^d$ which contains a neighborhood of the support of $\varphi$.  In the following sums $e$ runs through the $2d+1$ vectors $0,\pm e_1,\dots,\pm e_d$.  Since
+\[
+\lfloor R_n^2(t-R_n^{-2})\rfloor=\lfloor R_n^2t\rfloor-1\qquad\text{and}\qquad\lfloor R_n(x+R_n^{-1}e)\rfloor=\lfloor R_nx\rfloor+e,
+\]
+the identity $s_n-\eta=\T w_n$ and \eqref{eq:Tparents} give
+\[
+\bar s_n(t,x)-\bar\eta_n(t,x)=R_n^2\sum_e\Bigl(\bar w_n\bigl(t-R_n^{-2},x+R_n^{-1}e\bigr)-\bar w_n(t,x)\Bigr)\qquad\text{for }t\ge R_n^{-2} .
+\]
+For all large $n$ the support of $\varphi$ is contained in $\{t\ge R_n^{-2}\}$.  We multiply by $\varphi$, integrate, and shift the variables in the first term by $(R_n^{-2},-R_n^{-1}e)$.  The result is
+\begin{equation}\label{eq:by-parts}
+\int(\bar s_n-\bar\eta_n)\,\varphi=\int\bar w_n\,\varphi_n,\qquad
+\varphi_n(t,x)=R_n^2\sum_e\Bigl(\varphi\bigl(t+R_n^{-2},x-R_n^{-1}e\bigr)-\varphi(t,x)\Bigr) .
+\end{equation}
+For all large $n$ we have $\varphi_n=0$ outside $K$.  By Taylor's formula
+\[
+\varphi\bigl(t+R_n^{-2},x-R_n^{-1}e\bigr)-\varphi(t,x)=R_n^{-2}\,\partial_t\varphi-R_n^{-1}\,e\cdot D\varphi+\tfrac12R_n^{-2}\,e\cdot D^2\varphi\,e+O(R_n^{-3}),
+\]
+where the derivatives are taken at $(t,x)$ and the error term is uniform in $(t,x)$.  In the sum over $e$ the terms which are linear in $e$ cancel, and $\sum_e\frac12\,e\cdot D^2\varphi\,e=\Delta\varphi$.  Hence $\varphi_n\to\Delta\varphi+(2d+1)\partial_t\varphi$ uniformly.  Since $\bar w_n\to\bar w$ uniformly on $K$, it follows that
+\begin{equation}\label{eq:operator-limit}
+\int(\bar s_n-\bar\eta_n)\,\varphi\longrightarrow\int\bar w\,\bigl(\Delta\varphi+(2d+1)\partial_t\varphi\bigr) .
+\end{equation}
+
+\emph{Step 3.  Conclusion.}  Let $C=2d+|\eta_{\min}|$.  By (H2) and \eqref{eq:sn-bound} we have $|\bar\eta_n|\le C$ and $|\bar s_n|\le C$.  The linear combinations of indicator functions of boxes $W\subset(0,\infty)\times\R^d$ are dense in $L^1((0,\infty)\times\R^d)$.  Hence \eqref{eq:eta-mean} gives $\int\bar\eta_n\,f\to\EE[\eta(0,0)]\int f$ for all $f\in L^1((0,\infty)\times\R^d)$.  Together with \eqref{eq:operator-limit} this shows that $\int\bar s_n\,\varphi$ converges to the right side of \eqref{eq:s-bar} for all $\varphi\in C_c^\infty((0,\infty)\times\R^d)$.  These functions $\varphi$ are dense in $L^1((0,\infty)\times\R^d)$ as well, and $|\bar s_n|\le C$.  Therefore $\int\bar s_n\,f$ converges for all $f\in L^1((0,\infty)\times\R^d)$.  The limit is a linear function of $f$, and its absolute value is at most $C\int|f|$.  Since $L^\infty$ is the dual space of $L^1$, there is a function $\bar s\in L^\infty((0,\infty)\times\R^d)$ such that the limit is $\int\bar s\,f$ for all $f$.  This is \eqref{eq:weak-star}, and for $f=\varphi$ it gives \eqref{eq:s-bar}.
+\end{proof}
+
+Let $\eta_{\max}\le2d-1$.  By Lemma~\ref{lem:uniqueness}~(ii), almost surely the whole sequence $\bar w_n$ converges to the nonrandom function $\bar w$ of Theorem~\ref{thm:main}, uniformly on every compact subset of $\Dom$.  So Lemma~\ref{lem:final} holds for the whole sequence, and by \eqref{eq:s-bar} the function $\bar s$ is nonrandom as well.  This is (iv) of Theorem~\ref{thm:main}.  The other parts were proved in Sections~\ref{sec:equation} and~\ref{sec:uniqueness}, and so the proof of Theorem~\ref{thm:main} is complete.
+
+\section*{Provenance of this text}
+
+\textbf{How the text was produced.} It was written by AI agents run by Ahmed Bou-Rabee and is dated 23 December 2026; the writing agent was Claude Opus~5.6. It follows an unpublished manuscript of Bou-Rabee.
+
+\textbf{This copy.} It differs from the source named below only by three comment lines at the top, the paragraph on how to cite in the notice on page~1, and this section. No statement and no proof was changed. The SHA-256 of that source is
+\begin{center}\footnotesize\texttt{7a9d841f26c2c5a5096414fa65ad9f211ebe4e4e036d343c06cbbf47326aef31}.\end{center}
+
+\textbf{What has been checked.} The writing agent checked the text, and a second AI agent of the same family of models read it; each did one reading by hand. Both reports are in the file \texttt{directed-limit-check.md} beside this text. This is not a verification. There is no Lean proof of this text. No person has verified the proofs.
+
+\textbf{How to cite this text.} Do not cite this text as a paper by Bou-Rabee, who is not its author. Cite it as an AI-generated text, with the repository and the version date:
+\begin{verbatim}
+@misc{ai-directed-limit,
+  author       = {{AI-generated text, unverified}},
+  title        = {Convergence of directed sandpiles},
+  howpublished = {\url{https://github.com/nitromannitol/ARW-Critical}},
+  note         = {Produced with AI agents run by A. Bou-Rabee.
+                  Version of 23 December 2026},
+  year         = {2026}
+}
+\end{verbatim}
+The double braces around the author make BibTeX print it as a single label.
+
+\begin{thebibliography}{CIL92}
+\bibitem[AK81]{AK81} M. A. Akcoglu and U. Krengel, \emph{Ergodic theorems for superadditive processes}, J. Reine Angew. Math. \textbf{323} (1981), 53--67.
+\bibitem[AS14]{AS14} S. N. Armstrong and C. K. Smart, \emph{Quantitative stochastic homogenization of elliptic equations in nondivergence form}, Arch. Ration. Mech. Anal. \textbf{214} (2014), no.~3, 867--911.
+\bibitem[BR21]{BR21} A. Bou-Rabee, \emph{Convergence of the random Abelian sandpile}, Ann. Probab. \textbf{49} (2021), no.~6, 3168--3196.
+\bibitem[CIL92]{CIL92} M. G. Crandall, H. Ishii, and P.-L. Lions, \emph{User's guide to viscosity solutions of second order partial differential equations}, Bull. Amer. Math. Soc. (N.S.) \textbf{27} (1992), no.~1, 1--67.
+\bibitem[EG92]{EG92} L. C. Evans and R. F. Gariepy, \emph{Measure theory and fine properties of functions}, Studies in Advanced Mathematics, CRC Press, Boca Raton, FL, 1992.
+\bibitem[J88]{J88} R. Jensen, \emph{The maximum principle for viscosity solutions of fully nonlinear second order partial differential equations}, Arch. Rational Mech. Anal. \textbf{101} (1988), no.~1, 1--27.
+\bibitem[K76]{K76} N. V. Krylov, \emph{Sequences of convex functions, and estimates of the maximum of the solution of a parabolic equation}, Sibirsk. Mat. \v{Z}. \textbf{17} (1976), no.~2, 290--303.
+\bibitem[LS15]{LS15} J. Lin and C. K. Smart, \emph{Algebraic error estimates for the stochastic homogenization of uniformly parabolic equations}, Anal. PDE \textbf{8} (2015), no.~6, 1497--1539.
+\bibitem[PS13]{PS13} W. Pegden and C. K. Smart, \emph{Convergence of the Abelian sandpile}, Duke Math. J. \textbf{162} (2013), no.~4, 627--642.
+\bibitem[T85]{T85} K. Tso, \emph{On an Aleksandrov--Bakel'man type maximum principle for second-order parabolic equations}, Comm. Partial Differential Equations \textbf{10} (1985), no.~5, 543--553.
+\end{thebibliography}
+
+\end{document}
