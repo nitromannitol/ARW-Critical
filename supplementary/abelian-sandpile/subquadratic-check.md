@@ -2,7 +2,7 @@
 
 This report was written by an AI model. No person has checked the proof.
 
-The source of [subquadratic.tex](subquadratic.tex) that was checked has SHA-256 `27672c15e42074ecf968a997888baf3a7c1304a8dd34489fc7f15d1e612702dd`. The file here has SHA-256 `4e5edc829e6b8792c85978b4732ab812a999f77406560f6ede20d67e94d5ba65`. It differs from the checked source only by three comment lines at the top, the label on every page, the notice on page 1, the section "Provenance of this text" and the document data.
+The source of [subquadratic.tex](subquadratic.tex) that was checked has SHA-256 `27672c15e42074ecf968a997888baf3a7c1304a8dd34489fc7f15d1e612702dd`. The file here has SHA-256 `5ac810a5805fe7e5f4b1e50b6dfab1fc4e80bb502ad50049d774c63175293591`. It differs from the checked source by three comment lines at the top, the label on every page, the notice on page 1, the section "Provenance of this text" and the document data. In addition: the paragraphs on related results, which rested on unposted notes and included an example for the theorem on the i.i.d. question, are removed, and the citations of the second reference follow the numbering of its arXiv version.
 
 The report covered several notes of the same project. The sections and table rows on the other notes, the file records, and the column of the table that links to the detailed calculations are omitted. One name is written as the surname of the cited author. No objection or limit on this text was removed. A later version of this text exists, with the same two theorems and a changed proof; it has not had a check of its whole and is not included.
 

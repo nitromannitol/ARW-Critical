@@ -2,11 +2,11 @@
 
 This check was written by an AI model. No person has checked the proof. Part 1 is the own check of the agent that wrote the text. Part 2 is a referee report by a separate AI agent; the report covers many texts of one run, and only its parts on this text are here.
 
-[operator.tex](operator.tex): checked source `b1a403d59f17e609efd4f582a28fa96fac7e94d636cbea20dcd46cef3c1e109b`, file here `d9201442b5bfb7d098eff7b773b0c3071d8d866485302cdb180b3ee4aae884fd`. The source loads a preamble file with SHA-256 `74b78f8e0251e1f2a6bb5cddd6cfdcf5d19608b39c7fa141e768e586cd224237`. The referee report lists both checksums.
+[operator.tex](operator.tex): checked source `b1a403d59f17e609efd4f582a28fa96fac7e94d636cbea20dcd46cef3c1e109b`, file here `453d7b95d40cb21ba6285d8044c039eadb3d99a00a6e8c46ac44379647796370`. The source loads a preamble file with SHA-256 `74b78f8e0251e1f2a6bb5cddd6cfdcf5d19608b39c7fa141e768e586cd224237`. The referee report lists both checksums.
 
-The file here differs from the checked source only in these points: three comment lines at the top; the preamble file written out in place of the line that loads it; the label on every page; the notice on page 1; the section "Provenance of this text"; the document data; in the section "Which scalar is being computed?" the name of an unposted draft is replaced by "the draft"; and in the closing paragraph "Sources and provenance" the names of an unposted draft and of an unposted note are replaced by plain words. No statement and no step of a proof was changed.
+The file here differs from the checked source only in these points: three comment lines at the top; the preamble file written out in place of the line that loads it; the label on every page; the notice on page 1; the section "Provenance of this text"; the document data; and the removal or rewording of the sentences that named an unposted draft, unposted notes and the companion notes, in the abstract, the introduction, the section "Which scalar is being computed?" and the closing paragraph "Sources and provenance". No statement was changed, and no proof beyond these words.
 
-Part 2 writes that patching and the envelope at infinity "require the quantitative error control spelled out in limits.md". That is a working file of the referee and is not in this repository. The text was left as it was checked.
+Part 2 writes that patching and the envelope at infinity "require the quantitative error control spelled out in limits.md". That is a working file of the referee and is not in this repository. The text was not changed for this remark.
 
 Line numbers below refer to the checked sources. For operator.tex, between the start of the abstract and the closing paragraph, add 66 to find the line in the file here; for preamble.tex, after the line that loads hyperref, add 8. The page count in Part 1 is that of the checked source.
 

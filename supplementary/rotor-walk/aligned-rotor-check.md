@@ -2,7 +2,7 @@
 
 This check was written by an AI model. No person has checked the proof. Part 1 is the own check of the agent that wrote the text. Part 2 is a referee report by a separate AI agent (GPT Astra at high effort, according to the name of its file).
 
-The source that was checked has SHA-256 `1d291594be81d18d89d6f960d96a31623867f61c47d234d72c589af21c5fdb89`. The check states no checksum; the closing notes of the run that wrote it record this one for the source it reviewed. The file [aligned-rotor.tex](aligned-rotor.tex) here has SHA-256 `c62df571e39f961cd48a306981e4d9ce27792ce84b2b38acd8f7966d8cadf1e8`. It differs from the checked source only by three comment lines at the top, the label on every page, the notice on page 1, the section "Provenance of this text" and the document data.
+The source that was checked has SHA-256 `1d291594be81d18d89d6f960d96a31623867f61c47d234d72c589af21c5fdb89`. The check states no checksum; the closing notes of the run that wrote it record this one for the source it reviewed. The file [aligned-rotor.tex](aligned-rotor.tex) here has SHA-256 `d8e327d68d74f0a91bd6181355b0749e07e532609ff503ad673ed2f17520abb6`. It differs from the checked source by three comment lines at the top, the label on every page, the notice on page 1, the section "Provenance of this text" and the document data. In addition: sentences referring to unposted notes are removed or reworded, and the heading no longer calls the text a research manuscript.
 
 In the text below, names of files that are not in this repository are now plain words. Nothing else was changed.
 

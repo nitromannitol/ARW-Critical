@@ -2,7 +2,7 @@
 
 This report was written by an AI model. No person has checked the proof.
 
-The source of [irrational-square.tex](irrational-square.tex) that was checked has SHA-256 `46aac876ed586bfa569118a1bc0edfdf250ad8901eed361421d33a99e17547ea`. The file here has SHA-256 `c9642e07e087ee5502c9de718a9633f123cd210afe96dbaf29adb92f0cc75e82`. It differs from the checked source only by three comment lines at the top, the label on every page, the notice on page 1, the section "Provenance of this text", the empty author field and the document data. The report names no checksum of the file it read. The version above is identified by the line numbers the report cites, which match it. The report follows in full; links to files that are not in this repository are plain words, and file names that are not links are of files that are not in this repository.
+The source of [irrational-square.tex](irrational-square.tex) that was checked has SHA-256 `46aac876ed586bfa569118a1bc0edfdf250ad8901eed361421d33a99e17547ea`. The file here has SHA-256 `98508d6ac4d59a591ab0ce5e6b17fba2a9287e4f54044fe11f1a9b054dee0ee6`. It differs from the checked source by three comment lines at the top, the label on every page, the notice on page 1, the section "Provenance of this text", the empty author field and the document data. In addition: the one bibliography entry, an unposted note, and the words that pointed to it are removed. The report names no checksum of the file it read. The version above is identified by the line numbers the report cites, which match it. The report follows in full; links to files that are not in this repository are plain words, and file names that are not links are of files that are not in this repository.
 
 ---
 

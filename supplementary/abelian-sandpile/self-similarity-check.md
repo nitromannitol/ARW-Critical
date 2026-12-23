@@ -2,7 +2,7 @@
 
 This report was written by an AI model. No person has checked the proof.
 
-The source of [self-similarity.tex](self-similarity.tex) that was checked has SHA-256 `0a50f9cc1aa4e5c51dace46b0bfee01af4b204739f824cbff266c68ef708cdae`. The file here has SHA-256 `ef037f47a14842f3c0e48bdcf52a38a6419307f27dbf8b48316783b54cea62d9`. It differs from the checked source only by three comment lines at the top, the label on every page, the notice on page 1, the section "Provenance of this text", the removal of a folder name in one bibliography entry and the document data.
+The source of [self-similarity.tex](self-similarity.tex) that was checked has SHA-256 `0a50f9cc1aa4e5c51dace46b0bfee01af4b204739f824cbff266c68ef708cdae`. The file here has SHA-256 `c6e0a59f63d31a6ce07b462cbbfbcddee8b6199e9356576229517f7d737c20d4`. It differs from the checked source by three comment lines at the top, the label on every page, the notice on page 1, the section "Provenance of this text" and the document data. In addition: a sentence saying that the proof is adapted from an earlier unposted argument of the same project is removed, with its bibliography entry.
 
 The report covered four texts. Part 1 is its verdict on this text, its remarks on the statements and its table rows for this text; quotations of the sources of the questions, the other rows, the file records and the column of links are omitted. Part 2 is the calculations of the same agent; links to files that are not in this repository are plain words. File names in the report that are not links are of files that are not in this repository. No objection or limit on this text was removed.
 

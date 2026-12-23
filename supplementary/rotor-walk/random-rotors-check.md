@@ -2,7 +2,7 @@
 
 This check was written by an AI model. No person has checked the proof. It is the own check of the agent that wrote the text; no separate referee report covers it.
 
-The source that was checked has SHA-256 `16710ac17e6144a725ba5d74c54b7ad1b6808f4585b638383d3af646845e07df`. The check states no checksum; the closing notes of the run that wrote it record this one for the source it reviewed. The file [random-rotors.tex](random-rotors.tex) here has SHA-256 `ae6ab6e5d065990a3bb9832bf23624f6713579dd945a3ff015e08513b999935e`. It differs from the checked source only by three comment lines at the top, the label on every page, the notice on page 1, the section "Provenance of this text" and the document data.
+The source that was checked has SHA-256 `16710ac17e6144a725ba5d74c54b7ad1b6808f4585b638383d3af646845e07df`. The check states no checksum; the closing notes of the run that wrote it record this one for the source it reviewed. The file [random-rotors.tex](random-rotors.tex) here has SHA-256 `d5820b9a6d499274f8530ed085e467132193da7c38ea2b25d1450243a191712d`. It differs from the checked source by three comment lines at the top, the label on every page, the notice on page 1, the section "Provenance of this text" and the document data. In addition: sentences referring to unposted texts are removed or reworded, and the heading no longer calls the text a research manuscript.
 
 In the text below, names of files that are not in this repository are now plain words. Nothing else was changed.
 
