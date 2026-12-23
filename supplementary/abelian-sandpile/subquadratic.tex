@@ -1,0 +1,679 @@
+% produced-by: Astra (Ahmed Bou-Rabee), GPT-6.3 Astra
+% summary: Bounded stationary ergodic sandpiles on Z^d either have odometers of the truncated piles of size o(n^2) or are recurrent after a boundary layer of width o(n) is removed.
+% cites-repo: none
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \InputIfFileExists{glyphtounicode-cmr.tex}{}{}
+  \InputIfFileExists{glyphtounicode-ntx.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hmargin=1in,vmargin=0.99in,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amsfonts,amssymb,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,enumitem,xcolor}
+\definecolor{ink}{HTML}{144F70}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Subquadratic odometers and recurrence in random Abelian sandpiles}]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textit{Random Abelian sandpiles}}
+\rhead{\small Subquadratic odometers and recurrence}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\crefname{prop}{Proposition}{Propositions}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\bd}{\partial}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\av}{\operatorname{avg}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Rec}{\mathcal C}
+\newcommand{\nn}[1]{\lVert #1\rVert_\infty}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=*}
+\allowdisplaybreaks[1]
+\hypersetup{pdftitle={Subquadratic odometers and recurrence in random Abelian sandpiles},pdfauthor={AI-generated text, unverified},pdfsubject={AI-generated, unverified},pdfkeywords={AI-generated, unverified}}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageUpperLeft{\put(\LenToUnit{0.5\paperwidth},\LenToUnit{-0.42in}){\makebox[0pt]{\footnotesize\sffamily\color{red!55!black}AI-generated text, not verified by any person \textbullet\ see page 1 for the notice and for how to cite it}}}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Subquadratic odometers and recurrence\\[3pt]
+in random Abelian sandpiles\par}
+\end{center}
+
+\begin{center}
+\fcolorbox{red!55!black}{red!3}{\parbox{0.95\textwidth}{\footnotesize
+\textbf{AI-generated and unverified.} The statements and proofs in this text were written by AI models and have been checked only by AI models. No person has verified the proofs. The text was produced under the direction of Ahmed Bou-Rabee, who ran the AI agents and released the result. Bou-Rabee is not its author and does not take responsibility for its correctness or clarity. Phrases such as ``we prove'' or ``I checked'' are the models' wording and are claims, not verified results. The section \emph{Provenance of this text} at the end says how the text was produced and what has been checked.\par\smallskip
+\textbf{How to cite this text.} Do not cite this text as a paper by Bou-Rabee. Cite it as follows:\par\smallskip
+{\leftskip=1.5em\relax AI-generated text, unverified. \emph{Subquadratic odometers and recurrence in random Abelian sandpiles.} Produced with AI agents run by A.~Bou-Rabee. Version of 20 December 2026. \url{https://github.com/nitromannitol/ARW-Critical}\par}\smallskip
+A BibTeX entry is in the section \emph{Provenance of this text} at the end.}}
+\end{center}
+\begin{abstract}
+We prove the implication proposed in Bou-Rabee's Section~8.3.
+For bounded stationary ergodic integer heights on $\Z^d$, either the open
+odometers of the truncated piles are uniformly $o(n^2)$ almost surely, or
+every site a macroscopic distance inside a growing box topples at least
+$c n^2$ times even with a sink outside the box. In the second case the
+stabilized configuration is recurrent after trimming a layer of thickness
+$o(n)$. The proof uses the volume of supporting slopes of integer functions
+whose residual configurations pass the burning test. A local estimate on
+this volume detects even a single site with a small odometer.
+\end{abstract}
+
+\section{Statement and conventions}\label{sec:statement}
+Start with i.i.d.\ bounded integer heights $\eta(x)$ on $\Z^2$ with mean
+in $[2,3]$. Each legal toppling takes four grains from a site with at least
+four and gives one to each neighbour. We use the same definitions in
+$d\ge2$, replacing four by $2d$. Write
+\[
+ \Delta f(x)=\sum_{y\sim x}(f(y)-f(x)),\qquad
+ Q_r(z)=\{x\in\Z^d:\nn{x-z}\le r\},\qquad Q_r=Q_r(0).
+\]
+Here $\sim$ denotes nearest neighbours. For a finite $A\subset\Z^d$ let
+$\bd A$ be the external vertex boundary and $\cl A=A\cup\bd A$.
+For continuum sets we use the usual boundary and closure.
+
+\begin{itemize}
+\item In \emph{sink stabilization} on $A$ only sites in $A$ topple.
+Let $w_A$ count their topplings, extended by zero off $A$.
+The stable result on $A$ is $s_A=\eta+\Delta w_A\le 2d-1$.
+The full background is \emph{stabilizable} if $w_{Q_n}$ has a finite
+pointwise limit everywhere.
+\item For \emph{open stabilization}, take a bounded set
+$W\subset\R^d$ with $\vol(\bd W)=0$, put $W_n=nW\cap\Z^d$, start from
+$\eta\ind_{W_n}$ and allow topplings throughout $\Z^d$. Write $v_n^W$
+for this odometer. This is the boundary condition of
+\cite[Theorem~1.1]{BR}. It includes bounded Lipschitz sets, with
+either convention for including their boundaries.
+\item A stable configuration $s$ is \emph{recurrent on $A$} if it passes
+Dhar's burning test on $A$, with the outside wired to the sink. In formulas,
+\begin{equation}\label{eq:burn}
+ \text{for every nonempty }D\subseteq A\text{ there exists }x\in D
+ \text{ with }s(x)\ge \deg_D(x):=\#\{y\in D:y\sim x\}.
+\end{equation}
+See \cite[Section~3]{BR} and \cite[Lemma~4.2]{H}. The finite wired
+multigraph is connected and bidirected before deleting the sink's outgoing
+edges. The singleton test excludes negative heights. On stable
+nonnegative configurations this agrees with reachability from the
+maximal stable state \cite[Theorem~2.9(ii), with uniform additions]{J}.
+We also use
+\eqref{eq:burn} by itself for configurations that need not be stable.
+\end{itemize}
+
+In the terminology suggested by \cite[Section~8.3]{BR}, define the event of
+being \emph{close to a recurrent configuration} by
+\begin{equation}\label{eq:close}
+ \Rec=\left\{\text{for every }0<\eps<1,\ 
+ s_{Q_n}\text{ is recurrent on }Q_{(1-\eps)n}
+ \text{ for all sufficiently large }n\right\}.
+\end{equation}
+This tests the result of stabilizing in the larger volume, then restricting.
+It implements the hypothesis used in \cite[Lemmas~6.4 and 6.5]{BR}.
+Equivalently, one can trim a layer of integer thickness $k_n=o(n)$
+and have recurrence on $Q_{n-k_n}$ eventually. Indeed,
+\eqref{eq:burn} passes to subsets, so one can use the least successful
+thickness, counting the empty interior as a success. If $\Prob(\Rec)=1$
+the thickness can even be deterministic. For $\eps=1/j$, $j\ge2$, choose
+increasing $N_j\to\infty$ so that failure at some $n\ge N_j$ has probability
+at most $2^{-j}$. Take $k_n=\lceil n/j\rceil$ for $N_j\le n<N_{j+1}$
+and use Borel--Cantelli.
+
+\begin{theorem}[The i.i.d.\ question]\label{thm:question}
+Let $\eta$ be bounded and i.i.d.\ on $\Z^2$, with integer values and
+$2\le\mathbb E\eta(0)\le3$. Suppose that almost surely the background
+is not stabilizable and is not close in the sense of \eqref{eq:close}.
+Then almost surely, for every bounded $W\subset\R^2$ with null boundary,
+\begin{equation}\label{eq:goal}
+ \lim_{n\to\infty} n^{-2}\sup_{x\in\Z^2}v_n^W(x)=0 .
+\end{equation}
+In particular $n^{-2}v_n^W([ny])\to0$ uniformly in $y\in\R^2$
+for any lattice rounding convention.
+\end{theorem}
+
+We prove the following stronger dichotomy. No mean or stabilizability
+assumption enters it. Write $\dist_\infty$ for distance in the maximum norm.
+
+\begin{theorem}\label{thm:dic}
+Let $\eta$ be a stationary ergodic field of integer heights on $\Z^d$,
+$d\ge2$, with $\abs{\eta}\le M$ almost surely for a deterministic $M$.
+Exactly one of the following alternatives holds on an event of probability
+one, with the choice determined by the law.
+\begin{enumerate}[label=\textup{(\roman*)},ref=\textup{(\roman*)}]
+\item\label{it:small} Equation \eqref{eq:goal} holds with $\Z^d$ in place
+of $\Z^2$, simultaneously for all bounded sets $W$ with null boundary.
+\item\label{it:large} There is a deterministic $c>0$ such that for every $L,\eps>0$
+and all sufficiently large $n$,
+\begin{equation}\label{eq:bulk}
+ w_A(z)\ge c\eps^2 n^2\qquad
+ \text{whenever }z\in A\subseteq Q_{Ln}
+ \text{ and }\dist_\infty(z,\Z^d\setminus A)\ge\eps n .
+\end{equation}
+\end{enumerate}
+In \ref{it:large}, $\Rec$ holds. The same recurrence conclusion holds
+for open stabilization of the cut-off boxes and for either boundary
+condition on balls or dilates of bounded sets. One can remove the sites
+within distance $k_n=o(n)$ of the lattice complement.
+\end{theorem}
+
+Thus even $\Prob(\Rec)<1$ suffices for the subquadratic conclusion.
+One can also test closeness on the open cut-off piles, since
+\ref{it:large} forces their interior recurrence as well. This decides
+the implication in \cite[Section~8.3]{BR} without classifying the
+candidate law in its Figure~5. Recurrence alone does not distinguish
+the two alternatives. For instance, the constant height $d$ is stable
+and passes \eqref{eq:burn} by maximizing the coordinate sum in $D$.
+
+\paragraph{Related results.}
+The notes \texttt{iid.pdf} and \texttt{independent-bounds.pdf}
+give a test for \ref{it:large} in a single finite box, a power saving
+in \ref{it:small} for Lipschitz sets and non-closeness for nonconstant
+i.i.d.\ heights of mean two. For heights bounded below by $-A$,
+\texttt{lower-endpoint.pdf} and \texttt{upper-endpoint.pdf} restrict
+possible bounded i.i.d.\ witnesses to \cref{thm:question} to means in
+$(2,3-\varepsilon_A]$ for some $\varepsilon_A>0$.
+
+\textbf{Theorem~\ref{thm:question} is non-vacuous.}
+Corollary~2 of \texttt{bounded-example.pdf} proves both hypotheses
+for bounded i.i.d.\ heights $2+U+B_{p_c}$ of mean $2+p_c\in(2,5/2]$.
+Here $U$ has probabilities proportional to $\binom{2m}{m+j}^2$
+at $-m\le j\le m$, for any sufficiently large fixed integer $m$.
+Use an independent Bernoulli layer $B_p$ and take $p_c$ to be the
+infimum of the $p$ giving \ref{it:large} in this family.
+This example uses negative initial heights. Corollary~2 of
+\texttt{open-example.pdf} gives failure of trimmed recurrence
+also for the open cut-off boxes. Theorem~1 of \texttt{parameter.pdf}
+gives $1/4096\le p_c\le13/50$ for $m\ge1024$.
+
+The extension in \texttt{iid-example.pdf} proves the
+dichotomy for i.i.d.\ input in the plane with finite fourth moment and
+gives an unbounded i.i.d.\ witness with all moments finite, using
+\texttt{uniform-recurrent.pdf}. The companion \texttt{examples.pdf}
+gives bounded stationary ergodic witnesses with correlations and
+arbitrarily slow subquadratic growth. No companion result is needed
+in the proof below.
+
+\paragraph{Idea of the proof.}
+We vary the supporting-slope construction of
+\cite[Section~4]{BR} by requiring the residual to pass \eqref{eq:burn}.
+This permits comparison with any stabilizer after an integer affine tilt.
+The maximal volume of slopes per site has an ergodic limit $m$.
+If $m>0$, near-maximizers must have a positive density of slopes in
+every macroscopic subcube. At a site with a small sink odometer,
+comparison forces nearby supporting planes to come close to the function
+again on a distant boundary. Slicing the slopes according to the face
+where this occurs gives too little volume. If $m=0$, a high open
+odometer would itself supply too many slopes in the interior of $W_n$.
+
+\section{Sandpile facts and the local mean estimate}\label{sec:facts}
+
+We use least action \cite[Proposition~3.1]{BR}. Any nonnegative integer
+function $w$ satisfying $\eta+\Delta w\le2d-1$ in $A$ bounds from above the
+toppling counts of every legal sequence confined to $A$. At a first
+attempt to exceed $w(x)$ the neighbours have toppled at most their
+respective bounds, so the height at $x$ is at most $2d-1$.
+In particular $w_A\le v_n^W$ on $A=W_n$ and the sink odometers increase
+under inclusion. The definition of stabilizability agrees with the one by
+exhaustive legal topplings \cite[Definition~7.2]{J}, extended to signed
+heights by the same rule. Stabilize successively
+in increasing boxes, retaining grains that leave each box for later stages. At the end
+of stage $n$ the cumulative counts are $w_{Q_n}$ by least action.
+Conversely the finite counts of any exhaustive stabilization give an
+upper bound by least action.
+
+Two elementary facts also handle signed heights.
+In any finite legal sequence, for any nonempty set $D$ of toppled sites,
+the site $x$ in $D$ whose last toppling occurs first ends with at least
+$\deg_D(x)$ grains. It is nonnegative just after that toppling and
+receives a grain from each of those neighbours afterwards. Thus a final
+stable configuration is recurrent on every subset of the toppled set
+(compare the connected case in \cite[Proposition~3.4]{BR}).
+
+For open stabilization from any finitely supported $\xi$, put
+$P=\sum_x\xi(x)^+$, where $a^+=\max(a,0)$. The set $T$ of sites toppled
+in any finite prefix satisfies
+\begin{equation}\label{eq:size}
+ \#T\le 2P.
+\end{equation}
+Indeed, each edge internal to $T$ contributes a grain at the endpoint
+whose last toppling was earlier. The sum of positive parts never increases,
+so there are at most $P$ such edges. Each component contains an initially
+unstable site, namely its first toppled vertex. There are at most $P$
+components, proving \eqref{eq:size}. All changes therefore lie in a fixed
+finite neighbourhood of the initial support. The second moment
+$\sum_x |x|_2^2\xi_t(x)$ of the current heights is bounded above there
+and increases by $2d$ per toppling. This proves termination.
+It also gives termination with a sink by allowing any legal prefix there
+to run on the full lattice with the exterior never toppled.
+Least action gives uniqueness.
+
+On a fixed set, passing
+\eqref{eq:burn} persists under additions and legal topplings. If a
+toppling at $x$ created a violating set $D$, it would have to contain $x$,
+could not be a singleton, and $D\setminus\{x\}$ would have violated
+\eqref{eq:burn} before the toppling.
+
+Here is a direct check of the reachability convention. The maximal stable
+state passes \eqref{eq:burn}, so any configuration reachable from it does
+too. Conversely, if $s$ passes, take $g(x)=N-|x|_2^2$ on $A$, zero
+elsewhere, with the integer $N$ so large that $N-|x|_2^2\ge0$ on $\cl A$.
+Then $\Delta g\le-2d$ in $A$ and $s-\Delta g\ge 2d-1$ there.
+Start from $s-\Delta g$ and perform the prescribed $g$ topplings.
+Indeed, while the remaining counts $h$ have positive maximum, the
+maximum set $D$ lies in $A$. At the site supplied by \eqref{eq:burn},
+$s-\Delta h\ge\deg_D+(2d-\deg_D)=2d$, so a prescribed toppling is legal.
+The procedure ends at $s$.
+
+For clarity, $\Rec$ is translation invariant. In a larger volume we may stabilize
+a smaller one first. Subsequent changes in a recurrent interior are
+additions and legal topplings there. For a fixed shift $a$, use
+$Q_{n-\nn a}\subset Q_n(a)$ and, for large $n$,
+$Q_{(1-\eps)n}(a)\subset Q_{(1-\eps/2)(n-\nn a)}$.
+This transfers \eqref{eq:close} to the shifted boxes, and conversely.
+Consequently $\Prob(\Rec)\in\{0,1\}$ by ergodicity.
+
+Write $\av_D f=(\#D)^{-1}\sum_{x\in D} f(x)$.
+We use the following discrete mean inequality, with an elementary
+verification in \cref{sec:mean}. All unspecified constants below may
+depend on $d,M$.
+
+\begin{lemma}\label{lem:mean}
+There exist an integer $K\ge 2$ and a constant $C\ge1$ depending only on $d$ such that
+for any integer $r\ge1$, if $f\ge0$ on $\cl{Q_{Kr}(z)}$ and
+$\Delta f\le b$ on $Q_{Kr}(z)$ for some $b\ge0$, then
+\begin{equation}\label{eq:mean}
+ \av_{Q_r(z)}f\le C\big(f(z)+b r^2\big).
+\end{equation}
+\end{lemma}
+
+\section{Supporting slopes and their spatial distribution}\label{sec:slopes}
+Call an integer function $u$ on $\cl A$ admissible on $A$ if
+its residual $\eta+\Delta u$ passes \eqref{eq:burn} there. No legality, sign or
+boundary data are imposed on $u$. By the singleton test
+$\Delta u\ge-M$. Admissibility restricts to every subset.
+For $x\in A$ put
+\[
+ S_A(u,x)=\{p\in\R^d: u(y)\le u(x)+p\cdot(y-x)
+                    \text{ for all }y\in\cl A\}.
+\]
+For $D\subseteq A$ write $S_A(u,D)=\bigcup_{x\in D}S_A(u,x)$, and define
+\begin{equation}\label{eq:mu}
+ \mu(A)=\sup_{u\ {\rm admissible\ on}\ A}\vol S_A(u,A),
+\end{equation}
+where $\vol$ denotes $d$-dimensional Lebesgue measure.
+Take $\mu(\varnothing)=0$. Large positive integer multiples of
+$|x|_2^2$ are admissible, since they can make the residual at least $2d$.
+
+The neighbour inequalities constrain each coordinate $p_i$ to
+$[u(x+e_i)-u(x),u(x)-u(x-e_i)]$. For a nonempty slope set the widths
+are nonnegative and sum to $-\Delta u(x)\le M$. Thus
+\begin{equation}\label{eq:bound}
+ 0\le \mu(A)\le M^d\# A .
+\end{equation}
+The slopes common to two distinct contact sites lie in a hyperplane,
+so volumes add over sites. Most importantly, for $D\subseteq A$,
+\begin{equation}\label{eq:restrict}
+ \vol S_A(u,D)\le \vol S_D(u,D)\le\mu(D)
+\end{equation}
+by restriction. Hence $\mu$ is subadditive over disjoint partitions.
+It is translation covariant and measurable, since it depends only on
+the finite array of heights in $A$.
+
+\begin{lemma}\label{lem:erg}
+There is a deterministic $m\ge0$ such that almost surely, simultaneously
+for all axis-parallel half-open cubes $B\subset\R^d$ with rational
+endpoints and positive side length,
+\begin{equation}\label{eq:erg}
+ n^{-d}\mu(B_n)\longrightarrow m\vol B,\qquad B_n=nB\cap\Z^d .
+\end{equation}
+If $u_n$ is admissible on $B_n$ and attains $\mu(B_n)$ up to $o(n^d)$,
+then for every such cube $D\subseteq B$,
+\begin{equation}\label{eq:density}
+ n^{-d}\vol S_{B_n}(u_n,D_n)\longrightarrow m\vol D.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the multiparameter subadditive ergodic theorem in the form
+\cite[Definitions~3.7, 3.10 and Theorem~3.11, p.~7]{CDSZ}, taking their
+$k=n=d$. To match its real
+half-open rectangles $I$ with a $\Z^d$ action, use
+\[
+ F(I,\eta)=\int_{[0,1)^d}\mu\big(\{x\in\Z^d:x+t\in I\}\big)\,dt .
+\]
+Work on the bounded configuration space with the law of $\eta$ and
+the ergodic group of shifts $T_z\eta(x)=\eta(x+z)$. The process is
+measurable, satisfies $F(I+z,\eta)=F(I,T_z\eta)$, and is subadditive
+by partitioning for each $t$. By \eqref{eq:bound} it is bounded between
+$0$ and $M^d\vol I$. Changing which faces belong to $I$ does not affect
+the integral. For half-open $I$ with integer endpoints it equals
+$\mu(I\cap\Z^d)$. The cited theorem gives an almost sure deterministic
+limit of $F(nB,\eta)/\vol(nB)$ for each fixed cube. For any two rational
+cubes take respective integer dilations giving integer endpoints and
+equal sides, and then all common integer multiples of these dilations.
+The two normalized quantities have the same distribution at each step
+by stationarity, so their deterministic limits agree. Denote this
+common limit by $m$.
+
+To pass to the lattice, take rational cubes $B^-,B^+$ with
+$\cl{B^-}\subset\operatorname{int}B$ and $\cl B\subset\operatorname{int}B^+$.
+For every sufficiently large $n$ and every $t\in[0,1)^d$,
+\[
+ (nB^--t)\cap\Z^d\ \subseteq\ B_n\ \subseteq\ (nB^+-t)\cap\Z^d .
+\]
+Use subadditivity and \eqref{eq:bound} on the two differences and
+integrate in $t$ to obtain
+\[
+ F(nB^+)-M^d\big(n^d\vol B^+-\#B_n\big)\le\mu(B_n)
+ \le F(nB^-)+M^d\big(\#B_n-n^d\vol B^-\big).
+\]
+Here $\int_{[0,1)^d}\#((I-t)\cap\Z^d)\,dt=\vol I$. Divide by $n^d$,
+take limits using $n^{-d}\#B_n\to\vol B$, and let $B^-,B^+$ approach $B$.
+All these limits hold simultaneously by countability.
+
+Finally partition $B$ into $D$ and finitely many rational half-open
+cubes by gridding the complement. On each piece \eqref{eq:restrict}
+bounds its contribution by its own $\mu$. The sum of these bounds
+and the total achieved volume agree up to $o(n^d)$ by \eqref{eq:erg}.
+Each piece must therefore attain its bound up to $o(n^d)$.
+\end{proof}
+
+We work henceforth on the single event of \cref{lem:erg}.
+
+\section{Positive limiting volume forces topplings throughout the interior}
+\label{sec:positive}
+
+\begin{lemma}\label{lem:slice}
+Let $A=Q_R(z)$, with $R$ a positive integer. Suppose $u$ is admissible
+on $A$ and $w\ge0$ on $\cl A$ satisfies $\eta+\Delta w\le 2d-1$ in $A$,
+with $w$ integer-valued. For any integer $r\ge1$ with $(2K+2)r\le R$,
+\begin{equation}\label{eq:slice}
+ \vol S_A(u,Q_r(z))\le C r^{d-1}
+       \left(1+\frac{w(z)+r^2}{R}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For any $k\in\Z^d$, $h(y)=u(y)-w(y)-k\cdot y$ attains its maximum over
+$\cl A$ on $\bd A$. Otherwise its maximum set $D\subseteq A$ is nonempty
+and integrality gives $\Delta h(x)\le -(2d-\deg_D(x))$ for all $x\in D$.
+Thus $\eta+\Delta u=\eta+\Delta w+\Delta h\le\deg_D-1$ on $D$, violating
+\eqref{eq:burn}. Rounding a real slope $p$ to the nearest integer vector
+costs at most $C R$ in differences on $\cl A$. Consequently
+\begin{equation}\label{eq:compare}
+ u(y)-w(y)-p\cdot y\le \max_{b\in\bd A}(u(b)-p\cdot b)+CR
+ \qquad(y\in\cl A),
+\end{equation}
+where we dropped $-w$ at the boundary.
+
+Let $U=Q_r(z)$, $S=S_A(u,U)$ and $p\in S$. Write $P_p$ for the affine
+function of slope $p$ supporting $u$ from above and touching at $x_p\in U$.
+The gap $f_p=P_p-u$ is nonnegative on $\cl A$, vanishes at $x_p$ and
+satisfies $\Delta f_p\le M$ in $A$. Apply \cref{lem:mean} at $x_p$ with
+radius $2r$, using $U\subseteq Q_{2r}(x_p)$ and $(2K+2)r\le R$. Also
+apply it at $z$ to $w$, since $\Delta w\le 2d-1+M$. This yields
+\begin{equation}\label{eq:avg}
+ \av_U f_p\le Cr^2,\qquad \av_U w\le C(w(z)+r^2).
+\end{equation}
+There are two consequences.
+First, $\av_U\abs{P_p-P_q}\le Cr^2$ for any $p,q\in S$, by adding the
+two gap bounds. Multiplying the affine difference by $y_i-z_i$ and
+averaging, symmetry gives
+\[
+  \abs{p_i-q_i}\,\frac{r(r+1)}3
+    \le r\,\av_U\abs{P_p-P_q}\le Cr^3 .
+\]
+Thus $S$ has diameter at most $Cr$.
+
+Second, \eqref{eq:compare} says
+$\min_{\bd A} f_p\le f_p(y)+w(y)+CR$ for every $y\in U$.
+Averaging gives, for a common $H$,
+\begin{equation}\label{eq:gap}
+ \min_{\bd A} f_p\le H:= C(w(z)+r^2+R) .
+\end{equation}
+Split $S$ into $2d$ possibly overlapping sets according to a face where
+the minimum is attained. These sets are measurable since contact and
+boundary comparisons involve only finitely many linear inequalities.
+On the face $b_i=z_i+R+1$, take slopes $p,q$ of the corresponding set
+that agree except in coordinate $i$, with $p_i>q_i$. Use a minimizing
+boundary point $b$ for $p$ on this face. Since $P_p(x_q)\ge P_q(x_q)$,
+\[
+ H\ge f_p(b)\ge P_p(b)-P_q(b)
+       \ge(p_i-q_i)(b_i-(x_q)_i)
+       \ge(p_i-q_i)(R+1-r).
+\]
+For the opposite face exchange $p$ and $q$. Every such one-dimensional
+section therefore has length at most $2H/R$. The projection onto the
+other coordinates has measure at most $(Cr)^{d-1}$ by the diameter bound.
+Integrating the sections and summing over faces proves \eqref{eq:slice}.
+\end{proof}
+
+\paragraph{Why the linear error is needed.}
+On $A=Q_R$ take $\eta=2d-1$, $w=0$ and
+$u(y)=\sum_i\min(0,y_i)$. The residual is $d-1+\#\{i:y_i\ne0\}$,
+which passes \eqref{eq:burn} by choosing a point of maximal $\ell^1$
+norm in each set. At that point only moves decreasing this norm can
+stay in the set. For $p=(1/2,\ldots,1/2)$ one has
+$u(y)-p\cdot y=-|y|_1/2$. The interior maximum exceeds the boundary
+maximum by $(R+1)/2$. Thus even for stable input the loss in
+\eqref{eq:compare} cannot generally be $o(R)$.
+
+\begin{prop}\label{prop:bulk}
+If $m>0$, then \eqref{eq:bulk} holds.
+\end{prop}
+
+\begin{proof}
+Fix $L,\eps>0$. Set $\rho=\tau\eps$ for a small $\tau>0$ to be
+chosen in terms of $m,d,M$ alone. Suppose along a sequence $n\to\infty$
+there are $A_n\subseteq Q_{Ln}$ and sites $z_n\in A_n$ at distance at
+least $\eps n$ from the complement, with $w_{A_n}(z_n)\le\rho^2 n^2$.
+Pass to a subsequence with $z_n/n\to a$. Choose a rational cube $B$
+containing $[-L-\eps,L+\eps]^d$ in its interior and take near-maximizers
+$u_n$ in \cref{lem:erg} on $B_n$, say within one unit of the supremum.
+Let $R=\lfloor\eps n/2\rfloor$ and $r=\lfloor\rho n\rfloor$. The cube
+$Q_R(z_n)$ lies in $A_n$ and
+$(2K+2)r\le R$ for all large $n$ if $\tau$ is small enough. Apply
+\cref{lem:slice} there with $w=w_{A_n}$. Restriction can only enlarge
+the slope sets, so
+\[
+ \limsup_{n\to\infty} n^{-d}\vol S_{B_n}(u_n,Q_r(z_n))
+       \le C\rho^{d+1}/\eps .
+\]
+But $Q_r(z_n)$ contains $D_n$ for all large $n$ for a fixed rational
+cube $D\subset B$ of side at least $\rho/2$ inside
+$a+(-3\rho/4,3\rho/4)^d$. Thus \eqref{eq:density} gives a lower limit
+at least $m(\rho/2)^d$. This would imply $m/2^d\le C\tau$.
+Choosing $\tau$ sufficiently small gives a contradiction and proves
+\eqref{eq:bulk} with $c=\tau^2$.
+\end{proof}
+
+\section{Zero limiting volume and the open pile}\label{sec:zero}
+\begin{prop}\label{prop:small}
+If $m=0$, then alternative \ref{it:small} of \cref{thm:dic} holds.
+\end{prop}
+
+\begin{proof}
+Fix $W$ and write $v=v_n^W$ and $h=\max_{\Z^d}v$. We show that
+$h\ge\delta n^2$ along a subsequence for a fixed $\delta>0$ is impossible.
+For this proof constants may also depend on $W$.
+
+\paragraph{Finding slopes with high contacts.}
+By \eqref{eq:size}, $\#\{v>0\}\le C_W n^d$. Choose an integer $J$ large
+enough that at least half the sites of every $Q_{Jn}(y)$ have $v=0$.
+Off $W_n$ we have $\Delta v\ge0$, since the initial height is zero and
+the final height there is nonnegative. Apply \cref{lem:mean} to $h-v$
+with $b=0$ wherever $Q_{KJn}(y)$ misses $W_n$. There
+\[
+ h/2\le \av_{Q_{Jn}(y)}(h-v)\le C(h-v(y)).
+\]
+Choose an integer $L$ with $W\subset(-L+KJ+1,L-KJ-1)^d$.
+Then $G=Q_{Ln}$ contains $W_n$ and $v\le(1-\gamma)h$ everywhere
+outside $G$, with $\gamma=1/(2C)$. In particular a global maximum lies in $G$.
+
+For $\nn p\le\lambda n$ with $\lambda=\gamma\delta/(4d(L+1))$,
+the oscillation of $p\cdot y$ on $\cl G$ is at most $\gamma\delta n^2/2$.
+Along the subsequence every maximizer of $v(y)-p\cdot y$ on $\cl G$ lies in $G$
+and has $v(y)\ge h/2$. Write $X=\{x\in G:v(x)\ge h/2\}$. We obtain
+\begin{equation}\label{eq:slopelower}
+ \vol S_G(v,X)\ge (2\lambda n)^d .
+\end{equation}
+Every contact outside $W_n$ contributes zero volume. Indeed, the
+neighbour interval widths sum to $-\Delta v\le0$ there. At any contact
+in $X\cap W_n$ the site has toppled, so the final height is nonnegative
+and the volume at that site is at most $M^d$.
+
+\paragraph{Localizing inside $W_n$.}
+We claim that a contact $x\in X\cap W_n$ has no zero of $v$ within distance
+$\alpha n$ for some $\alpha>0$ independent of $n$. In fact, let $P$
+be a supporting plane at $x$ over $\cl G$. In $G$ we have
+$\Delta(P-v)\le M$ because the final height is at least the minimum
+of zero and the initial height at each site. On the whole lattice
+$\Delta v\le 2d-1+M$ by stability. Since $W_n$ lies well inside $G$,
+take $\alpha$ small enough that $Q_{K r}(x)\subset G$ for
+$r=\lfloor\alpha n\rfloor$. By \cref{lem:mean} at $x$,
+$\av_{Q_r(x)}(P-v)\le Cr^2$. If $v(y)=0$ with $y\in Q_r(x)$, then
+\cref{lem:mean} at $y$ with radius $2r$ gives
+$\av_{Q_r(x)}v\le Cr^2$. Consequently
+\[
+ \delta n^2/2\le v(x)=P(x)=\av_{Q_r(x)}P\le Cr^2 ,
+\]
+which is impossible for sufficiently small $\alpha$.
+
+Partition $[-L,L)^d$ into finitely many rational half-open cubes of
+side $a<\alpha/2$, with $a$ arbitrarily small. Consider a cube $D$
+with $\cl D\subset W$. If $D_n\cap X$ contains
+a contact site, then every site of $D_n$ has toppled, by the claim
+and the choice of $a$. The final heights on $D_n$ equal $\eta+\Delta v$
+and pass \eqref{eq:burn} by last topplings. Hence by restriction
+and \cref{lem:erg},
+$\vol S_G(v,D_n\cap X)\le\mu(D_n)=o(n^d)$.
+With no such contact the left side is zero.
+
+For the remaining sites $x\in W_n$, the points $x/n$ lie in grid
+cubes meeting $W$ whose closures meet $\bd W$. Denote the union of
+these cubes by $E_a$. For each fixed grid, charging at most $M^d$
+per site in $(E_a)_n$ gives along the subsequence
+\[
+ (2\lambda)^d\le \limsup_{n\to\infty}n^{-d}\vol S_G(v,X)
+        \le M^d\vol E_a .
+\]
+Since $E_a$ lies within distance $a$ of the bounded null set $\bd W$
+in the maximum norm, the right side tends to zero as $a\downarrow0$,
+a contradiction. This argument applies to every $W$ on the
+same event of \cref{lem:erg}.
+\end{proof}
+
+\begin{proof}[Conclusion of the proofs of \cref{thm:dic,thm:question}]
+By \cref{prop:bulk,prop:small}, one alternative holds. They exclude each
+other by considering a cube about the origin and using $v_n^W\ge w_{W_n}$.
+In \ref{it:large}, for every fixed positive relative depth, all sites
+there topple eventually, under either boundary condition. Last topplings
+give recurrence throughout that interior. Letting the relative depth
+decrease to zero as in \cref{sec:statement} yields the claimed trimming.
+For a simultaneous deterministic choice apply that diagonal argument
+to \eqref{eq:bulk} with $L=j$ and $\eps=1/j$. For each $n,j$ the
+sets and sites in that test form a finite family.
+This proves \cref{thm:dic}. Since i.i.d.\ fields are stationary and
+ergodic and \ref{it:large} implies $\Prob(\Rec)=1$, \cref{thm:question}
+follows. Indeed, an invariant event $E$ can be approximated in probability
+by a cylinder, independent of a sufficiently distant translate of itself.
+Taking the approximation error to zero gives $\Prob(E)=\Prob(E)^2$.
+\end{proof}
+
+\clearpage
+\appendix
+\section{A discrete mean inequality}\label{sec:mean}
+\begin{proof}[Proof of \cref{lem:mean}]
+Translate $z$ to the origin. At each step of a walk from zero choose
+one coordinate uniformly and in it make a step $-1,0,1$ with probabilities
+$1/4,1/2,1/4$. Stop on reaching $\nn x=Kr$ or at time $T=16d^2r^2$,
+whichever comes first. Its one-step mean increment on $f$ is
+$\Delta f/(4d)$ before stopping, so the expected stopped value of $f$
+is at most $f(0)+Tb/(4d)$.
+
+We verify that each $y\in Q_r$ receives probability at least $c_d r^{-d}$
+at the stopping time for a fixed sufficiently large $K=K(d)$.
+With probability at least $3/4$ the numbers of choices of all coordinates
+lie between $8dr^2$ and $24dr^2$, by Chebyshev's inequality and a union bound.
+Condition on such a schedule. The one-dimensional walks are independent.
+For $8dr^2\le l\le24dr^2$ the probability to end at $a$ after $l$ steps
+is
+\[
+ p_l(a)=4^{-l}\binom{2l}{l+a}.
+\]
+This symmetric law has variance $l/2$ and mode zero. At least half
+its mass lies in $[-\sqrt l,\sqrt l]$ by Chebyshev's inequality, so
+$p_l(0)\ge c_d/r$. By reflection after the first visit to either
+specified endpoint, the mass of paths ending at $a$ which hit $Kr$ or
+$-Kr$ is at most $p_l(2Kr-a)+p_l(-2Kr-a)$. For $0\le i\le j\le l$,
+\[
+ \frac{p_l(j)}{p_l(i)}
+   =\prod_{s=i+1}^j\left(1-\frac{2s-1}{l+s}\right)
+   \le \exp\big(-(j^2-i^2)/(2l)\big).
+\]
+The product with $i=0$ is at least $1-j^2/l$ by subtracting the sum
+of the losses from one. Thus $p_l(a)\ge c'_d/r$ for $|a|\le r$.
+Probabilities outside $[-l,l]$ vanish. For $K$ large enough the
+two reflected terms together are at most $p_l(a)/2$ uniformly in
+$|a|\le r$. Multiplying the lower bounds over coordinates and removing
+the conditioning gives the asserted probability. Nonnegativity of $f$
+now bounds $c_d r^{-d}\sum_{Q_r} f$ by the expected stopped value,
+proving \eqref{eq:mean}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{1pt}
+\bibitem{BR}
+A. Bou-Rabee, \emph{Convergence of the random Abelian sandpile},
+\href{https://doi.org/10.1214/21-AOP1528}{Ann. Probab. \textbf{49} (2021), 3168--3196}.
+Numbering here follows the project manuscript \texttt{random\_piles.pdf}.
+\bibitem{CDSZ}
+F. Cagnetti, G. Dal Maso, L. Scardia and C. I. Zeppieri,
+\emph{Stochastic homogenisation of free-discontinuity problems},
+\href{https://arxiv.org/abs/1712.07272v1}{arXiv:1712.07272v1},
+Definitions 3.7, 3.10 and Theorem 3.11, p.~7.
+\bibitem{H}
+A. E. Holroyd, L. Levine, K. M\'esz\'aros, Y. Peres, J. Propp and D. B. Wilson,
+\emph{Chip-firing and rotor-routing on directed graphs},
+\href{https://arxiv.org/abs/0801.3306v4}{arXiv:0801.3306v4}, Lemma 4.2, p.~22.
+\bibitem{J}
+A. A. J\'arai, \emph{Sandpile models},
+\href{https://arxiv.org/abs/1401.0354v3}{arXiv:1401.0354v3},
+Theorem 2.9(ii), p.~9 and Definition 7.2, p.~65.
+\end{thebibliography}
+\section*{Provenance of this text}
+
+\textbf{How the text was produced.} It was written on 20 December 2026 by an AI agent (GPT-6.3 Astra) run by Ahmed Bou-Rabee. The text names unpublished notes of the same project in its paragraphs on related results and on an example where the first theorem is not empty; they are not in this repository, and no proof here uses them.
+
+\textbf{This copy.} It differs from the checked source only by three comment lines at the top, the label at the top of each page, the notice on page 1, this section and the document data. No statement and no proof was changed. The SHA-256 of the checked source is
+\begin{center}\footnotesize\texttt{27672c15e42074ecf968a997888baf3a7c1304a8dd34489fc7f15d1e612702dd}.\end{center}
+
+\textbf{What has been checked.} A separate AI agent checked the whole argument of this version and recorded the two main theorems as verified; the parts of its report on this text are in the file \texttt{subquadratic-check.md} beside it. The two theorems also have a Lean proof, in the folder \texttt{lean/odometer-growth} of the repository; the Lean code does not check the text. No person has verified the proofs.
+
+\textbf{How to cite this text.} Do not cite this text as a paper by Bou-Rabee, who is not its author. Cite it as an AI-generated text, with the repository and the version date:
+\begin{verbatim}
+@misc{ai-subquadratic,
+  author       = {{AI-generated text, unverified}},
+  title        = {Subquadratic odometers and recurrence in random
+                  Abelian sandpiles},
+  howpublished = {\url{https://github.com/nitromannitol/ARW-Critical}},
+  note         = {Produced with AI agents run by A. Bou-Rabee.
+                  Version of 20 December 2026},
+  year         = {2026}
+}
+\end{verbatim}
+The double braces around the author make BibTeX print it as a single label.
+
+\end{document}
