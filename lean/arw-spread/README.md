@@ -21,7 +21,8 @@ says that a box driven by added particles settles at the same density `ρ_c`. No
 positive sleep rate.
 
 The text states its theorem for activated random walk and for the stochastic sandpile, in every `d ≥ 1`. **The
-stochastic sandpile and dimension one are not in the theorem proved here.**
+stochastic sandpile and dimension one are not in the theorem proved here.** The theorem for the stochastic sandpile and
+`d ≥ 2` is proved in [`sandpile-spread`](../sandpile-spread).
 
 ## The theorem
 
@@ -132,7 +133,7 @@ that takes other statements as hypotheses. All of these are proved, and the file
 | Lemma 2.1 | `ArwStacks.GreenBasic_holds` | bounds on the Green function of a finite set; `d ≥ 2`. The bound on the exit time in continuous time is not stated |
 | Lemma 2.2 | `ArwStacks.HarmDiff_holds` | differences of order `j` of discrete harmonic functions, on cubes of side at least `4 · 2^(j−1)`; the text has side at least 4 |
 | Lemma 2.3 | `ArwPoint.walkConc_holds` | concentration of visit counts of independent walks; `d ≥ 2`, deterministic starting numbers. The Poisson case is not stated |
-| Lemma 2.4 | not proved | only the stochastic sandpile uses it |
+| Lemma 2.4 | not proved here | only the stochastic sandpile uses it; see [`sandpile-spread`](../sandpile-spread) |
 | Lemma 3.1 (i), existence | `ArwStacks.LeastExists_holds` | the equation for the jump counts has a least solution |
 | Lemma 3.1 (i), monotonicity | `ArwStacks.LeastMonotone_holds` | the least solution increases with the source |
 | Lemma 3.1 (i), restriction | `ArwStacks.LeastRestrict_holds` | the least solution on a subset |
@@ -165,7 +166,8 @@ that takes other statements as hypotheses. All of these are proved, and the file
 
 What the theorem does not cover:
 
-* The main theorem of the text for the stochastic sandpile.
+* The main theorem of the text for the stochastic sandpile. For `d ≥ 2` it is proved in
+  [`sandpile-spread`](../sandpile-spread).
 * Dimension one. In `arw-thermodynamic`, `densityTheoremAll` proves the concentration on cubes for every `d ≥ 1`.
 * Any process in continuous time, and `λ = ∞`. The statement is about stacks of instructions.
 * The values of `c` and `C`.

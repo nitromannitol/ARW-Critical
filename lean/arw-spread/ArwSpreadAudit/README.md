@@ -1,7 +1,8 @@
 # The statement with Mathlib only
 
 The theorem is the activated random walk half of the main theorem of the text, for `d ≥ 2`. It has no hypotheses beyond
-`d ≥ 2` and a finite sleep rate `lam > 0`. The half on the stochastic sandpile is not in it; see the main README.
+`d ≥ 2` and a finite sleep rate `lam > 0`. The half on the stochastic sandpile
+is in [`sandpile-spread`](../../sandpile-spread).
 
 It is restated here using nothing but Mathlib and proved from the library.
 [leanprover/comparator](https://github.com/leanprover/comparator) checks that what is proved from the library is what
