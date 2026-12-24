@@ -1,0 +1,110 @@
+name: arw-high-dimension comparator
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lean/arw-high-dimension/**'
+      - 'lean/critical-densities/**'
+      - 'lean/arw-point-source/**'
+      - 'lean/arw-stacks/**'
+      - 'lean/arw-thermodynamic/**'
+      - 'lean/arw-threshold/**'
+      - 'lean/arw-density/**'
+      - 'lean/arw-monotonicity/**'
+      - 'lean/arw-paired-d1/**'
+      - '.github/workflows/arw-high-dimension-comparator.yml'
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: lean/arw-high-dimension
+
+jobs:
+  comparator:
+    name: Comparator
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Install bubblewrap and raise the memory-map limit
+        shell: bash
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q bubblewrap
+          sudo sysctl -w vm.max_map_count=262144
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+
+      - name: Set up Lean and fetch the Mathlib cache
+        uses: leanprover/lean-action@v1
+        with:
+          build: false
+          lake-package-directory: lean/arw-high-dimension
+          use-mathlib-cache: false
+          use-github-cache: false
+
+      - name: Fetch the Mathlib cache, up to three tries
+        shell: bash
+        run: |
+          for i in 1 2 3; do
+            if lake exe cache get; then exit 0; fi
+            echo "The download of the Mathlib cache failed (try $i of 3)."
+            sleep 60
+          done
+          exit 1
+
+      - name: Challenge and solution state the same theorems
+        run: python3 -I scripts/check_pair.py
+
+      # `lake comparator` builds and exports the solution inside bubblewrap. The probe uses the same mounts and namespaces:
+      # an allowed write must succeed, and writes to a read-only directory, to `/` and to a covered directory must not get out.
+      - name: Prove the bubblewrap sandbox is enforcing
+        shell: bash
+        run: |
+          set -u
+          probe=$(mktemp -d "${RUNNER_TEMP:-/tmp}/sandbox-probe.XXXXXX")
+          outside=$(mktemp -d -p /var/tmp)
+          mkdir "$probe/ro" "$probe/rw"
+          sandboxed() {
+            bwrap --ro-bind / / --tmpfs /home --tmpfs /root --tmpfs /run/user --tmpfs /tmp --dev /dev --proc /proc \
+              --clearenv --ro-bind "$probe/ro" "$probe/ro" --bind "$probe/rw" "$probe/rw" --setenv PATH /usr/bin:/bin \
+              --unshare-all --die-with-parent --new-session --chdir "$probe/ro" -- /bin/sh -c "$1"
+          }
+          sandboxed "echo allowed > '$probe/rw/allowed'"
+          [ -e "$probe/rw/allowed" ] || { echo "The sandbox did not run the permitted command."; exit 1; }
+          for target in "$probe/ro/escaped" "$outside/escaped" "$probe/escaped"; do
+            sandboxed "echo escaped > '$target'" || true
+            if [ -e "$target" ]; then
+              echo "bubblewrap did NOT enforce: a write outside the sandbox succeeded."
+              exit 1
+            fi
+          done
+          echo "bubblewrap is enforcing: no write left the sandbox."
+          # The comparator's sandbox also holds the folders required by path, read-only, and no other folder.
+          scripts/sandbox_bwrap.sh "$probe/bwrap"
+          here=$(pwd -P)
+          with_dependency() {
+            "$probe/bwrap" --ro-bind / / --tmpfs /home --tmpfs /root --tmpfs /run/user --tmpfs /tmp --dev /dev \
+              --proc /proc --clearenv --ro-bind "$here" "$here" --setenv PATH /usr/bin:/bin \
+              --unshare-all --die-with-parent --new-session --chdir "$here" -- /bin/sh -c "$1"
+          }
+          for d in critical-densities arw-point-source arw-stacks arw-thermodynamic arw-threshold arw-density arw-monotonicity arw-paired-d1; do
+            dep=$(cd "../$d" && pwd -P)
+            with_dependency "test -r '$dep/lakefile.toml'" || { echo "The sandbox cannot read the required folder $d."; exit 1; }
+            if with_dependency "echo escaped > '$dep/escaped'" || [ -e "$dep/escaped" ]; then
+              echo "The required folder $d is writable in the sandbox."
+              exit 1
+            fi
+          done
+          with_dependency "test ! -e '$here/../aligned-rotor'" || { echo "The sandbox shows another folder."; exit 1; }
+          echo "The required folders are read-only in the sandbox, and no other folder is shown."
+
+      - name: Run the comparator
+        shell: bash
+        run: |
+          lake build
+          ./scripts/run_comparators.sh

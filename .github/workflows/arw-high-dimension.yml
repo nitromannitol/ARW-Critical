@@ -1,0 +1,70 @@
+name: arw-high-dimension
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lean/arw-high-dimension/**'
+      - 'lean/critical-densities/**'
+      - 'lean/arw-point-source/**'
+      - 'lean/arw-stacks/**'
+      - 'lean/arw-thermodynamic/**'
+      - 'lean/arw-threshold/**'
+      - 'lean/arw-density/**'
+      - 'lean/arw-monotonicity/**'
+      - 'lean/arw-paired-d1/**'
+      - '.github/workflows/arw-high-dimension.yml'
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: lean/arw-high-dimension
+
+jobs:
+  build:
+    name: Build, warnings, axioms
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Lean and fetch the Mathlib cache
+        uses: leanprover/lean-action@v1
+        with:
+          build: false
+          lake-package-directory: lean/arw-high-dimension
+          use-mathlib-cache: false
+          use-github-cache: false
+
+      - name: Fetch the Mathlib cache, up to three tries
+        shell: bash
+        run: |
+          for i in 1 2 3; do
+            if lake exe cache get; then exit 0; fi
+            echo "The download of the Mathlib cache failed (try $i of 3)."
+            sleep 60
+          done
+          exit 1
+
+      - name: Forbidden tokens
+        run: python3 -I scripts/forbidden.py HighDimSeeded
+
+      - name: Build, with no warning in this repository
+        shell: bash
+        run: |
+          set -o pipefail
+          lake build HighDimSeeded 2>&1 | tee build.log
+          if grep -E '^(warning|error): ([^ :]*/)?HighDimSeeded[./]' build.log; then
+            echo "The build must have no warnings and no errors."
+            exit 1
+          fi
+
+      - name: Axioms of every theorem
+        run: python3 -I scripts/check_axioms.py
+
+      - name: Challenge and solution state the same theorems
+        run: python3 -I scripts/check_pair.py
