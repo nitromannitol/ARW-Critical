@@ -12,17 +12,17 @@ open ArwMonotonicity ArwDensity
 namespace ArwStacks
 
 /-- `S1b1`. -/
-theorem S1b1_holds (ha : S1a) (hf : S1f) (hinv : InverseEstimate.{0, 0}) (hgreen : GreenBasic)
+theorem S1b1_holds (ha : S1a) (hf : S1f) (hinv : InverseEstimate.{0, 0}) (hgreen : GreenBasicAll)
     (htr : GridTransient) : S1b1 := by
   intro d _ hd K0 c2 ε τ hK0 hε hτ
   obtain ⟨C, hC, HI⟩ := hinv
   obtain ⟨C0, hC0, HG⟩ := hgreen d hd
-  obtain ⟨r0, hr0, HF⟩ := hf d K0 C C0 c2 ε τ (le_trans (by norm_num : 1 ≤ 2) hd) hK0 hC hC0 hε hτ
+  obtain ⟨r0, hr0, HF⟩ := hf d K0 C C0 c2 ε τ hd hK0 hC hC0 hε hτ
   refine ⟨r0, hr0, ?_⟩
   intro r N hr hrN hN z0 V hV ν hν t η B hB1 hB2 hh
   have hN1 : 1 ≤ N := le_trans hr0 (le_trans hr hrN)
   obtain ⟨hv, hΛε, hΛB, hprob, -⟩ := HF r N hr hrN hN B hB1 hB2
-  set g : ℝ := max 1 (C0 * Real.log (2 * N)) with hg
+  set g : ℝ := max 1 (C0 * gBound d N) with hg
   set v : ℝ := (2 * d + 5) * Real.log (2 * N) with hvdef
   set Λ : ℝ := C * (Real.sqrt (B * g * v) + g * v) with hΛ
   obtain ⟨hgreq, hsym, -⟩ := ha d V

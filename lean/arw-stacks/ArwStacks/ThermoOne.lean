@@ -54,18 +54,18 @@ theorem OneConfig_of (hMany : Many) : OneConfig := by
   refine ⟨δt, hδt, r0, fun r hr hDet p hp hfac ξ => ?_⟩
   have hr1 : 1 ≤ r := hr0.trans hr
   obtain ⟨EA, -, hbound, hone⟩ :=
-    H r (r ^ (d + 2)) hr (Nat.one_le_pow _ _ hr1) (Or.inr le_rfl) ξ
-  set E : Set (cube d (r ^ (d + 2)) → Bool) :=
-    {η | (∀ x, |pot d (cube d (r ^ (d + 2))) (fun y => bitReal (η y) - bitReal (ξ y)) x|
-      ≤ ε * (r : ℝ) ^ 2) ∧ δ < σ * dev d (cube d (r ^ (d + 2))) ρ η} with hEdef
+    H r (bigSide d r) hr (hr1.trans (le_bigSide d hr1)) (Or.inr le_rfl) ξ
+  set E : Set (cube d (bigSide d r) → Bool) :=
+    {η | (∀ x, |pot d (cube d (bigSide d r)) (fun y => bitReal (η y) - bitReal (ξ y)) x|
+      ≤ ε * (r : ℝ) ^ 2) ∧ δ < σ * dev d (cube d (bigSide d r)) ρ η} with hEdef
   rcases E.eq_empty_or_nonempty with hE | ⟨η0, hη0⟩
   · rw [hE, measure_empty]
     exact zero_le
   -- a family which depends on `ξ` only and has as many members as possible
   let good : Finset (Site d) → Prop := fun Z =>
-    (∀ z ∈ Z, ArwDensity.shift d z (cube d r) ⊆ cube d (r ^ (d + 2))) ∧
+    (∀ z ∈ Z, ArwDensity.shift d z (cube d r) ⊆ cube d (bigSide d r)) ∧
     (Z : Set (Site d)).PairwiseDisjoint (fun z => ArwDensity.shift d z (cube d r)) ∧
-    ∀ z ∈ Z, ∀ h : ArwDensity.shift d z (cube d r) ⊆ cube d (r ^ (d + 2)),
+    ∀ z ∈ Z, ∀ h : ArwDensity.shift d z (cube d r) ⊆ cube d (bigSide d r),
       c / 2 ≤ dPos r (ArwDensity.shift d z (cube d r))
         (σ • fun x => bitReal (res d h ξ x) - ρ)
   obtain ⟨Z0, hsub, hdis, hcard, hgood⟩ :=
@@ -73,7 +73,7 @@ theorem OneConfig_of (hMany : Many) : OneConfig := by
   have h0 : (0 : Site d) ∈ cube d r := by
     simp only [cube, Fintype.mem_piFinset, Finset.mem_Ico, Pi.zero_apply]
     exact fun _ => ⟨le_rfl, by exact_mod_cast hr1⟩
-  have hZ0 : Z0 ∈ (cube d (r ^ (d + 2))).powerset.filter good := by
+  have hZ0 : Z0 ∈ (cube d (bigSide d r)).powerset.filter good := by
     refine Finset.mem_filter.2 ⟨Finset.mem_powerset.2 fun z hz => hsub z hz ?_, hsub, hdis, hgood⟩
     exact Finset.mem_map.2 ⟨0, h0, by simp⟩
   obtain ⟨Z, hZ, hmax⟩ := Finset.exists_max_image _ Finset.card ⟨Z0, hZ0⟩
@@ -107,7 +107,7 @@ theorem OneConfig_of (hMany : Many) : OneConfig := by
     · refine hneg.trans (add_le_add (measure_mono fun ζ hζ => key ζ ?_) le_rfl)
       rw [h1, dPos_neg]
       exact hζ
-  have hn : ⌈δ / 2 * ((r ^ (d * (d + 1)) : ℕ) : ℝ)⌉₊ ≤ Z.card :=
+  have hn : ⌈δ / 2 * ((manyCount d r : ℕ) : ℝ)⌉₊ ≤ Z.card :=
     Nat.ceil_le.2 (hcard.trans (Nat.cast_le.2 (hmax Z0 hZ0)))
   refine hE2.trans (mul_le_mul_right ?_ 2)
   refine (Finset.prod_le_prod hfactor).trans ?_

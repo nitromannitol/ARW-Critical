@@ -8,6 +8,7 @@ translated so that the given site is the origin.
 import ArwStacks.Green
 import ArwStacks.GreenOrder
 import ArwStacks.GreenPot
+import ArwStacks.DiagLine
 import LatticeProb.Walk.GreenAndPotential.KilledGreenDiagonal
 
 open ArwMonotonicity ArwDensity
@@ -126,9 +127,16 @@ end GreenBound
 
 open GreenBound in
 /-- The last inequality of `l:green_basic`. -/
-theorem GreenDiag_holds (d : ℕ) (hd : 2 ≤ d) : ∃ C : ℝ, 0 < C ∧ ∀ m : ℕ, 1 ≤ m →
+theorem GreenDiag_holds (d : ℕ) (hd : 1 ≤ d) : ∃ C : ℝ, 0 < C ∧ ∀ m : ℕ, 1 ≤ m →
     ∀ (z : Site d) (V : Finset (Site d)), V ⊆ ArwDensity.shift d z (cube d m) →
-      ∀ j : V, greenMat d V j j ≤ C * Real.log (2 * (m : ℝ)) := by
+      ∀ j : V, greenMat d V j j ≤ C * gBound d m := by
+  by_cases hd1 : d = 1
+  · subst hd1
+    refine ⟨2, two_pos, fun m hm z V hV j => ?_⟩
+    rw [gBound_one]
+    exact DiagLine_holds m hm z V hV j
+  have hd2 : 2 ≤ d := by omega
+  simp only [gBound, ite_eq_right hd1]
   have hlog2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
   -- the library bound, uniformly in the dimension
   have hlib : ∃ C : ℝ, 0 < C ∧ ∀ m : ℕ, 1 ≤ m → ∀ B : Finset (Site d),

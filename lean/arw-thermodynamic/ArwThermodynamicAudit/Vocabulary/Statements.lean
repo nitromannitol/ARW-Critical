@@ -1,8 +1,7 @@
 /-
-The definitions of the library Activated-Random-Walk-Monotonicity (commit 3e9e292e1ab8) that the statements of the
-challenge use, restated under their library names. This file imports only Mathlib. The code is copied from
-`ArwMonotonicity/Statements.lean`, `ArwMonotonicity/Absorption.lean` and `ArwMonotonicity/BStatements.lean` of that
-library, and the comparator rejects the solution if a definition used by a statement differs.
+The definitions of the module `ArwMonotonicity/Statements.lean` (library Activated-Random-Walk-Monotonicity, commit
+3e9e292e1ab8) that the statement of the challenge uses, restated under their library names. The code is copied from
+that module, and the comparator rejects the solution if a definition used by the statement differs.
 -/
 import Mathlib
 
@@ -101,10 +100,6 @@ def Adj {d : ℕ} (x y : Site d) : Prop := ∑ k, (x k - y k).natAbs = 1
 
 instance {d : ℕ} (x y : Site d) : Decidable (Adj x y) := by unfold Adj; infer_instance
 
-/-- The neighbour of `x` in direction `k`, up or down. -/
-def nbr {d : ℕ} (x : Site d) (p : Fin d × Bool) : Site d :=
-  Function.update x p.1 (x p.1 + if p.2 then 1 else -1)
-
 /-- The wired network on `V`: symmetric nearest-neighbour walk, constant sleep
 rate `lam`, particles killed on leaving `V`. -/
 noncomputable def grid (d : ℕ) (lam : ℝ) (V : Finset (Site d)) : Data V :=
@@ -113,41 +108,5 @@ noncomputable def grid (d : ℕ) (lam : ℝ) (V : Finset (Site d)) : Data V :=
 /-- `π_V`: one active particle at every site of `V`, then stabilize. -/
 noncomputable def wired (d : ℕ) (lam : ℝ) (V : Finset (Site d)) : (V → Bool) → ℝ :=
   law (grid d lam V) (fun _ => 1)
-
-/-! ### Instructions used one at a time -/
-
-/-- The probability that the next instruction at `i` is a sleep attempt. -/
-noncomputable def sleepProb (N : Data V) (i : V) : ℝ := N.lam i / (1 + N.lam i)
-
-/-- Use one instruction at `i`, acting on functions of the state. -/
-noncomputable def topple (N : Data V) (i : V) (f : Conf V → ℝ) (η : Conf V) : ℝ :=
-  sleepProb N i * f (attempt η i) + (1 - sleepProb N i) *
-    (∑ j, N.P i j * f (jump η i j) + (1 - ∑ j, N.P i j) * f (leave η i))
-
-/-! ### Stabilization of a set of sites -/
-
-/-- No site of `W` is active. Sites outside `W` are held. -/
-def StableOn (W : Finset V) (η : Conf V) : Prop := ∀ i ∈ W, actives (η i) = 0
-
-instance (W : Finset V) (η : Conf V) : Decidable (StableOn W η) := by
-  unfold StableOn; infer_instance
-
-/-- One instruction at some chosen active site of `W`, if there is one. -/
-noncomputable def ostep (N : Data V) (W : Finset V) (f : Conf V → ℝ) (η : Conf V) : ℝ :=
-  open Classical in
-  if h : ∃ i, i ∈ W ∧ 0 < actives (η i) then topple N h.choose f η else f η
-
-/-- `f` on the states which are stable on `W`, zero elsewhere. -/
-noncomputable def onStable (W : Finset V) (f : Conf V → ℝ) (η : Conf V) : ℝ :=
-  if StableOn W η then f η else 0
-
-/-- Mean of `f` over the final state when the sites of `W` are stabilized from `η`. -/
-noncomputable def stab (N : Data V) (W : Finset V) (f : Conf V → ℝ) (η : Conf V) : ℝ :=
-  limUnder atTop fun n => (ostep N W)^[n] (onStable W f) η
-
-/-- Probability that at least `k` instructions are used at `x`, stabilizing `U` in between. -/
-noncomputable def reachX (N : Data V) (x : V) (U : Finset V) : ℕ → Conf V → ℝ
-  | 0 => fun _ => 1
-  | k + 1 => stab N U (fun ζ => if 0 < actives (ζ x) then topple N x (reachX N x U k) ζ else 0)
 
 end ArwMonotonicity

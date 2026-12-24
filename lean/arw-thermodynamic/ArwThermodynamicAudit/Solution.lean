@@ -15,14 +15,14 @@ namespace ArwThermodynamicAudit
 `n^d` differs from `rhoC` by more than `δ` with probability at most `exp (-c n^d)`, for all large `n`. There is exactly
 one such law. -/
 theorem density_theorem :
-  ∀ (d : ℕ) (lam : ℝ), 2 ≤ d → 0 < lam →
+  ∀ (d : ℕ) (lam : ℝ), 1 ≤ d → 0 < lam →
     (rhoC d lam : ℝ) ∈ Set.Icc (0 : ℝ) 1 ∧
       (∀ n : ℕ, 1 ≤ n → ∃! p, IsStationary d lam (cube d n) p) ∧
       ∀ δ : ℝ, 0 < δ → ∃ c : ℝ, 0 < c ∧ ∃ n0 : ℕ, 1 ≤ n0 ∧ ∀ n : ℕ, n0 ≤ n →
         ∀ p, IsStationary d lam (cube d n) p →
           ∑ x ∈ Finset.univ.filter (fun x => δ < |(occ x : ℝ) / (n : ℝ) ^ d - rhoC d lam|), p x
             ≤ Real.exp (-c * (n : ℝ) ^ d) := by
-  exact ArwThermodynamic.densityTheorem
+  exact ArwThermodynamic.densityTheoremAll
 
 /-- The threshold is positive, so it is not the value `0` which Lean gives to the supremum of an unbounded set. -/
 theorem threshold_pos :
@@ -35,7 +35,7 @@ theorem threshold_pos :
 differs from `ρ` by more than `δ` with probability at most `exp (-c n^d)`, for all large `n`. It is not claimed that
 `ρ` is a critical density. -/
 theorem sandpile_density_theorem :
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∃ ρ ∈ Set.Icc (0 : ℝ) 1,
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∃ ρ ∈ Set.Icc (0 : ℝ) 1,
     (∀ n : ℕ, 1 ≤ n → ∃! p : (cube d n → Bool) → ℝ, Sandpile.IsStationary p) ∧
     ∀ δ : ℝ, 0 < δ → ∃ c : ℝ, 0 < c ∧ ∃ n0 : ℕ, 1 ≤ n0 ∧ ∀ n : ℕ, n0 ≤ n →
       ∀ p : (cube d n → Bool) → ℝ, Sandpile.IsStationary p →

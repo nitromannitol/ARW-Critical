@@ -69,7 +69,7 @@ end GreenBound
 
 open GreenBound in
 /-- The first bound of `l:green_basic`. -/
-theorem GreenPot_holds (d : ℕ) (hd : 2 ≤ d) : ∃ C : ℝ, 0 < C ∧ ∀ m : ℕ, 1 ≤ m →
+theorem GreenPot_holds (d : ℕ) (hd : 1 ≤ d) : ∃ C : ℝ, 0 < C ∧ ∀ m : ℕ, 1 ≤ m →
     ∀ (z : Site d) (V : Finset (Site d)), V ⊆ ArwDensity.shift d z (cube d m) →
       ∀ i : V, pot d V (fun _ => 1) i ≤ C * (m : ℝ) ^ 2 := by
   have : NeZero d := ⟨by omega⟩

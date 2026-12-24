@@ -86,7 +86,7 @@ text. `V = cube d N`, the cubes of the collection are `ArwDensity.shift d z (cub
 def TestFrom (d : ℕ) [NeZero d] (C : ℝ) (ν : ∀ V : Finset (Site d), Measure (Bits V)) : Prop :=
   ∀ K0 : ℕ, 1 ≤ K0 → ∀ ε : ℝ, 0 < ε → ε < 1 →
   ∃ δ : ℕ → ℝ, (∀ r, 0 ≤ δ r) ∧ Tendsto δ atTop (𝓝 0) ∧ ∃ r0 : ℕ, 1 ≤ r0 ∧
-  ∀ r N : ℕ, r0 ≤ r → 1 ≤ N → (N ≤ K0 * r ∨ N ≤ r ^ (d + 2)) →
+  ∀ r N : ℕ, r0 ≤ r → 1 ≤ N → (N ≤ K0 * r ∨ N ≤ bigSide d r) →
   ∀ ξ : cube d N → Bool,
   ∃ EA : ∀ z : Site d, Set (Env fun _ : ArwDensity.shift d z (cube d r) => Fin d × Bool),
     (∀ z, MeasurableSet (EA z)) ∧
@@ -112,12 +112,12 @@ def TestFrom (d : ℕ) [NeZero d] (C : ℝ) (ν : ∀ V : Finset (Site d), Measu
 
 /-- Activated random walk. The constant depends on the dimension only. -/
 def TestARW : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∃ C : ℝ, 0 < C ∧ ∀ lam : ℝ, 0 < lam →
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∃ C : ℝ, 0 < C ∧ ∀ lam : ℝ, 0 < lam →
     TestFrom d C fun _ => iidBits fun _ => lam / (1 + lam)
 
 /-- Stochastic sandpile. -/
 def TestSSM : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∃ C : ℝ, 0 < C ∧ TestFrom d C fun _ => parityBits
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∃ C : ℝ, 0 < C ∧ TestFrom d C fun _ => parityBits
 
 /-! ### The quadratic approximation `l:good` (l.546-555) -/
 
@@ -125,7 +125,7 @@ def TestSSM : Prop :=
 at most `2` on the middle half of at least half of the subcubes. `N = 2^n`, the subcubes have side
 `2^(n-j)` and are indexed by `k ∈ cube d (2^j)`. -/
 def GoodScale : Prop :=
-  ∀ d : ℕ, 2 ≤ d → ∀ τ : ℝ, 0 < τ → ∃ J N0 : ℕ, 1 ≤ J ∧
+  ∀ d : ℕ, 1 ≤ d → ∀ τ : ℝ, 0 < τ → ∃ J N0 : ℕ, 1 ≤ J ∧
     ∀ n : ℕ, N0 ≤ 2 ^ n → ∀ η : cube d (2 ^ n) → Bool,
       ∃ j < J, j ≤ n ∧ ∃ K ⊆ cube d (2 ^ j), (2 ^ j) ^ d ≤ 2 * K.card ∧
         ∀ k ∈ K, ∃ p : MvPolynomial (Fin d) ℝ, p.totalDegree ≤ 2 ∧
@@ -145,8 +145,13 @@ def FirstARW : Prop :=
   ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ lam : ℝ, 0 < lam →
     FirstFrom d fun _ => iidBits fun _ => lam / (1 + lam)
 
+/-- `FirstARW` in every dimension. -/
+def FirstARWAll : Prop :=
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ lam : ℝ, 0 < lam →
+    FirstFrom d fun _ => iidBits fun _ => lam / (1 + lam)
+
 def FirstSSM : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → FirstFrom d fun _ => parityBits
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → FirstFrom d fun _ => parityBits
 
 /-! ### From the stacks to the finite chain (l.353) -/
 

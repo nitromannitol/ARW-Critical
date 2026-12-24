@@ -53,7 +53,7 @@ theorem InverseEstimate_holds : InverseEstimate.{u, v} :=
       ZeroBitTest_holds net
 
 theorem s1Rows : S1Rows where
-  green := GreenBasic_holds
+  green := GreenBasicAll_holds
   transient := GridTransient_holds
   bits _ _ := BitLawsStationary_holds _
   meas _ _ _ := AllMeasurable_holds _
@@ -67,8 +67,8 @@ theorem s1Rows : S1Rows where
 theorem s1Pieces : S1Pieces where
   a := S1a_holds GridNetWalk_holds
   f := S1f_holds
-  b1 ha hf := S1b1_holds ha hf InverseEstimate_holds GreenBasic_holds GridTransient_holds
-  b2 hf := S1b2_holds hf (fun _ _ _ => PopTail_holds _) GreenBasic_holds GridTransient_holds
+  b1 ha hf := S1b1_holds ha hf InverseEstimate_holds GreenBasicAll_holds GridTransient_holds
+  b2 hf := S1b2_holds hf (fun _ _ _ => PopTail_holds _) GreenBasicAll_holds GridTransient_holds
   b3 ha h1 h2 := S1b3_holds ha h1 h2 s1Rows.popLaw (fun _ _ _ => PopCompare_holds _) s1Rows.least
     s1Rows.terminal GridTransient_holds s1Rows.meas s1Rows.popStops
   c1 := S1c1_holds (fun _ _ _ => LeastRestrict_holds _) fun _ _ _ => LeastMonotone_holds _

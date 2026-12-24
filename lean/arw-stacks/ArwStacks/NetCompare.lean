@@ -14,10 +14,10 @@ namespace ArwStacks
 
 open PotentialNetCut
 
-private lemma abs_pot_le (d : ℕ) (hd : 2 ≤ d) :
+private lemma abs_pot_le (d : ℕ) (hd : 1 ≤ d) :
     ∃ C : ℝ, 0 < C ∧ ∀ m : ℕ, 1 ≤ m → ∀ (z : Site d) (v : ArwDensity.shift d z (cube d m) → ℝ),
       (∀ i, |v i| ≤ 1) → ∀ i, |pot d (ArwDensity.shift d z (cube d m)) v i| ≤ C * (m : ℝ) ^ 2 := by
-  obtain ⟨C, hC, h⟩ := GreenBasic_holds d hd
+  obtain ⟨C, hC, h⟩ := GreenBasicAll_holds d hd
   refine ⟨C, hC, fun m hm z v hv i => ?_⟩
   obtain ⟨hpot, hgreen⟩ := h m hm z _ subset_rfl
   refine le_trans ?_ (hpot i)

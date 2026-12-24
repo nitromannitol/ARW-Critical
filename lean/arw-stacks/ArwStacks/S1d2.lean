@@ -18,7 +18,7 @@ theorem S1d2_holds (ha : S1a)
   intro d _ hd r hr z0 A hA ξ m k ε ω hε hε1 hmk hpotA hk hEv hgm hgp hpops hleast ω' tm tp v
   set net := gridNet d A with hnet
   set err : ℝ := ε * (r : ℝ) ^ 2 with herr
-  have hd1 : (1 : ℝ) ≤ d := by exact_mod_cast le_trans (by norm_num : 1 ≤ 2) hd
+  have hd1 : (1 : ℝ) ≤ d := by exact_mod_cast hd
   have hr0 : (0 : ℝ) < r := by exact_mod_cast hr
   have hr2 : (0 : ℝ) < (r : ℝ) ^ 2 := pow_pos hr0 2
   have herr0 : 0 ≤ err := by positivity

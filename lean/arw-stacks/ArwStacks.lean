@@ -36,6 +36,9 @@ import ArwStacks.GoodScaleAll
 import ArwStacks.GoodScaleCut
 import ArwStacks.Green
 import ArwStacks.GreenBasic
+import ArwStacks.Sides
+import ArwStacks.DiagLine
+import ArwStacks.KappaLine
 import ArwStacks.GreenDiag
 import ArwStacks.GreenFreeAll
 import ArwStacks.GreenFreeCut
@@ -157,6 +160,7 @@ import ArwStacks.ThermoBadCubes
 import ArwStacks.ThermoCut
 import ArwStacks.ThermoDelete
 import ArwStacks.ThermoDetRatio
+import ArwStacks.ThermoDetRatioLine
 import ArwStacks.ThermoGridBound
 import ArwStacks.ThermoGridFacts
 import ArwStacks.ThermoMany
@@ -164,5 +168,6 @@ import ArwStacks.ThermoMoved
 import ArwStacks.ThermoOne
 import ArwStacks.ThermoRate
 import ArwStacks.ThermoRoot
+import ArwStacks.ThermoLineRows
 import ArwStacks.ThermoSeparated
 import ArwStacks.ZeroBitTest

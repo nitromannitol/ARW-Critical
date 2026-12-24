@@ -37,21 +37,19 @@ lemma corner_injective {r : ℕ} (hr : 1 ≤ r) : Function.Injective (corner (d 
   have h0 : (r : ℤ) ≠ 0 := by omega
   exact mul_left_cancel₀ h0 (congrFun h i)
 
-lemma small_sub {r : ℕ} {k : Site d} (hk : k ∈ cube d (r ^ (d + 1))) :
-    ArwDensity.shift d (corner r k) (cube d r) ⊆ cube d (r ^ (d + 2)) := by
+lemma small_sub {r q : ℕ} {k : Site d} (hk : k ∈ cube d q) :
+    ArwDensity.shift d (corner r k) (cube d r) ⊆ cube d (r * q) := by
   intro x hx
   rw [mem_cube_iff]
   intro i
   have h1 := mem_shift_iff.1 hx i
   have h2 := mem_cube_iff.1 hk i
   unfold corner at h1
-  have h3 : (r : ℤ) * (k i + 1) ≤ (r : ℤ) * ((r ^ (d + 1) : ℕ) : ℤ) :=
+  have h3 : (r : ℤ) * (k i + 1) ≤ (r : ℤ) * (q : ℤ) :=
     mul_le_mul_of_nonneg_left (by omega) (Int.natCast_nonneg r)
-  have h4 : ((r ^ (d + 2) : ℕ) : ℤ) = (r : ℤ) * ((r ^ (d + 1) : ℕ) : ℤ) := by
-    push_cast
-    ring
   have h5 : 0 ≤ (r : ℤ) * k i := mul_nonneg (Int.natCast_nonneg r) h2.1
   rw [mul_add, mul_one] at h3
+  rw [Nat.cast_mul]
   omega
 
 lemma small_disjoint {r : ℕ} {k k' : Site d} (h : k ≠ k') :
@@ -73,9 +71,9 @@ lemma small_disjoint {r : ℕ} {k k' : Site d} (h : k ≠ k') :
   omega
 
 /-- The small cubes cover the large one. -/
-lemma small_cover {r : ℕ} (hr : 1 ≤ r) :
-    cube d (r ^ (d + 2))
-      = (cube d (r ^ (d + 1))).biUnion fun k => ArwDensity.shift d (corner r k) (cube d r) := by
+lemma small_cover {r q : ℕ} (hr : 1 ≤ r) :
+    cube d (r * q)
+      = (cube d q).biUnion fun k => ArwDensity.shift d (corner r k) (cube d r) := by
   refine Finset.Subset.antisymm (fun x hx => ?_) (Finset.biUnion_subset.2 fun k hk => small_sub hk)
   have hr0 : (0 : ℤ) < r := by omega
   rw [Finset.mem_biUnion]
@@ -90,9 +88,9 @@ lemma small_cover {r : ℕ} (hr : 1 ≤ r) :
     rw [h]
     exact ⟨Int.emod_nonneg _ hr0.ne', Int.emod_lt_of_pos _ hr0⟩
 
-lemma sum_small {r : ℕ} (hr : 1 ≤ r) (f : Site d → ℝ) :
-    ∑ x ∈ cube d (r ^ (d + 2)), f x
-      = ∑ k ∈ cube d (r ^ (d + 1)), ∑ x ∈ ArwDensity.shift d (corner r k) (cube d r), f x := by
+lemma sum_small {r q : ℕ} (hr : 1 ≤ r) (f : Site d → ℝ) :
+    ∑ x ∈ cube d (r * q), f x
+      = ∑ k ∈ cube d q, ∑ x ∈ ArwDensity.shift d (corner r k) (cube d r), f x := by
   rw [small_cover hr, Finset.sum_biUnion]
   exact fun k _ k' _ h => small_disjoint h
 
@@ -129,7 +127,16 @@ end ManyAux
 open ManyAux in
 /-- `Many`. -/
 theorem Many_holds : Many := by
-  intro d _ hd ρ hρ δ c ε σ hδ hc hε hσ r hr hDet η ξ hfit hdev
+  intro d _ hd ρ hρ δ c ε σ hδ hc hε hσ r hr hDet
+  obtain ⟨q, hq⟩ := dvd_bigSide d r
+  have hqm : q ^ d = manyCount d r := by
+    rw [← bigSide_div_pow d hr, hq, Nat.mul_div_cancel_left q hr]
+  have hrq : 0 < r * q := hq ▸ lt_of_lt_of_le hr (le_bigSide d hr)
+  have hmc : (0 : ℝ) < ((manyCount d r : ℕ) : ℝ) := by
+    rw [← hqm]
+    exact_mod_cast pow_pos (Nat.pos_of_mul_pos_left hrq) d
+  rw [hq]
+  intro η ξ hfit hdev
   have hr0 : (0 : ℝ) < r := by exact_mod_cast hr
   have hσ1 : |σ| = 1 := by rcases hσ with rfl | rfl <;> simp
   have hbit : ∀ b : Bool, |σ * (bitReal b - ρ)| ≤ 1 := by
@@ -137,7 +144,7 @@ theorem Many_holds : Many := by
     rw [abs_mul, hσ1, one_mul, abs_le]
     unfold bitReal
     split <;> constructor <;> linarith [hρ.1, hρ.2]
-  let U := cube d (r ^ (d + 2))
+  let U := cube d (r * q)
   let v : Site d → ℝ := fun x => if h : x ∈ U then σ * (bitReal (η ⟨x, h⟩) - ρ) else 0
   have hv1 : ∀ x, |v x| ≤ 1 := by
     intro x
@@ -147,16 +154,13 @@ theorem Many_holds : Many := by
     · simp
   have hvU : ∀ x (h : x ∈ U), v x = σ * (bitReal (η ⟨x, h⟩) - ρ) := fun x h => dite_eq_left h
   -- the sum of `v` on the large cube
-  have hcardU : (U.card : ℝ) = (r : ℝ) ^ d * ((r ^ (d * (d + 1)) : ℕ) : ℝ) := by
+  have hcardU : (U.card : ℝ) = (r : ℝ) ^ d * ((manyCount d r : ℕ) : ℝ) := by
     simp only [U, card_cube_pow]
-    push_cast
-    rw [← pow_mul, ← pow_add]
-    congr 1
-    ring
+    rw [mul_pow, hqm, Nat.cast_mul, Nat.cast_pow]
   have hsumv : ∑ x ∈ U, v x = σ * dev d U ρ η * U.card := by
     have hne : (U.card : ℝ) ≠ 0 := by
       rw [hcardU]
-      positivity
+      exact mul_ne_zero (pow_ne_zero d hr0.ne') hmc.ne'
     rw [← Finset.sum_coe_sort U v,
       Finset.sum_congr rfl fun x (_ : x ∈ Finset.univ) => hvU x.1 x.2,
       ← Finset.mul_sum, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ,
@@ -169,20 +173,20 @@ theorem Many_holds : Many := by
     intro z
     unfold ArwDensity.shift
     rw [Finset.card_map, card_cube_pow]
-  have hcardI : (cube d (r ^ (d + 1))).card = r ^ (d * (d + 1)) := by
-    rw [card_cube_pow, ← pow_mul, mul_comm]
-  have ha : ∀ k ∈ cube d (r ^ (d + 1)), a k ≤ (r : ℝ) ^ d := by
+  have hcardI : (cube d q).card = manyCount d r := by
+    rw [card_cube_pow, hqm]
+  have ha : ∀ k ∈ cube d q, a k ≤ (r : ℝ) ^ d := by
     intro k _
     refine (Finset.sum_le_sum (g := fun _ => (1 : ℝ)) fun x _ =>
       (le_abs_self _).trans (hv1 x)).trans_eq ?_
     rw [Finset.sum_const, hcardS, nsmul_eq_mul, mul_one, Nat.cast_pow]
-  have hlarge : δ * (r : ℝ) ^ d * (cube d (r ^ (d + 1))).card
-      < ∑ k ∈ cube d (r ^ (d + 1)), a k := by
+  have hlarge : δ * (r : ℝ) ^ d * (cube d q).card
+      < ∑ k ∈ cube d q, a k := by
     rw [hcardI, ← sum_small hr v, hsumv, mul_assoc, ← hcardU]
-    exact mul_lt_mul_of_pos_right hdev (by rw [hcardU]; positivity)
+    exact mul_lt_mul_of_pos_right hdev (by rw [hcardU]; exact mul_pos (pow_pos hr0 d) hmc)
   have hmany := many_large _ a hδ.le (pow_pos hr0 d) ha hlarge
   rw [hcardI] at hmany
-  let G := (cube d (r ^ (d + 1))).filter fun k => δ / 2 * (r : ℝ) ^ d ≤ a k
+  let G := (cube d q).filter fun k => δ / 2 * (r : ℝ) ^ d ≤ a k
   refine ⟨G.image (corner r), ?_, ?_, ?_, ?_⟩
   · intro z hz
     obtain ⟨k, hk, rfl⟩ := Finset.mem_image.1 hz
@@ -210,9 +214,7 @@ theorem Many_holds : Many := by
       ring
     have hM : 0 ≤ ε * (r : ℝ) ^ 2 := by
       have h0 : (0 : Site d) ∈ U := mem_cube_iff.2 fun i =>
-        ⟨le_rfl, by
-          have : 0 < r ^ (d + 2) := pow_pos hr _
-          exact Int.natCast_pos.2 this⟩
+        ⟨le_rfl, Int.natCast_pos.2 hrq⟩
       exact (abs_nonneg _).trans (hfit ⟨0, h0⟩)
     have hpot : ∀ x, max (pot d A vA x) 0 - 2 * (ε * (r : ℝ) ^ 2) ≤ max (pot d A w x) 0 := by
       intro x

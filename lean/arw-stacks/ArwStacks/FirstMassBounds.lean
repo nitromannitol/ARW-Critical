@@ -82,7 +82,7 @@ private lemma sum_barrier (d r : ℕ) :
 
 theorem MassBounds_of : MassBounds := by
   intro d _ hd
-  obtain ⟨C, hC, hG⟩ := GreenBasic_holds d hd
+  obtain ⟨C, hC, hG⟩ := GreenBasicAll_holds d hd
   refine ⟨4 ^ (d - 1) / 6 ^ d, C, by positivity, 1, fun r hr => ?_⟩
   have hr0 : (0 : ℝ) < r := by exact_mod_cast hr
   have hsub : cube d r ⊆ ArwDensity.shift d 0 (cube d r) := fun x hx =>

@@ -3,7 +3,7 @@ The definition of this library that the statements of the challenge use, restate
 copied from `Thermodynamic/Statements.lean`, and the comparator rejects the solution if a definition used by a
 statement differs.
 -/
-import ArwThermodynamicAudit.Vocabulary.Density
+import ArwThermodynamicAudit.Vocabulary.Defs
 
 open ArwMonotonicity ArwDensity
 open scoped Classical

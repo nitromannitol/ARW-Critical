@@ -31,12 +31,12 @@ def RhoIdent : Prop :=
     (∀ δ : ℝ, 0 < δ → Tendsto (fun n => cubeFluct d lam n ρ δ) atTop (𝓝 0)) →
     ρ = rhoC d lam
 
-theorem densityTheorem_of_pieces (sw : StatWired) (ri : RhoIdent) : DensityTheorem := by
+theorem densityTheoremAll_of_pieces (sw : StatWired) (ri : RhoIdent) : DensityTheoremAll := by
   intro d lam hd hlam
   have : NeZero d := ⟨by omega⟩
   have fam := family_wired (d := d) (lam := lam) (by omega) hlam
-  obtain ⟨ρ, hρ, r, hr, h⟩ := FirstARW_proved d hd lam hlam
-  have conc := ThermoARW_holds d hd lam hlam ρ hρ r hr h
+  obtain ⟨ρ, hρ, r, hr, h⟩ := FirstARWAll_proved d hd lam hlam
+  have conc := ThermoARWAll_holds d hd lam hlam ρ hρ r hr h
   have occ_sum : ∀ (n : ℕ) (η : cube d n → Bool), (∑ x, bitReal (η x)) = (occ η : ℝ) := by
     intro n η
     simp [bitReal, occ, Finset.sum_boole]
@@ -75,5 +75,8 @@ theorem densityTheorem_of_pieces (sw : StatWired) (ri : RhoIdent) : DensityTheor
   refine ⟨c, hc, max n0 1, le_max_right _ _, fun n hn p hp => ?_⟩
   rw [(stat n (le_trans (le_max_right _ _) hn)).2 p hp]
   exact hn0 n (le_trans (le_max_left _ _) hn)
+
+theorem densityTheorem_of_pieces (sw : StatWired) (ri : RhoIdent) : DensityTheorem :=
+  fun d lam hd => densityTheoremAll_of_pieces sw ri d lam (le_trans one_le_two hd)
 
 end ArwThermodynamic

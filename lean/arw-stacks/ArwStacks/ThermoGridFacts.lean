@@ -190,9 +190,9 @@ private lemma card_rest (d R n : ℕ) :
   refine (Finset.sum_le_sum fun i _ => hS' i).trans (le_of_eq ?_)
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul, mul_assoc]
 
-theorem GridFacts_of : GridFacts := by
-  intro d _ hd R n _
-  refine ⟨fun k hk => copy_sub hk, fun k _ k' _ h x hx y hy => ?_, peel d hd R n, card_rest d R n⟩
+theorem GridFactsAll_of : GridFactsAll := by
+  intro d _ _ R n _
+  refine ⟨fun k hk => copy_sub hk, fun k _ k' _ h x hx y hy => ?_, card_rest d R n⟩
   obtain ⟨i, hi⟩ := copy_far h hx hy
   constructor
   · rintro rfl
@@ -202,6 +202,13 @@ theorem GridFacts_of : GridFacts := by
     have := Finset.single_le_sum (f := fun k => (x k - y k).natAbs) (fun _ _ => Nat.zero_le _)
       (Finset.mem_univ i)
     omega
+
+theorem GridPeel_of : GridPeel := fun d _ hd R n _ => peel d hd R n
+
+theorem GridFacts_of : GridFacts := by
+  intro d _ hd R n hR
+  obtain ⟨h1, h2, h3⟩ := GridFactsAll_of d (le_trans one_le_two hd) R n hR
+  exact ⟨h1, h2, GridPeel_of d hd R n hR, h3⟩
 
 end Th
 

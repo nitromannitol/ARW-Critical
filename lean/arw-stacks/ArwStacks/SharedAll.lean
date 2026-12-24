@@ -88,13 +88,18 @@ theorem PartT_holds : PartT.{u, v} :=
     ThermoSSM_holds⟩
 
 theorem PartFirst_of (hGood : GoodScale) : PartFirst :=
-  ⟨hGood, FirstARW_holds hGood PotentialNet_holds, FirstSSM_holds hGood PotentialNet_holds⟩
+  ⟨hGood, fun d _ hd => FirstARWAll_holds hGood PotentialNet_holds d (le_trans one_le_two hd),
+    FirstSSM_holds hGood PotentialNet_holds⟩
 
 /-- The first version, without a hypothesis. -/
 theorem PartFirst_holds : PartFirst := PartFirst_of GoodScale_holds
 
 /-- Activated random walk on a cube, without a hypothesis. -/
-theorem FirstARW_proved : FirstARW := FirstARW_holds GoodScale_holds PotentialNet_holds
+theorem FirstARWAll_proved : FirstARWAll :=
+  FirstARWAll_holds GoodScale_holds PotentialNet_holds
+
+theorem FirstARW_proved : FirstARW :=
+  fun d _ hd => FirstARWAll_proved d (le_trans one_le_two hd)
 
 /-- The sandpile on a cube, without a hypothesis. -/
 theorem FirstSSM_proved : FirstSSM := FirstSSM_holds GoodScale_holds PotentialNet_holds

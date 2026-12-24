@@ -3,7 +3,7 @@ The definitions of this library that the statement on the stochastic sandpile us
 The code is copied from `Thermodynamic/Sandpile/Statements.lean`, and the comparator rejects the solution if a
 definition used by a statement differs.
 -/
-import ArwThermodynamicAudit.Vocabulary.Density
+import ArwThermodynamicAudit.Vocabulary.Defs
 
 open ArwMonotonicity ArwDensity
 open scoped Classical

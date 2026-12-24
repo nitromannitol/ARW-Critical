@@ -131,10 +131,10 @@ compared them.
 | `l:mean` (l.212) | `ArwStacks.MeanJumps_holds` | |
 | `l:pop` (l.220) | `ArwStacks.PopStops_holds`, `PopUnique_holds`, `PopLaw_holds`, `PopTail_holds`, `PopCompare_holds` | stated in the parts that the proofs use |
 | `l:inverse` (l.234) | `ArwStacks.InverseEstimate_holds` | stated for a symmetric walk on a finite network |
-| `p:test` (l.257) | `ArwStacks.TestARW_holds` | `d ≥ 2` |
-| `l:net` (l.284) | `ArwStacks.PotentialNet_holds` | `d ≥ 2` |
-| `l:quad_scale` (l.292) | `ArwStacks.GoodScale_holds` | `d ≥ 2` |
-| `t:thermo` (l.302) | `densityTheorem` of [`arw-thermodynamic`](../arw-thermodynamic), built on `ArwStacks.FirstARW_proved` and `ArwStacks.ThermoARW_holds` | `d ≥ 2`; the density is `ρ_c`, which the text identifies later |
+| `p:test` (l.257) | `ArwStacks.TestARW_holds` | |
+| `l:net` (l.284) | `ArwStacks.PotentialNet_holds` | |
+| `l:quad_scale` (l.292) | `ArwStacks.GoodScale_holds` | |
+| `t:thermo` (l.302) | `densityTheorem` of [`arw-thermodynamic`](../arw-thermodynamic), built on `ArwStacks.FirstARW_proved` and `ArwStacks.ThermoARW_holds` | used here in `d ≥ 2`; that folder also has it in `d = 1` (`densityTheoremAll`); the density is `ρ_c`, which the text identifies later |
 | `p:high` (l.340) | `ArwPoint.highARW_holds` | **weaker than the text**: it asks `k ≥ C (m² + log(2m) |Q|)`, the text `k ≥ C₁ m²`, and it bounds by `3 π_Q(E)` plus the error, the text by `π_Q(E)` plus the error. The proofs here use the Lean form only |
 | `l:dir_bounds` (l.364) | `ArwPoint.blockS7_holds` | `d ≥ 2` |
 | `p:grow` (l.397), (i) | `ArwPoint.blockCompact`, `ArwPoint.blockPde` | the equation in the distributional sense only; both are used inside the proof of `grow_holds` |

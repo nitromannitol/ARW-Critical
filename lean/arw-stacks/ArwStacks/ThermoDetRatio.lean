@@ -20,7 +20,7 @@ namespace Th
 
 /-- The ratio of the determinants before and after deleting one site is the Green function at that
 site. -/
-private lemma det_erase (d : ℕ) [NeZero d] (U : Finset (Site d)) (x : Site d) (hx : x ∈ U) :
+lemma det_erase (d : ℕ) [NeZero d] (U : Finset (Site d)) (x : Site d) (hx : x ∈ U) :
     (1 - walk d (U.erase x)).det / (1 - walk d U).det = greenMat d U ⟨x, hx⟩ ⟨x, hx⟩ := by
   set x' : U := ⟨x, hx⟩ with hx'
   have hP : (gridNet d U).P = walk d U := GridNetWalk_holds d U

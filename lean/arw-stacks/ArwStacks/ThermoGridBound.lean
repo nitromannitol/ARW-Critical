@@ -1,7 +1,7 @@
 /-
 The large cube, given a bound for every copy: if the density on the large cube deviates, then many
-copies deviate.  Deleting the sites outside the copies costs a factor `2d` per site, the copies are
-then at most independent, and there are at most `2 ^ (m ^ d)` sets of copies.
+copies deviate. Deleting the sites outside the copies costs the ratio of the determinants, the
+copies are then at most independent, and there are at most `2 ^ (m ^ d)` sets of copies.
 -/
 import ArwStacks.ThermoCut
 
@@ -14,11 +14,11 @@ namespace ArwStacks
 namespace Th
 
 /-- Step 3: the probability that the density on the cube of side `n` deviates by more than `δ` is
-at most `(2d) ^ N * 2 ^ (m ^ d) * q ^ ⌈δ m ^ d / 4⌉`, where `N` is the number of sites outside the
-`m ^ d` copies and `q` bounds the probability that one copy deviates by more than `δ / 2`. -/
-theorem GridBound_of : Delete → DetRatio → Separated → GridFacts → BadCubes → GridBound := by
-  intro hDel hDet hSep hGF hBad d _ hd β ρ hρ δ hδ0 hδ1 R n hR hN q hq hcopy
-  obtain ⟨hsub, hsep, hpeel, -⟩ := hGF d hd R n hR
+at most `Q * 2 ^ (m ^ d) * q ^ ⌈δ m ^ d / 4⌉`, where `Q` bounds the ratio of the determinants for
+the `m ^ d` copies and `q` bounds the probability that one copy deviates by more than `δ / 2`. -/
+theorem GridBound_of : Delete → Separated → GridFactsAll → BadCubes → GridBound := by
+  intro hDel hSep hGF hBad d _ hd β ρ hρ δ hδ0 hδ1 R n hR hN Q hQ q hq hcopy
+  obtain ⟨hsub, hsep, -⟩ := hGF d hd R n hR
   have hAC : copies d R (n / (R + 1)) ⊆ cube d n := by
     unfold copies
     exact Finset.biUnion_subset.2 hsub
@@ -41,22 +41,16 @@ theorem GridBound_of : Delete → DetRatio → Separated → GridFacts → BadCu
     exact hI k hk (h.trans hAC)
   -- For one large set of indices: delete the sites outside the copies, then use independence.
   have hone : ∀ I ∈ S, law d β (cube d n) {η | res d hAC η ∈ G I}
-      ≤ (2 * (d : ℝ≥0∞)) ^ (cube d n \ copies d R (n / (R + 1))).card
-          * q ^ ⌈δ / 4 * ((n / (R + 1) : ℕ) : ℝ) ^ d⌉₊ := by
+      ≤ Q * q ^ ⌈δ / 4 * ((n / (R + 1) : ℕ) : ℝ) ^ d⌉₊ := by
     intro I hIS
     obtain ⟨hIK, hcard⟩ := Finset.mem_filter.1 hIS
     have hIK := Finset.mem_powerset.1 hIK
-    refine (hDel d β (cube d n) _ hAC (G I)).trans (mul_le_mul' ?_ ?_)
-    · have h2d : ENNReal.ofReal (2 * (d : ℝ)) = 2 * (d : ℝ≥0∞) := by
-        rw [ENNReal.ofReal_mul (by norm_num)]
-        simp
-      rw [← h2d, ← ENNReal.ofReal_pow (by positivity)]
-      exact ENNReal.ofReal_le_ofReal (hDet d _ _ hAC hpeel)
-    · calc law d β (copies d R (n / (R + 1))) (G I)
-            ≤ ∏ k ∈ I, law d β (copy d R k) (F k) := hSep d β _ (copy d R) hsep F I hIK
-        _ ≤ ∏ _k ∈ I, q := Finset.prod_le_prod fun k hk => hcopy k (hIK hk)
-        _ = q ^ I.card := Finset.prod_const q
-        _ ≤ _ := pow_le_pow_of_le_one zero_le hq (Nat.ceil_le.2 hcard)
+    refine (hDel d β (cube d n) _ hAC (G I)).trans (mul_le_mul' hQ ?_)
+    calc law d β (copies d R (n / (R + 1))) (G I)
+          ≤ ∏ k ∈ I, law d β (copy d R k) (F k) := hSep d β _ (copy d R) hsep F I hIK
+      _ ≤ ∏ _k ∈ I, q := Finset.prod_le_prod fun k hk => hcopy k (hIK hk)
+      _ = q ^ I.card := Finset.prod_const q
+      _ ≤ _ := pow_le_pow_of_le_one zero_le hq (Nat.ceil_le.2 hcard)
   -- There are at most `2 ^ (m ^ d)` sets of indices.
   have hcardS : S.card ≤ 2 ^ ((n / (R + 1)) ^ d) := by
     calc S.card ≤ (cube d (n / (R + 1))).powerset.card := Finset.card_filter_le _ _
@@ -69,13 +63,10 @@ theorem GridBound_of : Delete → DetRatio → Separated → GridFacts → BadCu
       ≤ law d β (cube d n) (⋃ I ∈ S, {η : cube d n → Bool | res d hAC η ∈ G I}) :=
         measure_mono hcover
     _ ≤ ∑ I ∈ S, law d β (cube d n) {η | res d hAC η ∈ G I} := measure_biUnion_finset_le _ _
-    _ ≤ ∑ _I ∈ S, (2 * (d : ℝ≥0∞)) ^ (cube d n \ copies d R (n / (R + 1))).card
-          * q ^ ⌈δ / 4 * ((n / (R + 1) : ℕ) : ℝ) ^ d⌉₊ := Finset.sum_le_sum hone
-    _ = S.card * ((2 * (d : ℝ≥0∞)) ^ (cube d n \ copies d R (n / (R + 1))).card
-          * q ^ ⌈δ / 4 * ((n / (R + 1) : ℕ) : ℝ) ^ d⌉₊) := by
+    _ ≤ ∑ _I ∈ S, Q * q ^ ⌈δ / 4 * ((n / (R + 1) : ℕ) : ℝ) ^ d⌉₊ := Finset.sum_le_sum hone
+    _ = S.card * (Q * q ^ ⌈δ / 4 * ((n / (R + 1) : ℕ) : ℝ) ^ d⌉₊) := by
         rw [Finset.sum_const, nsmul_eq_mul]
-    _ ≤ 2 ^ ((n / (R + 1)) ^ d) * ((2 * (d : ℝ≥0∞)) ^ (cube d n \ copies d R (n / (R + 1))).card
-          * q ^ ⌈δ / 4 * ((n / (R + 1) : ℕ) : ℝ) ^ d⌉₊) := by
+    _ ≤ 2 ^ ((n / (R + 1)) ^ d) * (Q * q ^ ⌈δ / 4 * ((n / (R + 1) : ℕ) : ℝ) ^ d⌉₊) := by
         gcongr
         exact_mod_cast hcardS
     _ = _ := by ring

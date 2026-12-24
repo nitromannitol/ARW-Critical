@@ -1,9 +1,10 @@
 /-
-The choice of the scale `K = 2 ^ κ`: for every dimension `d ≥ 2` and all positive constants
+The choice of the scale `K = 2 ^ κ`: for every dimension `d ≥ 1` and all positive constants
 there is `κ ≥ 3` such that the weighted sum of exponentials over the dyadic scales stays
 below one, uniformly in the number of scales.
 -/
 import ArwStacks.FirstCut
+import ArwStacks.KappaLine
 
 open MeasureTheory Filter Matrix
 open ArwMonotonicity ArwDensity
@@ -47,9 +48,13 @@ lemma exp_term_le {B : ℝ} (hB : B ≤ -3) {d : ℕ} (hd : d ≠ 0) (j : ℕ) :
 /-- One can choose `κ ≥ 3` such that the coefficient in the exponent is at most `-3`:
 the term `p (2^κ/4)^d / 4` grows at least like `4^κ`, while the logarithmic term grows
 only linearly in `κ`. -/
-lemma exists_kappa (d : ℕ) (hd : 2 ≤ d) (C4 ε p : ℝ) (hC4 : 0 < C4) (hε : 0 < ε)
+lemma exists_kappa (d : ℕ) (hd : 1 ≤ d) (C4 ε p : ℝ) (hC4 : 0 < C4) (hε : 0 < ε)
     (hε1 : ε < 1) (hp : 0 < p) : ∃ κ : ℕ, 3 ≤ κ ∧
       C4 * (1 + Real.log ((2 : ℝ) ^ κ / ε)) - p * ((2 : ℝ) ^ κ / 4) ^ d / 4 ≤ -3 := by
+  by_cases h1 : d = 1
+  · subst h1
+    exact KappaLine_holds C4 ε p hC4 hε hε1 hp
+  have hd2 : 2 ≤ d := by omega
   have hlogε : Real.log ε < 0 := Real.log_neg hε hε1
   obtain ⟨A, hAdef⟩ : ∃ A : ℝ, A = 3 + C4 * (3 - Real.log ε) := ⟨_, rfl⟩
   have hA : 0 < A := by
@@ -65,7 +70,7 @@ lemma exists_kappa (d : ℕ) (hd : 2 ≤ d) (C4 ε p : ℝ) (hC4 : 0 < C4) (hε 
   have hxm : (m : ℝ) ≤ 2 ^ m := by exact_mod_cast m.lt_two_pow_self.le
   have hxd : (2 : ℝ) ^ m * 2 ^ m ≤ ((2 : ℝ) ^ m) ^ d := by
     rw [← pow_two]
-    exact pow_le_pow_right₀ (one_le_pow₀ (by norm_num)) hd
+    exact pow_le_pow_right₀ (one_le_pow₀ (by norm_num)) hd2
   have hlog : Real.log ((2 : ℝ) ^ (m + 2) / ε) = ((m : ℝ) + 2) * Real.log 2 - Real.log ε := by
     rw [Real.log_div (by positivity) hε.ne', Real.log_pow]
     push_cast

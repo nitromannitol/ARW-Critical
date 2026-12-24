@@ -223,7 +223,7 @@ theorem Detect_holds : Detect := by
     linarith
   have hmr : 2 * m ≤ r + 1 := by
     have h1 : (m : ℝ) * 2 ≤ m * (4 * d) := by
-      have : (2 : ℝ) ≤ d := by exact_mod_cast hd
+      have : (1 : ℝ) ≤ d := by exact_mod_cast hd
       exact mul_le_mul_of_nonneg_left (by linarith) hm'.le
     have h2 : g * r ≤ r := mul_le_of_le_one_left hr0.le hg1
     have h3 : ((2 * m : ℕ) : ℝ) ≤ (r : ℝ) := by

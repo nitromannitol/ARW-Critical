@@ -1,7 +1,7 @@
 /-
 Step 2 of `t:thermo` (l.633-642): the union over the net.  Arbitrarily large sides `r` for which
-the density on the cube of side `r ^ (d + 2)` deviates with probability at most
-`exp (-r ^ (d (d + 1)))`.
+the density on the cube of side `bigSide d r` deviates with probability at most
+`exp (-manyCount d r)`.
 -/
 import ArwStacks.ThermoCut
 
@@ -155,17 +155,17 @@ theorem Amplify_of (hNet : PotentialNet) (hDet : Detect) (hMov : Moved) (hOne : 
       + ENNReal.ofReal (δ2 R) ≤ ENNReal.ofReal q := fun z =>
     (add_le_add (moved_le hMov β ρ c hc R z) le_rfl).trans
       ((add_le_add le_self_add le_rfl).trans hp)
-  have hnet := Hnet R (R ^ (d + 2)) hjn (Nat.le_self_pow (by omega) R) 0
+  have hnet := Hnet R (bigSide d R) hjn (le_bigSide d hj0) 0
   rw [shift_zero] at hnet
   obtain ⟨Xi, hXi, hcover⟩ := hnet
-  set H0 : ℕ := R ^ (d * (d + 1)) with hH0
+  set H0 : ℕ := manyCount d R with hH0
   set n : ℕ := ⌈δ / 2 * (H0 : ℝ)⌉₊ with hn
-  have hsub : {η : cube d (R ^ (d + 2)) → Bool | δ < |dev d (cube d (R ^ (d + 2))) ρ η|}
+  have hsub : {η : cube d (bigSide d R) → Bool | δ < |dev d (cube d (bigSide d R)) ρ η|}
       ⊆ ⋃ ξ ∈ Xi,
-        ({η | (∀ x, |pot d (cube d (R ^ (d + 2))) (fun y => bitReal (η y) - bitReal (ξ y)) x|
-              ≤ ε * (R : ℝ) ^ 2) ∧ δ < 1 * dev d (cube d (R ^ (d + 2))) ρ η} ∪
-         {η | (∀ x, |pot d (cube d (R ^ (d + 2))) (fun y => bitReal (η y) - bitReal (ξ y)) x|
-              ≤ ε * (R : ℝ) ^ 2) ∧ δ < -1 * dev d (cube d (R ^ (d + 2))) ρ η}) := by
+        ({η | (∀ x, |pot d (cube d (bigSide d R)) (fun y => bitReal (η y) - bitReal (ξ y)) x|
+              ≤ ε * (R : ℝ) ^ 2) ∧ δ < 1 * dev d (cube d (bigSide d R)) ρ η} ∪
+         {η | (∀ x, |pot d (cube d (bigSide d R)) (fun y => bitReal (η y) - bitReal (ξ y)) x|
+              ≤ ε * (R : ℝ) ^ 2) ∧ δ < -1 * dev d (cube d (bigSide d R)) ρ η}) := by
     intro η hη
     rw [Set.mem_ofPred_eq, lt_abs] at hη
     obtain ⟨ξ, hξ, hfit⟩ := hcover η
@@ -173,8 +173,8 @@ theorem Amplify_of (hNet : PotentialNet) (hDet : Detect) (hMov : Moved) (hOne : 
     rcases hη with h | h
     · exact Or.inl ⟨hfit, by rwa [one_mul]⟩
     · exact Or.inr ⟨hfit, by rwa [neg_one_mul]⟩
-  have hbound : law d β (cube d (R ^ (d + 2)))
-        {η | δ < |dev d (cube d (R ^ (d + 2))) ρ η|}
+  have hbound : law d β (cube d (bigSide d R))
+        {η | δ < |dev d (cube d (bigSide d R)) ρ η|}
       ≤ (Xi.card : ℝ≥0∞) * (4 * ENNReal.ofReal q ^ n) := by
     refine (measure_mono hsub).trans ((measure_biUnion_finset_le _ _).trans ?_)
     rw [← nsmul_eq_mul, ← Finset.sum_const]
@@ -190,14 +190,15 @@ theorem Amplify_of (hNet : PotentialNet) (hDet : Detect) (hMov : Moved) (hOne : 
       ENNReal.ofReal_pow hq0.le, ENNReal.ofReal_natCast, ENNReal.ofReal_ofNat]
   rw [hcast]
   refine ENNReal.ofReal_le_ofReal ?_
-  refine count_le (Nat.one_le_pow _ _ hj0) hδ hCn ?_ (Nat.le_ceil _)
+  have hH1 : 1 ≤ H0 := by
+    rw [hH0, ← bigSide_div_pow d hj0]
+    exact Nat.one_le_pow _ _ (Nat.div_pos (le_bigSide d hj0) hj0)
+  refine count_le hH1 hδ hCn ?_ (Nat.le_ceil _)
   refine hXi.trans_eq ?_
   have hR : (R : ℝ) ≠ 0 := by
     have : 0 < R := hj0
     positivity
-  have h : ((R ^ (d + 2) : ℕ) : ℝ) / R = (R : ℝ) ^ (d + 1) := by
-    rw [Nat.cast_pow, pow_succ, mul_div_cancel_right₀ _ hR]
-  rw [h, ← pow_mul, hH0, Nat.cast_pow, Nat.mul_comm (d + 1)]
+  rw [← Nat.cast_div (dvd_bigSide d R) hR, ← Nat.cast_pow, bigSide_div_pow d hj0]
 
 end Th
 

@@ -27,4 +27,14 @@ def DensityTheorem : Prop :=
           ∑ x ∈ Finset.univ.filter (fun x => δ < |(occ x : ℝ) / (n : ℝ) ^ d - rhoC d lam|), p x
             ≤ Real.exp (-c * (n : ℝ) ^ d)
 
+/-- `DensityTheorem` in every dimension. -/
+def DensityTheoremAll : Prop :=
+  ∀ (d : ℕ) (lam : ℝ), 1 ≤ d → 0 < lam →
+    (rhoC d lam : ℝ) ∈ Set.Icc (0 : ℝ) 1 ∧
+      (∀ n : ℕ, 1 ≤ n → ∃! p, IsStationary d lam (cube d n) p) ∧
+      ∀ δ : ℝ, 0 < δ → ∃ c : ℝ, 0 < c ∧ ∃ n0 : ℕ, 1 ≤ n0 ∧ ∀ n : ℕ, n0 ≤ n →
+        ∀ p, IsStationary d lam (cube d n) p →
+          ∑ x ∈ Finset.univ.filter (fun x => δ < |(occ x : ℝ) / (n : ℝ) ^ d - rhoC d lam|), p x
+            ≤ Real.exp (-c * (n : ℝ) ^ d)
+
 end ArwThermodynamic

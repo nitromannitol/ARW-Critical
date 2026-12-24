@@ -3,8 +3,8 @@
 [![CI](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-thermodynamic.yml/badge.svg)](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-thermodynamic.yml)
 [![Comparator audit](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-thermodynamic-comparator.yml/badge.svg)](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-thermodynamic-comparator.yml)
 
-A formalization in Lean 4 with Mathlib. Author: Ahmed Bou-Rabee. It formalizes the main theorem of this text in
-`d ≥ 2`, for activated random walk and for the stochastic sandpile:
+A formalization in Lean 4 with Mathlib. Author: Ahmed Bou-Rabee. It formalizes the main theorem of this text in every
+`d ≥ 1`, for activated random walk and for the stochastic sandpile:
 
 > **AI-generated text, unverified.** *A limiting density and exponential concentration for the driven stochastic
 > sandpile.* [PDF](../../results/01-density-conjecture/thermodynamic.pdf),
@@ -24,7 +24,7 @@ which sites hold a sleeper.
 
 ### The theorem
 
-Let `d ≥ 2` and `0 < λ < ∞`, let `C_n = {0, …, n−1}^d`, let `N` be the number of particles, and let `ρ_c` be the
+Let `d ≥ 1` and `0 < λ < ∞`, let `C_n = {0, …, n−1}^d`, let `N` be the number of particles, and let `ρ_c` be the
 fixation threshold `rhoC` of [`arw-density`](../arw-density#the-critical-density), which is defined from finite boxes.
 Then `ρ_c` lies in `[0, 1]`, and for every `n ≥ 1` the driven chain on `C_n` has exactly one stationary law `π_n`. For
 every `δ > 0` there are `c > 0` and `n_0 ≥ 1` such that for all `n ≥ n_0`
@@ -39,15 +39,15 @@ density a separate problem. Here `ρ = ρ_c`: the identification uses the theore
 
 ### The statement in Lean
 
-`DensityTheorem` in [`Thermodynamic/Statements.lean`](Thermodynamic/Statements.lean), namespace `ArwThermodynamic`;
-[`ArwThermodynamic.densityTheorem`](Thermodynamic/Main.lean) proves it.
+`DensityTheoremAll` in [`Thermodynamic/Statements.lean`](Thermodynamic/Statements.lean), namespace `ArwThermodynamic`;
+[`ArwThermodynamic.densityTheoremAll`](Thermodynamic/Main.lean) proves it.
 
 ```lean
 def IsStationary (d : ℕ) (lam : ℝ) (V : Finset (Site d)) (p : (V → Bool) → ℝ) : Prop :=
   (∀ x, 0 ≤ p x) ∧ ∑ x, p x = 1 ∧ driven d lam V p = p
 
-def DensityTheorem : Prop :=
-  ∀ (d : ℕ) (lam : ℝ), 2 ≤ d → 0 < lam →
+def DensityTheoremAll : Prop :=
+  ∀ (d : ℕ) (lam : ℝ), 1 ≤ d → 0 < lam →
     (rhoC d lam : ℝ) ∈ Set.Icc (0 : ℝ) 1 ∧
       (∀ n : ℕ, 1 ≤ n → ∃! p, IsStationary d lam (cube d n) p) ∧
       ∀ δ : ℝ, 0 < δ → ∃ c : ℝ, 0 < c ∧ ∃ n0 : ℕ, 1 ≤ n0 ∧ ∀ n : ℕ, n0 ≤ n →
@@ -56,16 +56,19 @@ def DensityTheorem : Prop :=
             ≤ Real.exp (-c * (n : ℝ) ^ d)
 ```
 
-`driven`, `cube`, `occ` and `rhoC` are those of [`arw-density`](../arw-density).
+`driven`, `cube`, `occ` and `rhoC` are those of [`arw-density`](../arw-density). `DensityTheorem` and `densityTheorem` are
+the same statement for `d ≥ 2`; other folders use them.
 
 ### The steps of the Lean proof
 
-1. The density concentrates along one sequence of cubes (`FirstARW_proved` in [`arw-stacks`](../arw-stacks)).
-2. From that sequence to all cubes, with the rate `exp(−c n^d)` (`ThermoARW_holds` in `arw-stacks`).
+1. The density concentrates along one sequence of cubes (`FirstARWAll_proved` in [`arw-stacks`](../arw-stacks)).
+2. From that sequence to all cubes, with the rate `exp(−c n^d)` (`ThermoARWAll_holds` in `arw-stacks`).
 3. The terminal law of the representation by stacks is the law `π_V` of the sleeping particles when one active particle
    starts at every site of `V` (`StatWired_holds`).
 4. The number to which the density concentrates is `ρ_c` (`RhoIdent_holds`, from `density_conjecture_holds`).
 5. `π_V` is the only stationary law of the driven chain (`driven_stationary` of `arw-density`).
+
+In `d = 1` the estimates of steps 1 and 2 use other sizes of the cubes; the steps are the same.
 
 The steps of the Lean proof have not been compared one by one with those of the text.
 
@@ -78,7 +81,7 @@ uniformly chosen site of `V` and topples until the configuration is stable.
 
 ### The theorem
 
-Let `d ≥ 2`. There is a number `ρ` in `[0, 1]`, depending on `d` only, such that for every `n ≥ 1` the driven chain on
+Let `d ≥ 1`. There is a number `ρ` in `[0, 1]`, depending on `d` only, such that for every `n ≥ 1` the driven chain on
 `C_n` has exactly one stationary law `π_n`, and for every `δ > 0` there are `c > 0` and `n_0 ≥ 1` such that for all
 `n ≥ n_0`
 
@@ -98,7 +101,7 @@ namespace `ArwThermodynamic.Sandpile`;
 
 ```lean
 def SandpileDensityTheorem : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∃ ρ ∈ Set.Icc (0 : ℝ) 1,
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∃ ρ ∈ Set.Icc (0 : ℝ) 1,
     (∀ n : ℕ, 1 ≤ n → ∃! p : (cube d n → Bool) → ℝ, IsStationary p) ∧
     ∀ δ : ℝ, 0 < δ → ∃ c : ℝ, 0 < c ∧ ∃ n0 : ℕ, 1 ≤ n0 ∧ ∀ n : ℕ, n0 ≤ n →
       ∀ p : (cube d n → Bool) → ℝ, IsStationary p →
@@ -117,11 +120,12 @@ a uniform site.
 3. The terminal law of the representation by stacks is a stationary law of the driven chain (`statInvariant_holds`).
 4. The driven chain has at most one stationary law (`stationaryUnique_holds`).
 
+In `d = 1` the estimates of steps 1 and 2 use other sizes of the cubes; the steps are the same.
+
 The steps of the Lean proof have not been compared one by one with those of the text.
 
 ## What neither theorem says
 
-* Nothing in dimension one. The text treats `d = 1`; it is not formalized.
 * For the sandpile, nothing identifies `ρ` with a critical density; in particular `ρ = ρ_c` is not claimed.
 * Cubes only, and no values of `c` and `n_0`.
 * Nothing on either process in continuous time, and nothing for `λ = ∞`. `ρ_c` is defined from finite boxes.
@@ -147,7 +151,7 @@ Theorem 1. We have not checked that proof. No person has compared the Lean state
   `./scripts/run_comparators.sh` checks with [leanprover/comparator](https://github.com/leanprover/comparator) that the
   library proves them.
 
-The theorems have no hypotheses beyond `d ≥ 2` and, for activated random walk, `λ > 0`. They use only the axioms `propext`, `Classical.choice` and
+The theorems have no hypotheses beyond `d ≥ 1` and, for activated random walk, `λ > 0`. They use only the axioms `propext`, `Classical.choice` and
 `Quot.sound`.
 
 ## Libraries used

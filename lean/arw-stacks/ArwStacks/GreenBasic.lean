@@ -10,7 +10,7 @@ open ArwMonotonicity ArwDensity
 
 namespace ArwStacks
 
-theorem GreenBasic_holds : GreenBasic := by
+theorem GreenBasicAll_holds : GreenBasicAll := by
   intro d hd
   obtain ⟨C₀, h₀, hpot⟩ := GreenPot_holds d hd
   obtain ⟨C₁, h₁, hdiag⟩ := GreenDiag_holds d hd
@@ -19,8 +19,14 @@ theorem GreenBasic_holds : GreenBasic := by
   · exact (hpot m hm z V hV i).trans
       (mul_le_mul_of_nonneg_right (le_max_left _ _) (sq_nonneg _))
   · have h := GreenOrder_holds d (by omega) V i j
-    have hm' : (1 : ℝ) ≤ m := by exact_mod_cast hm
     exact ⟨h.1, h.2, (hdiag m hm z V hV j).trans
-      (mul_le_mul_of_nonneg_right (le_max_right _ _) (Real.log_nonneg (by linarith)))⟩
+      (mul_le_mul_of_nonneg_right (le_max_right _ _) (gBound_nonneg d hm))⟩
+
+theorem GreenBasic_holds : GreenBasic := by
+  intro d hd
+  obtain ⟨C, hC, h⟩ := GreenBasicAll_holds d (le_trans one_le_two hd)
+  refine ⟨C, hC, fun m hm z V hV => ?_⟩
+  have h' := h m hm z V hV
+  rwa [gBound_of_two_le hd] at h'
 
 end ArwStacks

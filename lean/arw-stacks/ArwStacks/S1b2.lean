@@ -99,15 +99,15 @@ private lemma one_le_diag {V : Type*} [Fintype V] [DecidableEq V] {A : V → Typ
 /-- `S1b2`. -/
 theorem S1b2_holds (hf : S1f)
     (htail : ∀ (d : ℕ) [NeZero d] (V : Finset (Site d)), PopTail (gridNet d V))
-    (hgreen : GreenBasic) (htr : GridTransient) : S1b2 := by
+    (hgreen : GreenBasicAll) (htr : GridTransient) : S1b2 := by
   intro d _ hd K0 ε τ hK0 hε hτ
   obtain ⟨C0, hC0, HG⟩ := hgreen d hd
-  obtain ⟨r0, hr0, HF⟩ := hf d K0 1 C0 4 ε τ (le_trans (by norm_num : 1 ≤ 2) hd) hK0 one_pos hC0 hε hτ
+  obtain ⟨r0, hr0, HF⟩ := hf d K0 1 C0 4 ε τ hd hK0 one_pos hC0 hε hτ
   refine ⟨r0, hr0, ?_⟩
   intro r N hr hrN hN z0 V hV
   have hN1 : 1 ≤ N := le_trans hr0 (le_trans hr hrN)
   obtain ⟨-, -, -, -, hlast⟩ := HF r N hr hrN hN (4 * (r : ℝ) ^ 2) le_rfl le_rfl
-  set g : ℝ := max 1 (C0 * Real.log (2 * N)) with hg
+  set g : ℝ := max 1 (C0 * gBound d N) with hg
   set m : ℕ := ⌊ε * (r : ℝ) ^ 2⌋₊ + 1 with hm
   have hg1 : (1 : ℝ) ≤ g := le_max_left _ _
   have hg0 : (0 : ℝ) ≤ 1 - 1 / g := by

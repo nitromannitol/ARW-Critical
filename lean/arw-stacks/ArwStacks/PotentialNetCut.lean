@@ -53,7 +53,7 @@ extends to the whole lattice so that the extension is at most a constant times `
 discrete Laplacian is at most one everywhere. The extension is odd across the hyperplanes just
 outside the faces of the cube and periodic with period `2 (R + 1)` in every coordinate. -/
 def NetExt : Prop :=
-  ∀ d : ℕ, 2 ≤ d → ∃ A : ℕ, 1 ≤ A ∧ ∀ R : ℕ, 1 ≤ R → ∀ (z : Site d)
+  ∀ d : ℕ, 1 ≤ d → ∃ A : ℕ, 1 ≤ A ∧ ∀ R : ℕ, 1 ≤ R → ∀ (z : Site d)
     (v : shift d z (cube d R) → ℝ), (∀ x, |v x| ≤ 1) →
       ∃ F : Site d → ℝ, (∀ x : shift d z (cube d R), F x = pot d (shift d z (cube d R)) v x) ∧
         (∀ x, |F x| ≤ ((A * R : ℕ) : ℝ) ^ 2) ∧ ∀ x, |lap F x| ≤ 1
@@ -62,7 +62,7 @@ def NetExt : Prop :=
 then the harmonic extension of `F` from outside a cube of side `m` differs from `F` on the cube by at
 most a constant times `m ^ 2`. -/
 def NetCompare : Prop :=
-  ∀ d : ℕ, 2 ≤ d → ∃ C : ℝ, 0 < C ∧ ∀ F : Site d → ℝ, (∀ x, |lap F x| ≤ 1) →
+  ∀ d : ℕ, 1 ≤ d → ∃ C : ℝ, 0 < C ∧ ∀ F : Site d → ℝ, (∀ x, |lap F x| ≤ 1) →
     ∀ (z : Site d) (m : ℕ), 1 ≤ m →
       ∃ H : Site d → ℝ, IsHarmExt (shift d z (cube d m)) F H ∧
         ∀ x ∈ shift d z (cube d m), |F x - H x| ≤ C * (m : ℝ) ^ 2
@@ -74,7 +74,7 @@ this function is the harmonic extension of `F` on a cube of side comparable to `
 differences are bounded by telescoping over the harmonic extensions on the dyadic cubes up to the
 scale `L`. The proof uses `NetCompare` and the bound on differences of harmonic functions. -/
 def NetThird : Prop :=
-  ∀ d : ℕ, 2 ≤ d → ∃ C : ℝ, 0 < C ∧ ∀ (F : Site d → ℝ) (L : ℕ),
+  ∀ d : ℕ, 1 ≤ d → ∃ C : ℝ, 0 < C ∧ ∀ (F : Site d → ℝ) (L : ℕ),
     (∀ x, |F x| ≤ (L : ℝ) ^ 2) → (∀ x, |lap F x| ≤ 1) →
     ∀ s : ℕ, 1 ≤ s → ∀ x : Site d, ∃ G : Site d → ℝ,
       (∀ y ∈ closedCube x (6 * s), |F y - G y| ≤ C * (s : ℝ) ^ 2) ∧
@@ -139,7 +139,7 @@ to multiples of `ℓ ^ 2`. The logarithm of the number of records is at most a c
 `(R / ℓ) ^ d`, and two functions with the same record differ by at most a constant times `ℓ ^ 2` on
 the cube of side `R`. The proof uses `NetInterp`, `NetGrid`, `NetSum` and `NetRecords`. -/
 def NetMultiscale : Prop :=
-  ∀ d : ℕ, 2 ≤ d → ∀ K : ℝ, 0 ≤ K → ∃ C : ℝ, 0 < C ∧
+  ∀ d : ℕ, 1 ≤ d → ∀ K : ℝ, 0 ≤ K → ∃ C : ℝ, 0 < C ∧
     ∀ R ℓ : ℕ, 1 ≤ ℓ → ℓ ≤ R → ∀ (z : Site d) (X : Type) [Fintype X] (F : X → Site d → ℝ),
       (∀ η y, |F η y| ≤ K * (R : ℝ) ^ 2) →
       (∀ η (s : ℕ), 1 ≤ s → ∀ x : Site d, ∃ p : Site d → ℝ, IsQuad p ∧

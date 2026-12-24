@@ -81,12 +81,12 @@ def S1a : Prop :=
     ∀ i, ∑ j, greenMat d V i j * (exits V j : ℝ) = 2 * d
 
 /-- S1f. The numbers: every error is small for large `r`, uniformly in `N` between `r` and a
-multiple of `r^(d+2)`. -/
+multiple of `bigSide d r`. -/
 def S1f : Prop :=
   ∀ (d K0 : ℕ) (C C0 c2 ε τ : ℝ), 1 ≤ d → 1 ≤ K0 → 0 < C → 0 < C0 → 0 < ε → 0 < τ →
-  ∃ r0 : ℕ, 1 ≤ r0 ∧ ∀ r N : ℕ, r0 ≤ r → r ≤ N → N ≤ K0 * r ^ (d + 2) →
+  ∃ r0 : ℕ, 1 ≤ r0 ∧ ∀ r N : ℕ, r0 ≤ r → r ≤ N → N ≤ K0 * bigSide d r →
   ∀ B : ℝ, 4 * (r : ℝ) ^ 2 ≤ B → B ≤ c2 * (r : ℝ) ^ 2 →
-    let g : ℝ := max 1 (C0 * Real.log (2 * N))
+    let g : ℝ := max 1 (C0 * gBound d N)
     let v : ℝ := (2 * d + 5) * Real.log (2 * N)
     let Λ : ℝ := C * (Real.sqrt (B * g * v) + g * v)
     1 ≤ v ∧ Λ ≤ ε * (r : ℝ) ^ 2 ∧ Λ ≤ B / 4 ∧
@@ -95,8 +95,8 @@ def S1f : Prop :=
 
 /-- S1b1. Given the terminal state, the departures of the conditioned environment are good. -/
 def S1b1 : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ (K0 : ℕ) (c2 ε τ : ℝ), 1 ≤ K0 → 0 < ε → 0 < τ →
-  ∃ r0 : ℕ, 1 ≤ r0 ∧ ∀ r N : ℕ, r0 ≤ r → r ≤ N → N ≤ K0 * r ^ (d + 2) →
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ (K0 : ℕ) (c2 ε τ : ℝ), 1 ≤ K0 → 0 < ε → 0 < τ →
+  ∃ r0 : ℕ, 1 ≤ r0 ∧ ∀ r N : ℕ, r0 ≤ r → r ≤ N → N ≤ K0 * bigSide d r →
   ∀ (z0 : Site d) (V : Finset (Site d)), V ⊆ ArwDensity.shift d z0 (cube d N) →
   ∀ ν : Measure (Bits V), Stationary ν → ∀ (t : V → ℤ) (η : V → Bool) (B : ℝ),
     4 * (r : ℝ) ^ 2 ≤ B → B ≤ c2 * (r : ℝ) ^ 2 →
@@ -108,8 +108,8 @@ def S1b1 : Prop :=
 
 /-- S1b2. The popped counts are small everywhere. -/
 def S1b2 : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ (K0 : ℕ) (ε τ : ℝ), 1 ≤ K0 → 0 < ε → 0 < τ →
-  ∃ r0 : ℕ, 1 ≤ r0 ∧ ∀ r N : ℕ, r0 ≤ r → r ≤ N → N ≤ K0 * r ^ (d + 2) →
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ (K0 : ℕ) (ε τ : ℝ), 1 ≤ K0 → 0 < ε → 0 < τ →
+  ∃ r0 : ℕ, 1 ≤ r0 ∧ ∀ r N : ℕ, r0 ≤ r → r ≤ N → N ≤ K0 * bigSide d r →
   ∀ (z0 : Site d) (V : Finset (Site d)), V ⊆ ArwDensity.shift d z0 (cube d N) →
     (gridNet d V).dirLaw {e | ∃ i, ε * (r : ℝ) ^ 2 < ((gridNet d V).kappa e i : ℝ)}
       ≤ ENNReal.ofReal τ
@@ -117,8 +117,8 @@ def S1b2 : Prop :=
 /-- S1b3. A terminal state for which the potential is under control forces, with probability at
 least one half, the raw departures on `W`. -/
 def S1b3 : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ (K0 : ℕ) (c2 ε : ℝ), 1 ≤ K0 → 0 < ε → ε < 1 →
-  ∃ r0 : ℕ, 1 ≤ r0 ∧ ∀ r N : ℕ, r0 ≤ r → r ≤ N → N ≤ K0 * r ^ (d + 2) →
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ (K0 : ℕ) (c2 ε : ℝ), 1 ≤ K0 → 0 < ε → ε < 1 →
+  ∃ r0 : ℕ, 1 ≤ r0 ∧ ∀ r N : ℕ, r0 ≤ r → r ≤ N → N ≤ K0 * bigSide d r →
   ∀ (z0 : Site d) (V : Finset (Site d)), V ⊆ ArwDensity.shift d z0 (cube d N) →
   ∀ ν : Measure (Bits V), Stationary ν → ∀ (ξ η : V → Bool) (m : ℕ),
     4 * (r : ℝ) ^ 2 ≤ 2 * d * m → (2 * d * m : ℝ) ≤ c2 * (r : ℝ) ^ 2 →
@@ -158,7 +158,7 @@ def S1c2 : Prop :=
 
 /-- S1d1. On one cube, both properties of `LocalGood` hold with high probability. -/
 def S1d1 : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ (c2 ε τ : ℝ), 0 < ε → 0 < τ →
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ (c2 ε τ : ℝ), 0 < ε → 0 < τ →
   ∃ r0 : ℕ, 1 ≤ r0 ∧ ∀ r : ℕ, r0 ≤ r →
   ∀ (z0 : Site d) (A : Finset (Site d)), A ⊆ ArwDensity.shift d z0 (cube d r) →
   ∀ ν : Measure (Bits A), Stationary ν → ∀ (ξ : A → Bool) (m : ℕ),
@@ -169,7 +169,7 @@ def S1d1 : Prop :=
 /-- S1d2. On `E_A` and the good events the potentials of the two terminal states are bounded.
 No probability. -/
 def S1d2 : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ r : ℕ, 1 ≤ r → ∀ (z0 : Site d) (A : Finset (Site d)),
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ r : ℕ, 1 ≤ r → ∀ (z0 : Site d) (A : Finset (Site d)),
   A = ArwDensity.shift d z0 (cube d r) →
   ∀ (ξ : A → Bool) (m k : ℕ) (ε : ℝ) (ω : GridEnv d A), 0 < ε → ε < 1 →
     4 * (r : ℝ) ^ 2 ≤ 2 * d * ((m : ℝ) - k) →
@@ -193,7 +193,7 @@ def S1d2 : Prop :=
 
 /-- S1e. Markov: the departures of the two sources are close on average. -/
 def S1e : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ r : ℕ, 1 ≤ r → ∀ (z0 : Site d) (A : Finset (Site d)),
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ r : ℕ, 1 ≤ r → ∀ (z0 : Site d) (A : Finset (Site d)),
   A = ArwDensity.shift d z0 (cube d r) →
   ∀ ν : Measure (Bits A), Stationary ν → ∀ (ξ : A → Bool) (m k : ℕ) (b : ℝ), 0 < b →
     (gridNet d A).law ν

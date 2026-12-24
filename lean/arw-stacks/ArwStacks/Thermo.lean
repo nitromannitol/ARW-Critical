@@ -50,8 +50,13 @@ def ThermoARW : Prop :=
   ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ lam : ℝ, 0 < lam →
     ThermoFrom d fun _ => iidBits fun _ => lam / (1 + lam)
 
+/-- `ThermoARW` in every dimension. -/
+def ThermoARWAll : Prop :=
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ lam : ℝ, 0 < lam →
+    ThermoFrom d fun _ => iidBits fun _ => lam / (1 + lam)
+
 /-- Stochastic sandpile. -/
 def ThermoSSM : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ThermoFrom d fun _ => parityBits
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ThermoFrom d fun _ => parityBits
 
 end ArwStacks

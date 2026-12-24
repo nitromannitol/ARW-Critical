@@ -26,12 +26,12 @@ namespace ArwStacks
 
 open Fi
 
-private theorem first_both (hGood : GoodScale) (hNet : PotentialNet) : FirstARW ∧ FirstSSM :=
+private theorem first_both (hGood : GoodScale) (hNet : PotentialNet) : FirstARWAll ∧ FirstSSM :=
   First_of hGood TestARW_holds TestSSM_holds hNet StatRelabel_holds GridTranslate_holds
     StatProb_of LawMoved_of BadMoved_of PolyCover_of SubFit_of Tiles_of ClassBound_of
     ScaleBound_holds Numbers_of MassBounds_of Limit_of
 
-theorem FirstARW_holds (hGood : GoodScale) (hNet : PotentialNet) : FirstARW :=
+theorem FirstARWAll_holds (hGood : GoodScale) (hNet : PotentialNet) : FirstARWAll :=
   (first_both hGood hNet).1
 
 theorem FirstSSM_holds (hGood : GoodScale) (hNet : PotentialNet) : FirstSSM :=

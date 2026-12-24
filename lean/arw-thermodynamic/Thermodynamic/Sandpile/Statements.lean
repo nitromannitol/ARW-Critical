@@ -52,12 +52,12 @@ noncomputable def driven [NeZero d] (p : (V → Bool) → ℝ) : (V → Bool) �
 def IsStationary [NeZero d] (p : (V → Bool) → ℝ) : Prop :=
   (∀ x, 0 ≤ p x) ∧ ∑ x, p x = 1 ∧ driven p = p
 
-/-- The density theorem for the stochastic sandpile in dimension at least two: there is a number
+/-- The density theorem for the stochastic sandpile in every dimension: there is a number
 `ρ` in `[0, 1]`, depending on the dimension only, such that on every cube `{0, ..., n-1}^d` the driven
 chain has exactly one stationary law, and under it the number of particles divided by `n^d` is close
 to `ρ`. -/
 def SandpileDensityTheorem : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∃ ρ ∈ Set.Icc (0 : ℝ) 1,
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∃ ρ ∈ Set.Icc (0 : ℝ) 1,
     (∀ n : ℕ, 1 ≤ n → ∃! p : (cube d n → Bool) → ℝ, IsStationary p) ∧
     ∀ δ : ℝ, 0 < δ → ∃ c : ℝ, 0 < c ∧ ∃ n0 : ℕ, 1 ≤ n0 ∧ ∀ n : ℕ, n0 ≤ n →
       ∀ p : (cube d n → Bool) → ℝ, IsStationary p →

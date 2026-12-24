@@ -3,7 +3,8 @@ The definitions of this library that the statements of the challenge use, restat
 is copied from `ArwDensity/Defs.lean`, and the comparator rejects the solution if a definition used by a statement
 differs.
 -/
-import ArwThermodynamicAudit.Vocabulary.Network
+import ArwThermodynamicAudit.Vocabulary.Grid
+import ArwThermodynamicAudit.Vocabulary.BStatements
 
 open Filter MeasureTheory ArwMonotonicity
 open scoped Topology NNReal

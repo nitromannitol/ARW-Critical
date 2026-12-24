@@ -116,7 +116,7 @@ compared them.
 | `l:signed_tools` (l.195), (i) | `ArwStacks.LeastExists_holds`, `LeastMonotone_holds`, `LeastRestrict_holds`, `ShiftBijection_holds`, `InverseEquation_holds`, `FreshDirections_holds`, `SelectionProb_holds`, `Heredity_holds`, `TerminalLawARW_holds`, `MeanJumps_holds` | stated as the point-source text states them |
 | `l:signed_tools` (l.195), (ii) | `ArwStacks.PopStops_holds`, `PopUnique_holds`, `PopLaw_holds`, `PopTail_holds`, `PopCompare_holds` | the same |
 | `l:signed_tools` (l.195), (iii) | `ArwStacks.InverseEstimate_holds` | the same |
-| `p:thermo` (l.218) | `ArwStacks.FirstARW_proved`, `ArwStacks.ThermoARW_holds`; for cubes also `densityTheorem` of [`arw-thermodynamic`](../arw-thermodynamic) | ARW, `d ≥ 2` |
+| `p:thermo` (l.218) | `ArwStacks.FirstARW_proved`, `ArwStacks.ThermoARW_holds`; for cubes also `densityTheorem` of [`arw-thermodynamic`](../arw-thermodynamic) (`densityTheoremAll` there is the same in `d ≥ 1`) | ARW, `d ≥ 2` |
 | `p:high` (l.250) | `ArwPoint.highARW_holds` | ARW, `d ≥ 2` |
 | `l:dir` (l.280) | `ArwPoint.blockS7_holds` | `d ≥ 2` |
 | `p:grow` (l.321), (i) | `ArwPoint.blockCompact`, `ArwPoint.blockPde` | the equation in the distributional sense only; both are used inside the proof of `grow_holds` |

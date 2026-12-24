@@ -1,6 +1,6 @@
 /-
-The steps of `S1` give `TestARW` and `TestSSM`. The steps and the statements of `Sampler` and `Green`
-which are used here are hypotheses; everything else is proved.
+The steps of `S1` give `TestARW` and `TestSSM`. The steps and the statements of `Sampler` and
+`Green` which are used here are hypotheses; everything else is proved.
 -/
 import ArwStacks.S1
 
@@ -13,7 +13,7 @@ namespace ArwStacks
 
 /-- The statements of `Sampler` and `Green` which the proof below uses itself. -/
 structure S1Rows : Prop where
-  green : GreenBasic
+  green : GreenBasicAll
   transient : GridTransient
   bits : ∀ (d : ℕ) (V : Finset (Site d)), BitLawsStationary (V := V)
   meas : ∀ (d : ℕ) [NeZero d] (V : Finset (Site d)), AllMeasurable (gridNet d V)
@@ -78,6 +78,7 @@ private lemma le_add_ofReal_of_forall' {a x : ℝ≥0∞} {τ : ℝ}
 section Facts
 variable {d : ℕ} [NeZero d]
 
+omit [NeZero d] in
 private lemma card_shift_cube (z : Site d) (r : ℕ) :
     (ArwDensity.shift d z (cube d r)).card = r ^ d := by
   simp [ArwDensity.shift, ArwDensity.cube, Fintype.card_piFinset, Int.card_Ico]
@@ -97,6 +98,7 @@ private lemma side_le_of_subset (z : Site d) (r N : ℕ) (hr : 1 ≤ r)
   have b := h1 (0 : Fin d)
   omega
 
+omit [NeZero d] in
 /-- `|G_A (ξ - ζ)| ≤ C0 m^2` on a part of a cube of side `m`. -/
 private lemma abs_diffPot_le {C0 : ℝ} {V : Finset (Site d)} {m : ℕ}
     (h1 : ∀ i : V, pot d V (fun _ => 1) i ≤ C0 * (m : ℝ) ^ 2)
@@ -146,11 +148,11 @@ private lemma meas_EvA {A : Finset (Site d)} (h : AllMeasurable (gridNet d A)) (
 
 end Facts
 
-theorem testFrom_of_pieces (R : S1Rows) (P : S1Pieces) (d : ℕ) [NeZero d] (hd : 2 ≤ d) :
+theorem testFrom_of_pieces (R : S1Rows) (P : S1Pieces) (d : ℕ) [NeZero d] (hd : 1 ≤ d) :
     ∃ C : ℝ, 0 < C ∧ ∀ ν : ∀ V : Finset (Site d), Measure (Bits V), BitFamily ν →
       TestFrom d C ν := by
   obtain ⟨C0, hC0, hG⟩ := R.green d hd
-  have hd1 : (1 : ℝ) ≤ d := by exact_mod_cast (le_trans one_le_two hd)
+  have hd1 : (1 : ℝ) ≤ d := by exact_mod_cast hd
   have hd0 : (0 : ℝ) < d := lt_of_lt_of_le one_pos hd1
   refine ⟨48 * d, by positivity, fun ν hν K0 hK0 ε hε hε1 => ?_⟩
   have hstat : ∀ V : Finset (Site d), Stationary (ν V) := by
@@ -535,7 +537,8 @@ theorem testFrom_of_pieces (R : S1Rows) (P : S1Pieces) (d : ℕ) [NeZero d] (hd 
     exact h1le
   have hrN : r ≤ N := side_le_of_subset z1 r N hrpos (hZ z1 hz1)
   by_cases hb' : big
-  · rw [hprod1 fun z hz => by simp only [hevA]; rw [dite_eq_left (hZ z hz), ite_eq_left hb'], mul_one]
+  · rw [hprod1 fun z hz => by
+      simp only [hevA]; rw [dite_eq_left (hZ z hz), ite_eq_left hb'], mul_one]
     exact h1le
   have hεsmall : ε * (5 * d) ≤ C0 + 1 := by
     have := not_lt.1 hb'
@@ -547,9 +550,9 @@ theorem testFrom_of_pieces (R : S1Rows) (P : S1Pieces) (d : ℕ) [NeZero d] (hd 
   rw [← hm] at e1 e2 e3
   rw [← hk] at e4 e5 e6
   have := hprob (cube d N)
-  have hN' : N ≤ K0 * r ^ (d + 2) := by
+  have hN' : N ≤ K0 * bigSide d r := by
     rcases hcase with h | h
-    · exact h.trans (Nat.mul_le_mul_left K0 (Nat.le_self_pow (by omega) r))
+    · exact h.trans (Nat.mul_le_mul_left K0 (le_bigSide d hrpos))
     · exact h.trans (Nat.le_mul_of_pos_left _ hK0)
   have hVsub : (cube d N) ⊆ ArwDensity.shift d 0 (cube d N) := by
     intro x hx
@@ -572,7 +575,8 @@ theorem testFrom_of_pieces (R : S1Rows) (P : S1Pieces) (d : ℕ) [NeZero d] (hd 
       refine le_trans h (le_trans ?_ hdm)
       refine mul_le_mul_of_nonneg_right ?_ (by positivity)
       linarith
-  set W : Set (cube d N) := {i | ∃ z ∈ Z, i ∈ nearSet (cube d N) (ArwDensity.shift d z (cube d r))} with hW
+  set W : Set (cube d N) :=
+    {i | ∃ z ∈ Z, i ∈ nearSet (cube d N) (ArwDensity.shift d z (cube d r))} with hW
   have hfitW : ∀ η ∈ E, ∀ i ∈ W, |diffPot (cube d N) η ξ i| ≤ ε * (r : ℝ) ^ 2 := by
     rintro η hη i ⟨z, hz, hi⟩
     exact hfit η hη z hz i hi
@@ -586,8 +590,10 @@ theorem testFrom_of_pieces (R : S1Rows) (P : S1Pieces) (d : ℕ) [NeZero d] (hd 
   have hstep : ∀ η ∈ E, (gridNet d (cube d N)).stat (ν (cube d N)) {η}
       ≤ 2 * (gridNet d (cube d N)).law (ν (cube d N)) (S η ∩ Q) := by
     intro η hη
-    exact h4 r N hr4' hrN hN' 0 (cube d N) hVsub (ν (cube d N)) (hstat (cube d N)) ξ η m h4m e3 (hglobal η hη) W (hfitW η hη)
-  have hsum : (gridNet d (cube d N)).stat (ν (cube d N)) E ≤ 2 * (gridNet d (cube d N)).law (ν (cube d N)) Q := by
+    exact h4 r N hr4' hrN hN' 0 (cube d N) hVsub (ν (cube d N)) (hstat (cube d N)) ξ η m h4m e3
+      (hglobal η hη) W (hfitW η hη)
+  have hsum : (gridNet d (cube d N)).stat (ν (cube d N)) E
+      ≤ 2 * (gridNet d (cube d N)).law (ν (cube d N)) Q := by
     have hfin : E.Finite := Set.toFinite E
     conv_lhs => rw [← hfin.coe_toFinset]
     rw [← sum_measure_singleton]
@@ -605,14 +611,16 @@ theorem testFrom_of_pieces (R : S1Rows) (P : S1Pieces) (d : ℕ) [NeZero d] (hd 
   have haeV := hae (cube d N)
   have haeA : ∀ᵐ ω ∂(gridNet d (cube d N)).law (ν (cube d N)), ∀ z ∈ Z,
       ∀ hz : ArwDensity.shift d z (cube d r) ⊆ (cube d N), ∀ s,
-        ∃ w, IsLeast {x | (gridNet d (ArwDensity.shift d z (cube d r))).Super (resEnv hz ω) s x} w := by
+        ∃ w, IsLeast
+          {x | (gridNet d (ArwDensity.shift d z (cube d r))).Super (resEnv hz ω) s x} w := by
     rw [eventually_all_finset]
     intro z hz
     have h := (hres _ (hZ z hz)).quasiMeasurePreserving.ae (hae (ArwDensity.shift d z (cube d r)))
     filter_upwards [h] with ω hω _ s
     exact (hω.2 s).1
   have hQle : (gridNet d (cube d N)).law (ν (cube d N)) Q
-      ≤ (gridNet d (cube d N)).law (ν (cube d N)) (⋂ z, ⋂ hz : z ∈ Z, resEnv (hZ z hz) ⁻¹' evA r N ξ z) := by
+      ≤ (gridNet d (cube d N)).law (ν (cube d N))
+        (⋂ z, ⋂ hz : z ∈ Z, resEnv (hZ z hz) ⁻¹' evA r N ξ z) := by
     refine measure_mono_ae ?_
     filter_upwards [haeV, haeA] with ω hω hωA hωQ
     refine Set.mem_iInter₂.2 fun z hz => ?_

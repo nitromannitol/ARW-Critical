@@ -315,7 +315,7 @@ Laplacian at most one everywhere. -/
 theorem NetExt_of : NetExt := by
   intro d hd
   have : NeZero d := ⟨by omega⟩
-  obtain ⟨C, hC, hGB⟩ := GreenBasic_holds d hd
+  obtain ⟨C, hC, hGB⟩ := GreenBasicAll_holds d hd
   refine ⟨⌈C⌉₊ + 1, by omega, fun R hR z v hv => ?_⟩
   have hb := hGB R hR z (ArwDensity.shift d z (cube d R)) (Finset.Subset.refl _)
   have hg0 : ∀ y ∉ ArwDensity.shift d z (cube d R),

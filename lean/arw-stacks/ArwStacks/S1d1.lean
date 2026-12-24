@@ -38,9 +38,9 @@ theorem S1d1_holds (ha : S1a) (hb1 : S1b1) (hb2 : S1b2)
   set t : A → ℤ := src A ξ (m : ℤ) with ht
   set err : ℝ := ε * (r : ℝ) ^ 2 with herr
   have hr' : 1 ≤ r := le_trans hr1 (le_trans (le_max_left _ _) hr)
-  have hN : r ≤ 1 * r ^ (d + 2) := by
+  have hN : r ≤ 1 * bigSide d r := by
     rw [one_mul]
-    exact Nat.le_self_pow (by omega) r
+    exact le_bigSide d hr'
   have hdm : (0 : ℝ) ≤ d * m := by positivity
   have hpot : ∀ (η : A → Bool) (i : A),
       ∑ j, greenMat d A i j * (bitReal (η j) - (t j : ℝ)) = diffPot A η ξ i + 2 * d * m := by

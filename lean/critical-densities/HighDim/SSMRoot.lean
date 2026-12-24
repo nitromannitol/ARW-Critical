@@ -263,8 +263,8 @@ theorem driven_ssm
     intro d
     by_cases hd : 2 ≤ d
     · have : NeZero d := ⟨by omega⟩
-      obtain ⟨ρ, hρ, r, hr, hfirst⟩ := FirstSSM_proved d hd
-      exact ⟨ρ, hρ, fun {_} _ => ThermoSSM_holds d hd ρ hρ r hr hfirst⟩
+      obtain ⟨ρ, hρ, r, hr, hfirst⟩ := FirstSSM_proved d (by omega)
+      exact ⟨ρ, hρ, fun {_} _ => ThermoSSM_holds d (by omega) ρ hρ r hr hfirst⟩
     · exact ⟨0, ⟨le_rfl, zero_le_one⟩, fun {_} h => absurd h hd⟩
   choose ρ hρ01 hρc using hρ
   refine ⟨fun m => coeffOf P m + if m = 0 then 1 / 2 else 0,

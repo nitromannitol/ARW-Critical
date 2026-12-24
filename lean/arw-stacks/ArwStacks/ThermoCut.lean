@@ -84,6 +84,26 @@ def GridFacts : Prop :=
     Peel d (cube d n) (copies d R (n / (R + 1))) ∧
     (cube d n \ copies d R (n / (R + 1))).card ≤ d * (n / (R + 1) + R) * n ^ (d - 1)
 
+/-- The part of `GridFacts` which holds in every dimension. -/
+def GridFactsAll : Prop :=
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ R n : ℕ, 1 ≤ R →
+    (∀ k ∈ cube d (n / (R + 1)), copy d R k ⊆ cube d n) ∧
+    (∀ k ∈ cube d (n / (R + 1)), ∀ k' ∈ cube d (n / (R + 1)), k ≠ k' →
+      ∀ x ∈ copy d R k, ∀ y ∈ copy d R k', x ≠ y ∧ ¬Adj x y) ∧
+    (cube d n \ copies d R (n / (R + 1))).card ≤ d * (n / (R + 1) + R) * n ^ (d - 1)
+
+/-- In dimension at least two the sites outside the copies can be deleted one by one. -/
+def GridPeel : Prop :=
+  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ R n : ℕ, 1 ≤ R →
+    Peel d (cube d n) (copies d R (n / (R + 1)))
+
+/-- Dimension one: the ratio of the determinants for the copies in an interval. A site which
+separates two copies costs `2 (R + 1)`, a site of the excess strip costs `2`. -/
+def DetRatioLine : Prop :=
+  ∀ R n : ℕ, 1 ≤ R →
+    (1 - walk 1 (copies 1 R (n / (R + 1)))).det / (1 - walk 1 (cube 1 n)).det
+      ≤ (2 * ((R : ℝ) + 1)) ^ (n / (R + 1)) * 2 ^ (n - n / (R + 1) * (R + 1))
+
 /-- A deviation of the density on the large cube forces many copies to deviate (l.651). -/
 def BadCubes : Prop :=
   ∀ (d : ℕ) [NeZero d] (R n : ℕ), 1 ≤ R → ∀ ρ ∈ Set.Icc (0 : ℝ) 1, ∀ δ : ℝ, 0 < δ → δ < 1 →
@@ -95,17 +115,19 @@ def BadCubes : Prop :=
       ∃ I ⊆ cube d (n / (R + 1)), δ / 4 * ((n / (R + 1) : ℕ) : ℝ) ^ d ≤ I.card ∧
         ∀ k ∈ I, ∀ h : copy d R k ⊆ cube d n, δ / 2 < |dev d (copy d R k) ρ (res d h η)|
 
-/-- Step 3 (l.644-655): the large cube, given a bound for every copy. -/
+/-- Step 3 (l.644-655): the large cube, given a bound for every copy and a bound `Q` for the ratio
+of the determinants. -/
 def GridBound : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ β : Option ℝ, ∀ ρ ∈ Set.Icc (0 : ℝ) 1, ∀ δ : ℝ, 0 < δ → δ < 1 →
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ β : Option ℝ, ∀ ρ ∈ Set.Icc (0 : ℝ) 1, ∀ δ : ℝ, 0 < δ → δ < 1 →
     ∀ R n : ℕ, 1 ≤ R →
     ((cube d n \ copies d R (n / (R + 1))).card : ℝ) ≤ δ / 4 * (n : ℝ) ^ d →
+    ∀ Q : ℝ≥0∞,
+      ENNReal.ofReal ((1 - walk d (copies d R (n / (R + 1)))).det / (1 - walk d (cube d n)).det) ≤ Q →
     ∀ q : ℝ≥0∞, q ≤ 1 →
     (∀ k ∈ cube d (n / (R + 1)),
       law d β (copy d R k) {η | δ / 2 < |dev d (copy d R k) ρ η|} ≤ q) →
     law d β (cube d n) {η | δ < |dev d (cube d n) ρ η|}
-      ≤ (2 * (d : ℝ≥0∞)) ^ (cube d n \ copies d R (n / (R + 1))).card
-          * 2 ^ ((n / (R + 1)) ^ d) * q ^ ⌈δ / 4 * ((n / (R + 1) : ℕ) : ℝ) ^ d⌉₊
+      ≤ Q * 2 ^ ((n / (R + 1)) ^ d) * q ^ ⌈δ / 4 * ((n / (R + 1) : ℕ) : ℝ) ^ d⌉₊
 
 /-- The numbers of l.655: the exponent is of order `-n ^ d`. -/
 def Rate : Prop :=
@@ -118,33 +140,44 @@ def Rate : Prop :=
           * ENNReal.ofReal (Real.exp (-((r ^ (d * (d + 1)) : ℕ) : ℝ))) ^ ⌈δ / 4 * (m : ℝ) ^ d⌉₊
         ≤ ENNReal.ofReal (Real.exp (-c * (n : ℝ) ^ d))
 
-/-! ### One cube of side `r ^ (d + 2)` (l.623-642) -/
+/-- Dimension one: the numbers, with the side `bigSide 1 r` and `manyCount 1 r` small cubes. -/
+def RateLine : Prop :=
+  ∀ δ : ℝ, 0 < δ → δ < 1 → ∃ r2 : ℕ, 1 ≤ r2 ∧ ∀ r : ℕ, r2 ≤ r →
+    ∃ c : ℝ, 0 < c ∧ ∃ n0 : ℕ, ∀ n : ℕ, n0 ≤ n →
+      let R := bigSide 1 r
+      let m := n / (R + 1)
+      ((m + R : ℕ) : ℝ) ≤ δ / 4 * (n : ℝ) ∧
+      ENNReal.ofReal ((2 * ((R : ℝ) + 1)) ^ m * 2 ^ (n - m * (R + 1))) * 2 ^ m
+          * ENNReal.ofReal (Real.exp (-((manyCount 1 r : ℕ) : ℝ))) ^ ⌈δ / 4 * (m : ℝ)⌉₊
+        ≤ ENNReal.ofReal (Real.exp (-c * (n : ℝ)))
+
+/-! ### One large cube (l.623-642) -/
 
 /-- Step 2, the part without probability (l.633-640): a configuration close to `ξ` with a deviating
 density gives many disjoint cubes of side `r` on which `ξ` itself is detected.  `σ` is the sign of
 the deviation; the hypothesis on `c` is the conclusion of `Detect` at the side `r`. -/
 def Many : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ ρ ∈ Set.Icc (0 : ℝ) 1, ∀ δ c ε σ : ℝ, 0 < δ → 0 < c →
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ ρ ∈ Set.Icc (0 : ℝ) 1, ∀ δ c ε σ : ℝ, 0 < δ → 0 < c →
     2 * ε ≤ c / 2 → (σ = 1 ∨ σ = -1) → ∀ r : ℕ, 1 ≤ r →
     (∀ (z : Site d) (v : ArwDensity.shift d z (cube d r) → ℝ),
       (∀ x, |v x| ≤ 1) → δ / 2 * (r : ℝ) ^ d ≤ ∑ x, v x →
         c * (r : ℝ) ^ (d + 2) ≤ ∑ x, max (pot d (ArwDensity.shift d z (cube d r)) v x) 0) →
-    ∀ η ξ : cube d (r ^ (d + 2)) → Bool,
-    (∀ x, |pot d (cube d (r ^ (d + 2))) (fun y => bitReal (η y) - bitReal (ξ y)) x|
+    ∀ η ξ : cube d (bigSide d r) → Bool,
+    (∀ x, |pot d (cube d (bigSide d r)) (fun y => bitReal (η y) - bitReal (ξ y)) x|
       ≤ ε * (r : ℝ) ^ 2) →
-    δ < σ * dev d (cube d (r ^ (d + 2))) ρ η →
+    δ < σ * dev d (cube d (bigSide d r)) ρ η →
     ∃ Z : Finset (Site d),
-      (∀ z ∈ Z, ArwDensity.shift d z (cube d r) ⊆ cube d (r ^ (d + 2))) ∧
+      (∀ z ∈ Z, ArwDensity.shift d z (cube d r) ⊆ cube d (bigSide d r)) ∧
       (Z : Set (Site d)).PairwiseDisjoint (fun z => ArwDensity.shift d z (cube d r)) ∧
-      δ / 2 * ((r ^ (d * (d + 1)) : ℕ) : ℝ) ≤ Z.card ∧
-      ∀ z ∈ Z, ∀ h : ArwDensity.shift d z (cube d r) ⊆ cube d (r ^ (d + 2)),
+      δ / 2 * ((manyCount d r : ℕ) : ℝ) ≤ Z.card ∧
+      ∀ z ∈ Z, ∀ h : ArwDensity.shift d z (cube d r) ⊆ cube d (bigSide d r),
         c / 2 ≤ dPos r (ArwDensity.shift d z (cube d r))
           (fun x => σ * (bitReal (res d h ξ x) - ρ))
 
 /-- Step 2 for one element `ξ` of the net (l.640-642), with `p:test`.  `p` bounds the probability
 `p_r` of the text on every translate. -/
 def OneConfig : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ (C : ℝ) (β : Option ℝ), 0 < C → TestFrom d C (fun _ => bits β) →
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ (C : ℝ) (β : Option ℝ), 0 < C → TestFrom d C (fun _ => bits β) →
     ∀ ρ ∈ Set.Icc (0 : ℝ) 1, ∀ δ c ε σ : ℝ, 0 < δ → 0 < c → 0 < ε → ε < 1 → 2 * ε ≤ c / 2 →
     C * ε ≤ c / 4 → (σ = 1 ∨ σ = -1) →
     ∃ δt : ℕ → ℝ, Tendsto δt atTop (𝓝 0) ∧ ∃ r0 : ℕ, ∀ r : ℕ, r0 ≤ r →
@@ -155,21 +188,21 @@ def OneConfig : Prop :=
     (∀ z : Site d, law d β (ArwDensity.shift d z (cube d r))
         {ζ | c / 4 ≤ dAbs r (ArwDensity.shift d z (cube d r)) (fun x => bitReal (ζ x) - ρ)}
       + ENNReal.ofReal (δt r) ≤ p) →
-    ∀ ξ : cube d (r ^ (d + 2)) → Bool,
-      law d β (cube d (r ^ (d + 2)))
-        {η | (∀ x, |pot d (cube d (r ^ (d + 2))) (fun y => bitReal (η y) - bitReal (ξ y)) x|
-              ≤ ε * (r : ℝ) ^ 2) ∧ δ < σ * dev d (cube d (r ^ (d + 2))) ρ η}
-        ≤ 2 * p ^ ⌈δ / 2 * ((r ^ (d * (d + 1)) : ℕ) : ℝ)⌉₊
+    ∀ ξ : cube d (bigSide d r) → Bool,
+      law d β (cube d (bigSide d r))
+        {η | (∀ x, |pot d (cube d (bigSide d r)) (fun y => bitReal (η y) - bitReal (ξ y)) x|
+              ≤ ε * (r : ℝ) ^ 2) ∧ δ < σ * dev d (cube d (bigSide d r)) ρ η}
+        ≤ 2 * p ^ ⌈δ / 2 * ((manyCount d r : ℕ) : ℝ)⌉₊
 
 /-- The claim `e:amp` (l.635), for arbitrarily large `r`. -/
 def Amplified (β : Option ℝ) (ρ : ℝ) : Prop :=
   ∀ δ : ℝ, 0 < δ → δ < 1 → ∀ r2 : ℕ, ∃ r ≥ r2,
-    law d β (cube d (r ^ (d + 2))) {η | δ < |dev d (cube d (r ^ (d + 2))) ρ η|}
-      ≤ ENNReal.ofReal (Real.exp (-((r ^ (d * (d + 1)) : ℕ) : ℝ)))
+    law d β (cube d (bigSide d r)) {η | δ < |dev d (cube d (bigSide d r)) ρ η|}
+      ≤ ENNReal.ofReal (Real.exp (-((manyCount d r : ℕ) : ℝ)))
 
 /-- `e:amp` from the hypothesis of `ThermoFrom`, for a law of the bits for which `p:test` holds. -/
 def Amplify : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ β : Option ℝ,
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ β : Option ℝ,
     (∃ C : ℝ, 0 < C ∧ TestFrom d C fun _ => bits β) → ∀ ρ ∈ Set.Icc (0 : ℝ) 1,
     ∀ r : ℕ → ℕ, Tendsto r atTop atTop →
     (∀ ε : ℝ, 0 < ε → Tendsto (fun j => law d β (cube d (r j))

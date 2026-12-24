@@ -55,4 +55,14 @@ theorem sandpileDensityTheorem_of_pieces (inv : StatInvariant) (uni : Stationary
   rw [ENNReal.toReal_sum fun x _ => measure_ne_top _ _] at h2
   exact h2
 
+/-- Dimension one: under the terminal law of the stacks with alternating bits, the density of an
+interval concentrates at one number. -/
+theorem sandpile_line_concentrates : ∃ ρ ∈ Set.Icc (0 : ℝ) 1, ∀ δ : ℝ, 0 < δ →
+    ∃ c : ℝ, 0 < c ∧ ∃ n0 : ℕ, ∀ n : ℕ, n0 ≤ n →
+      (gridNet 1 (cube 1 n)).stat parityBits
+          {η | δ < |(∑ x, bitReal (η x)) / (n : ℝ) ^ 1 - ρ|}
+        ≤ ENNReal.ofReal (Real.exp (-c * (n : ℝ) ^ 1)) := by
+  obtain ⟨ρ, hρ, r, hr, h⟩ := FirstSSM_proved 1 le_rfl
+  exact ⟨ρ, hρ, ThermoSSM_holds 1 le_rfl ρ hρ r hr h⟩
+
 end ArwThermodynamic.Sandpile

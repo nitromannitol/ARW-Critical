@@ -123,7 +123,7 @@ def Tiles : Prop :=
 
 /-- The bound of one class, with `p:test`. -/
 def ClassBound : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ (C : ℝ) (ν : Bitlaw d), 0 < C → TestFrom d C ν →
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ (C : ℝ) (ν : Bitlaw d), 0 < C → TestFrom d C ν →
     ∀ K0 : ℕ, 1 ≤ K0 → ∀ ε b p : ℝ, 0 < ε → ε < 1 → ε ≤ b → b ≤ 1 → 0 < p → p < 1 →
     C * ε / b ≤ p / 4 →
     ∃ r0 : ℕ, ∀ r N : ℕ, r0 ≤ r → 1 ≤ N → N ≤ K0 * r → ∀ (ξ : cube d N → Bool)
@@ -141,7 +141,7 @@ def ClassBound : Prop :=
 
 /-- All classes of one scale: `e:class_count` times the bound of a class (l.595-607). -/
 def ScaleBound : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∃ C4 : ℝ, 0 < C4 ∧ ∀ (C : ℝ) (ν : Bitlaw d), 0 < C →
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∃ C4 : ℝ, 0 < C4 ∧ ∀ (C : ℝ) (ν : Bitlaw d), 0 < C →
     TestFrom d C ν → ∀ ε b p : ℝ, 0 < ε → ε < 1 → ε ≤ b → b ≤ 1 → 0 < p → p < 1 →
     C * ε / b ≤ p / 4 → ∀ r1 : ℕ, BadAll d ν b p r1 → ∀ κ : ℕ, 3 ≤ κ → ∀ J : ℕ,
     ∃ n0 : ℕ, ∀ n : ℕ, n0 ≤ n → ∀ j < J, j ≤ n →
@@ -152,7 +152,7 @@ def ScaleBound : Prop :=
 
 /-- The choice of `K = 2 ^ κ` (l.608-611). -/
 def Numbers : Prop :=
-  ∀ d : ℕ, 2 ≤ d → ∀ C4 ε p : ℝ, 0 < C4 → 0 < ε → ε < 1 → 0 < p → ∃ κ : ℕ, 3 ≤ κ ∧ ∀ J : ℕ,
+  ∀ d : ℕ, 1 ≤ d → ∀ C4 ε p : ℝ, 0 < C4 → 0 < ε → ε < 1 → 0 < p → ∃ κ : ℕ, 3 ≤ κ ∧ ∀ J : ℕ,
     ∑ j ∈ Finset.range J, 2 * Real.exp
       ((C4 * (1 + Real.log ((2 : ℝ) ^ κ / ε)) - p * ((2 : ℝ) ^ κ / 4) ^ d / 4)
         * ((2 : ℝ) ^ j) ^ d) < 1
@@ -161,12 +161,12 @@ def Numbers : Prop :=
 
 /-- `D_r(1)` is of order one. -/
 def MassBounds : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∃ c C : ℝ, 0 < c ∧ ∃ r0 : ℕ, ∀ r : ℕ, r0 ≤ r →
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∃ c C : ℝ, 0 < c ∧ ∃ r0 : ℕ, ∀ r : ℕ, r0 ≤ r →
     c ≤ dAbs r (cube d r) (fun _ => 1) ∧ dAbs r (cube d r) (fun _ => 1) ≤ C
 
 /-- The limit of the constants. -/
 def Limit : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ ν : Bitlaw d,
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ ν : Bitlaw d,
     (∀ V, IsProbabilityMeasure (law d ν V)) → Concentrated d ν → FirstFrom d ν
 
 end Fi

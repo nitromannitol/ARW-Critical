@@ -82,7 +82,7 @@ open GoodScaleCut
 side `N` agrees with the potential on the cube, has period `2(N+1)`, has Laplacian bounded by one
 everywhere and is bounded by `C N^2`; the bound uses `GreenBasic`. -/
 def OddExtPotential : Prop :=
-  ∀ d : ℕ, 2 ≤ d → ∃ C : ℝ, 0 < C ∧ ∀ N : ℕ, 1 ≤ N → ∀ v : cube d N → ℝ, (∀ x, |v x| ≤ 1) →
+  ∀ d : ℕ, 1 ≤ d → ∃ C : ℝ, 0 < C ∧ ∀ N : ℕ, 1 ≤ N → ∀ v : cube d N → ℝ, (∀ x, |v x| ≤ 1) →
     (∀ x ∈ cube d N, oddPot N v x = ext0 (cube d N) (pot d (cube d N) v) x) ∧
     TorusPeriodic (2 * (N + 1)) (oddPot N v) ∧ (∀ x, |lap (oddPot N v) x| ≤ 1) ∧
     ∀ x, |oddPot N v x| ≤ C * (N : ℝ) ^ 2
@@ -90,7 +90,7 @@ def OddExtPotential : Prop :=
 /-- Poincaré inequality for third differences: on a cube of side `M` every function is within
 mean square `C M^6` times its third difference energy of some quadratic polynomial. -/
 def ThirdDiffPoincare : Prop :=
-  ∀ d : ℕ, 2 ≤ d → ∃ C : ℝ, 0 < C ∧ ∀ M : ℕ, 1 ≤ M → ∀ (x0 : Site d) (g : Site d → ℝ),
+  ∀ d : ℕ, 1 ≤ d → ∃ C : ℝ, 0 < C ∧ ∀ M : ℕ, 1 ≤ M → ∀ (x0 : Site d) (g : Site d → ℝ),
     ∃ q : MvPolynomial (Fin d) ℝ, q.totalDegree ≤ 2 ∧
       ∑ x ∈ ArwDensity.shift d x0 (cube d M), (g x - peval q x) ^ 2 ≤
         C * (M : ℝ) ^ 6 * thirdEnergy (ArwDensity.shift d x0 (cube d M)) g
@@ -109,7 +109,7 @@ high parts weighted by `2^(-4i)` and the third difference energies of the low pa
 `2^(2i)` sum over `i` to at most `C` times the square sum of the Laplacian; this uses
 `TorusFourier`. -/
 def LowHighSplit : Prop :=
-  ∀ d : ℕ, 2 ≤ d → ∃ C : ℝ, 0 < C ∧ ∀ L : ℕ, 1 ≤ L → ∀ F : Site d → ℝ, TorusPeriodic L F →
+  ∀ d : ℕ, 1 ≤ d → ∃ C : ℝ, 0 < C ∧ ∀ L : ℕ, 1 ≤ L → ∀ F : Site d → ℝ, TorusPeriodic L F →
     ∃ lo hi : ℕ → Site d → ℝ, (∀ i, lo i + hi i = F) ∧ ∀ I : ℕ,
       ∑ i ∈ Finset.range I, ((∑ x ∈ cube d L, hi i x ^ 2) / ((2 : ℝ) ^ i) ^ 4 +
         ((2 : ℝ) ^ i) ^ 2 * thirdEnergyT L (lo i)) ≤ C * ∑ x ∈ cube d L, lap F x ^ 2
@@ -118,7 +118,7 @@ def LowHighSplit : Prop :=
 to quadratic polynomials on the subcubes of side `2^(n-j)`, divided by `2^(4(n-j))`, sum over the
 scales `j < n-2` to at most `C 2^(nd)`; this uses `ThirdDiffPoincare` and `LowHighSplit`. -/
 def MultiscaleSquare : Prop :=
-  ∀ d : ℕ, 2 ≤ d → ∃ C : ℝ, 0 < C ∧ ∀ (n : ℕ) (F : Site d → ℝ),
+  ∀ d : ℕ, 1 ≤ d → ∃ C : ℝ, 0 < C ∧ ∀ (n : ℕ) (F : Site d → ℝ),
     TorusPeriodic (2 * (2 ^ n + 1)) F → (∀ x, |lap F x| ≤ 1) →
     ∃ p : ℕ → Site d → MvPolynomial (Fin d) ℝ, (∀ j k, (p j k).totalDegree ≤ 2) ∧
       ∑ j ∈ Finset.range (n - 2),
@@ -128,7 +128,7 @@ def MultiscaleSquare : Prop :=
 /-- On a cube of side `m` the square of a quadratic polynomial at any point is at most `C` times
 its mean square over the cube. -/
 def QuadSupL2 : Prop :=
-  ∀ d : ℕ, 2 ≤ d → ∃ C : ℝ, 0 < C ∧ ∀ m : ℕ, 1 ≤ m →
+  ∀ d : ℕ, 1 ≤ d → ∃ C : ℝ, 0 < C ∧ ∀ m : ℕ, 1 ≤ m →
     ∀ (x0 : Site d) (p : MvPolynomial (Fin d) ℝ), p.totalDegree ≤ 2 →
     ∀ y ∈ ArwDensity.shift d x0 (cube d m),
       (m : ℝ) ^ d * peval p y ^ 2 ≤ C * ∑ x ∈ ArwDensity.shift d x0 (cube d m), peval p x ^ 2
@@ -138,7 +138,7 @@ def QuadSupL2 : Prop :=
 is within `τ M^2` of the polynomial on the inner half of the cube; this uses `QuadSupL2` and
 the statements `NetThird` and `NetTaylor` for the net of potentials. -/
 def L2ToSup : Prop :=
-  ∀ d : ℕ, 2 ≤ d → ∀ τ : ℝ, 0 < τ → ∀ A : ℝ, 0 ≤ A → ∃ κ : ℝ, 0 < κ ∧ ∃ M0 : ℕ, 1 ≤ M0 ∧
+  ∀ d : ℕ, 1 ≤ d → ∀ τ : ℝ, 0 < τ → ∀ A : ℝ, 0 ≤ A → ∃ κ : ℝ, 0 < κ ∧ ∃ M0 : ℕ, 1 ≤ M0 ∧
     ∀ R M : ℕ, M0 ≤ M → M ≤ R → ∀ F : Site d → ℝ, (∀ x, |lap F x| ≤ 1) →
     (∀ x, |F x| ≤ A * (R : ℝ) ^ 2) →
     ∀ (x0 : Site d) (q : MvPolynomial (Fin d) ℝ), q.totalDegree ≤ 2 →

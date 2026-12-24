@@ -57,7 +57,7 @@ private lemma dAbs_shift {d : ℕ} (r : ℕ) (A : Finset (Site d)) (u : A → �
 theorem Limit_of : MassBounds → Limit := by
   intro hMass d _ hd ν hProb hConc
   obtain ⟨c1, C1, hc1, r0, hmass⟩ := hMass d hd
-  obtain ⟨CG, -, hGB⟩ := GreenBasic_holds d hd
+  obtain ⟨CG, -, hGB⟩ := GreenBasicAll_holds d hd
   have hG : ∀ r : ℕ, 1 ≤ r → ∀ i j, 0 ≤ greenMat d (cube d r) i j := fun r hr i j =>
     ((hGB r hr 0 (cube d r) fun x hx => Finset.mem_map.2 ⟨x, hx, by simp⟩).2 i j).1
   set p : ℕ → ℝ := fun j => 1 / ((j : ℝ) + 2) with hp

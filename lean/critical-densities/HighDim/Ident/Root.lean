@@ -88,8 +88,8 @@ theorem identSSM_of (I : IdentPieces) : IdentSSM := by
 /-- The driven density exists (`sd:prop:thermo`, proved). -/
 theorem exists_driven (d : ℕ) [NeZero d] (hd : 2 ≤ d) :
     ∃ ρ ∈ Set.Icc (0 : ℝ) 1, Concentrates d (fun _ => parityBits) ρ := by
-  obtain ⟨ρ, hρ, r, hr, hconv⟩ := FirstSSM_proved d hd
-  exact ⟨ρ, hρ, ThermoSSM_holds d hd ρ hρ r hr hconv⟩
+  obtain ⟨ρ, hρ, r, hr, hconv⟩ := FirstSSM_proved d (by omega)
+  exact ⟨ρ, hρ, ThermoSSM_holds d (by omega) ρ hρ r hr hconv⟩
 
 theorem strictTwo_of (I : IdentPieces) (hs : DrivenSSMStrict) :
     StrictFixationTwo ∧ StrictBoundTwo := by

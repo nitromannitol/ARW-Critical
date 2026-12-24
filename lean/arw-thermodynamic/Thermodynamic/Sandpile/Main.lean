@@ -1,5 +1,5 @@
 /-
-The density theorem for the stochastic sandpile in dimension two and higher.
+The density theorem for the stochastic sandpile in every dimension.
 -/
 import Thermodynamic.Sandpile.StatInvariant
 import Thermodynamic.Sandpile.Unique

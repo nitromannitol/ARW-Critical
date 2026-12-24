@@ -13,7 +13,7 @@ namespace ArwStacks
 namespace Fi
 
 /-- `p:first` for one law of the bits. -/
-theorem first_of {d : ℕ} [NeZero d] (hd : 2 ≤ d) (hGood : GoodScale) (ν : Bitlaw d) {C : ℝ}
+theorem first_of {d : ℕ} [NeZero d] (hd : 1 ≤ d) (hGood : GoodScale) (ν : Bitlaw d) {C : ℝ}
     (hC : 0 < C) (hTest : TestFrom d C ν) (hInv : Inv d ν)
     (hProb : ∀ V, IsProbabilityMeasure (law d ν V))
     (hBM : BadMoved) (hScale : ScaleBound) (hNum : Numbers) (hLim : Limit) :
@@ -76,7 +76,7 @@ theorem First_of
     (pClass : ClassBound)
     (pScale : PotentialNet → PolyCover → SubFit → Tiles → ClassBound → ScaleBound)
     (pNum : Numbers) (pMass : MassBounds) (pLim : MassBounds → Limit) :
-    FirstARW ∧ FirstSSM := by
+    FirstARWAll ∧ FirstSSM := by
   have hScale := pScale hNet pCover pFit pTiles pClass
   have hLim := pLim pMass
   constructor

@@ -53,7 +53,7 @@ theorem S1b3_holds (ha : S1a) (hb1 : S1b1) (hb2 : S1b2)
   set t : V → ℤ := src V ξ (m : ℤ) with ht
   set err : ℝ := ε * (r : ℝ) ^ 2 with herr
   have hr' : 1 ≤ r := le_trans hr1 (le_trans (le_max_left _ _) hr)
-  have hd1 : (1 : ℝ) ≤ d := by exact_mod_cast le_trans (by norm_num : 1 ≤ 2) hd
+  have hd1 : (1 : ℝ) ≤ d := by exact_mod_cast hd
   have hr2 : (1 : ℝ) ≤ (r : ℝ) ^ 2 := one_le_pow₀ (by exact_mod_cast hr')
   have herr0 : 0 ≤ err := by positivity
   have herr1 : err < 2 * (r : ℝ) ^ 2 := by rw [herr]; nlinarith

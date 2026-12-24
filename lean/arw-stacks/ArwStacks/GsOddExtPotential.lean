@@ -41,7 +41,7 @@ private lemma fold_periodic (N : ℕ) (t : ℤ) :
 theorem OddExtPotential_of : OddExtPotential := by
   intro d hd
   have : NeZero d := ⟨by omega⟩
-  obtain ⟨C, hC, hGB⟩ := GreenBasic_holds d hd
+  obtain ⟨C, hC, hGB⟩ := GreenBasicAll_holds d hd
   refine ⟨C, hC, fun N hN v hv => ?_⟩
   have hs : ArwDensity.shift d 0 (cube d N) = cube d N := by
     ext y
