@@ -95,4 +95,12 @@ def H03d_duality : Prop := ∀ T : ℝ, 0 < T → ∀ f : ℝ × E4 → ℝ, Mea
     ∫ p in Set.Ici (0 : ℝ) ×ˢ (Set.univ : Set E4), f p * backOp ψ p ≤ 0) →
   ∀ᵐ p ∂volume.restrict (Set.Ioo 0 T ×ˢ (Set.univ : Set E4)), f p = 0
 
+lemma heatEta_of_nonpos {s : ℝ} (hs : s ≤ 0) : heatEta s = 0 := by
+  unfold heatEta
+  rw [intervalIntegral.integral_congr (g := fun _ => (0 : ℝ))]
+  · simp
+  · intro u hu
+    rw [Set.uIcc_of_ge hs] at hu
+    exact Real.smoothTransition.zero_of_nonpos hu.2
+
 end D4

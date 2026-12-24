@@ -90,9 +90,11 @@ import D4.Proofs.S14_coupling
 import D4.Proofs.S15_representation
 import D4.Proofs.Shared.Barrier
 import D4.Proofs.Shared.ChargeTotal
+import D4.Proofs.Shared.CouplingData
 import D4.Proofs.Shared.E09_tools
 import D4.Proofs.Shared.E09_transfer
 import D4.Proofs.Shared.FieldShift
+import D4.Proofs.Shared.GaussCov
 import D4.Proofs.Shared.Green4
 import D4.Proofs.Shared.H03a
 import D4.Proofs.Shared.H03b
@@ -103,8 +105,10 @@ import D4.Proofs.Shared.HeatPot
 import D4.Proofs.Shared.HeatSemigroup
 import D4.Proofs.Shared.HeatSteps
 import D4.Proofs.Shared.KernelBasic
+import D4.Proofs.Shared.L02Stages
 import D4.Proofs.Shared.LatticeLaw
 import D4.Proofs.Shared.MaxMoment
+import D4.Proofs.Shared.MeanCoupling
 import D4.Proofs.Shared.Pairing
 import D4.Proofs.Shared.PathLaw
 import D4.Proofs.Shared.Payoff

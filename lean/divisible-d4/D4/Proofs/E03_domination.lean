@@ -4,6 +4,8 @@
 vague limits along subsequences, and every such limit is dominated on `[0, T]`.
 -/
 import D4.Pieces.Evolution
+import D4.Proofs.Shared.DenseTests
+import D4.Proofs.Shared.SiteFacts
 
 open MeasureTheory ProbabilityTheory Filter
 open LatticeProb.Sobolev Sandpile.Continuum
@@ -11,28 +13,10 @@ open scoped ENNReal NNReal Topology SchwartzMap CompactlySupported
 
 namespace D4
 
-/-- Only finitely many sites have their rescaled point in a compact set. -/
-private lemma E03_domination_finite {N : ℝ} (hN : 0 < N) {K : Set E4} (hK : IsCompact K) :
-    {x : Z4 | N⁻¹ • toE x ∈ K}.Finite := by
-  obtain ⟨R, hR⟩ := hK.isBounded.subset_closedBall 0
-  refine Set.Finite.subset (Set.Finite.pi (t := fun _ : Fin 4 => Set.Icc (-⌈N * R⌉) ⌈N * R⌉)
-    (fun _ => Set.finite_Icc _ _)) ?_
-  intro x hx i _
-  have h1 : ‖N⁻¹ • toE x‖ ≤ R := by simpa using hR hx
-  have h2 : ‖(N⁻¹ • toE x) i‖ ≤ ‖N⁻¹ • toE x‖ := PiLp.norm_apply_le _ i
-  have h3 : (N⁻¹ • toE x) i = N⁻¹ * (x i : ℝ) := by simp [toE]
-  rw [h3, Real.norm_eq_abs, abs_mul, abs_of_pos (inv_pos.2 hN)] at h2
-  have h4 : |(x i : ℝ)| ≤ N * R := by
-    have := h2.trans h1
-    rwa [inv_mul_le_iff₀ hN] at this
-  have h5 : |(x i : ℝ)| ≤ (⌈N * R⌉ : ℝ) := h4.trans (Int.le_ceil _)
-  have h6 : |x i| ≤ ⌈N * R⌉ := by exact_mod_cast h5
-  exact Set.mem_Icc.2 (abs_le.1 h6)
-
 private lemma E03_domination_summable {N : ℝ} (hN : 0 < N) {K : Set E4} (hK : IsCompact K)
     (w : Z4 → ℝ) (φ : E4 → ℝ) (hφ : ∀ z ∉ K, φ z = 0) :
     Summable fun x : Z4 => w x * φ (N⁻¹ • toE x) := by
-  refine summable_of_ne_finset_zero (s := (E03_domination_finite hN hK).toFinset) ?_
+  refine summable_of_ne_finset_zero (s := (finite_sites_rescaled hN hK).toFinset) ?_
   intro x hx
   rw [Set.Finite.mem_toFinset] at hx
   rw [hφ _ hx, mul_zero]
@@ -317,33 +301,7 @@ private lemma E03_domination_compact {X : Type*} [MetricSpace X] [ProperSpace X]
     rw [abs_le]
     constructor <;> linarith
   -- a countable family which is dense among the functions supported in a ball
-  have hdense : ∀ n : ℕ, ∃ D : Set C_c(X, ℝ), D.Countable ∧
-      (∀ d ∈ D, ∀ x ∉ Metric.closedBall x0 (n : ℝ), d x = 0) ∧
-      ∀ f : C_c(X, ℝ), (∀ x ∉ Metric.closedBall x0 (n : ℝ), f x = 0) → ∀ ε > (0 : ℝ),
-        ∃ d ∈ D, ∀ x, |f x - d x| ≤ ε := by
-    intro n
-    set Q : Set X := Metric.closedBall x0 (n : ℝ)
-    have : CompactSpace Q := isCompact_iff_compactSpace.1 (isCompact_closedBall x0 (n : ℝ))
-    set V : Set C_c(X, ℝ) := {f | ∀ x ∉ Q, f x = 0}
-    set res : V → C(Q, ℝ) := fun f => (f.1 : C(X, ℝ)).restrict Q with hres
-    obtain ⟨c, hc, hcd⟩ := TopologicalSpace.exists_countable_dense (Set.range res)
-    choose pre hpre using fun y : Set.range res => y.2
-    refine ⟨(fun y => (pre y).1) '' c, hc.image _, ?_, ?_⟩
-    · rintro d ⟨y, -, rfl⟩ x hx
-      exact (pre y).2 x hx
-    · intro f hf ε hε
-      obtain ⟨y, hy, hyc⟩ := Metric.dense_iff.1 hcd ⟨res ⟨f, hf⟩, Set.mem_range_self _⟩ ε hε
-      refine ⟨(pre y).1, ⟨y, hyc, rfl⟩, fun x => ?_⟩
-      by_cases hx : x ∈ Q
-      · have h1 : dist (res (pre y)) (res ⟨f, hf⟩) < ε := by
-          rw [hpre y]
-          exact Metric.mem_ball.1 hy
-        have h2 := (ContinuousMap.dist_apply_le_dist (f := res (pre y))
-          (g := res ⟨f, hf⟩) ⟨x, hx⟩).trans h1.le
-        rw [dist_comm, Real.dist_eq] at h2
-        exact h2
-      · rw [hf x hx, (pre y).2 x hx, sub_zero, abs_zero]
-        exact hε.le
+  have hdense := exists_dense_tests_ball x0
   choose D hDc hDs hDd using hdense
   set E : Set C_c(X, ℝ) := ⋃ n, D n with hE
   have : Countable E := (Set.countable_iUnion hDc).to_subtype

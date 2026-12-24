@@ -1,6 +1,7 @@
 -- "l." and line numbers in this file are lines of the text `d4-diffusive.tex`.
 import D4.Pieces.Evolution
 import D4.Pieces.Heat
+import D4.Proofs.Shared.ChargeFacts
 
 /-!
 E08 (eq:sourceapprox, l.1290-1304).  The level `d` is bracketed between rational
@@ -182,13 +183,6 @@ private theorem E08_charge_nonneg (Q : Finset Z4) (H : Z4 → ℝ) (x : Z4) : 0 
   · simp
 
 variable {Ω : Type}
-
-private theorem E08_payoff_nonneg (n b d : ℝ) (h : ℝ → Z4 → Ω → ℝ) (ω : Ω) (x : Z4) :
-    0 ≤ payoff n b d h ω x := by
-  unfold payoff
-  split_ifs
-  · exact le_max_right _ _
-  · exact le_rfl
 
 private theorem E08_payoff_mono (n b : ℝ) {d d' : ℝ} (hd : d ≤ d') (h : ℝ → Z4 → Ω → ℝ)
     (ω : Ω) (x : Z4) : payoff n b d h ω x ≤ payoff n b d' h ω x := by
@@ -744,7 +738,7 @@ theorem E08_sourceApprox_holds (h1 : C03_total) : E08_sourceApprox := by
     obtain ⟨V, hV⟩ : ∃ V, V = ∑ q ∈ E08_box (B k), ∑ x ∈ cube M q,
         payoff (n k) b (L + 1) (h k) ω x * φ1 ((Nk k)⁻¹ • toE x) := ⟨_, rfl⟩
     have hV0 : 0 ≤ V := hV ▸ Finset.sum_nonneg fun q _ => Finset.sum_nonneg fun x _ =>
-      mul_nonneg (E08_payoff_nonneg _ _ _ _ _ _) (E08_cut_nonneg _ _)
+      mul_nonneg (payoff_nonneg _ _ _ _ _ _) (E08_cut_nonneg _ _)
     have hVC : V ≤ C2 * Nk k ^ 2 := by
       have h2 := hC2 k
       unfold omegaPair at h2
@@ -770,7 +764,7 @@ theorem E08_sourceApprox_holds (h1 : C03_total) : E08_sourceApprox := by
       have hrhs0 : 0 ≤ 2 * (m : ℝ)⁻¹ * Sψ * ∑ x ∈ cube M q,
           payoff (n k) b (L + 1) (h k) ω x * φ1 ((Nk k)⁻¹ • toE x) :=
         mul_nonneg (by positivity) (Finset.sum_nonneg fun x _ =>
-          mul_nonneg (E08_payoff_nonneg _ _ _ _ _ _) (E08_cut_nonneg _ _))
+          mul_nonneg (payoff_nonneg _ _ _ _ _ _) (E08_cut_nonneg _ _))
       by_cases hψ0 : ψ p = 0
       · simpa [hΦ, hψ0] using hrhs0
       have hzq : ‖zc k q‖ ≤ R := by
@@ -786,7 +780,7 @@ theorem E08_sourceApprox_holds (h1 : C03_total) : E08_sourceApprox := by
         Finset.sum_congr rfl fun x hx => by rw [hφx x hx, mul_one]
       rw [hsum1]
       have hsp : 0 ≤ ∑ x ∈ cube M q, payoff (n k) b (L + 1) (h k) ω x :=
-        Finset.sum_nonneg fun x _ => E08_payoff_nonneg _ _ _ _ _ _
+        Finset.sum_nonneg fun x _ => payoff_nonneg _ _ _ _ _ _
       have e : W k (d' p) q * ψ p - ∑ i ∈ ι, W k (lv i) q * Φ i p
           = ∑ i ∈ ι, θ i (d' p) * (W k (d' p) q - W k (lv i) q) * ψ p := by
         have e2 : W k (d' p) q * ψ p = ∑ i ∈ ι, θ i (d' p) * W k (d' p) q * ψ p := by
@@ -813,7 +807,7 @@ theorem E08_sourceApprox_holds (h1 : C03_total) : E08_sourceApprox := by
         refine (E08_payoff_diff (n k) b L (hd'L p) (hlvtop i hi) (h k) ω x).trans ?_
         exact mul_le_mul_of_nonneg_right
           (mul_le_mul_of_nonneg_left (hθnear i (d' p) hz) two_pos.le)
-          (E08_payoff_nonneg _ _ _ _ _ _)
+          (payoff_nonneg _ _ _ _ _ _)
       have hψb : |ψ p| ≤ Sψ := hSψ p
       calc |W k (d' p) q - W k (lv i) q| * |ψ p|
           ≤ (2 * (m : ℝ)⁻¹ * ∑ x ∈ cube M q, payoff (n k) b (L + 1) (h k) ω x) * Sψ :=

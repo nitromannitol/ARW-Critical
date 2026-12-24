@@ -254,4 +254,23 @@ lemma kb_Klat_neg (χ : ℝ → ℝ) (t : ℝ) (x : Z4) : Klat χ t (-x) = Klat 
   refine integral_congr_ae (Eventually.of_forall fun ξ => ?_)
   simp only [h, inner_neg_left, Real.cos_neg]
 
+lemma kb_Klat_measurable_time (χ : 𝓢(ℝ, ℝ)) (x : Z4) :
+    Measurable fun t : ℝ => Klat χ t x := by
+  have h : Measurable fun p : ℝ × E4 => Real.cos (inner ℝ (toE x) p.2) * Khat χ p.1 p.2 := by
+    have hθ : Measurable fun p : ℝ × E4 => theta p.2 := by
+      unfold theta lam
+      exact Real.continuous_arccos.measurable.comp
+        (Continuous.measurable (by fun_prop))
+    have hsum : Measurable fun p : ℝ × E4 => ∑' j : ℤ, χ (p.1 * (theta p.2 + 2 * Real.pi * j)) :=
+      Measurable.tsum fun j => χ.continuous.measurable.comp
+        (measurable_fst.mul (hθ.add_const _))
+    have hc : Measurable fun p : ℝ × E4 => Real.cos (inner ℝ (toE x) p.2) :=
+      Continuous.measurable (by fun_prop)
+    unfold Khat
+    exact hc.mul (((measurable_const.mul (((measurable_fst.pow_const 4).div_const _).add
+      ((measurable_fst.pow_const 2).div_const _)))).mul hsum)
+  unfold Klat
+  exact (h.stronglyMeasurable.integral_prod_right'
+    (ν := volume.restrict torusBox)).measurable.const_mul _
+
 end D4

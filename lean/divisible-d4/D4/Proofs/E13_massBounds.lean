@@ -1,6 +1,7 @@
 -- "l." and line numbers in this file are lines of the text `d4-diffusive.tex`.
 import D4.Pieces.Evolution
 import D4.Pieces.Scales
+import D4.Proofs.Shared.ChargeFacts
 
 /-!
 E13 (l.1205-1222).  For each rate `c = 1/(m+1)` the mass of the weights against
@@ -136,13 +137,6 @@ private theorem E13_Vsc_nonneg (χ : 𝓢(ℝ, ℝ)) (hχ : Admissible χ) (t : 
 
 variable {Ω : Type}
 
-private theorem E13_payoff_nonneg (n b d : ℝ) (h : ℝ → Z4 → Ω → ℝ) (ω : Ω) (x : Z4) :
-    0 ≤ payoff n b d h ω x := by
-  unfold payoff
-  split_ifs
-  · exact le_max_right _ _
-  · exact le_rfl
-
 private theorem E13_payoff_le {n b d : ℝ} (hn : 0 ≤ n) (hbd : 0 ≤ b + d) (h : ℝ → Z4 → Ω → ℝ)
     (ω : Ω) (x : Z4) : payoff n b d h ω x ≤ b + d := by
   unfold payoff
@@ -165,33 +159,12 @@ private theorem E13_payoff_ev {n b d : ℝ} {h : ℝ → Z4 → Ω → ℝ} {ω 
     exact hne (max_eq_right (by linarith [not_le.1 h']))
   · exact absurd rfl hne
 
-private theorem E13_below_meas [MeasurableSpace Ω] (n b : ℝ) (h : ℝ → Z4 → Ω → ℝ) (x : Z4)
-    (hm : ∀ s, Measurable (h s x)) (hc : ∀ ω, Continuous fun s => h s x ω) :
-    MeasurableSet {ω | Below n b h ω x} := by
-  obtain ⟨Q, hQc, hQd⟩ := TopologicalSpace.exists_countable_dense (Set.Icc (0 : ℝ) n)
-  have e : {ω | Below n b h ω x}
-      = ⋂ s ∈ Q, {ω | h (s : ℝ) x ω - slope n * (s : ℝ) ≤ b} := by
-    ext ω
-    simp only [Set.mem_ofPred_eq, Set.mem_iInter]
-    constructor
-    · intro hB s _
-      exact hB _ s.2
-    · intro hQ s hs
-      have hcl : IsClosed {s : Set.Icc (0 : ℝ) n | h (s : ℝ) x ω - slope n * (s : ℝ) ≤ b} :=
-        isClosed_le (((hc ω).comp continuous_subtype_val).sub
-          (continuous_const.mul continuous_subtype_val)) continuous_const
-      have := hcl.closure_subset_iff.2 (fun s hs => hQ s hs) (hQd ⟨s, hs⟩)
-      exact this
-  rw [e]
-  exact MeasurableSet.biInter hQc fun s _ =>
-    measurableSet_le ((hm _).sub_const _) measurable_const
-
 private theorem E13_payoff_meas [MeasurableSpace Ω] (n b d : ℝ) (h : ℝ → Z4 → Ω → ℝ) (x : Z4)
     (hm : ∀ s, Measurable (h s x)) (hc : ∀ ω, Continuous fun s => h s x ω) :
     Measurable fun ω => payoff n b d h ω x := by
   classical
   unfold payoff
-  exact Measurable.ite (E13_below_meas n b h x hm hc)
+  exact Measurable.ite (measurableSet_below n b h x hm hc)
     ((((hm n).sub_const _).add_const _).max measurable_const) measurable_const
 
 private noncomputable def E13_cut (R : ℝ) (z : E4) : ℝ := max 0 (min 1 (R + 1 - ‖z‖))
@@ -210,7 +183,7 @@ theorem E13_massBounds_holds (h1 : P04_onePoint) (h2 : E02_oneSite) : E13_massBo
     ((b : ℝ) + L) * payoff (Vsc χ (Nk k)) b (L + 1) (h k) ω x with hw
   set Mw : ℝ := ((b : ℝ) + L) * (b + (L + 1)) with hMw
   have hMw0 : 0 ≤ Mw := mul_nonneg hbL (by linarith)
-  have hw0 : ∀ k ω x, 0 ≤ w k ω x := fun k ω x => mul_nonneg hbL (E13_payoff_nonneg _ _ _ _ _ _)
+  have hw0 : ∀ k ω x, 0 ≤ w k ω x := fun k ω x => mul_nonneg hbL (payoff_nonneg _ _ _ _ _ _)
   have hwle : ∀ k ω x, w k ω x ≤ Mw := fun k ω x =>
     mul_le_mul_of_nonneg_left
       (E13_payoff_le (E13_Vsc_nonneg χ hχ _) (by linarith) _ _ _) hbL
@@ -261,7 +234,7 @@ theorem E13_massBounds_holds (h1 : P04_onePoint) (h2 : E02_oneSite) : E13_massBo
       intro x
       set S : Set Ω := {ω | Ev (Vsc χ (Nk k)) b (L + 1) (h k) ω x} with hS
       have hSm : MeasurableSet S :=
-        (E13_below_meas _ _ _ x (fun s => (hcp.lattice k).measurable_h s x)
+        (measurableSet_below _ _ _ x (fun s => (hcp.lattice k).measurable_h s x)
           (fun ω => (hcp.lattice k).continuous x ω)).inter
           (measurableSet_le measurable_const ((hcp.lattice k).measurable_h _ x))
       have hle : ∀ ω, w k ω x ≤ S.indicator (fun _ => Mw) ω := by

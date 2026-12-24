@@ -19,6 +19,7 @@ import D4.Pieces.Scales
 import D4.Pieces.Heat
 import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Independence
 import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
+import D4.Proofs.Shared.ChargeFacts
 
 open MeasureTheory ProbabilityTheory Filter
 open LatticeProb.Sobolev Sandpile.Continuum
@@ -31,34 +32,6 @@ namespace C23
 variable {Ω : Type} [MeasurableSpace Ω]
 
 /-! ### Measurability and bounds for the charges -/
-
-private lemma measurableSet_below {n b : ℝ} (hn : 0 ≤ n) (g : ℝ → Z4 → Ω → ℝ) (y : Z4)
-    (hm : ∀ s, Measurable (g s y)) (hc : ∀ ω, Continuous fun s => g s y ω) :
-    MeasurableSet {ω | Below n b g ω y} := by
-  have : Nonempty (Set.Icc (0 : ℝ) n) := ⟨⟨0, le_rfl, hn⟩⟩
-  set u := TopologicalSpace.denseSeq (Set.Icc (0 : ℝ) n) with hu
-  have h1 : {ω | Below n b g ω y} =
-      ⋂ k : ℕ, {ω | g (u k) y ω - slope n * (u k : ℝ) ≤ b} := by
-    ext ω
-    simp only [Set.mem_ofPred_eq, Set.mem_iInter]
-    refine ⟨fun h k => h _ (u k).2, fun h s hs => ?_⟩
-    have h2 : IsClosed {t : Set.Icc (0 : ℝ) n | g t y ω - slope n * (t : ℝ) ≤ b} :=
-      isClosed_le (((hc ω).comp continuous_subtype_val).sub
-        (continuous_const.mul continuous_subtype_val)) continuous_const
-    exact (TopologicalSpace.denseRange_denseSeq (Set.Icc (0 : ℝ) n)).induction_on
-      (p := fun t : Set.Icc (0 : ℝ) n => g t y ω - slope n * (t : ℝ) ≤ b) ⟨s, hs⟩ h2 h
-  rw [h1]
-  exact MeasurableSet.iInter fun k =>
-    measurableSet_le ((hm _).sub measurable_const) measurable_const
-
-private lemma measurable_payoff {n b d : ℝ} (hn : 0 ≤ n) (g : ℝ → Z4 → Ω → ℝ)
-    (hm : ∀ s y, Measurable (g s y)) (hc : ∀ y ω, Continuous fun s => g s y ω) :
-    Measurable fun ω => payoff n b d g ω := by
-  refine Measurable.of_eval fun y => ?_
-  unfold payoff
-  exact Measurable.ite (measurableSet_below hn g y (hm · y) (hc y))
-    ((((hm n y).sub measurable_const).add measurable_const).max measurable_const)
-    measurable_const
 
 omit [MeasurableSpace Ω] in
 private lemma payoff_le {n b d : ℝ} (hn : 0 ≤ n) (g : ℝ → Z4 → Ω → ℝ) (ω : Ω) (y : Z4) :
@@ -76,21 +49,12 @@ private lemma payoff_le {n b d : ℝ} (hn : 0 ≤ n) (g : ℝ → Z4 → Ω → 
       exact max_le_max (by rw [h2]; linarith) le_rfl
   · exact le_max_right _ _
 
-private lemma mem_cubeOf {M : ℕ} (hM : 1 ≤ M) (x : Z4) : x ∈ cubeOf M x := by
-  have hM0 : (0 : ℤ) < (M : ℤ) := by exact_mod_cast hM
-  refine Fintype.mem_piFinset.2 fun i => Finset.mem_Ico.2 ?_
-  have h1 := Int.mul_ediv_add_emod (x i) (M : ℤ)
-  have h2 := Int.emod_nonneg (x i) hM0.ne'
-  have h3 := Int.emod_lt_of_pos (x i) hM0
-  dsimp only
-  constructor <;> omega
-
 private lemma integrable_charge (h7 : C02_bounds) {P : Measure Ω} [IsFiniteMeasure P]
     {n b d : ℝ} (hn : 0 ≤ n) {M : ℕ} (hM : 1 ≤ M) (x : Z4) (g : ℝ → Z4 → Ω → ℝ)
     (hm : ∀ s y, Measurable (g s y)) (hc : ∀ y ω, Continuous fun s => g s y ω) :
     Integrable (fun ω => charge (cubeOf M x) (payoff n b d g ω) x) P := by
   have h1 : Measurable fun ω => charge (cubeOf M x) (payoff n b d g ω) x :=
-    (measurable_pi_apply x).comp ((h7 (cubeOf M x)).2.2.comp (measurable_payoff hn g hm hc))
+    (measurable_pi_apply x).comp ((h7 (cubeOf M x)).2.2.comp (measurable_payoff g hm hc))
   refine Integrable.of_bound h1.aestronglyMeasurable (max (b + d) 0)
     (Eventually.of_forall fun ω => ?_)
   obtain ⟨h2, h3⟩ := (h7 (cubeOf M x)).1 (payoff n b d g ω) x (mem_cubeOf hM x)

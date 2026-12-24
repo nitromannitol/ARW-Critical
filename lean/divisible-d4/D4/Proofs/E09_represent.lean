@@ -6,6 +6,7 @@ subsequence is found.
 import D4.Pieces.Evolution
 import D4.Pieces.Heat
 import D4.Pieces.Scales
+import D4.Proofs.Shared.SiteFacts
 import D4.Proofs.Shared.E09_tools
 import D4.Proofs.Shared.E09_transfer
 
@@ -517,21 +518,7 @@ private lemma E09_represent_sites {N : ℝ} (hN : 0 < N) (ψ : ℝ × E4 → ℝ
     ∃ s : Finset Z4, ∀ t : ℝ, ∀ x ∉ s, ψ (t, N⁻¹ • toE x) = 0 := by
   set K : Set E4 := Prod.snd '' tsupport ψ with hKdef
   have hK : IsCompact K := hψ.isCompact.image continuous_snd
-  have hfin : {x : Z4 | N⁻¹ • toE x ∈ K}.Finite := by
-    obtain ⟨R, hR⟩ := hK.isBounded.subset_closedBall 0
-    refine Set.Finite.subset (Set.Finite.pi (t := fun _ : Fin 4 => Set.Icc (-⌈N * R⌉) ⌈N * R⌉)
-      (fun _ => Set.finite_Icc _ _)) ?_
-    intro x hx i _
-    have h1 : ‖N⁻¹ • toE x‖ ≤ R := by simpa using hR hx
-    have h2 : ‖(N⁻¹ • toE x) i‖ ≤ ‖N⁻¹ • toE x‖ := PiLp.norm_apply_le _ i
-    have h3 : (N⁻¹ • toE x) i = N⁻¹ * (x i : ℝ) := by simp [toE]
-    rw [h3, Real.norm_eq_abs, abs_mul, abs_of_pos (inv_pos.2 hN)] at h2
-    have h4 : |(x i : ℝ)| ≤ N * R := by
-      have := h2.trans h1
-      rwa [inv_mul_le_iff₀ hN] at this
-    have h5 : |(x i : ℝ)| ≤ (⌈N * R⌉ : ℝ) := h4.trans (Int.le_ceil _)
-    have h6 : |x i| ≤ ⌈N * R⌉ := by exact_mod_cast h5
-    exact Set.mem_Icc.2 (abs_le.1 h6)
+  have hfin : {x : Z4 | N⁻¹ • toE x ∈ K}.Finite := finite_sites_rescaled hN hK
   refine ⟨hfin.toFinset, fun t x hx => ?_⟩
   rw [Set.Finite.mem_toFinset] at hx
   by_contra h

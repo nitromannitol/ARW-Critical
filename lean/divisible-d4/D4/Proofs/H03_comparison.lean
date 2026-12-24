@@ -14,13 +14,6 @@ open scoped ENNReal NNReal Topology
 
 namespace D4
 
-private lemma H03_eta_of_nonpos {s : ℝ} (hs : s ≤ 0) : heatEta s = 0 := by
-  unfold heatEta
-  rw [intervalIntegral.integral_congr (g := fun _ => (0 : ℝ)), intervalIntegral.integral_zero]
-  intro u hu
-  rw [Set.uIcc_of_ge hs] at hu
-  exact Real.smoothTransition.zero_of_nonpos hu.2
-
 private lemma H03_eta_pos {s : ℝ} (hs : 0 < s) : 0 < heatEta s :=
   intervalIntegral.intervalIntegral_pos_of_pos_on
     (Real.smoothTransition.continuous.intervalIntegrable _ _)
@@ -28,7 +21,7 @@ private lemma H03_eta_pos {s : ℝ} (hs : 0 < s) : 0 < heatEta s :=
 
 private lemma H03_eta_nonneg (s : ℝ) : 0 ≤ heatEta s := by
   rcases le_or_gt s 0 with hs | hs
-  · exact (H03_eta_of_nonpos hs).ge
+  · exact (heatEta_of_nonpos hs).ge
   · exact (H03_eta_pos hs).le
 
 private lemma H03_kernel_nonneg {t : ℝ} (ht : 0 ≤ t) (x y : E4) :
@@ -40,86 +33,6 @@ private lemma H03_kernel_measurable (x : E4) :
     Measurable (fun p : ℝ × E4 => heatKernelBM 4 p.1 x p.2) := by
   unfold heatKernelBM
   fun_prop
-
-/-- The kernel has mass one. -/
-private lemma H03_kernel_mass {ε : ℝ} (hε : 0 < ε) (x : E4) :
-    ∫⁻ z : E4, ENNReal.ofReal (heatKernelBM 4 ε x z) = 1 := by
-  have hb : (0 : ℝ) < 2 / ε := by positivity
-  have hπ := Real.pi_pos
-  have h1 : ∫ z : E4, Real.exp (-(2 / ε) * ‖z‖ ^ 2) = (Real.pi / (2 / ε)) ^ 2 := by
-    rw [GaussianFourier.integral_rexp_neg_mul_sq_norm hb]
-    have : (Module.finrank ℝ E4 : ℝ) / 2 = ((2 : ℕ) : ℝ) := by
-      rw [finrank_euclideanSpace_fin]
-      norm_num
-    rw [this, Real.rpow_natCast]
-  have hfun : (fun z : E4 => heatKernelBM 4 ε x z) = fun z =>
-      ((Real.pi / (2 / ε)) ^ 2)⁻¹ * Real.exp (-(2 / ε) * ‖x - z‖ ^ 2) := by
-    funext z
-    unfold heatKernelBM
-    have e1 : 4 * Real.pi * ε / (2 * ((4 : ℕ) : ℝ)) = Real.pi / (2 / ε) := by
-      push_cast
-      field_simp
-    have e2 : (-((4 : ℕ) : ℝ) / 2) = -((2 : ℕ) : ℝ) := by norm_num
-    have e3 : -((4 : ℕ) : ℝ) * ‖x - z‖ ^ 2 / (2 * ε) = -(2 / ε) * ‖x - z‖ ^ 2 := by
-      push_cast
-      field_simp
-      ring
-    rw [e1, e2, e3, Real.rpow_neg (by positivity), Real.rpow_natCast]
-  have hint : Integrable (fun z : E4 => heatKernelBM 4 ε x z) := by
-    rw [hfun]
-    refine (Integrable.comp_sub_left (f := fun u : E4 => Real.exp (-(2 / ε) * ‖u‖ ^ 2))
-      ?_ x).const_mul _
-    refine Integrable.of_integral_ne_zero ?_
-    rw [h1]
-    positivity
-  rw [← ofReal_integral_eq_lintegral_ofReal hint
-    (Eventually.of_forall fun z => H03_kernel_nonneg hε.le x z), hfun, integral_const_mul,
-    integral_sub_left_eq_self (fun u : E4 => Real.exp (-(2 / ε) * ‖u‖ ^ 2)) volume x, h1,
-    inv_mul_cancel₀ (by positivity), ENNReal.ofReal_one]
-
-/-- At a point of finite potentials, a source of polynomial growth has a finite potential. -/
-private lemma H03_finite {μ : Measure E4} {x : E4} (hx : FinitePot μ x) {s C : ℝ} {k : ℕ}
-    (hs : 0 < s) (hC : 0 ≤ C) (h : ℝ → E4 → ℝ≥0∞)
-    (hh : ∀ r y, h r y ≤ ENNReal.ofReal (C * (1 + ‖y‖) ^ k)) :
-    ∫⁻ r in Set.Ioo 0 s, ∫⁻ y, ENNReal.ofReal (heatKernelBM 4 (s - r) x y) * h r y ∂μ < ∞ := by
-  set F : ℝ → ℝ≥0∞ := fun r => ∫⁻ y,
-    ENNReal.ofReal (heatKernelBM 4 r x y * (1 + ‖y‖ ^ 2) ^ k) ∂μ with hF
-  have hrev : ∫⁻ r in Set.Ioo 0 s, F (s - r) = ∫⁻ r in Set.Ioo 0 s, F r := by
-    rw [← lintegral_indicator measurableSet_Ioo, ← lintegral_indicator measurableSet_Ioo,
-      ← lintegral_sub_left_eq_self ((Set.Ioo 0 s).indicator F) s]
-    refine lintegral_congr fun r => ?_
-    have hiff : r ∈ Set.Ioo 0 s ↔ s - r ∈ Set.Ioo 0 s := by
-      simp only [Set.mem_Ioo]
-      constructor <;> intro hr <;> constructor <;> linarith [hr.1, hr.2]
-    by_cases hr : r ∈ Set.Ioo 0 s
-    · rw [Set.indicator_of_mem hr, Set.indicator_of_mem (hiff.1 hr)]
-    · rw [Set.indicator_of_notMem hr, Set.indicator_of_notMem (mt hiff.2 hr)]
-  have hpt : ∀ r ∈ Set.Ioo 0 s, ∀ y : E4,
-      ENNReal.ofReal (heatKernelBM 4 (s - r) x y) * h r y ≤
-        ENNReal.ofReal (C * 2 ^ k) *
-          ENNReal.ofReal (heatKernelBM 4 (s - r) x y * (1 + ‖y‖ ^ 2) ^ k) := by
-    intro r hr y
-    have hk : 0 ≤ heatKernelBM 4 (s - r) x y :=
-      H03_kernel_nonneg (by linarith [hr.2]) x y
-    refine (mul_le_mul' le_rfl (hh r y)).trans ?_
-    rw [← ENNReal.ofReal_mul hk, ← ENNReal.ofReal_mul (by positivity)]
-    refine ENNReal.ofReal_le_ofReal ?_
-    have h2 : (1 + ‖y‖) ^ k ≤ 2 ^ k * (1 + ‖y‖ ^ 2) ^ k := by
-      rw [← mul_pow]
-      refine pow_le_pow_left₀ (by positivity) ?_ k
-      nlinarith [sq_nonneg (‖y‖ - 1), norm_nonneg y]
-    have h3 := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left h2 hC) hk
-    refine h3.trans_eq ?_
-    ring
-  calc _ ≤ ∫⁻ r in Set.Ioo 0 s, ENNReal.ofReal (C * 2 ^ k) * F (s - r) := by
-        refine setLIntegral_mono' measurableSet_Ioo fun r hr => ?_
-        rw [hF]
-        dsimp only
-        rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
-        exact lintegral_mono fun y => hpt r hr y
-    _ = ENNReal.ofReal (C * 2 ^ k) * ∫⁻ r in Set.Ioo 0 s, F r := by
-        rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top, hrev]
-    _ < ∞ := ENNReal.mul_lt_top ENNReal.ofReal_lt_top (hx s hs k)
 
 /-- A nonnegative function on time and space with finite iterated lower integral is integrable,
 and its Bochner integral is that lower integral. -/
@@ -249,13 +162,13 @@ private theorem H03_of_steps (h01 : H01_finitePoints) (a : H03a_mollified) (b : 
       dsimp only
       rw [ENNReal.ofReal_mul (hk0 r hr z)]
     have f1 : ∫⁻ r in Set.Ioo 0 s, ∫⁻ z, ENNReal.ofReal (F1 r z) ∂μ2 < ∞ := by
-      have := H03_finite (μ := μ2) hy hs hC1 (fun r z => ENNReal.ofReal (σ z * s1 r z))
+      have := HeatPot_finite (μ := μ2) hy hs hC1 (fun r z => ENNReal.ofReal (σ z * s1 r z))
         (k := k1) (fun r z => ENNReal.ofReal_le_ofReal
           ((mul_le_of_le_one_left (s10 r z) (hσ1 z)).trans (s1b r z)))
       refine lt_of_eq_of_lt (setLIntegral_congr_fun measurableSet_Ioo fun r hr => ?_) this
       exact lintegral_congr fun z => ENNReal.ofReal_mul (hk0 r hr z)
     have f2 : ∫⁻ r in Set.Ioo 0 s, ∫⁻ z, ENNReal.ofReal (F2 r z) ∂μ2 < ∞ := by
-      have := H03_finite (μ := μ2) hy hs hC2 (fun r z => ENNReal.ofReal (s2 r z))
+      have := HeatPot_finite (μ := μ2) hy hs hC2 (fun r z => ENNReal.ofReal (s2 r z))
         (k := k2) (fun r z => ENNReal.ofReal_le_ofReal (s2b r z))
       refine lt_of_eq_of_lt (setLIntegral_congr_fun measurableSet_Ioo fun r hr => ?_) this
       exact lintegral_congr fun z => ENNReal.ofReal_mul (hk0 r hr z)
@@ -324,7 +237,7 @@ private theorem H03_of_steps (h01 : H01_finitePoints) (a : H03a_mollified) (b : 
       have hε0 : (0 : ℝ) < ε := hε
       calc ENNReal.ofReal A
           = ∫⁻ z : E4, ENNReal.ofReal A * ENNReal.ofReal (heatKernelBM 4 ε x z) := by
-            rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top, H03_kernel_mass hε0, mul_one]
+            rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top, H03c_mass hε0, mul_one]
         _ ≤ _ := by
             refine lintegral_mono fun z => ?_
             dsimp only

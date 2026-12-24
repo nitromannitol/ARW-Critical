@@ -241,6 +241,23 @@ theorem heatLimit_test_measurable (k : ℕ) (t ε : ℝ) (x : E4) :
   exact heatLimit_measurable_kernel.comp
     ((measurable_const.sub measurable_fst).prodMk (measurable_const.prodMk measurable_snd))
 
+/-- A test cut off at `t - δ i` with `δ i → 0` is eventually the full test, at each point. -/
+theorem heatLimit_test_eventually (k : ℕ) (t : ℝ) (x : E4) (p : ℝ × E4) {δ : ℕ → ℝ}
+    (hδ : ∀ i, 0 ≤ δ i) (hδ0 : Tendsto δ atTop (𝓝 0)) :
+    ∀ᶠ i in atTop, heatLimitTest k t (δ i) x p = heatLimitTest k t 0 x p := by
+  by_cases h : p.1 < t
+  · have : ∀ᶠ i in atTop, δ i < t - p.1 := hδ0.eventually_lt_const (by linarith)
+    filter_upwards [this] with i hi
+    have h1 : p.1 < t - δ i := by linarith
+    unfold heatLimitTest
+    rw [sub_zero, Set.indicator_of_mem (show p.1 ∈ Set.Iio (t - δ i) from h1),
+      Set.indicator_of_mem (show p.1 ∈ Set.Iio t from h)]
+  · refine Eventually.of_forall fun i => ?_
+    have h1 : ¬p.1 < t - δ i := by have := hδ i; intro; linarith
+    unfold heatLimitTest
+    rw [sub_zero, Set.indicator_of_notMem (show p.1 ∉ Set.Iio (t - δ i) from h1),
+      Set.indicator_of_notMem (show p.1 ∉ Set.Iio t from h)]
+
 /-- At a point of finite potentials the kernel is integrable. -/
 theorem heatLimit_test_integrable (μ : Measure E4) [SFinite μ] (x : E4) (hx : FinitePot μ x)
     (k : ℕ) (t : ℝ) :
@@ -427,20 +444,9 @@ theorem heatLimit_limit (μ : Measure E4) (hμ : GoodMeasure μ)
             (mul_nonneg (le_max_right _ _) (sub_nonneg.2 h1))]
           exact mul_le_mul_of_nonneg_left (by linarith) (le_max_right _ _)
         · have hev : ∀ᶠ i in atTop,
-              heatLimitTest k t (ε (φ i)) x p = heatLimitTest k t 0 x p := by
-            by_cases h : p.1 < t
-            · have : ∀ᶠ i in atTop, ε (φ i) < t - p.1 :=
-                (hε0.comp hφ.tendsto_atTop).eventually_lt_const (by linarith)
-              filter_upwards [this] with i hi
-              have h1 : p.1 < t - ε (φ i) := by linarith
-              unfold heatLimitTest
-              rw [sub_zero, Set.indicator_of_mem (show p.1 ∈ Set.Iio (t - ε (φ i)) from h1),
-                Set.indicator_of_mem (show p.1 ∈ Set.Iio t from h)]
-            · refine Eventually.of_forall fun i => ?_
-              have h1 : ¬p.1 < t - ε (φ i) := by have := hε (φ i); intro; linarith
-              unfold heatLimitTest
-              rw [sub_zero, Set.indicator_of_notMem (show p.1 ∉ Set.Iio (t - ε (φ i)) from h1),
-                Set.indicator_of_notMem (show p.1 ∉ Set.Iio t from h)]
+              heatLimitTest k t (ε (φ i)) x p = heatLimitTest k t 0 x p :=
+            heatLimit_test_eventually k t x p (δ := fun i => ε (φ i)) (fun i => hε _)
+              (hε0.comp hφ.tendsto_atTop)
           refine tendsto_const_nhds.congr' ?_
           filter_upwards [hev] with i hi
           rw [hi, sub_self, mul_zero]
@@ -559,21 +565,9 @@ theorem heatLimit_limit (μ : Measure E4) (hμ : GoodMeasure μ)
             rw [Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.2 h1)]
             linarith
           · have hev : ∀ᶠ i in atTop,
-                heatLimitTest k t (ε (φ i)) x p = heatLimitTest k t 0 x p := by
-              by_cases h : p.1 < t
-              · have : ∀ᶠ i in atTop, ε (φ i) < t - p.1 :=
-                  (hε0.comp hφ.tendsto_atTop).eventually_lt_const (by linarith)
-                filter_upwards [this] with i hi
-                have h1 : p.1 < t - ε (φ i) := by linarith
-                unfold heatLimitTest
-                rw [sub_zero, Set.indicator_of_mem (show p.1 ∈ Set.Iio (t - ε (φ i)) from h1),
-                  Set.indicator_of_mem (show p.1 ∈ Set.Iio t from h)]
-              · refine Eventually.of_forall fun i => ?_
-                have h1 : ¬p.1 < t - ε (φ i) := by have := hε (φ i); intro; linarith
-                unfold heatLimitTest
-                rw [sub_zero,
-                  Set.indicator_of_notMem (show p.1 ∉ Set.Iio (t - ε (φ i)) from h1),
-                  Set.indicator_of_notMem (show p.1 ∉ Set.Iio t from h)]
+                heatLimitTest k t (ε (φ i)) x p = heatLimitTest k t 0 x p :=
+              heatLimit_test_eventually k t x p (δ := fun i => ε (φ i)) (fun i => hε _)
+                (hε0.comp hφ.tendsto_atTop)
             refine tendsto_const_nhds.congr' ?_
             filter_upwards [hev] with i hi
             rw [hi, sub_self]

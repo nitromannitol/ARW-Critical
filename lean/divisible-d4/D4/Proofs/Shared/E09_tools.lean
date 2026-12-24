@@ -4,6 +4,7 @@ Skorokhod coupling, countably many tests which determine positive functionals,
 convergence of laws and measurability.
 -/
 import D4.Pieces.Evolution
+import D4.Proofs.Shared.DenseTests
 import LatticeProb.Prob.WeakConvergenceAndTightness.SkorokhodRepresentation
 
 open MeasureTheory ProbabilityTheory Filter
@@ -202,33 +203,7 @@ lemma E09_represent_dense {Y : Type*} [MetricSpace Y] [ProperSpace Y]
       (isCompact_closedBall x0 (n : ℝ)) isClosed_empty (Set.disjoint_empty _)
     exact ⟨⟨η, hs⟩, fun x => (h01 x).1, fun x hx => h1 hx⟩
   choose η hη0 hη1 using hcut
-  have hdense : ∀ n : ℕ, ∃ D : Set C_c(Y, ℝ), D.Countable ∧
-      (∀ d ∈ D, ∀ x ∉ Metric.closedBall x0 (n : ℝ), d x = 0) ∧
-      ∀ f : C_c(Y, ℝ), (∀ x ∉ Metric.closedBall x0 (n : ℝ), f x = 0) → ∀ ε > (0 : ℝ),
-        ∃ d ∈ D, ∀ x, |f x - d x| ≤ ε := by
-    intro n
-    set Q : Set Y := Metric.closedBall x0 (n : ℝ)
-    have : CompactSpace Q := isCompact_iff_compactSpace.1 (isCompact_closedBall x0 (n : ℝ))
-    set V : Set C_c(Y, ℝ) := {f | ∀ x ∉ Q, f x = 0}
-    set res : V → C(Q, ℝ) := fun f => (f.1 : C(Y, ℝ)).restrict Q with hres
-    obtain ⟨c, hc, hcd⟩ := TopologicalSpace.exists_countable_dense (Set.range res)
-    choose pre hpre using fun y : Set.range res => y.2
-    refine ⟨(fun y => (pre y).1) '' c, hc.image _, ?_, ?_⟩
-    · rintro d ⟨y, -, rfl⟩ x hx
-      exact (pre y).2 x hx
-    · intro f hf ε hε
-      obtain ⟨y, hy, hyc⟩ := Metric.dense_iff.1 hcd ⟨res ⟨f, hf⟩, Set.mem_range_self _⟩ ε hε
-      refine ⟨(pre y).1, ⟨y, hyc, rfl⟩, fun x => ?_⟩
-      by_cases hx : x ∈ Q
-      · have h1 : dist (res (pre y)) (res ⟨f, hf⟩) < ε := by
-          rw [hpre y]
-          exact Metric.mem_ball.1 hy
-        have h2 := (ContinuousMap.dist_apply_le_dist (f := res (pre y))
-          (g := res ⟨f, hf⟩) ⟨x, hx⟩).trans h1.le
-        rw [dist_comm, Real.dist_eq] at h2
-        exact h2
-      · rw [hf x hx, (pre y).2 x hx, sub_zero, abs_zero]
-        exact hε.le
+  have hdense := exists_dense_tests_ball x0
   choose D hDc hDs hDd using hdense
   set E : Set C_c(Y, ℝ) := (⋃ n, D n) ∪ Set.range η with hE
   have hEc : E.Countable := (Set.countable_iUnion hDc).union (Set.countable_range η)

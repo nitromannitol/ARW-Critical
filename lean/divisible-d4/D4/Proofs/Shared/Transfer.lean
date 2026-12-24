@@ -276,4 +276,34 @@ lemma Transfer_side (h1 : H07_measurable) (h3 : M04_properties)
     exact Transfer_pair hK (f := fun A (q : Ω × E4) => wA i A q.1 q.2)
       (g := fun q => W (T i) q.1 q.2) (hwA i) (hW i) (hA i) (hφ i) (hC i)
 
+/-- The positive and negative parts of `m` tests, as one family of `2m` nonnegative tests. -/
+lemma Transfer_posParts {m : ℕ} (φ : Fin m → E4 → ℝ) (hφ : ∀ i, Continuous (φ i))
+    (hφc : ∀ i, HasCompactSupport (φ i)) :
+    ∃ Φ : Fin (m + m) → E4 → ℝ, (∀ i x, Φ (Fin.castAdd m i) x = max (φ i x) 0) ∧
+      (∀ i x, Φ (Fin.natAdd m i) x = max (-φ i x) 0) ∧
+      (∀ j, Continuous (Φ j) ∧ HasCompactSupport (Φ j)) ∧ ∀ j x, 0 ≤ Φ j x := by
+  set Φ : Fin (m + m) → E4 → ℝ :=
+    Fin.append (fun i x => max (φ i x) 0) (fun i x => max (-φ i x) 0) with hΦ
+  have hΦl : ∀ i x, Φ (Fin.castAdd m i) x = max (φ i x) 0 := fun i x => by
+    rw [hΦ, Fin.append_left]
+  have hΦr : ∀ i x, Φ (Fin.natAdd m i) x = max (-φ i x) 0 := fun i x => by
+    rw [hΦ, Fin.append_right]
+  have hΦc : ∀ j, Continuous (Φ j) ∧ HasCompactSupport (Φ j) := by
+    intro j
+    refine Fin.addCases (fun i => ?_) (fun i => ?_) j
+    · have e : Φ (Fin.castAdd m i) = fun x => max (φ i x) 0 := funext (hΦl i)
+      rw [e]
+      exact ⟨(hφ i).max continuous_const,
+        (hφc i).comp_left (g := fun t : ℝ => max t 0) (by simp)⟩
+    · have e : Φ (Fin.natAdd m i) = fun x => max (-φ i x) 0 := funext (hΦr i)
+      rw [e]
+      exact ⟨(hφ i).neg.max continuous_const,
+        (hφc i).comp_left (g := fun t : ℝ => max (-t) 0) (by simp)⟩
+  have hΦ0 : ∀ j x, 0 ≤ Φ j x := by
+    intro j x
+    refine Fin.addCases (fun i => ?_) (fun i => ?_) j
+    · rw [hΦl]; exact le_max_right _ _
+    · rw [hΦr]; exact le_max_right _ _
+  exact ⟨Φ, hΦl, hΦr, hΦc, hΦ0⟩
+
 end D4

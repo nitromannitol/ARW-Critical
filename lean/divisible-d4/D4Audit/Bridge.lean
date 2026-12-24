@@ -1,14 +1,20 @@
 import D4.Statements
+import D4.Stage2.Further
+import D4.Stage3.Statements3
 import D4Audit.Vocabulary.Setting
+import D4Audit.Vocabulary.Further
+import D4Audit.Vocabulary.Third
 
 /-!
 # The vocabulary of the audit is that of the library
 
-For every definition that the statement of the main theorem uses, this file proves that
+For every definition that the statements of the three theorems use, this file proves that
 the copy in `D4Audit/Vocabulary` equals the definition of the library.  A structure and
 its copy are two different types, so for those that are propositions the file proves
-that the two predicates are equal.  The last theorem is
-`D4Audit.MainTheorem ↔ D4.MainTheorem`.
+that the two predicates are equal.  The three results are
+`D4Audit.MainTheorem ↔ D4.MainTheorem`,
+`D4Audit.FurtherConclusions ↔ D4.FurtherConclusions` and
+`D4Audit.ThirdStage ↔ D4.ThirdStage`.
 
 In the equalities of definitions the two sides are the same term up to the names of the
 constants.  The command `kernel_eq` adds such a theorem with the proof `Eq.refl` and leaves
@@ -253,5 +259,279 @@ theorem mainTheorem_iff : D4Audit.MainTheorem ↔ _root_.D4.MainTheorem := by
     · intro ν hν T hT s hs U hU
       rw [convergesAt_eq]
       exact h.converges ν hν T hT s hs U (isSmoothDomain_eq ▸ hU :)
+
+/-! ### The further conclusions: the definitions of the libraries and of the statements -/
+
+kernel_eq latticePairing_eq
+  D4Audit.Sandpile.Continuum.latticePairing
+  _root_.Sandpile.Continuum.latticePairing
+kernel_eq membraneCov4_eq
+  D4Audit.Sandpile.Continuum.membraneCov4
+  _root_.Sandpile.Continuum.membraneCov4
+kernel_eq omegaRep_eq D4Audit.Sandpile.Continuum.omegaRep _root_.Sandpile.Continuum.omegaRep
+kernel_eq isAveragingDensity_eq
+  D4Audit.Sandpile.Continuum.IsAveragingDensity
+  _root_.Sandpile.Continuum.IsAveragingDensity
+kernel_eq meanIntro_eq D4Audit.MeanIntro _root_.D4.MeanIntro
+kernel_eq meanIncrement_eq D4Audit.MeanIncrement _root_.D4.MeanIncrement
+kernel_eq limitField_eq D4Audit.limitField _root_.D4.limitField
+kernel_eq noiseSigma_eq D4Audit.noiseSigma _root_.D4.noiseSigma
+kernel_eq cellSet_eq D4Audit.cellSet _root_.D4.cellSet
+kernel_eq coupledMasses_eq D4Audit.coupledMasses _root_.D4.coupledMasses
+kernel_eq centredOdometer_eq D4Audit.centredOdometer _root_.D4.centredOdometer
+kernel_eq stepField_eq D4Audit.stepField _root_.D4.stepField
+kernel_eq interpField_eq D4Audit.interpField _root_.D4.interpField
+kernel_eq membraneField_eq D4Audit.membraneField _root_.D4.membraneField
+kernel_eq isPotential_eq D4Audit.IsPotential _root_.D4.IsPotential
+
+/-! ### The further conclusions: the structures and the statements -/
+
+theorem isWhiteNoise_eq : @D4Audit.IsWhiteNoise = @_root_.D4.IsWhiteNoise := by
+  funext Ω _ P Wn
+  exact propext ⟨fun h => ⟨h.measurable, h.gaussian, h.centred, h.covariance⟩,
+    fun h => ⟨h.measurable, h.gaussian, h.centred, h.covariance⟩⟩
+
+theorem isNoise_eq : @D4Audit.IsNoise = @_root_.D4.IsNoise := by
+  funext Ω _ P F Xlim Wn
+  refine propext ⟨fun h => ⟨?_, h.laplacian⟩, fun h => ⟨?_, h.laplacian⟩⟩
+  · exact isWhiteNoise_eq ▸ h.white
+  · exact isWhiteNoise_eq.symm ▸ h.white
+
+theorem forData_eq : @D4Audit.ForData = @_root_.D4.ForData := by
+  funext Q
+  unfold D4Audit.ForData _root_.D4.ForData
+  simp only [← admissible_eq, ← isInput_eq, ← isConstruction_eq]
+
+theorem noiseExists_eq : @D4Audit.NoiseExists = @_root_.D4.NoiseExists := by
+  unfold D4Audit.NoiseExists _root_.D4.NoiseExists
+  simp only [← forData_eq, ← isNoise_eq]
+
+theorem noiseMeasurable_eq : @D4Audit.NoiseMeasurable = @_root_.D4.NoiseMeasurable := by
+  unfold D4Audit.NoiseMeasurable _root_.D4.NoiseMeasurable
+  simp only [← forData_eq, ← isNoise_eq]
+  kernel_rfl
+
+theorem coupledL2_eq : @D4Audit.CoupledL2 = @_root_.D4.CoupledL2 := by
+  unfold D4Audit.CoupledL2 _root_.D4.CoupledL2
+  simp only [← forData_eq, ← isNoise_eq]
+  kernel_rfl
+
+theorem nonGaussian_eq : @D4Audit.NonGaussian = @_root_.D4.NonGaussian := by
+  unfold D4Audit.NonGaussian _root_.D4.NonGaussian
+  simp only [← forData_eq]
+  kernel_rfl
+
+theorem corTimeAt_eq : @D4Audit.CorTimeAt = @_root_.D4.CorTimeAt := by
+  funext ν s hs U hU
+  unfold D4Audit.CorTimeAt _root_.D4.CorTimeAt
+  simp only [← forData_eq, ← isNoise_eq]
+  kernel_rfl
+
+theorem corTime_eq : @D4Audit.CorTime = @_root_.D4.CorTime := by
+  refine propext ⟨fun h ν hν s hs U hU => ?_, fun h ν hν s hs U hU => ?_⟩
+  · rw [← corTimeAt_eq]
+    exact h ν hν s hs U (isSmoothDomain_eq.symm ▸ hU :)
+  · rw [corTimeAt_eq]
+    exact h ν hν s hs U (isSmoothDomain_eq ▸ hU :)
+
+theorem membraneIdentified_eq : @D4Audit.MembraneIdentified = @_root_.D4.MembraneIdentified := by
+  unfold D4Audit.MembraneIdentified _root_.D4.MembraneIdentified
+  simp only [← forData_eq, ← isNoise_eq]
+  kernel_rfl
+
+theorem sameG_eq : @D4Audit.SameG = @_root_.D4.SameG := by
+  unfold D4Audit.SameG _root_.D4.SameG
+  simp only [← forData_eq, ← isSmoothDomain_eq]
+  kernel_rfl
+
+theorem largeBound_eq : @D4Audit.LargeBound = @_root_.D4.LargeBound := by
+  unfold D4Audit.LargeBound _root_.D4.LargeBound
+  simp only [← isSmoothDomain_eq, ← admissible_eq, ← isInput_eq, ← isConstruction_eq]
+  kernel_rfl
+
+theorem largeDiagonalAt_eq : @D4Audit.LargeDiagonalAt = @_root_.D4.LargeDiagonalAt := by
+  funext ν s hs U hU w
+  unfold D4Audit.LargeDiagonalAt _root_.D4.LargeDiagonalAt
+  simp only [← forData_eq]
+  kernel_rfl
+
+theorem largeDiagonal_eq : @D4Audit.LargeDiagonal = @_root_.D4.LargeDiagonal := by
+  refine propext ⟨fun h ν hν s hs U hU w hw => ?_, fun h ν hν s hs U hU w hw => ?_⟩
+  · rw [← largeDiagonalAt_eq]
+    exact h ν hν s hs U (isSmoothDomain_eq.symm ▸ hU :) w hw
+  · rw [largeDiagonalAt_eq]
+    exact h ν hν s hs U (isSmoothDomain_eq ▸ hU :) w hw
+
+/-- The further conclusions of the audit are those of the library, in both directions. -/
+theorem furtherConclusions_iff :
+    D4Audit.FurtherConclusions ↔ _root_.D4.FurtherConclusions := by
+  refine ⟨fun h => ⟨meanIntro_eq.mp h.mean_intro,
+      meanIncrement_eq.mp h.mean_increment,
+      noiseExists_eq.mp h.noise_exists,
+      noiseMeasurable_eq.mp h.noise_measurable,
+      coupledL2_eq.mp h.coupled_l2,
+      nonGaussian_eq.mp h.non_gaussian,
+      corTime_eq.mp h.cor_time,
+      membraneIdentified_eq.mp h.membrane_identified,
+      sameG_eq.mp h.same_g,
+      largeBound_eq.mp h.large_bound,
+      largeDiagonal_eq.mp h.large_diagonal⟩,
+    fun h => ⟨meanIntro_eq.mpr h.mean_intro,
+      meanIncrement_eq.mpr h.mean_increment,
+      noiseExists_eq.mpr h.noise_exists,
+      noiseMeasurable_eq.mpr h.noise_measurable,
+      coupledL2_eq.mpr h.coupled_l2,
+      nonGaussian_eq.mpr h.non_gaussian,
+      corTime_eq.mpr h.cor_time,
+      membraneIdentified_eq.mpr h.membrane_identified,
+      sameG_eq.mpr h.same_g,
+      largeBound_eq.mpr h.large_bound,
+      largeDiagonal_eq.mpr h.large_diagonal⟩⟩
+
+/-! ### The third stage: the walk -/
+
+kernel_eq instructionLaw_eq D4Audit.LatticeProb.instructionLaw _root_.LatticeProb.instructionLaw
+kernel_eq localHeatKernel_eq
+  D4Audit.LatticeProb.LocalCLT.heatKernel
+  _root_.LatticeProb.LocalCLT.heatKernel
+kernel_eq heatKernel_eq D4Audit.Sandpile.heatKernel _root_.Sandpile.heatKernel
+kernel_eq green_eq D4Audit.Sandpile.green _root_.Sandpile.green
+kernel_eq stepLaw_eq D4Audit.Sandpile.stepLaw _root_.Sandpile.stepLaw
+kernel_eq walkPath_eq D4Audit.Sandpile.walkPath _root_.Sandpile.walkPath
+kernel_eq walkLaw_eq D4Audit.Sandpile.walkLaw _root_.Sandpile.walkLaw
+kernel_eq isWalkStopping_eq D4Audit.Sandpile.IsWalkStopping _root_.Sandpile.IsWalkStopping
+kernel_eq stoppingSup_eq D4Audit.Sandpile.stoppingSup _root_.Sandpile.stoppingSup
+
+/-! ### The third stage: the lattice kernels and the finite-set problem -/
+
+kernel_eq z4_eq D4Audit.Z4 _root_.D4.Z4
+kernel_eq toE_eq D4Audit.toE _root_.D4.toE
+kernel_eq lam_eq D4Audit.lam _root_.D4.lam
+kernel_eq theta_eq D4Audit.theta _root_.D4.theta
+kernel_eq khat_eq D4Audit.Khat _root_.D4.Khat
+kernel_eq torusBox_eq D4Audit.torusBox _root_.D4.torusBox
+kernel_eq klat_eq D4Audit.Klat _root_.D4.Klat
+kernel_eq vsc_eq D4Audit.Vsc _root_.D4.Vsc
+kernel_eq tau_eq D4Audit.tau _root_.D4.tau
+kernel_eq cstar_eq D4Audit.cstar _root_.D4.cstar
+kernel_eq covH_eq D4Audit.covH _root_.D4.covH
+kernel_eq covF_eq D4Audit.covF _root_.D4.covF
+kernel_eq yn_eq D4Audit.YN _root_.D4.YN
+kernel_eq sval_eq D4Audit.Sval _root_.D4.Sval
+kernel_eq pk_eq D4Audit.pk _root_.D4.pk
+kernel_eq greenM_eq D4Audit.greenM _root_.D4.greenM
+kernel_eq greenOn_eq D4Audit.greenOn _root_.D4.greenOn
+kernel_eq isCharge_eq D4Audit.IsCharge _root_.D4.IsCharge
+kernel_eq charge_eq D4Audit.charge _root_.D4.charge
+kernel_eq total_eq D4Audit.total _root_.D4.total
+kernel_eq cube_eq D4Audit.cube _root_.D4.cube
+kernel_eq rpay_eq D4Audit.Rpay _root_.D4.Rpay
+kernel_eq jint_eq D4Audit.Jint _root_.D4.Jint
+kernel_eq jml_eq D4Audit.JML _root_.D4.JML
+kernel_eq shrink_eq D4Audit.shrink _root_.D4.shrink
+kernel_eq greenSum_eq D4Audit.greenSum _root_.D4.greenSum
+
+/-! ### The third stage: the structures -/
+
+theorem isLatticeInput_eq : @D4Audit.IsLatticeInput = @_root_.D4.IsLatticeInput := by
+  funext Ω _ χ N P h Fl
+  exact propext
+    ⟨fun h => ⟨h.measurable_h, h.measurable_F, h.continuous, h.clamp, h.gaussian, h.centred_h,
+        h.centred_F, h.cov_h, h.cov_F, h.cov_hF, h.F_zero⟩,
+      fun h => ⟨h.measurable_h, h.measurable_F, h.continuous, h.clamp, h.gaussian, h.centred_h,
+        h.centred_F, h.cov_h, h.cov_F, h.cov_hF, h.F_zero⟩⟩
+
+theorem isAgeFamily_eq : @D4Audit.IsAgeFamily = @_root_.D4.IsAgeFamily := by
+  funext Ω _ χ P Ψ Fl
+  unfold D4Audit.IsAgeFamily _root_.D4.IsAgeFamily
+  simp only [← isLatticeInput_eq]
+  kernel_rfl
+
+theorem isCoeff_eq : @D4Audit.IsCoeff = @_root_.D4.IsCoeff := by
+  funext χ J Jlim
+  refine propext
+    ⟨fun h => ⟨?_, h.continuous, h.monotone, h.zero, h.nonneg, h.double, h.lim_continuous,
+        h.lim_monotone, h.lim_uniform⟩,
+      fun h => ⟨?_, h.continuous, h.monotone, h.zero, h.nonneg, h.double, h.lim_continuous,
+        h.lim_monotone, h.lim_uniform⟩⟩
+  · simp only [← isAgeFamily_eq, ← jml_eq]
+    exact h.limit
+  · simp only [isAgeFamily_eq, jml_eq]
+    exact h.limit
+
+/-! ### The third stage: the statements -/
+
+theorem latticeConstant_eq : @D4Audit.LatticeConstant = @_root_.D4.LatticeConstant := by
+  unfold D4Audit.LatticeConstant _root_.D4.LatticeConstant
+  simp only [← admissible_eq, ← isCoeff_eq, ← isInput_eq, ← isConstruction_eq]
+  kernel_rfl
+
+theorem meanShift_eq : @D4Audit.MeanShift = @_root_.D4.MeanShift := by
+  unfold D4Audit.MeanShift _root_.D4.MeanShift
+  simp only [← forData_eq]
+
+theorem pointRepresentation_eq : @D4Audit.PointRepresentation = @_root_.D4.PointRepresentation := by
+  unfold D4Audit.PointRepresentation _root_.D4.PointRepresentation
+  simp only [← admissible_eq, ← isLatticeInput_eq]
+  kernel_rfl
+
+theorem smallTestVariance_eq : @D4Audit.SmallTestVariance = @_root_.D4.SmallTestVariance := by
+  unfold D4Audit.SmallTestVariance _root_.D4.SmallTestVariance
+  simp only [← admissible_eq, ← isInput_eq]
+  kernel_rfl
+
+theorem smallTests_eq : @D4Audit.SmallTests = @_root_.D4.SmallTests := by
+  unfold D4Audit.SmallTests _root_.D4.SmallTests
+  simp only [← forData_eq]
+  kernel_rfl
+
+theorem timeScaling_eq : @D4Audit.TimeScaling = @_root_.D4.TimeScaling := by
+  unfold D4Audit.TimeScaling _root_.D4.TimeScaling
+  simp only [← forData_eq]
+  kernel_rfl
+
+theorem largeTimeGaussian_eq : @D4Audit.LargeTimeGaussian = @_root_.D4.LargeTimeGaussian := by
+  unfold D4Audit.LargeTimeGaussian _root_.D4.LargeTimeGaussian
+  simp only [← forData_eq]
+  kernel_rfl
+
+kernel_eq pointGaussian_eq D4Audit.PointGaussian _root_.D4.PointGaussian
+kernel_eq uniformMeanBounds_eq D4Audit.UniformMeanBounds _root_.D4.UniformMeanBounds
+kernel_eq odometerLipschitz_eq D4Audit.OdometerLipschitz _root_.D4.OdometerLipschitz
+kernel_eq exponentialMoment_eq D4Audit.ExponentialMoment _root_.D4.ExponentialMoment
+kernel_eq gaussianTail_eq D4Audit.GaussianTail _root_.D4.GaussianTail
+kernel_eq twoRegimeBound_eq D4Audit.TwoRegimeBound _root_.D4.TwoRegimeBound
+kernel_eq ratioToOne_eq D4Audit.RatioToOne _root_.D4.RatioToOne
+
+/-- The third stage of the audit is that of the library, in both directions. -/
+theorem thirdStage_iff : D4Audit.ThirdStage ↔ _root_.D4.ThirdStage := by
+  refine ⟨fun h => ⟨latticeConstant_eq.mp h.latticeConstant,
+      meanShift_eq.mp h.meanShift,
+      pointRepresentation_eq.mp h.pointRepresentation,
+      pointGaussian_eq.mp h.pointGaussian,
+      smallTestVariance_eq.mp h.smallTestVariance,
+      smallTests_eq.mp h.smallTests,
+      timeScaling_eq.mp h.timeScaling,
+      largeTimeGaussian_eq.mp h.largeTimeGaussian,
+      uniformMeanBounds_eq.mp h.uniformMeanBounds,
+      odometerLipschitz_eq.mp h.odometerLipschitz,
+      exponentialMoment_eq.mp h.exponentialMoment,
+      gaussianTail_eq.mp h.gaussianTail,
+      twoRegimeBound_eq.mp h.twoRegimeBound,
+      ratioToOne_eq.mp h.ratioToOne⟩,
+    fun h => ⟨latticeConstant_eq.mpr h.latticeConstant,
+      meanShift_eq.mpr h.meanShift,
+      pointRepresentation_eq.mpr h.pointRepresentation,
+      pointGaussian_eq.mpr h.pointGaussian,
+      smallTestVariance_eq.mpr h.smallTestVariance,
+      smallTests_eq.mpr h.smallTests,
+      timeScaling_eq.mpr h.timeScaling,
+      largeTimeGaussian_eq.mpr h.largeTimeGaussian,
+      uniformMeanBounds_eq.mpr h.uniformMeanBounds,
+      odometerLipschitz_eq.mpr h.odometerLipschitz,
+      exponentialMoment_eq.mpr h.exponentialMoment,
+      gaussianTail_eq.mpr h.gaussianTail,
+      twoRegimeBound_eq.mpr h.twoRegimeBound,
+      ratioToOne_eq.mpr h.ratioToOne⟩⟩
 
 end D4Audit.Bridge

@@ -4,6 +4,7 @@
 -/
 import D4.Construction
 import D4.Proofs.Shared.SvalRec
+import D4.Proofs.Shared.SourceFacts
 
 open MeasureTheory ProbabilityTheory Filter
 open LatticeProb.Sobolev Sandpile.Continuum
@@ -12,48 +13,6 @@ open scoped ENNReal NNReal Topology SchwartzMap
 namespace D4
 
 variable {Ω : Type} [MeasurableSpace Ω]
-
-/-- A source `e^{2d} j(b + d)`, `d = A + f - v`, with `j` bounded and nondecreasing and
-`f` of logarithmic growth is allowed in lem:heat. -/
-private lemma R12_tested_source (j : ℝ → ℝ) (hjc : Continuous j) (hjm : Monotone j)
-    (hj0 : ∀ z, 0 ≤ j z) (M : ℝ) (hjM : ∀ z, j z ≤ M) (f : E4 → ℝ) (hfc : Continuous f)
-    (C : ℝ) (hfC : ∀ x, |f x| ≤ C * Real.log (2 + ‖x‖)) (A b : ℝ) :
-    IsSource (fun y v => Real.exp (2 * (A + f y - v)) * j (b + (A + f y - v))) := by
-  have hM : 0 ≤ M := (hj0 0).trans (hjM 0)
-  have hc : Continuous fun q : E4 × ℝ => A + f q.1 - q.2 :=
-    (continuous_const.add (hfc.comp continuous_fst)).sub continuous_snd
-  have hcont : Continuous fun q : E4 × ℝ =>
-      Real.exp (2 * (A + f q.1 - q.2)) * j (b + (A + f q.1 - q.2)) :=
-    (Real.continuous_exp.comp (continuous_const.mul hc)).mul
-      (hjc.comp (continuous_const.add hc))
-  refine ⟨hcont.measurable, fun y => ?_, fun y => ?_, fun y v _ => ?_, ?_⟩
-  · exact (hcont.comp (Continuous.prodMk_right y)).continuousOn
-  · intro v _ w _ hvw
-    refine mul_le_mul ?_ (hjm (by linarith)) (hj0 _) (Real.exp_pos _).le
-    exact Real.exp_le_exp.2 (by linarith)
-  · exact mul_nonneg (Real.exp_pos _).le (hj0 _)
-  · set k : ℕ := ⌈2 * C⌉₊ with hk
-    refine ⟨Real.exp (2 * A) * 2 ^ k * M, k, fun y v hv => ?_⟩
-    have hlog : 0 ≤ Real.log (2 + ‖y‖) :=
-      Real.log_nonneg (by linarith [norm_nonneg y])
-    have h1 : 2 * f y ≤ (k : ℝ) * Real.log (2 + ‖y‖) := by
-      have h2 : 2 * f y ≤ 2 * C * Real.log (2 + ‖y‖) := by
-        have := (le_abs_self (f y)).trans (hfC y)
-        linarith
-      exact h2.trans (mul_le_mul_of_nonneg_right (Nat.le_ceil _) hlog)
-    have h3 : Real.exp (2 * f y) ≤ 2 ^ k * (1 + ‖y‖) ^ k := by
-      refine (Real.exp_le_exp.2 h1).trans ?_
-      rw [Real.exp_nat_mul, Real.exp_log (by linarith [norm_nonneg y]), ← mul_pow]
-      exact pow_le_pow_left₀ (by linarith [norm_nonneg y]) (by linarith [norm_nonneg y]) _
-    have h4 : Real.exp (2 * (A + f y - v)) ≤ Real.exp (2 * A) * (2 ^ k * (1 + ‖y‖) ^ k) := by
-      refine (Real.exp_le_exp.2 (show 2 * (A + f y - v) ≤ 2 * A + 2 * f y by linarith)).trans ?_
-      rw [Real.exp_add]
-      exact mul_le_mul_of_nonneg_left h3 (Real.exp_pos _).le
-    have h5 := mul_le_mul h4 (hjM (b + (A + f y - v))) (hj0 _)
-      (mul_nonneg (Real.exp_pos (2 * A)).le
-        (mul_nonneg (pow_nonneg (by norm_num : (0 : ℝ) ≤ 2) k)
-          (pow_nonneg (by linarith [norm_nonneg y] : (0 : ℝ) ≤ 1 + ‖y‖) k)))
-    exact h5.trans (le_of_eq (by ring))
 
 /-- An inequality for a.e. `ω` and then a.e. `x` holds a.e. on the product. -/
 private lemma R12_tested_ae_le {P : Measure Ω} [SFinite P] {ν : Measure E4} [SFinite ν]
@@ -69,35 +28,6 @@ private lemma R12_tested_ae_le {P : Measure Ω} [SFinite P] {ν : Measure E4} [S
     rwa [← b, ← c]
   filter_upwards [h3, hf.ae_eq_mk, hg.ae_eq_mk] with q a b c
   rwa [b, c]
-
-/-- A lattice pairing is a finite sum over the cells. -/
-private lemma R12_tested_sum (N : ℝ) (φ : E4 → ℝ) (hφ : Integrable φ) (s : Finset Z4)
-    (hs : ∀ z, φ z ≠ 0 → cell N z ∈ s) (g : Z4 → ℝ) :
-    latticePairing N g φ = ∑ x ∈ s, g x * ∫ z in cell N ⁻¹' {x}, φ z := by
-  classical
-  have hcell : Measurable (cell N) := by
-    refine measurable_pi_iff.2 fun i => Int.measurable_floor.comp ?_
-    exact ((PiLp.continuous_apply 2 (fun _ : Fin 4 => ℝ) i).measurable).const_mul N
-  have hm : ∀ x : Z4, MeasurableSet (cell N ⁻¹' {x}) := fun x =>
-    hcell (measurableSet_singleton x)
-  have e : ∀ z, embed N g z * φ z = ∑ x ∈ s, g x * (cell N ⁻¹' {x}).indicator φ z := by
-    intro z
-    show g (cell N z) * φ z = _
-    by_cases hz : φ z = 0
-    · rw [hz, mul_zero]
-      refine (Finset.sum_eq_zero fun x _ => ?_).symm
-      rw [Set.indicator_apply]
-      split <;> simp [hz]
-    · rw [Finset.sum_eq_single (cell N z)]
-      · rw [Set.indicator_of_mem (show z ∈ cell N ⁻¹' {cell N z} from rfl)]
-      · intro x _ hx
-        rw [Set.indicator_of_notMem (show z ∉ cell N ⁻¹' {x} from fun h => hx h.symm), mul_zero]
-      · intro h
-        exact absurd (hs z hz) h
-  unfold latticePairing
-  simp_rw [e]
-  rw [integral_finsetSum _ fun x _ => (hφ.indicator (hm x)).const_mul _]
-  exact Finset.sum_congr rfl fun x _ => by rw [integral_const_mul, integral_indicator (hm x)]
 
 /-- The weights of the cells have total size at most `‖φ‖₁`. -/
 private lemma R12_tested_coeff (N : ℝ) (φ : E4 → ℝ) (hφ : Integrable φ) (s : Finset Z4) :
@@ -171,15 +101,23 @@ private lemma R12_tested_integrable_sval {P : Measure Ω} (H : Ω → Z4 → ℝ
     simp only [shared_sval_succ]
     exact (hH x).sup hw
 
-theorem R12_tested_holds (h06 : R06_removeBarrier) (h07 : R07_shift) (h08 : R08_default)
-    (c21 : C21_coefficients) (c26 : C26_chargeLimit) (e12 : E12_evolutionLimit)
-    (r04 : R04_finite) (r05 : R05_pinned) (h03 : H03_comparison) (h07m : H07_measurable)
-    (s13 : S13_pinnedGrowth) (h01 : H01_finitePoints) : R12_tested := by
-  intro χ hχ T hT
-  obtain ⟨J, Jlim, hJ, Jinf, hpos, hlim, hpin⟩ := coefficients_of_pieces c21 c26 e12 r04 r05 χ hχ
+/-- R12 with the constant: `c_0 = (log J_∞) / 2` for every `T`. -/
+theorem R12_tested_explicit (h06 : R06_removeBarrier) (h07 : R07_shift) (h08 : R08_default)
+    (h03 : H03_comparison) (h07m : H07_measurable)
+    (s13 : S13_pinnedGrowth) (h01 : H01_finitePoints)
+    (χ : 𝓢(ℝ, ℝ)) (hχ : Admissible χ) (J : ℕ → ℝ → ℝ) (Jlim : ℝ → ℝ) (hJ : IsCoeff χ J Jlim)
+    (Jinf : ℝ) (hpos : 0 < Jinf) (hlim : Tendsto Jlim atTop (𝓝 Jinf))
+    (hpin : PinnedEvolution χ Jlim) (T : ℝ) (hT : 0 < T)
+    (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+    (Nk : ℕ → ℝ) (h : ℕ → ℝ → Z4 → Ω → ℝ) (Fl : ℕ → Z4 → Ω → ℝ) (X : ℝ≥0 → E4 → Ω → ℝ)
+    (F : E4 → Ω → ℝ) (Xlim : (E4 → ℝ) → Ω → ℝ) (D : ℕ → Ω → Measure E4)
+    (hC : CData χ Nk P h Fl X F Xlim D) (v : ℕ → ℕ → Ω → ℝ → E4 → ℝ≥0∞) (W : ℝ → Ω → E4 → ℝ)
+    (hW : IsConstruction P X F Xlim D v W) (φ : E4 → ℝ) (hφ : IsTestFn Set.univ φ) :
+    TendstoL1 P
+      (fun k ω => latticePairing (Nk k) (fun x =>
+        Sval (YN χ (Nk k) (h k) (Fl k) ω) ⌊T * Nk k ^ 2⌋₊ x - mlat (Vsc χ (Nk k))) φ)
+      (fun ω => ∫ x, (Real.log Jinf / 2 + W T ω x) * φ x) := by
   set c0 : ℝ := Real.log Jinf / 2 with hc0
-  refine ⟨c0, ?_⟩
-  intro Ω _ P _ Nk h Fl X F Xlim D hC v W hW φ hφ
   have hin := hC.coupling.input
   have hJm : Measurable Jlim := hJ.lim_continuous.measurable
   have hJ0 : ∀ z, 0 ≤ Jlim z := fun z =>
@@ -197,7 +135,7 @@ theorem R12_tested_holds (h06 : R06_removeBarrier) (h07 : R07_shift) (h08 : R08_
     intro b A
     refine ⟨?_, isSource_lawSource _ _ (hin.pinned.continuous ω) hω⟩
     obtain ⟨C, hFC⟩ := hω
-    exact R12_tested_source Jlim hJ.lim_continuous hJ.lim_monotone hJ0 Jinf hJle _
+    exact isSource_exp_mul Jlim hJ.lim_continuous hJ.lim_monotone hJ0 Jinf hJle _
       (hin.pinned.continuous ω) C hFC A b
   -- solutions of the two equations
   have hsols : ∀ g : ℕ → Ω → E4 → ℝ → ℝ,
@@ -486,7 +424,7 @@ theorem R12_tested_holds (h06 : R06_removeBarrier) (h07 : R07_shift) (h08 : R08_
   set j : ℕ → ℕ := fun k => ⌊T * Nk k ^ 2⌋₊ with hj
   set c : ℕ → Z4 → ℝ := fun k x => ∫ y in cell (Nk k) ⁻¹' {x}, φ y with hc
   have hpair : ∀ k (g : Z4 → ℝ), latticePairing (Nk k) g φ = ∑ x ∈ s k, g x * c k x :=
-    fun k g => R12_tested_sum (Nk k) φ hφi (s k) (hs k) g
+    fun k g => latticePairing_eq_sum (Nk k) φ hφi (s k) (hs k) g
   have hone : ∀ k, ∑ x ∈ s k, c k x = ∫ y, φ y := by
     intro k
     have h1 := hpair k (fun _ => (1 : ℝ))
@@ -631,5 +569,15 @@ theorem R12_tested_holds (h06 : R06_removeBarrier) (h07 : R07_shift) (h08 : R08_
         exact eLpNorm_add_le (f := α) (g := I) le_rfl
     _ ≤ δ / 3 + δ / 3 + δ / 3 := add_le_add (add_le_add hαle hIle) hEle
     _ = δ := ENNReal.add_thirds δ
+
+theorem R12_tested_holds (h06 : R06_removeBarrier) (h07 : R07_shift) (h08 : R08_default)
+    (c21 : C21_coefficients) (c26 : C26_chargeLimit) (e12 : E12_evolutionLimit)
+    (r04 : R04_finite) (r05 : R05_pinned) (h03 : H03_comparison) (h07m : H07_measurable)
+    (s13 : S13_pinnedGrowth) (h01 : H01_finitePoints) : R12_tested := by
+  intro χ hχ T hT
+  obtain ⟨J, Jlim, hJ, Jinf, hpos, hlim, hpin⟩ := coefficients_of_pieces c21 c26 e12 r04 r05 χ hχ
+  exact ⟨Real.log Jinf / 2, fun Ω _ P _ Nk h Fl X F Xlim D hC v W hW φ hφ =>
+    R12_tested_explicit h06 h07 h08 h03 h07m s13 h01 χ hχ J Jlim hJ Jinf hpos hlim hpin T hT
+      Ω P Nk h Fl X F Xlim D hC v W hW φ hφ⟩
 
 end D4

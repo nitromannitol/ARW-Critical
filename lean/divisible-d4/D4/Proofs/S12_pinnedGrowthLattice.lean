@@ -4,33 +4,13 @@ Growth of the pinned field on the lattice (eq:Flimit, l.337-350): dyadic chainin
 cubes of side about `N`, Gaussian tails, a union bound over the cubes.
 -/
 import D4.Pieces.Scales
+import D4.Proofs.Shared.KernelBasic
 
 open MeasureTheory ProbabilityTheory Filter
 open LatticeProb.Sobolev Sandpile.Continuum
 open scoped ENNReal NNReal Topology SchwartzMap
 
 namespace D4
-
-/-! ### The kernel -/
-
-private theorem S12_pinnedGrowthLattice_meas (χ : 𝓢(ℝ, ℝ)) (x : Z4) :
-    Measurable fun t : ℝ => Klat χ t x := by
-  have h : Measurable fun p : ℝ × E4 => Real.cos (inner ℝ (toE x) p.2) * Khat χ p.1 p.2 := by
-    have hθ : Measurable fun p : ℝ × E4 => theta p.2 := by
-      unfold theta lam
-      exact Real.continuous_arccos.measurable.comp
-        (Continuous.measurable (by fun_prop))
-    have hsum : Measurable fun p : ℝ × E4 => ∑' j : ℤ, χ (p.1 * (theta p.2 + 2 * Real.pi * j)) :=
-      Measurable.tsum fun j => χ.continuous.measurable.comp
-        (measurable_fst.mul (hθ.add_const _))
-    have hc : Measurable fun p : ℝ × E4 => Real.cos (inner ℝ (toE x) p.2) :=
-      Continuous.measurable (by fun_prop)
-    unfold Khat
-    exact hc.mul (((measurable_const.mul (((measurable_fst.pow_const 4).div_const _).add
-      ((measurable_fst.pow_const 2).div_const _)))).mul hsum)
-  unfold Klat
-  exact (h.stronglyMeasurable.integral_prod_right'
-    (ν := volume.restrict torusBox)).measurable.const_mul _
 
 /-! ### The variances of the increments -/
 
@@ -62,7 +42,7 @@ private theorem S12_pinnedGrowthLattice_I (χ : 𝓢(ℝ, ℝ)) (C : ℝ) (hC : 
   have hρ0 : 0 ≤ ρ := norm_nonneg _
   set g : ℝ → ℝ := fun t => (Klat χ t 0 - Klat χ t x) / t with hg
   have hgm : Measurable g :=
-    ((S12_pinnedGrowthLattice_meas χ 0).sub (S12_pinnedGrowthLattice_meas χ x)).div measurable_id
+    ((kb_Klat_measurable_time χ 0).sub (kb_Klat_measurable_time χ x)).div measurable_id
   have h0 : ∀ t, N < t → 0 ≤ g t := fun t ht =>
     div_nonneg (h6 t (hN.trans ht.le) x).1 (by linarith)
   have h1 : ∀ t, N < t → g t ≤ C * ρ ^ 2 * (t ^ 3)⁻¹ := by

@@ -9,6 +9,7 @@ the lattice the mean on a test `φ` is `(E u_j(0) - m) ∫ φ`.
 import D4.Pieces.Removal
 import D4.Pieces.Scales
 import Sandpile.Support.TightD4Covariance
+import D4.Proofs.Shared.SourceFacts
 
 open MeasureTheory ProbabilityTheory Filter
 open LatticeProb.Sobolev Sandpile.Continuum
@@ -29,35 +30,6 @@ private lemma R13_centre_cells (N : ℝ) (φ : E4 → ℝ) (hc : HasCompactSuppo
     exact PiLp.norm_apply_le z i
   obtain ⟨h1, h2⟩ := abs_le.1 hi
   exact Finset.mem_Icc.2 ⟨Int.floor_mono h1, Int.floor_mono h2⟩
-
-/-- A lattice pairing is a finite sum over the cells. -/
-private lemma R13_centre_pairing (N : ℝ) (φ : E4 → ℝ) (hφ : Integrable φ) (s : Finset Z4)
-    (hs : ∀ z, φ z ≠ 0 → cell N z ∈ s) (g : Z4 → ℝ) :
-    latticePairing N g φ = ∑ x ∈ s, g x * ∫ z in cell N ⁻¹' {x}, φ z := by
-  classical
-  have hcell : Measurable (cell N) := by
-    refine measurable_pi_iff.2 fun i => Int.measurable_floor.comp ?_
-    exact ((PiLp.continuous_apply 2 (fun _ : Fin 4 => ℝ) i).measurable).const_mul N
-  have hm : ∀ x : Z4, MeasurableSet (cell N ⁻¹' {x}) := fun x =>
-    hcell (measurableSet_singleton x)
-  have e : ∀ z, embed N g z * φ z = ∑ x ∈ s, g x * (cell N ⁻¹' {x}).indicator φ z := by
-    intro z
-    show g (cell N z) * φ z = _
-    by_cases hz : φ z = 0
-    · rw [hz, mul_zero]
-      refine (Finset.sum_eq_zero fun x _ => ?_).symm
-      rw [Set.indicator_apply]
-      split <;> simp [hz]
-    · rw [Finset.sum_eq_single (cell N z)]
-      · rw [Set.indicator_of_mem (show z ∈ cell N ⁻¹' {cell N z} from rfl)]
-      · intro x _ hx
-        rw [Set.indicator_of_notMem (show z ∉ cell N ⁻¹' {x} from fun h => hx h.symm), mul_zero]
-      · intro h
-        exact absurd (hs z hz) h
-  unfold latticePairing
-  simp_rw [e]
-  rw [integral_finsetSum _ fun x _ => (hφ.indicator (hm x)).const_mul _]
-  exact Finset.sum_congr rfl fun x _ => by rw [integral_const_mul, integral_indicator (hm x)]
 
 theorem R13_centre_holds (h2 : S15_representation) : R13_centre := by
   intro χ hχ T hT c0 Ω _ P _ Nk h Fl X F Xlim D hC v W hW hL
@@ -137,7 +109,7 @@ theorem R13_centre_holds (h2 : S15_representation) : R13_centre := by
       obtain ⟨s, hs⟩ := R13_centre_cells (Nk k) φ hφs
       set cx : Z4 → ℝ := fun x => ∫ z in cell (Nk k) ⁻¹' {x}, φ z with hcx
       have hone : ∑ x ∈ s, cx x = ∫ x, φ x := by
-        have := R13_centre_pairing (Nk k) φ hφi s hs fun _ => 1
+        have := latticePairing_eq_sum (Nk k) φ hφi s hs fun _ => 1
         simp only [one_mul] at this
         rw [hcx, ← this]
         unfold latticePairing embed
@@ -145,7 +117,7 @@ theorem R13_centre_holds (h2 : S15_representation) : R13_centre := by
       have hint : ∀ x, Integrable
           (fun ω => (Sval (YN χ (Nk k) (h k) (Fl k) ω) (j k) x - ml k) * cx x) P := fun x =>
         ((hsite k x).1.sub (integrable_const _)).mul_const _
-      simp_rw [R13_centre_pairing (Nk k) φ hφi s hs]
+      simp_rw [latticePairing_eq_sum (Nk k) φ hφi s hs]
       rw [integral_finsetSum _ fun x _ => hint x, ← hone, Finset.mul_sum]
       refine Finset.sum_congr rfl fun x _ => ?_
       rw [integral_mul_const, integral_sub (hsite k x).1 (integrable_const _), (hsite k x).2,

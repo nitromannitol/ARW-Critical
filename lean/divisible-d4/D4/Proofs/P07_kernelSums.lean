@@ -27,6 +27,17 @@ private theorem P07_kernelSums_tail (H : ℕ) (hH : 1 ≤ H) (s : Finset ℕ) (h
   have : (0 : ℝ) ≤ (K : ℝ)⁻¹ := inv_nonneg.2 (Nat.cast_nonneg _)
   linarith
 
+/-- A number of blocks beyond which the late part is below a third of `η`. -/
+private lemma P07_kernelSums_blocks {KA η : ℝ} (hη : 0 < η) :
+    ∃ H : ℕ, 1 ≤ H ∧ KA / H ≤ η / 3 := by
+  refine ⟨⌈3 * KA / η⌉₊ + 1, by omega, ?_⟩
+  have h1 : 3 * KA / η ≤ ((⌈3 * KA / η⌉₊ + 1 : ℕ) : ℝ) := by
+    refine (Nat.le_ceil _).trans (Nat.cast_le.2 ?_)
+    omega
+  rw [div_le_iff₀ (by positivity)]
+  rw [div_le_iff₀ hη] at h1
+  linarith
+
 private theorem P07_kernelSums_all (s : Finset ℕ) (hs : ∀ i ∈ s, 1 ≤ i) :
     ∑ i ∈ s, ((i : ℝ) ^ 2)⁻¹ ≤ 2 := by
   rw [← Finset.sum_filter_add_sum_filter_not s (fun i => i = 1)]
@@ -292,15 +303,7 @@ theorem P07_kernelSums_holds (h04 : P04_onePoint) (h06 : P06_meso) : P07_kernelS
     set KA := (2 * H10 + 1) ^ 4 * (C4 * C0) with hKA
     have hH100 : 0 ≤ H10 := le_max_right _ _
     have hKA0 : 0 ≤ KA := mul_nonneg (by positivity) (mul_nonneg hC40 hC0.le)
-    set H := ⌈3 * KA / η⌉₊ + 1 with hH
-    have hH1 : 1 ≤ H := by omega
-    have hHKA : KA / H ≤ η / 3 := by
-      have h1 : 3 * KA / η ≤ (H : ℝ) := by
-        refine (Nat.le_ceil _).trans (Nat.cast_le.2 ?_)
-        omega
-      rw [div_le_iff₀ (by exact_mod_cast hH1)]
-      rw [div_le_iff₀ hη] at h1
-      linarith
+    obtain ⟨H, hH1, hHKA⟩ := P07_kernelSums_blocks (KA := KA) hη
     refine ⟨δ, hδ0, H, ?_⟩
     filter_upwards [h2, hC3, h4, eventually_ge_atTop (1 : ℝ)] with N hN2 hN3 hN4 hN1
     intro Ω _ P _ h Fl hIn
@@ -430,15 +433,7 @@ theorem P07_kernelSums_holds (h04 : P04_onePoint) (h06 : P06_meso) : P07_kernelS
     set KA := (2 * H10 + 1) ^ 4 * (C4 * C0) with hKA
     have hH100 : 0 ≤ H10 := le_max_right _ _
     have hKA0 : 0 ≤ KA := mul_nonneg (by positivity) (mul_nonneg hC40 hC0.le)
-    set H := ⌈3 * KA / η⌉₊ + 1 with hH
-    have hH1 : 1 ≤ H := by omega
-    have hHKA : KA / H ≤ η / 3 := by
-      have h1 : 3 * KA / η ≤ (H : ℝ) := by
-        refine (Nat.le_ceil _).trans (Nat.cast_le.2 ?_)
-        omega
-      rw [div_le_iff₀ (by exact_mod_cast hH1)]
-      rw [div_le_iff₀ hη] at h1
-      linarith
+    obtain ⟨H, hH1, hHKA⟩ := P07_kernelSums_blocks (KA := KA) hη
     refine ⟨H, fun M => ?_⟩
     filter_upwards [h2, h4, eventually_ge_atTop (1 : ℝ), eventually_ge_atTop (2 * M / ε)]
       with N hN2 hN4 hN1 hNM

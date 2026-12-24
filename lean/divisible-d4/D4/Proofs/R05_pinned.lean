@@ -11,6 +11,7 @@ import D4.Pieces.Scales
 import D4.Proofs.Shared.HeatSemigroup
 import Sandpile.Support.SceneryBridge
 import Sandpile.External.BPSHProved
+import D4.Proofs.Shared.ChargeFacts
 
 open MeasureTheory ProbabilityTheory Filter
 open LatticeProb.Sobolev Sandpile.Continuum
@@ -151,14 +152,6 @@ lemma mlat_eq_slope (n : ℝ) : mlat n = slope n * n := by
     rw [div_mul_cancel₀ _ h]
 
 omit [MeasurableSpace Ω] in
-lemma payoff_nonneg (n b d : ℝ) (g : ℝ → Z4 → Ω → ℝ) (ω : Ω) (y : Z4) :
-    0 ≤ payoff n b d g ω y := by
-  unfold payoff
-  split_ifs
-  · exact le_max_right _ _
-  · exact le_rfl
-
-omit [MeasurableSpace Ω] in
 lemma payoff_le {n b : ℝ} (hn : 0 ≤ n) (hb : 0 ≤ b) (d : ℝ) (g : ℝ → Z4 → Ω → ℝ) (ω : Ω)
     (y : Z4) : payoff n b d g ω y ≤ b + |d| := by
   have h0 : 0 ≤ b + |d| := by positivity
@@ -178,36 +171,6 @@ lemma payoff_lip (n b d d' : ℝ) (g : ℝ → Z4 → Ω → ℝ) (ω : Ω) (y :
   · refine (abs_max_sub_max_le_abs _ _ _).trans_eq (congrArg abs ?_)
     ring
   · simp
-
-lemma measurableSet_below (n b : ℝ) (g : ℝ → Z4 → Ω → ℝ) (y : Z4)
-    (hm : ∀ s, Measurable (g s y)) (hc : ∀ ω, Continuous fun s => g s y ω) :
-    MeasurableSet {ω | Below n b g ω y} := by
-  rcases lt_or_ge n 0 with hn | hn
-  · have h0 : {ω | Below n b g ω y} = Set.univ := by
-      refine Set.eq_univ_of_forall fun ω s hs => ?_
-      rw [Set.Icc_eq_empty (not_le.2 hn)] at hs
-      exact absurd hs (Set.notMem_empty s)
-    rw [h0]
-    exact MeasurableSet.univ
-  have : Nonempty (Set.Icc (0 : ℝ) n) := ⟨⟨0, le_rfl, hn⟩⟩
-  set u := TopologicalSpace.denseSeq (Set.Icc (0 : ℝ) n) with hu
-  have h1 : {ω | Below n b g ω y} =
-      ⋂ k : ℕ, {ω | g (u k) y ω - slope n * (u k : ℝ) ≤ b} := by
-    ext ω
-    simp only [Set.mem_ofPred_eq, Set.mem_iInter]
-    refine ⟨fun h k => h (u k) (u k).2, fun h s hs => ?_⟩
-    have hcl : IsClosed {t : Set.Icc (0 : ℝ) n | g t y ω - slope n * (t : ℝ) ≤ b} :=
-      isClosed_le (((hc ω).comp continuous_subtype_val).sub
-        (continuous_const.mul continuous_subtype_val)) continuous_const
-    have h2 : Set.range u ⊆ {t | g t y ω - slope n * (t : ℝ) ≤ b} := by
-      rintro _ ⟨k, rfl⟩
-      exact h k
-    have h3 := hcl.closure_subset_iff.2 h2
-    rw [(TopologicalSpace.denseRange_denseSeq _).closure_range] at h3
-    exact h3 (Set.mem_univ ⟨s, hs⟩)
-  rw [h1]
-  exact MeasurableSet.iInter fun k =>
-    measurableSet_le ((hm _).sub measurable_const) measurable_const
 
 lemma measurable_payoff (n b : ℝ) {d : Ω → ℝ} (hd : Measurable d) (g : ℝ → Z4 → Ω → ℝ)
     (y : Z4) (hm : ∀ s, Measurable (g s y)) (hc : ∀ ω, Continuous fun s => g s y ω) :
@@ -613,7 +576,7 @@ theorem R05_pinned_holds (h1 : S12_pinnedGrowthLattice) (h2 : S13_pinnedGrowth)
   choose CN hCN hCNm using h5
   -- measurability of the values
   have hHm : ∀ k x, Measurable fun ω => H k ω x := fun k x =>
-    measurable_payoff _ _ (measurable_const.add ((hc.lattice k).measurable_F x)) (h k) x
+    R05.measurable_payoff _ _ (measurable_const.add ((hc.lattice k).measurable_F x)) (h k) x
       (fun s => (hc.lattice k).measurable_h s x) (fun ω => (hc.lattice k).continuous x ω)
   have hpm : ∀ k, Measurable (p k) := fun k =>
     pair_measurable (Nk k) (fun x => sval_measurable (hHm k) (j k) x) hφc.measurable
@@ -683,7 +646,7 @@ theorem R05_pinned_holds (h1 : S12_pinnedGrowthLattice) (h2 : S13_pinnedGrowth)
   have hqm : ∀ n k, Measurable (q n k) := fun n k => by
     refine pair_measurable (Nk k) (fun x => sval_measurable (fun y => ?_) (j k) x)
       hφc.measurable
-    exact measurable_payoff _ _ (measurable_const.add
+    exact R05.measurable_payoff _ _ (measurable_const.add
         ((continuous_clip _).measurable.comp ((hc.lattice k).measurable_F y))) (h k) y
       (fun s => (hc.lattice k).measurable_h s y) (fun ω => (hc.lattice k).continuous y ω)
   -- the error of the cut on the lattice side

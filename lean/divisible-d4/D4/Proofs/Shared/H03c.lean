@@ -20,26 +20,18 @@ namespace D4
 
 /-! ### The smooth positive part -/
 
-private lemma H03c_eta_zero {s : ℝ} (hs : s ≤ 0) : heatEta s = 0 := by
-  unfold heatEta
-  rw [intervalIntegral.integral_congr (g := fun _ => (0 : ℝ))]
-  · simp
-  · intro u hu
-    rw [Set.uIcc_of_ge hs] at hu
-    exact Real.smoothTransition.zero_of_nonpos hu.2
-
 private lemma H03c_eta_continuous : Continuous heatEta :=
   intervalIntegral.continuous_primitive
     (fun a b => Real.smoothTransition.continuous.intervalIntegrable a b) 0
 
 private lemma H03c_eta_nonneg (s : ℝ) : 0 ≤ heatEta s := by
   rcases le_total s 0 with h | h
-  · rw [H03c_eta_zero h]
+  · rw [heatEta_of_nonpos h]
   · exact intervalIntegral.integral_nonneg h fun u _ => Real.smoothTransition.nonneg u
 
 private lemma H03c_eta_le {w0 : ℝ} (hw0 : w0 ≤ 0) (a : ℝ) : heatEta (w0 + a) ≤ |a| := by
   rcases le_total (w0 + a) 0 with h | h
-  · rw [H03c_eta_zero h]
+  · rw [heatEta_of_nonpos h]
     exact abs_nonneg a
   · have h1 := intervalIntegral.integral_mono_on (μ := volume) h
       (Real.smoothTransition.continuous.intervalIntegrable 0 (w0 + a))
@@ -65,7 +57,7 @@ private lemma H03c_trans_lipschitz : ∃ L : ℝ, 0 ≤ L ∧ ∀ a b : ℝ,
 
 /-! ### The kernel -/
 
-private lemma H03c_mass {ε : ℝ} (hε : 0 < ε) (x : E4) :
+lemma H03c_mass {ε : ℝ} (hε : 0 < ε) (x : E4) :
     ∫⁻ z : E4, ENNReal.ofReal (heatKernelBM 4 ε x z) = 1 := by
   have e : ∀ z : E4, heatKernelBM 4 ε x z
       = 4 / Real.pi ^ 2 * (ε ^ 2)⁻¹ * Real.exp (-(2 / ε) * ‖z - x‖ ^ 2) := by
@@ -180,87 +172,6 @@ private lemma H03c_far {s T R : ℝ} (hs : 0 < s) (hsT : s ≤ T) (hR : 1 ≤ R)
 
 /-! ### Gaussian weights -/
 
-/-- A Gaussian weight with any polynomial is integrable for a measure of polynomial growth. -/
-private lemma H03c_gauss {μ : Measure E4} {C : ℝ} {k : ℕ}
-    (hμ : ∀ R : ℝ, 1 ≤ R → μ (Metric.closedBall 0 R) ≤ ENNReal.ofReal (C * R ^ k))
-    (j : ℕ) {a : ℝ} (ha : 0 < a) :
-    ∫⁻ y, ENNReal.ofReal ((1 + ‖y‖ ^ 2) ^ j * Real.exp (-(a * ‖y‖ ^ 2))) ∂μ < ⊤ := by
-  set C' := max C 0 with hC'
-  set A : ℕ → Set E4 := fun n => {y | (n : ℝ) ≤ ‖y‖ ∧ ‖y‖ < n + 1} with hA
-  have hcover : (Set.univ : Set E4) ⊆ ⋃ n, A n := fun y _ => by
-    refine Set.mem_iUnion.2 ⟨⌊‖y‖⌋₊, Nat.floor_le (norm_nonneg y), Nat.lt_floor_add_one _⟩
-  set b : ℕ → ℝ := fun n =>
-    2 ^ j * C' * (((n : ℝ) + 1) ^ (2 * j + k) * Real.exp (-a * n)) with hb
-  have hb0 : ∀ n, 0 ≤ b n := fun n => by
-    have : 0 ≤ C' := le_max_right _ _
-    positivity
-  have hbs : Summable b := by
-    refine Summable.mul_left _ ?_
-    have h1 := Real.summable_pow_mul_exp_neg_nat_mul (2 * j + k) ha
-    have h2 := (summable_nat_add_iff 1).2 h1
-    refine (h2.mul_left (Real.exp a)).congr fun n => ?_
-    have e : Real.exp (-a * n) = Real.exp a * Real.exp (-a * ((n + 1 : ℕ) : ℝ)) := by
-      rw [← Real.exp_add]
-      congr 1
-      push_cast
-      ring
-    rw [e]
-    push_cast
-    ring
-  have hterm : ∀ n, ∫⁻ y in A n,
-      ENNReal.ofReal ((1 + ‖y‖ ^ 2) ^ j * Real.exp (-(a * ‖y‖ ^ 2))) ∂μ ≤
-        ENNReal.ofReal (b n) := by
-    intro n
-    set c : ℝ := 2 ^ j * ((n : ℝ) + 1) ^ (2 * j) * Real.exp (-a * n) with hc
-    have hpt : ∀ y ∈ A n,
-        ENNReal.ofReal ((1 + ‖y‖ ^ 2) ^ j * Real.exp (-(a * ‖y‖ ^ 2))) ≤
-          ENNReal.ofReal c := by
-      intro y hy
-      refine ENNReal.ofReal_le_ofReal ?_
-      obtain ⟨h1, h2⟩ := hy
-      have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
-      have h3 : (1 + ‖y‖ ^ 2) ^ j ≤ 2 ^ j * ((n : ℝ) + 1) ^ (2 * j) := by
-        rw [pow_mul, ← mul_pow]
-        refine pow_le_pow_left₀ (by positivity) ?_ j
-        nlinarith [norm_nonneg y]
-      have h4 : Real.exp (-(a * ‖y‖ ^ 2)) ≤ Real.exp (-a * n) := by
-        refine Real.exp_le_exp.2 ?_
-        have h5 : (n : ℝ) ≤ ‖y‖ ^ 2 := by
-          have h6 : (n : ℝ) ≤ (n : ℝ) ^ 2 := by
-            exact_mod_cast Nat.le_self_pow two_ne_zero n
-          exact h6.trans (pow_le_pow_left₀ hn h1 2)
-        have := mul_le_mul_of_nonneg_left h5 ha.le
-        linarith
-      exact mul_le_mul h3 h4 (Real.exp_nonneg _) (by positivity)
-    have hsub : A n ⊆ Metric.closedBall 0 ((n : ℝ) + 1) := fun y hy => by
-      rw [Metric.mem_closedBall, dist_zero_right]
-      exact hy.2.le
-    calc _ ≤ ∫⁻ _ in A n, ENNReal.ofReal c ∂μ := by
-          refine setLIntegral_mono measurable_const hpt
-      _ = ENNReal.ofReal c * μ (A n) := by rw [setLIntegral_const]
-      _ ≤ ENNReal.ofReal c * ENNReal.ofReal (C' * ((n : ℝ) + 1) ^ k) := by
-          refine mul_le_mul' le_rfl ((measure_mono hsub).trans ?_)
-          refine (hμ _ (le_add_of_nonneg_left (Nat.cast_nonneg n))).trans
-            (ENNReal.ofReal_le_ofReal ?_)
-          exact mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity)
-      _ = ENNReal.ofReal (b n) := by
-          rw [← ENNReal.ofReal_mul (by positivity)]
-          congr 1
-          simp only [hc, hb, pow_add]
-          ring
-  calc _ = ∫⁻ y in (Set.univ : Set E4),
-        ENNReal.ofReal ((1 + ‖y‖ ^ 2) ^ j * Real.exp (-(a * ‖y‖ ^ 2))) ∂μ := by
-        rw [Measure.restrict_univ]
-    _ ≤ ∫⁻ y in ⋃ n, A n,
-        ENNReal.ofReal ((1 + ‖y‖ ^ 2) ^ j * Real.exp (-(a * ‖y‖ ^ 2))) ∂μ :=
-        lintegral_mono_set hcover
-    _ ≤ ∑' n, ∫⁻ y in A n,
-        ENNReal.ofReal ((1 + ‖y‖ ^ 2) ^ j * Real.exp (-(a * ‖y‖ ^ 2))) ∂μ :=
-        lintegral_iUnion_le _ _
-    _ ≤ ∑' n, ENNReal.ofReal (b n) := ENNReal.tsum_le_tsum hterm
-    _ = ENNReal.ofReal (∑' n, b n) := (ENNReal.ofReal_tsum_of_nonneg hb0 hbs).symm
-    _ < ⊤ := ENNReal.ofReal_lt_top
-
 private lemma H03c_weight_le (y : E4) (k : ℕ) :
     (1 + ‖y‖) ^ k ≤ 2 ^ k * (1 + ‖y‖ ^ 2) ^ k := by
   rw [← mul_pow]
@@ -273,7 +184,7 @@ private noncomputable def H03c_G (μ : Measure E4) (k : ℕ) (T : ℝ) : ℝ≥0
 private lemma H03c_G_ne_top {μ : Measure E4} {C : ℝ} {m : ℕ}
     (hμ : ∀ R : ℝ, 1 ≤ R → μ (Metric.closedBall 0 R) ≤ ENNReal.ofReal (C * R ^ m))
     (k : ℕ) {T : ℝ} (hT : 0 < T) : H03c_G μ k T ≠ ⊤ := by
-  have h := (H03c_gauss hμ k (a := (4 * T)⁻¹) (by positivity)).ne
+  have h := (HeatPot_gauss hμ k (a := (4 * T)⁻¹) (by positivity)).ne
   refine ne_top_of_le_ne_top
     (ENNReal.mul_ne_top (ENNReal.ofReal_ne_top (r := 2 ^ k)) h) ?_
   unfold H03c_G

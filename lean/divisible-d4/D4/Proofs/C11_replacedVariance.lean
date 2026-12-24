@@ -12,25 +12,6 @@ open scoped ENNReal NNReal Topology SchwartzMap
 
 namespace D4
 
-lemma C11_replacedVariance_meas (χ : 𝓢(ℝ, ℝ)) (x : Z4) :
-    Measurable fun t : ℝ => Klat χ t x := by
-  have h : Measurable fun p : ℝ × E4 => Real.cos (inner ℝ (toE x) p.2) * Khat χ p.1 p.2 := by
-    have hθ : Measurable fun p : ℝ × E4 => theta p.2 := by
-      unfold theta lam
-      exact Real.continuous_arccos.measurable.comp
-        (Continuous.measurable (by fun_prop))
-    have hsum : Measurable fun p : ℝ × E4 => ∑' j : ℤ, χ (p.1 * (theta p.2 + 2 * Real.pi * j)) :=
-      Measurable.tsum fun j => χ.continuous.measurable.comp
-        (measurable_fst.mul (hθ.add_const _))
-    have hc : Measurable fun p : ℝ × E4 => Real.cos (inner ℝ (toE x) p.2) :=
-      Continuous.measurable (by fun_prop)
-    unfold Khat
-    exact hc.mul (((measurable_const.mul (((measurable_fst.pow_const 4).div_const _).add
-      ((measurable_fst.pow_const 2).div_const _)))).mul hsum)
-  unfold Klat
-  exact (h.stronglyMeasurable.integral_prod_right'
-    (ν := volume.restrict torusBox)).measurable.const_mul _
-
 lemma C11_replacedVariance_abs (χ : 𝓢(ℝ, ℝ)) (hχ : Admissible χ) (t : ℝ) (ht : 0 < t) (x : Z4) :
     |Klat χ t x| ≤ Klat χ t 0 := by
   have h0 : toE (0 : Z4) = 0 := by
@@ -55,7 +36,7 @@ lemma C11_replacedVariance_integrable (χ : 𝓢(ℝ, ℝ)) (hχ : Admissible χ
   · rw [Set.Ioc_eq_empty (by linarith : ¬ a < b)]
     exact integrableOn_empty
   refine Integrable.mono' ((hint b hb).mono_set (Set.Ioc_subset_Ioc_left ha))
-    (((C11_replacedVariance_meas χ z).div measurable_id).aestronglyMeasurable) ?_
+    (((kb_Klat_measurable_time χ z).div measurable_id).aestronglyMeasurable) ?_
   refine (ae_restrict_iff' measurableSet_Ioc).2 (Eventually.of_forall fun q hq => ?_)
   have hq0 : 0 < q := lt_of_le_of_lt ha hq.1
   rw [Real.norm_eq_abs, abs_div, abs_of_pos hq0]

@@ -632,16 +632,9 @@ private lemma H03a_eta_lipschitz : LipschitzWith 1 heatEta := by
     abs_of_nonneg (Real.smoothTransition.nonneg s)]
   exact Real.smoothTransition.le_one s
 
-private lemma H03a_eta_zero {s : ℝ} (hs : s ≤ 0) : heatEta s = 0 := by
-  unfold heatEta
-  rw [intervalIntegral.integral_congr (g := fun _ => (0 : ℝ)), intervalIntegral.integral_zero]
-  intro u hu
-  rw [Set.uIcc_of_ge hs] at hu
-  exact Real.smoothTransition.zero_of_nonpos hu.2
-
 private lemma H03a_eta_abs (s : ℝ) : |heatEta s| ≤ |s| := by
   have h := H03a_eta_lipschitz.dist_le_mul s 0
-  rw [H03a_eta_zero le_rfl, Real.dist_eq, Real.dist_eq, sub_zero, sub_zero, NNReal.coe_one,
+  rw [heatEta_of_nonpos le_rfl, Real.dist_eq, Real.dist_eq, sub_zero, sub_zero, NNReal.coe_one,
     one_mul] at h
   exact h
 
@@ -680,7 +673,7 @@ private lemma H03a_time_parts {μ : Measure E4} (hμ : GoodMeasure μ) {q : ℝ 
   have hUT : φ T = 0 := hφ0 T le_rfl
   have hU0 : U 0 = 0 := by
     simp only [hU, intervalIntegral.integral_same, add_zero]
-    exact H03a_eta_zero hw0
+    exact heatEta_of_nonpos hw0
   rw [hUT, hU0, mul_zero, zero_mul, sub_zero] at h
   have hderiv : ∀ᵐ s, s ∈ Set.uIoc 0 T → deriv U s * φ s + U s * deriv φ s
       = Real.smoothTransition (w0 + ∫ r in (0 : ℝ)..s, g r) * g s * φ s + U s * deriv φ s := by

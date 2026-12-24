@@ -3,6 +3,7 @@
 Convergence in distribution of finitely many tests (l.1506-1524).
 -/
 import D4.Proofs.Shared.Pairing
+import D4.Proofs.Shared.CouplingData
 
 open MeasureTheory ProbabilityTheory Filter
 open LatticeProb.Sobolev Sandpile.Continuum
@@ -34,40 +35,13 @@ theorem R14_finiteDim_holds (s11 : S11_scaleLimit) (s13 : S13_pinnedGrowth)
     exact Pairing_meas N (hφ i) _ fun x => (Sandpile.measurable_odometer _ x).sub_const _
   refine ⟨hXm, hZm, ?_⟩
   refine tendsto_of_subseq_tendsto fun ns hns => ?_
-  obtain ⟨K, hK⟩ := eventually_atTop.1 (hns.eventually_ge_atTop 1)
-  obtain ⟨s, hs, Ω', _, P', _, h, Fl, X', F', Xlim', hcoup⟩ := s14 χ hχ
-    (fun k => ns (k + K)) (hns.comp (tendsto_add_atTop_nat K))
-    (fun k => hK _ (Nat.le_add_left K k))
-  refine ⟨fun k => s k + K, ?_⟩
-  obtain ⟨Nk, hNk⟩ : ∃ Nk : ℕ → ℝ, Nk = fun k => ns (s k + K) := ⟨_, rfl⟩
-  rw [← hNk] at hcoup
-  obtain ⟨Xl, D', v', W', hc'⟩ := construction_of_pieces s11 s13 m03 m04 h01 h02 h04 h07 c21 c26
-    e12 r04 r05 r10 r17 χ hχ Ω' P' X' F' hcoup.input
-  have hmf := m04 χ hχ Ω' P' X' F' hcoup.input D' hc'.barrier
-  have hgood : ∀ᵐ ω ∂P', ∀ b, 1 ≤ b → GoodMeasure (D' b ω) := by
-    refine ae_all_iff.2 fun b => ?_
-    by_cases hb : 1 ≤ b
-    · filter_upwards [hmf.1 b hb] with ω hω using fun _ => hω
-    · exact Eventually.of_forall fun ω h => absurd h hb
-  have hmono : ∀ᵐ ω ∂P', ∀ b b', 1 ≤ b → b ≤ b' → D' b ω ≤ D' b' ω := by
-    refine ae_all_iff.2 fun b => ae_all_iff.2 fun b' => ?_
-    by_cases hb : 1 ≤ b ∧ b ≤ b'
-    · filter_upwards [hmf.2.2.1 b b' hb.1 hb.2] with ω hω using fun _ _ => hω
-    · exact Eventually.of_forall fun ω h1 h2 => absurd ⟨h1, h2⟩ hb
-  -- the coupling's own scale limit is the one the construction has to use
-  have hc'' : IsConstruction P' X' F' Xl D' v' W' := hc'
-  have hcd : CData χ Nk P' h Fl X' F' Xl D' := by
-    refine ⟨⟨hcoup.large, hcoup.one_le, hcoup.lattice, hcoup.input, hc'.scaleLimit,
-      hcoup.coarse, hcoup.pinned, fun ψ hψ => ?_⟩, hc'.barrier, hgood, hmono⟩
-    have h1 := (hcoup.scaleLimit ψ hψ).2
-    have h2 := (hc'.scaleLimit ψ hψ).2
-    have h3 : Xlim' ψ =ᵐ[P'] Xl ψ := by
-      have e1 := tendstoInMeasure_of_tendsto_eLpNorm two_ne_zero h1
-      have e2 := tendstoInMeasure_of_tendsto_eLpNorm two_ne_zero h2
-      exact tendstoInMeasure_ae_unique e1 e2
-    refine (hcoup.fine ψ hψ).congr fun k => eLpNorm_congr_ae ?_
-    filter_upwards [h3] with ω hω
-    rw [hω]
+  obtain ⟨t, Ω', _, P', _, h, Fl, X', F', Xl, D', v', W', hcd, hc''⟩ := CouplingData_exists
+    (fun χ hχ Ω _ P _ X F hin => construction_of_pieces s11 s13 m03 m04 h01 h02 h04 h07 c21 c26
+      e12 r04 r05 r10 r17 χ hχ Ω P X F hin) s14 m04 χ hχ ns hns
+  refine ⟨t, ?_⟩
+  obtain ⟨Nk, hNk⟩ : ∃ Nk : ℕ → ℝ, Nk = fun k => ns (t k) := ⟨_, rfl⟩
+  rw [← hNk] at hcd
+  have hcoup := hcd.coupling
   have h12' := h12 Ω' P' Nk h Fl X' F' Xl D' hcd v' W' hc''
   obtain ⟨Wbar, hWbar, hmean⟩ := r13 χ hχ T hT c0 Ω' P' Nk h Fl X' F' Xl D' hcd v' W' hc''
     h12'
@@ -145,7 +119,7 @@ theorem R14_finiteDim_holds (s11 : S11_scaleLimit) (s13 : S13_pinnedGrowth)
       =ᵐ[P'] fun ω i => ν / nuStar * limitPairing P' F' Xl W' T (φ i) ω := by
     have hcent : ∀ᵐ ω ∂P', ∀ i, (∫ x, (c0 + W' T ω x) * φ i x) - (c0 + Wbar) * ∫ x, φ i x =
         ∫ x, (W' T ω x - ∫ ω', W' T ω' x ∂P') * φ i x := by
-      obtain ⟨wA, hwA⟩ := hc'.limits T hT
+      obtain ⟨wA, hwA⟩ := hc''.limits T hT
       exact ae_all_iff.2 fun i =>
         Pairing_centred (W' T) c0 Wbar hWbar (hφ i) (hwA.1 _ (hφ i).2.1).2.2.1
     filter_upwards [hcent] with ω hω
@@ -174,7 +148,7 @@ theorem R14_finiteDim_holds (s11 : S11_scaleLimit) (s13 : S13_pinnedGrowth)
         ν / nuStar * (u (i, 0) - u (i, 1) - u (i, 2) - u (i, 3))) ∘ fun ω p => lim p ω) := by
     rw [hlaw.map_eq]
     exact Measure.map_congr hlimZ.symm
-  have e1 : ∀ k, ns (s k + K) = Nk k := fun k => by rw [hNk]
+  have e1 : ∀ k, ns (t k) = Nk k := fun k => by rw [hNk]
   simp only [e1, hsame, htarget]
   exact hΦ.tendsto
 

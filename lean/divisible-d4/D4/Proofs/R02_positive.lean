@@ -9,6 +9,7 @@ import D4.Pieces.Removal
 import D4.Pieces.Walk
 import D4.Pieces.Scales
 import D4.Proofs.Shared.LatticeLaw
+import D4.Proofs.Shared.MaxMoment
 
 open MeasureTheory ProbabilityTheory Filter
 open LatticeProb.Sobolev Sandpile.Continuum
@@ -23,26 +24,12 @@ private lemma R02_positive_nonneg {χ : ℝ → ℝ} {J : ℕ → ℝ → ℝ} {
   ge_of_tendsto' ((hJ.lim_uniform |z|).tendsto_at ⟨neg_abs_le z, le_abs_self z⟩)
     fun _ => hJ.nonneg _ Nat.one_le_two_pow z
 
-private lemma R02_positive_walkProb (x : Z4) :
-    IsProbabilityMeasure (Sandpile.walkLaw 4 x) := by
-  have : IsProbabilityMeasure (Sandpile.stepLaw 4) := by
-    constructor
-    simp only [Sandpile.stepLaw, LatticeProb.instructionLaw, Measure.smul_apply,
-      Measure.coe_finsetSum, Finset.sum_apply, Measure.coe_add, Pi.add_apply, measure_univ,
-      Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, smul_eq_mul]
-    have h8 : (((4 : ℕ) : ℝ≥0∞) * (1 + 1)) = 2 * ((4 : ℕ) : ℝ≥0∞) := by norm_num
-    rw [h8]
-    exact ENNReal.inv_mul_cancel (by norm_num)
-      (ENNReal.mul_ne_top (by norm_num) (by norm_num))
-  unfold Sandpile.walkLaw
-  infer_instance
-
 /-- The stopping value is at least half the probability of meeting a good site. -/
 private lemma R02_positive_sval (H : Z4 → ℝ) (hH0 : ∀ y, 0 ≤ H y) (hH1 : ∀ y, H y ≤ 1)
     (j : ℕ) (x : Z4) (S : Set Z4) (hS : ∀ y ∈ S, 1 / 2 ≤ H y) :
     Sandpile.walkLaw 4 x {X | ∃ i ≤ j, X i ∈ S} ≤ ENNReal.ofReal (2 * Sval H j x) := by
   classical
-  have := R02_positive_walkProb x
+  have := MaxMoment_walkProb x
   set τ : (ℕ → Z4) → ℕ :=
     fun X => if hX : ∃ i, i ≤ j ∧ X i ∈ S then Nat.find hX else j with hτ
   have hτj : ∀ X, τ X ≤ j := by
@@ -158,7 +145,7 @@ private lemma R02_positive_pairing {P : Measure Ω} [IsProbabilityMeasure P]
     rw [e]
     exact MeasurableSet.biUnion (Set.to_countable _) fun i _ =>
       (((measurable_pi_apply i).comp measurable_fst).prodMk measurable_snd) hSm
-  have hwp : ∀ x : Z4, IsProbabilityMeasure (Sandpile.walkLaw 4 x) := R02_positive_walkProb
+  have hwp : ∀ x : Z4, IsProbabilityMeasure (Sandpile.walkLaw 4 x) := MaxMoment_walkProb
   set Φ : Z4 × Ω → ℝ≥0∞ :=
     fun q => Sandpile.walkLaw 4 q.1 {X | ∃ i ≤ j, (X i, q.2) ∈ S} with hΦ
   have hΦm : Measurable Φ := by

@@ -11,6 +11,8 @@ import D4.Pieces.Heat
 import D4.Pieces.Scales
 import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
 import D4.Proofs.Shared.PathSpace
+import D4.Proofs.Shared.GaussLaws
+import D4.Construction
 
 open MeasureTheory ProbabilityTheory Filter
 open LatticeProb.Sobolev Sandpile.Continuum
@@ -24,54 +26,6 @@ section Gauss
 
 variable {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
   {P : Measure Ω} {Q : Measure Ω'} [IsProbabilityMeasure P] [IsProbabilityMeasure Q]
-
-private lemma R16_transfer_mean {Ξ I : Type*} [MeasurableSpace Ξ] [Fintype I] (ν : Measure Ξ)
-    [IsProbabilityMeasure ν] (L : StrongDual ℝ (I → ℝ)) (c : I → ℝ)
-    (hL : ∀ v : I → ℝ, L v = ∑ i, c i * v i) (Z : I → Ξ → ℝ) (hZ : ∀ i, MemLp (Z i) 2 ν)
-    (hZ0 : ∀ i, ∫ ω, Z i ω ∂ν = 0) : ∫ v, L v ∂(ν.map (fun ω i => Z i ω)) = 0 := by
-  have hm : AEMeasurable (fun ω i => Z i ω) ν :=
-    AEMeasurable.of_eval fun i => (hZ i).aestronglyMeasurable.aemeasurable
-  rw [integral_map hm L.continuous.aestronglyMeasurable]
-  simp only [hL]
-  rw [integral_finsetSum _ fun i _ => ((hZ i).integrable (by norm_num)).const_mul _]
-  exact Finset.sum_eq_zero fun i _ => by rw [integral_const_mul, hZ0 i, mul_zero]
-
-private lemma R16_transfer_var {Ξ I : Type*} [MeasurableSpace Ξ] [Fintype I] (ν : Measure Ξ)
-    [IsProbabilityMeasure ν] (L : StrongDual ℝ (I → ℝ)) (c : I → ℝ)
-    (hL : ∀ v : I → ℝ, L v = ∑ i, c i * v i) (Z : I → Ξ → ℝ) (hZ : ∀ i, MemLp (Z i) 2 ν) :
-    Var[L; ν.map (fun ω i => Z i ω)] = ∑ i, ∑ j, c i * (c j * cov[Z i, Z j; ν]) := by
-  have hm : AEMeasurable (fun ω i => Z i ω) ν :=
-    AEMeasurable.of_eval fun i => (hZ i).aestronglyMeasurable.aemeasurable
-  rw [variance_map L.continuous.aemeasurable hm]
-  have : (L ∘ fun ω i => Z i ω) = fun ω => ∑ i, c i * Z i ω := by
-    funext ω; simp [hL]
-  rw [this, variance_fun_sum fun i => (hZ i).const_mul (c i)]
-  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-  rw [covariance_const_mul_left, covariance_const_mul_right]
-
-private lemma R16_transfer_fin {I : Type*} [Fintype I] (X : I → Ω → ℝ) (Y : I → Ω' → ℝ)
-    (hX : HasGaussianLaw (fun ω i => X i ω) P) (hY : HasGaussianLaw (fun ω i => Y i ω) Q)
-    (hX2 : ∀ i, MemLp (X i) 2 P) (hY2 : ∀ i, MemLp (Y i) 2 Q)
-    (hX0 : ∀ i, ∫ ω, X i ω ∂P = 0) (hY0 : ∀ i, ∫ ω, Y i ω ∂Q = 0)
-    (hc : ∀ i j, cov[X i, X j; P] = cov[Y i, Y j; Q]) :
-    P.map (fun ω i => X i ω) = Q.map (fun ω i => Y i ω) := by
-  classical
-  have := hX.isGaussian_map
-  have := hY.isGaussian_map
-  apply Measure.ext_of_charFunDual
-  ext L
-  set c : I → ℝ := fun i => L (fun j => if i = j then 1 else 0) with hcdef
-  have hL : ∀ v : I → ℝ, L v = ∑ i, c i * v i := by
-    intro v
-    have h1 := LinearMap.pi_apply_eq_sum_univ (L : (I → ℝ) →ₗ[ℝ] ℝ) v
-    simp only [ContinuousLinearMap.coe_coe, smul_eq_mul] at h1
-    rw [h1]
-    exact Finset.sum_congr rfl fun i _ => mul_comm _ _
-  rw [IsGaussian.charFunDual_eq, IsGaussian.charFunDual_eq, integral_complex_ofReal,
-    integral_complex_ofReal, R16_transfer_mean P L c hL X hX2 hX0,
-    R16_transfer_mean Q L c hL Y hY2 hY0,
-    R16_transfer_var P L c hL X hX2, R16_transfer_var Q L c hL Y hY2]
-  simp only [hc]
 
 /-- Two centred Gaussian processes with the same second moments have one law. -/
 private lemma R16_transfer_process {T : Type*} (X : T → Ω → ℝ) (Y : T → Ω' → ℝ)
@@ -94,7 +48,7 @@ private lemma R16_transfer_process {T : Type*} (X : T → Ω → ℝ) (Y : T →
   have h3 : (fun I : Finset T => P.map (fun ω => I.restrict (X · ω))) =
       fun I : Finset T => Q.map (fun ω => I.restrict (Y · ω)) := by
     funext I
-    exact R16_transfer_fin (fun i : I => X i) (fun i : I => Y i) (hX.hasGaussianLaw I)
+    exact gauss_map_eq (fun i : I => X i) (fun i : I => Y i) (hX.hasGaussianLaw I)
       (hY.hasGaussianLaw I) (fun i => hX2 _) (fun i => hY2 _) (fun i => hX0 _) (fun i => hY0 _)
       (fun i j => hcov _ _)
   rw [h3] at h1
@@ -226,40 +180,6 @@ private theorem R16_transfer_limit (hI : IsInput χ P X F) {Ω' : Type} [Measura
 
 end Carry
 
-/-- The source of (eq:lawpde) is allowed in lemma `lem:heat` if the field grows at most
-logarithmically. -/
-private theorem R16_transfer_source (A : ℝ) (f : E4 → ℝ) (hf : Continuous f)
-    (hg : ∃ C : ℝ, ∀ x : E4, |f x| ≤ C * Real.log (2 + ‖x‖)) : IsSource (lawSource A f) := by
-  obtain ⟨C, hC⟩ := hg
-  have hc : Continuous fun p : E4 × ℝ => lawSource A f p.1 p.2 := by
-    unfold lawSource
-    fun_prop
-  refine ⟨hc.measurable, fun y => ?_, fun y => ?_, fun y v _ => (Real.exp_pos _).le, ?_⟩
-  · exact (hc.comp (Continuous.prodMk_right y)).continuousOn
-  · intro u _ w _ huw
-    exact Real.exp_le_exp.2 (by linarith)
-  have hC0 : 0 ≤ C := by
-    have h1 := (abs_nonneg _).trans (hC 0)
-    rw [norm_zero, add_zero] at h1
-    exact nonneg_of_mul_nonneg_left h1 (Real.log_pos one_lt_two)
-  set k : ℕ := ⌈2 * C⌉₊ with hk
-  refine ⟨Real.exp (2 * A) * 2 ^ k, k, fun y v hv => ?_⟩
-  have hy : 0 ≤ ‖y‖ := norm_nonneg y
-  have hlog : 0 ≤ Real.log (2 + ‖y‖) := Real.log_nonneg (by linarith)
-  have h1 : 2 * f y ≤ (k : ℝ) * Real.log (2 + ‖y‖) := by
-    have h2 := (le_abs_self _).trans (hC y)
-    have h3 : 2 * C ≤ k := Nat.le_ceil _
-    have h4 := mul_le_mul_of_nonneg_right h3 hlog
-    linarith
-  calc lawSource A f y v = Real.exp (2 * (A + f y - v)) := rfl
-    _ ≤ Real.exp (2 * A + (k : ℝ) * Real.log (2 + ‖y‖)) := Real.exp_le_exp.2 (by linarith)
-    _ = Real.exp (2 * A) * (2 + ‖y‖) ^ k := by
-      rw [Real.exp_add, Real.exp_nat_mul, Real.exp_log (by linarith)]
-    _ ≤ Real.exp (2 * A) * (2 * (1 + ‖y‖)) ^ k := by
-      refine mul_le_mul_of_nonneg_left ?_ (Real.exp_pos _).le
-      exact pow_le_pow_left₀ (by linarith) (by linarith) k
-    _ = Real.exp (2 * A) * 2 ^ k * (1 + ‖y‖) ^ k := by rw [mul_pow, mul_assoc]
-
 theorem R16_transfer_holds (h04 : H04_unique) (h07 : H07_measurable) (hM3 : M03_limit)
     (hM4 : M04_properties) (hS13 : S13_pinnedGrowth) : R16_transfer := by
   intro χ hχ Ω _ P _ X F hI Xlim D hsl hbar Ω' _ P' _ X' F' hI' Xlim' D' hsl' hbar'
@@ -289,7 +209,7 @@ theorem R16_transfer_holds (h04 : H04_unique) (h07 : H07_measurable) (hM3 : M03_
   have hsrc : ∀ i, ∀ᵐ q ∂ν, IsSource (lawSource (a i) fun x => PathSpace_F0 x q) := by
     intro i
     filter_upwards [hgrow] with q hq
-    exact R16_transfer_source _ _ (q.2.continuous.sub continuous_const) hq
+    exact isSource_lawSource _ _ (q.2.continuous.sub continuous_const) hq
   have hsol : ∀ i, ∃ w : PathSpace_E → ℝ → E4 → ℝ≥0∞,
       Measurable (fun p : PathSpace_E × ℝ × E4 => w p.1 p.2.1 p.2.2) ∧
       ∀ᵐ q ∂ν, Solves (D0 (b i) q) (lawSource (a i) fun x => PathSpace_F0 x q) (w q) := by

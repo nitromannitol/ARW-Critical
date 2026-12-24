@@ -10,147 +10,13 @@ import D4.Proofs.Shared.HeatSemigroup
 import Sandpile.External.MaxDisplacementProved
 import LatticeProb.Graph.WalkAverage
 import D4.Proofs.Shared.MaxMoment
+import D4.Proofs.Shared.ChargeFacts
 
 open MeasureTheory ProbabilityTheory Filter
 open LatticeProb.Sobolev Sandpile.Continuum
 open scoped ENNReal NNReal Topology SchwartzMap
 
 namespace D4
-
-/-! ### Two facts on the heat kernel and a measure of polynomial growth -/
-
-/-- A Gaussian weight with any polynomial is integrable for a measure of polynomial growth. -/
-private lemma R06_removeBarrier_h01_gauss {μ : Measure E4} {C : ℝ} {k : ℕ}
-    (hμ : ∀ R : ℝ, 1 ≤ R → μ (Metric.closedBall 0 R) ≤ ENNReal.ofReal (C * R ^ k))
-    (j : ℕ) {a : ℝ} (ha : 0 < a) :
-    ∫⁻ y, ENNReal.ofReal ((1 + ‖y‖ ^ 2) ^ j * Real.exp (-(a * ‖y‖ ^ 2))) ∂μ < ∞ := by
-  set C' := max C 0 with hC'
-  set A : ℕ → Set E4 := fun n => {y | (n : ℝ) ≤ ‖y‖ ∧ ‖y‖ < n + 1} with hA
-  have hcover : (Set.univ : Set E4) ⊆ ⋃ n, A n := fun y _ => by
-    refine Set.mem_iUnion.2 ⟨⌊‖y‖⌋₊, Nat.floor_le (norm_nonneg y), Nat.lt_floor_add_one _⟩
-  set b : ℕ → ℝ := fun n =>
-    2 ^ j * C' * (((n : ℝ) + 1) ^ (2 * j + k) * Real.exp (-a * n)) with hb
-  have hb0 : ∀ n, 0 ≤ b n := fun n => by
-    have : 0 ≤ C' := le_max_right _ _
-    positivity
-  have hbs : Summable b := by
-    refine Summable.mul_left _ ?_
-    have h1 := Real.summable_pow_mul_exp_neg_nat_mul (2 * j + k) ha
-    have h2 := (summable_nat_add_iff 1).2 h1
-    refine (h2.mul_left (Real.exp a)).congr fun n => ?_
-    have e : Real.exp (-a * n) = Real.exp a * Real.exp (-a * ((n + 1 : ℕ) : ℝ)) := by
-      rw [← Real.exp_add]
-      congr 1
-      push_cast
-      ring
-    rw [e]
-    push_cast
-    ring
-  have hterm : ∀ n, ∫⁻ y in A n,
-      ENNReal.ofReal ((1 + ‖y‖ ^ 2) ^ j * Real.exp (-(a * ‖y‖ ^ 2))) ∂μ ≤
-        ENNReal.ofReal (b n) := by
-    intro n
-    set c : ℝ := 2 ^ j * ((n : ℝ) + 1) ^ (2 * j) * Real.exp (-a * n) with hc
-    have hpt : ∀ y ∈ A n,
-        ENNReal.ofReal ((1 + ‖y‖ ^ 2) ^ j * Real.exp (-(a * ‖y‖ ^ 2))) ≤
-          ENNReal.ofReal c := by
-      intro y hy
-      refine ENNReal.ofReal_le_ofReal ?_
-      obtain ⟨h1, h2⟩ := hy
-      have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
-      have h3 : (1 + ‖y‖ ^ 2) ^ j ≤ 2 ^ j * ((n : ℝ) + 1) ^ (2 * j) := by
-        rw [pow_mul, ← mul_pow]
-        refine pow_le_pow_left₀ (by positivity) ?_ j
-        nlinarith [norm_nonneg y]
-      have h4 : Real.exp (-(a * ‖y‖ ^ 2)) ≤ Real.exp (-a * n) := by
-        refine Real.exp_le_exp.2 ?_
-        have h5 : (n : ℝ) ≤ ‖y‖ ^ 2 := by
-          have h6 : (n : ℝ) ≤ (n : ℝ) ^ 2 := by
-            exact_mod_cast Nat.le_self_pow two_ne_zero n
-          exact h6.trans (pow_le_pow_left₀ hn h1 2)
-        have := mul_le_mul_of_nonneg_left h5 ha.le
-        linarith
-      exact mul_le_mul h3 h4 (Real.exp_nonneg _) (by positivity)
-    have hsub : A n ⊆ Metric.closedBall 0 ((n : ℝ) + 1) := fun y hy => by
-      rw [Metric.mem_closedBall, dist_zero_right]
-      exact hy.2.le
-    calc _ ≤ ∫⁻ _ in A n, ENNReal.ofReal c ∂μ := by
-          refine setLIntegral_mono measurable_const hpt
-      _ = ENNReal.ofReal c * μ (A n) := by rw [setLIntegral_const]
-      _ ≤ ENNReal.ofReal c * ENNReal.ofReal (C' * ((n : ℝ) + 1) ^ k) := by
-          refine mul_le_mul' le_rfl ((measure_mono hsub).trans ?_)
-          refine (hμ _ (le_add_of_nonneg_left (Nat.cast_nonneg n))).trans
-            (ENNReal.ofReal_le_ofReal ?_)
-          exact mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity)
-      _ = ENNReal.ofReal (b n) := by
-          rw [← ENNReal.ofReal_mul (by positivity)]
-          congr 1
-          simp only [hc, hb, pow_add]
-          ring
-  calc _ = ∫⁻ y in (Set.univ : Set E4),
-        ENNReal.ofReal ((1 + ‖y‖ ^ 2) ^ j * Real.exp (-(a * ‖y‖ ^ 2))) ∂μ := by
-        rw [Measure.restrict_univ]
-    _ ≤ ∫⁻ y in ⋃ n, A n,
-        ENNReal.ofReal ((1 + ‖y‖ ^ 2) ^ j * Real.exp (-(a * ‖y‖ ^ 2))) ∂μ :=
-        lintegral_mono_set hcover
-    _ ≤ ∑' n, ∫⁻ y in A n,
-        ENNReal.ofReal ((1 + ‖y‖ ^ 2) ^ j * Real.exp (-(a * ‖y‖ ^ 2))) ∂μ :=
-        lintegral_iUnion_le _ _
-    _ ≤ ∑' n, ENNReal.ofReal (b n) := ENNReal.tsum_le_tsum hterm
-    _ = ENNReal.ofReal (∑' n, b n) := (ENNReal.ofReal_tsum_of_nonneg hb0 hbs).symm
-    _ < ∞ := ENNReal.ofReal_lt_top
-
-/-- The kernel far from the origin (Gaussian tail). -/
-private lemma R06_removeBarrier_h01_far {T r : ℝ} (hr : 0 < r) (hrT : r ≤ T) {x y : E4}
-    (hy : 2 ≤ ‖y‖)
-    (hxy : 2 * ‖x‖ ≤ ‖y‖) :
-    heatKernelBM 4 r x y ≤ 4 * Real.exp (-((4 * T)⁻¹ * ‖y‖ ^ 2)) := by
-  have hT : 0 < T := hr.trans_le hrT
-  have hπ : 4 / Real.pi ^ 2 ≤ 1 := by
-    rw [div_le_one (by positivity)]
-    nlinarith [Real.pi_gt_three]
-  have hdist : ‖y‖ / 2 ≤ ‖x - y‖ := by
-    have h1 := norm_sub_norm_le y x
-    rw [norm_sub_rev] at h1
-    linarith
-  have h2 : ‖y‖ ^ 2 / 4 ≤ ‖x - y‖ ^ 2 := by
-    have := pow_le_pow_left₀ (by positivity) hdist 2
-    nlinarith
-  have h4 : 4 ≤ ‖y‖ ^ 2 := by nlinarith
-  have hexp : Real.exp (-(2 * ‖x - y‖ ^ 2 / r)) ≤
-      Real.exp (-r⁻¹) * Real.exp (-((4 * T)⁻¹ * ‖y‖ ^ 2)) := by
-    rw [← Real.exp_add]
-    refine Real.exp_le_exp.2 ?_
-    have h5 : r⁻¹ + (4 * T)⁻¹ * ‖y‖ ^ 2 ≤ 2 * ‖x - y‖ ^ 2 / r := by
-      have h6 : (4 * T)⁻¹ * ‖y‖ ^ 2 ≤ ‖y‖ ^ 2 / 4 / r := by
-        have e : (4 * T)⁻¹ * ‖y‖ ^ 2 = ‖y‖ ^ 2 / 4 / T := by
-          field_simp
-        rw [e]
-        exact div_le_div_of_nonneg_left (by positivity) hr hrT
-      have h7 : r⁻¹ ≤ ‖y‖ ^ 2 / 4 / r := by
-        rw [inv_eq_one_div]
-        exact div_le_div_of_nonneg_right (by linarith) hr.le
-      have h8 : ‖y‖ ^ 2 / 4 / r + ‖y‖ ^ 2 / 4 / r ≤ 2 * ‖x - y‖ ^ 2 / r := by
-        rw [← add_div]
-        exact div_le_div_of_nonneg_right (by linarith) hr.le
-      linarith
-    linarith
-  have hpoly : (r ^ 2)⁻¹ * Real.exp (-r⁻¹) ≤ 4 := by
-    have h1 : r⁻¹ / 2 ≤ Real.exp (r⁻¹ / 2) := by
-      have := Real.add_one_le_exp (r⁻¹ / 2)
-      linarith
-    have h3 : (r⁻¹ / 2) ^ 2 ≤ Real.exp r⁻¹ := by
-      have e : Real.exp r⁻¹ = Real.exp (r⁻¹ / 2) ^ 2 := by
-        rw [sq, ← Real.exp_add, add_halves]
-      rw [e]
-      exact pow_le_pow_left₀ (by positivity) h1 2
-    rw [Real.exp_neg, ← div_eq_mul_inv, div_le_iff₀ (Real.exp_pos _), ← inv_pow]
-    nlinarith
-  rw [HeatPot_kernel_eq hr, mul_assoc]
-  refine (mul_le_of_le_one_left (by positivity) hπ).trans ?_
-  refine (mul_le_mul_of_nonneg_left hexp (by positivity)).trans ?_
-  rw [← mul_assoc]
-  exact mul_le_mul_of_nonneg_right hpoly (Real.exp_nonneg _)
 
 /-! ### The walk up to a finite time -/
 
@@ -425,26 +291,6 @@ private noncomputable def R06_removeBarrier_vb {Ω : Type} (χ : ℝ → ℝ) (N
     (h : ℝ → Z4 → Ω → ℝ) (Fl : Z4 → Ω → ℝ) (ω : Ω) (j : ℕ) (x : Z4) : ℝ :=
   Sval (fun y => payoff (Vsc χ N) b (A + Fl y ω) h ω y) j x
 
-private lemma R06_removeBarrier_below_meas {Ω : Type} [MeasurableSpace Ω] (n b : ℝ)
-    (h : ℝ → Z4 → Ω → ℝ) (x : Z4) (hm : ∀ s, Measurable (h s x))
-    (hc : ∀ ω, Continuous fun s => h s x ω) : MeasurableSet {ω | Below n b h ω x} := by
-  obtain ⟨Q, hQc, hQd⟩ := TopologicalSpace.exists_countable_dense (Set.Icc (0 : ℝ) n)
-  have e : {ω | Below n b h ω x}
-      = ⋂ s ∈ Q, {ω | h (s : ℝ) x ω - slope n * (s : ℝ) ≤ b} := by
-    ext ω
-    simp only [Set.mem_ofPred_eq, Set.mem_iInter]
-    constructor
-    · intro hB s _
-      exact hB _ s.2
-    · intro hQ s hs
-      have hcl : IsClosed {s : Set.Icc (0 : ℝ) n | h (s : ℝ) x ω - slope n * (s : ℝ) ≤ b} :=
-        isClosed_le (((hc ω).comp continuous_subtype_val).sub
-          (continuous_const.mul continuous_subtype_val)) continuous_const
-      exact hcl.closure_subset_iff.2 (fun s hs => hQ s hs) (hQd ⟨s, hs⟩)
-  rw [e]
-  exact MeasurableSet.biInter hQc fun s _ =>
-    measurableSet_le ((hm _).sub_const _) measurable_const
-
 private lemma R06_removeBarrier_vna_meas {Ω : Type} [MeasurableSpace Ω] {χ : ℝ → ℝ} {N : ℝ}
     {P : Measure Ω} {h : ℝ → Z4 → Ω → ℝ} {Fl : Z4 → Ω → ℝ} (hI : IsLatticeInput χ N P h Fl)
     (A : ℝ) (j : ℕ) (x : Z4) : Measurable fun ω => VNA χ N A h Fl ω j x :=
@@ -461,7 +307,7 @@ private lemma R06_removeBarrier_vb_meas {Ω : Type} [MeasurableSpace Ω] {χ : �
   refine R06_removeBarrier_sval_meas
     (fun ω y => payoff (Vsc χ N) b (A + Fl y ω) h ω y) (fun y => ?_) j x
   unfold payoff
-  exact Measurable.ite (R06_removeBarrier_below_meas _ _ h y (fun s => hI.measurable_h s y)
+  exact Measurable.ite (measurableSet_below _ _ h y (fun s => hI.measurable_h s y)
       (fun ω => hI.continuous y ω))
     (((hI.measurable_h _ y).sub_const _).add ((hI.measurable_F y).const_add A)
       |>.max measurable_const) measurable_const
@@ -938,7 +784,7 @@ private lemma R06_removeBarrier_main (h7 : W07_walkmax) (h9 : W09_walkcut)
       have h2 : Measurable fun ω => H2 ω y := by
         classical
         simp only [hH2, payoff]
-        exact Measurable.ite (R06_removeBarrier_below_meas _ _ h y
+        exact Measurable.ite (measurableSet_below _ _ h y
             (fun s => hI.measurable_h s y) (fun ω => hI.continuous y ω))
           (((hI.measurable_h _ y).sub_const _).add ((hI.measurable_F y).const_add (A : ℝ))
             |>.max measurable_const) measurable_const
@@ -1123,7 +969,7 @@ private lemma R06_removeBarrier_loc (μ : Measure E4) (hμ : GoodMeasure μ) (g 
         have h3 : ‖x‖ ≤ ρ := by simpa using hρ hx
         have h4 : 2 * ρ ≤ ‖y‖ := (le_max_right _ _).trans hy
         exact ENNReal.ofReal_le_ofReal
-          (R06_removeBarrier_h01_far hs hsT h2y (by linarith))
+          (HeatPot_far hs hsT h2y (by linarith))
       calc _ ≤ ∫⁻ _ in K, ENNReal.ofReal (4 * Real.exp (-(a * ‖y‖ ^ 2))) :=
             setLIntegral_mono measurable_const h1
         _ = 4 * volume K * ENNReal.ofReal (Real.exp (-(a * ‖y‖ ^ 2))) := by
@@ -1169,7 +1015,7 @@ private lemma R06_removeBarrier_loc (μ : Measure E4) (hμ : GoodMeasure μ) (g 
     refine lintegral_congr fun y => ?_
     rw [lintegral_mul_const' _ _ ENNReal.ofReal_ne_top, mul_comm]
   have h3 : ∫⁻ y, ENNReal.ofReal ((1 + ‖y‖ ^ 2) ^ k * Real.exp (-(a * ‖y‖ ^ 2))) ∂μ < ∞ :=
-    R06_removeBarrier_h01_gauss hgrow k ha0
+    HeatPot_gauss hgrow k ha0
   set I : ℝ≥0∞ := ∫⁻ y, w y * (c1 * ENNReal.ofReal (Real.exp (-(a * ‖y‖ ^ 2)))) ∂μ with hI
   have hItop : I < ∞ := by
     have h4 : ∀ y : E4, w y * (c1 * ENNReal.ofReal (Real.exp (-(a * ‖y‖ ^ 2))))

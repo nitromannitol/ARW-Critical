@@ -10,6 +10,7 @@ import D4.Pieces.Removal
 import D4.Pieces.Walk
 import D4.Pieces.Heat
 import D4.Proofs.Shared.HeatSemigroup
+import D4.Proofs.Shared.MaxMoment
 
 open MeasureTheory ProbabilityTheory Filter
 open LatticeProb.Sobolev Sandpile.Continuum
@@ -196,20 +197,6 @@ private lemma R01_meanRate_tail {α : Type} [MeasurableSpace α] (ρ : Measure �
     ENNReal.ofReal_add zero_le_one (by positivity), ENNReal.ofReal_one]
   exact add_le_add hhead htail
 
-private lemma R01_meanRate_walkProb (x : Z4) :
-    IsProbabilityMeasure (Sandpile.walkLaw 4 x) := by
-  have : IsProbabilityMeasure (Sandpile.stepLaw 4) := by
-    constructor
-    simp only [Sandpile.stepLaw, LatticeProb.instructionLaw, Measure.smul_apply,
-      Measure.coe_finsetSum, Finset.sum_apply, Measure.coe_add, Pi.add_apply, measure_univ,
-      Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, smul_eq_mul]
-    have h8 : (((4 : ℕ) : ℝ≥0∞) * (1 + 1)) = 2 * ((4 : ℕ) : ℝ≥0∞) := by norm_num
-    rw [h8]
-    exact ENNReal.inv_mul_cancel (by norm_num)
-      (ENNReal.mul_ne_top (by norm_num) (by norm_num))
-  unfold Sandpile.walkLaw
-  infer_instance
-
 /-- A bound for the lattice pairings, from the tail of the maximum along the walk. -/
 private lemma R01_meanRate_pairing {P : Measure Ω} [IsProbabilityMeasure P]
     (h : ℝ → Z4 → Ω → ℝ) (hm : ∀ s x, Measurable (h s x)) {N n m C c : ℝ} (hc : 0 < c)
@@ -240,7 +227,7 @@ private lemma R01_meanRate_pairing {P : Measure Ω} [IsProbabilityMeasure P]
     rw [e]
     exact h2
   have hfm' : Measurable fun p => ENNReal.ofReal (f p) := hfm.ennreal_ofReal
-  have hwp := R01_meanRate_walkProb
+  have hwp := MaxMoment_walkProb
   set G : Z4 × Ω → ℝ≥0∞ :=
     fun q => ∫⁻ X, ENNReal.ofReal (f (X, q.2)) ∂Sandpile.walkLaw 4 q.1 with hG
   have : ∀ x, IsProbabilityMeasure (Sandpile.walkLaw 4 x) := hwp

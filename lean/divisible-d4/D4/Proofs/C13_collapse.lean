@@ -10,6 +10,7 @@ payoff vectors differ by at most `ε` at each site of the cube.
 import D4.Pieces.Charge
 import D4.Pieces.Scales
 import D4.Pieces.Heat
+import D4.Proofs.Shared.ChargeFacts
 
 open MeasureTheory ProbabilityTheory Filter
 open LatticeProb.Sobolev Sandpile.Continuum
@@ -21,53 +22,8 @@ namespace C13
 
 variable {Ω : Type} [MeasurableSpace Ω]
 
-private lemma mem_cubeOf {M : ℕ} (hM : 1 ≤ M) (x : Z4) : x ∈ cubeOf M x := by
-  have hM0 : (0 : ℤ) < (M : ℤ) := by exact_mod_cast hM
-  refine Fintype.mem_piFinset.2 fun i => Finset.mem_Ico.2 ?_
-  have h1 := Int.mul_ediv_add_emod (x i) (M : ℤ)
-  have h2 := Int.emod_nonneg (x i) hM0.ne'
-  have h3 := Int.emod_lt_of_pos (x i) hM0
-  dsimp only
-  constructor <;> omega
-
 private lemma card_cubeOf (M : ℕ) (x : Z4) : (cubeOf M x).card = M ^ 4 := by
   simp [cubeOf, cube, Fintype.card_piFinset, Int.card_Ico]
-
-private lemma measurableSet_below {n b : ℝ} (hn : 0 ≤ n) (g : ℝ → Z4 → Ω → ℝ) (y : Z4)
-    (hm : ∀ s, Measurable (g s y)) (hc : ∀ ω, Continuous fun s => g s y ω) :
-    MeasurableSet {ω | Below n b g ω y} := by
-  have : Nonempty (Set.Icc (0 : ℝ) n) := ⟨⟨0, le_rfl, hn⟩⟩
-  set u := TopologicalSpace.denseSeq (Set.Icc (0 : ℝ) n) with hu
-  have h1 : {ω | Below n b g ω y} =
-      ⋂ k : ℕ, {ω | g (u k) y ω - slope n * (u k : ℝ) ≤ b} := by
-    ext ω
-    simp only [Set.mem_ofPred_eq, Set.mem_iInter]
-    refine ⟨fun h k => h _ (u k).2, fun h s hs => ?_⟩
-    have h2 : IsClosed {t : Set.Icc (0 : ℝ) n | g t y ω - slope n * (t : ℝ) ≤ b} :=
-      isClosed_le (((hc ω).comp continuous_subtype_val).sub
-        (continuous_const.mul continuous_subtype_val)) continuous_const
-    exact (TopologicalSpace.denseRange_denseSeq (Set.Icc (0 : ℝ) n)).induction_on
-      (p := fun t : Set.Icc (0 : ℝ) n => g t y ω - slope n * (t : ℝ) ≤ b) ⟨s, hs⟩ h2 h
-  rw [h1]
-  exact MeasurableSet.iInter fun k =>
-    measurableSet_le ((hm _).sub measurable_const) measurable_const
-
-private lemma measurable_payoff {n b d : ℝ} (hn : 0 ≤ n) (g : ℝ → Z4 → Ω → ℝ)
-    (hm : ∀ s y, Measurable (g s y)) (hc : ∀ y ω, Continuous fun s => g s y ω) :
-    Measurable fun ω => payoff n b d g ω := by
-  refine Measurable.of_eval fun y => ?_
-  unfold payoff
-  exact Measurable.ite (measurableSet_below hn g y (hm · y) (hc y))
-    ((((hm n y).sub measurable_const).add measurable_const).max measurable_const)
-    measurable_const
-
-omit [MeasurableSpace Ω] in
-private lemma payoff_nonneg (n b d : ℝ) (g : ℝ → Z4 → Ω → ℝ) (ω : Ω) (y : Z4) :
-    0 ≤ payoff n b d g ω y := by
-  unfold payoff
-  split_ifs
-  · exact le_max_right _ _
-  · exact le_rfl
 
 omit [MeasurableSpace Ω] in
 private lemma payoff_le {n b d : ℝ} (hn : 0 < n) (g : ℝ → Z4 → Ω → ℝ) (ω : Ω) (y : Z4) :
@@ -223,7 +179,7 @@ theorem C13_collapse_holds (h1 : C12_chaining) (h2 : P04_onePoint) (h3 : C02_bou
   have hqm : ∀ f : ℝ → Z4 → Ω → ℝ, (∀ s y, Measurable (f s y)) →
       (∀ y ω, Continuous fun s => f s y ω) →
       Measurable fun ω => charge Q (payoff n b d f ω) x := fun f hfm hfc =>
-    (measurable_pi_apply x).comp ((h3 Q).2.2.comp (measurable_payoff hnpos.le f hfm hfc))
+    (measurable_pi_apply x).comp ((h3 Q).2.2.comp (measurable_payoff f hfm hfc))
   have hrange : ∀ f : ℝ → Z4 → Ω → ℝ, ∀ ω, 0 ≤ charge Q (payoff n b d f ω) x ∧
       charge Q (payoff n b d f ω) x ≤ payoff n b d f ω x := by
     intro f ω

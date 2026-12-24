@@ -64,29 +64,7 @@ theorem R11_transfer_holds (h1 : H07_measurable) (h2 : R16_transfer) (h3 : M04_p
         - Xlim' (φ i) ω - ∫ x, F' x ω * φ i x := by
     obtain ⟨wA, hlim, -⟩ := h'.limits T hT
     exact fun i => R11_transfer_limit F' Xlim' W' T (hlim K hK).2.2.1 (hφ i) (hφc i) (hKφ i)
-  -- the two positive parts of the tests
-  set Φ : Fin (m + m) → E4 → ℝ :=
-    Fin.append (fun i x => max (φ i x) 0) (fun i x => max (-φ i x) 0) with hΦ
-  have hΦl : ∀ i x, Φ (Fin.castAdd m i) x = max (φ i x) 0 := fun i x => by
-    rw [hΦ, Fin.append_left]
-  have hΦr : ∀ i x, Φ (Fin.natAdd m i) x = max (-φ i x) 0 := fun i x => by
-    rw [hΦ, Fin.append_right]
-  have hΦc : ∀ j, Continuous (Φ j) ∧ HasCompactSupport (Φ j) := by
-    intro j
-    refine Fin.addCases (fun i => ?_) (fun i => ?_) j
-    · have e : Φ (Fin.castAdd m i) = fun x => max (φ i x) 0 := funext (hΦl i)
-      rw [e]
-      exact ⟨(hφ i).max continuous_const,
-        (hφc i).comp_left (g := fun t : ℝ => max t 0) (by simp)⟩
-    · have e : Φ (Fin.natAdd m i) = fun x => max (-φ i x) 0 := funext (hΦr i)
-      rw [e]
-      exact ⟨(hφ i).neg.max continuous_const,
-        (hφc i).comp_left (g := fun t : ℝ => max (-t) 0) (by simp)⟩
-  have hΦ0 : ∀ j x, 0 ≤ Φ j x := by
-    intro j x
-    refine Fin.addCases (fun i => ?_) (fun i => ?_) j
-    · rw [hΦl]; exact le_max_right _ _
-    · rw [hΦr]; exact le_max_right _ _
+  obtain ⟨Φ, hΦl, hΦr, hΦc, hΦ0⟩ := Transfer_posParts φ hφ hφc
   have hfin : ∀ n A : ℕ, IdentDistrib
       (fun ω => (Transfer_Z φ A (fun _ => u n A ω T),
         ((fun j => ∫ x, F x ω * φ j x), (fun j => Xlim (φ j) ω))))

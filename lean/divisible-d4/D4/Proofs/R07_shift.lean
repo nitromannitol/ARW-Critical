@@ -4,54 +4,13 @@
 import D4.Pieces.Removal
 import D4.Pieces.Heat
 import D4.Pieces.Scales
+import D4.Proofs.Shared.SourceFacts
 
 open MeasureTheory ProbabilityTheory Filter
 open LatticeProb.Sobolev Sandpile.Continuum
 open scoped ENNReal NNReal Topology SchwartzMap
 
 namespace D4
-
-/-- A source `e^{2d} j(b + d)`, `d = A + f - v`, with `j` bounded and nondecreasing and
-`f` of logarithmic growth is allowed in lem:heat. -/
-private theorem R07_shift_source (j : ℝ → ℝ) (hjc : Continuous j) (hjm : Monotone j)
-    (hj0 : ∀ z, 0 ≤ j z) (M : ℝ) (hjM : ∀ z, j z ≤ M) (f : E4 → ℝ) (hfc : Continuous f)
-    (C : ℝ) (hfC : ∀ x, |f x| ≤ C * Real.log (2 + ‖x‖)) (A b : ℝ) :
-    IsSource (fun y v => Real.exp (2 * (A + f y - v)) * j (b + (A + f y - v))) := by
-  have hM : 0 ≤ M := (hj0 0).trans (hjM 0)
-  have hc : Continuous fun q : E4 × ℝ => A + f q.1 - q.2 :=
-    (continuous_const.add (hfc.comp continuous_fst)).sub continuous_snd
-  have hcont : Continuous fun q : E4 × ℝ =>
-      Real.exp (2 * (A + f q.1 - q.2)) * j (b + (A + f q.1 - q.2)) :=
-    (Real.continuous_exp.comp (continuous_const.mul hc)).mul
-      (hjc.comp (continuous_const.add hc))
-  refine ⟨hcont.measurable, fun y => ?_, fun y => ?_, fun y v _ => ?_, ?_⟩
-  · exact (hcont.comp (Continuous.prodMk_right y)).continuousOn
-  · intro v _ w _ hvw
-    refine mul_le_mul ?_ (hjm (by linarith)) (hj0 _) (Real.exp_pos _).le
-    exact Real.exp_le_exp.2 (by linarith)
-  · exact mul_nonneg (Real.exp_pos _).le (hj0 _)
-  · set k : ℕ := ⌈2 * C⌉₊ with hk
-    refine ⟨Real.exp (2 * A) * 2 ^ k * M, k, fun y v hv => ?_⟩
-    have hlog : 0 ≤ Real.log (2 + ‖y‖) :=
-      Real.log_nonneg (by linarith [norm_nonneg y])
-    have h1 : 2 * f y ≤ (k : ℝ) * Real.log (2 + ‖y‖) := by
-      have h2 : 2 * f y ≤ 2 * C * Real.log (2 + ‖y‖) := by
-        have := (le_abs_self (f y)).trans (hfC y)
-        linarith
-      exact h2.trans (mul_le_mul_of_nonneg_right (Nat.le_ceil _) hlog)
-    have h3 : Real.exp (2 * f y) ≤ 2 ^ k * (1 + ‖y‖) ^ k := by
-      refine (Real.exp_le_exp.2 h1).trans ?_
-      rw [Real.exp_nat_mul, Real.exp_log (by linarith [norm_nonneg y]), ← mul_pow]
-      exact pow_le_pow_left₀ (by linarith [norm_nonneg y]) (by linarith [norm_nonneg y]) _
-    have h4 : Real.exp (2 * (A + f y - v)) ≤ Real.exp (2 * A) * (2 ^ k * (1 + ‖y‖) ^ k) := by
-      refine (Real.exp_le_exp.2 (show 2 * (A + f y - v) ≤ 2 * A + 2 * f y by linarith)).trans ?_
-      rw [Real.exp_add]
-      exact mul_le_mul_of_nonneg_left h3 (Real.exp_pos _).le
-    have h5 := mul_le_mul h4 (hjM (b + (A + f y - v))) (hj0 _)
-      (mul_nonneg (Real.exp_pos (2 * A)).le
-        (mul_nonneg (pow_nonneg (by norm_num : (0 : ℝ) ≤ 2) k)
-          (pow_nonneg (by linarith [norm_nonneg y] : (0 : ℝ) ≤ 1 + ‖y‖) k)))
-    exact h5.trans (le_of_eq (by ring))
 
 theorem R07_shift_holds (h1 : H01_finitePoints) (h2 : H02_finiteContinuous)
     (h3 : H03_comparison) (h5 : H05_exists) (h6 : H06_stable) (h13 : S13_pinnedGrowth) :
@@ -92,12 +51,12 @@ theorem R07_shift_holds (h1 : H01_finitePoints) (h2 : H02_finiteContinuous)
   set gl : E4 → ℝ → ℝ := lawSource ((A : ℝ) + Real.log Jinf / 2) f with hgl
   set g : ℕ → E4 → ℝ → ℝ := fun b => cutSource Jlim b A f with hgdef
   have hsl : IsSource gl := by
-    have := R07_shift_source (fun _ => Jinf) continuous_const monotone_const
+    have := isSource_exp_mul (fun _ => Jinf) continuous_const monotone_const
       (fun _ => hJinf.le) Jinf (fun _ => le_rfl) f hfc C hFC A 0
     rw [hgl, hlaw]
     exact this
   have hs : ∀ b : ℕ, IsSource (g b) := fun b =>
-    R07_shift_source Jlim hJ.lim_continuous hJ.lim_monotone h0 Jinf hle f hfc C hFC A b
+    isSource_exp_mul Jlim hJ.lim_continuous hJ.lim_monotone h0 Jinf hle f hfc C hFC A b
   have hcmp : ∀ (b : ℕ) y w, g b y w ≤ gl y w := by
     intro b y w
     rw [hgl, hlaw]

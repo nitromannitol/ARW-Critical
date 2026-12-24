@@ -12,10 +12,14 @@ names its sources.
 | `Fourier.lean` | Divisible-Sandpile-Percolation: `Sandpile/Continuum/DomainSobolev/Fourier.lean` | db2d3018c68e7c44d4ea83af0bf7c9ab1ca0da3c | Apache License 2.0 |
 | `Lattice.lean` | Divisible-Sandpile-Percolation: `Sandpile/{Basic,Law}.lean`, `Sandpile/Support/Kernel.lean` | db2d3018c68e7c44d4ea83af0bf7c9ab1ca0da3c | Apache License 2.0 |
 | `Lattice.lean` | Lattice-Probability: `LatticeProb/Lattice/Site.lean`, `LatticeProb/Prob/ProductMeasuresAndResampling/IID.lean` | 4813e841be22ce80bb1ad2d24ba606a63eb98b8a | Apache License 2.0 |
+| `Third.lean` | Divisible-Sandpile-Percolation: `Sandpile/Walk.lean` | db2d3018c68e7c44d4ea83af0bf7c9ab1ca0da3c | Apache License 2.0 |
+| `Third.lean` | Lattice-Probability: `LatticeProb/Prob/ProductMeasuresAndResampling/IID.lean`, `LatticeProb/Walk/LocalLimitTheorem/LocalCLT.lean` | 4813e841be22ce80bb1ad2d24ba606a63eb98b8a | Apache License 2.0 |
 | `Sobolev.lean` | Divisible-Sandpile-Percolation: `Sandpile/Continuum/{Kernel,Sobolev}.lean` | db2d3018c68e7c44d4ea83af0bf7c9ab1ca0da3c | Apache License 2.0 |
 | `Sobolev.lean` | Lattice-Probability: `LatticeProb/Analysis/Sobolev/{Defs,SobolevYoungConvolution,DualityAssembly,PlancherelPackaging,TestFn,TestFnSub}.lean` | 4813e841be22ce80bb1ad2d24ba606a63eb98b8a | Apache License 2.0 |
 
-`D4Audit/Vocabulary/Setting.lean` copies `D4/Statements.lean` of this folder.
+`D4Audit/Vocabulary/Setting.lean` copies `D4/Statements.lean` of this folder, and `D4Audit/Vocabulary/Further.lean`
+copies from `D4/Stage2/Statements2.lean` and `D4/Stage2/Further.lean` of this folder. `D4Audit/Vocabulary/Third.lean`
+also copies from `D4/Objects.lean`, `D4/Pieces/Charge.lean` and `D4/Stage3/Statements3.lean` of this folder.
 
 Lake fetches the libraries below at the commits given. Their copyright notices, licences and attributions are in those
 repositories.
