@@ -32,7 +32,7 @@ wakes when another one arrives, and a particle that leaves the interval is remov
 all inputs read the same stacks from the top. A site is *visited* if it holds an active particle at some time. Particles
 that are there at the start count.
 
-**The question** ([CONJECTURES.md, item 2](../../CONJECTURES.md#2-extremal-inputs-on-an-interval)). Let `X_n` be the least
+**The question** ([CONJECTURES.md, item 2](../../CONJECTURES.md#2-extremal-inputs-on-an-interval-answered-no)). Let `X_n` be the least
 number of particles of an input that visits every site. Let `Y_n` be the greatest number of particles of an input that
 visits neither endpoint. Do `X_n/n` and `Y_n/n` both converge to the stationary density `ρ` of activated random walk?
 
