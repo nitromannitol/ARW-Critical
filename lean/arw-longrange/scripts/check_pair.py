@@ -8,11 +8,11 @@ def statements(f):
 c, s = statements("Challenge.lean"), statements("Solution.lean")
 names = ["LongRangeAudit." + n for n, _ in c]
 cfg = json.loads((D / "comparator.json").read_text())
-chain = {"Challenge": ["RootExpansionStatements"], "RootExpansionStatements": ["LongRangeStatements"], "LongRangeStatements": ["Statements"], "Statements": ["Mathlib"]}
+chain = {"Challenge": ["MainScaleStatements"], "MainScaleStatements": ["RootExpansionStatements"], "RootExpansionStatements": ["LongRangeStatements"], "LongRangeStatements": ["Statements"], "Statements": ["Mathlib"]}
 def path(m):
     return "Challenge.lean" if m == "Challenge" else f"Vocabulary/{m}.lean"
 closed = all(re.findall(r"^import (\S+)", (D / path(m)).read_text(), re.M)
              == [i if i == "Mathlib" else "LongRangeAudit.Vocabulary." + i for i in imports]
              for m, imports in chain.items())
-good = len(c) == 2 and c == s and cfg["theorem_names"] == names and cfg["enable_nanoda"] is True and closed
+good = len(c) == 4 and c == s and cfg["theorem_names"] == names and cfg["enable_nanoda"] is True and closed
 print(f"pair: {'OK' if good else 'DIFFERENT'} ({len(c)} theorems)"); sys.exit(not good)

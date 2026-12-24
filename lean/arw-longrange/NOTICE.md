@@ -23,7 +23,7 @@ The statements in T are for nearest-neighbour steps. Here a jump is any vector o
 
 ## Code taken or adapted
 
-The source files are in `Threshold/` of T.
+The source files are in `Threshold/` of T, except where H is named.
 
 | Our file | What (name here; name in the source) | Source file |
 | --- | --- | --- |
@@ -33,6 +33,9 @@ The source files are in `Threshold/` of T.
 | `LongRange/EnvLevels.lean` | `env_resample`; the argument of `map_update_pi` | `SleeperMean.lean` |
 | `LongRange/MarkLaws.lean` | `coin_prob`; the proof of `isProbabilityMeasure_coin` | `SleeperMean.lean` |
 | `LongRange/PotentialPiece.lean` | `lintegral_coord_mul`; the independence argument of `indepFun_bit` | `AdaptiveTree.lean` |
+| `LongRange/Model/BoxPiece.lean` | `sum_move` and the bound on the particles in `BoxPiece_holds`; the count of `sum_count_le` and `particles_le`, written again for any jump law | `BoxStable.lean` |
+| `LongRange/Model/GapLawPiece.lean` | the proof of `GapLawStmt_holds`, for any step law on a countable group in place of nearest-neighbour steps; 513 of the 818 lines of the file are unchanged | `HighDimSeeded/Proofs/GapLaw.lean` of H |
+| `LongRange/Seed/ContinuityCore.lean` | the whole file: a copy, with another namespace and import; 660 of its 682 lines are unchanged. The definitions `expNeg` and `ContinuityStmt` come from `HighDimSeeded/TailPieces.lean` | `HighDimSeeded/Proofs/Continuity.lean` of H |
 
 The `NOTICE` of the folder T says that parts of `RunFacts.lean`, `Measure.lean` and `SleeperMean.lean`
 are themselves taken from other folders of ARW-Critical (`lean/arw-density` and
@@ -62,7 +65,7 @@ declarations of the libraries in ARW-Critical; what was found is here.
 | `LongRange/Tree/RankReal.lean` | `sOf_mem`, nearly the same text | H, `HighDimSeeded/Proofs/Shared/RetPath4.lean` |
 | `LongRange/Model.lean` | `TLegal`, `odometer`, close in text to `MLegal`, `modo` | D, `ArwDensity/MissPieces.lean` |
 
-The two lemmas of H are copied and H is not imported: its folder requires five further libraries.
+Code of H is copied and H is not imported: its folder requires further libraries.
 
 ## The comparator challenge and the scripts
 
@@ -81,10 +84,16 @@ In T these scripts were last changed at the commit of T above. The files `lakefi
 
 | What | From | Source file |
 | --- | --- | --- |
-| `Site`, `actives`, `arrive`, `sleepTry` | M | `ArwMonotonicity/Statements.lean` |
 | `box` | D | `ArwDensity/Defs.lean` |
-| `MStacks`, `mrun` | D | `ArwDensity/MissPieces.lean` |
-| `Conf`, `Move`, `move`, `count` | M | `ArwMonotonicity/Statements.lean`, `ArwMonotonicity/Abelian.lean`, `ArwMonotonicity/Absorption.lean` |
+| `firstStep_holds` | D | `ArwDensity/FirstStep.lean` |
+| `MStacks`, `moveLaw`, `moveMeasure`, `mrun`, `shiftAt` | D | `ArwDensity/MissPieces.lean` |
+| `isProbabilityMeasure_moveLaw`, `moveLawSpec_holds`, `moveLaw_apply` | D | `ArwDensity/MoveLawSpec.lean` |
+| `mrun_cons` | D | `ArwDensity/OdoExchange.lean` |
+| `Admissible`, `Admissible.lam_pos`, `Admissible.mk`, `Admissible.nonneg`, `Admissible.row_le_one`, `Conf`, `Data`, `Data.P`, `Data.lam`, `Data.mk`, `Site`, `actives`, `arrive`, `attempt`, `jump`, `leave`, `ofPattern`, `sleepTry` | M | `ArwMonotonicity/Statements.lean` |
+| `Move`, `active_move`, `actives_arrive_pos`, `deliver`, `deliver_deliver`, `diamond`, `eq_stab_of_harmonic`, `exists_bound`, `harmonic_stab`, `iterate_ostep_add`, `iterate_ostep_const`, `iterate_ostep_mono_on`, `iterate_ostep_smul`, `localMap`, `mass_move_le`, `move`, `moveWt`, `move_addParticle`, `move_eq`, `onStable_of_stable`, `onStable_of_unstable`, `ostep_choice`, `ostep_of_stable`, `site`, `site_apply_ne`, `site_comm_ne`, `stab_addParticle`, `stab_of_stable`, `stab_one`, `target`, `tendsto_stab`, `tendsto_topple`, `toppleW_eq_sum`, `topple_comm`, `topple_congr_move` | M | `ArwMonotonicity/Abelian.lean` |
+| `count`, `count_arrive'`, `count_sleepTry`, `mass`, `sink_nonneg`, `sleepProb`, `sleepProb_lt_one`, `sleepProb_pos`, `topple`, `topple_add`, `topple_const`, `topple_mono`, `topple_mono_of`, `topple_smul` | M | `ArwMonotonicity/Absorption.lean` |
+| `HarmonicOn`, `StableOn`, `addParticle`, `onStable`, `ostep`, `stab` | M | `ArwMonotonicity/BStatements.lean` |
+| `arrive_ne_sleeper` | M | `ArwMonotonicity/Projection.lean` |
 | the Mathlib declarations, among them those named in the `Exists:` lines | L | `Mathlib/` |
 
 `lakefile.toml` requires D by the path `../arw-density`, and D requires the library of M by the path

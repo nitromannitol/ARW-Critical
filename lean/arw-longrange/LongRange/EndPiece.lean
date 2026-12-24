@@ -95,7 +95,7 @@ private lemma measurable_range : Measurable (R : Env d → ℕ∞) := by
   exact MeasurableSet.iUnion fun l => (measurableSet_legal l).inter (measurableSet_state _ _ _)
 
 /-- The law of the environment has mass one. -/
-private lemma law_prob {lam α r : ℝ} (hlam : 0 < lam) (hr : r ∈ Set.Icc (0 : ℝ) 1)
+lemma law_prob {lam α r : ℝ} (hlam : 0 < lam) (hr : r ∈ Set.Icc (0 : ℝ) 1)
     (h0 : ∀ x : Site d, 0 ≤ stepP α x) (h1 : HasSum (fun x : Site d => stepP α x) 1) :
     IsProbabilityMeasure (law d lam α r) := by
   have := StepLawFacts.prob α h0 h1
