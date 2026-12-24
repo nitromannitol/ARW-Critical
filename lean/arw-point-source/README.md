@@ -13,8 +13,8 @@ text, the half on activated random walk, in `d ≥ 2`:
 
 AI models wrote the text, and no person has verified its proofs. AI agents directed by Ahmed Bou-Rabee wrote the Lean
 statements and proofs, and the Lean kernel checks every proof in this folder. **Two things which the text says with its
-theorem are not in the theorem proved here: the stochastic sandpile, which is stated and not proved, and the identity of
-`ρ_c` with the stationary density.**
+theorem are not in the theorem proved here: the stochastic sandpile, which is stated here and proved in
+[`sandpile-point-source`](../sandpile-point-source), and the identity of `ρ_c` with the stationary density.**
 
 ## The theorem
 
@@ -115,12 +115,12 @@ compared them. Where a Lean statement is known to differ, the header of its file
 
 | Text | Lean | Models |
 | --- | --- | --- |
-| Theorem `t:main` (l.67) | `mainARW_holds`; for the sandpile only the statement `MainSSM`, not proved | ARW |
+| Theorem `t:main` (l.67) | `mainARW_holds`; for the sandpile only the statement `MainSSM`; the theorem is proved in [`sandpile-point-source`](../sandpile-point-source) | ARW |
 | `l:green_basic` (l.137) | `ArwStacks.GreenBasic_holds` | — |
 | `l:green_pointwise` (l.163) | `ArwStacks.GreenPointwise_holds` | — |
 | `l:harm_diff` (l.207) | `ArwStacks.HarmDiff_holds` | — |
 | `l:walk` (l.234) | `walkConc_holds`, for deterministic starting numbers; the Poisson case of the text is not stated | — |
-| `l:parity` (l.253) | not proved (`WalkParity` is its statement); only the sandpile uses it | sandpile |
+| `l:parity` (l.253) | not proved here (`WalkParity` is its statement); proved in [`critical-densities`](../critical-densities), `HighDim/Ident/P3.lean`; only the sandpile uses it | sandpile |
 | `l:map` (l.318) | `LeastExists_holds`, `LeastMonotone_holds`, `LeastRestrict_holds`, `ShiftBijection_holds`, `InverseEquation_holds`, `FreshDirections_holds`, `SelectionProb_holds`, `Heredity_holds`; that the terminal state has law `π_V` for ARW: `TerminalLawARW_holds` | both, the last for ARW |
 | `l:mean` (l.356) | `ArwStacks.MeanJumps_holds` | both |
 | `l:pop` (l.372) | `PopStops_holds`, `PopUnique_holds`, `PopLaw_holds`, `PopTail_holds`, `PopCompare_holds` | both |
@@ -135,7 +135,7 @@ compared them. Where a Lean statement is known to differ, the header of its file
 | `l:compact` (l.825) | `blockCompact` | ARW |
 | `p:pde` (l.857) | `blockPde`; the equation in the distributional sense only | ARW |
 | `p:grow` (l.904) | `grow_holds` | ARW |
-| `p:rho_eq` (l.930) | `rhoEqARW_holds`, from the theorem `density_conjecture_holds` of [`arw-density`](../arw-density), which is not the proof of the text; for the sandpile only the statement `RhoEqSSM`, not proved | ARW |
+| `p:rho_eq` (l.930) | `rhoEqARW_holds`, from the theorem `density_conjecture_holds` of [`arw-density`](../arw-density), which is not the proof of the text; for the sandpile only the statement `RhoEqSSM`; `identSSM_holds` of [`critical-densities`](../critical-densities) proves it without the premise `CFTPositive` | ARW |
 | `l:pair` (l.985) | `CapPair_holds` | ARW |
 | `p:empty_path` (l.1025) | `emptyPath_holds`, with `H` a natural number | ARW |
 | `l:global_bound` (l.1078) | `GlobalBound_holds` for the bound `e:global`; its consequences are `GreenSums_holds` | ARW |
@@ -143,8 +143,10 @@ compared them. Where a Lean statement is known to differ, the header of its file
 
 ## What is not proved here
 
-* Theorem `t:main` for the stochastic sandpile. Its statement `MainSSM` assumes `CFTPositive`, the positivity of the
-  critical density of the sandpile (Campailla, Forien and Taggi, Theorem 1.1). Neither is proved here.
+* Theorem `t:main` for the stochastic sandpile. It is proved in [`sandpile-point-source`](../sandpile-point-source),
+  without a hypothesis. The statement `MainSSM` of this folder has the premise `CFTPositive`, the positivity of the
+  critical density of the sandpile (Campailla, Forien and Taggi, Theorem 1.1), which follows from `strictTwo_holds` of
+  [`critical-densities`](../critical-densities).
 * The identity of `ρ_c` with the stationary density on cubes, which the text states after its theorem (l.81). `MainARW`
   does not say it. For activated random walk, concentration of the stationary density at `ρ_c` is the theorem
   `densityTheorem` of [`arw-thermodynamic`](../arw-thermodynamic).
