@@ -1,7 +1,9 @@
-# Long-range activated random walk: a survival threshold below one, and the critical density of a branching process (Lean 4)
+# Long-range activated random walk: a survival threshold below one, and the critical density of a branching process
 
 [![CI](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-longrange.yml/badge.svg)](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-longrange.yml)
-[![Comparator](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-longrange-comparator.yml/badge.svg)](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-longrange-comparator.yml)
+[![Comparator audit](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-longrange-comparator.yml/badge.svg)](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-longrange-comparator.yml)
+
+A Lean 4 formalization of results from two texts:
 
 > **AI-generated text, unverified.** *Long-range seeded activated random walk: a survival threshold
 > below one.* [PDF](../../supplementary/seeded-arw/below-one.pdf),
@@ -14,43 +16,80 @@
 > [source](../../results/11-long-range/longrange.tex).
 
 AI models wrote the two texts, and no person has verified their proofs. AI agents directed by Ahmed
-Bou-Rabee wrote the Lean statements and proofs, and the Lean kernel checks every proof in this
-folder. The Lean code is by Ahmed Bou-Rabee.
+Bou-Rabee wrote the Lean statements and proofs, and the Lean kernel checks every proof in this folder.
 
-There are two theorems. One follows the text `below-one` and is about the survival threshold. The
-other is taken from the second text and is about a branching process only.
+In activated random walk, particles on a lattice move at random, fall asleep when alone, and wake when
+another particle arrives. Start one moving particle among sleeping ones and let it jump very far: its steps
+have a power law with a small exponent. This folder proves that the activity can then go on forever at some
+density of sleepers below one, in every dimension and for every sleep rate. It also expands the critical
+density of a related branching process in powers of the exponent. Both theorems are proved without any
+assumed result. The expansion is for the branching process only, **not** for the particle system.
 
-## What is proved
+## The theorems
 
-### A survival threshold below one
+### The particle system
+
+Fix a dimension `d ≥ 1`, a sleep rate `λ > 0` and an exponent `α > 0`. A particle on `ℤ^d` is active or
+asleep. An active particle does one of two things, again and again:
+
+* with probability `s = λ/(1+λ)` it tries to fall asleep, which succeeds only if it is alone at its site;
+* otherwise it jumps by a random vector `y ≠ 0` with probability `P(y) = ε |y|^(-d-α)`.
+
+Here `|y|` is the Euclidean norm and `ε` is the constant that makes the probabilities add up to one. It is of
+order `α` for small `α`. A sleeping particle becomes active when another particle arrives.
+
+At the start there is one active particle at the origin, the seed. Every other site holds one sleeping
+particle with probability `r`, independently, and is empty otherwise. The *survival probability* `θ_α(r)` is
+the probability that infinitely many sites ever hold an active particle. The *survival threshold* is
+
+```text
+ρ_⋆(α) = inf { r ∈ [0,1] : θ_α(r) > 0 }.
+```
+
+**Theorem 1 (a threshold below one).** For every `d ≥ 1` and `λ > 0` there is `α₀ > 0` such that for every
+`α ∈ (0, α₀]`
+
+```text
+ρ_⋆(α) < 1,   and   θ_α(r) > 0 for some r < 1.
+```
+
+### The branching process
+
+The second text compares the particle system with a random tree. Each vertex of the tree is a visit to a site
+of `ℤ^d`, and the vertices are processed generation by generation. Fix a depth `h ≥ 1`. A visit does this:
+
+* It reads a bit `a`. This is the bit stored by the most recent earlier visit to the same site, among the
+  visits in the subtree rooted at its ancestor `h` generations up. That ancestor is included, and near the
+  root the subtree is the whole tree. If there is no such visit, `a` is `1` with probability `r`.
+* It stores a fresh bit `b`, which is `1` with probability `s`.
+* It has `1 + a − b` children, so at most two. Each child is a visit one random step of law `P` away.
+
+The *critical density* `r_h(α)` is the infimum of the `r ∈ [0,1]` at which the expected number of vertices is
+infinite.
+
+**Theorem 2 (expansion of the critical density of the tree).** Fix `d ≥ 1`, `λ > 0` and `h ≥ 1`. As `α → 0`:
+
+1. `r_h(α)` has an asymptotic expansion in powers of `α` to every order;
+2. `r_h(α) = s + O(ε)`;
+3. if `h ≥ 4`, then `r_h(α) = s + s(1−s) P^{*2}(0) + O(ε³)`, where `P^{*2}(0)` is the probability that two
+   steps return to the starting point.
+
+The coefficients and the constants may depend on `d`, `λ` and `h`. In item 1 the constant and the range of `α`
+also depend on the order.
+
+## The main theorems in Lean
+
+| Result | Lean declaration | Statement | Proof |
+|---|---|---|---|
+| Theorem 1 | `ArwLongrange.Short.BelowOne_holds` | `BelowOneStatement` in [`Statements.lean`](LongRange/Statements.lean) | [`ShortClose.lean`](LongRange/ShortClose.lean) |
+| Theorem 2 | `ArwLongrange.rCrit_expansion` | `RCritExpansionStatement` in [`RootExpansionStatement.lean`](LongRange/RootExpansionStatement.lean) | [`RootExpansion.lean`](LongRange/RootExpansion.lean) |
+| `r_h` is the root used in the text | `ArwLongrange.rCrit_unique_zero` | with the theorem | [`RootUnique.lean`](LongRange/RootUnique.lean) |
 
 ```lean
 def BelowOneStatement : Prop :=
   ∀ d : ℕ, 1 ≤ d → ∀ lam : ℝ, 0 < lam → ∃ α₀ : ℝ, 0 < α₀ ∧ ∀ α ∈ Set.Ioc (0 : ℝ) α₀,
     rhoStar d lam α < 1 ∧ ∃ r ∈ Set.Ico (0 : ℝ) 1, 0 < theta d lam α r
 
-theorem BelowOne_holds : BelowOneStatement
-```
-
-The statement is in `LongRange/Statements.lean`, the theorem in `LongRange/ShortClose.lean`.
-
-In words: take activated random walk on `Z^d` with sleep rate `lam`, whose jumps have law
-proportional to `|y|^(-d-α)`. Start with one active particle at the origin and, at every other site,
-one sleeping particle with probability `r`, independently. Let `theta d lam α r` be the probability
-that infinitely many sites ever hold an active particle, and `rhoStar d lam α` the infimum of the `r`
-at which it is positive. For every `d ≥ 1` and `lam > 0` there is `α₀ > 0` such that for every `α` in
-`(0, α₀]` one has `rhoStar < 1`, with survival at some density below one.
-
-### The critical density of the branching process
-
-The process is the truncated-history branching process of `longrange.tex` (lines 103-105): a tree with
-at most two children at each vertex, processed breadth first, each vertex a visit to a site of `Z^d`;
-a visit looks only at the earlier visits below its ancestor `h` generations up. Let `r_h(α)` be
-`rCrit d lam α h`, the infimum of the densities `r` at which the expected number of vertices is
-infinite, let `s = lam / (1 + lam)`, `P = stepP α` the step law and `ε = eps d α` its normalizing
-constant.
-
-```lean
 def RCritExpansionStatement : Prop :=
   ∀ d : ℕ, 1 ≤ d → ∀ lam : ℝ, 0 < lam → ∀ h : ℕ, 1 ≤ h →
     (∃ c : ℕ → ℝ, ∀ q : ℕ, 1 ≤ q → ∃ α₀ C : ℝ, 0 < α₀ ∧ 0 < C ∧ ∀ α ∈ Set.Ioc (0 : ℝ) α₀,
@@ -61,64 +100,22 @@ def RCritExpansionStatement : Prop :=
       |rCrit d lam α h -
           (sOf lam + sOf lam * (1 - sOf lam) * ∑' x : Site d, stepP α x * stepP α (-x))|
         ≤ C * eps d α ^ 3)
-
-theorem rCrit_expansion : RCritExpansionStatement
 ```
 
-The statement is in `LongRange/RootExpansionStatement.lean`, the theorem in
-`LongRange/RootExpansion.lean`. In words: for every `d ≥ 1`, `lam > 0` and depth `h ≥ 1`, `r_h(α)` has
-an expansion in powers of `α` to every order (the coefficients may depend on `d`, `lam` and `h`), and
-`r_h(α) = s + O(ε)`; for `h ≥ 4`, `r_h(α) = s + s (1 - s) P^{*2}(0) + O(ε^3)`, where `P^{*2}(0)` is the
-probability that two steps return.
+**How to read them.** `lam` is `λ`, `sOf lam` is `s`, `stepP α` is the step law `P`, and `eps d α` is `ε`.
+`theta`, `rhoStar` and `rCrit` are `θ_α`, `ρ_⋆` and `r_h`. The infimum of an empty set is `0` in Lean. The second
+half of `BelowOneStatement` shows that the set in the definition of `ρ_⋆` is not empty, so this convention
+plays no part there.
 
-**How `r_h` is defined.** The text defines `r_h` as the unique zero near `s` of a function `A_h(1)` of
-the density, built from the mean operator of the process. The Lean statement uses the infimum above.
-The two agree for small `α`: the theorem `rCrit_unique_zero` in `LongRange/RootUnique.lean` says that
-there are `ρ` and `α₀` such that for every `α` in `(0, α₀]` the number `rCrit` is within `ρ` of `s`,
-and a number `r` within `ρ` of `s` is a zero of `A_h(1)` (in Lean `branchA … r 1 h`) exactly when
-`r = rCrit`. The text takes `h ≥ 4`; the expansion to every order and `r_h = s + O(ε)` are proved here for `h ≥ 1`.
+## All numbered results
 
-### Checks
-
-The theorems have no hypothesis beyond those in their statements. A build of this folder on
-24 December 2026 compiled `LongRange` without a warning in it and reported no axioms beyond `propext`,
-`Classical.choice` and `Quot.sound`. The files of `LongRange/` contain no `sorry`, no `axiom`
-declaration and no `native_decide`. On the same files the checks in `scripts/` passed, and so did
-`lake comparator`, run on a local machine: it compares the two theorems with restatements in
-`LongRangeAudit/` which import only Mathlib.
-
-## What is not proved
-
-Of *Seeded activated random walk with power-law steps as the exponent tends to zero*
-([longrange](../../results/11-long-range/longrange.pdf)) only two things are formalized: the bound
-`rhoStar < 1`, and the statements above on the critical density `r_h` of the branching process.
-**Nothing is proved here on the expansion of the survival threshold `rhoStar`** (written `ρ_⋆` in the
-text): not that `rhoStar` is within `O(ε^q)` of `r_h`, not `rhoStar = s + s (1 - s) P^{*2}(0) + O(ε^3)`,
-and no expansion of `rhoStar` in powers of `α`. So no part of Theorem 1.1 beyond `rhoStar < 1` is
-proved, and nothing of the scaling theorem (Theorem 1.2). `Statements.lean` also defines, as propositions, `LocalizationStatement`,
-`SecondOrderStatement`, `AllOrdersStatement`, `SusceptibilityStatement`, `MainStatement`,
-`MeanFieldStatement`, `TailStatement`, `CriticalTailStatement`, `CriticalSurvivalStatement` and
-`ScaleStatement`. None of them is proved here. (`MainStatement` is a conjunction which has
-`BelowOneStatement` as one of its parts.)
-
-The proof of `rhoStar < 1` is not the proof of that text. It runs repeated boxes and does not use an
-asymptotic expansion of the threshold. Several files of `LongRange/` with names beginning `StageB`
-also state steps toward the threshold as definitions; no theorem here proves those on the threshold.
-
-The text [step](../../supplementary/seeded-arw/step.tex) of this repository treats the same model; for
-each fixed small `α` it claims exact asymptotics of the survival probability just above the threshold,
-of the critical tails and of the subcritical means. What it claims beyond `longrange.tex` is not
-formalized here.
-
-## Lemmas of `below-one.pdf` and theorems in Lean
-
-This table is for `BelowOne_holds`. All files are in `LongRange/`; each theorem is in the file of the same name without `_holds`, and the
-statements of these steps are in `ShortPieces.lean` (`WalkMassPiece`: in `Walk.lean`).
+The Lean proof of Theorem 1 follows *a survival threshold below one*. The files are in `LongRange/`. Each
+theorem is in the file of the same name without `_holds`.
 
 | Step of the text | Lean theorem | How Lean differs from the text |
 |---|---|---|
 | Lemma 1(a), (b), mass of the step law | `WalkMassPiece_holds` | proved for `α` in `(0, 1/4]`; shells of constant largest coordinate |
-| Lemma 1(c), tail of the step law | `WalkTailPiece_holds` | proved for `α` in `(0, 1/4]`; cosets of `m Z^d` instead of dyadic shells |
+| Lemma 1(c), tail of the step law | `WalkTailPiece_holds` | proved for `α` in `(0, 1/4]`; cosets of `m ℤ^d` instead of dyadic shells |
 | Choice of `α₀` | `SmallPiece_holds` | |
 | Lemma 2, splitting | `SplitPiece_holds` | |
 | Lemma 3, the marks have the law of the model | `EnvPiece_holds` | |
@@ -131,64 +128,140 @@ statements of these steps are in `ShortPieces.lean` (`WalkMassPiece`: in `Walk.l
 | Lemma 9, growth | `GrowthPiece_holds` | |
 | Lemma 12, level one | `SurvivePiece_holds`, `LevelOneCountPiece_holds` | |
 | Lemma 13, one level up | `BoxesPiece_holds`, `BoxesCountPiece_holds` | |
-| Lemma 14, all levels | inside `belowOne_of_shortPieces` | |
+| Lemma 14, all levels | inside `belowOne_of_shortPieces`, in `ShortRoot.lean` | |
 | Lemma 15, the range is large | `RunOnePiece_holds`, `RunUpPiece_holds` | |
 | Trials are measurable | `TrialMeasurablePiece_holds` | not a separate step in the text |
 | Conclusion | `EndPiece_holds` | |
 
-The root is `belowOne_of_shortPieces` in `ShortRoot.lean`, which derives the statement from the steps;
-`ShortClose.lean` supplies them.
-
-## Steps toward the critical density, and theorems in Lean
-
-This table is for `rCrit_expansion`. Line numbers, here and in the comments of the files, are those of
-`results/11-long-range/longrange.tex` (SHA-256 beginning `94b5a8f50f74`). Each theorem `X_holds` is in
-the file `X.lean` of the folder named, unless a file is given.
+Theorem 2 is taken from *Seeded activated random walk with power-law steps as the exponent tends to zero*. Each
+theorem `X_holds` is in the file `X.lean` of the folder named, unless a file is given.
 
 | Step of the text | Lean theorem | Folder |
 |---|---|---|
-| Lines 103-105, the mean tree read off a process on states | `TreeMarkPiece_holds`, `TreeStatePiece_holds`, `TreeNewPiece_holds` | `LongRange/Tree/` |
-| Lines 105-111, the mean operator | `OperatorPiece_holds` | `LongRange/Tree/` |
-| Lines 107-112, the rank identities | `RankPiece_holds` | `LongRange/Tree/` |
-| Lines 114-123, the linear system | `SystemPiece_holds`, `LaurentPiece_holds` | `LongRange/Tree/` |
-| Lines 126-129, the expansion of `A_h` and its derivative | `ExpansionPiece_holds`, `DerivativePiece_holds` | `LongRange/Tree/` |
-| Line 130, the zero of `A_h`; tori | `RootPiece_holds`, `TorusLimitPiece_holds` | `LongRange/Tree/` |
-| Line 132, the eigenvalue near `1` | `SpectrumPiece_holds`, `GammaRootPiece_holds` | `LongRange/Tree/` |
-| Lines 130-132, the zero is the critical density | `CritPiece_holds` | `LongRange/Tree/` |
-| Lines 316-328, sums over graphs, analytic in `α` | `EpsAnalyticPiece_holds`, `BridgelessPiece_holds`, `GraphAnalyticPiece_holds` | `LongRange/Taylor/` |
-| Lines 316-330, the expansion of `r_h` to every order | `MomentPiece_holds`, `TruncationPiece_holds`, `AnalyticApproxPiece_holds`, `RootExpansionPiece_holds` | `LongRange/Taylor/` |
-| The same, assembled | `RootSeries_holds` (`StageBClosed.lean`) | `LongRange/` |
-| Lines 294-304, the second order | `WindowPiece_holds`, `TreeSecondPiece_holds`, `InterpolatePiece_holds`, `RootEnd_holds` | `LongRange/Ident/` |
-| Masses of the convolution powers of the step law | `WalkBoundPiece_holds` | `LongRange/Model/` |
+| Section 2, convolution powers of the step law | `WalkBoundPiece_holds` | `LongRange/Model/` |
+| Section 3, the mean tree read off a process on states | `TreeMarkPiece_holds`, `TreeStatePiece_holds`, `TreeNewPiece_holds` | `LongRange/Tree/` |
+| Section 3, the mean operator | `OperatorPiece_holds` | `LongRange/Tree/` |
+| Section 3, the rank identities | `RankPiece_holds` | `LongRange/Tree/` |
+| Lemma 3.1, the linear system | `SystemPiece_holds`, `LaurentPiece_holds` | `LongRange/Tree/` |
+| Section 3, the expansion of `A_h` and its derivative | `ExpansionPiece_holds`, `DerivativePiece_holds` | `LongRange/Tree/` |
+| Section 3, the zero of `A_h`; tori | `RootPiece_holds`, `TorusLimitPiece_holds` | `LongRange/Tree/` |
+| Section 3, the eigenvalue near `1` | `SpectrumPiece_holds`, `GammaRootPiece_holds` | `LongRange/Tree/` |
+| Section 3, the zero is the critical density | `CritPiece_holds` | `LongRange/Tree/` |
+| Section 7, the second order | `WindowPiece_holds`, `TreeSecondPiece_holds`, `InterpolatePiece_holds`, `RootEnd_holds` | `LongRange/Ident/` |
+| Section 8, sums over graphs, analytic in `α` | `EpsAnalyticPiece_holds`, `BridgelessPiece_holds`, `GraphAnalyticPiece_holds` | `LongRange/Taylor/` |
+| Section 8, the expansion of `r_h` to every order | `MomentPiece_holds`, `TruncationPiece_holds`, `AnalyticApproxPiece_holds`, `RootExpansionPiece_holds` | `LongRange/Taylor/` |
+| Section 8, the same, assembled | `RootSeries_holds` (`StageBClosed.lean`) | `LongRange/` |
 
-## Libraries
+## Differences from the texts
 
-Lean `leanprover/lean4:v4.35.0-rc2`, Mathlib, and the libraries on activated random walk named in
-`NOTICE.md`, which also lists the commits and the code taken or adapted from them.
+* **The definition of `r_h`.** The text defines `r_h` as the unique zero near `s` of a function `A_h` of the density,
+  built from the mean operator of the branching process. Lean uses the infimum above. The two agree for small
+  `α`: `rCrit_unique_zero` gives `ρ > 0` and `α₀ > 0` such that, for `α ∈ (0, α₀]`, the infimum is the only
+  zero of `A_h` within `ρ` of `s`.
+* **The depth.** The text takes `h ≥ 4`. Items 1 and 2 of Theorem 2 are proved here for `h ≥ 1`.
+* **The route to Theorem 1.** The text on power-law steps also claims `ρ_⋆ < 1`, as part of its Theorem 1.1. The proof
+  here is not the proof of that text. It uses repeated boxes and no expansion of the threshold.
+
+## Scope
+
+**Nothing is proved here on the expansion of the survival threshold `ρ_⋆`.** Theorem 2 is about the branching
+process. Of the text on power-law steps only the bound `ρ_⋆ < 1` and the statements on `r_h` are formalized. In
+particular, these claims of the text are not proved here:
+
+* that `ρ_⋆` is within `O(ε^q)` of `r_h`;
+* that `ρ_⋆ = s + s(1−s) P^{*2}(0) + O(ε³)`;
+* that `ρ_⋆` has an expansion in powers of `α`;
+* the bound on the mean number of visited sites below the threshold;
+* anything of Theorem 1.2: survival just above the threshold and the tails near it.
+
+`LongRange/Statements.lean` writes these claims down as definitions, and nothing in this folder proves them. They are
+`LocalizationStatement`, `SecondOrderStatement`, `AllOrdersStatement`, `SusceptibilityStatement`, `MainStatement`,
+`MeanFieldStatement`, `TailStatement`, `CriticalTailStatement`, `CriticalSurvivalStatement` and `ScaleStatement`.
+(`MainStatement` is a conjunction, and `BelowOneStatement` is one of its parts.) Several files with names beginning
+`StageB` also state steps toward the threshold as definitions. No theorem here proves those on the threshold.
+
+Two more limits:
+
+* The particle system is defined by a stack of random instructions at every site and by finite sequences of
+  allowed moves. The process in continuous time is not formalized. No values are given for `α₀` or for the constants.
+* The text [step](../../supplementary/seeded-arw/step.tex) treats the same model. For each fixed small `α` it claims
+  exact asymptotics of the survival probability just above the threshold, of the critical tails and of the
+  subcritical means. What it claims beyond the text on power-law steps is not formalized here.
+
+## Checking the proofs
+
+* The library contains no `sorry`, no `axiom` declaration and no `native_decide`.
+* The theorems use only the axioms `propext`, `Classical.choice` and `Quot.sound`.
+* `LongRangeAudit/` restates Theorems 1 and 2 with Mathlib as the only import.
+  [leanprover/comparator](https://github.com/leanprover/comparator) checks that the library proves exactly these
+  statements. `rCrit_unique_zero` is not part of this audit.
+* The CI workflow builds the library without warnings and checks the axioms. The comparator workflow runs
+  `scripts/run_comparators.sh`.
+* No person has read the argument, and no person has yet compared the Lean statements with the texts or with the
+  literature.
+
+## Building
+
+Lean `leanprover/lean4:v4.35.0-rc2` and Mathlib at `065356127b1dc0016f66b7283ce0ce2c4055aa55`. The library requires
+[`arw-density`](../arw-density), the folder beside this one. From this folder:
+
+```bash
+lake exe cache get
+lake build LongRange
+python3 -I scripts/check_axioms.py
+./scripts/run_comparators.sh
+```
+
+The last command needs `bubblewrap`.
+
+## Repository layout
+
+| Path | Content |
+|---|---|
+| `LongRange/Statements.lean` | the model, the branching process and the statements |
+| `LongRange/ShortPieces.lean`, `ShortRoot.lean`, `ShortClose.lean` | the steps of the proof of Theorem 1 and how they fit together |
+| `LongRange/Tree/`, `Ident/`, `Taylor/`, `Model/` | the proof of Theorem 2 |
+| `LongRangeAudit/` | the two theorems restated using only Mathlib |
+| `scripts/` | the checks run by the workflows |
+| [`NOTICE.md`](NOTICE.md) | code taken or adapted from other libraries, with commits and licences |
+| [`formalization.yaml`](formalization.yaml) | description of the formalization in a standard form |
 
 Two short lemmas under `LongRange/Tree/` have the same or nearly the same text as lemmas of
-`lean/arw-high-dimension`. They are copied and that folder is not imported, since it requires further
-libraries; `NOTICE.md` lists them.
+[`arw-high-dimension`](../arw-high-dimension). They are copied and that folder is not imported, since it requires
+further libraries. `NOTICE.md` lists them.
 
 ## Related results
 
 Expansions or rates for critical points in other models, from their abstracts:
 
-- N. Kawamoto, arXiv:2306.13936: the rate at which the critical point of the self-avoiding walk with
-  finite memory converges as the memory grows, for spread-out walks in dimensions above four.
-- N. Kawamoto and A. Sakai, arXiv:2205.09451: the critical points of spread-out lattice trees and
-  lattice animals in dimensions above eight, to second order in the range.
-- H. Kaufman and J. Meisel, arXiv:2512.00720: the critical density of activated random walk as the
-  sleep rate tends to zero or to infinity.
+- N. Kawamoto, [arXiv:2306.13936](https://arxiv.org/abs/2306.13936): the rate at which the critical point of the
+  self-avoiding walk with finite memory converges as the memory grows, for spread-out walks in dimensions above four.
+- N. Kawamoto and A. Sakai, [arXiv:2205.09451](https://arxiv.org/abs/2205.09451): the critical points of spread-out
+  lattice trees and lattice animals in dimensions above eight, to second order in the range.
+- H. Kaufman and J. Meisel, [arXiv:2512.00720](https://arxiv.org/abs/2512.00720): the critical density of activated
+  random walk as the sleep rate tends to zero or to infinity.
 
-The following concern activated random walk with particles placed independently at a given density,
-which is not the model with one active seed used here. From their abstracts:
+The following concern activated random walk with particles placed independently at a given density, which is not the
+model with one active seed used here. From their abstracts:
 
-- A. Asselah, N. Forien and A. Gaudillière, arXiv:2210.04779: for simple random walk on `Z^d`, the
-  critical density is less than one in every dimension and for every sleep rate.
-- N. Forien and A. Gaudillière, arXiv:2203.02476: the critical density on `Z^d` is less than one for a
-  small sleep rate, in every dimension.
-- L. Taggi, arXiv:1712.05292: it is less than one for every sleep rate on `Z^d` with `d ≥ 3`, and on
-  graphs where the walk is transient.
-- A. Stauffer and L. Taggi, arXiv:1512.02397: results on vertex-transitive graphs, among them that it
-  is less than one for every sleep rate where simple random walk has positive speed.
+- A. Asselah, N. Forien and A. Gaudillière, [arXiv:2210.04779](https://arxiv.org/abs/2210.04779): for simple random
+  walk on `ℤ^d`, the critical density is less than one in every dimension and for every sleep rate.
+- N. Forien and A. Gaudillière, [arXiv:2203.02476](https://arxiv.org/abs/2203.02476): the critical density on `ℤ^d` is
+  less than one for a small sleep rate, in every dimension.
+- L. Taggi, [arXiv:1712.05292](https://arxiv.org/abs/1712.05292): it is less than one for every sleep rate on `ℤ^d`
+  with `d ≥ 3`, and on graphs where the walk is transient.
+- A. Stauffer and L. Taggi, [arXiv:1512.02397](https://arxiv.org/abs/1512.02397): results on vertex-transitive graphs,
+  among them that it is less than one for every sleep rate where simple random walk has positive speed.
+
+## How this was built
+
+The Lean code was written with AI assistance, using models from Anthropic (Claude), under the direction of
+Ahmed Bou-Rabee. Every proof is checked by the Lean kernel. [`formalization.yaml`](formalization.yaml) records the tooling.
+
+## Authors and citation
+
+The Lean code is by Ahmed Bou-Rabee. The two texts are AI-generated and are cited as at the top of this page.
+
+## License
+
+Apache 2.0, see [`LICENSE`](LICENSE). See also [`NOTICE.md`](NOTICE.md).

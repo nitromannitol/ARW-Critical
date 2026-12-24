@@ -1,88 +1,185 @@
-# Sublinear number variance on the line, in Lean 4
+# Activated random walk on the line: number fluctuations below the square root
 
 [![CI](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-hyperuniformity-d1.yml/badge.svg)](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-hyperuniformity-d1.yml)
-[![Comparator](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-hyperuniformity-d1-comparator.yml/badge.svg)](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-hyperuniformity-d1-comparator.yml)
+[![Comparator audit](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-hyperuniformity-d1-comparator.yml/badge.svg)](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-hyperuniformity-d1-comparator.yml)
 
-A formalization in Lean 4 with Mathlib. Author: Ahmed Bou-Rabee. It formalizes Theorems 1.1 and 1.2 of this text, the
-fluctuations of the number of particles in dimension one and the limit in every dimension:
+A Lean 4 formalization of Theorems 1.1 and 1.2 of this text:
 
 > **AI-generated text, unverified.** *Sublinear number variance for stationary activated random walk on the line.*
 > [PDF](../../results/03-hyperuniformity-in-one-dimension/hyperuniformity.pdf),
-> [source](../../results/03-hyperuniformity-in-one-dimension/hyperuniformity.tex), at commit
-> `e294144055a882bf11858ae791358c2bd2fd735d`.
+> [source](../../results/03-hyperuniformity-in-one-dimension/hyperuniformity.tex).
 
 AI models wrote the text, and no person has verified its proofs. AI agents directed by Ahmed Bou-Rabee wrote the Lean
 statements and proofs, and the Lean kernel checks every proof in this folder.
 
-## What is proved
+In activated random walk, moving particles fall asleep when alone, and a sleeping particle wakes when another arrives. Fill
+an interval of the line with moving particles, remove those that leave, and wait until all are asleep. This folder proves
+that the sleepers are spread very evenly. In an interval of length `n` their number varies by at most order `n^β`, for some
+`β < 1/2`, while independent sites would give `n^(1/2)`. L. Levine and V. Silvestri conjectured a bound of this kind in
+every dimension; this is the case of dimension one. Nothing is assumed from the literature.
 
-The model is activated random walk on `ℤ` with simple symmetric nearest-neighbour jumps at rate 1 and a constant sleep
-rate `λ ∈ (0, ∞)`. For a finite set `V`, particles that leave `V` are removed, and `π_V` is the law of the sleeping
-configuration left after stabilizing one active particle at every site of `V` (defined through the jump chain). Let `π`
-be the limit of the laws `π_V` as `V` grows, and `N_n` the number of particles in `{1, ..., n}`. That `π_V` is the only
-stationary law of the driven chain on a nonempty finite `V` is
-[`ArwDensity.driven_stationary`](../arw-density/ArwDensity/Driven.lean); it is proved there and is not checked by the
-comparator of this folder.
+## The theorems
 
-For every sleep rate `λ > 0` there are `β ∈ (0, 1/2)` and `C < ∞` such that for every `n ≥ 1`
+### The model
 
+Particles live on `ℤ^d`, and each is active or asleep. An active particle jumps to a uniformly chosen nearest neighbour at
+rate 1. When it is alone at its site, it also falls asleep at a constant rate `λ ∈ (0, ∞)`. A sleeping particle does not
+move, and it wakes when another particle arrives.
+
+Let `V` be a finite set of sites. Put one active particle at every site of `V`, and remove every particle that leaves `V`.
+Almost surely, after finitely many steps all remaining particles are asleep. The law of the set of sleepers is written `π_V`.
+
+This law is also the only stationary law of the *driven chain* on a nonempty `V`. One step of that chain adds an active
+particle at a random site of `V` and lets the system settle.
+
+For an interval `I`, let `N_I` be the number of sleepers in `I`.
+
+The *critical density* `ρ_c` belongs to the system on all of `ℤ^d`, started from independent Poisson numbers of active
+particles of mean `r`. Let the box `[−n, n]^d` settle, and count the instructions (jumps and sleep attempts) used at the
+origin. Then `ρ_c` is the supremum of the means `r` for which this number is tight in `n`. The definition is in
+[`arw-density`](../arw-density), which proves `0 < ρ_c ≤ 1`.
+
+### The limit in every dimension
+
+**Theorem 1.2.** Let `d ≥ 1` and `λ > 0`. There is a translation-invariant probability law `π` on sets of sleepers in
+`ℤ^d` such that, along every sequence of finite sets that exhausts `ℤ^d`, the laws `π_V` converge to `π`. No other
+probability law is the limit along any such sequence.
+
+Convergence means that the probability of every pattern on every fixed finite set converges.
+
+### The fluctuations on the line
+
+**Theorem 1.1.** Let `d = 1` and `λ > 0`. There are `β ∈ (0, 1/2)`, `c > 0` and `C < ∞`, which depend on `λ`, with the
+following property. For every finite `V ⊂ ℤ`, every interval `I ⊂ V` of length `n ≥ 1` and every `t ≥ 1`,
+
+```text
+π_V( |N_I − ρ_c n| > t n^β ) ≤ C exp(−c t)   and   Var(N_I) ≤ C n^(2β).
 ```
-Var_π(N_n) ≤ C n^{2β}.
-```
 
-Conjecture 26 of L. Levine and V. Silvestri ([arXiv:2306.01698v2](https://arxiv.org/abs/2306.01698v2)) asks that, under
-the stationary law on `ℤ^d`, the variance of the number of particles in `[1, L]^d` be `O(L^α)` for some `α < d`. The
-bound above is for `d = 1`, with `α = 2β`.
+Both bounds hold under the limit `π` too, for every interval of length `n` in `ℤ`.
 
-The weaker statement `Var_π(N_n) / n → 0` as `n → ∞`, that the variance grows slower than the length, is stated too.
+### The question
 
-## The statements in Lean
+Conjecture 26 of L. Levine and V. Silvestri ([arXiv:2306.01698v2](https://arxiv.org/abs/2306.01698v2)) is about the
+stationary law on `ℤ^d`. It asks that the variance of the number of particles in `[1, L]^d` be `O(L^α)` for some `α < d`.
+The bound above is for `d = 1`, with `α = 2β`.
+
+## The main theorems in Lean
 
 All of these are proved without hypotheses.
 
-| Declaration | What it says |
-| --- | --- |
-| `ArwHyper.Wired.fluctuations_closed : Fluctuations` | On `ℤ`: the number of particles in an interval of length `n` differs from `ρ_c n` by more than `t n^β` with probability at most `C exp(-c t)`, with `β < 1/2`, under `π_V` in every finite `V` that contains the interval and under `π`; its variance is at most `C n^{2β}` under both (Theorem 1.1) |
-| `ArwHyper.Wired.wired_closed : LimitTheorem ∧ FirstBound ∧ CritTwoAll ∧ FluctTheorem` | `LimitTheorem`: in every dimension, the laws `π_V` converge along every exhaustion to one translation-invariant probability measure (Theorem 1.2). `FluctTheorem`: Theorem 1.1, centred at the density of the limit. `FirstBound`: the tail bounds at every exponent above one half. `CritTwoAll`: a bound at one exponent below one half gives the tail bounds at every larger exponent below one half |
-| `ArwHyper.hyperuniform_closed : Hyperuniform` | `Var_π(N) / n → 0` for the sites `{0, ..., n - 1}` |
+| Result | Lean declaration | File |
+| --- | --- | --- |
+| Theorem 1.1 | `ArwHyper.Wired.fluctuations_closed` | [`Wired/Main.lean`](HyperuniformD1/Wired/Main.lean) |
+| Theorem 1.2, and the other results on `π_V` below | `ArwHyper.Wired.wired_closed` | [`Wired/Main.lean`](HyperuniformD1/Wired/Main.lean) |
+| `Var(N_I)/n → 0` under `π`, for the sites `0, …, n − 1` | `ArwHyper.hyperuniform_closed` | [`Main.lean`](HyperuniformD1/Main.lean) |
 
-The first two are in [`HyperuniformD1/Wired/Main.lean`](HyperuniformD1/Wired/Main.lean), the third in
-[`HyperuniformD1/Main.lean`](HyperuniformD1/Main.lean). The statements are in
-[`HyperuniformD1/Statements.lean`](HyperuniformD1/Statements.lean) and
-[`HyperuniformD1/Wired/Statements.lean`](HyperuniformD1/Wired/Statements.lean); `IsWiredLimit` is the definition of
-[`arw-density`](../arw-density).
+Theorem 1.1, from [`HyperuniformD1/Statements.lean`](HyperuniformD1/Statements.lean):
 
-## What the audit covers
+```lean
+def Fluctuations : Prop :=
+  ∀ lam : ℝ, 0 < lam → ∃ β c C : ℝ, 0 < β ∧ β < 1 / 2 ∧ 0 < c ∧ 0 < C ∧
+    TailAt lam β c C ∧
+    (∀ (V : Finset (Site 1)) (x : ℤ) (n : ℕ), 1 ≤ n → seg x n ⊆ V →
+      varV lam V (seg x n) ≤ C * (n : ℝ) ^ (2 * β)) ∧
+    (∀ μ : Measure (Site 1 → Bool), IsWiredLimit 1 lam μ → ∀ (x : ℤ) (n : ℕ), 1 ≤ n →
+      varZ μ (seg x n) ≤ C * (n : ℝ) ^ (2 * β))
+```
 
-The audit in [`HyperuniformD1Audit/`](HyperuniformD1Audit/README.md) is smaller than the library. It states with Mathlib
-only, and [leanprover/comparator](https://github.com/leanprover/comparator) checks:
+Theorem 1.2, from [`HyperuniformD1/Wired/Statements.lean`](HyperuniformD1/Wired/Statements.lean):
 
-* the limit of the laws on the intervals `{-N, ..., N}` exists;
-* under that limit, `Var(N_n) ≤ C n^{2β}` with `β < 1/2`;
-* under that limit, `Var(N_n) / n → 0`.
+```lean
+def LimitTheorem : Prop :=
+  ∀ d : ℕ, 1 ≤ d → ∀ lam : ℝ, 0 < lam →
+    ∃ μ : Measure (Site d → Bool), IsProbabilityMeasure μ ∧
+      (∀ z : Site d, μ.map (fun ω y => ω (y + z)) = μ) ∧ IsWiredLimit d lam μ ∧
+      (∀ V : ℕ → Finset (Site d), Exhausts V → LocalLimitAlong d lam V μ) ∧
+      ∀ ν : Measure (Site d → Bool), IsProbabilityMeasure ν →
+        ∀ V : ℕ → Finset (Site d), Exhausts V → LocalLimitAlong d lam V ν → ν = μ
+```
 
-The exponential tail bounds, the bounds in finite domains, intervals other than `{1, ..., n}`, the convergence along
-every exhaustion and the dimensions two and more of Theorem 1.2 are in the library and are not part of the audit.
+**How to read them.**
 
-## What differs from the text
+* `seg x n` is the interval `{x, …, x + n − 1}`, and `varV`, `varZ` are the variances of the number of sleepers in it
+  under `π_V` and under a law on all of `ℤ`.
+* `TailAt lam β c C` is the exponential bound of Theorem 1.1, centred at `ρ_c n`, under every `π_V` and under the limit.
+* `IsWiredLimit d lam μ` says that `μ` is the limit `π`. It takes the limit along all finite sets ordered by inclusion.
+  There is exactly one such `μ`.
+* `Exhausts V` says that every site is in all but finitely many of the sets. The sets need not increase.
 
-* `π_V` is defined through the jump chain. The process in continuous time is not formalized.
-* The statements are about every `μ` with `IsWiredLimit`; there is one. That definition takes the limit along all finite
-  sets ordered by inclusion.
-* An exhaustion (`Exhausts`) is a sequence of finite sets in which every site is eventually; it need not increase.
+## All numbered results
 
-The fluctuation bounds are for dimension one, for this walk, for a sleep rate that does not depend on the site and for
-wired ends.
+| Text | Lean statement | Content |
+| --- | --- | --- |
+| Theorem 1.1 | `Fluctuations` | the tails and the variance on every interval, centred at `ρ_c n` |
+| Theorem 1.1 | `FluctTheorem` | the same, centred at the density of the limit |
+| Theorem 1.2 | `LimitTheorem` | the limit in every dimension |
+| Theorem 4.1 | `FirstBound` | the tails at every exponent above one half |
+| Theorem 5.1, second part | `CritTwoAll` | a bound at one exponent below one half gives the tails at every larger exponent below one half |
 
-## Literature
+`fluctuations_closed` proves the row `Fluctuations`, and `wired_closed` proves the other four together.
 
-No statement from the literature is a hypothesis of any theorem named above.
+## Scope
 
-## Where to read
+* **Dimension one.** The fluctuation bounds are for the line only. Only Theorem 1.2 is for every dimension.
+* **The model.** The fluctuation bounds are for this walk, for a sleep rate that does not depend on the site, and for
+  finite sets from which particles are removed when they leave.
+* **Continuous time.** `π_V` is defined through the chain of successive jumps and sleep attempts. The process in continuous
+  time is not formalized. In particular, it is not formalized that `ρ_c` is the fixation threshold of that process.
+* **The driven chain.** That `π_V` is its only stationary law is `ArwDensity.driven_stationary`, proved in
+  [`arw-density`](../arw-density/ArwDensity/Driven.lean). The comparator of this folder does not check it.
+* **Constants.** No values are given for `β`, `c` and `C`.
+
+### What the comparator covers
+
+The independent audit is smaller than the library. It covers three statements:
+
+* the limit of the laws on the intervals `{−N, …, N}` exists;
+* under that limit, `Var(N) ≤ C n^(2β)` with `β < 1/2`, for the number `N` of sleepers in `{1, …, n}`;
+* under that limit, `Var(N)/n → 0`.
+
+The following are proved in the library and are **not** part of the audit:
+
+* the exponential tail bounds;
+* the bounds in finite domains, and for intervals other than `{1, …, n}`;
+* the convergence along every exhaustion;
+* the dimensions two and more of Theorem 1.2.
+
+## Checking the proofs
+
+* **No `sorry`.** The library has none. The audit file `Challenge.lean` contains one intentional `sorry` for each
+  statement that it restates.
+* **Standard axioms only.** The theorems use only `propext`, `Classical.choice` and `Quot.sound`.
+* **Independent check of the statements.** [`HyperuniformD1Audit/`](HyperuniformD1Audit/README.md) restates the three
+  statements above using only Mathlib. [leanprover/comparator](https://github.com/leanprover/comparator) checks that the
+  library proves them.
+* **Continuous integration.** The **CI** workflow builds the library without warnings and checks the axioms. The
+  **Comparator audit** workflow runs the comparator.
+* No person has read the argument, and no person has yet compared the Lean statements with the text or with the
+  literature.
+
+## Building
+
+Lean `leanprover/lean4:v4.35.0-rc2` and Mathlib `065356127b1d`. From this folder:
+
+```bash
+lake exe cache get                      # prebuilt Mathlib
+lake build HyperuniformD1 ArwStacks     # the library
+python3 -I scripts/check_axioms.py      # the axioms of every theorem
+./scripts/run_comparators.sh            # the comparator; it needs bubblewrap
+```
+
+The library requires [`arw-stacks`](../arw-stacks), the folder beside this one. Through it, it uses
+[`arw-density`](../arw-density), [`arw-monotonicity`](../arw-monotonicity) and
+[Lattice-Probability](https://github.com/nitromannitol/Lattice-Probability) at commit
+`22677ece398a7f064de9d76424a64e118ff97f79`.
+
+## Repository layout
 
 | Folder or file | Content | Section of the text |
 | --- | --- | --- |
-| `HyperuniformD1/Statements.lean` | the definitions and the statement | 1 |
+| `HyperuniformD1/Statements.lean` | the definitions and the statement of Theorem 1.1 | 1 |
+| `HyperuniformD1/Wired` | the limit, and the bounds in every finite domain | 1 |
 | `HyperuniformD1/Common` | facts used by several parts (the two-sided stacks are in [`arw-stacks`](../arw-stacks)) | 3 |
 | `HyperuniformD1/FirstBound` | the tail bound for every exponent above one half, on intervals | 3, 4 |
 | `HyperuniformD1/Balanced`, `LimitFamily`, `Maps` | balanced inputs and the limiting family of interval responses | 5 |
@@ -91,35 +188,19 @@ No statement from the literature is a hypothesis of any theorem named above.
 | `HyperuniformD1/RunningMaxima` | the bounds on running maxima | 8 |
 | `HyperuniformD1/Variance` | the reduction of the variance and the end of the proof | 9 |
 | `HyperuniformD1/Assembly.lean`, `Main.lean` | the parts put together | |
-| `HyperuniformD1/Wired` | the limit, and the bounds in every finite domain | 1 |
 | [`HyperuniformD1Audit/`](HyperuniformD1Audit/README.md) | three statements restated using only Mathlib | |
+| `scripts/` | the checks run by the workflows | |
 
-`./scripts/run_comparators.sh` checks with [leanprover/comparator](https://github.com/leanprover/comparator) that the
-library proves the statements of the audit. These theorems use only the axioms `propext`, `Classical.choice` and
-`Quot.sound`.
+## How this was built
 
-## Libraries used
+The Lean code was written with AI assistance, using models from Anthropic (Claude), under the direction of Ahmed Bou-Rabee.
+Every proof is checked by the Lean kernel. [`formalization.yaml`](formalization.yaml) describes the formalization in a
+standard form.
 
-[`arw-stacks`](../arw-stacks) as a path requirement, and through it [`arw-density`](../arw-density),
-[`arw-monotonicity`](../arw-monotonicity) and
-[Lattice-Probability](https://github.com/nitromannitol/Lattice-Probability) at commit
-`22677ece398a7f064de9d76424a64e118ff97f79`. Mathlib at `065356127b1d`.
+## Authors and citation
 
-## How this was made
+The Lean development is by **Ahmed Bou-Rabee**. The text is AI-generated and is cited as at the top of this page.
 
-The Lean code of this library was written with AI assistance, using models from Anthropic (Claude). No person has read the
-argument, and no person has yet compared the Lean statements with the text or with the literature.
+## License
 
-## Build
-
-Lean `leanprover/lean4:v4.35.0-rc2`. From this folder:
-
-```bash
-lake exe cache get
-lake build HyperuniformD1 ArwStacks
-python3 -I scripts/check_axioms.py
-```
-
-## Licence
-
-Apache 2.0, see `LICENSE`. See also `NOTICE`.
+Apache License 2.0; see [`LICENSE`](LICENSE). See also [`NOTICE`](NOTICE).
