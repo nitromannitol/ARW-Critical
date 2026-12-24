@@ -112,9 +112,18 @@ The statements are in [`LongRange/Statements.lean`](LongRange/Statements.lean), 
 
 ### The density `r_h`
 
-The text defines `r_h` as the unique zero near `s` of a function `A_h(1)` of the density. The
-statements above use the infimum. The theorem `rCrit_unique_zero` in
-[`LongRange/RootUnique.lean`](LongRange/RootUnique.lean) says that the two agree for all small `α`.
+The text defines `r_h` as the unique zero near `s` of a function `A_h(1)` of the density. The statements above use the
+infimum. The theorem `rCrit_unique_zero` in [`LongRange/RootUnique.lean`](LongRange/RootUnique.lean) says that the two
+agree for all small `α`.
+
+In Lean the function is 0 by convention where the linear system behind it has no bounded solution. For all small `α`
+the system has exactly one bounded solution at each density near `s`, at `r_h` too, by
+[`SystemPiece_holds`](LongRange/Tree/SystemPiece.lean) and [`CritPiece_holds`](LongRange/Tree/CritPiece.lean), so the
+zero is a true one.
+
+The text calls `r_h` the branching critical density but gives no argument that the expected size is finite for densities
+far below `s`; the proof of Theorem 1.1 was not seen to use it, and for the infimum of the Lean statements it is proved,
+in `CritPiece_holds`.
 
 The theorem `rCrit_expansion` in [`LongRange/RootExpansion.lean`](LongRange/RootExpansion.lean)
 says more about `r_h` alone, for every depth `h ≥ 1`: it has an expansion in powers of `α` to every
@@ -202,8 +211,10 @@ changes. The text is left as it is, and no person has checked this list.
 - Continuous time is not formalized. The process is given by stacks of instructions.
 - Nothing is proved at a fixed `α > 0` as `δ → 0` or `n → ∞`: no exponents and no constants.
 - Nothing is proved beyond scales polynomial in `1/ε`. There is no statement `θ_α(ρ⋆) = 0`, no joint
-  law of `J` and `R`, and no explicit value of a constant. Below `ρ⋆` there is only the upper bound on
-  `E_r[R]` of Theorem 1.1.
+  law of `J` and `R`, and no explicit value of a constant.
+- Below `ρ⋆`, apart from the tails of Theorem 1.2 in their window (where `a < 0`), there is only the
+  upper bound of Theorem 1.1 on the mean range, for `r < r_h − C ε^q` and `|r − s| ≤ 2ε`.
+- The text also uses that `ε` and `α` are of the same order. This is not part of the two statements.
 - That `r_h` is the zero of `A_h` is not part of `MainStatement`. It is the separate theorem
   `rCrit_unique_zero`.
 - Lean proves some steps in another way than the text, and the points above are supplied. No clause of
@@ -216,11 +227,10 @@ fixed `α` are not formalized here.
 
 ## Checking the proofs
 
-The workflow `arw-longrange` fails on a `sorry`, an `axiom` declaration or a `native_decide` in
-`LongRange/`, and on any warning there. It also checks that the theorems use no axiom beyond
-`propext`, `Classical.choice` and `Quot.sound`. The workflow `arw-longrange-comparator` runs
-`lake comparator`. It compares the theorems with restatements in `LongRangeAudit/` which import only
-Mathlib. No person has read the argument.
+The workflow `arw-longrange` fails on a `sorry`, an `axiom` declaration or a `native_decide` in `LongRange/`, and on
+any warning there. It also checks that the theorems use no axiom beyond `propext`, `Classical.choice` and
+`Quot.sound`. The workflow `arw-longrange-comparator` runs `lake comparator`. It compares the theorems with
+restatements in `LongRangeAudit/` which import only Mathlib. No person has read the argument.
 
 ## Building
 
@@ -235,8 +245,6 @@ python3 -I scripts/check_axioms.py
 ```
 
 The last command needs `bubblewrap`.
-
-Some code is copied from other libraries; [`NOTICE.md`](NOTICE.md) lists it.
 
 ## Repository layout
 
