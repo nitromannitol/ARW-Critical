@@ -1,0 +1,125 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Critical densities of activated random walk and of the stochastic sandpile in high dimension"
+  description: >-
+    A Lean 4 / Mathlib formalization of the expansion theorem of the AI-generated text
+    "High-dimensional asymptotic expansions for critical densities of two stochastic sandpiles": the
+    critical density on Z^d of activated random walk, at every sleep rate, and the fixation threshold
+    of the stochastic sandpile have asymptotic expansions to every finite order in 1/(2d), with the
+    coefficients of degrees zero, one and two explicit. Also the strict lower bound
+    1/2 + (3/4 - log 2)/(36 d) for the threshold of the sandpile, d >= 2. Continuous time is not
+    formalized.
+  authors:
+  - "Ahmed Bou-Rabee"
+  responsible_maintainers:
+  - "Ahmed Bou-Rabee"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR"]
+  msc2020: ["60K35", "82C22", "82C26"]
+
+sources:
+- title: "High-dimensional asymptotic expansions for critical densities of two stochastic sandpiles"
+  authors:
+  - "AI-generated text, unverified"
+  type: other
+  id: "https://github.com/nitromannitol/ARW-Critical"
+  location: "results/09-critical-densities-in-high-dimensions/driven.tex and driven.pdf in this repository, at commit 1941b4ff79b2d27562b4b4481731da8a4eff1f56"
+  relationship: formalizes
+  note: >-
+    AI-generated text, unverified. Produced with AI agents run by A. Bou-Rabee. No person has
+    verified its proofs. README.md compares the statements.
+
+status:
+  scope: >-
+    Theorem 1.1 of the text, with its last sentence for activated random walk only, on finite cubes;
+    Theorem 1.2 for d >= 2; the identification of the density of the driven sandpile with its
+    fixation threshold for d >= 2. Not covered: Theorem 1.2 at d = 1; the last sentence of Theorem 1.1
+    for the stochastic sandpile; continuous time; values of the constants.
+  sorry_count: 0
+  sorry_count_scope: "the HighDim library"
+  comparator_challenge_sorry_count: 4
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: "ArwHighDim.mainARW_holds"
+    file: "HighDim/Theorem.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "CriticalDensitiesAudit/comparator.json"
+    literature_dependencies: []
+  - declaration: "ArwHighDim.mainSSMExpansion_holds"
+    file: "HighDim/Ident/MainSSM.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "CriticalDensitiesAudit/comparator.json"
+    literature_dependencies: []
+  - declaration: "ArwHighDim.strictTwo_holds"
+    file: "HighDim/Ident/Theorem.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "CriticalDensitiesAudit/comparator.json"
+    literature_dependencies: []
+  - declaration: "ArwHighDim.Strict.drivenSSMStrict_holds"
+    file: "HighDim/Strict/Theorem.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "CriticalDensitiesAudit/comparator.json"
+    literature_dependencies: []
+
+automation:
+  methods:
+  - method: "agent"
+    models:
+    - "claude-opus-5-6"
+    - "claude-opus-5-5"
+    - "claude-sonnet-5-6"
+    framework: "Claude Code (Anthropic)"
+    tool_setup: >-
+      AI agents directed by Ahmed Bou-Rabee wrote the Lean statements and proofs, with builds
+      under the pinned Lean toolchain and Mathlib revision.
+    cost:
+      wall_time: "not tracked"
+      spend_usd: "not tracked"
+      hardware: "local Linux machine"
+  spend_usd: "not tracked"
+
+fidelity:
+  divergences: >-
+    The critical density of activated random walk is the supremum of the Poisson means at which the
+    number of instructions used at the origin of the boxes is tight; the threshold of the sandpile is
+    the supremum of the Poisson means at which the odometer built from stacks of directions is finite
+    at the origin almost surely. That either is fixation in continuous time is not formalized. The
+    last sentence of Theorem 1.1 is stated for activated random walk only, on finite cubes. Theorem
+    1.2 is proved for d >= 2 only. README.md lists what is and is not formalized.
+
+review:
+  status: "unreviewed"
+  reviewers: []
+  notes: >-
+    No person has read the argument, and no person has compared the Lean statements with the text
+    or with the literature.
+
+alignment:
+  namespace: ArwHighDim
+  statements:
+  - source: "Theorem 1.1, activated random walk"
+    lean: "ArwHighDim.mainARW_holds"
+    status: "proved"
+  - source: "Theorem 1.1, stochastic sandpile"
+    lean: "ArwHighDim.mainSSMExpansion_holds"
+    status: "proved"
+  - source: "Theorem 1.2, d >= 2"
+    lean: "ArwHighDim.strictTwo_holds"
+    status: "proved"
+    note: "The text states it for every d >= 1."
+  - source: "Theorem 1.2, for the density of the driven system"
+    lean: "ArwHighDim.Strict.drivenSSMStrict_holds"
+    status: "proved"
+    note: "The bound for the density of the driven system, one step of the proof of Theorem 1.2."
