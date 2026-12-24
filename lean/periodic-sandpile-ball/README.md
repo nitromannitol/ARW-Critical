@@ -15,11 +15,11 @@ statements and proofs, and the Lean kernel checks every proof in this folder.
 In the *abelian sandpile* on a graph, a vertex with at least as many chips as its degree *topples*: it sends one chip
 along each of its edges. Lean proves that for every dimension `d ≥ 2` there are graphs, repeating periodically in the `d`
 directions of `ℤ^d`, with a round limit. Put `N` chips on one vertex, topple until every vertex is stable and rescale the
-set of toppled vertices by `N^(-1/d)`: it converges to a Euclidean ball, with an error of order `N^(-1/d) log N`. Nothing
-is assumed.
+set of toppled vertices by `N^(-1/d)`: it converges to a Euclidean ball, with an error of at most order `N^(-1/d) log N`.
+Nothing is assumed.
 
 The folder [`periodic-sandpiles`](../periodic-sandpiles/README.md) proves a ball limit from the same text for `d = 4`
-only, for one graph, with the source at the hub and no rate; this folder is a separate library for every `d ≥ 2`.
+only, for one graph, with the source at the hub and no rate. This folder is a separate library for every `d ≥ 2`.
 
 ## The theorem
 
@@ -81,8 +81,8 @@ so the ball of radius `r_d` has volume `1/(DK)`. All lengths are Euclidean.
 
 ### The statement
 
-The main theorem has six parts. Each holds for every `d ≥ 2` and every choice of the detector graphs `Γ_i`, except
-part 6, which is about `d = 2`.
+The main theorem has six parts. Parts 1 to 5 hold for every `d ≥ 2`, and part 6 is about `d = 2`. Parts 2, 3, 4 and 6
+hold for every choice of the detector graphs `Γ_i`.
 
 1. **The example is admissible.** The example graph above gives every label exactly `i` neighbours. So detector graphs
    exist in every dimension `d ≥ 2`, and the statements for every choice are not empty.
@@ -107,11 +107,11 @@ part 6, which is about `d = 2`.
 
 **On what `C` and `N₀` depend.** They depend on `d` alone. They are chosen before the detector graphs, the offsets, the
 bound `ρ`, the source and `N`. Their values are not computed. The term `|z|` enters with factor one, so the bound is small
-only once `N^(1/d)` is large compared with `|z|`.
+only once `N^(1/d)` is large compared with `|z|` and `ρ`.
 
 **Why `N` has to be large.** While `N` is below the degree of the source, no vertex topples and `T_N` is empty. In
 Mathlib the Hausdorff distance is `0` when one of the sets is empty, so a bound on it alone would hold for an empty reason. The
-statement therefore also says that `T_N` is finite and not empty, and this fails for small `N`. In particular `N₀` is at
+statement therefore also says that `T_N` is finite and not empty. It is empty for small `N`. In particular `N₀` is at
 least the hub degree `D`.
 
 ### The bound in cells
@@ -175,10 +175,10 @@ set of the points `N^(-1/d) (x + o(t))` over the toppled vertices `(x, t)`.
 The Lean statements follow the text and its refinement, and no statement needed a correction. In some places they say
 more than the text:
 
-- the error is `C log(2+N) N^(-1/d)` from the refinement, smaller than the error `N^(-1/(2d))` of the main text;
+- the Hausdorff error is of order at most `N^(-1/d) log N`, where the main text has `N^(-1/(2d))`; the refinement states
+  the logarithmic error for the bound in cells only;
 - the source may be any vertex of any cell, not only a vertex of the cell `0`;
-- the offsets `o(t)` are arbitrary, bounded by `ρ`; they need not be distinct or inside the unit cube;
-- one `C` and one `N₀` serve every choice of the detector graphs.
+- the offsets `o(t)` are arbitrary, bounded by `ρ`; they need not be distinct or inside the unit cube.
 
 ## Scope
 
@@ -196,8 +196,8 @@ more than the text:
 - [`Main.lean`](PeriodicBall/Main.lean) ends by printing the axioms of both theorems. They use only
   `propext`, `Classical.choice` and `Quot.sound`.
 - [`Statements.lean`](PeriodicBall/Statements.lean) uses only Mathlib, so the statements can be read
-  without the proofs. [`Check.lean`](PeriodicBall/Check.lean) tests the definitions for `d = 2`: it
-  checks the example detector graphs and computes some degrees from the list of edges.
+  without the proofs. [`Check.lean`](PeriodicBall/Check.lean) tests the definitions, mostly for
+  `d = 2`: it checks the example detector graphs and computes some degrees from the list of edges.
 - [`Audit/`](Audit/README.md) restates the two theorems using only Mathlib. Its challenge file states them with an
   intentional `sorry`, its solution file proves them from the library, and
   [leanprover/comparator](https://github.com/leanprover/comparator) checks that the two agree.
@@ -208,11 +208,11 @@ more than the text:
 ## Building
 
 Lean `leanprover/lean4:v4.32.0` and Mathlib `81a5d257c8e4`. The proofs also use the public library
-[laplacian-growth-lean](https://github.com/nitromannitol/laplacian-growth-lean) by the same author (Apache 2.0). They
-import eleven of its modules, mainly for the Green function of the lattice. These modules give the asymptotics of the
-Green function of `ℤ^d` and of the potential kernel of `ℤ²`, and facts on killed Green functions. They also give harmonic
-functions of polynomial growth, the minimum principle, and lemmas on toppling and random walk. Lake fetches these
-libraries and the packages they require. From this folder:
+[laplacian-growth-lean](https://github.com/nitromannitol/laplacian-growth-lean) by the same author (Apache 2.0), at its
+commit `2a7087564069`. They import eleven of its modules, mainly for the Green function of the lattice. These modules
+give the asymptotics of the Green function of `ℤ^d` and of the potential kernel of `ℤ²`, and facts on killed Green
+functions. They also give harmonic functions of polynomial growth, the minimum principle, and lemmas on toppling and
+random walk. Lake fetches these libraries and the packages they require. From this folder:
 
 ```bash
 lake exe cache get
@@ -255,7 +255,8 @@ None of these papers is used as a hypothesis, and the list is not a survey.
   [arXiv:0704.0688](https://arxiv.org/abs/0704.0688). The text takes its estimates of the lattice Green function from
   here; the Lean proofs use the Green function of laplacian-growth-lean instead.
 - A. Fey-den Boer, F. Redig, *Limiting shapes for deterministic centrally seeded growth models*,
-  [arXiv:math/0702450](https://arxiv.org/abs/math/0702450). It treats limit shapes on `ℤ^d` with a negative background.
+  [arXiv:math/0702450](https://arxiv.org/abs/math/0702450). It treats limit shapes on `ℤ^d` for a rotor-router model and two sandpile models, with a constant number of
+  particles at each site at the start.
 
 ## License
 
