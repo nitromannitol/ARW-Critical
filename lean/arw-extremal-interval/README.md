@@ -1,9 +1,9 @@
 # Extremal inputs for activated random walk on an interval, sleep rates at least 1/2, in Lean 4
 
-**The answer formalized here is for sleep rates `λ ≥ 1/2`. For smaller rates nothing is formalized.**
-
 [![CI](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-extremal-interval.yml/badge.svg)](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-extremal-interval.yml)
 [![Comparator audit](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-extremal-interval-comparator.yml/badge.svg)](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-extremal-interval-comparator.yml)
+
+**The answer formalized here is for sleep rates `λ ≥ 1/2`. For smaller rates nothing is formalized.**
 
 A formalization in Lean 4 with Mathlib. Author: Ahmed Bou-Rabee. It formalizes part of this text:
 

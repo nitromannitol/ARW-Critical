@@ -1,5 +1,8 @@
 # Fluctuations of the stationary driven odometer on a line, in Lean
 
+[![CI](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-interface.yml/badge.svg?branch=main)](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-interface.yml)
+[![Comparator audit](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-interface-comparator.yml/badge.svg?branch=main)](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-interface-comparator.yml)
+
 > **AI-generated text, unverified.** *Fluctuations of the stationary driven odometer on a line.* Produced with AI agents
 > run by A. Bou-Rabee. Version of 13 December 2026. Not posted.
 

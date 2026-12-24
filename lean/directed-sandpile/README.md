@@ -1,5 +1,8 @@
 # Convergence of directed sandpiles, in Lean 4
 
+[![CI](https://github.com/nitromannitol/ARW-Critical/actions/workflows/directed-sandpile.yml/badge.svg?branch=main)](https://github.com/nitromannitol/ARW-Critical/actions/workflows/directed-sandpile.yml)
+[![Comparator audit](https://github.com/nitromannitol/ARW-Critical/actions/workflows/directed-sandpile-comparator.yml/badge.svg?branch=main)](https://github.com/nitromannitol/ARW-Critical/actions/workflows/directed-sandpile-comparator.yml)
+
 > **AI-generated text, unverified.** *Convergence of directed sandpiles.* Produced with AI agents run by A. Bou-Rabee. Version of
 > 23 December 2026.
 

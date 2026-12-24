@@ -1,5 +1,8 @@
 # Activated random walk with two-sided stacks, in Lean 4
 
+[![CI of arw-incompressibility](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-incompressibility.yml/badge.svg?branch=main)](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-incompressibility.yml)
+[![Comparator audit of arw-incompressibility](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-incompressibility-comparator.yml/badge.svg?branch=main)](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-incompressibility-comparator.yml)
+
 A library in Lean 4 with Mathlib. Author: Ahmed Bou-Rabee. It holds the lemmas which the proofs of
 [`arw-incompressibility`](../arw-incompressibility) and [`arw-thermodynamic`](../arw-thermodynamic) take from a representation of activated random walk by two-sided
 stacks of instructions on a finite set: the terminal law, the bounds on the Green function of the cube, the net of
