@@ -1,10 +1,12 @@
 # d4-diffusive: checks of the text
 
-These reports are by AI models. No person has checked the proof. There is no Lean proof of this text.
+These reports are by AI models. No person has checked the proof. Theorem 1 has a Lean proof, in `lean/divisible-d4`; the further conclusions of the text have none.
 
-[d4-diffusive.tex](d4-diffusive.tex): source that was checked `b1c9a1acbad0d726033f7dbf76aa9a243fa17a93270ba2392fb979be5f198791`, file here `8a8e4ad15a65011bf6880c4229e3d60afc8a1bb9ea6ba1d72546bbb58c1ee5e3`. Line numbers in the reports refer to the source.
+[d4-diffusive.tex](d4-diffusive.tex): source that was checked `b1c9a1acbad0d726033f7dbf76aa9a243fa17a93270ba2392fb979be5f198791`, file here `25f53e914f002fe81d557483a0f1a722efb58e17be96e777f8774d97b9b99dad`. Line numbers in the reports refer to the source.
 
 The file here differs from that source by three comment lines at the top, the label at the top of each page, the notice on page 1, the section "Provenance of this text", the document data, and the bibliography entry for Bou-Rabee and Panagiotis, which now names arXiv:2609.02829. No statement and no proof is changed.
+
+Later change: the section "Provenance of this text" said that there is no Lean proof of the text. It now says that Theorem 1 has a Lean proof, in `lean/divisible-d4`, and which parts have none. The readers of the text have not seen the Lean proof.
 
 Below, BP is that paper. The reports were written against the source submitted to arXiv; the numbers of the statements, problems and sections that the text cites were compared with version 1 and agree. Names of files that are not posted are replaced by plain words, one sentence about an unposted note is left out and marked, and the table of local file paths at the end of the second report is left out. Nothing else is changed in the wording of the reports.
 
