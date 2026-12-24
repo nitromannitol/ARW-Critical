@@ -1,0 +1,208 @@
+% produced-by: Claude (Ahmed Bou-Rabee), Claude Sonnet 5.6 and Claude Opus 5.6
+% summary: For activated random walk on Z^d with power-law steps, started from one active particle among independent sleepers, the survival threshold is below one for all small enough tail exponents.
+% cites-repo: none
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,enumitem}
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\usepackage{xcolor,eso-pic}
+\AddToShipoutPictureBG{\AtPageUpperLeft{\put(\LenToUnit{0.5\paperwidth},\LenToUnit{-0.42in}){\makebox[0pt]{\footnotesize\sffamily\color{red!55!black}AI-generated text, not verified by any person \textbullet\ see page 1 for the notice and for how to cite it}}}}
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist[enumerate]{itemsep=2pt}
+\newtheorem*{theorem}{Theorem}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+
+\title[Survival threshold below one]{Long-range seeded activated random walk:\\ a survival threshold below one, by repeated boxes}
+\author{}
+\date{Version of 24 December 2026}
+
+\begin{document}
+\maketitle
+\begin{center}
+\fcolorbox{red!55!black}{red!3}{\parbox{0.93\textwidth}{\small
+\textbf{AI-generated and unverified.} The statements and proofs in this text were written by AI models and have been checked only by AI models. No person has verified the proofs. The text was produced under the direction of Ahmed Bou-Rabee, who ran the AI agents and released the result. Bou-Rabee is not its author and does not take responsibility for its correctness or clarity. Phrases such as ``we prove'' are the models' wording and are claims, not verified results. The section \emph{Provenance of this text} at the end says how the text was produced and what has been checked.\par\smallskip
+\textbf{How to cite this text.} Do not cite this text as a paper by Bou-Rabee. Cite it as follows:\par\smallskip
+{\leftskip=1.5em\relax AI-generated text, unverified. \emph{Long-range seeded activated random walk: a survival threshold below one.} Produced with AI agents run by A.~Bou-Rabee. Version of 24 December 2026. \url{https://github.com/nitromannitol/ARW-Critical}\par}\smallskip
+A BibTeX entry is in the section \emph{Provenance of this text} at the end.}}
+\end{center}
+
+\section*{Statement and definitions}
+
+We prove that the survival threshold from one active particle is below one for all small enough tail exponents.
+
+\textbf{The walk.} Let $d\ge1$ and $\lambda>0$, and put $s=\lambda/(1+\lambda)$ and $u=1-s$. Let $|\cdot|$ be the Euclidean norm on $\mathbb Z^d$. For $\alpha>0$ let $\varepsilon=\bigl(\sum_{x\ne0}|x|^{-d-\alpha}\bigr)^{-1}$, $P(x)=\varepsilon|x|^{-d-\alpha}$ for $x\ne0$ and $P(0)=0$.
+
+\textbf{Sites.} The state of a site is $\mathtt{none}$ (one sleeping particle) or $\mathtt{some}\ k$ ($k\ge0$ active particles and no sleeping one). The number of active particles of $\mathtt{none}$ is $0$. An arriving particle changes the state by $\mathtt{arrive}$, where $\mathtt{arrive}\ \mathtt{none}=\mathtt{some}\ 2$ and $\mathtt{arrive}(\mathtt{some}\ k)=\mathtt{some}(k+1)$. A sleep attempt changes it by \texttt{sleepTry}, which sends $\mathtt{some}\ 1$ to $\mathtt{none}$ and leaves every other state as it is.
+
+\textbf{Topplings.} At every site $x$ there is a sequence of instructions $\mathrm{ins}(x,j)$, $j=0,1,2,\dots$, each a sleep attempt or a jump by some $y\in\mathbb Z^d$. To \emph{topple} $x$ is to use its first unused instruction (the \emph{counter} of $x$ is the number of instructions used). A sleep attempt replaces the state of $x$ by its image under \texttt{sleepTry}. A jump by $y$ removes one active particle from $x$ and then applies $\mathtt{arrive}$ at $x+y$. A finite list of sites, toppled in this order from a given configuration, is \emph{legal} if every site in it has an active particle when its turn comes.
+
+\textbf{Environment.} Under $\mathtt{law}\;d\;\lambda\;\alpha\;r$, where $r\in[0,1]$, there are bits $a(x)$, $x\in\mathbb Z^d$, Bernoulli$(r)$ (true means sleeper), and instructions $\mathrm{ins}(x,j)$, a sleep attempt with probability $s$ and a jump with law $P$ with probability $u$, all independent. The initial configuration $\mathtt{seedInit}\ a$ is: $\mathtt{some}\ 1$ at the origin (one active particle and no sleeper there, whatever $a(0)$ is); and at $x\ne0$, $\mathtt{none}$ if $a(x)$ is true and $\mathtt{some}\ 0$ otherwise.
+
+\textbf{Survival.} Let $R$ be the number of distinct sites $x$ for which some list legal from $\mathtt{seedInit}\ a$ leaves an active particle at $x$. Put $\theta_\alpha(r)=\mathtt{law}\{R=\infty\}$ and $\rho_\star(\alpha)=\inf\{r\in[0,1]:\theta_\alpha(r)>0\}$.
+
+\begin{theorem}[\texttt{BelowOneStatement}]
+For every $d\ge1$ and every $\lambda>0$ there is $\alpha_0>0$ such that for every $\alpha\in(0,\alpha_0]$ one has $\rho_\star(\alpha)<1$, and there is $r\in[0,1)$ with $\theta_\alpha(r)>0$.
+\end{theorem}
+
+The rest of the text is the proof.
+
+\medskip
+
+Fix $d \ge  1$, $\lambda  > 0$. $s = \lambda /(1+\lambda )$, $u = 1-s$, $r = (1+s)/2$, $g = r-s = u/2$.
+
+$P(y) = \varepsilon |y|^{-d-\alpha }$ ($y \ne  0$), $P(0) = 0$, $|\cdot |$ Euclidean, $|\cdot |_\infty$ sup norm, $T(\rho ) = \sum _{|y|>\rho } P(y)$.
+
+Environment $\mathtt{law}\; d\; \lambda \; \alpha \; r$: bits $a(x) \sim  \mathrm{Bernoulli}(r)$ (true = sleeper), instructions $\mathrm{ins}(x,j)$ = sleep with probability $s$, jump with law $P$ with probability $u$; all independent.
+
+\textbf{Claim.} There is $\alpha _0 > 0$, depending on $d, \lambda$ only, with $\theta _\alpha (r) > 0$ for all $\alpha  \in  (0, \alpha _0]$. Since $r < 1$, this is \texttt{BelowOneStatement}.
+
+\section{Walk, constants}
+
+\textbf{Lemma 1.} There are $c_0 \in  (0,1]$, $C_0 \ge  1$, depending on $d$ only, such that for all $\alpha  \in  (0,1]$: (a) $c_0\alpha  \le  \varepsilon  \le  C_0\alpha$ and $\varepsilon  \le  1$; (b) $P(y) \le  \varepsilon$ for all $y$; (c) $c_0\rho ^{-\alpha } \le  T(\rho ) \le  C_0\rho ^{-\alpha }$ for all $\rho  \ge  1$.
+
+\emph{Proof.} (b): $|y| \ge  1$. For $R \ge  1$ the shell $\{R < |y| \le  2R\}$ in $\mathbb{Z}^d$ has between $c R^d$ and $C R^d$ points. So $\sum _{|y|>\rho }|y|^{-d-\alpha }$ is comparable to $\sum _{k\ge 0}(2^k\rho )^{-\alpha } = \rho ^{-\alpha }/(1-2^{-\alpha })$, and $\alpha /2 \le  1-2^{-\alpha } \le  \alpha$. With $\rho  = 1$, adding the $2d$ points $|y| = 1$: the full sum is comparable to $1/\alpha$ and at least $2d$. This gives (a), and (c) is $\varepsilon$ times the tail sum. \hfill$\square$
+
+\textbf{Constants, in this order.}
+\begin{enumerate}
+\item $c_0, C_0$ (Lemma 1).
+\item $a = u(1-e^{-g/2})/2$, $q = a/2$, $k = \lceil 2/q\rceil$, $\kappa  = c_0 8^{-d}(1+\sqrt{d})^{-d-1}$, $\eta  = \min (g/16, c_0/(8(k+2)))$.
+\item $\alpha _0 \in  (0,1]$ so small that every $\alpha  \in  (0,\alpha _0]$ satisfies, with $\varepsilon  = \varepsilon (\alpha )$, $K = \lfloor \eta /\varepsilon \rfloor$, $\Theta  = \kappa \eta \varepsilon ^{-1/2}/16$:
+
+(i) $\eta /\varepsilon  \ge  \max (2,k)$; (ii) $C_0(1+1/c_0)\varepsilon ^{1/2} \le  g/8$; (iii) $\varepsilon ^\alpha  \ge  1/2$, $\alpha (1+2/d) \le  1/2$, $102^{-\alpha }2^{-\alpha }2^{-\alpha /d} \ge  1/2$;
+
+(iv) $\Theta  \ge  8(k+1)$; (v) $e^{-\Theta /16} \le  3a/8$; (vi) $J^{*} = \min (\lfloor \lceil \Theta /4\rceil /2\rfloor , K)$ has $3 \sum _{n\ge 1} e^{-qJ^{*}n/8} \le  1/3$.
+
+Possible: by Lemma 1(a) $\varepsilon  \to  0$ and $\varepsilon ^\alpha  \to  1$ as $\alpha  \to  0$; so $\Theta , K, J^{*} \to  \infty$.
+\end{enumerate}
+
+From here $\alpha  \in  (0,\alpha _0]$ is fixed. Nothing above depends on the level $n$.
+
+\textbf{Parameters} ($n \ge  1$). $K_n = 2^{n-1}K$. $\rho _0 = 0$, $\rho _n = 2^{n/d}$, $\rho ^{*}_n = \max (1,\rho _n)$. $\Lambda  = \lceil \varepsilon ^{-1/(2\alpha )}\rceil$. $M_n$ = least odd integer $\ge  100 K_n \rho ^{*}_{n-1} \Lambda$. $\mathrm{cut}_n = M_n/(100K_n)$. $D_0 = P$, $D_n = P(\cdot  | |y| > \rho _n)$. $Z_n = \{z : |z|_\infty  \le  M_n/8\}$, $W_n = \{w : |w|_\infty  \le  M_n/4\}$. $p_n = D_{n-1}(|y| \le  \mathrm{cut}_n)$, $\omega _n = \kappa  M_n^{-\alpha } \rho _n^{-\alpha }$.
+
+\textbf{Boxes.} $\beta _0(x) = x$, and $\beta _{n-1}(x) = M_n \beta _n(x) + w_n(x)$ with $|w_n(x)|_\infty  \le  (M_n-1)/2$ (unique). The level-$n$ box of $x$ is $\{x' : \beta _n(x') = \beta _n(x)\}$. $x$ is \emph{central up to n} if $w_m(x) \in  Z_m$ for all $m \le  n$. The origin has $\beta _n(0) = 0$, $w_n(0) = 0$ at every level.
+
+\textbf{Lemma 2 (splitting).} Let $n \ge  1$, $w \in  W_n$, and $R_{n,w}$ the law of $M_n J + z - w$ with $J \sim  D_n$, $z$ uniform on $Z_n$, independent. Then:
+
+(a) $R_{n,w}$ lives on $|\Delta | \ge  5M_n/8$, so on $|\Delta | > \mathrm{cut}_n$ and $|\Delta | > \rho _{n-1}$; (b) $\omega _n R_{n,w} \le  D_{n-1}$ pointwise;
+
+hence $D_{n-1} = p_n D_{n-1}(\cdot |\mathrm{loc}_n) + \omega _n R_{n,w} + (1-p_n-\omega _n) \mathrm{Res}_{n,w}$ with $\mathrm{loc}_n = \{|y| \le  \mathrm{cut}_n\}$, $p_n+\omega _n < 1$ and $\mathrm{Res}_{n,w}$ a probability law;
+
+(c) $p_n \ge  1-g/8 \ge  15/16$; (d) atoms of $D_{n-1}(\cdot |\mathrm{loc}_n)$: $\le  \varepsilon /p_1$ if $n = 1$, $\le  (\varepsilon /c_0) 2^{-(n-1)}/p_n$ if $n \ge  2$; (e) $K_n \omega _n \ge  \Theta  2^{(n-1)/2}$.
+
+\emph{Proof.} (a): $J \ne  0$, so $|\Delta |_\infty  \ge  M_n|J|_\infty  - |z|_\infty  - |w|_\infty  \ge  5M_n/8$; and $M_n \ge  100\rho ^{*}_{n-1}$.
+
+(b): at $\Delta  = M_nJ+z-w$ (the map $(J,z) \mapsto  M_nJ+z$ is injective), $R_{n,w}(\Delta ) = D_n(J)/|Z_n|$, $D_n(J) = \varepsilon |J|^{-d-\alpha }/T(\rho _n)$, $|Z_n| \ge  (M_n/8)^d$, $|\Delta | \le  (1+\sqrt{d}) M_n|J|$, $D_{n-1}(\Delta ) \ge  P(\Delta ) \ge  \varepsilon ((1+\sqrt{d})M_n|J|)^{-d-\alpha }$, $T(\rho _n) \ge  c_0\rho _n^{-\alpha }$. So $\omega _n R_{n,w}(\Delta ) \le  D_{n-1}(\Delta )$. By (a) the supports of $R_{n,w}$ and $\mathrm{loc}_n$ are disjoint; this gives the decomposition. The inequality $p_n+\omega _n < 1$ is strict: for $y = (\lfloor \mathrm{cut}_n\rfloor +1)e_1$, where $e_1$ is the first unit vector, $\mathrm{cut}_n < |y| \le  2\mathrm{cut}_n \le  M_n/50 < 5M_n/8$ (as $\mathrm{cut}_n \ge  1$), so $y \notin  \mathrm{loc}_n$, $R_{n,w}(y) = 0$ by (a), and $D_{n-1}(y) > 0$ as $|y| > \mathrm{cut}_n \ge  \rho _{n-1}$; so the rest has positive mass.
+
+(c): $\mathrm{cut}_n \ge  \rho ^{*}_{n-1}\Lambda$. For $n = 1$: $1-p_1 = T(\mathrm{cut}_1) \le  C_0\Lambda ^{-\alpha } \le  C_0\varepsilon ^{1/2}$. For $n \ge  2$: $1-p_n = T(\mathrm{cut}_n)/T(\rho _{n-1}) \le  (C_0/c_0)(\mathrm{cut}_n/\rho _{n-1})^{-\alpha } \le  (C_0/c_0)\varepsilon ^{1/2}$. Use (ii).
+
+(d): for $n \ge  2$ and $|y| > \rho _{n-1}$: $P(y)/T(\rho _{n-1}) \le  \varepsilon \rho _{n-1}^{-d-\alpha }/(c_0\rho _{n-1}^{-\alpha })$.
+
+(e): $M_n \le  102 K_n\rho ^{*}_{n-1}\Lambda$, $\Lambda  \le  2\varepsilon ^{-1/(2\alpha )}$, $K^{-\alpha } \ge  (\varepsilon /\eta )^\alpha  \ge  \varepsilon ^\alpha  \ge  1/2$, $\rho ^{*}_{n-1} \le  2^{(n-1)/d}$, $\rho _n = 2^{n/d}$. So $M_n^{-\alpha }\rho _n^{-\alpha } \ge  (102\cdot 2\cdot 2^{1/d})^{-\alpha } K^{-\alpha } \varepsilon ^{1/2} 2^{-(n-1)\alpha (1+2/d)} \ge  \varepsilon ^{1/2}2^{-(n-1)/2}/4$. Multiply by $\kappa K_n$ with $K \ge  \eta /(2\varepsilon )$. \hfill$\square$
+
+\section{Marks}
+
+Fix a top level $N$. \textbf{Marks}, all independent: $a(x) \sim  \mathrm{Bernoulli}(r)$ per site; per $(x,j)$: $\sigma  \sim  \mathrm{Bernoulli}(s)$, and for $m = 1..N$: $\chi _m \in  \{L,C,O\}$ with probabilities $(p_m, \omega _m, 1-p_m-\omega _m)$, $v_m \sim  D_{m-1}(\cdot |\mathrm{loc}_m)$, $o_m(w) \sim  \mathrm{Res}_{m,w}$ for each $w \in  W_m$ (for $w \notin  W_m$: $o_m(w) \sim  D_{m-1}(\cdot | \text{not }\mathrm{loc}_m)$, and $\chi _m = C$ or $O$ both use it), $z_m$ uniform on $Z_m$; finally $J_N \sim  D_N$.
+
+Define $J_{m-1}$ from $J_N$ downwards: $v_m$ if $\chi _m = L$; $M_mJ_m + z_m - w_m(x)$ if $\chi _m = C$ and $w_m(x) \in  W_m$; $o_m(w_m(x))$ otherwise. Set $y(x,j) = J_0$, $\mathrm{ins}(x,j)$ = sleep if $\sigma$, else jump by $y(x,j)$.
+
+\textbf{Lemma 3.} $(a, \mathrm{ins})$ has the law $\mathtt{law}\; d\; \lambda \; \alpha \; r$. \emph{Proof.} For fixed $x$, downward induction: $J_m \sim  D_m$ is independent of the level-$m$ marks, so by Lemma 2 $J_{m-1} \sim  D_{m-1}$. Different $(x,j)$ use different marks. \hfill$\square$
+
+\textbf{Lemma 4 (where a jump lands).} If $\chi _1 = \dots  = \chi _{m-1} = C$, $\chi _m = L$ and $w_i(x) \in  W_i$ for $i < m$, then $x' = x+y(x,j)$ has $\beta _{m-1}(x') = \beta _{m-1}(x) + v_m$ and $w_i(x') = z_i$ for $i < m$.
+
+\emph{Proof.} Induction on $i$: if $\beta _{i-1}(x') = \beta _{i-1}(x) + J_{i-1}$, the right side is $M_i(\beta _i(x)+J_i) + z_i$; uniqueness in the definition of $\beta _i, w_i$. \hfill$\square$
+
+\textbf{Lemma 5 (adaptive reading).} For independent $\xi _i$, $i$ in a countable set, and a procedure which reads coordinates one at a time, never one twice, the next index being a function of the values read: conditionally on the values read, the next value has the law of the coordinate chosen, and unread coordinates stay independent with their laws. \emph{Proof.} Sum over the countably many index histories. \hfill$\square$
+
+\section{Topplings}
+
+\textbf{Lemma 6 (one arrival).} Let $l$ be a finite legal list from $\mathtt{seedInit}\ a$, after which $x$ has an active particle, with $x$ not toppled in $l$; let $\gamma  \in  \{0,1\}$, and $\gamma  = 1$ only if $x$ is a sleeper in $\mathtt{seedInit}\ a$, that is $x \ne  0$ and $a(x)$. Topple $x$ as follows. $\gamma  = 0$: once. $\gamma  = 1$: until the first jump instruction (index $\tau$), then once more. ($\tau  < \infty$ outside a null set, which is discarded from the start, here and everywhere.) Then the extended list is legal; the number of jumps made is $1 + \gamma  - b$ with $b = \sigma (x,0)$ or $\sigma (x,\tau +1)$, a Bernoulli($s$) bit independent of the instructions read before; after it every target of these jumps has an active particle, and keeps one as long as it is not toppled.
+
+\emph{Proof.} Compare with a site holding exactly $1+\gamma$ active particles. $x$ was not toppled, so it holds at least as many ($\mathtt{arrive}\ \mathtt{none}\ =\ \mathtt{some}\ 2$), and its counter is $0$. A sleep attempt does nothing when two or more are present ($\mathtt{sleepTry}$), so the real number stays at least the compared number, which is positive at every toppling made. A jump has $y \ne  0$ almost surely. Topplings elsewhere never lower the number at a site. \hfill$\square$
+
+No abelian property and no monotonicity is used. Extra particles at a site not yet toppled do no harm.
+
+\section{Trials}
+
+Below, ``process $x$ with $\gamma$'' means Lemma 6; it emits jumps $(x,j)$. All reading is from the marks. $m_1 = \lceil K_1\omega _1/4\rceil$, $m_{n+1} = \lceil K_{n+1} m_n \omega _{n+1}/4\rceil$, $h_n = \lfloor m_n/2\rfloor$.
+
+A trial $T_n(e)$, $e$ central up to $n$, fails or returns a list of exactly $m_n$ distinct jumps $(x,j)$ with $\chi _1 = \dots  = \chi _n = C$, $x$ in the level-$n$ box of $e$, $w_i(x) \in  W_i$ for $i \le  n$.
+
+\textbf{$T_1(e)$.} Process $e$ with $\gamma  = 0$; put its jumps with $\chi _1 = L$ in a queue. While fewer than $K_1$ distinct sites are processed ($e$ is the first) and the queue is not empty: take the first jump $(x,j)$, $x' = x + v_1(x,j)$. If $x'$ was processed, nothing. Else process $x'$ with $\gamma  = a(x')$ and queue its jumps with $\chi _1 = L$. Success: $K_1$ sites processed, and at least $m_1$ among the first $K_1-1$ emitted jumps have $\chi _1 = C$; return the first $m_1$.
+
+\textbf{$T_{n+1}(e)$.} Run $T_n(e)$ (the root box); if it fails, fail. Tried boxes: the box of $e$. \emph{Using} a listed jump $(x,j)$ of a level-$n$ box: read $\chi _{n+1}$; if $L$, read $v_{n+1}, z_1..z_n$, let $I' = \beta _n(x) + v_{n+1}$ and $e'$ the site with $\beta _n(e') = I'$, $w_i(e') = z_i$; if $I'$ is not tried, mark it tried and run $T_n(e')$; if it succeeds, queue the box $I'$ with its list.
+
+The root box uses its entries $1..J'_n$, $J'_n = \min (h_n, K_{n+1})$. Then, while fewer than $K_{n+1}$ boxes are processed (root included) and the queue is not empty: take the first box, use its entries $1..k$. Success: $K_{n+1}$ boxes processed, and at least $m_{n+1}$ of the entries with index in $(h_n, m_n]$ of the processed boxes have $\chi _{n+1} = C$; return the first $m_{n+1}$.
+
+($k \le  h_n$ since $m_n \ge  m_1 \ge  \Theta /4 \ge  2k+2$, by Lemma 2(e), (iv) and Lemma 9.)
+
+\textbf{Lemma 7 (well defined).} (a) All sites processed during $T_n(e)$, those of tried boxes included, lie in the level-$n$ box of $e$ with $w_i \in  W_i$ for $i \le  n$. (b) Returned jumps are as stated, and nothing of them beyond $\chi _1..\chi _n$ has been read. (c) No mark is read twice. (d) Distinct processed level-$n$ boxes use disjoint marks.
+
+\emph{Proof.} Induction on $n$. (a), $n = 1$: a processed site is reached from $e$ by at most $K_1-1$ steps of length $\le  \mathrm{cut}_1$, so $|w_1| \le  M_1/8 + K_1\mathrm{cut}_1 \le  M_1/4$. Level $n+1$: a tried box (whether its trial succeeds or not, and whether it is processed or only queued) is at most $K_{n+1}$ steps of length $\le  \mathrm{cut}_{n+1}$ from the root box, so its offset $w_{n+1}$ is within $M_{n+1}/8 + M_{n+1}/100$; inside it use induction, $e'$ being central up to $n$ by Lemma 4.
+
+(b), (c): a jump is used at level $m$ only after $\chi _1..\chi _{m-1} = C$ were read when it was listed; its $v_m, z_i$ are read at that one use. Listed jumps at level $n+1$ come from entries with index $> h_n$, used ones have index $\le  h_n$. A site is processed once; a box is tried once. (d): by (a). \hfill$\square$
+
+\textbf{Lemma 8 (same law everywhere).} $\pi _n = P(T_n(e)\text{ succeeds})$ does not depend on $e$ (central up to $n$), nor on $N \ge  n$. If $T_n(e)$ is run at a time when no mark of level $\le  n$ (nor $a$, $\sigma$) of a site in the box of $e$ has been read, then its conditional success probability is $\pi _n$.
+
+\emph{Proof.} Induction on $n$. $n = 1$: the run depends on the marks only through $a$, $\sigma$, $\chi _1$, $v_1$ at the sites it meets, whose laws do not depend on the site, and on which sites coincide, which is determined by the steps $v_1$ relative to $e$. By Lemma 5 its success has a probability which does not depend on $e$ or $N$. $n+1$: after the root box, the run depends on a box trial only through its success and the box index of its list. Each use reads fresh $\chi _{n+1}, v_{n+1}, z$; which boxes coincide is determined by the steps $v_{n+1}$ relative to the box of $e$; each box not yet tried succeeds with probability $\pi _n$, whatever $z$ is (induction and Lemma 5); its list has $m_n$ entries with $\chi _{n+1}$ unread. So $\pi _{n+1}$ is a function of $\pi _n$, $k$, $J'_n$, $K_{n+1}$, $m_n$, $m_{n+1}$, $p_{n+1}$, $\omega _{n+1}$ and the law of $v_{n+1}$. (This is not a translation of sites: the offsets $z$ in new boxes are absolute.) \hfill$\square$
+
+\textbf{Lemma 9 (growth).} If (i)-(iv) hold then $m_{n+1} \ge  (K_{n+1}\omega _{n+1}/4) m_n \ge  2 m_n$, $m_1 \ge  \Theta /4$, $m_n \ge  2^{n-1}m_1$. \emph{Proof.} Lemma 2(e) and $\Theta  \ge  8$. \hfill$\square$
+
+\section{Probabilities}
+
+\textbf{Lemma 10 (queue).} Let $X_t \in  \mathbb{N}$ be adapted, $Q_t = Q_{t-1} - 1 + X_t$ while $Q_{t-1} > 0$, and $E[e^{-\theta (X_t-1)} | F_{t-1}] \le  1$ for some $\theta  > 0$. Then $P(Q_t = 0\text{ for some }t | F_0) \le  e^{-\theta Q_0}$. \emph{Proof.} $e^{-\theta Q_t}$, stopped at $0$, is a supermartingale. \hfill$\square$
+
+\textbf{Lemma 11 (binomial).} If $I_t \in  \{0,1\}$ with $P(I_t = 1 | \text{past}) \ge  q'$, $t \le  J$, then $P(\sum  I_t \le  q'J/2) \le  e^{-q'J/8}$. $\square$ (Chernoff.)
+
+\textbf{Lemma 12 (level 1).} $\pi _1 \ge  3a/2$.
+
+\emph{Proof.} Root: it emits a jump with $\chi _1 = L$ with probability $up_1$, so $Q = 1$ after the root with that probability. A later arrival: $v_1$ is unread, the processed sites are fewer than $K$, so by Lemma 2(d) it lands on one with probability $\le  K\varepsilon /p_1 \le  2\eta  \le  g/8$. Otherwise (Lemmas 5, 6) it emits $1+\gamma -b$ jumps, $\gamma  \sim  \mathrm{Bernoulli}(r)$, $b \sim  \mathrm{Bernoulli}(s)$, each kept with probability $p_1$, all fresh. So the offspring $X$ dominates a variable $X^{*} \in  \{0,1,2\}$ with $E X^{*} \ge  (1-g/8)^2(1+g) \ge  1+g/2$. The queue is stopped when $K$ sites are processed; continue the walk after that by independent copies of $X^{*}$ (Lemma 10 applies to the continued walk). The real queue cannot run for ever with fewer than $K$ sites, since finitely many sites emit finitely many jumps; so if the continued walk never hits $0$ then $K$ sites are processed. With $\theta  = g/2$, using $e^t \le  1+t+t^2$ for $|t| \le  1$: $E e^{-\theta (X^{*}-1)} \le  1 - \theta g/2 + \theta ^2 = 1$. Lemma 10: the queue survives to $K$ arrivals with probability $\ge  up_1(1-e^{-g/2}) = 2ap_1 \ge  15a/8$.
+
+Then at least $K-1$ jumps are emitted. Their indicators $[\chi _1 = C]$, in order of emission and continued by independent coins, are independent Bernoulli($\omega _1$) (Lemma 5). Fewer than $m_1$ among the first $K-1$ has probability $\le  e^{-(K-1)\omega _1/8} \le  e^{-K\omega _1/16} \le  e^{-\Theta /16} \le  3a/8$ (Lemma 11; $m_1-1 < K\omega _1/4 \le  (K-1)\omega _1/2$). Subtract. \hfill$\square$
+
+\textbf{Lemma 13 (one level up).} If $\pi _n \ge  a$ then $\pi _{n+1} \ge  \pi _n(1-\delta _n)$ with $\delta _n = 3 e^{-qJ^{*} 2^{n-1}/8}$.
+
+\emph{Proof.} The root box succeeds with probability $\pi _n$. Given that: when a listed jump is used, $\chi _{n+1}, v_{n+1}, z$ are unread. $\chi _{n+1} = L$ has probability $p_{n+1} \ge  15/16$. Tried boxes number at most $1 + J'_n + k(K_{n+1}-1) \le  (k+2)K_{n+1}$, so by Lemma 2(d) $I'$ is tried with probability $\le  (k+2) 2^n K (\varepsilon /c_0) 2^{-n}/p_{n+1} \le  (k+2)\eta /(c_0p_{n+1}) \le  1/4$. A box not tried has no mark read (Lemma 7(a),(d)), so it succeeds with probability $\pi _n$ (Lemma 8). So each use queues a new box with conditional probability $\ge  (15/16)(3/4)a \ge  q$.
+
+Root: by Lemma 11 it queues more than $qJ'_n/2$ boxes except with probability $e^{-qJ'_n/8}$. Another processed box queues $X \ge  \mathrm{Bin}(k,q)$ (in domination): $E e^{-(X-1)} \le  e(1-q(1-1/e))^k \le  e^{1-kq(1-1/e)} < 1$ as $kq \ge  2$. Lemma 10 with $\theta  = 1$, applied to the walk continued by independent $\mathrm{Bin}(k,q)$ variables after $K_{n+1}$ boxes (as in Lemma 12): the queue dies before that with probability $\le  e^{-qJ'_n/2}$.
+
+If $K_{n+1}$ boxes are processed, they have at least $K_{n+1}m_n/2$ entries with index in $(h_n, m_n]$, with $\chi _{n+1}$ unread. As before, fewer than $m_{n+1}$ of the first $\lceil K_{n+1}m_n/2\rceil$ being $C$ has probability $\le  e^{-K_{n+1}m_n\omega _{n+1}/16}$.
+
+Sizes: $J'_n \ge  \min (\lfloor 2^{n-1}m_1/2\rfloor , 2^nK) \ge  2^{n-1}\min (\lfloor m_1/2\rfloor , K) \ge  2^{n-1}J^{*}$; and $K_{n+1}m_n\omega _{n+1}/16 \ge  m_n/2 \ge  2^{n-1}m_1/2 \ge  2^{n-1}J^{*}$. So the three errors are each $\le  e^{-qJ^{*}2^{n-1}/8}$. \hfill$\square$
+
+\section{End}
+
+\textbf{Lemma 14.} $\pi _N \ge  a$ for every $N$. \emph{Proof.} Induction: $\pi _N \ge  \pi _1 \prod _{n<N}(1-\delta _n) \ge  (3a/2)(1 - \sum _n \delta _n) \ge  (3a/2)(2/3)$ by Lemma 12, Lemma 13 and (vi) ($2^{n-1} \ge  n$). \hfill$\square$
+
+\textbf{Lemma 15.} For $N \ge  2$, $\mathtt{law}\{R \ge  K_N\} \ge  a$.
+
+\emph{Proof.} Take marks with top level $N$ and run $T_N(0)$ (the origin is central at every level). The topplings made form a legal list from $\mathtt{seedInit}\ a$: induction along the run with Lemma 6, each processed site having received a particle and not been toppled (the origin holds the seed and is processed with $\gamma  = 0$). Every processed site therefore has an active particle at some time, so it is counted by $R$. On success $K_N$ distinct level-$(N-1)$ boxes are processed, each with a processed site: $R \ge  K_N$. (For $N = 1$ the count of distinct sites gives it too.) Lemma 3 and Lemma 14. \hfill$\square$
+
+\textbf{Conclusion.} $\{R \ge  K_N\}$ is measurable (a countable union over finite sets of sites and finite lists), decreases in $N$, and $K_N \to  \infty$, so $\theta _\alpha (r) = \mathtt{law}\{R = \infty \} = \lim  \mathtt{law}\{R \ge  K_N\} \ge  a > 0$. Hence $\rho _\star  \le  r < 1$ and $r \in  [0,1)$, for all $\alpha  \in  (0,\alpha _0]$. \hfill$\square$
+
+\section*{Provenance of this text}
+
+\textbf{How the text was produced.} It was written on 24 December 2026 by AI agents run by Ahmed Bou-Rabee. The proof was written by Claude Sonnet 5.6. One repair, the strict inequality $p_n+\omega_n<1$ in Lemma 2, comes from a reading of the proof by Claude Opus 5.6.
+
+\textbf{This copy.} The checked source is a plain-text file, version 3 of the proof. The mathematics of that file was typeset here by a program which copies the words and translates the formulas. Added here are the title, the section on the statement and definitions, the three comment lines at the top, the label at the top of each page, the notice on page 1 and this section. One sentence of the source, which refers to a file of definitions, is replaced by the section on the statement and definitions, and the letter $N$ for the natural numbers in Lemma 10 is set as $\mathbb N$. Left out are the heading, the line with the version number and the notes after the proof (lists of changes between versions and an estimate of work). No statement and no proof of a lemma was changed. After readings of the typeset text some notation was changed or explained; \texttt{below-one-check.md} lists these changes. After the readings, the first paragraph of the section on the statement and definitions was replaced by one sentence that says what is proved. The SHA-256 of the source is
+\begin{center}\footnotesize\texttt{4c1b62d3bc542d3abc107319bf7134049d787b14011c9ccfc2f27552aa02f0a0}.\end{center}
+
+\textbf{What has been checked.} The readings of this proof by AI models are listed in the file \texttt{below-one-check.md} beside this text, which says for each which text it read. The statement of the theorem above also has a proof in Lean, the declaration \texttt{BelowOne\_holds}, described in the README of the folder \texttt{lean/arw-longrange}. The Lean proof does not follow this text at every step, and the Lean kernel checks the Lean proof, not this text. No person has verified the proofs in this text.
+
+\textbf{How to cite this text.} Do not cite this text as a paper by Bou-Rabee, who is not its author. Cite it as an AI-generated text, with the repository and the version date:
+\begin{verbatim}
+@misc{ai-longrange-below-one,
+  author       = {{AI-generated text, unverified}},
+  title        = {Long-range seeded activated random walk: a survival
+                  threshold below one},
+  howpublished = {\url{https://github.com/nitromannitol/ARW-Critical}},
+  note         = {Produced with AI agents run by A. Bou-Rabee.
+                  Version of 24 December 2026},
+  year         = {2026}
+}
+\end{verbatim}
+\end{document}

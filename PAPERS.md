@@ -1,13 +1,13 @@
 # Papers
 
-Every paper in this repository, 188 in all, grouped by the topics of the [README](README.md#what-is-known-by-topic) and, within each topic, by subject. The last section collects papers on more specialized questions from the physics literature. Each entry says what the paper proves and gives the date it was found and its TeX source. Most papers also have a check file, which holds the agent's own line-by-line verification. Papers marked **self-contained** prove what they use or cite only the published literature; the others may cite other papers here. The works cited are listed in the [README](README.md#references).
+Every paper in this repository, 189 in all, grouped by the topics of the [README](README.md#what-is-known-by-topic) and, within each topic, by subject. The last section collects papers on more specialized questions from the physics literature. Each entry says what the paper proves and gives the date it was found and its TeX source. Most papers also have a check file, which holds the agent's own line-by-line verification. Papers marked **self-contained** prove what they use or cite only the published literature; the others may cite other papers here. The works cited are listed in the [README](README.md#references).
 
 The papers are stored in two folders: [results](results) holds eighteen self-contained papers from 12 and 13 December 2026, and [supplementary](supplementary) holds the rest, in one folder per topic.
 
 - [1. The wired Markov chain](#1-the-wired-markov-chain) (63 papers)
 - [2. The point source](#2-the-point-source) (9 papers)
 - [3. Subcritical behavior](#3-subcritical-behavior) (9 papers)
-- [4. High dimensions and one active particle among sleepers](#4-high-dimensions-and-one-active-particle-among-sleepers) (32 papers)
+- [4. High dimensions and one active particle among sleepers](#4-high-dimensions-and-one-active-particle-among-sleepers) (33 papers)
 - [5. Regular trees](#5-regular-trees) (12 papers)
 - [6. Stochastic sandpiles](#6-stochastic-sandpiles) (17 papers)
 - [7. The abelian sandpile](#7-the-abelian-sandpile) (27 papers)
@@ -183,6 +183,7 @@ Here ARW starts with one active particle at the origin among independent sleepin
 
 - [longrange](results/11-long-range/longrange.pdf). With jump law proportional to $|x|^{-d-\alpha}$, in every dimension, $\rho_*$ has an expansion in powers of $\alpha$ to every order as $\alpha\to0$, with sharp mean-field survival asymptotics. It builds on Junge, Kaufman and Meisel (2026), Levine and Silvestri (2024), Rolla (2020), Rolla and Sidoravicius (2012) and Stauffer and Taggi (2018). (found 13 December 2026 · **self-contained** · [TeX](results/11-long-range/longrange.tex))
 - [step](supplementary/seeded-arw/step.pdf). When a jump of length $|y|$ has probability proportional to $|y|^{-d-\alpha}$, in every dimension $d\ge1$ and at every sleep rate, for all small enough tail exponents $\alpha$: the survival probability at $\rho_*+\delta$ is asymptotic to a constant times $\delta$, and at $\rho_*$ the probabilities of at least $n$ jumps and of at least $n$ visited sites are asymptotic to constants times $n^{-1/2}$. These are the mean-field exponents, even in dimension one. The paper also gives the joint scaling limit of the two counts near the threshold, and shows $\rho_*=s+s(1-s)p_2+o(\alpha^2)$ as $\alpha\to0$, where $p_2$ is the probability that the walk is back at its start after two steps. (found 14 December 2026 · **self-contained** · [TeX](supplementary/seeded-arw/step.tex) · [check](supplementary/seeded-arw/step-check.md))
+- [below-one](supplementary/seeded-arw/below-one.pdf). With jump law proportional to $|x|^{-d-\alpha}$, in every dimension $d\ge1$ and at every sleep rate, for all small $\alpha$: $\rho_*<1$, and there is a density $r<1$ at which the survival probability is positive. This is one clause of Theorem 1.1 of longrange, proved here by repeated boxes, without the expansion. It is the written companion of the proof in Lean, which does not follow the text at every step. (found 24 December 2026 · **self-contained** · [TeX](supplementary/seeded-arw/below-one.tex) · [check](supplementary/seeded-arw/below-one-check.md) · [Lean, for the theorem](lean/arw-longrange))
 
 ## 5. Regular trees
 

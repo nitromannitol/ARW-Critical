@@ -1,0 +1,102 @@
+# Long-range activated random walk: a survival threshold below one (Lean 4)
+
+[![CI](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-longrange.yml/badge.svg)](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-longrange.yml)
+[![Comparator](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-longrange-comparator.yml/badge.svg)](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-longrange-comparator.yml)
+
+> **AI-generated text, unverified.** *Long-range seeded activated random walk: a survival threshold
+> below one.* [PDF](../../supplementary/seeded-arw/below-one.pdf),
+> [source](../../supplementary/seeded-arw/below-one.tex),
+> [check file](../../supplementary/seeded-arw/below-one-check.md). Produced with AI agents run by
+> A. Bou-Rabee. Version of 24 December 2026.
+
+AI models wrote the text, and no person has verified its proofs. AI agents directed by Ahmed
+Bou-Rabee wrote the Lean statements and proofs, and the Lean kernel checks every proof in this
+folder. The Lean code is by Ahmed Bou-Rabee.
+
+## What is proved
+
+```lean
+def BelowOneStatement : Prop :=
+  ∀ d : ℕ, 1 ≤ d → ∀ lam : ℝ, 0 < lam → ∃ α₀ : ℝ, 0 < α₀ ∧ ∀ α ∈ Set.Ioc (0 : ℝ) α₀,
+    rhoStar d lam α < 1 ∧ ∃ r ∈ Set.Ico (0 : ℝ) 1, 0 < theta d lam α r
+
+theorem BelowOne_holds : BelowOneStatement
+```
+
+The statement is in `LongRange/Statements.lean`, the theorem in `LongRange/ShortClose.lean`.
+
+In words: take activated random walk on `Z^d` with sleep rate `lam`, whose jumps have law
+proportional to `|y|^(-d-α)`. Start with one active particle at the origin and, at every other site,
+one sleeping particle with probability `r`, independently. Let `theta d lam α r` be the probability
+that infinitely many sites ever hold an active particle, and `rhoStar d lam α` the infimum of the `r`
+at which it is positive. For every `d ≥ 1` and `lam > 0` there is `α₀ > 0` such that for every `α` in
+`(0, α₀]` one has `rhoStar < 1`, with survival at some density below one.
+
+The theorem has no hypothesis beyond those in the statement. A build of this folder on
+24 December 2026 compiled `LongRange` without a warning in it and reported the axioms `propext`,
+`Classical.choice` and `Quot.sound` for the theorem; `ShortClose.lean` prints them when it is
+compiled. The files of `LongRange/` contain no `sorry`, no `axiom` declaration and no
+`native_decide`. On the same files the checks in `scripts/` passed, and so did `lake comparator`, run
+on a local machine: it compares the theorem with a restatement in `LongRangeAudit/` which imports
+only Mathlib.
+
+## What is not proved
+
+The statement is one bound of the text *Seeded activated random walk with power-law steps as the
+exponent tends to zero* ([longrange](../../results/11-long-range/longrange.pdf)). Of that text only this bound is formalized, and none
+of its scaling theorems. `Statements.lean` also defines, as propositions, `LocalizationStatement`,
+`SecondOrderStatement`, `AllOrdersStatement`, `SusceptibilityStatement`, `MainStatement`,
+`MeanFieldStatement`, `TailStatement`, `CriticalTailStatement`, `CriticalSurvivalStatement` and
+`ScaleStatement`. None of them is proved here. (`MainStatement` is a conjunction which has
+`BelowOneStatement` as one of its parts.)
+
+The proof is not the proof of that text. It runs repeated boxes and does not use an asymptotic
+expansion of the threshold.
+
+## Lemmas of `below-one.pdf` and theorems in Lean
+
+All files are in `LongRange/`; each theorem is in the file of the same name without `_holds`, and the
+statements of these steps are in `ShortPieces.lean` (`WalkMassPiece`: in `Walk.lean`).
+
+| Step of the text | Lean theorem | How Lean differs from the text |
+|---|---|---|
+| Lemma 1(a), (b), mass of the step law | `WalkMassPiece_holds` | proved for `α` in `(0, 1/4]`; shells of constant largest coordinate |
+| Lemma 1(c), tail of the step law | `WalkTailPiece_holds` | proved for `α` in `(0, 1/4]`; cosets of `m Z^d` instead of dyadic shells |
+| Choice of `α₀` | `SmallPiece_holds` | |
+| Lemma 2, splitting | `SplitPiece_holds` | |
+| Lemma 3, the marks have the law of the model | `EnvPiece_holds` | |
+| Lemma 4, where a jump lands | `LandPiece_holds`, `EntrancePiece_holds` | |
+| Lemmas 5, 10, 11, adaptive reading, queue, binomial | `PotentialPiece_holds` | one lemma on a potential |
+| Lemma 6, one arrival | `ArrivalPiece_holds`, `HitPiece_holds` | |
+| Lemma 7(a), where the processed sites lie | `ConfineOnePiece_holds`, `ConfineUpPiece_holds` | |
+| Lemma 7, trials are well defined | `LocalOnePiece_holds`, `LocalUpPiece_holds` | |
+| Lemma 8, same law everywhere | none | not formalized as stated: the induction carries a lower bound for every central entrance |
+| Lemma 9, growth | `GrowthPiece_holds` | |
+| Lemma 12, level one | `SurvivePiece_holds`, `LevelOneCountPiece_holds` | |
+| Lemma 13, one level up | `BoxesPiece_holds`, `BoxesCountPiece_holds` | |
+| Lemma 14, all levels | inside `belowOne_of_shortPieces` | |
+| Lemma 15, the range is large | `RunOnePiece_holds`, `RunUpPiece_holds` | |
+| Trials are measurable | `TrialMeasurablePiece_holds` | not a separate step in the text |
+| Conclusion | `EndPiece_holds` | |
+
+The root is `belowOne_of_shortPieces` in `ShortRoot.lean`, which derives the statement from the steps;
+`ShortClose.lean` supplies them.
+
+## Libraries
+
+Lean `leanprover/lean4:v4.35.0-rc2`, Mathlib, and the libraries on activated random walk named in
+`NOTICE.md`, which also lists the commits and the code taken or adapted from them.
+
+## Related results
+
+The following concern activated random walk with particles placed independently at a given density,
+which is not the model with one active seed used here. From their abstracts:
+
+- A. Asselah, N. Forien and A. Gaudillière, arXiv:2210.04779: for simple random walk on `Z^d`, the
+  critical density is less than one in every dimension and for every sleep rate.
+- N. Forien and A. Gaudillière, arXiv:2203.02476: the critical density on `Z^d` is less than one for a
+  small sleep rate, in every dimension.
+- L. Taggi, arXiv:1712.05292: it is less than one for every sleep rate on `Z^d` with `d ≥ 3`, and on
+  graphs where the walk is transient.
+- A. Stauffer and L. Taggi, arXiv:1512.02397: results on vertex-transitive graphs, among them that it
+  is less than one for every sleep rate where simple random walk has positive speed.
