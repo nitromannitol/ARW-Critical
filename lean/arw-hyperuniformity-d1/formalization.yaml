@@ -1,0 +1,111 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Sublinear number variance for activated random walk on the line"
+  description: >-
+    A Lean 4 / Mathlib formalization of Theorems 1.1 and 1.2 of the AI-generated text
+    "Sublinear number variance for stationary activated random walk on the line". For activated
+    random walk on Z with any sleep rate, under the limit of the laws of the stabilized
+    configuration on finite sets, the variance of the number of particles in {1, ..., n} is at most
+    C n^{2 beta} with beta < 1/2, with exponential tails in every finite domain and in the limit.
+    The limit is shown to exist along every exhaustion in every dimension. Continuous time is not
+    formalized.
+  authors:
+  - "Ahmed Bou-Rabee"
+  responsible_maintainers:
+  - "Ahmed Bou-Rabee"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.PR"]
+  msc2020: ["60K35", "82C22", "82C26"]
+
+sources:
+- title: "Sublinear number variance for stationary activated random walk on the line"
+  authors:
+  - "AI-generated text, unverified"
+  type: other
+  id: "https://github.com/nitromannitol/ARW-Critical"
+  location: "results/03-hyperuniformity-in-one-dimension/hyperuniformity.tex and hyperuniformity.pdf in this repository, at commit e294144055a882bf11858ae791358c2bd2fd735d"
+  relationship: formalizes
+  note: >-
+    AI-generated text, unverified. No person has verified its proofs. README.md compares the
+    statements.
+
+status:
+  scope: >-
+    Theorem 1.1 (dimension one, every sleep rate and every wired limit) and Theorem 1.2 (every
+    dimension), for the law defined through the jump chain. Not covered: activated random walk in
+    continuous time. The audit states only the power bound on the variance, its consequence
+    Var(N_n)/n -> 0 and the existence of the limit.
+  sorry_count: 0
+  sorry_count_scope: "the HyperuniformD1 library"
+  comparator_challenge_sorry_count: 3
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: "ArwHyper.Wired.fluctuations_closed"
+    file: "HyperuniformD1/Wired/Main.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "HyperuniformD1Audit/comparator.json"
+    literature_dependencies: []
+  - declaration: "ArwHyper.Wired.wired_closed"
+    file: "HyperuniformD1/Wired/Main.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    literature_dependencies: []
+  - declaration: "ArwHyper.hyperuniform_closed"
+    file: "HyperuniformD1/Main.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "HyperuniformD1Audit/comparator.json"
+    literature_dependencies: []
+
+automation:
+  methods:
+  - method: "agent"
+    models:
+    - "claude-opus-5-6"
+    - "claude-sonnet-5-6"
+    - "claude-opus-5-5"
+    framework: "Claude Code (Anthropic)"
+    tool_setup: >-
+      AI agents directed by Ahmed Bou-Rabee wrote the Lean statements and proofs, with Lake builds
+      under the pinned Lean toolchain and Mathlib revision.
+    cost:
+      wall_time: "not tracked"
+      spend_usd: "not tracked"
+      hardware: "local Linux machine"
+  spend_usd: "not tracked"
+
+fidelity:
+  divergences: >-
+    The law on a finite set is defined through the jump chain, not in continuous time. The library's
+    limit runs along all finite sets ordered by inclusion; the audited statements run along the
+    intervals {-N, ..., N}. The audit states the variance bound of Theorem 1.1 for {1, ..., n} under
+    the limit, without the tail bounds and the finite domains. README.md lists the differences.
+
+review:
+  status: "unreviewed"
+  reviewers: []
+  notes: >-
+    No person has read the argument, and no person has compared the Lean statements with the text
+    or with the literature.
+
+alignment:
+  namespace: ArwHyper
+  statements:
+  - source: "Theorem 1.1, tail and variance bounds"
+    lean: "Wired.fluctuations_closed"
+    status: "proved"
+  - source: "Theorem 1.2, the limit along every exhaustion"
+    lean: "Wired.wired_closed"
+    status: "proved"
+  - source: "consequence of Theorem 1.1, the variance is o(n)"
+    lean: "hyperuniform_closed"
+    status: "proved"
