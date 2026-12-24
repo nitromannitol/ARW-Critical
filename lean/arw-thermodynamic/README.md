@@ -3,49 +3,78 @@
 [![CI](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-thermodynamic.yml/badge.svg)](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-thermodynamic.yml)
 [![Comparator audit](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-thermodynamic-comparator.yml/badge.svg)](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-thermodynamic-comparator.yml)
 
-A formalization in Lean 4 with Mathlib. Author: Ahmed Bou-Rabee. It formalizes the main theorem of this text in every
-`d ≥ 1`, for activated random walk and for the stochastic sandpile:
+A formalization in Lean 4 with Mathlib of the main theorem of this text:
 
 > **AI-generated text, unverified.** *A limiting density and exponential concentration for the driven stochastic
 > sandpile.* [PDF](../../results/01-density-conjecture/thermodynamic.pdf),
 > [source](../../results/01-density-conjecture/thermodynamic.tex).
 
 AI models wrote the text, and no person has verified its proofs. AI agents directed by Ahmed Bou-Rabee wrote the Lean
-statements and proofs, and the Lean kernel checks every proof in this folder. What is checked is the two theorems stated
-below, and not every remark of the text (see [What neither theorem says](#what-neither-theorem-says)).
+statements and proofs, and the Lean kernel checks every proof in this folder.
 
-## Activated random walk
+Drop particles one at a time at random sites of a cube, let the system settle after each one, and remove the particles that
+leave the cube. After a long time the number of particles fluctuates around a typical value. The theorems say that this
+number, divided by the volume, is close to a constant when the cube is large. The probability of a deviation of fixed size
+is exponentially small in the volume.
 
-**The model.** Activated random walk on a finite set `V ⊂ ℤ^d`. An active particle jumps to a uniformly chosen nearest
-neighbour at rate 1. When it is alone on its site, it also falls asleep at rate `λ > 0`. A sleeping particle does not
-move, and it wakes when another particle arrives. A particle which leaves `V` is removed. One step of the
-*driven chain* adds an active particle at a uniformly chosen site of `V` and lets the system settle; a state records
-which sites hold a sleeper.
+This is proved for two models, activated random walk and the stochastic sandpile, in every dimension `d ≥ 1`. Nothing is
+assumed. For activated random walk the constant is identified with a critical density, which is defined from finite boxes.
+The density conjecture asks for this identification; [Scope](#scope) says what is left open about `ρ_c`. **For the sandpile the constant is not identified with a
+critical density.**
 
-### The theorem
+## The paper
 
-Let `d ≥ 1` and `0 < λ < ∞`, let `C_n = {0, …, n−1}^d`, let `N` be the number of particles, and let `ρ_c` be the
-fixation threshold `rhoC` of [`arw-density`](../arw-density#the-critical-density), which is defined from finite boxes.
-Then `ρ_c` lies in `[0, 1]`, and for every `n ≥ 1` the driven chain on `C_n` has exactly one stationary law `π_n`. For
-every `δ > 0` there are `c > 0` and `n_0 ≥ 1` such that for all `n ≥ n_0`
+Both models live on a finite set `V ⊂ ℤ^d`, and every site of `V` holds some number of particles. Both have a *driven
+chain*. One step of it adds a particle at a uniformly chosen site of `V` and lets the system settle. After each step a site
+holds at most one particle, so a state of the chain records which sites are occupied. A law on these states is *stationary*
+if one step of the chain does not change it.
+
+Below, `C_n = {0, …, n−1}^d` is the cube of side `n`, and `N` is the number of particles in it.
+
+### Activated random walk
+
+An active particle jumps to a uniformly chosen nearest neighbour at rate 1. When it is alone on its site, it also falls
+asleep at rate `λ > 0`. A sleeping particle does not move, and it wakes when another particle arrives. A particle that
+leaves `V` is removed. The driven chain adds an active particle, and the system has settled when every particle is asleep.
+
+The *critical density* `ρ_c` is defined from finite boxes. Put independent Poisson(`r`) numbers of active particles on the
+sites of `[−n, n]^d` and let the system settle. Count the jumps and sleep attempts at the origin. The number `ρ_c` is the
+supremum of the `r` for which this count stays bounded in probability as `n` grows.
+
+**Theorem 1.** Let `d ≥ 1` and `0 < λ < ∞`. Then `ρ_c` lies in `[0, 1]`. For every `n ≥ 1` the driven chain on `C_n` has
+exactly one stationary law `π_n`. For every `δ > 0` there are `c > 0` and `n_0 ≥ 1` such that for all `n ≥ n_0`
 
     π_n( |N / n^d − ρ_c| > δ ) ≤ exp(−c n^d).
 
-The constants depend on `d`, `λ` and `δ`. The text takes the cube `{1, …, n}^d`, a translate of `C_n`.
+The constants `c` and `n_0` depend on `d`, `λ` and `δ`.
 
-**The density is `ρ_c`.** The text proves that some density `ρ` exists and calls its identification with a critical
-density a separate problem. Here `ρ = ρ_c`: the identification uses the theorem `density_conjecture_holds` of
-[`arw-density`](../arw-density).
+### The stochastic sandpile
 
-### The statement in Lean
+A site with at least two particles *topples*: two of its particles jump, each to an independent uniformly chosen nearest
+neighbour. A particle that leaves `V` is removed. The system has settled when no site holds two particles.
 
-`DensityTheoremAll` in [`Thermodynamic/Statements.lean`](Thermodynamic/Statements.lean), namespace `ArwThermodynamic`;
-[`ArwThermodynamic.densityTheoremAll`](Thermodynamic/Main.lean) proves it.
+**Theorem 2.** Let `d ≥ 1`. There is a number `ρ` in `[0, 1]`, depending on `d` only, with the following properties. For
+every `n ≥ 1` the driven chain on `C_n` has exactly one stationary law `π_n`. For every `δ > 0` there are `c > 0` and
+`n_0 ≥ 1` such that for all `n ≥ n_0`
+
+    π_n( |N / n^d − ρ| > δ ) ≤ exp(−c n^d).
+
+The constants `c` and `n_0` depend on `d` and `δ`.
+
+**It is not claimed that `ρ` is a critical density of the sandpile**, neither a fixation threshold nor any other. The text
+calls such an identification a separate problem, and it is one here too. The identification in Theorem 1 does not carry
+over.
+
+## The main theorems in Lean
+
+| Theorem | Statement in Lean | Proved by | File |
+| --- | --- | --- | --- |
+| 1 | `ArwThermodynamic.DensityTheoremAll` | `ArwThermodynamic.densityTheoremAll` | [`Thermodynamic/Main.lean`](Thermodynamic/Main.lean) |
+| 2 | `ArwThermodynamic.Sandpile.SandpileDensityTheorem` | `ArwThermodynamic.Sandpile.sandpileDensityTheorem` | [`Thermodynamic/Sandpile/Main.lean`](Thermodynamic/Sandpile/Main.lean) |
+
+The statement for activated random walk is in [`Thermodynamic/Statements.lean`](Thermodynamic/Statements.lean):
 
 ```lean
-def IsStationary (d : ℕ) (lam : ℝ) (V : Finset (Site d)) (p : (V → Bool) → ℝ) : Prop :=
-  (∀ x, 0 ≤ p x) ∧ ∑ x, p x = 1 ∧ driven d lam V p = p
-
 def DensityTheoremAll : Prop :=
   ∀ (d : ℕ) (lam : ℝ), 1 ≤ d → 0 < lam →
     (rhoC d lam : ℝ) ∈ Set.Icc (0 : ℝ) 1 ∧
@@ -56,48 +85,8 @@ def DensityTheoremAll : Prop :=
             ≤ Real.exp (-c * (n : ℝ) ^ d)
 ```
 
-`driven`, `cube`, `occ` and `rhoC` are those of [`arw-density`](../arw-density). `DensityTheorem` and `densityTheorem` are
-the same statement for `d ≥ 2`; other folders use them.
-
-### The steps of the Lean proof
-
-1. The density concentrates along one sequence of cubes (`FirstARWAll_proved` in [`arw-stacks`](../arw-stacks)).
-2. From that sequence to all cubes, with the rate `exp(−c n^d)` (`ThermoARWAll_holds` in `arw-stacks`).
-3. The terminal law of the representation by stacks is the law `π_V` of the sleeping particles when one active particle
-   starts at every site of `V` (`StatWired_holds`).
-4. The number to which the density concentrates is `ρ_c` (`RhoIdent_holds`, from `density_conjecture_holds`).
-5. `π_V` is the only stationary law of the driven chain (`driven_stationary` of `arw-density`).
-
-In `d = 1` the estimates of steps 1 and 2 use other sizes of the cubes; the steps are the same.
-
-The steps of the Lean proof have not been compared one by one with those of the text.
-
-## The stochastic sandpile
-
-**The model.** The stochastic sandpile on a finite set `V ⊂ ℤ^d`. A site with at least two particles topples: two of
-its particles jump, each to an independent uniformly chosen nearest neighbour, and a particle which leaves `V` is
-removed. A configuration is stable if no site holds two particles. One step of the *driven chain* adds a particle at a
-uniformly chosen site of `V` and topples until the configuration is stable.
-
-### The theorem
-
-Let `d ≥ 1`. There is a number `ρ` in `[0, 1]`, depending on `d` only, such that for every `n ≥ 1` the driven chain on
-`C_n` has exactly one stationary law `π_n`, and for every `δ > 0` there are `c > 0` and `n_0 ≥ 1` such that for all
-`n ≥ n_0`
-
-    π_n( |N / n^d − ρ| > δ ) ≤ exp(−c n^d).
-
-The constants `c` and `n_0` depend on `d` and `δ`.
-
-**It is not claimed that `ρ = ρ_c`.** The number `ρ` is not identified with a critical density of the sandpile, neither
-with a fixation threshold nor with any other. The text calls such an identification a separate problem, and it is one
-here too. What is proved for activated random walk above does not carry over.
-
-### The statement in Lean
-
-`SandpileDensityTheorem` in [`Thermodynamic/Sandpile/Statements.lean`](Thermodynamic/Sandpile/Statements.lean),
-namespace `ArwThermodynamic.Sandpile`;
-[`ArwThermodynamic.Sandpile.sandpileDensityTheorem`](Thermodynamic/Sandpile/Main.lean) proves it.
+The statement for the sandpile is in
+[`Thermodynamic/Sandpile/Statements.lean`](Thermodynamic/Sandpile/Statements.lean):
 
 ```lean
 def SandpileDensityTheorem : Prop :=
@@ -109,79 +98,82 @@ def SandpileDensityTheorem : Prop :=
           ≤ Real.exp (-c * (n : ℝ) ^ d)
 ```
 
-`IsStationary` and the driven chain of the sandpile are defined in the same file: `step` topples one unstable site,
-`ends m y` is the probability that toppling from `m` ends with the occupied sites `y`, and `driven` adds one particle at
-a uniform site.
+**How to read them.**
 
-### The steps of the Lean proof
+* A state `x` tells for every site whether it is occupied, and `occ x` is the number of occupied sites. `p x` is the
+  probability of `x`, so the sum is the probability of a deviation larger than `δ`.
+* `IsStationary` says that `p` is a probability law that one step of the driven chain does not change. Each of the two
+  statement files has its own version, for its own model.
+* `cube d n` is `C_n`, and `rhoC` is `ρ_c`. Both are defined in [`arw-density`](../arw-density), as is the driven chain of
+  activated random walk. The driven chain of the sandpile is defined in the statement file.
+* The definition of the sandpile topples one site at a time, in an order that is fixed but not specified.
 
-1. The density concentrates along one sequence of cubes (`FirstSSM_proved` in [`arw-stacks`](../arw-stacks)).
-2. From that sequence to all cubes, with the rate `exp(−c n^d)` (`ThermoSSM_holds` in `arw-stacks`).
-3. The terminal law of the representation by stacks is a stationary law of the driven chain (`statInvariant_holds`).
-4. The driven chain has at most one stationary law (`stationaryUnique_holds`).
+`ArwThermodynamic.DensityTheorem` is Theorem 1 for `d ≥ 2` only. Other folders of this repository use it.
 
-In `d = 1` the estimates of steps 1 and 2 use other sizes of the cubes; the steps are the same.
+## All numbered results
+
+| Text | Lean | Content |
+| --- | --- | --- |
+| Theorem 1.1, activated random walk | `densityTheoremAll` | Theorem 1, which also says that the constant is `ρ_c` |
+| Theorem 1.1, the stochastic sandpile | `sandpileDensityTheorem` | Theorem 2 |
+
+**The steps of the Lean proof.** Both proofs represent the system by a stack of random instructions at every site.
+
+| Step | Activated random walk | Stochastic sandpile |
+| --- | --- | --- |
+| The density concentrates along one sequence of cubes | `FirstARWAll_proved` | `FirstSSM_proved` |
+| It concentrates along all cubes, with the rate `exp(−c n^d)` | `ThermoARWAll_holds` | `ThermoSSM_holds` |
+| The final law of the stacks is a law of the original model | `StatWired_holds` | `statInvariant_holds` |
+| The constant is `ρ_c` | `RhoIdent_holds` | not claimed |
+| There is only one stationary law | `driven_stationary` | `stationaryUnique_holds` |
+
+* The first two steps are proved in [`arw-stacks`](../arw-stacks). In `d = 1` their estimates use other sizes of the cubes.
+* In the third step, the law for activated random walk is that of the sleeping particles when one active particle starts at
+  every site. For the sandpile it is a stationary law of the driven chain.
+* The fourth step uses the theorem `density_conjecture_holds` of [`arw-density`](../arw-density), and `driven_stationary`
+  is also proved there.
 
 The steps of the Lean proof have not been compared one by one with those of the text.
 
-## What neither theorem says
+## Scope
 
-* For the sandpile, nothing identifies `ρ` with a critical density; in particular `ρ = ρ_c` is not claimed.
-* Cubes only, and no values of `c` and `n_0`.
-* Nothing on either process in continuous time, and nothing for `λ = ∞`. `ρ_c` is defined from finite boxes.
-* No person has checked the text.
+* The text states that some density `ρ` exists for both models, and calls its identification with a critical density a
+  separate problem. The Lean theorem makes this identification for activated random walk only.
+* For the sandpile, nothing identifies `ρ` with a critical density. In particular `ρ = ρ_c` is not claimed.
+* `ρ_c` is defined from finite boxes. That it equals the fixation threshold of the system on `ℤ^d` in continuous time is
+  **not formalized**.
+* The text takes the cube `{1, …, n}^d`, a translate of `C_n`.
+* Only cubes are treated, and no values of `c` and `n_0` are given.
+* Nothing is said on either process in continuous time, and nothing for `λ = ∞`.
+* What is checked is the two theorems above, and not every remark of the text. No person has checked the text.
 * No claim of novelty is made.
 
-## Relation to the literature
+**Relation to the literature.** For activated random walk the question is the density conjecture. The README of
+[`arw-density`](../arw-density) gives its sources; see also the paper of L. Levine and V. Silvestri listed below.
 
-For activated random walk the question is the density conjecture; see [Credit](../arw-density#credit) in the README of
-`arw-density`, and L. Levine and V. Silvestri, *Universality conjectures for activated random walk*, Probab. Surv. 21
-(2024), 1-27, [arXiv:2306.01698](https://arxiv.org/abs/2306.01698). Convergence in probability of the density on lattice
-cubes, for every `d ≥ 1` and every finite sleep rate, is also stated by Y. Shmalo, *The density and hockey-stick limits
-for activated random walk on lattice cubes*, [10.5281/zenodo.25160335](https://doi.org/10.5281/zenodo.25160335),
-Theorem 1. We have not checked that proof. No person has compared the Lean statement with the literature.
+Convergence in probability of the density on lattice cubes, for every `d ≥ 1` and every finite sleep rate, is also stated
+by Y. Shmalo, *The density and hockey-stick limits for activated random walk on lattice cubes*,
+[10.5281/zenodo.25160335](https://doi.org/10.5281/zenodo.25160335), Theorem 1. We have not checked that proof.
 
-## Where to read
+## Checking the proofs
 
-* `Thermodynamic/Statements.lean` and `Thermodynamic/Sandpile/Statements.lean`: the two statements.
-* `Thermodynamic/Root.lean` and `Thermodynamic/Sandpile/Root.lean`: the proofs that the steps 3 and 4 give the
-  theorems.
-* [`arw-stacks`](../arw-stacks): the representation by stacks of instructions and the lemmas on it.
-* [`ArwThermodynamicAudit/`](ArwThermodynamicAudit/README.md): the theorems restated using only Mathlib.
-  `./scripts/run_comparators.sh` checks with [leanprover/comparator](https://github.com/leanprover/comparator) that the
-  library proves them.
+* The theorems have no hypotheses beyond `d ≥ 1` and, for activated random walk, `λ > 0`.
+* The library contains no `sorry`. Its theorems use only the axioms `propext`, `Classical.choice` and `Quot.sound`.
+* [`ArwThermodynamicAudit/`](ArwThermodynamicAudit/README.md) restates the two theorems using only Mathlib. It adds the
+  statement that `ρ_c > 0`. Its file `Challenge.lean` has three intentional `sorry`s, one for each statement to be proved.
+* [leanprover/comparator](https://github.com/leanprover/comparator) checks that the library proves exactly these
+  statements.
+* The CI workflow builds this library and `arw-stacks`, checks the axioms and rejects warnings in both.
 
-The theorems have no hypotheses beyond `d ≥ 1` and, for activated random walk, `λ > 0`. They use only the axioms `propext`, `Classical.choice` and
-`Quot.sound`.
+To run the comparator, which needs bubblewrap:
 
-## Libraries used
+```bash
+./scripts/run_comparators.sh
+```
 
-[`arw-stacks`](../arw-stacks), the folder beside this one, as a path requirement; it requires
-[`arw-density`](../arw-density), which requires [`arw-monotonicity`](../arw-monotonicity), in the same way. Mathlib at
-`065356127b1d`, and [Lattice-Probability](https://github.com/nitromannitol/Lattice-Probability) at commit
-`22677ece398a7f064de9d76424a64e118ff97f79`.
+## Building
 
-## How this was made
-
-The Lean code of this library was written with AI assistance, using models from Anthropic (Claude).
-No person has read the argument, and no person has yet compared the Lean statements with the literature.
-
-## Credit
-
-* The identification of the density with `ρ_c` is the theorem of [`arw-density`](../arw-density); the credit for the
-  conjecture and for the facts which that theorem uses is given in its [README](../arw-density#credit).
-* N. Forien, *A new proof of superadditivity and of the density conjecture for Activated Random Walks on the line*,
-  [arXiv:2502.02579](https://arxiv.org/abs/2502.02579): the method of the monotonicity in the domain.
-* L. Levine and F. Liang, *Exact sampling and fast mixing of activated random walk*, Electron. J. Probab. 29 (2024),
-  [arXiv:2110.14008](https://arxiv.org/abs/2110.14008): the stationary law from one particle per site.
-* The facts used from the libraries: see the READMEs of [`arw-density`](../arw-density) and
-  [`arw-monotonicity`](../arw-monotonicity).
-
-## Build
-
-Lean `leanprover/lean4:v4.35.0-rc2` and Mathlib `065356127b1d`.
-
-From this folder:
+Lean `leanprover/lean4:v4.35.0-rc2` and Mathlib `065356127b1d`. From this folder:
 
 ```bash
 lake exe cache get
@@ -189,11 +181,45 @@ lake build Thermodynamic ArwStacks
 python3 -I scripts/check_axioms.py
 ```
 
-Apart from the intentional `sorry`s of `ArwThermodynamicAudit/Challenge.lean`, the files of this folder and of
-`arw-stacks` build without warnings. The other libraries give three warnings, which are not changed here:
-in `ArwMonotonicity/Sampling.lean` an unreferenced variable name, in `ArwMonotonicity/Root.lean` a deprecated lemma
-name, and in `ArwMonotonicity/BeforeCone.lean` an unused simp argument.
+Three folders of this repository are needed beside this one. [`arw-stacks`](../arw-stacks) requires
+[`arw-density`](../arw-density), which requires [`arw-monotonicity`](../arw-monotonicity). The libraries also use
+[Lattice-Probability](https://github.com/nitromannitol/Lattice-Probability) at commit
+`22677ece398a7f064de9d76424a64e118ff97f79`.
 
-## Licence
+The required library `arw-monotonicity` gives three warnings: in `Sampling.lean` an unreferenced variable name, in
+`Root.lean` a deprecated lemma name, and in `BeforeCone.lean` an unused simp argument.
 
-Apache 2.0, see `LICENSE`.
+## Repository layout
+
+| Path | Content |
+| --- | --- |
+| `Thermodynamic/Statements.lean`, `Main.lean` | the statement and the theorem for activated random walk |
+| `Thermodynamic/Sandpile/Statements.lean`, `Main.lean` | the same for the stochastic sandpile |
+| `Thermodynamic/Root.lean`, `Thermodynamic/Sandpile/Root.lean` | the proofs that the steps give the theorems |
+| `ArwThermodynamicAudit/` | the theorems restated using only Mathlib |
+| `scripts/` | the checks that CI runs |
+
+## How this was built
+
+The Lean code was written with AI assistance, using models from Anthropic (Claude), under the direction of Ahmed
+Bou-Rabee. Every proof is checked by the Lean kernel. No person has read the argument, and no person has yet compared the
+Lean statements with the literature.
+
+## Authors and citation
+
+The author of the formalization is Ahmed Bou-Rabee.
+
+* The identification of the density with `ρ_c` is the theorem of [`arw-density`](../arw-density). Its README gives the
+  credit for the conjecture and for the facts that the theorem uses.
+* L. Levine and V. Silvestri, *Universality conjectures for activated random walk*, Probab. Surv. 21 (2024), 1-27,
+  [arXiv:2306.01698](https://arxiv.org/abs/2306.01698).
+* N. Forien, *A new proof of superadditivity and of the density conjecture for Activated Random Walks on the line*,
+  [arXiv:2502.02579](https://arxiv.org/abs/2502.02579): the method of the monotonicity in the domain.
+* L. Levine and F. Liang, *Exact sampling and fast mixing of activated random walk*, Electron. J. Probab. 29 (2024),
+  [arXiv:2110.14008](https://arxiv.org/abs/2110.14008): the stationary law from one particle per site.
+* The facts used from the libraries: see the READMEs of [`arw-density`](../arw-density) and
+  [`arw-monotonicity`](../arw-monotonicity).
+
+## License
+
+Apache 2.0, see [`LICENSE`](LICENSE).
