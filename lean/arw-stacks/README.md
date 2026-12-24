@@ -1,13 +1,13 @@
 # Activated random walk with two-sided stacks, in Lean 4
 
-A library in Lean 4 with Mathlib. Author: Ahmed Bou-Rabee. It holds the lemmas which the proof of
-[`arw-incompressibility`](../arw-incompressibility) takes from a representation of activated random walk by two-sided
+A library in Lean 4 with Mathlib. Author: Ahmed Bou-Rabee. It holds the lemmas which the proofs of
+[`arw-incompressibility`](../arw-incompressibility) and [`arw-thermodynamic`](../arw-thermodynamic) take from a representation of activated random walk by two-sided
 stacks of instructions on a finite set: the terminal law, the bounds on the Green function of the cube, the net of
-potentials, and the estimate for events which depend on disjoint cubes.
+potentials, the estimate for events which depend on disjoint cubes, and the concentration of the density on cubes.
 
 The folder states no result of its own. What is proved for whom, and which statements have been compared with Mathlib
-only, is said in the folder which uses it. It has no `sorry` and no axiom beyond `propext`, `Classical.choice` and
-`Quot.sound`, and it is built and checked by the checks of that folder.
+only, is said in the folders which use it. It has no `sorry` and no axiom beyond `propext`, `Classical.choice` and
+`Quot.sound`, and it is built and checked by the checks of those folders.
 
 AI agents directed by Ahmed Bou-Rabee wrote the Lean statements and proofs. No person has read the argument, and no
 person has yet compared the statements with the literature.

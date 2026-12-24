@@ -129,7 +129,7 @@ From this folder:
 
 ```bash
 lake exe cache get
-lake build
+lake build Incompressibility ArwStacks
 python3 -I scripts/check_axioms.py
 ```
 
