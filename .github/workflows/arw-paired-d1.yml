@@ -1,0 +1,67 @@
+name: arw-paired-d1
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lean/arw-paired-d1/**'
+      - 'lean/arw-stacks/**'
+      - 'lean/arw-density/**'
+      - 'lean/arw-monotonicity/**'
+      - 'lean/arw-point-source/**'
+      - 'lean/arw-thermodynamic/**'
+      - '.github/workflows/arw-paired-d1.yml'
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: lean/arw-paired-d1
+
+jobs:
+  build:
+    name: Build, warnings, axioms
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Lean and fetch the Mathlib cache
+        uses: leanprover/lean-action@v1
+        with:
+          build: false
+          lake-package-directory: lean/arw-paired-d1
+          use-mathlib-cache: false
+          use-github-cache: false
+
+      - name: Fetch the Mathlib cache, up to three tries
+        shell: bash
+        run: |
+          for i in 1 2 3; do
+            if lake exe cache get; then exit 0; fi
+            echo "The download of the Mathlib cache failed (try $i of 3)."
+            sleep 60
+          done
+          exit 1
+
+      - name: Forbidden tokens
+        run: python3 -I scripts/forbidden.py PairedD1 PairedD1.lean ../arw-stacks/ArwStacks ../arw-stacks/ArwStacks.lean ../arw-point-source/ArwPoint ../arw-thermodynamic/Thermodynamic
+
+      - name: Build, with no warning in this repository
+        shell: bash
+        run: |
+          set -o pipefail
+          lake build 2>&1 | tee build.log
+          if grep -E '^(warning|error): ([^ :]*/)?(ArwStacks|PairedD1)[./]' build.log; then
+            echo "The build must have no warnings and no errors."
+            exit 1
+          fi
+
+      - name: Axioms of every theorem
+        run: python3 -I scripts/check_axioms.py
+
+      - name: Challenge and solution state the same theorems
+        run: python3 -I scripts/check_pair.py
