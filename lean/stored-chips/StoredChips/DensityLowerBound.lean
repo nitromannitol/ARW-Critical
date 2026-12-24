@@ -46,7 +46,7 @@ private lemma ends_up (x : Heights R V) (i : V) (hi : x i = 0) :
         (PMF.uniformOfFintype (Fin ((s.1 hex.choose : ℕ) + 1 - k) → Fin d × Bool)).map fun e =>
           receive s hex.choose k e := by
       unfold StoredChips.step
-      rw [dif_pos hex]
+      rw [dite_eq_left hex]
     have key : ∀ j : V, j = i → R.K 0 1 ≤ ((R.K (s.1 j)).bind fun k =>
         (PMF.uniformOfFintype (Fin ((s.1 j : ℕ) + 1 - k) → Fin d × Bool)).map fun e =>
           receive s j k e) (Function.update x i 1, 0) := by
@@ -62,7 +62,7 @@ private lemma ends_up (x : Heights R V) (i : V) (hi : x i = 0) :
         have hc : (fun e : Fin ((s.1 j : ℕ) + 1 - (1 : Fin (R.B + 1))) → Fin d × Bool =>
             receive s j 1 e) = Function.const _ (Function.update x j 1, 0) := by
           funext e
-          haveI : IsEmpty (Fin ((s.1 j : ℕ) + 1 - (1 : Fin (R.B + 1)))) := by
+          have : IsEmpty (Fin ((s.1 j : ℕ) + 1 - (1 : Fin (R.B + 1)))) := by
             rw [hz]
             infer_instance
           refine Prod.ext rfl (funext fun y => ?_)
@@ -135,9 +135,9 @@ private lemma mean_site (p : Heights R V → ℝ) (hp0 : ∀ x, 0 ≤ p x) (hp1 
     rw [hq, Finset.sum_filter]
     refine Finset.sum_le_sum fun x _ => ?_
     by_cases h : x i = 0
-    · rw [if_neg (not_not_intro h)]
+    · rw [ite_eq_right (not_not_intro h)]
       exact mul_nonneg (hp0 x) (Nat.cast_nonneg _)
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       have h1 : 1 ≤ (x i : ℕ) := by
         refine Nat.one_le_iff_ne_zero.2 fun h0 => h (Fin.ext ?_)
         rw [h0, Fin.val_zero]
@@ -178,7 +178,7 @@ theorem SP7_holds (h5 : P5b) : SP7 := by
   obtain ⟨hinv, hp0, hp1, -⟩ := h5 R d (cube d n) hne
   set p := statVec R (cube d n) with hp
   set μ := (gridNet d (cube d n)).stat (nuK R (cube d n)) with hμ
-  haveI : IsZeroOrProbabilityMeasure μ := by
+  have : IsZeroOrProbabilityMeasure μ := by
     rw [hμ]
     unfold HeightStacks.Net.stat HeightStacks.Net.lawF
     infer_instance

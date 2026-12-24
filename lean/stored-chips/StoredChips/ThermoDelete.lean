@@ -74,7 +74,7 @@ theorem Delete_of {β : Measure (Seq Ht)}
         = walk d U i.1 j.1 := by
       rw [← hW]
       unfold HeightStacks.gridNet HeightStacks.Net.restrict
-      convert Restr.P_restrict (ArwStacks.gridNet d U) _ i j <;> rfl
+      convert Restr.P_restrict (ArwStacks.gridNet d U) _ i j
     simp only [Matrix.submatrix_apply, Matrix.sub_apply, Matrix.one_apply,
       EmbeddingLike.apply_eq_iff_eq, hP, walk, Matrix.of_apply, he]
   rw [hW, hM, Matrix.det_submatrix_equiv_self, hL, ← hA] at key

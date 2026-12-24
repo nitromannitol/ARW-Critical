@@ -148,7 +148,7 @@ theorem S1c2_holds
         = ⋂ w : Z, resEnv (h w.1 w.2) ⁻¹' F w.1 :=
       (Set.iInter_subtype (fun z => z ∈ Z) fun w => resEnv (h w.1 w.2) ⁻¹' F w.1).symm
     rw [h1, ← e.symm.surjective.iInter_comp]
-    simp only [Finset.mem_univ, Set.iInter_true] <;> rfl
+    simp only [Finset.mem_univ, Set.iInter_true]
   rw [hset, hprod, ← Finset.prod_coe_sort Z]
   refine Fintype.prod_equiv e.symm _ _ fun k => ?_
   exact (map_law (hsub k) κ hκ hLaw (hStat κ hκ) ν hν).measure_preimage (hF _).nullMeasurableSet

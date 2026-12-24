@@ -71,7 +71,7 @@ private lemma reading_succ (t : ℕ) (s : State R W) (e : W → ℕ → Fin d ×
         fun n : Fin ((s.1 h.choose : ℕ) + 1 - b h.choose 1) => e h.choose n)
       (tailAt h.choose ((s.1 h.choose : ℕ) + 1 - b h.choose 1) e) (tailAt h.choose 1 b) := by
   simp only [fwd]
-  exact (dif_pos h).trans rfl
+  exact (dite_eq_left h).trans rfl
 
 /-- A measurable choice among countably many measurable maps is measurable. -/
 private lemma measurable_select {α κ β : Type*} [MeasurableSpace α] [MeasurableSpace κ]
