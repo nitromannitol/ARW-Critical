@@ -19,11 +19,11 @@ variable {V : Type} [DecidableEq V] {d : ℕ} {nxt : V → Fin d × Bool → V} 
   {α : V →₀ ℕ} {κ κ' : KEnvV V d} {W : Finset V}
 
 /-- The two environments differ at most in the initial sleepers on `W`. -/
-private def Agree (W : Finset V) (κ κ' : KEnvV V d) : Prop :=
+def Agree (W : Finset V) (κ κ' : KEnvV V d) : Prop :=
   κ'.1.2 = κ.1.2 ∧ κ'.2 = κ.2 ∧ ∀ y, y ∉ W → κ'.1.1 y = κ.1.1 y
 
 omit [DecidableEq V] in
-private lemma Agree.symm (h : Agree W κ κ') : Agree W κ' κ :=
+lemma Agree.symm (h : Agree W κ κ') : Agree W κ' κ :=
   ⟨h.1.symm, h.2.1.symm, fun y hy => (h.2.2 y hy).symm⟩
 
 lemma runListK_snoc (l : List V) (x : V) :
@@ -47,7 +47,7 @@ private lemma alpha_zero {w : V} (h : actives ((runListK nxt α κ []).1 w) = 0)
   cases o <;> simp [arrive, actives] at h
 
 /-- The initial state at a site without particle of `α`. -/
-private lemma init_of_zero {w : V} (h : α w = 0) :
+lemma init_of_zero {w : V} (h : α w = 0) :
     (runListK nxt α κ []).1 w = if κ.1.1 w then none else some 0 := by
   simp [runListK, initK, h]
 
@@ -56,12 +56,12 @@ private lemma actives_init {w : V} (h : α w = 0) : actives ((runListK nxt α κ
   split_ifs <;> rfl
 
 /-- No legal list brings a particle to `W`. -/
-private def Unreached (nxt : V → Fin d × Bool → V) (D H : Set V) (α : V →₀ ℕ) (κ : KEnvV V d)
+def Unreached (nxt : V → Fin d × Bool → V) (D H : Set V) (α : V →₀ ℕ) (κ : KEnvV V d)
     (W : Finset V) : Prop :=
   ∀ w ∈ W, w ∈ D ∧ α w = 0 ∧
     ∀ l, LegalW nxt D H α κ l → actives ((runListK nxt α κ l).1 w) = 0
 
-private lemma unreached_of (hD : ∀ w ∈ W, w ∈ D)
+lemma unreached_of (hD : ∀ w ∈ W, w ∈ D)
     (h : ∀ w ∈ W, w ∉ VisitedW nxt D H α κ) : Unreached nxt D H α κ W := by
   intro w hw
   have hl : ∀ l, LegalW nxt D H α κ l → actives ((runListK nxt α κ l).1 w) = 0 := by
@@ -101,7 +101,7 @@ private lemma state_init (hW : Unreached nxt D H α κ W) {w : V} (hw : w ∈ W)
       · rw [Function.update_of_ne hxw]
 
 /-- A legal list of `κ` is legal for `κ'`, with the same state off `W` and the same counts. -/
-private lemma transfer (hA : Agree W κ κ') (hW : Unreached nxt D H α κ W) (l : List V) :
+lemma transfer (hA : Agree W κ κ') (hW : Unreached nxt D H α κ W) (l : List V) :
     LegalW nxt D H α κ l →
       LegalW nxt D H α κ' l ∧
       (runListK nxt α κ' l).2 = (runListK nxt α κ l).2 ∧
@@ -181,7 +181,7 @@ private lemma transfer (hA : Agree W κ κ') (hW : Unreached nxt D H α κ W) (l
       · rw [Function.update_of_ne hwx]
 
 /-- Legal lists of `κ'` are legal lists of `κ`. -/
-private lemma legal_back (hA : Agree W κ κ') (hW : Unreached nxt D H α κ W) (l : List V) :
+lemma legal_back (hA : Agree W κ κ') (hW : Unreached nxt D H α κ W) (l : List V) :
     LegalW nxt D H α κ' l → LegalW nxt D H α κ l := by
   induction l using List.reverseRecOn with
   | nil => exact fun _ k hk => by simp at hk
@@ -196,14 +196,14 @@ private lemma legal_back (hA : Agree W κ κ') (hW : Unreached nxt D H α κ W) 
       omega
     exact RunK.legalW_snoc.2 ⟨hl0, hxD, by rwa [← hoff x hxW]⟩
 
-private lemma unreached_agree (hA : Agree W κ κ') (hW : Unreached nxt D H α κ W) :
+lemma unreached_agree (hA : Agree W κ κ') (hW : Unreached nxt D H α κ W) :
     Unreached nxt D H α κ' W := by
   intro w hw
   refine ⟨(hW w hw).1, (hW w hw).2.1, fun l hl => ?_⟩
   obtain ⟨-, -, -, hon⟩ := transfer hA hW l (legal_back hA hW l hl)
   rw [hon w hw, actives_init (hW w hw).2.1]
 
-private lemma visited_mono (hA : Agree W κ κ') (hW : Unreached nxt D H α κ W) {v : V}
+lemma visited_mono (hA : Agree W κ κ') (hW : Unreached nxt D H α κ W) {v : V}
     (h : v ∈ VisitedW nxt D H α κ) : v ∈ VisitedW nxt D H α κ' := by
   obtain ⟨hvD, l, hl, hv⟩ := h
   have hvW : v ∉ W := by
@@ -267,7 +267,7 @@ private lemma visitedK_iff (v : V) :
 end Walk
 
 /-- Fresh bits on `W` in place of the old ones keep the law. -/
-private lemma preserving {ι : Type} [DecidableEq ι] (m : Measure Bool) [IsProbabilityMeasure m]
+lemma preserving {ι : Type} [DecidableEq ι] (m : Measure Bool) [IsProbabilityMeasure m]
     (W : Finset ι) :
     MeasurePreserving
       (fun p : (W → Bool) × (ι → Bool) => fun x => if h : x ∈ W then p.1 ⟨x, h⟩ else p.2 x)

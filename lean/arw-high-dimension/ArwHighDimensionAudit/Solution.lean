@@ -1,4 +1,5 @@
 import HighDimSeeded.UpperClosed
+import HighDimSeeded.Lower.Main
 
 /-!
 The statements of `Challenge.lean`, proved by the library.
@@ -7,6 +8,12 @@ The statements of `Challenge.lean`, proved by the library.
 open ArwHighDim.Seeded
 
 namespace ArwHighDimensionAudit
+
+/-- The main theorem of the two texts: the susceptibility bound and the lower bound, the results at the true survival
+threshold, and one expansion in `1 / (2d)`, with the same coefficients, for `r_h` and for that threshold. -/
+theorem main_arw :
+    Lower.LowerStatement ∧ Lower.SeededStatement ∧ Lower.SameExpansionStatement := by
+  exact ArwHighDim.Seeded.Lower.main_holds
 
 /-- For every sleep rate `lam > 0`: the expansion of `r_h` in `1 / (2d)`, the survival probability just above `r_h`, the
 tail laws of the number of jumps and of the range, and the upper bound `r_h + C (2d) ^ (-q)` for the survival

@@ -4,11 +4,13 @@ version: "v0.4"
 project:
   name: "Seeded activated random walk in high dimension"
   description: >-
-    A Lean 4 and Mathlib formalization of results of two AI-generated, unverified texts on activated random walk
-    in high dimension started from one active particle among Bernoulli sleepers. Around the critical density r_h of a
-    branching model with bounded memory: an asymptotic expansion of r_h in the inverse dimension, the survival probability
-    just above r_h, the tail laws of the number of jumps and of visited sites, and an upper bound for the survival
-    threshold. The matching lower bound is not formalized. No person has compared the Lean statements with the texts.
+    A Lean 4 and Mathlib formalization of results of three AI-generated, unverified texts on activated random walk
+    in high dimension started from one active particle among Bernoulli sleepers. The survival threshold is within
+    C D^(-q) of the critical density r_h of a branching model with bounded memory, for every q, where D = 2d; hence an
+    asymptotic expansion of the threshold in 1/D to every order. Also the survival probability and the tail laws of the
+    number of jumps and of visited sites near and at the threshold, a bound on the expected range with additional
+    arrivals, and the gap of order 1/D^2 to the critical density of the initially active system. No person has compared
+    the Lean statements with the texts.
   authors:
   - "Ahmed Bou-Rabee"
   responsible_maintainers:
@@ -36,23 +38,38 @@ sources:
   location: "results/10-seeded-arw-in-high-dimensions/orders.tex and orders.pdf in this repository"
   note: >-
     Produced with AI agents run by A. Bou-Rabee. Version of 13 December 2026. No person has verified its proofs.
+- title: "High-dimensional asymptotic expansions for critical densities of two stochastic sandpiles"
+  authors:
+  - "AI-generated text, unverified"
+  type: AI-generated text
+  relationship: formalizes
+  location: "results/09-critical-densities-in-high-dimensions/driven.tex and driven.pdf in this repository"
+  note: >-
+    Produced with AI agents run by A. Bou-Rabee. Version of 13 December 2026. No person has verified its proofs. Only
+    its theorem t:gap is formalized here.
 
 status:
   scope: >-
     Theorem t:main of the first text: the expansion of r_h (as an asymptotic expansion, not as an analytic function),
-    survival above r_h and the tail laws; and the upper bound of Theorem t:main of the second text. Not covered: the
-    lower bound for the survival threshold, the expansion of the survival threshold itself, the bound on the expected
-    range with additional arrivals (orders.tex l.67-71), the corollaries at the threshold, values of the constants,
-    and activated random walk in continuous time.
+    survival above r_h and the tail laws; Corollary c:critical of the first text; Theorem t:main and Corollary c:cons of
+    the second text; Theorem t:gap of the third. Not covered: analyticity or convergence of the expansions, the equality
+    for all depths of the Taylor coefficients of 1/T_h and J_h/T_h, values of the constants, activated random walk in
+    continuous time, the stochastic sandpile and the other results of the third text.
   sorry_count: 0
   sorry_count_scope: "the HighDimSeeded library"
-  comparator_challenge_sorry_count: 3
+  comparator_challenge_sorry_count: 4
   sorry_in_definitions: 0
   axioms:
   - propext
   - Classical.choice
   - Quot.sound
   main_results:
+  - declaration: "ArwHighDim.Seeded.Lower.main_holds"
+    file: "HighDimSeeded/Lower/Main.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "ArwHighDimensionAudit/comparator.json"
+    literature_dependencies: []
   - declaration: "ArwHighDim.Seeded.upper_holds"
     file: "HighDimSeeded/UpperClosed.lean"
     sorry_count: 0
@@ -98,8 +115,9 @@ fidelity:
   divergences: >-
     r_h is defined as the infimum of the densities with infinite mean number of new visits; that the eigenvalue of
     the text equals 1 there is proved, not taken as the definition. The expansion of r_h has error O(D^(-q-1)) and no
-    analyticity is claimed. The central limit assertion of the text is replaced by a direct lower bound. README.md
-    lists the differences.
+    analyticity is claimed. The central limit assertion of the text is replaced by a direct lower bound. Two steps which
+    orders.tex does not write out are proved. The second-order localization of t:gap is obtained from the expansion to
+    every order. README.md lists the differences.
 
 review:
   status: "unreviewed"
@@ -121,4 +139,34 @@ alignment:
     status: "proved"
   - source: "Theorem t:main of the second text, upper bound"
     lean: "ArwHighDim.Seeded.UpperBoundStatement"
+    status: "proved"
+  - source: "Theorem t:main of the second text, lower bound"
+    lean: "ArwHighDim.Seeded.Lower.LowerBoundStatement"
+    status: "proved"
+  - source: "Theorem t:main of the second text, localization"
+    lean: "ArwHighDim.Seeded.Lower.LocalizationStatement"
+    status: "proved"
+  - source: "Theorem t:main of the second text, expansion with the coefficients of r_h"
+    lean: "ArwHighDim.Seeded.Lower.SameExpansionStatement"
+    status: "proved"
+  - source: "Theorem t:main of the second text, expected range"
+    lean: "ArwHighDim.Seeded.Lower.SusceptibilityStatement"
+    status: "proved"
+  - source: "Corollary c:cons (i)"
+    lean: "ArwHighDim.Seeded.Lower.NearSurvivalStatement"
+    status: "proved"
+  - source: "Corollary c:cons (ii)"
+    lean: "ArwHighDim.Seeded.Lower.NearTailStatement"
+    status: "proved"
+  - source: "Corollary c:cons, last sentence"
+    lean: "ArwHighDim.Seeded.Lower.AtThresholdStatement"
+    status: "proved"
+  - source: "Corollary c:critical of the first text"
+    lean: "ArwHighDim.Seeded.Lower.CorCriticalStatement"
+    status: "proved"
+  - source: "Theorem t:gap of the third text, eq:seedloc"
+    lean: "ArwHighDim.Seeded.Lower.SeedSecondOrderStatement"
+    status: "proved"
+  - source: "Theorem t:gap of the third text, eq:gap"
+    lean: "ArwHighDim.Seeded.Lower.GapStatement"
     status: "proved"

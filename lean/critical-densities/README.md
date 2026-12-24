@@ -189,7 +189,10 @@ show how they give the theorems.
   coefficients on finite graphs is stated in Lean for activated random walk only.
 * That the thresholds `rhoC` and `rhoCS` are the fixation thresholds in continuous time.
 * Any value of the constants in the error terms or of the dimension from which the bounds hold.
-* `t:gap` and the seeded model (one active particle among sleepers), and the other results of the text.
+* `t:gap`, on the seeded model (one active particle among sleepers), is not proved in this folder. It is proved in
+  [arw-high-dimension](../arw-high-dimension): `eq:seedloc` is `SeedSecondOrderStatement` and `eq:gap` is
+  `GapStatement`, both part of `seeded_holds`.
+* The other results of the text.
 
 ## Literature
 

@@ -1,9 +1,9 @@
-import ArwHighDimensionAudit.Vocabulary.HighDimSeeded.Shared
+import ArwHighDimensionAudit.Vocabulary.HighDimSeeded.Lower.Main
 
 /-!
 # Seeded activated random walk in high dimension (statements over Mathlib only)
 
-One active particle at the origin of `ℤ^d` and independent Bernoulli sleepers elsewhere. The three statements and every
+One active particle at the origin of `ℤ^d` and independent Bernoulli sleepers elsewhere. The four statements and every
 definition they use are restated in `Vocabulary/`, which imports only Mathlib. The proofs are the intentional `sorry`s
 of the challenge; `Solution.lean` proves the same theorems from the library, and the comparator checks that the
 statements and the definitions they depend on are identical. Permitted axioms: `propext`, `Classical.choice`,
@@ -13,6 +13,12 @@ statements and the definitions they depend on are identical. Permitted axioms: `
 open ArwHighDim.Seeded
 
 namespace ArwHighDimensionAudit
+
+/-- The main theorem of the two texts: the susceptibility bound and the lower bound, the results at the true survival
+threshold, and one expansion in `1 / (2d)`, with the same coefficients, for `r_h` and for that threshold. -/
+theorem main_arw :
+    Lower.LowerStatement ∧ Lower.SeededStatement ∧ Lower.SameExpansionStatement := by
+  sorry
 
 /-- For every sleep rate `lam > 0`: the expansion of `r_h` in `1 / (2d)`, the survival probability just above `r_h`, the
 tail laws of the number of jumps and of the range, and the upper bound `r_h + C (2d) ^ (-q)` for the survival

@@ -18,5 +18,5 @@ while todo:
         if m == "Mathlib" or m.startswith("Mathlib."): continue
         if m.startswith(A + ".Vocabulary."): todo.append(m[len(A) + 1:].replace(".", "/") + ".lean")
         else: closed = False
-good = len(c) == 3 and c == s and cfg["theorem_names"] == names and cfg["enable_nanoda"] is True and closed
+good = len(c) == 4 and c == s and cfg["theorem_names"] == names and cfg["enable_nanoda"] is True and closed
 print(f"pair: {'OK' if good else 'DIFFERENT'} ({len(c)} theorems, {len(seen) - 1} vocabulary files)"); sys.exit(not good)
