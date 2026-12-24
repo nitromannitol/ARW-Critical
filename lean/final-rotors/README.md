@@ -98,7 +98,7 @@ Of Theorem 1.1 of the text, Lean proves the upper bound `|X_n| = o(n)`.
 | `\|X_n\| = o(n)` | `finalRotorDensity_holds` |
 | the lower bound `(2 + √2 − o(1)) r ≤ \|X_n\|`, with `r = √(n/π)` | not formalized |
 | the bound (1.1) of order `n^(1−ω₀)` for a neighborhood of `X_n` | not formalized |
-| the paths within `X_n` toward the boundary | not formalized |
+| the paths within `X_n` toward the boundary | in [`lean/final-rotor-paths`](../final-rotor-paths/README.md), to the boundary of `A_n` (Proposition 14.8); the sentence with the disk of radius `r − C log r` is not formalized |
 
 The proof of `o(n)` uses these numbered results of the text. In Lean each has the form that the proof needs, which is not
 always the full statement of the text.
@@ -122,8 +122,9 @@ always the full statement of the text.
 | Lemma 10.2 | `cost2_closed` | the estimate for the last directions |
 | Lemma 13.1 | `windowBound_of`, used within `finalRotorDensity_holds` | equal rotors on most windows |
 
-Proposition 11.1, Lemma 11.2, Section 12 and Sections 14 to 19 of the text are not needed for `o(n)` and are not
-formalized. The same holds for the iteration at the end of Section 13.
+Proposition 11.1, Lemma 11.2, Section 12 and Sections 14 to 19 of the text are not needed for `o(n)` and are not part of
+this folder. The same holds for the iteration at the end of Section 13. Proposition 14.8 and what it uses are in
+[`lean/final-rotor-paths`](../final-rotor-paths/README.md).
 
 ## Corrections
 
@@ -136,7 +137,8 @@ formalized. The same holds for the iteration at the end of Section 13.
 
 - No rate: nothing is said about how fast `|X_n| / n` tends to zero.
 - No lower bound for `|X_n|`.
-- Nothing on the structure of `X_n`, the second question of the problem.
+- Nothing in this folder on the structure of `X_n`, the second question of the problem. The paths in `X_n` to the boundary
+  are in [`lean/final-rotor-paths`](../final-rotor-paths/README.md).
 - Nothing on other initial rotors, other orders of the directions or other dimensions.
 - The four checks of the definitions at the end of `FinalRotors/Statements.lean` (`finalRotorCheck`, `mulICheck`,
   `aggregateCard`, `originExceptional`) are stated for the reader and are not proved in this library.

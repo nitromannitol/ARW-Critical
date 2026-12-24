@@ -6,6 +6,8 @@ The source of [symmetry-final-rotors.tex](symmetry-final-rotors.tex) that was ch
 
 Part 1 was converted from LaTeX to Markdown. In Part 2, the quotation from the unpublished book is omitted, the rows of the source table for working files and for book chapters are removed, paths are cut down to file names and links to files that are not in this repository are plain words. Files named below other than the text are not in this repository. No objection or limit was removed.
 
+Note on the Lean proof of Proposition `prop:cardinal` in [lean/final-rotor-paths](../../lean/final-rotor-paths/README.md): in the step of Proposition `prop:convex` on the connectivity of the sets where a count exceeds its translate, it compares departures first and obtains the visits from them, whereas the text compares the visits directly.
+
 ---
 
 **Part 1: check of the whole proof**
