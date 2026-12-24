@@ -6,8 +6,8 @@
 A formalization in Lean 4 with Mathlib. Author: Ahmed Bou-Rabee. It treats the results of these two texts:
 
 > **AI-generated texts, unverified.** *A spherical sandpile on an undirected periodic graph*
-> ([PDF](../../supplementary/abelian-sandpile/spherical.pdf)) and *Logarithmic control of all toppled sites*, a
-> refinement of the first. Produced with AI agents run by A. Bou-Rabee. Versions of 12 December 2026.
+> ([PDF](../../supplementary/abelian-sandpile/spherical.pdf)) and [*Logarithmic control of all toppled sites*](../../supplementary/abelian-sandpile/spherical-rate.md),
+> a refinement of the first. Produced with AI agents run by A. Bou-Rabee. Versions of 12 December 2026.
 
 AI models wrote the texts, and no person has verified their proofs. AI agents directed by Ahmed Bou-Rabee wrote the Lean
 statements and proofs, and the Lean kernel checks every proof in this folder.
@@ -179,6 +179,9 @@ more than the text:
   the logarithmic error for the bound in cells only;
 - the source may be any vertex of any cell, not only a vertex of the cell `0`;
 - the offsets `o(t)` are arbitrary, bounded by `ρ`; they need not be distinct or inside the unit cube.
+
+The proof written in the refinement argues for large `N` only, while its theorem is for every `N`. Lean proves it for
+every `N`; see [the checks of that text](../../supplementary/abelian-sandpile/spherical-rate-check.md).
 
 ## Scope
 
