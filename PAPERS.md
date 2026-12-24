@@ -142,7 +142,7 @@ Here ARW starts with one active particle at the origin among independent sleepin
 
 ### Critical densities
 
-- [driven](results/09-critical-densities-in-high-dimensions/driven.pdf). The critical densities of ARW and the stochastic sandpile have asymptotic expansions to every order in $1/(2d)$, with explicit coefficients through second order. The ARW critical density exceeds $\rho_*$ at second order, and the stochastic sandpile critical density exceeds $1/2$ by an explicit multiple of $1/d$. It builds on Campailla and Forien (2026), Campailla, Forien and Taggi (2024), Junge, Kaufman and Meisel (2026), Levine and Silvestri (2024), Rolla (2020), Rolla and Sidoravicius (2012) and Stauffer and Taggi (2018). (found 13 December 2026 · **self-contained** · [TeX](results/09-critical-densities-in-high-dimensions/driven.tex) · [Lean, both expansions, and the strict bound for d ≥ 2](lean/critical-densities))
+- [driven](results/09-critical-densities-in-high-dimensions/driven.pdf). The critical densities of ARW and the stochastic sandpile have asymptotic expansions to every order in $1/(2d)$, with explicit coefficients through second order. The ARW critical density exceeds $\rho_*$ at second order, and the stochastic sandpile critical density exceeds $1/2$ by an explicit multiple of $1/d$. It builds on Campailla and Forien (2026), Campailla, Forien and Taggi (2024), Junge, Kaufman and Meisel (2026), Levine and Silvestri (2024), Rolla (2020), Rolla and Sidoravicius (2012) and Stauffer and Taggi (2018). (found 13 December 2026 · **self-contained** · [TeX](results/09-critical-densities-in-high-dimensions/driven.tex) · [Lean, both expansions, and the strict bound](lean/critical-densities))
 
 ### The threshold $\rho_*$
 

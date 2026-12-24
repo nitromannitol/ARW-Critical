@@ -7,7 +7,7 @@
 set -euo pipefail
 here=$(cd "$(dirname "$0")/.." && pwd -P)
 deps=()
-for n in arw-point-source arw-stacks arw-thermodynamic arw-density arw-monotonicity; do
+for n in arw-point-source arw-stacks arw-thermodynamic arw-density arw-monotonicity arw-paired-d1; do
   deps+=("$(cd "$here/../$n" && pwd -P)")
 done
 real=$(command -v "${COMPARATOR_BWRAP:-bwrap}") || { echo 'Missing command: bwrap (bubblewrap)' >&2; exit 1; }

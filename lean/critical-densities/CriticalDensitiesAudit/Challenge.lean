@@ -39,4 +39,10 @@ theorem strict_ssm :
     StrictFixationTwo ∧ StrictBoundTwo := by
   sorry
 
+/-- `t:strict` (l.75-80) in every dimension `d ≥ 1`: the sandpile fixates at every Poisson mean below
+`1/2 + (3/4 - log 2) / (36 d)`, and its fixation threshold is at least that number. -/
+theorem strict_ssm_all :
+    StrictFixation ∧ StrictBound := by
+  sorry
+
 end CriticalDensitiesAudit

@@ -46,4 +46,11 @@ def StrictFixationTwo : Prop :=
 /-- `StrictBound` for `d ≥ 2`. -/
 def StrictBoundTwo : Prop := ∀ d : ℕ, 2 ≤ d → lowerBound d ≤ (rhoCS d : ℝ)
 
+/-- `t:strict` (l.75-80). -/
+def StrictBound : Prop := ∀ d : ℕ, 1 ≤ d → lowerBound d ≤ (rhoCS d : ℝ)
+
+/-- `t:strict` without the supremum: fixation at every Poisson mean below the bound. -/
+def StrictFixation : Prop :=
+  ∀ d : ℕ, 1 ≤ d → ∀ r : ℝ≥0, (r : ℝ) < lowerBound d → SFixates d r
+
 end ArwHighDim

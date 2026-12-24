@@ -4,8 +4,7 @@
 [![Comparator](https://github.com/nitromannitol/ARW-Critical/actions/workflows/critical-densities-comparator.yml/badge.svg)](https://github.com/nitromannitol/ARW-Critical/actions/workflows/critical-densities-comparator.yml)
 
 A formalization in Lean 4 with Mathlib. Author: Ahmed Bou-Rabee. It formalizes, from this text, the expansion theorem for
-activated random walk and for the stochastic sandpile, and the strict lower bound for the sandpile in dimension two and
-more:
+activated random walk and for the stochastic sandpile, and the strict lower bound for the sandpile in every dimension:
 
 > **AI-generated text, unverified.** *High-dimensional asymptotic expansions for critical densities of two stochastic
 > sandpiles.* [PDF](../../results/09-critical-densities-in-high-dimensions/driven.pdf),
@@ -115,11 +114,23 @@ def IdentSSM : Prop :=
 
 ## The lower bound for the stochastic sandpile
 
-`t:strict` (l.75-80) says that in every dimension `ρ_c(d) ≥ 1/2 + (3/4 − log 2)/(36 d)`. **It is proved here for
-`d ≥ 2` only.** The case `d = 1` is not proved: `IdentSSMOne`, the identification in dimension one, is open in this
-folder.
+`t:strict` (l.75-80) says that in every dimension `ρ_c(d) ≥ 1/2 + (3/4 − log 2)/(36 d)`. It is proved here for every
+`d ≥ 1`. In dimension one the identification of the density of the driven sandpile with the threshold (`IdentSSMOne`) and
+fixation at every mean below that density come from the library [`arw-paired-d1`](../arw-paired-d1) (`PairedD1`); the
+bound for the driven density is that of this folder.
 
-From [`HighDim/Ident/Statements.lean`](HighDim/Ident/Statements.lean), where `lowerBound d` is the number on the right:
+From [`HighDim/Statements.lean`](HighDim/Statements.lean), where `lowerBound d` is the number on the right:
+
+```lean
+def StrictBound : Prop := ∀ d : ℕ, 1 ≤ d → lowerBound d ≤ (rhoCS d : ℝ)
+
+def StrictFixation : Prop :=
+  ∀ d : ℕ, 1 ≤ d → ∀ r : ℝ≥0, (r : ℝ) < lowerBound d → SFixates d r
+```
+
+The proof of both is `strictAll_holds` in [`HighDim/One/Proof.lean`](HighDim/One/Proof.lean). For `d ≥ 2` the two
+statements are also `StrictFixationTwo` and `StrictBoundTwo` of
+[`HighDim/Ident/Statements.lean`](HighDim/Ident/Statements.lean):
 
 ```lean
 def StrictFixationTwo : Prop :=
@@ -128,15 +139,16 @@ def StrictFixationTwo : Prop :=
 def StrictBoundTwo : Prop := ∀ d : ℕ, 2 ≤ d → lowerBound d ≤ (rhoCS d : ℝ)
 ```
 
-The proof of both is `strictTwo_holds` in [`HighDim/Ident/Theorem.lean`](HighDim/Ident/Theorem.lean). It uses the
+The proof of these is `strictTwo_holds` in [`HighDim/Ident/Theorem.lean`](HighDim/Ident/Theorem.lean). It uses the
 identification above and a bound on the driven system. For that system, on a finite set `V ⊆ ℤ^d`, with particles
 leaving through the boundary and with the instructions of each site in the form of stacks with alternating bits, for
 every `d ≥ 1` and every `V`, the mean number of particles of the stationary state is at least
 
 `|V|/2 + (−e(V) log c_d − |V| log 2 / d) / 36`, where `c_d = 1 − (1 − e^(−4)) (1 − (1 − 1/(2d))²)²`
 
-and `e(V)` is the number of nearest-neighbour edges inside `V`. For `d ≥ 2`, every `ρ ∈ [0,1]` around which the
-density of large cubes concentrates satisfies `ρ ≥ lowerBound d`.
+and `e(V)` is the number of nearest-neighbour edges inside `V`. For `d ≥ 1`, every `ρ ∈ [0,1]` around which the
+density of large cubes concentrates satisfies `ρ ≥ lowerBound d` (`drivenBoundAll_holds` in
+[`HighDim/One/Proof.lean`](HighDim/One/Proof.lean); `DrivenSSMStrict` below is the case `d ≥ 2`).
 
 From [`HighDim/Strict/Pieces.lean`](HighDim/Strict/Pieces.lean) and
 [`HighDim/Statements.lean`](HighDim/Statements.lean):
@@ -162,7 +174,8 @@ The proof of both is `drivenSSMStrict_holds` in [`HighDim/Strict/Theorem.lean`](
 | `t:main`, stochastic sandpile: the expansion and its coefficients of degrees 0, 1 and 2 | `MainSSMExpansion` |
 | `sd:prop:ident` (l.201-221), `d ≥ 2` | `IdentSSM` |
 | the inequality on a finite set from which `t:strict` is derived (l.223-251) | `FiniteBound` |
-| `t:strict` (l.75-80), `d ≥ 2` | `StrictFixationTwo`, `StrictBoundTwo` |
+| `sd:prop:thermo` (l.178) and `sd:prop:ident`, stochastic sandpile, `d = 1` | `IdentSSMOne`, from `arw-paired-d1` |
+| `t:strict` (l.75-80), `d ≥ 1` | `StrictFixation`, `StrictBound` |
 
 The statements of the intermediate steps, with the lines of the text for each, are in
 [`HighDim/Pieces.lean`](HighDim/Pieces.lean) (activated random walk), [`HighDim/SSMPieces.lean`](HighDim/SSMPieces.lean)
@@ -172,7 +185,6 @@ show how they give the theorems.
 
 ## What is not proved here
 
-* `t:strict` in dimension one (`StrictBound`, which includes `d = 1`, is stated and not proved).
 * For the stochastic sandpile, the last sentence of `t:main`: that the coefficients are computed from Taylor
   coefficients on finite graphs is stated in Lean for activated random walk only.
 * That the thresholds `rhoC` and `rhoCS` are the fixation thresholds in continuous time.
@@ -201,7 +213,8 @@ Related work:
 The Lean proof takes nothing from the literature as a hypothesis; what it needs is proved in this folder or in the
 libraries that it uses. The identification of the critical density of activated random walk with the density of the
 driven system on large cubes is the density conjecture, as proved in [`arw-density`](../arw-density). The same
-identification for the stochastic sandpile, `d ≥ 2`, is proved in this folder.
+identification for the stochastic sandpile is proved in this folder for `d ≥ 2` and in
+[`arw-paired-d1`](../arw-paired-d1) for `d = 1`.
 
 ## Where to read
 
@@ -212,12 +225,13 @@ identification for the stochastic sandpile, `d ≥ 2`, is proved in this folder.
 * `HighDim/Ident/Theorem.lean`: the identification and the lower bound for the threshold,
   `ArwHighDim.identSSM_holds` and `ArwHighDim.strictTwo_holds`.
 * `HighDim/Strict/Theorem.lean`: the bound for the driven system, `ArwHighDim.Strict.drivenSSMStrict_holds`.
+* `HighDim/One/Proof.lean`: the lower bound for the threshold in every dimension, `ArwHighDim.One.strictAll_holds`.
 * The `Pieces.lean` files: the statements of the intermediate steps; `HighDim/Root.lean`, `HighDim/SSMRoot.lean`,
   `HighDim/Ident/Root.lean`, `HighDim/Strict/Root.lean`: how they give the theorems.
 * `HighDim/Shared.lean`: lemmas used by several of the other files.
 * `HighDim/Axioms.lean`: prints the axioms of the theorems and of every step.
 * [`CriticalDensitiesAudit/`](CriticalDensitiesAudit/README.md): `MainARWExpansion`, `MainSSMExpansion`,
-  `StrictFixationTwo`, `StrictBoundTwo` and `DrivenSSMStrict` restated using only Mathlib. `./scripts/run_comparators.sh`
+  `StrictFixationTwo`, `StrictBoundTwo`, `StrictFixation`, `StrictBound` and `DrivenSSMStrict` restated using only Mathlib. `./scripts/run_comparators.sh`
   checks with [leanprover/comparator](https://github.com/leanprover/comparator) that the library proves them.
   `MainARWCoeffs`, `IdentSSM` and `FiniteBound` are not restated there.
 
@@ -226,9 +240,9 @@ The theorems have no hypotheses beyond those written in the statements. They use
 
 ## Libraries used
 
-[`arw-point-source`](../arw-point-source), the folder beside this one, as a path requirement; it requires
-[`arw-stacks`](../arw-stacks), [`arw-thermodynamic`](../arw-thermodynamic), [`arw-density`](../arw-density) and
-[`arw-monotonicity`](../arw-monotonicity). Mathlib at `065356127b1d`, and
+[`arw-point-source`](../arw-point-source), the folder beside this one, and [`arw-paired-d1`](../arw-paired-d1), as path
+requirements; `arw-point-source` requires [`arw-stacks`](../arw-stacks), [`arw-thermodynamic`](../arw-thermodynamic),
+[`arw-density`](../arw-density) and [`arw-monotonicity`](../arw-monotonicity). Mathlib at `065356127b1d`, and
 [Lattice-Probability](https://github.com/nitromannitol/Lattice-Probability) at commit
 `22677ece398a7f064de9d76424a64e118ff97f79`, which those libraries require.
 

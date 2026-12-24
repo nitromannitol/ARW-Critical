@@ -12,6 +12,7 @@ generates. To read what is claimed, the challenge and the vocabulary are enough.
 | `lower_driven_ssm` | the lower bound for the density of the driven sandpile on large cubes, `d ≥ 2`; not for its fixation threshold |
 | `expansion_ssm` | the expansion of the fixation threshold of the stochastic sandpile, with its coefficients of degrees 0, 1 and 2 |
 | `strict_ssm` | fixation of the sandpile below the lower bound, and the bound for its threshold, `d ≥ 2` |
+| `strict_ssm_all` | the same two statements in every dimension `d ≥ 1` |
 
 | File | Role |
 | --- | --- |

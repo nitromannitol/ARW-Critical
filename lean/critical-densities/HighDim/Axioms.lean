@@ -30,6 +30,7 @@ import HighDim.Theorem
 import HighDim.SSMTheorem
 import HighDim.Ident.Theorem
 import HighDim.Ident.MainSSM
+import HighDim.One.Proof
 
 /-! The axioms of the theorems and of every piece. Each line prints `propext`, `Classical.choice`
 and `Quot.sound`, and nothing else. -/
@@ -78,6 +79,12 @@ and `Quot.sound`, and nothing else. -/
 #print axioms ArwHighDim.Strict.CubeEdges_holds
 #print axioms ArwHighDim.Strict.Numbers_holds
 #print axioms ArwHighDim.Strict.LimitStep_holds
+#print axioms ArwHighDim.Strict.drivenBound_of
+#print axioms ArwHighDim.One.strictAll_of
+#print axioms ArwHighDim.One.identSSMOne_holds
+#print axioms ArwHighDim.One.drivenBoundAll_holds
+#print axioms ArwHighDim.One.fixOne_holds
+#print axioms ArwHighDim.One.strictAll_holds
 #print axioms ArwHighDim.mainSSMExpansion_holds
 #print axioms ArwHighDim.drivenSSMExpansion_holds
 #print axioms ArwHighDim.identSSM_holds

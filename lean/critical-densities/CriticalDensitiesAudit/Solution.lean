@@ -1,6 +1,7 @@
 import HighDim.Theorem
 import HighDim.Strict.Theorem
 import HighDim.Ident.MainSSM
+import HighDim.One.Proof
 
 /-!
 The statements of `Challenge.lean`, proved by the library.
@@ -35,5 +36,11 @@ theorem expansion_ssm :
 theorem strict_ssm :
     StrictFixationTwo ∧ StrictBoundTwo := by
   exact ArwHighDim.strictTwo_holds
+
+/-- `t:strict` (l.75-80) in every dimension `d ≥ 1`: the sandpile fixates at every Poisson mean below
+`1/2 + (3/4 - log 2) / (36 d)`, and its fixation threshold is at least that number. -/
+theorem strict_ssm_all :
+    StrictFixation ∧ StrictBound := by
+  exact ArwHighDim.One.strictAll_holds
 
 end CriticalDensitiesAudit

@@ -52,10 +52,10 @@ private lemma mean_le {d : ℕ} [NeZero d] {ρ δ c : ℝ} (hρ : 0 ≤ ρ) (hδ
   have := mul_le_mul_of_nonneg_right hμB hnd.le
   nlinarith
 
-/-- **S14** (l.251). -/
-theorem LimitStep_holds : LimitStep := by
-  intro hF hC hN d _ hd ρ hρ hconc
-  have hd1 : 1 ≤ d := by omega
+/-- **S14** in every dimension `d ≥ 1` (l.251). -/
+theorem drivenBound_of (hF : FiniteBound) (hC : CubeEdges) (hN : Numbers) (d : ℕ) [NeZero d]
+    (hd1 : 1 ≤ d) (ρ : ℝ) (hρ : ρ ∈ Set.Icc (0 : ℝ) 1)
+    (hconc : Concentrates d (fun _ => parityBits) ρ) : lowerBound d ≤ ρ := by
   have hd0 : (0 : ℝ) < d := by exact_mod_cast hd1
   have h34 := hN d hd1
   have hlog : Real.log (fac d) ≤ -(3 / (4 * (d : ℝ) ^ 2)) := by
@@ -126,5 +126,9 @@ theorem LimitStep_holds : LimitStep := by
       (Real.exp_lt_one_iff.mpr (by linarith : -c < 0))
     simpa using h.const_add (ρ + δ)
   exact le_of_tendsto_of_tendsto hL hR (eventually_atTop.2 ⟨max n0 1, key⟩)
+
+/-- **S14** (l.251). -/
+theorem LimitStep_holds : LimitStep := fun hF hC hN d _ hd ρ hρ hconc =>
+  drivenBound_of hF hC hN d (by omega) ρ hρ hconc
 
 end ArwHighDim.Strict
