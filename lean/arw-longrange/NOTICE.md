@@ -13,6 +13,7 @@ declarations use.
 | T | https://github.com/nitromannitol/ARW-Critical, folder `lean/arw-threshold` | `eb18597f49c1f8e14756f3206669534b5e339f70` | Apache 2.0 (`LICENSE` of the folder) |
 | D | https://github.com/nitromannitol/ARW-Critical, folder `lean/arw-density` | `9682a64781eaa9c61a6116277b54acb760a3e0ec` | Apache 2.0 (`LICENSE` of the folder) |
 | M | https://github.com/nitromannitol/Activated-Random-Walk-Monotonicity | `3e9e292e1ab8b4a3b78467da999253403534df96` | Apache 2.0 (`LICENSE`) |
+| H | https://github.com/nitromannitol/ARW-Critical, folder `lean/arw-high-dimension` | `ff512e748bbe478afef17af472549ae2447b495c` | Apache 2.0 (`LICENSE` of the folder) |
 | L | https://github.com/leanprover-community/mathlib4 | `065356127b1dc0016f66b7283ce0ce2c4055aa55` | Apache 2.0 (`LICENSE`) |
 
 For T, the files here do not record which commit was read. The commit above is the one which last
@@ -49,11 +50,26 @@ as, or close to, that of the source.
 | `LongRange/Statements.lean` | `Step`, `instMeasurableSpaceStep`, `useStep`; in the source `Instr`, `instMeasurableSpaceInstr`, `useInstr` | D, `ArwDensity/Defs.lean` |
 | `LongRange/WalkShells.lean` | `box_mono`, `exists_box`; in the sources `bridge_box_mono`, `bridge_subset_box`, `exists_subset_box` | T, `Threshold/Bridge.lean`; D, `ArwDensity/Means.lean` |
 
+## The files of the theorem on the critical density
+
+The files which `LongRange/RootExpansion.lean` and `LongRange/RootUnique.lean` import, beyond those of
+the theorem on the threshold, were written for this folder. They were compared with the text of the
+declarations of the libraries in ARW-Critical; what was found is here.
+
+| Our file | What | Source |
+| --- | --- | --- |
+| `LongRange/Tree/TreeMarkPiece.lean` | `measurePreserving_update_infinitePi`, taken; the header of the file says so | H, `HighDimSeeded/Proofs/ReleaseLaw.lean` |
+| `LongRange/Tree/RankReal.lean` | `sOf_mem`, nearly the same text | H, `HighDimSeeded/Proofs/Shared/RetPath4.lean` |
+| `LongRange/Model.lean` | `TLegal`, `odometer`, close in text to `MLegal`, `modo` | D, `ArwDensity/MissPieces.lean` |
+
+The two lemmas of H are copied and H is not imported: its folder requires five further libraries.
+
 ## The comparator challenge and the scripts
 
 | Our file | What | Source |
 | --- | --- | --- |
 | `LongRangeAudit/Vocabulary/Statements.lean` | `actives`, `arrive`, `sleepTry`, `Site`, word for word, so that the comparator can match them | M, `ArwMonotonicity/Statements.lean` |
+| `LongRangeAudit/Vocabulary/RootExpansionStatements.lean` | definitions and the statement, word for word from `LongRange/` of this folder | this folder |
 | `scripts/forbidden.py` | the file, unchanged | T, `scripts/forbidden.py` |
 | `scripts/check_axioms.py`, `scripts/check_pair.py`, `scripts/run_comparators.sh` | the files, with the names and the number of theorems of this folder | T, the files of the same names |
 | `scripts/sandbox_bwrap.sh` | the file, unchanged | T, `scripts/sandbox_bwrap.sh` |
@@ -67,6 +83,8 @@ In T these scripts were last changed at the commit of T above. The files `lakefi
 | --- | --- | --- |
 | `Site`, `actives`, `arrive`, `sleepTry` | M | `ArwMonotonicity/Statements.lean` |
 | `box` | D | `ArwDensity/Defs.lean` |
+| `MStacks`, `mrun` | D | `ArwDensity/MissPieces.lean` |
+| `Conf`, `Move`, `move`, `count` | M | `ArwMonotonicity/Statements.lean`, `ArwMonotonicity/Abelian.lean`, `ArwMonotonicity/Absorption.lean` |
 | the Mathlib declarations, among them those named in the `Exists:` lines | L | `Mathlib/` |
 
 `lakefile.toml` requires D by the path `../arw-density`, and D requires the library of M by the path

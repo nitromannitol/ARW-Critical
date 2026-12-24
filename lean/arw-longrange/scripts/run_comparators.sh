@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Check that the theorem proved from the library is the one stated in the challenge.
+# Check that the theorems proved from the library are the ones stated in the challenge.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mode=palomar
@@ -27,8 +27,8 @@ source, target, mode, prefix = sys.argv[1:]
 config = json.load(open(source))
 if set(config['permitted_axioms']) != {'propext', 'Classical.choice', 'Quot.sound'}:
     sys.exit('only the three standard axioms may be permitted')
-if len(config['theorem_names']) != 1:
-    sys.exit('one theorem expected')
+if len(config['theorem_names']) != 2:
+    sys.exit('two theorems expected')
 if mode == 'palomar':
     config.pop('enable_nanoda', None)
     config['external_kernels'] = {'nanoda': [f'{prefix}/bin/nanoda_bin']}
