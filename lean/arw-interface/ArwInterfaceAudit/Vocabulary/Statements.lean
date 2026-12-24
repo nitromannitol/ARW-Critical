@@ -1,0 +1,111 @@
+/-
+The definitions of the module `ArwMonotonicity/Statements.lean` (library `arw-monotonicity` of this repository) that the statement of the challenge uses, restated under their library names. The code is copied from
+that module, and the comparator rejects the solution if a definition used by the statement differs.
+-/
+import Mathlib
+
+open Filter MeasureTheory
+open scoped Topology
+
+namespace ArwMonotonicity
+
+universe u
+
+variable {V : Type u} [Fintype V] [DecidableEq V]
+
+/-! ### The finite chain -/
+
+/-- Jump probabilities and sleep rates on a finite vertex set. The sink is not a vertex:
+from `i` a particle jumps to the sink with probability `1 - ∑ j, P i j`. -/
+structure Data (V : Type u) where
+  P : Matrix V V ℝ
+  lam : V → ℝ
+
+/-- State of the network. At a vertex, `none` is one sleeping particle and `some k` is `k`
+active particles (`some 0` is an empty vertex). A sleeper is always alone. -/
+abbrev Conf (V : Type u) := V → Option ℕ
+
+/-- Number of active particles at a vertex. -/
+def actives (o : Option ℕ) : ℕ := o.getD 0
+
+/-- No active particle anywhere. -/
+def Stable (η : Conf V) : Prop := ∀ i, actives (η i) = 0
+
+instance (η : Conf V) : Decidable (Stable η) := by unfold Stable; infer_instance
+
+/-- One more particle arrives; it wakes a sleeper. -/
+def arrive : Option ℕ → Option ℕ
+  | none => some 2
+  | some k => some (k + 1)
+
+/-- A sleep attempt succeeds only for a lone particle. -/
+def sleepTry : Option ℕ → Option ℕ
+  | some 1 => none
+  | o => o
+
+/-- One active particle leaves `i` (for the sink). -/
+def leave (η : Conf V) (i : V) : Conf V := Function.update η i (some (actives (η i) - 1))
+
+/-- One active particle jumps from `i` to `j`. -/
+def jump (η : Conf V) (i j : V) : Conf V :=
+  Function.update (leave η i) j (arrive (leave η i j))
+
+/-- A sleep attempt at `i`. -/
+def attempt (η : Conf V) (i : V) : Conf V := Function.update η i (sleepTry (η i))
+
+/-- Total ringing rate of the active particles at `i`. -/
+def rate (N : Data V) (η : Conf V) (i : V) : ℝ := (1 + N.lam i) * actives (η i)
+
+/-- One step of the jump chain acting on functions: `step N f η` is the expectation of `f`
+after one step from `η`. Stable states are absorbing. The divisions are by positive numbers
+when `N` is admissible and `η` is not stable. -/
+noncomputable def step (N : Data V) (f : Conf V → ℝ) (η : Conf V) : ℝ :=
+  if Stable η then f η else
+    ∑ i, rate N η i / (∑ k, rate N η k) *
+      (N.lam i / (1 + N.lam i) * f (attempt η i)
+        + (1 - N.lam i / (1 + N.lam i)) *
+          (∑ j, N.P i j * f (jump η i j) + (1 - ∑ j, N.P i j) * f (leave η i)))
+
+/-- The stable pattern: `true` for a sleeper, `false` for a vacancy. -/
+def pattern (η : Conf V) : V → Bool := fun i => (η i).isNone
+
+/-- The probability that the chain started from the state `η` ends in the stable pattern `x`.
+It is the supremum over `n` of the probability of being stable with pattern `x` after `n`
+steps. A supremum of an unbounded real family would be `0` in Lean; `LawIsProbability` below
+rules out any such accident. -/
+noncomputable def lawFrom (N : Data V) (η : Conf V) (x : V → Bool) : ℝ :=
+  ⨆ n : ℕ, (step N)^[n] (fun ζ => if Stable ζ ∧ pattern ζ = x then 1 else 0) η
+
+/-- `L_V(h)`: the law of the final pattern when `h v` active particles start at each `v`, none
+of them asleep. -/
+noncomputable def law (N : Data V) (h : V → ℕ) : (V → Bool) → ℝ :=
+  lawFrom N (fun i => some (h i))
+
+/-- The stable state with pattern `x`. -/
+def ofPattern (x : V → Bool) : Conf V := fun i => if x i then none else some 0
+
+/-- The addition operator at `i` on laws of stable patterns: add one active particle at `i`
+and stabilize. -/
+noncomputable def addAt (N : Data V) (i : V) (μ : (V → Bool) → ℝ) (y : V → Bool) : ℝ :=
+  ∑ x, μ x * lawFrom N (Function.update (ofPattern x) i (arrive (ofPattern x i))) y
+
+/-! ### `ℤ^d` -/
+
+/-- A site of `ℤ^d`. -/
+abbrev Site (d : ℕ) := Fin d → ℤ
+
+/-- Nearest neighbours. -/
+def Adj {d : ℕ} (x y : Site d) : Prop := ∑ k, (x k - y k).natAbs = 1
+
+instance {d : ℕ} (x y : Site d) : Decidable (Adj x y) := by unfold Adj; infer_instance
+
+/-- The wired network on `V`: symmetric nearest-neighbour walk, constant sleep
+rate `lam`, particles killed on leaving `V`. -/
+noncomputable def grid (d : ℕ) (lam : ℝ) (V : Finset (Site d)) : Data V :=
+  ⟨fun i j => if Adj (i : Site d) (j : Site d) then 1 / (2 * d) else 0, fun _ => lam⟩
+
+/-- `π_V`: one active particle at every site of `V`, then stabilize. -/
+noncomputable def wired (d : ℕ) (lam : ℝ) (V : Finset (Site d)) : (V → Bool) → ℝ :=
+  law (grid d lam V) (fun _ => 1)
+
+end ArwMonotonicity
