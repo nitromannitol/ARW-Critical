@@ -1,0 +1,116 @@
+name: periodic-sandpile-ball CI
+
+permissions:
+  contents: read
+
+# GitHub-hosted runner. Mathlib comes from its public cache; laplacian-growth-lean and Lattice-Probability have no olean
+# cache, so the modules used here are built once and their build directories are cached.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lean/periodic-sandpile-ball/**'
+      - '.github/workflows/periodic-sandpile-ball-ci.yml'
+  pull_request:
+    paths:
+      - 'lean/periodic-sandpile-ball/**'
+      - '.github/workflows/periodic-sandpile-ball-ci.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: lean/periodic-sandpile-ball
+
+jobs:
+  build:
+    name: Build, warnings, axioms
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Reclaim runner disk space
+        shell: bash
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc \
+                      /usr/local/.ghcup /usr/local/share/powershell \
+                      /usr/share/swift /usr/local/share/boost || true
+          sudo docker image prune --all --force >/dev/null 2>&1 || true
+          df -h /
+
+      - name: Prefetch the pinned Lean toolchain with retries
+        run: python3 scripts/prefetch_toolchain.py
+
+      - name: Set up Lean and fetch the Mathlib cache
+        uses: leanprover/lean-action@v1
+        with:
+          build: false
+          lake-package-directory: lean/periodic-sandpile-ball
+          use-mathlib-cache: false
+          use-github-cache: false
+
+      - name: Fetch the Mathlib cache, up to three tries
+        shell: bash
+        run: |
+          for i in 1 2 3; do
+            if lake exe cache get; then exit 0; fi
+            echo "The download of the Mathlib cache failed (try $i of 3)."
+            sleep 60
+          done
+          exit 1
+
+      - name: Restore build artifacts
+        id: cache-restore
+        uses: actions/cache/restore@v6.1.0
+        with:
+          path: |
+            lean/periodic-sandpile-ball/.lake/build
+            lean/periodic-sandpile-ball/.lake/packages/LaplacianGrowth/.lake/build
+            lean/periodic-sandpile-ball/.lake/packages/lattice-probability/.lake/build
+          key: periodic-sandpile-ball-lake-build-v1-${{ hashFiles('lean/periodic-sandpile-ball/lean-toolchain', 'lean/periodic-sandpile-ball/lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: |
+            periodic-sandpile-ball-lake-build-v1-${{ hashFiles('lean/periodic-sandpile-ball/lean-toolchain', 'lean/periodic-sandpile-ball/lake-manifest.json') }}-
+
+      - name: Forbidden tokens
+        run: python3 -I scripts/forbidden.py PeriodicBall
+
+      - name: Build, with no warning in this repository
+        shell: bash
+        run: |
+          set -o pipefail
+          lake build 2>&1 | tee production-build.log
+          if grep -E '^(warning|error): (PeriodicBall|Audit/BallSolution|Audit/Vocabulary)' production-build.log; then
+            echo "The build must have no warnings and no errors."
+            exit 1
+          fi
+
+      - name: Axioms of every theorem
+        run: python3 -I scripts/check_axioms.py
+
+      - name: Challenge and solution state the same theorems
+        run: python3 -I scripts/check_pair.py
+
+      - name: Retain build logs
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: periodic-sandpile-ball-build-logs-${{ github.sha }}
+          path: lean/periodic-sandpile-ball/production-build.log
+          if-no-files-found: warn
+
+      - name: Save build artifacts
+        if: ${{ !cancelled() && steps.cache-restore.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v6.1.0
+        with:
+          path: |
+            lean/periodic-sandpile-ball/.lake/build
+            lean/periodic-sandpile-ball/.lake/packages/LaplacianGrowth/.lake/build
+            lean/periodic-sandpile-ball/.lake/packages/lattice-probability/.lake/build
+          key: periodic-sandpile-ball-lake-build-v1-${{ hashFiles('lean/periodic-sandpile-ball/lean-toolchain', 'lean/periodic-sandpile-ball/lake-manifest.json') }}-${{ github.sha }}
