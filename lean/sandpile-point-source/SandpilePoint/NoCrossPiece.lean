@@ -132,7 +132,7 @@ theorem NoCrossPiece_holds : NoCrossPiece := by
   -- the exceptional events
   have hae : ∀ᵐ ins ∂wovenMeasure d, ∀ n : ℕ,
       (∀ y, {j | ins y j ≠ none}.Infinite) ∧ ∀ x, odoV d V (Pi.single 0 n, ins) x ≠ ⊤ :=
-    ae_all_iff.2 fun n => hBF d hd V (Pi.single 0 n)
+    ae_all_iff.2 fun n => hBF d (by omega) V (Pi.single 0 n)
   set N : Set (Site d → ℕ → Instr d) := {ins | ¬ ∀ n : ℕ,
     (∀ y, {j | ins y j ≠ none}.Infinite) ∧ ∀ x, odoV d V (Pi.single 0 n, ins) x ≠ ⊤} with hN
   have hN0 : wovenMeasure d N = 0 := ae_iff.1 hae

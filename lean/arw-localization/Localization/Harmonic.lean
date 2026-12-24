@@ -73,12 +73,12 @@ private lemma potential_step (hd : 1 ≤ d) (V : Finset (Site d)) (δ : Site d �
   rw [← Finset.sum_div, Finset.sum_comm]
 
 /-- The killed potential of a bounded function on a set inside a cube. -/
-private lemma potential_bound (hd : 2 ≤ d) :
+private lemma potential_bound (hd : 1 ≤ d) :
     ∃ C : ℝ, 0 < C ∧ ∀ (z : Site d) (L : ℕ) (δ : Site d → ℝ) (ε : ℝ), 0 ≤ ε →
       (∀ y ∈ ballAt d z L, |δ y| ≤ ε) → ∀ x,
         |∑ y ∈ ballAt d z L, greenAt d (ballAt d z L) x y * δ y|
           ≤ ε * (C * ((2 * L + 1 : ℕ) : ℝ) ^ 2) := by
-  obtain ⟨C, hC, hG⟩ := GreenBasic_holds d hd
+  obtain ⟨C, hC, hG⟩ := ArwStacks.GreenBasicAll_holds d hd
   refine ⟨C, hC, fun z L δ ε hε hδ x => ?_⟩
   set V := ballAt d z L with hV
   have hsub : V ⊆ ArwDensity.shift d (fun k => z k - (L : ℤ)) (cube d (2 * L + 1)) := by

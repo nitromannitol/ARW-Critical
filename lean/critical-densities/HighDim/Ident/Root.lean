@@ -38,12 +38,12 @@ theorem odo_of (I : IdentPieces) : SOdoBasics :=
 
 theorem grow_ssm (I : IdentPieces) : ∀ (d : ℕ) [NeZero d], 2 ≤ d → Grow (ssmModel d) := by
   intro d _ hd
-  have hf : ModelFacts (ssmModel d) := I.facts (odo_of I) d hd
-  have htr := I.transfer I.weaveP growPieces.eventMeasLocal growPieces.t5Cover d hd
+  have hf : ModelFacts (ssmModel d) := I.facts (odo_of I) d (by omega)
+  have htr := I.transfer I.weaveP growPieces.eventMeasLocal growPieces.t5Cover d (by omega)
   have hhigh : HighFor (ssmModel d) :=
     I.high (odo_of I) firstHalf.walkConc firstHalf.jumpsLeWalk firstHalf.fillAbelian I.weaveP
       I.shiftFresh (I.parity firstHalf.walkConc StackPattern_holds) (I.three firstHalf.fillAbelian)
-      (I.terminal I.weaveP) d hd
+      (I.terminal I.weaveP) d (by omega)
   have ht5 : T5ProbFor (ssmModel d) := I.t5 d hd _ hf (fun _ => rfl) hhigh htr.2
   have hcond : CondListFor (ssmModel d) :=
     I.cond firstHalf.dirLpProb firstHalf.stepDirProb firstHalf.fluctDirProb
@@ -51,7 +51,7 @@ theorem grow_ssm (I : IdentPieces) : ∀ (d : ℕ) [NeZero d], 2 ≤ d → Grow 
   exact I.grow pdePieces.interp growPieces.diagExtract
     (blockCompact stageOne firstHalf pdePieces compactPieces) (blockPde pdePieces)
     (growPieces.limitData growPieces.faceLimits growPieces.etaLimit) growPieces.facesCover
-    (growPieces.growMax growPieces.weakMax growPieces.posPropagate) d hd _ hf htr.1 hcond
+    (growPieces.growMax growPieces.weakMax growPieces.posPropagate) d (by omega) _ hf htr.1 hcond
 
 theorem ssmTuple_of (I : IdentPieces) : SsmTupleC :=
   I.tuple I.weaveP (killedPieces.killedTuple killedPieces.tupleBalance killedPieces.subStab)

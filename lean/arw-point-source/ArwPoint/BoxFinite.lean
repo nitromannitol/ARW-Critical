@@ -19,16 +19,21 @@ lemma odoV_mono {V W : Finset (Site d)} (h : V ⊆ W) (ω : Stacks d) (x : Site 
     odoV d V ω x ≤ odoV d W ω x :=
   iSup₂_le fun l hl => le_iSup₂_of_le l (fun k hk => ⟨h (hl k hk).1, (hl k hk).2⟩) le_rfl
 
+lemma gBound_pos (d : ℕ) {m : ℕ} (hm : 1 ≤ m) : 0 < gBound d m := by
+  have h : (1 : ℝ) ≤ m := by exact_mod_cast hm
+  unfold gBound
+  split_ifs
+  · linarith
+  · exact Real.log_pos (by linarith)
+
 /-- The walks in a cube take finitely many steps at every point, almost surely. -/
-private lemma ae_walk_finite [NeZero d] (hwc : WalkConc) (hd : 2 ≤ d) (m : ℕ) (hm : 1 ≤ m)
+private lemma ae_walk_finite [NeZero d] (hwc : WalkConc) (hd : 1 ≤ d) (m : ℕ) (hm : 1 ≤ m)
     (z : Site d) (h : Site d → ℕ) (j : ArwDensity.shift d z (cube d m)) :
     ∀ᵐ a ∂arrowMeasure d, walkOdo d (ArwDensity.shift d z (cube d m)) h a j ≠ ⊤ := by
   obtain ⟨c, hc, hW⟩ := hwc d hd
   set w := meanVisits d (ArwDensity.shift d z (cube d m)) h j with hw
-  set L := Real.log (2 * m) with hL
-  have hL0 : 0 < L := Real.log_pos (by
-    have : (1 : ℝ) ≤ m := by exact_mod_cast hm
-    linarith)
+  set L := gBound d m with hL
+  have hL0 : 0 < L := gBound_pos d hm
   set r := c / (2 * L) with hr
   have hr0 : 0 < r := div_pos hc (mul_pos two_pos hL0)
   have h1 : ∀ᶠ t : ℝ in atTop,
@@ -67,7 +72,7 @@ theorem BoxFinite_holds : BoxFinite := by
     have h1 := ae_walk_finite hwc hd (2 * M + 1) (by omega) (fun _ => -(M : ℤ)) h j
     rw [← hmap] at h1
     exact ae_of_ae_map hm.aemeasurable h1
-  filter_upwards [hw, ae_infinite_jumps (le_trans one_le_two hd) hlam] with ins hw hinf
+  filter_upwards [hw, ae_infinite_jumps hd hlam] with ins hw hinf
   refine ⟨hinf, fun x => ?_⟩
   by_cases hx : x ∈ Q
   · refine ne_top_of_le_ne_top (fun htop => ?_) (odoV_mono hVQ _ x)

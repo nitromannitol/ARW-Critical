@@ -280,7 +280,7 @@ private lemma sp_max [NeZero d] (hd : 2 ≤ d) (hwalk : WalkConc) (hjl : JumpsLe
         M * (n : ℝ) ^ 2 < ((sOdoV d (nbox 0 n) ω x).toNat : ℝ)}) atTop (𝓝 0) := by
   have := sp_arrow_prob (d := d)
   obtain ⟨C, hC, hG⟩ := hgreen d hd
-  obtain ⟨c, hc, hW⟩ := hwalk d hd
+  obtain ⟨c, hc, hW⟩ := hwalk d (by omega)
   have hp0 : (0 : ℝ) ≤ p := p.coe_nonneg
   set M : ℝ := 2 * (18 * C * p + 1) with hM
   have hCp : 0 ≤ C * p := mul_nonneg hC.le hp0
@@ -464,6 +464,7 @@ private lemma sp_max [NeZero d] (hd : 2 ≤ d) (hwalk : WalkConc) (hjl : JumpsLe
           ≤ ENNReal.ofReal (2 * Real.exp (-b2 * n)) := by
       intro x
       refine (hW m hm1 z h x t ht0).trans (ENNReal.ofReal_le_ofReal ?_)
+      rw [gBound_of_two_le hd]
       refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) two_pos.le
       have hw0 : 0 ≤ meanVisits d Q h x := by
         rw [hmv]

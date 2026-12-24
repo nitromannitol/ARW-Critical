@@ -1,7 +1,7 @@
 /-
 Where the limit odometer is positive the limit density is `ρ`. A compact set on which the limit is
-positive is covered by grid cubes of side about `R ^ (1 / d)`; (T5) controls the density on each
-of them and a test function is nearly constant on each of them.
+positive is covered by grid cubes of side about `(α R) ^ (1 / d)` with a small `α`; (T5) controls
+the density on each of them and a test function is nearly constant on each of them.
 -/
 import ArwPoint.PiecesB
 import ArwPoint.EtaCells
@@ -119,25 +119,14 @@ private lemma isOpen_limitBox (lo hi : Fin d → EReal) : IsOpen (limitBox lo hi
   exact isOpen_iInter_of_finite fun i =>
     isOpen_Ioo.preimage (continuous_coe_real_ereal.comp (by fun_prop))
 
-/-- The side of the grid cubes is small against the scale. -/
-private lemma tendsto_side_div (hd : 2 ≤ d) {R : ℕ → ℕ} (hR : Tendsto R atTop atTop)
-    (h1 : ∀ k, 1 ≤ R k) :
-    Tendsto (fun k => (⌊(R k : ℝ) ^ ((d : ℝ)⁻¹)⌋₊ : ℝ) / R k) atTop (𝓝 0) := by
-  have h := (tendsto_rpow_neg_atTop (by norm_num : (0 : ℝ) < 1 / 2)).comp
-    (tendsto_natCast_atTop_atTop.comp hR)
-  refine squeeze_zero (fun k => by positivity) (fun k => ?_) h
-  have hR1 : (1 : ℝ) ≤ R k := by exact_mod_cast h1 k
-  have hR0 : (0 : ℝ) < R k := by linarith
-  change _ ≤ (R k : ℝ) ^ (-(1 / 2 : ℝ))
-  rw [div_le_iff₀ hR0]
-  have e : (R k : ℝ) ^ (-(1 / 2 : ℝ)) * R k = (R k : ℝ) ^ (1 / 2 : ℝ) := by
-    nth_rewrite 2 [← Real.rpow_one (R k : ℝ)]
-    rw [← Real.rpow_add hR0]
-    norm_num
-  rw [e]
-  refine (Nat.floor_le (by positivity)).trans (Real.rpow_le_rpow_of_exponent_le hR1 ?_)
-  rw [one_div]
-  exact inv_anti₀ two_pos (by exact_mod_cast hd)
+/-- The side `⌊(a R) ^ (1 / d)⌋` of the grid cubes is at most `a R`, as soon as `a R ≥ 1`. -/
+private lemma side_div_le (hd : 1 ≤ d) {a R : ℝ} (hR : 0 < R) (ha : 1 ≤ a * R) :
+    (⌊(a * R) ^ ((d : ℝ)⁻¹)⌋₊ : ℝ) / R ≤ a := by
+  rw [div_le_iff₀ hR]
+  refine (Nat.floor_le (Real.rpow_nonneg (zero_le_one.trans ha) _)).trans ?_
+  calc (a * R) ^ ((d : ℝ)⁻¹) ≤ (a * R) ^ (1 : ℝ) :=
+        Real.rpow_le_rpow_of_exponent_le ha (inv_le_one_of_one_le₀ (by exact_mod_cast hd))
+    _ = a * R := Real.rpow_one _
 
 /-! ### The theorem -/
 
@@ -190,28 +179,36 @@ theorem EtaRho_holds : EtaRho := by
     have hγ' : (0 : ℝ) < γ := by exact_mod_cast hγ
     obtain ⟨δ', hδ', huc⟩ := Metric.uniformContinuous_iff.1
       (hφs.uniformContinuous_of_continuous hφc) γ hγ'
-    have hside : Tendsto (fun k => (d : ℝ) * ((⌊(s.R k : ℝ) ^ ((d : ℝ)⁻¹)⌋₊ : ℝ) / s.R k))
-        atTop (𝓝 0) := by
-      simpa using (tendsto_side_div hd hRtop hR1).const_mul (d : ℝ)
+    -- a density `1 / (j + 1)` of the grid cubes which is small against the two moduli
+    have hsmall : ∀ᶠ j : ℕ in atTop, (d : ℝ) * (1 / ((j : ℝ) + 1)) < min δ δ' := by
+      have h := (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).const_mul (d : ℝ)
+      rw [mul_zero] at h
+      exact h.eventually_lt_const (lt_min hδ hδ')
+    obtain ⟨j, hTj, hj⟩ := ((hT b γ hb hγ).and hsmall).exists
+    set α : ℝ := 1 / ((j : ℝ) + 1) with hα
+    have hα0 : 0 < α := by positivity
     refine le_of_tendsto hlim.abs ?_
-    filter_upwards [hside.eventually_lt_const (lt_min hδ hδ'), hT b γ hb hγ 0,
+    filter_upwards [((tendsto_natCast_atTop_atTop.comp hRtop).const_mul_atTop
+        hα0).eventually_ge_atTop 1, hTj,
       hsupp d A hA (fun k => (s.t k).V) s.R lo hi hRtop hF K' hK'
         (fun x hx => ⟨(hδO hx).1.1, (hδO hx).2⟩),
       Metric.tendstoUniformlyOn_iff.1 hunif b hb0,
       ((tendsto_natCast_atTop_atTop.comp hRtop).const_mul_atTop hA).eventually_ge_atTop 2]
-      with k hsmall hT5 hin hUk hAR
+      with k hαR hT5 hin hUk hAR
     set R := s.R k with hR
-    set n := ⌊(R : ℝ) ^ ((d : ℝ)⁻¹)⌋₊ with hn
+    change 1 ≤ α * (R : ℝ) at hαR
+    set n := ⌊(α * R) ^ ((d : ℝ)⁻¹)⌋₊ with hn
     set N := ⌈A * R⌉₊ with hN
     have hRr : (1 : ℝ) ≤ R := by exact_mod_cast hR1 k
     have hR0 : (0 : ℝ) < R := by linarith
     have hn1 : 0 < n := Nat.le_floor (by
-      simpa using Real.one_le_rpow hRr (inv_nonneg.2 (Nat.cast_nonneg d)))
+      simpa using Real.one_le_rpow hαR (inv_nonneg.2 (Nat.cast_nonneg d)))
+    have hside : (d : ℝ) * ((n : ℝ) / R) < min δ δ' :=
+      (mul_le_mul_of_nonneg_left (side_div_le hd hR0 hαR) (Nat.cast_nonneg d)).trans_lt hj
     have hN2 : 2 ≤ N := by
       have h : (2 : ℝ) ≤ N := hAR.trans (Nat.le_ceil _)
       exact_mod_cast h
     unfold T5 at hT5
-    simp only [Nat.cast_zero, zero_add, div_one, one_mul] at hT5
     set Y := (nbox (0 : Site d) N).filter fun y => scaled R y ∈ tsupport φ with hY
     -- the sites of a cube which meets the support
     have hnear : ∀ x ∈ Y, ∀ y ∈ gridCube n (fun i => x i / (n : ℤ)),
@@ -232,9 +229,9 @@ theorem EtaRho_holds : EtaRho := by
         omega
       have h := norm_scaled_sub_le R n y x hxy
       rw [← dist_eq_norm] at h
-      refine ⟨(h.trans_lt hsmall).trans_le (min_le_right _ _), ?_⟩
+      refine ⟨(h.trans_lt hside).trans_le (min_le_right _ _), ?_⟩
       exact Metric.mem_cthickening_of_dist_le _ _ _ _ (Finset.mem_filter.1 hx).2
-        ((h.trans_lt hsmall).trans_le (min_le_left _ _)).le
+        ((h.trans_lt hside).trans_le (min_le_left _ _)).le
     have hbox : ∀ y : Site d, y ∈ nbox (0 : Site d) (N - 2) →
         y ∈ nbox (0 : Site d) N ∧ ∀ e, nbr y e ∈ nbox (0 : Site d) N := by
       intro y hy

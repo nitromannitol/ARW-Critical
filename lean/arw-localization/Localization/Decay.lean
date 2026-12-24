@@ -585,7 +585,7 @@ private lemma pow_mul_exp_le {t b : ℝ} (ht : 0 ≤ t) (hb : 0 < b) (m : ℕ) :
   linarith
 
 /-- `a*` and `(1 - η)^k` are stretched exponentially small in `N`, with `γ (d+2) (K+5) = 1/2`. -/
-private lemma decay_estimate {d N r L T : ℕ} (hd : 2 ≤ d) {K c s c0 γ : ℝ} (hK : 0 ≤ K)
+private lemma decay_estimate {d N r L T : ℕ} (hd : 1 ≤ d) {K c s c0 γ : ℝ} (hK : 0 ≤ K)
     (hc0 : 0 < c) (hc1 : c ≤ 1) (hs0 : 0 < s) (hs1 : s ≤ 1) (hc : 0 < c0)
     (hγ : γ = 1 / (2 * (d + 2) * (K + 5))) (hNd : 1024 * d ^ 2 ≤ N) (hN : 1 ≤ N)
     (hP1 : 1 ≤ (N : ℝ) ^ γ) (hr : r = ⌊(N : ℝ) ^ γ⌋₊) (hL : L = r ^ (d + 2))
@@ -593,7 +593,7 @@ private lemma decay_estimate {d N r L T : ℕ} (hd : 2 ≤ d) {K c s c0 γ : ℝ
     Real.exp (-c0 * Real.sqrt r)
         + (1 - s * c * (L : ℝ) ^ (-K) * ((L : ℝ) ^ 3)⁻¹) ^ (N / 8 / T)
       ≤ 2 * Real.exp (-(min (c0 / 2) (s * c / (64 * d))) * (N : ℝ) ^ (γ / 2)) := by
-  have hdR : (2 : ℝ) ≤ d := by exact_mod_cast hd
+  have hdR : (1 : ℝ) ≤ d := by exact_mod_cast hd
   have hNR : (1 : ℝ) ≤ N := by exact_mod_cast hN
   have hγ0 : 0 < γ := by rw [hγ]; positivity
   have hγ1 : γ ≤ 1 := by
@@ -650,7 +650,7 @@ private lemma decay_estimate {d N r L T : ℕ} (hd : 2 ≤ d) {K c s c0 γ : ℝ
   have hTL : (T : ℝ) ≤ 4 * d * (L : ℝ) ^ 2 := by
     have h2 : (1 : ℝ) ≤ (L : ℝ) ^ 2 := one_le_pow₀ hLR
     rw [hTR]
-    nlinarith
+    nlinarith [mul_le_mul hdR h2 zero_le_one (Nat.cast_nonneg d)]
   have hk1 : 1 ≤ k := by
     rw [hk, Nat.one_le_div_iff hT0, Nat.le_div_iff_mul_le (by norm_num)]
     have hsq : (32 * d : ℝ) ≤ (N : ℝ) ^ (1 / 2 : ℝ) := by
@@ -751,7 +751,7 @@ private lemma absorb {d N : ℕ} (hN : 1 ≤ N) {β c : ℝ} (hβ : 0 < β) (hc 
   linarith
 
 /-- The bound of `p:decay` for one `lam` and `p`, from the statement of `Force` for them. -/
-private lemma decay_bound {d : ℕ} (hd : 2 ≤ d) {lam : ℝ} (hlam : 0 < lam) (hCF : ConeFacts)
+private lemma decay_bound {d : ℕ} (hd : 1 ≤ d) {lam : ℝ} (hlam : 0 < lam) (hCF : ConeFacts)
     (hPois : PoissonCone) {c K : ℝ} (hc : 0 < c) (hK : 0 ≤ K)
     (hH : ∀ (L : ℕ), 1 ≤ L → ∀ x j : Site d, j ∈ ballAt d x L →
       c * (L : ℝ) ^ (-K) ≤ hitP d j (2 * d * L ^ 2 + 1) x)

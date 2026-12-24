@@ -83,7 +83,7 @@ noncomputable def extendBits {d : ℕ} (V : Finset (Site d)) (β : V → Bool) :
 /-- One particle per site and independent fair parities stabilize to the stationary law
 (l.212, the sampling statement). -/
 def TerminalSSM : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ (V : Finset (Site d)) (E : Set (V → Bool)),
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ (V : Finset (Site d)) (E : Set (V → Bool)),
     ∑ β : V → Bool, (2⁻¹ : ℝ≥0∞) ^ V.card *
         arrowMeasure d {a | (fun j : V =>
           (arwModel d 1).occ V (fun _ => 1) (weave (extendBits V β) a) j) ∈ E}
@@ -99,12 +99,12 @@ def HighFor {d : ℕ} [NeZero d] (m : Model d) : Prop :=
   ∃ c : ℝ, 0 < c ∧ ∃ C4 C5 : ℝ, ∀ n : ℕ, 1 ≤ n → ∀ (z : Site d) (h : Site d → ℕ),
     let Q := ArwDensity.shift d z (cube d n)
     ∀ (E : Set (Q → Bool)) (k : ℕ),
-      C4 * ((n : ℝ) ^ 2 + Real.log (2 * n) * Q.card) ≤ k →
+      C4 * ((n : ℝ) ^ 2 + gBound d n * Q.card) ≤ k →
       m.μ {ω | (∀ j : Q, (k : ℕ∞) ≤ m.jumps Q h ω j) ∧ (fun j : Q => m.occ Q h ω j) ∈ E}
         ≤ 3 * (gridNet d Q).stat (m.nu Q) E
-          + ENNReal.ofReal (C5 * Q.card * Real.exp (-c * k / Real.log (2 * n)))
+          + ENNReal.ofReal (C5 * Q.card * Real.exp (-c * k / gBound d n))
 
-def HighSSM : Prop := ∀ (d : ℕ) [NeZero d], 2 ≤ d → HighFor (ssmModel d)
+def HighSSM : Prop := ∀ (d : ℕ) [NeZero d], 1 ≤ d → HighFor (ssmModel d)
 
 /-- **P6** (l.208-212). The model case is `highARW_holds` (ArwPoint/PartA.lean, proof in
 ArwPoint/PieceHigh.lean); here the occupation is read after three stages. -/
@@ -163,7 +163,7 @@ def CondListFor {d : ℕ} [NeZero d] (m : Model d) : Prop :=
         (∀ i, ∀ᶠ k in atTop, (s.ν0 k, s.ω k) ∉ T i (s.R k)) →
         s.Basic A M p ∧ T3cond s A M D ∧ T4cond s A M C6 ∧ T5cond s A ρ
 
-def SsmFacts : Prop := ∀ (d : ℕ) [NeZero d], 2 ≤ d → ModelFacts (ssmModel d)
+def SsmFacts : Prop := ∀ (d : ℕ) [NeZero d], 1 ≤ d → ModelFacts (ssmModel d)
 
 /-- **P7a** (l.214-218). From `SOdoBasics` (measurability) and the definition of `ssmModel`
 (ArwPoint/StatementsInner2.lean). -/
@@ -173,7 +173,7 @@ def SsmFactsPiece : Prop := SOdoBasics → SsmFacts
 `EventMeasLocal_holds` (ArwPoint/EventMeasLocal.lean), `T5Cover_holds` (ArwPoint/T5Cover.lean). -/
 def SsmTransfer : Prop :=
   WeavePiece → EventMeasLocal → T5Cover →
-    ∀ (d : ℕ) [NeZero d], 2 ≤ d → EventMeasLocalFor (ssmModel d) ∧ T5CoverFor (ssmModel d)
+    ∀ (d : ℕ) [NeZero d], 1 ≤ d → EventMeasLocalFor (ssmModel d) ∧ T5CoverFor (ssmModel d)
 
 /-- **P7c** (l.214-218). The argument of `T5Prob_holds` (ArwPoint/T5Prob.lean) with `arwModel d lam`
 replaced by `m`. The premise on `m.nu`: `Concentrates` speaks of the cubes with corner `0` only, and (T5)
@@ -192,14 +192,14 @@ def CondGen : Prop :=
 model only through its premises. -/
 def GrowGen : Prop :=
   InterpProps → DiagExtract → CompactC → PdeC → LimitDataC → FacesCover → GrowMaxC →
-    ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ m : Model d, ModelFacts m → EventMeasLocalFor m →
+    ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ m : Model d, ModelFacts m → EventMeasLocalFor m →
       CondListFor m → Grow m
 
 /-! ### P8. Below `ρ` (Step 3) -/
 
 /-- The stabilization of a cube of the sandpile is a tuple with (L1)-(L3). -/
 def SsmTupleC : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ W : Finset (Site d), IsCube W →
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ W : Finset (Site d), IsCube W →
     ∀ (h : Site d → ℕ) (a : Site d → ℕ → Fin d × Bool), (∀ x, sOdoV d W (h, a) x ≠ ⊤) →
     ∀ (N R : ℕ) (M : ℝ),
       (∀ x ∈ nbox (0 : Site d) (N + 1), ((sOdoV d W (h, a) x).toNat : ℝ) ≤ M * (R : ℝ) ^ 2) →

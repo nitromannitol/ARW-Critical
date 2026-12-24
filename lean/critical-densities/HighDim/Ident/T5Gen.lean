@@ -172,6 +172,7 @@ theorem T5Gen_holds : T5Gen := by
     unfold poissonInput
     infer_instance
   obtain ⟨c, hc, C4, C5, hhigh⟩ := high
+  simp only [gBound_of_two_le hd] at hhigh
   obtain ⟨c', hc', n0, hn0⟩ := hconc γ hγ
   set κ : ℝ := min (c' * α / 2 ^ d) (c * b / (2 * √α)) with hκ
   have hκ0 : 0 < κ := lt_min (by positivity) (by positivity)

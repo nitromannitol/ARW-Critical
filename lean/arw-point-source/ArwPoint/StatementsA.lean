@@ -17,6 +17,7 @@ Where the statements differ from the text:
 * `l:dir_lp`(b) asks only for the cap `u ≤ M R²`, not for a whole tuple.
 -/
 import ArwPoint.StatementsInner2
+import ArwStacks.Sides
 
 open MeasureTheory Filter ProbabilityTheory ArwMonotonicity ArwDensity ArwStacks
 open scoped Topology NNReal ENNReal Classical
@@ -51,37 +52,37 @@ def JumpsLeWalk : Prop :=
 
 /-- Lemma `walk` (l.234-240). The value `⊤` counts as a deviation. -/
 def WalkConc : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∃ c : ℝ, 0 < c ∧
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∃ c : ℝ, 0 < c ∧
     ∀ m : ℕ, 1 ≤ m → ∀ (z : Site d) (h : Site d → ℕ) (j : ArwDensity.shift d z (cube d m))
       (t : ℝ), 0 < t →
       let w := meanVisits d (ArwDensity.shift d z (cube d m)) h j
       arrowMeasure d {a | ∀ n : ℕ, walkOdo d (ArwDensity.shift d z (cube d m)) h a j = n →
           t ≤ |(n : ℝ) - w|}
-        ≤ ENNReal.ofReal (2 * Real.exp (-c * t ^ 2 / (Real.log (2 * m) * (w + t))))
+        ≤ ENNReal.ofReal (2 * Real.exp (-c * t ^ 2 / (gBound d m * (w + t))))
 
 /-- Lemma `parity` (l.253-257). -/
 def WalkParity : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∃ c : ℝ, 0 < c ∧
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∃ c : ℝ, 0 < c ∧
     ∀ m : ℕ, 1 ≤ m → ∀ (z : Site d) (h : Site d → ℕ) (b : ℝ), 0 < b →
       let Q := ArwDensity.shift d z (cube d m)
       (∀ j : Q, b ≤ meanVisits d Q h j) → ∀ β : Q → Bool,
       arrowMeasure d {a | ∀ j : Q, (walkOdo d Q h a j).toNat % 2 = (β j).toNat}
         ≤ ENNReal.ofReal ((1 / 2) ^ Q.card *
-            (2 + 2 ^ Q.card * Real.exp (-c * b / Real.log (2 * m))))
+            (2 + 2 ^ Q.card * Real.exp (-c * b / gBound d m)))
 
 /-! ### `p:high` (l.667-676) -/
 
 /-- Proposition `high` for activated random walk. -/
 def HighARW : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∃ c : ℝ, 0 < c ∧ ∃ C4 C5 : ℝ,
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∃ c : ℝ, 0 < c ∧ ∃ C4 C5 : ℝ,
     ∀ lam : ℝ, 0 < lam → ∀ m : ℕ, 1 ≤ m → ∀ (z : Site d) (h : Site d → ℕ),
       let Q := ArwDensity.shift d z (cube d m)
       ∀ (E : Set (Q → Bool)) (k : ℕ),
-        C4 * ((m : ℝ) ^ 2 + Real.log (2 * m) * Q.card) ≤ k →
+        C4 * ((m : ℝ) ^ 2 + gBound d m * Q.card) ≤ k →
         instrMeasure d lam {ins | (∀ j : Q, (k : ℕ∞) ≤ (arwModel d lam).jumps Q h ins j) ∧
             (fun j : Q => (arwModel d lam).occ Q h ins j) ∈ E}
           ≤ 3 * (gridNet d Q).stat (iidBits fun _ => lam / (1 + lam)) E
-            + ENNReal.ofReal (C5 * Q.card * Real.exp (-c * k / Real.log (2 * m)))
+            + ENNReal.ofReal (C5 * Q.card * Real.exp (-c * k / gBound d m))
 
 /-! ### Direction noise (l.722-793, l.800-810) -/
 
@@ -91,7 +92,7 @@ def nbhd (Q : Finset (Site d)) : Finset (Site d) :=
 
 /-- Lemma `grad_green` (l.722-727), with `α₁ = 2d / (2d - 1)`. -/
 def GradGreen : Prop :=
-  ∀ (d : ℕ), 2 ≤ d → ∃ C : ℝ, 0 < C ∧ ∀ s : ℕ, 1 ≤ s → ∀ z : Site d,
+  ∀ (d : ℕ), 1 ≤ d → ∃ C : ℝ, 0 < C ∧ ∀ s : ℕ, 1 ≤ s → ∀ z : Site d,
     ∀ x ∈ ArwDensity.shift d z (cube d s),
       let Q := ArwDensity.shift d z (cube d s)
       let α₁ : ℝ := 2 * d / (2 * d - 1)
@@ -101,19 +102,19 @@ def GradGreen : Prop :=
 
 /-- The tail of `Φ_y` (l.750-755). -/
 def PhiTail : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ M : ℝ, 1 ≤ M → ∃ c : ℝ, 0 < c ∧ ∃ C : ℝ,
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ M : ℝ, 1 ≤ M → ∃ c : ℝ, 0 < c ∧ ∃ C : ℝ,
     ∀ R : ℕ, 1 ≤ R → ∀ (y : Site d) (t : ℝ), 0 < t →
       arrowMeasure d {a | t < phiDir a M R y} ≤ ENNReal.ofReal (C * Real.exp (-c * t ^ 2))
 
 /-- Lemma `dir_lp`, first part (l.757-762): `(T1)` fails with exponentially small probability. -/
 def DirLpProb : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ A M : ℝ, 0 < A → 1 ≤ M →
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ A M : ℝ, 0 < A → 1 ≤ M →
     ∃ c : ℝ, 0 < c ∧ ∃ C C1 : ℝ, ∀ R : ℕ, 1 ≤ R →
       arrowMeasure d {a | ¬ T1 a ⌈A * R⌉₊ M R C1} ≤ ENNReal.ofReal (C * Real.exp (-c * R))
 
 /-- Lemma `dir_lp`, second part (l.763-766). -/
 def DirLpBound : Prop :=
-  ∀ (d : ℕ), 2 ≤ d → ∀ M C1 : ℝ, 1 ≤ M → ∃ C : ℝ,
+  ∀ (d : ℕ), 1 ≤ d → ∀ M C1 : ℝ, 1 ≤ M → ∃ C : ℝ,
     ∀ (a : Site d → ℕ → Fin d × Bool) (N R : ℕ), 1 ≤ R → ∀ u : Site d → ℕ,
       (∀ x ∈ nbox (0 : Site d) (N + 1), (u x : ℝ) ≤ M * (R : ℝ) ^ 2) → T1 a N M R C1 →
       ∀ s : ℕ, 1 ≤ s → ∀ z : Site d,
@@ -123,7 +124,7 @@ def DirLpBound : Prop :=
 
 /-- `(T3)` fails with exponentially small probability (l.800-803). -/
 def StepDirProb : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ A M : ℝ, 0 < A → 1 ≤ M → ∀ n : ℕ, 1 ≤ n →
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ A M : ℝ, 0 < A → 1 ≤ M → ∀ n : ℕ, 1 ≤ n →
     ∀ φ : E d → ℝ, IsTest A φ → ∀ δ : ℝ, 0 < δ → ∃ c : ℝ, 0 < c ∧ ∃ C : ℝ,
       ∀ lev : Site d → ℚ, (∀ b, 0 ≤ lev b ∧ (lev b : ℝ) ≤ M) → ∀ R : ℕ, 1 ≤ R →
         arrowMeasure d {a | δ < |stepSum a ⌈A * R⌉₊ R (stepLevel n lev R) φ|}
@@ -132,7 +133,7 @@ def StepDirProb : Prop :=
 /-- `(T4)` fails with exponentially small probability (l.805-810). The constant `C6` does not depend
 on the step `h`. -/
 def FluctDirProb : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ A M : ℝ, 0 < A → 1 ≤ M → ∃ C6 : ℝ,
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ A M : ℝ, 0 < A → 1 ≤ M → ∃ C6 : ℝ,
     ∀ h : ℝ, 0 < h → ∀ n : ℕ, 1 ≤ n → ∃ c : ℝ, 0 < c ∧ ∃ C : ℝ,
       ∀ lev : Site d → ℚ, (∀ b, 0 ≤ lev b ∧ (lev b : ℝ) ≤ M) → ∀ R : ℕ, 1 ≤ R →
         arrowMeasure d {a | C6 * Real.sqrt h * (R : ℝ) ^ d <

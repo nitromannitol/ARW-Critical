@@ -111,7 +111,7 @@ theorem GrowGen_holds : GrowGen := by
     obtain ⟨hzero, _, _, heq⟩ := hD C6 s' (basic_comp s hbasic hχ)
       (fun n hn lev hlev φ hφ δ hδ => hχ.tendsto_atTop.eventually (h3 n hn lev hlev φ hφ δ hδ))
       (fun n hn lev hlev h hh => hχ.tendsto_atTop.eventually (h4 n hn lev hlev h hh))
-      (fun b γ hb hγ j => hχ.tendsto_atTop.eventually (h5 b γ hb hγ j))
+      (fun b γ hb hγ => (h5 b γ hb hγ).mono fun _ hj => hχ.tendsto_atTop.eventually hj)
       U hU hUc lo hi hV' qs hq' ηb hηm hη01 hocc'
     have hbox : IsOpen (limitBox (d := d) lo hi) ∧ ∀ lo' hi' : Fin d → EReal,
         MeasurableSet (limitBox (d := d) lo' hi') := by

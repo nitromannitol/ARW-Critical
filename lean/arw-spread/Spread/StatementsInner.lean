@@ -26,11 +26,11 @@ def Tame (d : ℕ) (ins : Site d → ℕ → Instr d) : Prop :=
 
 /-- `p:grow` (spread.tex l.321-335) at the density `ρ_c`, from `ArwPoint.Grow`. -/
 def GrowAtRhoC : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ lam : ℝ, 0 < lam → GrowFor (arwModel d lam) (rhoC d lam)
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ lam : ℝ, 0 < lam → GrowFor (arwModel d lam) (rhoC d lam)
 
 /-- `p:empty` (l.390-392) at the density `ρ_c`, from `ArwPoint.EmptyPath`. -/
 def EmptyAtRhoC : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ lam : ℝ, 0 < lam → EmptyPathFor (arwModel d lam)
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ lam : ℝ, 0 < lam → EmptyPathFor (arwModel d lam)
 
 /-- The bound `e:tail` (l.356-358), at every site of every lattice cube. -/
 def BoxTailAt (d : ℕ) (lam : ℝ) : Prop :=

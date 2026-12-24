@@ -22,7 +22,8 @@ beyond `d ≥ 2`.
 
 The text states its theorem for two models, activated random walk and the stochastic sandpile, in every dimension
 `d ≥ 1`. **This folder treats the stochastic sandpile for `d ≥ 2`.** Activated random walk for `d ≥ 2` is in
-[`arw-spread`](../arw-spread). Dimension one is in neither folder.
+[`arw-spread`](../arw-spread). The theorem for both models and every `d ≥ 1`, dimension one included, is proved in
+[`arw-localization`](../arw-localization).
 
 ## The theorem
 
@@ -139,7 +140,7 @@ says that this law is stationary.
 | Theorem 1.1, stochastic sandpile | `SandpileSpread.spreadSandpile_holds` | the main theorem, `d ≥ 2` |
 | Lemma 2.1 | `ArwStacks.GreenBasic_holds` | bounds on the Green function of a finite set; `d ≥ 2`. The bound on the exit time in continuous time is not stated |
 | Lemma 2.2 | `ArwStacks.HarmDiff_holds` | differences of order `j` of discrete harmonic functions, on cubes of side at least `4 · 2^(j−1)`; the text has side at least 4 |
-| Lemma 2.3 | `ArwPoint.walkConc_holds` | concentration of visit counts of independent walks; `d ≥ 2`, deterministic starting numbers. The Poisson case is not stated |
+| Lemma 2.3 | `ArwPoint.walkConc_holds` | concentration of visit counts of independent walks; `d ≥ 1`, deterministic starting numbers. The Poisson case is not stated |
 | Lemma 2.4 | `ArwHighDim.ParityPiece_holds`* | an upper bound for the probability that the visit counts have given parities; `d ≥ 2` |
 | Lemma 3.1 (i), existence | `ArwStacks.LeastExists_holds` | the equation for the jump counts has a least solution |
 | Lemma 3.1 (i), monotonicity | `ArwStacks.LeastMonotone_holds` | the least solution increases with the source |
@@ -159,13 +160,13 @@ says that this law is stationary.
 | Lemma 3.1 (iii) | `ArwStacks.InverseEstimate_holds` | the solution is close to its mean given the final configuration |
 | Proposition 3.2 | `ArwThermodynamic.Sandpile.sandpileDensityTheorem` | concentration of the density on large cubes at some `ρ` in `[0, 1]`; `d ≥ 1` |
 | Section 5, identity of the densities | `ArwHighDim.identSSM_holds` | the number `ρ` of Proposition 3.2 is `ρ_c`; `d ≥ 2` |
-| Proposition 4.1 | `SandpilePoint.highSSM` | high jump counts on a cube, `d ≥ 2` |
-| Lemma 4.2 | `ArwPoint.blockS7_holds` | bounds on the noise from the directions of the jumps, `d ≥ 2` |
-| Proposition 4.3 (i), compactness | `SandpilePoint.compactC` | rescaled jump counts have uniformly convergent subsequences, `d ≥ 2` |
-| Proposition 4.3 (i), equation | `SandpilePoint.pdeC` | the limit equation, in the sense of distributions only, `d ≥ 2` |
-| Proposition 4.3 (ii) | `ArwHighDim.grow_ssm`* | off the critical density, bounded quadratic odometers are exponentially unlikely |
+| Proposition 4.1 | `SandpilePoint.highSSM` | high jump counts on a cube, `d ≥ 1` |
+| Lemma 4.2 | `ArwPoint.blockS7_holds` | bounds on the noise from the directions of the jumps, `d ≥ 1` |
+| Proposition 4.3 (i), compactness | `SandpilePoint.compactC` | rescaled jump counts have uniformly convergent subsequences, `d ≥ 1` |
+| Proposition 4.3 (i), equation | `SandpilePoint.pdeC` | the limit equation, in the sense of distributions only, `d ≥ 1` |
+| Proposition 4.3 (ii) | `ArwHighDim.grow_ssm`* | off the critical density, bounded quadratic odometers are exponentially unlikely, `d ≥ 2` |
 | Lemma 5.1 | `SandpilePoint.CapPairPiece_holds`* | the pair estimate, for the sandpile written as activated random walk; the middle term of the text is not stated |
-| Proposition 5.2 | `SandpilePoint.EmptyPathPiece_holds`* | long paths through an empty region are unlikely, for the sandpile written as activated random walk; `d ≥ 2`, the height `H` is a natural number |
+| Proposition 5.2 | `SandpilePoint.EmptyPathPiece_holds`* | long paths through an empty region are unlikely, for the sandpile written as activated random walk; `d ≥ 1`, the height `H` is a natural number |
 | Section 5, tail of the odometer | `SandpileSpread.BoxTailPiece_holds`* | the tail in finite volume, uniform over lattice cubes and their sites |
 
 The proofs in this folder are those of the last steps. Each has the file of its name, without `_holds`.
@@ -188,8 +189,8 @@ of jumps are the same. The README of [`sandpile-point-source`](../sandpile-point
 What the theorem does not cover:
 
 * **Activated random walk.** For that model and `d ≥ 2` the theorem is proved in [`arw-spread`](../arw-spread).
-* **Dimension one.** `sandpileDensityTheorem` of [`arw-thermodynamic`](../arw-thermodynamic) has the concentration on
-  cubes for every `d ≥ 1`, but it does not identify the limit with `ρ_c`.
+* **Dimension one.** The theorem of this folder has `d ≥ 2`. The theorem for every `d ≥ 1` is
+  `SpreadLine.spreadSandpileAll_holds` in [`arw-localization`](../arw-localization), which builds on this folder.
 * **Continuous time.** The statement is about sequences of directions. That `rhoCS` is the threshold of fixation of the
   continuous-time sandpile is not formalized.
 * **The values of `c` and `C`.**

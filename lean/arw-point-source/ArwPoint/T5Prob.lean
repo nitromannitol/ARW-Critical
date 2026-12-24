@@ -161,7 +161,8 @@ theorem T5Prob_holds : T5Prob := by
   have : IsProbabilityMeasure (poissonInput (arwModel d lam) p) := by
     unfold poissonInput
     infer_instance
-  obtain ⟨c, hc, C4, C5, hhigh⟩ := high d hd
+  obtain ⟨c, hc, C4, C5, hhigh⟩ := high d (by omega)
+  simp only [gBound_of_two_le hd] at hhigh
   obtain ⟨c', hc', n0, hn0⟩ := hconc γ hγ
   set κ : ℝ := min (c' * α / 2 ^ d) (c * b / (2 * √α)) with hκ
   have hκ0 : 0 < κ := lt_min (by positivity) (by positivity)
@@ -207,7 +208,7 @@ theorem T5Prob_holds : T5Prob := by
     (mul_le_mul_of_nonneg_right (min_le_right _ _) hR0.le).trans htail
   set β : ℝ := (3 + |C5| * α * R) * Real.exp (-κ * R) with hβ
   set N : ℕ := ⌈A * R⌉₊ with hN
-  choose F hF hw using fun z : Site d => cover d hd lam M hlam hM R s hR1' hs1 z
+  choose F hF hw using fun z : Site d => cover d (by omega) lam M hlam hM R s hR1' hs1 z
   have hEv : ∀ (z : Site d) (w : Site d → ℕ), poissonInput (arwModel d lam) p
       {x | (∀ j : ArwDensity.shift d z (cube d s), (k : ℕ∞) ≤
           (arwModel d lam).jumps (ArwDensity.shift d z (cube d s))

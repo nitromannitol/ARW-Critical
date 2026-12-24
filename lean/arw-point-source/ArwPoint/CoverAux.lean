@@ -22,7 +22,7 @@ lemma mem_nbox_iff (c w : Site d) (r : ℕ) :
 
 /-- Almost surely every list of instructions has infinitely many jumps and every finite set has a
 finite odometer, for all initial configurations at once. -/
-lemma ae_odoV_finite [NeZero d] (hbf : BoxFiniteC) (hd : 2 ≤ d) (lam : ℝ) (hlam : 0 < lam) :
+lemma ae_odoV_finite [NeZero d] (hbf : BoxFiniteC) (hd : 1 ≤ d) (lam : ℝ) (hlam : 0 < lam) :
     ∀ᵐ ins ∂instrMeasure d lam, (∀ y, {j | ins y j ≠ none}.Infinite) ∧
       ∀ (V : Finset (Site d)) (h : Site d → ℕ) (x : Site d), odoV d V (h, ins) x ≠ ⊤ := by
   have h1 : ∀ᵐ ins ∂instrMeasure d lam, ∀ (V : Finset (Site d)) (g : Site d →₀ ℕ),

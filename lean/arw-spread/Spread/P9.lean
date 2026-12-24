@@ -75,11 +75,14 @@ private lemma stabilizes_of (balance : TupleBalance) (stab : SubStab) (cov : Shi
     refine ⟨?_, h.2.symm⟩
     exact (ENat.natCast_toNat (hfin z)).trans h.1.symm
 
-theorem BoxTail_holds : BoxTail := by
-  intro grow tameAE cov balance stab doubling scaleSum d lam hd hlam p hp
-  have : NeZero d := ⟨by omega⟩
+/-- `BoxTail` at one dimension and rate, from `p:grow` there. -/
+theorem boxTail_at (d : ℕ) [NeZero d] (lam : ℝ) (grow : GrowFor (arwModel d lam) (rhoC d lam))
+    (tameAE : TameAE) (cov : ShiftCov) (balance : TupleBalance) (stab : SubStab)
+    (doubling : Doubling) (scaleSum : ScaleSum) (hd : 1 ≤ d) (hlam : 0 < lam) :
+    BoxTailAt d lam := by
+  intro p hp
   have hp' : (p : ℝ) < rhoC d lam := by exact_mod_cast hp
-  obtain ⟨A, -, c, hc, C, h⟩ := grow d hd lam hlam p hp'.ne 4 (by norm_num)
+  obtain ⟨A, -, c, hc, C, h⟩ := grow p hp'.ne 4 (by norm_num)
   obtain ⟨C', c', hc', hsum⟩ := scaleSum d (A + 1) c hc
   refine ⟨max C 0 * C', c', hc', fun V hV x R0 hR0 => ?_⟩
   choose B hBm _ hBP hB using h
@@ -172,5 +175,10 @@ theorem BoxTail_holds : BoxTail := by
         refine ENNReal.ofReal_le_ofReal ?_
         rw [tsum_mul_left, mul_assoc]
         exact mul_le_mul_of_nonneg_left hle (le_max_right _ _)
+
+theorem BoxTail_holds : BoxTail :=
+  fun grow tameAE cov balance stab doubling scaleSum d lam hd hlam =>
+    have : NeZero d := ⟨by omega⟩
+    boxTail_at d lam (grow d hd lam hlam) tameAE cov balance stab doubling scaleSum hd hlam
 
 end ArwSpread

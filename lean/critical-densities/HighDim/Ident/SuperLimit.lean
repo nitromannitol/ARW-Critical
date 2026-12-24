@@ -348,7 +348,7 @@ theorem SuperLimit_holds : SuperLimit := by
     filter_upwards [F.finite (nbox 0 m) (h ν0)] with a ha
     exact ha x
   -- (T1)
-  obtain ⟨c1, hc1, C, C1, hT1⟩ := hdir d hd 2 M two_pos hM
+  obtain ⟨c1, hc1, C, C1, hT1⟩ := hdir d (by omega) 2 M two_pos hM
   have hae_T1 : ∀ᵐ ω ∂sLaw d p, ∀ᶠ m : ℕ in atTop,
       T1 ω.2 ⌈(2:ℝ) * (m:ℝ)⌉₊ M m C1 := by
     have h1 := ae_of_expSmall (μ := arrowMeasure d)
@@ -362,7 +362,7 @@ theorem SuperLimit_holds : SuperLimit := by
       T2 ⌈(2:ℝ) * (m:ℝ)⌉₊ m (p : ℝ) (1 / ((j:ℝ) + 1)) ω.1 := by
     refine ae_all_iff.2 fun j => ?_
     obtain ⟨c2, hc2, C2, hb⟩ :=
-      hpois d hd 1 one_pos 2 two_pos p (1 / ((j:ℝ) + 1)) (by positivity)
+      hpois d (by omega) 1 one_pos 2 two_pos p (1 / ((j:ℝ) + 1)) (by positivity)
     have : IsProbabilityMeasure (instrLaw d 1) :=
       ArwDensity.isProbabilityMeasure_instrLaw d 1 (by omega) one_pos
     have : IsProbabilityMeasure (arwModel d 1).μ := by
@@ -407,7 +407,7 @@ theorem SuperLimit_holds : SuperLimit := by
   have hbasicSeq : sq.Basic 2 M p := by
     refine ⟨hR, hR1, fun i => ?_, ⟨C1, hR.eventually h1ω⟩, fun ε hε => ?_⟩
     · refine seeded _ _ _ _ _ hBcube _ _ _ _ ?_
-      refine hssm d hd (nbox 0 (R i)) (ArwPoint.KilledEqAux.nbox_isCube (R i)) (h ω.1) ω.2
+      refine hssm d (by omega) (nbox 0 (R i)) (ArwPoint.KilledEqAux.nbox_isCube (R i)) (h ω.1) ω.2
         (fun x => hfin (R i) x) _ (R i) M (fun x _ => ?_)
       by_cases hx : x ∈ nbox (0 : Site d) (R i)
       · have h3 : ¬ ∃ x ∈ nbox (0 : Site d) (R i),
@@ -421,7 +421,7 @@ theorem SuperLimit_holds : SuperLimit := by
       refine (hR.eventually (h2ω j)).mono fun i hi => fun x => (hi x).trans ?_
       exact mul_le_mul_of_nonneg_right hj.le (by positivity)
   obtain ⟨ψ, hψ, U, hconv, hcont, -, -⟩ :=
-    hcomp d hd (ssmModel d) 2 M p two_pos hM p.2 sq hbasicSeq id strictMono_id
+    hcomp d (by omega) (ssmModel d) 2 M p two_pos hM p.2 sq hbasicSeq id strictMono_id
   have hconv' : TendstoLocallyUniformlyOn
       (fun i x => interp (fun z => ((u (ψ i) z : ℝ))) (R (ψ i)) x / (R (ψ i) : ℝ) ^ 2)
       U atTop (openCube d 2) := hconv

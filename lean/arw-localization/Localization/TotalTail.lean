@@ -67,32 +67,35 @@ private lemma walk_meas (V : Finset (Site d)) (h : Site d → ℕ) (x : V) :
       ((measurable_pi_apply k).comp (measurable_pi_apply (v : Site d)))
 
 /-- The tail of the walk odometer for at most two particles per site. -/
-private lemma walk_tail (hd : 2 ≤ d) : ∃ C : ℝ, 0 < C ∧ ∀ N : ℕ, 1 ≤ N →
+private lemma walk_tail (hd : 1 ≤ d) : ∃ C : ℝ, 0 < C ∧ ∀ N : ℕ, 1 ≤ N →
     ∀ V : Finset (Site d), V ⊆ box d N → ∀ h : Site d → ℕ, ∑ v ∈ V, h v ≤ 2 * V.card →
     ∀ (x : V) (K : ℕ), arrowMeasure d {a | (K : ℕ∞) ≤ walkOdo d V h a x}
       ≤ ENNReal.ofReal (Real.exp (-(K : ℝ) / (4 * (C * N)) + 2 * V.card)) := by
   have : NeZero d := ⟨by omega⟩
-  obtain ⟨C, hC, hG⟩ := ArwStacks.GreenBasic_holds d hd
+  obtain ⟨C, hC, hG⟩ := ArwStacks.GreenBasicAll_holds d hd
   refine ⟨6 * C + 1, by linarith, fun N hN V hV h hh x K => ?_⟩
   have hsh : V ⊆ ArwDensity.shift d (fun _ => -(N : ℤ)) (cube d (2 * N + 1)) :=
     hV.trans (box_subset_shift N)
   obtain ⟨-, hgreen⟩ := hG (2 * N + 1) (by omega) _ V hsh
   have hNR : (1 : ℝ) ≤ N := by exact_mod_cast hN
-  set L : ℝ := C * Real.log (2 * ((2 * N + 1 : ℕ) : ℝ)) with hL
-  have hL0 : 0 ≤ L := by
-    refine mul_nonneg hC.le (Real.log_nonneg ?_)
-    push_cast
-    linarith
+  set L : ℝ := C * ArwStacks.gBound d (2 * N + 1) with hL
+  have hL0 : 0 ≤ L := mul_nonneg hC.le (ArwStacks.gBound_nonneg d (by omega))
   set B : ℝ := (6 * C + 1) * N with hB
   have hB0 : 0 < B := by positivity
   have hB1 : 1 ≤ B := by
     rw [hB]
     exact one_le_mul_of_one_le_of_one_le (by linarith) hNR
   have hLB : L ≤ B := by
-    have h1 : Real.log (2 * ((2 * N + 1 : ℕ) : ℝ)) ≤ 6 * N := by
-      refine (Real.log_le_self (by positivity)).trans ?_
-      push_cast
-      linarith
+    have h1 : ArwStacks.gBound d (2 * N + 1) ≤ 6 * N := by
+      rcases Nat.lt_or_ge 1 d with h2 | h2
+      · rw [ArwStacks.gBound_of_two_le h2]
+        refine (Real.log_le_self (by positivity)).trans ?_
+        push_cast
+        linarith
+      · obtain rfl : d = 1 := by omega
+        rw [ArwStacks.gBound_one]
+        push_cast
+        linarith
     have h2 := mul_le_mul_of_nonneg_left h1 hC.le
     rw [hB, hL]
     nlinarith

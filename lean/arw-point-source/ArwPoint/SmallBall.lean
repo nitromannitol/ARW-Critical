@@ -93,7 +93,7 @@ theorem SmallBall_holds : SmallBall := by
   -- the instructions of a.e. configuration
   have hae : ∀ᵐ ins ∂instrMeasure d lam, ∀ n : ℕ,
       (∀ y, {j | ins y j ≠ none}.Infinite) ∧ ∀ x, odoV d V (Pi.single 0 n, ins) x ≠ ⊤ :=
-    ae_all_iff.2 fun n => hBF d hd lam hlam V (Pi.single 0 n)
+    ae_all_iff.2 fun n => hBF d (by omega) lam hlam V (Pi.single 0 n)
   set N : Set (Site d → ℕ → Instr d) := {ins | ¬ ∀ n : ℕ,
     (∀ y, {j | ins y j ≠ none}.Infinite) ∧ ∀ x, odoV d V (Pi.single 0 n, ins) x ≠ ⊤} with hN
   have hN0 : instrMeasure d lam N = 0 := ae_iff.1 hae

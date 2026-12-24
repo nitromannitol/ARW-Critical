@@ -169,7 +169,7 @@ def ThermoBoth : Prop :=
 
 /-- Proposition `rho_eq` for activated random walk. -/
 def RhoEqARW : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ lam : ℝ, 0 < lam → ∀ ρ ∈ Set.Icc (0 : ℝ) 1,
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ lam : ℝ, 0 < lam → ∀ ρ ∈ Set.Icc (0 : ℝ) 1,
     Concentrates d (fun _ => iidBits fun _ => lam / (1 + lam)) ρ → ρ = rhoC d lam
 
 /-- Proposition `rho_eq` for the sandpile. -/

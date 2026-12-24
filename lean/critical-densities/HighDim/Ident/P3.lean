@@ -5,7 +5,8 @@ copied from `ArwPoint/WalkMgf.lean` of arw-point-source, where they are private;
 Piece P3: the parity vector of the visit counts of the walks. For signs `s` let `v`
 solve `v = s (P v + e)`, `e` the chance of leaving. Then the mean of `∏ s_j ^ Z_j` is `∏ v_i ^ h_i`,
 and `1 - v ^ 2 = G a` with `a ≥ 0`. So the product is small unless `∑ a` is small, which happens
-for two sign vectors at most. Fourier inversion on the parities gives the bound.
+for two sign vectors at most: for `d ≥ 2` only the vector of ones can fail to have this, and for `d = 1`
+only the two constant vectors. Fourier inversion on the parities gives the bound.
 -/
 import HighDim.Ident.Pieces
 import ArwPoint.WalkMgf
@@ -706,7 +707,7 @@ private lemma mean_psi [NeZero d] (V : Finset (Site d)) (h : V → ℕ) (s v : V
         mean_out, ← hv]
 
 /-- `E ∏ s_j ^ Z_j = ∏ v_i ^ h_i`. -/
-private lemma mean_sign [NeZero d] (hd : 2 ≤ d) (V : Finset (Site d)) (h : Site d → ℕ)
+private lemma mean_sign [NeZero d] (hd : 1 ≤ d) (V : Finset (Site d)) (h : Site d → ℕ)
     (s v : V → ℝ)
     (hv : ∀ i, v i = s i * (((gridNet d V).P *ᵥ v) i + (1 - ∑ j, (gridNet d V).P i j)))
     (hs : ∀ i, |s i| = 1) (hv1 : ∀ i, |v i| ≤ 1) :
@@ -1028,19 +1029,133 @@ private lemma sign_one [NeZero d] (hd : 2 ≤ d) {m : ℕ} (hm : 2 ≤ m) (z : S
   rw [← abs_of_pos h4]
   exact hs i
 
+/-- On the line a sign vector whose solution is large everywhere is constant. -/
+private lemma sign_line [NeZero d] (hd : d = 1) {m : ℕ} (z : Site d)
+    (V : Finset (Site d)) (hVq : V = ArwDensity.shift d z (cube d m))
+    (s v : V → ℝ) (hs : ∀ i, |s i| = 1)
+    (hv : ∀ i, v i = s i * (((gridNet d V).P *ᵥ v) i + (1 - ∑ j, (gridNet d V).P i j)))
+    (hv1 : ∀ i, |v i| ≤ 1) (hbig : ∀ i, 1 - 1 / (2 * (d : ℝ)) < |v i|) : ∀ i j, s i = s j := by
+  subst hd
+  set net := gridNet 1 V with hnet
+  set g : Site 1 → ℝ := fun x => if h : x ∈ V then v ⟨x, h⟩ else 1 with hg
+  have hhead : ∀ (i : V) (p : Fin 1 × Bool), out v (net.head i p) = g (nbr i p) := by
+    intro i p
+    simp only [hnet, gridNet, out, hg]
+    split_ifs <;> rfl
+  have hp : ∀ (i : V) (p : Fin 1 × Bool), (net.p i p).toReal = 1 / 2 := by
+    intro i p
+    change ((PMF.uniformOfFintype (Fin 1 × Bool)) p).toReal = _
+    rw [PMF.uniformOfFintype_apply, ENNReal.toReal_inv, ENNReal.toReal_natCast,
+      Fintype.card_prod, Fintype.card_fin, Fintype.card_bool]
+    norm_num
+  have hsum : ∀ i : V, 1 / 2 * g (nbr i (0, true)) + 1 / 2 * g (nbr i (0, false))
+      = s i * v i := by
+    intro i
+    have h1 := mean_out V v i
+    rw [← hnet] at h1
+    simp only [hp, hhead] at h1
+    rw [Fintype.sum_prod_type, Fin.sum_univ_one, Fintype.sum_bool] at h1
+    have h2 : s i * s i = 1 := by rw [← abs_mul_abs_self, hs, one_mul]
+    rw [h1]
+    conv_rhs => rw [hv i]
+    rw [← mul_assoc, h2, one_mul]
+  have hg1 : ∀ x, |g x| ≤ 1 := by
+    intro x
+    simp only [hg]
+    split_ifs
+    · exact hv1 _
+    · simp
+  have key : ∀ (y : V) (b : Bool), 0 < s y * g y * g (nbr y (0, b)) := by
+    intro y b
+    have hgy : g y = v y := by simp [hg, y.2]
+    have h1 : 1 / 2 < |s y * v y| := by
+      rw [abs_mul, hs, one_mul]
+      refine lt_of_le_of_lt ?_ (hbig y)
+      norm_num
+    rw [hgy]
+    rw [← hsum y] at h1
+    have a := abs_le.1 (hg1 (nbr y (0, true)))
+    have c := abs_le.1 (hg1 (nbr y (0, false)))
+    have e : s y * v y * g (nbr y (0, b))
+        = (1 / 2 * g (nbr y (0, true)) + 1 / 2 * g (nbr y (0, false))) * g (nbr y (0, b)) := by
+      rw [hsum y]
+    rw [e]
+    rcases lt_abs.1 h1 with h2 | h2
+    · have hb : 0 < g (nbr y (0, b)) := by cases b <;> linarith [a.2, c.2]
+      exact mul_pos (by linarith) hb
+    · have hb : g (nbr y (0, b)) < 0 := by cases b <;> linarith [a.1, c.1]
+      exact mul_pos_of_neg_of_neg (by linarith) hb
+  have hmemV : ∀ x ∈ V, x ∈ ArwDensity.shift 1 z (cube 1 m) := fun x hx => by
+    rw [← hVq]
+    exact hx
+  intro i0 j0
+  have hm0 : 0 < m := by
+    have := (mem_cube z i0.1).1 (hmemV _ i0.2) 0
+    omega
+  have hpt : ∀ n : ℕ, n < m → (fun _ => z 0 + n : Site 1) ∈ V := by
+    intro n hn
+    rw [hVq]
+    refine (mem_cube z _).2 fun k => ?_
+    rw [Subsingleton.elim k 0]
+    constructor <;> omega
+  have hchain : ∀ (n : ℕ) (hn : n < m), s ⟨_, hpt n hn⟩ = s ⟨_, hpt 0 hm0⟩ := by
+    intro n
+    induction n with
+    | zero => intro _; rfl
+    | succ n ih =>
+      intro hn
+      rw [← ih (by omega)]
+      have e1 : nbr (fun _ => z 0 + n : Site 1) (0, true) = fun _ => z 0 + ((n + 1 : ℕ) : ℤ) := by
+        funext k
+        rw [Subsingleton.elim k 0]
+        change Function.update (fun _ : Fin 1 => z 0 + (n : ℤ)) 0 (z 0 + n + 1) 0 = _
+        rw [Function.update_self]
+        omega
+      have e2 : nbr (fun _ => z 0 + ((n + 1 : ℕ) : ℤ) : Site 1) (0, false)
+          = fun _ => z 0 + (n : ℤ) := by
+        funext k
+        rw [Subsingleton.elim k 0]
+        change Function.update (fun _ : Fin 1 => z 0 + ((n + 1 : ℕ) : ℤ)) 0
+          (z 0 + ((n + 1 : ℕ) : ℤ) + -1) 0 = _
+        rw [Function.update_self]
+        omega
+      have h1 := key ⟨_, hpt n (by omega)⟩ true
+      have h2 := key ⟨_, hpt (n + 1) hn⟩ false
+      dsimp only at h1 h2
+      rw [e1] at h1
+      rw [e2] at h2
+      rcases (abs_eq zero_le_one).1 (hs ⟨_, hpt n (by omega)⟩) with a | a <;>
+        rcases (abs_eq zero_le_one).1 (hs ⟨_, hpt (n + 1) hn⟩) with c | c <;>
+        rw [a] at h1 ⊢ <;> rw [c] at h2 ⊢ <;> linarith
+  have hall : ∀ i : V, s i = s ⟨_, hpt 0 hm0⟩ := by
+    intro i
+    have hi := (mem_cube z i.1).1 (hmemV _ i.2) 0
+    have hn : (i.1 0 - z 0).toNat < m := by omega
+    have e : i = ⟨_, hpt _ hn⟩ := by
+      refine Subtype.ext (funext fun k => ?_)
+      rw [Subsingleton.elim k 0]
+      change (i : Site 1) 0 = z 0 + (((i.1 0 - z 0).toNat : ℕ) : ℤ)
+      omega
+    rw [← hchain _ hn]
+    exact congrArg s e
+  rw [hall i0, hall j0]
+
 /-! ### The piece -/
 
 theorem ParityPiece_holds : ParityPiece := by
   intro _ _ d _ hd
-  obtain ⟨C, hC, hG⟩ := GreenBasic_holds d hd
+  obtain ⟨C, hC, hG⟩ := GreenBasicAll_holds d hd
   have hd0 : (0 : ℝ) < d := Nat.cast_pos.2 (by omega)
   refine ⟨1 / (4 * d * C), by positivity, fun m hm z h b hb => ?_⟩
   intro Q hmean β
-  set g : ℝ := C * Real.log (2 * m) with hg
-  have hlog : 0 < Real.log (2 * (m : ℝ)) := by
-    refine Real.log_pos ?_
-    have : (1 : ℝ) ≤ m := by exact_mod_cast hm
-    linarith
+  set g : ℝ := C * gBound d m with hg
+  have hlog : 0 < gBound d m := by
+    have h1 : (1 : ℝ) ≤ m := by exact_mod_cast hm
+    rcases eq_or_lt_of_le hd with h2 | h2
+    · rw [← h2, gBound_one]
+      linarith
+    · rw [gBound_of_two_le h2]
+      exact Real.log_pos (by linarith)
   have hg0 : 0 < g := mul_pos hC hlog
   set θ : ℝ := 1 / (2 * d * g) with hθ
   set sg : Finset Q → Q → ℝ := fun S j => if j ∈ S then -1 else 1 with hsg
@@ -1115,6 +1230,38 @@ theorem ParityPiece_holds : ParityPiece := by
     exact prod_small Q h (v S) (a S) b hmean (ha S) (haG S)
   set bad := Finset.univ.filter fun S : Finset Q => ∑ i, a S i < θ with hbad
   have hbad2 : bad.card ≤ 2 := by
+    have hbig : ∀ S ∈ bad, ∀ i : Q, 1 - 1 / (2 * (d : ℝ)) < |v S i| := by
+      intro S hS i
+      have hS' := (Finset.mem_filter.1 hS).2
+      have h2 : 1 - v S i ^ 2 ≤ g * ∑ j, a S j := by
+        rw [haG S i, Finset.mul_sum]
+        refine Finset.sum_le_sum fun j _ => mul_le_mul_of_nonneg_right ?_ (ha S j)
+        have h3 := (hG m hm z Q (Finset.Subset.refl _)).2 i j
+        have h4 := (hG m hm z Q (Finset.Subset.refl _)).2 j j
+        rw [G_symm Q i j]
+        have h5 := (hG m hm z Q (Finset.Subset.refl _)).2 j i
+        have h6 := (hG m hm z Q (Finset.Subset.refl _)).2 i i
+        exact h5.2.1.trans h6.2.2
+      have h3 : g * ∑ j, a S j < 1 / (2 * d) := by
+        refine lt_of_lt_of_le (mul_lt_mul_of_pos_left hS' hg0) (le_of_eq ?_)
+        rw [hθ]
+        field_simp
+      have h4 : v S i ^ 2 ≤ |v S i| := by
+        rw [← sq_abs]
+        exact pow_le_of_le_one (abs_nonneg _) (hv1 S i) two_ne_zero
+      linarith
+    rcases eq_or_lt_of_le hd with h0 | h0
+    · refine le_trans (Finset.card_le_card (t := {∅, Finset.univ}) fun S hS => ?_)
+        Finset.card_le_two
+      have h2 := sign_line h0.symm z Q rfl (sg S) (v S) (hsg1 S) (hv S) (hv1 S) (hbig S hS)
+      rw [Finset.mem_insert, Finset.mem_singleton]
+      rcases S.eq_empty_or_nonempty with h3 | ⟨i, hi⟩
+      · exact Or.inl h3
+      refine Or.inr (Finset.eq_univ_of_forall fun j => ?_)
+      by_contra hj
+      have h4 := h2 i j
+      simp only [hsg, ite_eq_left hi, ite_eq_right hj] at h4
+      norm_num at h4
     rcases hm.eq_or_lt with h1 | h1
     · have h2 : Q.card = 1 := by
         change (ArwDensity.shift d z (cube d m)).card = 1
@@ -1125,37 +1272,17 @@ theorem ParityPiece_holds : ParityPiece := by
       rw [Fintype.card_finset, Fintype.card_coe, h2]
       norm_num
     · refine le_trans (Finset.card_le_card (t := {∅}) fun S hS => ?_) (by simp)
-      have hS' := (Finset.mem_filter.1 hS).2
       rw [Finset.mem_singleton]
-      have hbig : ∀ i : Q, 1 - 1 / (2 * (d : ℝ)) < |v S i| := by
-        intro i
-        have h2 : 1 - v S i ^ 2 ≤ g * ∑ j, a S j := by
-          rw [haG S i, Finset.mul_sum]
-          refine Finset.sum_le_sum fun j _ => mul_le_mul_of_nonneg_right ?_ (ha S j)
-          have h3 := (hG m hm z Q (Finset.Subset.refl _)).2 i j
-          have h4 := (hG m hm z Q (Finset.Subset.refl _)).2 j j
-          rw [G_symm Q i j]
-          have h5 := (hG m hm z Q (Finset.Subset.refl _)).2 j i
-          have h6 := (hG m hm z Q (Finset.Subset.refl _)).2 i i
-          exact h5.2.1.trans h6.2.2
-        have h3 : g * ∑ j, a S j < 1 / (2 * d) := by
-          refine lt_of_lt_of_le (mul_lt_mul_of_pos_left hS' hg0) (le_of_eq ?_)
-          rw [hθ]
-          field_simp
-        have h4 : v S i ^ 2 ≤ |v S i| := by
-          rw [← sq_abs]
-          exact pow_le_of_le_one (abs_nonneg _) (hv1 S i) two_ne_zero
-        linarith
-      have h2 := sign_one hd h1 z Q rfl (sg S) (v S) (hsg1 S) (hv S) (hv1 S) hbig
+      have h2 := sign_one h0 h1 z Q rfl (sg S) (v S) (hsg1 S) (hv S) (hv1 S) (hbig S hS)
       refine Finset.eq_empty_of_forall_notMem fun i hi => ?_
       have h3 := h2 i
       simp only [hsg, ite_eq_left hi] at h3
       norm_num at h3
   have hsum : ∑ S : Finset Q, τ S * ∏ i : Q, v S i ^ h i
-      ≤ 2 + 2 ^ Q.card * Real.exp (-(1 / (4 * d * C)) * b / Real.log (2 * m)) := by
+      ≤ 2 + 2 ^ Q.card * Real.exp (-(1 / (4 * d * C)) * b / gBound d m) := by
     have h1 : ∀ S : Finset Q, τ S * ∏ i : Q, v S i ^ h i
         ≤ (if S ∈ bad then 1 else 0)
-          + Real.exp (-(1 / (4 * d * C)) * b / Real.log (2 * m)) := by
+          + Real.exp (-(1 / (4 * d * C)) * b / gBound d m) := by
       intro S
       refine (hbound S).trans ?_
       split_ifs with h2
@@ -1168,7 +1295,7 @@ theorem ParityPiece_holds : ParityPiece := by
         have h3 : θ ≤ ∑ i, a S i := by
           by_contra h4
           exact h2 (Finset.mem_filter.2 ⟨Finset.mem_univ _, not_le.1 h4⟩)
-        have h4 : -(1 / (4 * d * C)) * b / Real.log (2 * m) = -(b * θ) / 2 := by
+        have h4 : -(1 / (4 * d * C)) * b / gBound d m = -(b * θ) / 2 := by
           rw [hθ, hg]
           field_simp
           ring

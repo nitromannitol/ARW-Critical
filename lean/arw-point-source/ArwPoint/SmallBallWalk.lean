@@ -37,7 +37,8 @@ lemma walk_dev_nbox [NeZero d] (hW : WalkConc) (hd : 2 ≤ d) :
         ≤ ENNReal.ofReal (2 * Real.exp (-c * t ^ 2 /
           (Real.log (2 * ((2 * L + 1 : ℕ) : ℝ))
             * (meanVisits d (nbox (0 : Site d) L) h ⟨x, hx⟩ + t)))) := by
-  obtain ⟨c, hc, H⟩ := hW d hd
+  obtain ⟨c, hc, H⟩ := hW d (by omega)
+  simp only [gBound_of_two_le hd] at H
   refine ⟨c, hc, fun L => ?_⟩
   rw [nbox_zero_eq_shift_cube L]
   intro h x hx t ht

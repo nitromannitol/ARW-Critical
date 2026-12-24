@@ -251,7 +251,7 @@ def Pde (m : Model d) : Prop :=
           psiDir (m.arrow (s.ω k)) M h (s.R k) (stepLevel n lev (s.R k) y) y
           ≤ C6 * Real.sqrt h * (s.R k : ℝ) ^ d) →
     -- (T5)
-    (∀ b γ : ℚ, 0 < b → 0 < γ → ∀ j : ℕ, ∀ᶠ k in atTop,
+    (∀ b γ : ℚ, 0 < b → 0 < γ → ∀ᶠ j : ℕ in atTop, ∀ᶠ k in atTop,
       T5 ⌈A * s.R k⌉₊ (s.R k) b γ (1 / (j + 1)) ρ (s.t k)) →
     -- the limits along which the statement is made
     ∀ U : E d → ℝ, TendstoLocallyUniformlyOn s.U U atTop (openCube d A) →

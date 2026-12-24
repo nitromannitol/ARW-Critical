@@ -90,10 +90,24 @@ private lemma poisson_fst (m : Model d) [IsProbabilityMeasure m.μ] (p : ℝ≥0
   rw [show {x : (Site d → ℕ) × (Site d → m.α) | x.1 ∈ S} = S ×ˢ Set.univ by ext; simp,
     poissonInput, Measure.prod_prod, measure_univ, mul_one]
 
-/-- **CondGen.** For every model with the facts used of activated random walk, the conditions
-(T1)-(T5) hold outside countably many exponentially small events. -/
-theorem CondGen_holds : CondGen := by
-  intro hT1 hT3 hT4 hT2 d _ hd m hm hT5 A M hA hM p ρ hρ hconc D hD htest
+/-- The conditions (T1)-(T5) hold outside countably many exponentially small events, where (T5) is
+asked for `j ≥ J b γ` only, and is given for these `j`. On the line (T5) is known only for small
+intervals, so `J` cannot be `0` there. -/
+theorem condList_core [NeZero d] (hT1 : DirLpProb) (hT3 : StepDirProb) (hT4 : FluctDirProb)
+    (hT2 : PoissonPotC) (hd : 1 ≤ d) {m : Model d} (hm : ModelFacts m) {A M : ℝ} (hA : 0 < A)
+    (hM : 1 ≤ M) {p : ℝ≥0} {ρ : ℝ} (J : ℚ → ℚ → ℕ)
+    (hT5 : ∀ b γ : ℚ, 0 < b → 0 < γ → ∀ j : ℕ, J b γ ≤ j →
+      ExpSmall (poissonInput m p) fun R => {ω | ∃ t : Tuple d,
+        Stabilizes m ⌈A * R⌉₊ M R ω.1 ω.2 t ∧ ¬ T5 ⌈A * R⌉₊ R b γ (1 / (j + 1)) ρ t})
+    {D : Set (E d → ℝ)} (hD : D.Countable) (htest : ∀ φ ∈ D, IsTest A φ) :
+    ∃ C6 : ℝ, ∃ T : ℕ → ℕ → Set ((Site d → ℕ) × (Site d → m.α)),
+      (∀ i, ExpSmall (poissonInput m p) (T i)) ∧
+      ∀ s : Seq m, Tendsto s.R atTop atTop → (∀ k, 1 ≤ s.R k) →
+        (∀ k, Stabilizes m ⌈A * s.R k⌉₊ M (s.R k) (s.ν0 k) (s.ω k) (s.t k)) →
+        (∀ i, ∀ᶠ k in atTop, (s.ν0 k, s.ω k) ∉ T i (s.R k)) →
+        s.Basic A M p ∧ T3cond s A M D ∧ T4cond s A M C6 ∧
+          ∀ b γ : ℚ, 0 < b → 0 < γ → ∀ j : ℕ, J b γ ≤ j → ∀ᶠ k in atTop,
+            T5 ⌈A * s.R k⌉₊ (s.R k) b γ (1 / (j + 1)) ρ (s.t k) := by
   have hd0 : d ≠ 0 := NeZero.ne d
   have : Countable D := hD.to_subtype
   have := hm.prob
@@ -120,7 +134,7 @@ theorem CondGen_holds : CondGen := by
     {x | 1 ≤ n ∧ 0 < h ∧ ∃ lev, Adm n g lev ∧ C6 * Real.sqrt h * (R : ℝ) ^ d <
       ∑ y ∈ nbox (0 : Site d) ⌈A * R⌉₊, psiDir (m.arrow x.2) M h R (stepLevel n lev R y) y}
   let B5 (b γ : ℚ) (j R : ℕ) : Set ((Site d → ℕ) × (Site d → m.α)) :=
-    {x | 0 < b ∧ 0 < γ ∧ ∃ t : Tuple d,
+    {x | 0 < b ∧ 0 < γ ∧ J b γ ≤ j ∧ ∃ t : Tuple d,
       Stabilizes m ⌈A * R⌉₊ M R x.1 x.2 t ∧ ¬ T5 ⌈A * R⌉₊ R b γ (1 / (j + 1)) ρ t}
   have e1 : ExpSmall P B1 :=
     ⟨c1, hc1, C, fun R hR => (arrow_event m hm p
@@ -173,12 +187,11 @@ theorem CondGen_holds : CondGen := by
         hh ⟨hx.1, hx.2.1, hx.2.2.imp fun _ h => h.1⟩
   have e5 : ∀ b γ j, ExpSmall P (B5 b γ j) := by
     intro b γ j
-    by_cases h : 0 < b ∧ 0 < γ
-    · obtain ⟨c, hc, C', hb⟩ := hT5 A M hA hM p ρ hρ hconc b γ (1 / (j + 1))
-        (by exact_mod_cast h.1) (by exact_mod_cast h.2) (by positivity)
-      exact ⟨c, hc, C', fun R hR => le_trans (measure_mono fun x hx => hx.2.2) (hb R hR)⟩
+    by_cases h : 0 < b ∧ 0 < γ ∧ J b γ ≤ j
+    · obtain ⟨c, hc, C', hb⟩ := hT5 b γ h.1 h.2.1 j h.2.2
+      exact ⟨c, hc, C', fun R hR => le_trans (measure_mono fun x hx => hx.2.2.2) (hb R hR)⟩
     · exact expSmall_empty P fun R => Set.eq_empty_of_forall_notMem fun x hx =>
-        h ⟨hx.1, hx.2.1⟩
+        h ⟨hx.1, hx.2.1, hx.2.2.1⟩
   -- one enumeration of all the events
   let ι := Unit ⊕ ℕ ⊕ (Σ n : ℕ, (cells d A n → ℚ) × D × ℕ)
     ⊕ (Σ n : ℕ, (cells d A n → ℚ) × ℚ) ⊕ (ℚ × ℚ × ℕ)
@@ -212,9 +225,21 @@ theorem CondGen_holds : CondGen := by
     refine (av (Sum.inr (Sum.inr (Sum.inr (Sum.inl ⟨n, fun c => lev c, h⟩))))).mono
       fun k hk => not_lt.1 fun hlt => hk ?_
     exact ⟨hn, hh, lev, ⟨hlev, fun _ => rfl⟩, hlt⟩
-  · intro b γ hb hγ j
+  · intro b γ hb hγ j hj
     refine (av (Sum.inr (Sum.inr (Sum.inr (Sum.inr (b, γ, j)))))).mono
       fun k hk => by_contra fun h => hk ?_
-    exact ⟨hb, hγ, s.t k, hst k, h⟩
+    exact ⟨hb, hγ, hj, s.t k, hst k, h⟩
+
+/-- **CondGen.** For every model with the facts used of activated random walk, the conditions
+(T1)-(T5) hold outside countably many exponentially small events. -/
+theorem CondGen_holds : CondGen := by
+  intro hT1 hT3 hT4 hT2 d _ hd m hm hT5 A M hA hM p ρ hρ hconc D hD htest
+  obtain ⟨C6, T, hT, h⟩ := condList_core hT1 hT3 hT4 hT2 (by omega) hm hA hM (fun _ _ => 0)
+    (fun b γ hb hγ j _ => hT5 A M hA hM p ρ hρ hconc b γ (1 / (j + 1))
+      (by exact_mod_cast hb) (by exact_mod_cast hγ) (by positivity)) hD htest
+  refine ⟨C6, T, hT, fun s hR hR1 hst hav => ?_⟩
+  obtain ⟨h1, h3, h4, h5⟩ := h s hR hR1 hst hav
+  exact ⟨h1, h3, h4, fun b γ hb hγ => Eventually.of_forall fun j =>
+    h5 b γ hb hγ j (Nat.zero_le _)⟩
 
 end ArwHighDim

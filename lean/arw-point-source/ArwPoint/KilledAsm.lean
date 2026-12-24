@@ -73,7 +73,7 @@ theorem KilledAsm_holds : KilledAsm := by
       intro R
       rw [ae_all_iff]
       intro n
-      filter_upwards [hBF d hd lam hlam (nbox (0 : Site d) (K * R)) (Pi.single 0 n)] with ins h
+      filter_upwards [hBF d (by omega) lam hlam (nbox (0 : Site d) (K * R)) (Pi.single 0 n)] with ins h
       exact h.2
     rw [ae_iff] at h
     refine measure_mono_null (fun ins hins => ?_) h

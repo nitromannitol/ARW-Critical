@@ -3,6 +3,7 @@ The intermediate statements of the proof of `localization.tex` for activated ran
 `def ... : Prop`; the other files of this library prove them. "l." are line numbers of the text.
 -/
 import Localization.StatementsInner
+import SpreadLine.Statements
 
 open MeasureTheory ProbabilityTheory ArwMonotonicity ArwDensity
 open scoped NNReal ENNReal Classical Topology BoundedContinuousFunction
@@ -65,7 +66,7 @@ def Balance : Prop :=
 
 /-- `e:before`, l.550 and l.556. -/
 def Before : Prop :=
-  ArwSpread.SpreadARW → ∀ (d : ℕ) (lam : ℝ), 2 ≤ d → 0 < lam → ∀ p : ℝ≥0, p < rhoC d lam →
+  SpreadLine.SpreadARWAll → ∀ (d : ℕ) (lam : ℝ), 1 ≤ d → 0 < lam → ∀ p : ℝ≥0, p < rhoC d lam →
     ∀ δ : ℝ, 0 < δ → ∃ C c : ℝ, 0 < c ∧
       ∀ (V : Finset (Site d)) (q : V → ℝ≥0), (∀ v, q v ≤ p) →
         ∀ (z : Site d) (r : ℕ), 1 ≤ r → cubeAt d z r ⊆ V →
@@ -75,7 +76,7 @@ def Before : Prop :=
 
 /-- l.558: the total number of instructions used has an exponential tail. -/
 def TotalTail : Prop :=
-  ∀ (d : ℕ) (lam : ℝ), 2 ≤ d → 0 < lam → ∃ C c : ℝ, 0 < c ∧
+  ∀ (d : ℕ) (lam : ℝ), 1 ≤ d → 0 < lam → ∃ C c : ℝ, 0 < c ∧
     ∀ (N : ℕ), 1 ≤ N → ∀ (V : Finset (Site d)), V ⊆ box d N →
       ∀ h : V → ℕ, ∑ v, h v ≤ 2 * V.card →
         (moveMeasure (net d lam V)).real
@@ -84,8 +85,8 @@ def TotalTail : Prop :=
 
 /-- `e:after`, l.551 and l.558-563, from every stable state. -/
 def After : Prop :=
-  ArwThermodynamic.DensityTheorem → ArwSpread.SpreadARW → TotalTail →
-    ∀ (d : ℕ) (lam : ℝ), 2 ≤ d → 0 < lam → ∀ δ : ℝ, 0 < δ →
+  ArwThermodynamic.DensityTheoremAll → SpreadLine.SpreadARWAll → TotalTail →
+    ∀ (d : ℕ) (lam : ℝ), 1 ≤ d → 0 < lam → ∀ δ : ℝ, 0 < δ →
       ∃ C0 C c : ℝ, 0 < c ∧ ∃ r0 : ℕ,
         ∀ (N r : ℕ), 1 ≤ N → r0 ≤ r → C0 * Real.log (2 * N) ≤ r →
           ∀ z : Site d, cubeAt d z r ⊆ box d N →
@@ -104,8 +105,8 @@ structure Tilted (d : ℕ) (lam : ℝ) (V : Finset (Site d)) (a : ℝ) (μ ξ : 
 
 /-- `e:gain`, l.553-566, with `δ = (ρ_c - p)/5`. -/
 def Gain : Prop :=
-  Before → After → TotalTail → ArwThermodynamic.DensityTheorem → ArwSpread.SpreadARW →
-    ∀ (d : ℕ) (lam : ℝ), 2 ≤ d → 0 < lam → ∀ p : ℝ≥0, p < rhoC d lam →
+  Before → After → TotalTail → ArwThermodynamic.DensityTheoremAll → SpreadLine.SpreadARWAll →
+    ∀ (d : ℕ) (lam : ℝ), 1 ≤ d → 0 < lam → ∀ p : ℝ≥0, p < rhoC d lam →
       ∃ C0 c0 : ℝ, 0 < c0 ∧ ∃ r0 : ℕ,
         ∀ (N r : ℕ), 1 ≤ N → r0 ≤ r → C0 * Real.log (2 * N) ≤ r →
           ∀ z : Site d, cubeAt d z r ⊆ box d N →
@@ -118,7 +119,7 @@ def Gain : Prop :=
 /-- `l:green_basic`, `l:harm_diff`, l.578-581: an almost harmonic function bounded by one
 has small differences in the middle half. A logarithm is allowed. -/
 def Harmonic : Prop :=
-  ∀ d : ℕ, 2 ≤ d → ∃ C : ℝ, 0 < C ∧ ∀ (z : Site d) (L : ℕ), 4 ≤ L →
+  ∀ d : ℕ, 1 ≤ d → ∃ C : ℝ, 0 < C ∧ ∀ (z : Site d) (L : ℕ), 4 ≤ L →
     ∀ (g : Site d → ℝ) (ε : ℝ), 0 ≤ ε → (∀ x ∈ ballAt d z (L + 1), |g x| ≤ 1) →
       (∀ x ∈ ballAt d z L, |g x - (∑ e : Fin d × Bool, g (nbr x e)) / (2 * d)| ≤ ε) →
         ∀ x ∈ ballAt d z (L / 2), ∀ y ∈ ballAt d z (L / 2),
@@ -127,8 +128,8 @@ def Harmonic : Prop :=
 /-- `l:force`, l.568-595. -/
 def Force : Prop :=
   Gain → Harmonic → AddCone → ConeFacts → Recursion → Loss →
-    Before → After → TotalTail → ArwThermodynamic.DensityTheorem → ArwSpread.SpreadARW →
-    ∀ (d : ℕ) (lam : ℝ), 2 ≤ d → 0 < lam → ∀ p : ℝ≥0, p < rhoC d lam →
+    Before → After → TotalTail → ArwThermodynamic.DensityTheoremAll → SpreadLine.SpreadARWAll →
+    ∀ (d : ℕ) (lam : ℝ), 1 ≤ d → 0 < lam → ∀ p : ℝ≥0, p < rhoC d lam →
       ∃ C0 c0 : ℝ, 0 < c0 ∧ ∃ r1 : ℕ,
         ∀ (N r : ℕ), 1 ≤ N → r1 ≤ r → C0 * Real.log (2 * N) ≤ r →
           ∀ z : Site d, ballAt d z (r ^ (d + 2)) ⊆ box d N →
@@ -139,12 +140,12 @@ def Force : Prop :=
 
 /-- l.611-613: the walk visits a given site of the ball with a polynomial probability. -/
 def Hit : Prop :=
-  ∀ d : ℕ, 2 ≤ d → ∃ c K : ℝ, 0 < c ∧ ∀ (L : ℕ), 1 ≤ L → ∀ x j : Site d,
+  ∀ d : ℕ, 1 ≤ d → ∃ c K : ℝ, 0 < c ∧ ∀ (L : ℕ), 1 ≤ L → ∀ x j : Site d,
     j ∈ ballAt d x L → c * (L : ℝ) ^ (-K) ≤ hitP d j (2 * d * L ^ 2 + 1) x
 
 /-- The conclusion of `p:decay` (l.597-600). -/
 def DecayBound : Prop :=
-  ∀ d : ℕ, 2 ≤ d → ∃ β : ℝ, 0 < β ∧ ∀ lam : ℝ, 0 < lam → ∀ p : ℝ≥0, p < rhoC d lam →
+  ∀ d : ℕ, 1 ≤ d → ∃ β : ℝ, 0 < β ∧ ∀ lam : ℝ, 0 < lam → ∀ p : ℝ≥0, p < rhoC d lam →
     ∃ C c : ℝ, 0 < c ∧ ∀ (N : ℕ), 1 ≤ N → ∀ q : box d N → ℝ≥0, (∀ v, q v ≤ p) →
       ∀ i x : box d N, (∃ k, (N : ℤ) ≤ 8 * |(i : Site d) k - (x : Site d) k|) →
         hJumps d lam (box d N) i x (muP d lam (box d N) q) ≤ C * Real.exp (-c * (N : ℝ) ^ β)
@@ -153,7 +154,7 @@ def DecayBound : Prop :=
 def Decay : Prop :=
   Force → Hit → Gain → Harmonic → ConeFacts → AddCone → PoissonCone → Recursion → Loss →
     Visits → Before → After → TotalTail →
-    ArwThermodynamic.DensityTheorem → ArwSpread.SpreadARW → DecayBound
+    ArwThermodynamic.DensityTheoremAll → SpreadLine.SpreadARWAll → DecayBound
 
 /-- l.640-649: the derivative in the Poisson mean, integrated. The means are `p` on `W`
 and `t` on the rest of `V`. -/
@@ -177,12 +178,12 @@ structure LocalBound (d : ℕ) (lam : ℝ) (p : ℝ≥0) (β : ℝ) : Prop where
 
 /-- The bound `e:local` for every dimension and subcritical density. -/
 def LocalAll : Prop :=
-  ∀ d : ℕ, 2 ≤ d → ∃ β : ℝ, 0 < β ∧ ∀ lam : ℝ, 0 < lam → ∀ p : ℝ≥0, p < rhoC d lam →
+  ∀ d : ℕ, 1 ≤ d → ∃ β : ℝ, 0 < β ∧ ∀ lam : ℝ, 0 < lam → ∀ p : ℝ≥0, p < rhoC d lam →
     LocalBound d lam p β
 
 /-- `e:local`, l.636-661. -/
 def Local : Prop :=
-  DecayBound → Derivative → Balance → Visits → PoissonCone → ArwSpread.SpreadARW → LocalAll
+  DecayBound → Derivative → Balance → Visits → PoissonCone → SpreadLine.SpreadARWAll → LocalAll
 
 /-- `Cov(u(x), u(y))`. -/
 noncomputable def covU (d : ℕ) (lam : ℝ) (p : ℝ≥0) (x y : Site d) : ℝ :=

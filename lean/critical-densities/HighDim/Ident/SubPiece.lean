@@ -233,7 +233,7 @@ theorem SubPiece_holds : SubPiece := by
               rw [mul_pow] at h1
               omega
             exact_mod_cast h2
-          have hst := htuple d hd W (sub_isCube d n x) (shiftCfg x ω.1) (shiftCfg x ω.2) hfinW
+          have hst := htuple d (by omega) W (sub_isCube d n x) (shiftCfg x ω.1) (shiftCfg x ω.2) hfinW
             (A * R) R 4 hcap
           have hbad : (shiftCfg x ω.1, shiftCfg x ω.2) ∉ B R hR1 := fun hmem =>
             hcon j x hx hR1 hmem

@@ -29,7 +29,7 @@ def BoxTailS (d : ℕ) [NeZero d] : Prop :=
 
 /-- l.355-358: the iteration over the scales `2^j R0` and the union bound. -/
 def BoxTailPiece : Prop :=
-  SOdoBasics → SsmTupleC → ∀ (d : ℕ) [NeZero d], 2 ≤ d → GrowFor (ssmModel d) (rhoCS d) → BoxTailS d
+  SOdoBasics → SsmTupleC → ∀ (d : ℕ) [NeZero d], 1 ≤ d → GrowFor (ssmModel d) (rhoCS d) → BoxTailS d
 
 /-- l.359, and part (ii): from the cubes to `ℤ^d`. -/
 def TailPiece : Prop := SOdoBasics → ∀ (d : ℕ) [NeZero d], BoxTailS d → OdometerTailS d

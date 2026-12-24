@@ -13,6 +13,7 @@ of the proof of the theorem from ArwPoint/CapPair.lean; `arrowLaw_singleton` fro
 ArwPoint/ArrowPush.lean.
 -/
 import SandpilePoint.Pieces
+import ArwPoint.CapSteps
 
 open MeasureTheory ArwMonotonicity ArwDensity ArwStacks ArwPoint ArwHighDim
 open scoped ENNReal

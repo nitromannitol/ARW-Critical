@@ -338,13 +338,17 @@ theorem HighPiece_holds : HighPiece := by
   intro _ conc dom fillA weaveP fresh parity three terminal d _ hd
   obtain ⟨c0, hc0, conc⟩ := conc d hd
   obtain ⟨c1, hc1, parity⟩ := parity d hd
-  obtain ⟨C, hC, green⟩ := GreenBasic_holds d hd
+  obtain ⟨C, hC, green⟩ := ArwStacks.GreenBasicAll_holds d hd
   refine ⟨c0 / 64, by positivity, max (32 * C) (4 / c1), 4, fun n hn z h => ?_⟩
   intro Q E k hk
   have hprob := arrowMeasure_prob (d := d)
   have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast hn
-  set L := Real.log (2 * n) with hLdef
-  have hL : 0 < L := Real.log_pos (by linarith)
+  set L := gBound d n with hLdef
+  have hL : 0 < L := by
+    rw [hLdef]; unfold gBound
+    split_ifs
+    · linarith
+    · exact Real.log_pos (by linarith)
   have hcard0 : (0 : ℝ) ≤ Q.card := Nat.cast_nonneg _
   have hnn : (0 : ℝ) < (n : ℝ) ^ 2 := by positivity
   have hk1 : 32 * C * (n : ℝ) ^ 2 ≤ k :=

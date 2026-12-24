@@ -13,9 +13,9 @@ namespace ArwPoint
 
 theorem PieceRhoEq_holds : PieceRhoEq := by
   intro _ _ _ d _ hd lam hlam ρ _ h
-  refine RhoIdent_holds d lam (le_trans one_le_two hd) hlam ρ fun δ hδ => ?_
+  refine RhoIdent_holds d lam hd hlam ρ fun δ hδ => ?_
   obtain ⟨c, hc, n0, hn0⟩ := h δ hδ
-  have fam := family_wired (d := d) (lam := lam) (le_trans one_le_two hd) hlam
+  have fam := family_wired (d := d) (lam := lam) hd hlam
   have bound : ∀ n, n0 ≤ n → cubeFluct d lam n ρ δ ≤ Real.exp (-c * (n : ℝ) ^ d) := by
     intro n hn
     have := hn0 n hn

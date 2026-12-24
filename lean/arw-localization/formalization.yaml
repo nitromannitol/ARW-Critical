@@ -5,11 +5,12 @@ project:
   name: "The subcritical odometer of activated random walk: local approximation and central limit theorem"
   description: >-
     A Lean 4 / Mathlib formalization of the main theorem (Theorem 1.1) of the AI-generated text
-    "A subcritical odometer central limit theorem for activated random walk", for d >= 2. Below
+    "A subcritical odometer central limit theorem for activated random walk", for every d >= 1. Below
     the fixation threshold, from independent Poisson input, the number of jumps from a site is
     close in L^2 to the number counted on a box around it, with a stretched exponential error,
     and the centered sum of these numbers over boxes satisfies a central limit theorem with
-    finite positive variance. Dimension d = 1 and the stochastic sandpile are not covered.
+    finite positive variance. The folder also proves the spread theorem below the critical density, for
+    activated random walk and for the stochastic sandpile, for every d >= 1.
   authors:
   - "Ahmed Bou-Rabee"
   responsible_maintainers:
@@ -30,8 +31,19 @@ sources:
   relationship: formalizes
   note: >-
     AI-generated text, unverified. Produced with AI agents run by A. Bou-Rabee. No person has
-    verified its proofs. The text states its theorem for every d >= 1; the formalization covers
-    d >= 2 only. README.md compares the statements.
+    verified its proofs. The formalization covers every d >= 1, as the text states it.
+    README.md compares the statements.
+
+- title: "Spread below the critical density (the AI-generated text results/07-subcritical-behavior/spread.tex)"
+  authors:
+  - "AI-generated text, unverified"
+  type: other
+  id: "https://github.com/nitromannitol/ARW-Critical"
+  location: "results/07-subcritical-behavior/spread.tex in this repository, at commit 192a3acc77ab6e3afb47912ee16aa43ab6848156"
+  relationship: formalizes
+  note: >-
+    AI-generated text, unverified. Its main theorem for d >= 2 is formalized in lean/arw-spread and
+    lean/sandpile-spread; this folder adds d = 1.
 
 related_formalizations:
 - id: "https://github.com/nitromannitol/Lattice-Probability"
@@ -40,24 +52,37 @@ related_formalizations:
 
 status:
   scope: >-
-    Theorem 1.1 of the text for activated random walk and d >= 2, with convergence in law tested
-    on bounded continuous functions. Not covered: d = 1; the stochastic sandpile; activated random
-    walk in continuous time. No values of the constants. The theorems of the sibling folders
-    arw-thermodynamic and arw-spread are used as proved theorems.
+    Theorem 1.1 of the text for activated random walk and every d >= 1, with convergence in law
+    tested on bounded continuous functions, and the main theorem of spread.tex for both models and
+    every d >= 1. Not covered: either model in continuous time; the sandpile in the central limit
+    theorem. No values of the constants. The theorems of the sibling folders are used as proved
+    theorems.
   sorry_count: 0
-  sorry_count_scope: "the Localization library"
-  comparator_challenge_sorry_count: 1
+  sorry_count_scope: "the Localization and SpreadLine libraries"
+  comparator_challenge_sorry_count: 3
   sorry_in_definitions: 0
   axioms:
   - propext
   - Classical.choice
   - Quot.sound
   main_results:
-  - declaration: "ArwLocalization.localizationARW_holds"
-    file: "Localization/Main.lean"
+  - declaration: "SpreadLine.localizationAll_holds"
+    file: "SpreadLine/Main.lean"
     sorry_count: 0
     axioms: ["propext", "Classical.choice", "Quot.sound"]
     comparator_config: "ArwLocalizationAudit/comparator.json"
+    literature_dependencies: []
+  - declaration: "SpreadLine.spreadARWAll_holds"
+    file: "SpreadLine/Main.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "ArwSpreadAllAudit/comparator.json"
+    literature_dependencies: []
+  - declaration: "SpreadLine.spreadSandpileAll_holds"
+    file: "SpreadLine/Main.lean"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "SandpileSpreadAllAudit/comparator.json"
     literature_dependencies: []
 
 automation:
@@ -78,7 +103,7 @@ automation:
 
 fidelity:
   divergences: >-
-    d >= 2 instead of d >= 1. Convergence in law is stated on bounded continuous functions. The
+    Convergence in law is stated on bounded continuous functions. The
     fixation threshold is defined from finite boxes (ArwDensity.rhoC) and proved equal to the
     threshold of a finite odometer on Z^d. In the proofs, the high jump count estimate is used in a
     form weaker than Proposition p:high of the text; README.md lists the differences lemma by lemma.
@@ -91,8 +116,8 @@ review:
     or with the literature.
 
 alignment:
-  namespace: ArwLocalization
+  namespace: SpreadLine
   statements:
   - source: "Theorem 1.1"
-    lean: "ArwLocalization.localizationARW_holds"
+    lean: "SpreadLine.localizationAll_holds"
     status: "proved"

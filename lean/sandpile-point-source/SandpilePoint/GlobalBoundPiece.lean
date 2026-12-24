@@ -34,7 +34,8 @@ private lemma meanVisits_single {V : Finset (Site d)} (h0 : (0 : Site d) ∈ V) 
 for some point `x` and some `n < (R + 1) ^ d` only on an exponentially small set. -/
 theorem GlobalBoundPiece_holds : GlobalBoundPiece := by
   intro hg hwc hdom hpush hfacts d _ hd K hK
-  obtain ⟨c, hc, hW⟩ := hwc d hd
+  obtain ⟨c, hc, hW⟩ := hwc d (by omega)
+  simp only [gBound_of_two_le hd] at hW
   obtain ⟨hm, hmap⟩ := hpush d
   have hK1 : (1 : ℝ) ≤ K := by exact_mod_cast hK
   set a := c / (12 * K) with ha

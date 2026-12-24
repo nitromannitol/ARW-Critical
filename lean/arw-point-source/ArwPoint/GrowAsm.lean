@@ -67,7 +67,7 @@ theorem GrowAsm_holds : GrowAsm := by
   have hsmall : ExpSmall (poissonInput (arwModel d lam) p) Bad := by
     by_contra hbig
     obtain ⟨D, hDc, hDt, _, hD⟩ :=
-      hpde d hd (arwModel d lam) (A : ℝ) M p ρ hA hM p.2
+      hpde d (by omega) (arwModel d lam) (A : ℝ) M p ρ hA hM p.2
     obtain ⟨C6, T, hT, hc⟩ :=
       hcond d hd lam hlam (A : ℝ) M hA hM p ρ hρ hconc D hDc hDt
     obtain ⟨R, hRm, hR1, ω, hωE, hωT⟩ := hdiag _ (poissonInput (arwModel d lam) p) Bad T hT hbig
@@ -88,7 +88,7 @@ theorem GrowAsm_holds : GrowAsm := by
     obtain ⟨ψ1, hψ1, ⟨lo, hi, hV⟩, ⟨qs, hq⟩, ηb, hηm, hη01, hocc⟩ :=
       hlimit d (arwModel d lam) (A : ℝ) M hA s hRt hR1 hstab
     obtain ⟨ψ2, hψ2, U, hU, hUc, hU0M, hUz⟩ :=
-      hcompact d hd (arwModel d lam) (A : ℝ) M p hA hM p.2 s hbasic ψ1 hψ1
+      hcompact d (by omega) (arwModel d lam) (A : ℝ) M p hA hM p.2 s hbasic ψ1 hψ1
     set χ : ℕ → ℕ := fun k => ψ1 (ψ2 k) with hχdef
     have hχ : StrictMono χ := hψ1.comp hψ2
     set s' : Seq (arwModel d lam) := ⟨fun k => s.R (χ k), fun k => s.ν0 (χ k),
@@ -109,7 +109,7 @@ theorem GrowAsm_holds : GrowAsm := by
     obtain ⟨hzero, _, _, heq⟩ := hD C6 s' (basic_comp s hbasic hχ)
       (fun n hn lev hlev φ hφ δ hδ => hχ.tendsto_atTop.eventually (h3 n hn lev hlev φ hφ δ hδ))
       (fun n hn lev hlev h hh => hχ.tendsto_atTop.eventually (h4 n hn lev hlev h hh))
-      (fun b γ hb hγ j => hχ.tendsto_atTop.eventually (h5 b γ hb hγ j))
+      (fun b γ hb hγ => (h5 b γ hb hγ).mono fun _ hj => hχ.tendsto_atTop.eventually hj)
       U hU hUc lo hi hV' qs hq' ηb hηm hη01 hocc'
     have hbox : IsOpen (limitBox (d := d) lo hi) ∧ ∀ lo' hi' : Fin d → EReal,
         MeasurableSet (limitBox (d := d) lo' hi') := by
@@ -152,7 +152,7 @@ theorem GrowAsm_holds : GrowAsm := by
         rw [hi0, le_div_iff₀ hpos, one_mul]
         exact h0 (χ k)
       linarith
-    have hfin := hmax d hd (A : ℝ) M p ρ hA hAM (openCube d A ∩ limitBox lo hi)
+    have hfin := hmax d (by omega) (A : ℝ) M p ρ hA hAM (openCube d A ∩ limitBox lo hi)
       (hcube.inter hbox.1) Set.inter_subset_left U hUc hU0M hzero qs hqs.1 hqs.2 heq hU0
     rcases lt_or_gt_of_ne hp with hlt | hgt
     · refine hfin.1 hlt ?_
@@ -166,7 +166,7 @@ theorem GrowAsm_holds : GrowAsm := by
       exact (hbad (χ k)).elim (fun h => absurd h.1 (not_lt.2 hgt.le)) fun h => h.2
   obtain ⟨c, hc, C, hC⟩ := hsmall
   refine ⟨c, hc, C, fun R hR => ?_⟩
-  obtain ⟨hm, hl⟩ := hmeas d hd lam hlam M hM A R hA2 hR p ρ
+  obtain ⟨hm, hl⟩ := hmeas d (by omega) lam hlam M hM A R hA2 hR p ρ
   refine ⟨growEvent d lam M A R p ρ, hm, hl, hC R hR, fun w hw t hst h0 => ⟨?_, ?_⟩⟩
   · intro hlt hS
     exact hw ⟨t, hst, h0, Or.inl ⟨hlt, hS⟩⟩

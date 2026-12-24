@@ -14,6 +14,10 @@ on:
       - 'lean/arw-stacks/**'
       - 'lean/arw-density/**'
       - 'lean/arw-monotonicity/**'
+      - 'lean/sandpile-spread/**'
+      - 'lean/sandpile-point-source/**'
+      - 'lean/critical-densities/**'
+      - 'lean/arw-paired-d1/**'
       - '.github/workflows/arw-localization-comparator.yml'
   workflow_dispatch:
 
@@ -82,7 +86,7 @@ jobs:
             fi
           done
           echo "bubblewrap is enforcing: no write left the sandbox."
-          # The comparator's sandbox also holds the six folders required by path, read-only, and no other folder.
+          # The comparator's sandbox also holds the ten folders required by path, read-only, and no other folder.
           scripts/sandbox_bwrap.sh "$probe/bwrap"
           here=$(pwd -P)
           with_dependency() {
@@ -90,7 +94,8 @@ jobs:
               --proc /proc --clearenv --ro-bind "$here" "$here" --setenv PATH /usr/bin:/bin \
               --unshare-all --die-with-parent --new-session --chdir "$here" -- /bin/sh -c "$1"
           }
-          for d in arw-spread arw-point-source arw-thermodynamic arw-stacks arw-density arw-monotonicity; do
+          for d in arw-spread arw-point-source arw-thermodynamic arw-stacks arw-density arw-monotonicity \
+                   sandpile-spread sandpile-point-source critical-densities arw-paired-d1; do
             dep=$(cd "../$d" && pwd -P)
             with_dependency "test -r '$dep/lakefile.toml'" || { echo "The sandbox cannot read the required folder $d."; exit 1; }
             if with_dependency "echo escaped > '$dep/escaped'" || [ -e "$dep/escaped" ]; then

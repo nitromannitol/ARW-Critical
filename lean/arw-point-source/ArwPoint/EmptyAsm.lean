@@ -11,8 +11,8 @@ open scoped Topology NNReal ENNReal Classical
 namespace ArwPoint
 
 theorem EmptyAsm_holds : EmptyAsm := by
-  intro hcover hvitali hpeierls d _ hd lam hlam ρ hρ hρ0 hconc
-  obtain ⟨A, hA, c8, hc8, C8, R0min, hcov⟩ := hcover d hd lam hlam ρ hρ hρ0 hconc
+  intro hcover hvitali hpeierls d _ hd lam hlam hgrow ρ hρ hρ0 hconc
+  obtain ⟨A, hA, c8, hc8, C8, R0min, hcov⟩ := hcover d hd lam hlam hgrow ρ hρ hρ0 hconc
   obtain ⟨R0, hR0min, hR0, c, hc, C, hsum⟩ := hpeierls d hd lam hlam A hA c8 hc8 C8 R0min
   set b : ℕ → ℕ := fun j => 4 * (R0 ^ 4 + 2 + A * (2 ^ j * R0)) with hb
   obtain ⟨Kev, hdep, hprob, hpath⟩ := hcov R0 hR0min

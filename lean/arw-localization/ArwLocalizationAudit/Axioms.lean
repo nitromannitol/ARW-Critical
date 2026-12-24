@@ -1,7 +1,7 @@
-import Localization.Main
+import SpreadLine.Main
 
 /-
 The axioms used by the theorem.
 -/
 
-#print axioms ArwLocalization.localizationARW_holds
+#print axioms SpreadLine.localizationAll_holds

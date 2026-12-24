@@ -2,9 +2,13 @@
 The differences of the killed Green function of a cube in `ℓ^{2d/(2d-1)}`. The difference of the
 product kernel along a coordinate is one difference times `d - 1` one-dimensional kernels; the
 survival factor comes from another coordinate. Interpolation between `ℓ¹` and `ℓ²` and integration
-in time give the bound.
+in time give the bound. On the line the exponent is `2`;
+there the text splits the semigroup at half the time, and this file uses the energy identity of
+the killed Green function instead.
 -/
-import ArwPoint.PiecesA
+import ArwPoint.PieceDirBound
+import ArwPoint.PotByParts
+import ArwStacks.GreenBasic
 
 open MeasureTheory Real
 open scoped ENNReal
@@ -374,11 +378,107 @@ private lemma lp_integral_le {J : Type*} [Fintype J] {a : ℝ} (ha : 1 ≤ a) (v
   rw [hn] at h2
   simpa only [e2] using h2
 
+/-! ## The line -/
+
+open ArwMonotonicity ArwDensity ArwStacks
+
+open scoped Matrix in
+/-- The killed Green matrix is symmetric. -/
+private lemma greenMat_symm {d : ℕ} (V : Finset (Site d)) : (greenMat d V)ᵀ = greenMat d V := by
+  have hsym : (walk d V)ᵀ = walk d V := by
+    ext i j
+    have h : Adj (j : Site d) (i : Site d) ↔ Adj (i : Site d) (j : Site d) := by
+      unfold Adj
+      rw [Finset.sum_congr rfl fun k _ => show ((j : Site d) k - (i : Site d) k).natAbs
+        = ((i : Site d) k - (j : Site d) k).natAbs by omega]
+    simp only [Matrix.transpose_apply, walk, Matrix.of_apply, h]
+  rw [greenMat, Matrix.transpose_nonsing_inv, Matrix.transpose_sub, Matrix.transpose_one, hsym]
+
+/-- The Green function against its own Laplacian. -/
+private lemma green_lap {d : ℕ} [NeZero d] (Q : Finset (Site d)) (x : Site d) (hx : x ∈ Q) :
+    ∑ w ∈ Q, greenAt d Q x w * lapR (greenAt d Q x) w = greenAt d Q x x := by
+  have h := PotByParts_holds d Q (Pi.single ⟨x, hx⟩ 1) (greenAt d Q x)
+    fun y hy => dite_eq_right fun h => hy h.2
+  have hpot : ∀ w : Q, pot d Q (Pi.single ⟨x, hx⟩ 1) w = greenAt d Q x w := fun w => by
+    have e : greenAt d Q x w = greenMat d Q ⟨x, hx⟩ w := dite_eq_left ⟨hx, w.2⟩
+    rw [e, pot, Matrix.mulVec_single_one, Matrix.col_apply]
+    exact congrFun (congrFun (greenMat_symm Q) ⟨x, hx⟩) w
+  simp only [hpot] at h
+  rw [← Finset.sum_coe_sort Q fun w => greenAt d Q x w * lapR (greenAt d Q x) w, ← h]
+  simp [Pi.single_apply]
+
+/-- The energy identity of the killed Green function. -/
+private lemma green_energy {d : ℕ} [NeZero d] (Q : Finset (Site d)) (x : Site d) (hx : x ∈ Q) :
+    ∑ y ∈ nbhd Q, ∑ e : Fin d × Bool, (greenAt d Q x (nbr y e) - greenAt d Q x y) ^ 2
+      = 4 * d * greenAt d Q x x := by
+  set ψ : Site d → ℝ := greenAt d Q x with hψ
+  have hψ0 : ∀ w ∉ Q, ψ w = 0 := fun w hw => dite_eq_right fun h => hw h.2
+  have hd : (d : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (NeZero.ne d)
+  have hflip : ∀ F : Fin d × Bool → ℝ, ∑ e : Fin d × Bool, F (e.1, !e.2) = ∑ e, F e :=
+    fun F => Equiv.sum_comp ((Equiv.refl (Fin d)).prodCongr
+      ⟨not, not, Bool.not_not, Bool.not_not⟩) F
+  have hback : ∀ (w : Site d) (e : Fin d × Bool), nbr (nbr w (e.1, !e.2)) e = w := fun w e => by
+    have h := dirBound_nbr_nbr d w e.1 (!e.2)
+    rwa [Bool.not_not] at h
+  have hdir : ∀ e : Fin d × Bool, ∑ y ∈ nbhd Q, (ψ (nbr y e) - ψ y) ^ 2
+      = ∑ w ∈ Q, (2 * ψ w ^ 2 - 2 * (ψ w * ψ (nbr w (e.1, !e.2)))) := by
+    intro e
+    have h1 := dirBound_sum_shift d Q ψ (fun y => ψ (nbr y e)) hψ0 e
+    have h2 := dirBound_sum_shift d Q ψ ψ hψ0 e
+    have h3 : ∑ y ∈ nbhd Q, ψ y ^ 2 = ∑ w ∈ Q, ψ w ^ 2 :=
+      (Finset.sum_subset Finset.subset_union_left fun y _ hy => by rw [hψ0 y hy]; ring).symm
+    simp only [hback] at h1
+    calc ∑ y ∈ nbhd Q, (ψ (nbr y e) - ψ y) ^ 2
+        = ∑ y ∈ nbhd Q, ψ (nbr y e) * ψ (nbr y e) - 2 * ∑ y ∈ nbhd Q, ψ (nbr y e) * ψ y
+          + ∑ y ∈ nbhd Q, ψ y ^ 2 := by
+          rw [Finset.mul_sum, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+          exact Finset.sum_congr rfl fun y _ => by ring
+      _ = _ := by
+          rw [← h1, ← h2, h3, Finset.mul_sum, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+          exact Finset.sum_congr rfl fun y _ => by ring
+  have hlap : ∑ w ∈ Q, ψ w * lapR ψ w = ψ x := green_lap Q x hx
+  rw [Finset.sum_comm, Finset.sum_congr rfl fun e _ => hdir e, Finset.sum_comm, ← hlap,
+    Finset.mul_sum]
+  refine Finset.sum_congr rfl fun w _ => ?_
+  have hf := hflip fun e => ψ (nbr w e)
+  beta_reduce at hf
+  rw [Finset.sum_sub_distrib, Finset.sum_const, ← Finset.mul_sum, ← Finset.mul_sum, hf,
+    Finset.card_univ, Fintype.card_prod, Fintype.card_fin, Fintype.card_bool, nsmul_eq_mul,
+    lapR, nbrAvg]
+  push_cast
+  field_simp
+  ring
+
+/-- The bound on the line, where the exponent is `2`. -/
+private lemma gradGreen_line : ∃ C : ℝ, 0 < C ∧ ∀ s : ℕ, 1 ≤ s → ∀ z : Site 1,
+    ∀ x ∈ ArwDensity.shift 1 z (cube 1 s),
+      (∑ y ∈ nbhd (ArwDensity.shift 1 z (cube 1 s)), ∑ e : Fin 1 × Bool,
+          |greenAt 1 (ArwDensity.shift 1 z (cube 1 s)) x (nbr y e)
+            - greenAt 1 (ArwDensity.shift 1 z (cube 1 s)) x y| ^ (2 : ℝ)) ^ (2 : ℝ)⁻¹
+        ≤ C * (s : ℝ) ^ ((1 : ℝ) / 2) := by
+  obtain ⟨C, hC, h⟩ := GreenBasicAll_holds 1 le_rfl
+  refine ⟨(4 * C) ^ ((1 : ℝ) / 2), by positivity, fun s hs z x hx => ?_⟩
+  have hG := ((h s hs z _ subset_rfl).2 ⟨x, hx⟩ ⟨x, hx⟩).2.2
+  have e : greenAt 1 (ArwDensity.shift 1 z (cube 1 s)) x x
+      = greenMat 1 (ArwDensity.shift 1 z (cube 1 s)) ⟨x, hx⟩ ⟨x, hx⟩ := dite_eq_left ⟨hx, hx⟩
+  simp only [Real.rpow_two, sq_abs]
+  rw [green_energy _ x hx, e, ← Real.mul_rpow (by positivity) (Nat.cast_nonneg s), one_div]
+  rw [gBound_one] at hG
+  refine Real.rpow_le_rpow ?_ ?_ (by norm_num)
+  · have := ((h s hs z _ subset_rfl).2 ⟨x, hx⟩ ⟨x, hx⟩).1
+    positivity
+  · push_cast
+    linarith
+
 /-! ## The lemma -/
 
-open ArwMonotonicity ArwDensity ArwStacks in
 theorem PieceGradGreen_holds : PieceGradGreen := by
-  intro hKL hLS hPG d hd
+  intro hKL hLS hPG d hd1
+  rcases Nat.lt_or_ge d 2 with hd | hd
+  · obtain rfl : d = 1 := by omega
+    have ha : 2 * ((1 : ℕ) : ℝ) / (2 * ((1 : ℕ) : ℝ) - 1) = 2 := by norm_num
+    simp only [ha]
+    exact gradGreen_line
   obtain ⟨C, hK⟩ := hKL
   obtain ⟨c, hc, C', hS⟩ := hLS
   have hd' : (2 : ℝ) ≤ d := by exact_mod_cast hd

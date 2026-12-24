@@ -16,15 +16,13 @@ variable {d : ℕ}
 
 /-- The walks in a cube take finitely many steps at every point, almost surely.
 Copied from ArwPoint/BoxFinite.lean. -/
-private lemma ae_walk_finite [NeZero d] (hwc : WalkConc) (hd : 2 ≤ d) (m : ℕ) (hm : 1 ≤ m)
+private lemma ae_walk_finite [NeZero d] (hwc : WalkConc) (hd : 1 ≤ d) (m : ℕ) (hm : 1 ≤ m)
     (z : Site d) (h : Site d → ℕ) (j : ArwDensity.shift d z (cube d m)) :
     ∀ᵐ a ∂arrowMeasure d, walkOdo d (ArwDensity.shift d z (cube d m)) h a j ≠ ⊤ := by
   obtain ⟨c, hc, hW⟩ := hwc d hd
   set w := meanVisits d (ArwDensity.shift d z (cube d m)) h j with hw
-  set L := Real.log (2 * m) with hL
-  have hL0 : 0 < L := Real.log_pos (by
-    have : (1 : ℝ) ≤ m := by exact_mod_cast hm
-    linarith)
+  set L := gBound d m with hL
+  have hL0 : 0 < L := gBound_pos d hm
   set r := c / (2 * L) with hr
   have hr0 : 0 < r := div_pos hc (mul_pos two_pos hL0)
   have h1 : ∀ᶠ t : ℝ in atTop,

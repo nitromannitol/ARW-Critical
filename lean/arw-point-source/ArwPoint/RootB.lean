@@ -146,20 +146,21 @@ theorem blockCondList (S : StageOne) (F : FirstHalf) (G : GrowPieces) : CondList
     (G.t5Prob F.highARW G.t5Cover)
 
 theorem blockGrow (S : StageOne) (F : FirstHalf) (P : PdePieces) (C : CompactPieces)
-    (G : GrowPieces) : GrowC :=
+    (G : GrowPieces) :
+    ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ lam : ℝ, 0 < lam → Grow (arwModel d lam) :=
   G.growAsm P.interp G.eventMeasLocal G.diagExtract (blockCondList S F G) (blockCompact S F P C)
     (blockPde P) (G.limitData G.faceLimits G.etaLimit) G.facesCover
     (G.growMax G.weakMax G.posPropagate)
 
 theorem blockEmpty (S : StageOne) (F : FirstHalf) (P : PdePieces) (C : CompactPieces)
-    (G : GrowPieces) (E : EmptyPieces) (K : KilledPieces) : EmptyPathC :=
+    (G : GrowPieces) (E : EmptyPieces) (K : KilledPieces) : EmptyPathC := fun d _ hd lam hlam =>
   have boxFin := K.boxFinite F.walkConc F.jumpsLeWalk F.arrowPush
   E.emptyAsm
-    (E.cover (blockGrow S F P C G)
+    (E.cover
       (E.dkProb E.capStab (E.capBalance E.capStab) (E.capPair E.capStab) E.capBarrier)
       (E.dkDet K.subStab E.capStab) boxFin K.subStab K.shiftInv (K.killedTuple K.tupleBalance K.subStab)
       K.stabCongr)
-    E.vitali E.peierls
+    E.vitali E.peierls d (by omega) lam hlam (blockGrow S F P C G d hd lam hlam)
 
 theorem blockKilled (S : StageOne) (F : FirstHalf) (P : PdePieces) (C : CompactPieces)
     (G : GrowPieces) (K : KilledPieces) : KilledC :=
@@ -177,7 +178,8 @@ theorem blockKilled (S : StageOne) (F : FirstHalf) (P : PdePieces) (C : CompactP
 /-- The interior statements of the text for activated random walk. -/
 theorem blockInner (S : StageOne) (F : FirstHalf) (P : PdePieces) (C : CompactPieces)
     (G : GrowPieces) (E : EmptyPieces) (K : KilledPieces) : InnerARW := fun d _ hd lam hlam =>
-  ⟨blockCompact S F P C d hd _, blockPde P d hd _, blockGrow S F P C G d hd lam hlam,
+  ⟨blockCompact S F P C d (by omega) _, blockPde P d (by omega) _,
+    blockGrow S F P C G d hd lam hlam,
     blockEmpty S F P C G E K d hd lam hlam, blockKilled S F P C G K d hd lam hlam⟩
 
 theorem blockMainC (S : StageOne) (F : FirstHalf) (P : PdePieces) (C : CompactPieces)
@@ -198,7 +200,7 @@ theorem concentrates_rhoC (S : StageOne) (F : FirstHalf) (d : ℕ) [NeZero d] (h
   obtain ⟨ρ, hρ, r, hr, h⟩ := S.firstARW d hd lam hlam
   have hc : Concentrates d (fun _ => iidBits fun _ => lam / (1 + lam)) ρ :=
     S.thermoARW d hd lam hlam ρ hρ r hr h
-  have e := F.rhoEq d hd lam hlam ρ hρ hc
+  have e := F.rhoEq d (by omega) lam hlam ρ hρ hc
   rw [e] at hc
   exact hc
 

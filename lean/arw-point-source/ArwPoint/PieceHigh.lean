@@ -9,6 +9,7 @@ import ArwPoint.PiecesA
 import ArwStacks.AllMeasurable
 import ArwDensity.FamilyWired
 import ArwDensity.StackProb
+import ArwStacks.GreenBasic
 
 open MeasureTheory Filter ProbabilityTheory ArwMonotonicity ArwDensity ArwStacks
 open scoped Topology ENNReal Classical
@@ -78,7 +79,7 @@ private lemma odoV_outside (V : Finset (Site d)) (ω : Stacks d) {x : Site d} (h
   exact ne_top_of_le_ne_top ENat.zero_ne_top h
 
 private lemma ae_odo_finite [NeZero d] (push : ArrowPush) (dom : JumpsLeWalk) (mgf : WalkMgf)
-    (hd : 2 ≤ d) {lam : ℝ} (hlam : 0 < lam) (Q : Finset (Site d)) (h : Site d → ℕ) :
+    (hd : 1 ≤ d) {lam : ℝ} (hlam : 0 < lam) (Q : Finset (Site d)) (h : Site d → ℕ) :
     ∀ᵐ ins ∂instrMeasure d lam, ∀ x, odoV d Q (h, ins) x ≠ ⊤ := by
   obtain ⟨hm, hmap⟩ := push d lam hlam
   have hw : ∀ᵐ ins ∂instrMeasure d lam, ∀ j : Q,
@@ -87,7 +88,7 @@ private lemma ae_odo_finite [NeZero d] (push : ArrowPush) (dom : JumpsLeWalk) (m
     have hj := (mgf d hd Q h j 0 (by simp)).1
     rw [← hmap] at hj
     exact ae_of_ae_map hm.aemeasurable hj
-  filter_upwards [hw, ae_jumps_infinite (le_trans one_le_two hd) hlam] with ins hw hinf x
+  filter_upwards [hw, ae_jumps_infinite hd hlam] with ins hw hinf x
   by_cases hx : x ∈ Q
   · intro htop
     have hle := dom d lam Q h ins (fun y _ => hinf y) x
@@ -235,14 +236,22 @@ private lemma pattern_stat [NeZero d] (walkP : GridNetWalk)
       hxy (h.symm.trans h')) fun x _ => meas x]
   exact Finset.sum_congr rfl fun x _ => (one x).symm
 
+private lemma gBound_pos_of_one_le (d : ℕ) (hd : 1 ≤ d) {m : ℕ} (hm : 1 ≤ m) : 0 < gBound d m := by
+  have h : (1 : ℝ) ≤ m := by exact_mod_cast hm
+  rcases eq_or_lt_of_le hd with h1 | h2
+  · rw [← h1, gBound_one]
+    linarith
+  · rw [gBound_of_two_le h2]
+    exact Real.log_pos (by linarith)
+
 /-- The walk count of one particle per site exceeds twice the mean bound with small probability. -/
-private lemma one_tail (conc : WalkConc) (green : GreenBasic) (d : ℕ) [NeZero d] (hd : 2 ≤ d) :
+private lemma one_tail (conc : WalkConc) (d : ℕ) [NeZero d] (hd : 1 ≤ d) :
     ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ m : ℕ, 1 ≤ m → ∀ (z : Site d)
       (j : ArwDensity.shift d z (cube d m)) (k : ℕ), 2 * C * (m : ℝ) ^ 2 ≤ k →
       arrowMeasure d {a | (k : ℕ∞) ≤ walkOdo d (ArwDensity.shift d z (cube d m)) (fun _ => 1) a j}
-        ≤ ENNReal.ofReal (2 * Real.exp (-c * k / Real.log (2 * m))) := by
+        ≤ ENNReal.ofReal (2 * Real.exp (-c * k / gBound d m)) := by
   obtain ⟨c, hc, conc⟩ := conc d hd
-  obtain ⟨C, hC, green⟩ := green d hd
+  obtain ⟨C, hC, green⟩ := GreenBasicAll_holds d hd
   refine ⟨c / 4, C, by positivity, hC, fun m hm z => ?_⟩
   set Q := ArwDensity.shift d z (cube d m) with hQ
   intro j k hk
@@ -260,7 +269,7 @@ private lemma one_tail (conc : WalkConc) (green : GreenBasic) (d : ℕ) [NeZero 
     lt_of_lt_of_le (mul_pos (mul_pos two_pos hC) (pow_pos (by linarith) 2)) hk
   have hhalf : (k : ℝ) / 2 ≤ k - w := by linarith
   have ht : 0 < (k : ℝ) - w := lt_of_lt_of_le (half_pos hkpos) hhalf
-  have hL : 0 < Real.log (2 * m) := Real.log_pos (by linarith)
+  have hL : 0 < gBound d m := gBound_pos_of_one_le d hd hm
   have hsub : {a | (k : ℕ∞) ≤ walkOdo d Q (fun _ => 1) a j} ⊆
       {a | ∀ n : ℕ, walkOdo d Q (fun _ => 1) a j = n → (k : ℝ) - w ≤ |(n : ℝ) - w|} := by
     intro a ha n hn
@@ -277,14 +286,14 @@ private lemma one_tail (conc : WalkConc) (green : GreenBasic) (d : ℕ) [NeZero 
   nlinarith
 
 theorem PieceHigh_holds : PieceHigh := by
-  intro conc mgf push dom fill fshift sp green chain walkP d _ hd
-  obtain ⟨c, C, hc, hC, tail⟩ := one_tail conc green d hd
+  intro conc mgf push dom fill fshift sp _ chain walkP d _ hd
+  obtain ⟨c, C, hc, hC, tail⟩ := one_tail conc d hd
   refine ⟨c, hc, 2 * C, 2, fun lam hlam m hm z h => ?_⟩
   intro Q E k hk
   have hm1 : (1 : ℝ) ≤ m := by exact_mod_cast hm
   have hk' : 2 * C * (m : ℝ) ^ 2 ≤ k := by
     refine le_trans (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right ?_) (by positivity)) hk
-    exact mul_nonneg (Real.log_nonneg (by linarith)) (Nat.cast_nonneg _)
+    exact mul_nonneg (gBound_nonneg d hm) (Nat.cast_nonneg _)
   have hfin := ae_odo_finite push dom mgf hd hlam Q h
   set f : (Site d → ℕ → Instr d) → (Site d → ℕ → Instr d) :=
     fun ins => shiftIns d (fun y => (fillOdo d Q (h, ins) y).toNat) ins with hf
@@ -298,7 +307,7 @@ theorem PieceHigh_holds : PieceHigh := by
     {ins | (∀ j : Q, (k : ℕ∞) ≤ (arwModel d lam).jumps Q h ins j) ∧
       (fun j : Q => (arwModel d lam).occ Q h ins j) ∈ E} with hS
   have key : ∀ᵐ ins ∂instrMeasure d lam, ins ∈ S → ins ∈ f ⁻¹' (A ∪ ⋃ j, B j) := by
-    filter_upwards [hfin, ae_jumps_infinite (le_trans one_le_two hd) hlam] with ins hfin hinf hins
+    filter_upwards [hfin, ae_jumps_infinite hd hlam] with ins hfin hinf hins
     obtain ⟨hjumps, hE⟩ := hins
     obtain ⟨-, hle, hocc, hwalk, hzero⟩ := fill d Q h ins hinf hfin
     set ζ : Site d → ℕ := fun x =>
@@ -327,7 +336,7 @@ theorem PieceHigh_holds : PieceHigh := by
         rfl
       exact le_trans (h2 ▸ h1) (walk_mono Q (fun y hy => hle y hy) _ x)
   have hBj : ∀ j : Q, instrMeasure d lam (B j)
-      ≤ ENNReal.ofReal (2 * Real.exp (-c * k / Real.log (2 * m))) := by
+      ≤ ENNReal.ofReal (2 * Real.exp (-c * k / gBound d m)) := by
     intro j
     obtain ⟨hmeas, hmap⟩ := push d lam hlam
     refine le_trans ?_ (tail m hm z j k hk')
@@ -335,7 +344,7 @@ theorem PieceHigh_holds : PieceHigh := by
     exact Measure.le_map_apply hmeas.aemeasurable
       {a | (k : ℕ∞) ≤ walkOdo d Q (fun _ => 1) a j}
   have hsum : ∑ j : Q, instrMeasure d lam (B j)
-      ≤ ENNReal.ofReal (2 * Q.card * Real.exp (-c * k / Real.log (2 * m))) := by
+      ≤ ENNReal.ofReal (2 * Q.card * Real.exp (-c * k / gBound d m)) := by
     refine le_trans (Finset.sum_le_sum fun j _ => hBj j) (le_of_eq ?_)
     rw [Finset.sum_const, Finset.card_univ, Fintype.card_coe, nsmul_eq_mul,
       ← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (Nat.cast_nonneg _)]
@@ -350,7 +359,7 @@ theorem PieceHigh_holds : PieceHigh := by
         le_trans (measure_union_le _ _)
           (add_le_add le_rfl (measure_iUnion_fintype_le _ _))
     _ ≤ 3 * (gridNet d Q).stat (iidBits fun _ => lam / (1 + lam)) E
-          + ENNReal.ofReal (2 * Q.card * Real.exp (-c * k / Real.log (2 * m))) := by
+          + ENNReal.ofReal (2 * Q.card * Real.exp (-c * k / gBound d m)) := by
         refine add_le_add ?_ hsum
         rw [hA, pattern_stat walkP (fun V => chain d V) sp hlam Q E]
         exact le_mul_of_one_le_left zero_le (by norm_num)

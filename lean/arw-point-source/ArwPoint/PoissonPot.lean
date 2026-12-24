@@ -4,6 +4,7 @@ exponentially small probability. The weights are the values of the Green functio
 logarithmic in the side and sum to at most its square.
 -/
 import ArwPoint.T5Bounds
+import ArwStacks.GreenBasic
 import ArwDensity.StackProb
 import Mathlib.Probability.Independence.InfinitePi
 import Mathlib.Probability.Moments.Basic
@@ -86,7 +87,7 @@ lemma poisson_field_tail {ι : Type*} (p : ℝ≥0) (V : Finset ι) (w : ι → 
 
 /-- **PoissonPot.** -/
 theorem PoissonPot_holds : PoissonPot := by
-  intro green d _ hd lam hlam A hA p δ hδ
+  intro _ d _ hd lam hlam A hA p δ hδ
   have hd0 : d ≠ 0 := NeZero.ne d
   have : IsProbabilityMeasure (instrMeasure d lam) := by
     have := isProbabilityMeasure_instrLaw d lam (Nat.one_le_iff_ne_zero.2 hd0) hlam
@@ -96,7 +97,7 @@ theorem PoissonPot_holds : PoissonPot := by
   have : IsProbabilityMeasure (poissonInput (arwModel d lam) p) := by
     unfold poissonInput
     infer_instance
-  obtain ⟨C, hC, hgreen⟩ := green d hd
+  obtain ⟨C, hC, hgreen⟩ := ArwStacks.GreenBasicAll_holds d hd
   set B : ℝ := 2 * A + 3 with hB
   have hB0 : 0 < B := by positivity
   set η : ℝ := min 1 (δ / (2 * C * (p + 1) * B ^ 2)) with hη
@@ -123,11 +124,19 @@ theorem PoissonPot_holds : PoissonPot := by
     rw [hm]
     push_cast
     linarith [(Nat.cast_nonneg N : (0 : ℝ) ≤ N)]
-  set L : ℝ := Real.log (2 * (m : ℝ)) with hL
-  have hL0 : 0 < L := Real.log_pos (by linarith)
+  set L : ℝ := gBound d m with hL
+  have hL0 : 0 < L := by
+    rw [hL]; unfold gBound
+    split_ifs
+    · linarith
+    · exact Real.log_pos (by linarith)
   have hLR : L ≤ 2 * (B * R) := by
-    have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 2 * m by linarith)
-    linarith
+    rw [hL]; unfold gBound
+    split_ifs
+    · have : (0 : ℝ) ≤ B * R := by positivity
+      linarith
+    · have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 2 * m by linarith)
+      linarith
   have hsub : V ⊆ ArwDensity.shift d (fun _ => -(N : ℤ)) (cube d m) := by
     intro x hx
     simp only [ArwDensity.shift, Finset.mem_map_equiv, cube, Fintype.mem_piFinset, Finset.mem_Ico]

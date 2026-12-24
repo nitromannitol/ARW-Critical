@@ -94,13 +94,13 @@ def ReadAzumaPiece : Prop := ReadAzumaW
 /-! ## The bound on the occupied sites and `p:grow` for the woven lists -/
 
 /-- `ModelFacts` for the woven lists. -/
-def ModelFactsW : Prop := ∀ (d : ℕ) [NeZero d], 2 ≤ d → ModelFacts (wovenModel d)
+def ModelFactsW : Prop := ∀ (d : ℕ) [NeZero d], 1 ≤ d → ModelFacts (wovenModel d)
 
 /-- The facts about the woven model, `ModelFactsW`. Measurability is in ArwPoint/EventMeas.lean. -/
 def ModelFactsPiece : Prop := WovenFactsW → ArrowPushW → ModelFactsW
 
 /-- Proposition `high` (l.667-676) for the woven lists. -/
-def HighW : Prop := ∀ (d : ℕ) [NeZero d], 2 ≤ d → HighFor (wovenModel d)
+def HighW : Prop := ∀ (d : ℕ) [NeZero d], 1 ≤ d → HighFor (wovenModel d)
 
 /-- `HighW`, carried over from the sandpile along the weaving. -/
 def HighWPiece : Prop := WeavePiece → SOdoBasics → WovenMapW → HighSSM → HighW
@@ -115,7 +115,7 @@ def GrowW : Prop := ∀ (d : ℕ) [NeZero d], 2 ≤ d → Grow (wovenModel d)
 
 /-- Stabilizations of finite sets are finite almost surely. -/
 def BoxFiniteW : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ (V : Finset (Site d)) (h : Site d → ℕ),
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ (V : Finset (Site d)) (h : Site d → ℕ),
     ∀ᵐ ins ∂wovenMeasure d,
       (∀ y, {j | ins y j ≠ none}.Infinite) ∧ ∀ x, odoV d V (h, ins) x ≠ ⊤
 
@@ -206,7 +206,7 @@ def KilledPiece : Prop :=
 
 /-- Expected mass balance, `e:cap_bal` (l.982). -/
 def CapBalanceW : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ (V : Finset (Site d)) (K : ℕ)
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ (V : Finset (Site d)) (K : ℕ)
     (h : Site d → ℕ), (∀ x ∉ V, h x = 0) → ∀ x ∈ V,
     capRW d V K h x
       = h x + (∑ e : Fin d × Bool, capMW d V K h (nbr x e)) / (2 * d) - capMW d V K h x
@@ -218,7 +218,7 @@ def CapBalancePiece : Prop := CapStabC → EntryIndepW → WovenFactsW → CapBa
 /-- Lemma `pair` (l.985-996) for the sandpile. The text takes an even truncation `K`; here `K` is
 any positive number. -/
 def CapPairW : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ (V : Finset (Site d)) (K : ℕ), 1 ≤ K →
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ (V : Finset (Site d)) (K : ℕ), 1 ≤ K →
     ∀ (h : Site d → ℕ) (x : Site d) (e : Fin d × Bool), x ∈ V → nbr x e ∈ V →
       1 / (2 * d) / K * capMW d V K h x
         ≤ capRW d V K h x + capRW d V K h (nbr x e)
@@ -229,7 +229,7 @@ def CapPairPiece : Prop := CapStabC → EntryIndepW → WovenFactsW → CapPairW
 
 /-- `e:DK_prob` (l.1018). -/
 def DKProbW : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∃ C : ℝ, ∃ c1 : ℝ, 0 < c1 ∧
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∃ C : ℝ, ∃ c1 : ℝ, 0 < c1 ∧
     ∀ K : ℕ, 2 ≤ K → ∀ x : Site d,
       wovenMeasure d (DKEvent d K x)
         ≤ ENNReal.ofReal (C * K * Real.exp (-c1 * (K : ℝ) ^ ((3 : ℝ) / 2)))
@@ -241,7 +241,7 @@ def DKProbPiece : Prop :=
 /-- Step 1 of `p:empty_path` (l.1038-1050): a long empty path is covered by local events at dyadic
 scales. `K s z` is the event at scale `2^s R0` about `z`, of radius `b s`. -/
 def CoverW : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d →
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → Grow (wovenModel d) →
     ∀ ρ ∈ Set.Icc (0 : ℝ) 1, 0 < ρ → Concentrates d (wovenModel d).nu ρ →
     ∃ A : ℕ, 2 ≤ A ∧ ∃ c8 : ℝ, 0 < c8 ∧ ∃ C8 : ℝ, ∃ R0min : ℕ, ∀ R0 : ℕ, R0min ≤ R0 →
       let b : ℕ → ℕ := fun j => 4 * (R0 ^ 4 + 2 + A * (2 ^ j * R0))
@@ -258,12 +258,12 @@ def CoverW : Prop :=
 
 /-- A long empty path is covered by local events at dyadic scales: `CoverW`. -/
 def CoverPiece : Prop :=
-  WovenFactsW → GrowW → DKProbW → DKDetC → BoxFiniteW → SubStab → ShiftInvW → ShiftInv →
+  WovenFactsW → DKProbW → DKDetC → BoxFiniteW → SubStab → ShiftInvW → ShiftInv →
     KilledTupleC → StabCongr → CoverW
 
 /-- The sum over chains of independent events (l.1056-1062). -/
 def PeierlsW : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ A : ℕ, 2 ≤ A → ∀ c8 : ℝ, 0 < c8 →
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ A : ℕ, 2 ≤ A → ∀ c8 : ℝ, 0 < c8 →
     ∀ C8 : ℝ, ∀ R0min : ℕ, ∃ R0 : ℕ, R0min ≤ R0 ∧ 2 ≤ R0 ∧
     let b : ℕ → ℕ := fun j => 4 * (R0 ^ 4 + 2 + A * (2 ^ j * R0))
     ∃ c : ℝ, 0 < c ∧ ∃ C : ℝ, ∀ Kev : ℕ → Site d → Set (Site d → ℕ → Instr d),
@@ -288,7 +288,8 @@ def EmptyPathW : Prop :=
 
 /-- Proposition `empty_path` for the woven lists, from the covering, a disjoint chain and the sum
 over chains. -/
-def EmptyPathPiece : Prop := CoverW → VitaliChainC → PeierlsW → EmptyPathW
+def EmptyPathPiece : Prop := CoverW → VitaliChainC → PeierlsW →
+    ∀ (d : ℕ) [NeZero d], 1 ≤ d → Grow (wovenModel d) → EmptyPath (wovenModel d)
 
 /-! ## Finiteness and the main theorem (l.1070-1213) -/
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Check that the theorems proved from the library are the ones stated in the challenge.
+# Check that the theorems proved from the library are the ones stated in the three challenges.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mode=palomar
@@ -19,8 +19,9 @@ esac
 work=$(mktemp -d)
 trap 'rm -r "$work"' EXIT
 prefix=$(lean --print-prefix)
-config="$work/comparator.json"
-python3 - ArwLocalizationAudit/comparator.json "$config" "$mode" "$prefix" <<'PY'
+audits=(ArwLocalizationAudit ArwSpreadAllAudit SandpileSpreadAllAudit)
+for audit in "${audits[@]}"; do
+python3 - "$audit/comparator.json" "$work/$audit.json" "$mode" "$prefix" <<'PY'
 import json
 import sys
 source, target, mode, prefix = sys.argv[1:]
@@ -36,15 +37,20 @@ else:
     config['enable_nanoda'] = True
 json.dump(config, open(target, 'w'), indent=2)
 PY
+done
 unset LEAN_PATH
-lake build ArwLocalizationAudit
+lake build "${audits[@]}"
 if [ "$mode" = palomar ]; then
   command -v bwrap >/dev/null || { echo 'Missing command: bwrap (bubblewrap)' >&2; exit 1; }
   # the sandbox must also read the library this folder requires by path
   ./scripts/sandbox_bwrap.sh "$work/bwrap"
-  COMPARATOR_BWRAP="$work/bwrap" lake comparator --config "$config" 2>&1 | tee "$work/log"
-else
-  lake env "${COMPARATOR_BIN:?set COMPARATOR_BIN}" "$config" 2>&1 | tee "$work/log"
 fi
-grep -Fxq 'Your solution is okay!' "$work/log" || { echo 'Comparator FAILED' >&2; exit 1; }
-echo 'Comparator passed.'
+for audit in "${audits[@]}"; do
+  if [ "$mode" = palomar ]; then
+    COMPARATOR_BWRAP="$work/bwrap" lake comparator --config "$work/$audit.json" 2>&1 | tee "$work/log"
+  else
+    lake env "${COMPARATOR_BIN:?set COMPARATOR_BIN}" "$work/$audit.json" 2>&1 | tee "$work/log"
+  fi
+  grep -Fxq 'Your solution is okay!' "$work/log" || { echo "Comparator FAILED: $audit" >&2; exit 1; }
+  echo "Comparator passed: $audit"
+done

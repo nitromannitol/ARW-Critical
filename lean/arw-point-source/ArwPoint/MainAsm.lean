@@ -67,7 +67,7 @@ private lemma noExit_tail (hcross : NoCrossC) (hne : NoExit) (hbox : BoxFiniteC)
   refine RootSmall.of_expSmall hd0 (hcross d hd lam hlam ρ hρ hρ0 hconc r1 r2 h1 h12 K hK hK2) ?_
   filter_upwards [(tendsto_intRoot hd0).eventually_ge_atTop 1] with n hR
   refine measure_mono_ae ?_
-  filter_upwards [hbox d hd lam hlam (nbox 0 (K * intRoot d n)) (Pi.single 0 n)] with ins hins
+  filter_upwards [hbox d (by omega) lam hlam (nbox 0 (K * intRoot d n)) (Pi.single 0 n)] with ins hins
   intro hbad
   by_contra hE
   apply hbad

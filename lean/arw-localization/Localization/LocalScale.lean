@@ -92,7 +92,7 @@ lemma box_mono {m n : ℕ} (h : m ≤ n) : box d m ⊆ box d n := by
   exact Finset.mem_Icc.2 (by omega)
 
 /-- One scale: going from the box of radius `2R` to the box of radius `4R`. -/
-lemma one_scale (hd : 2 ≤ d) {lam : ℝ} (hlam : 0 < lam) (p : ℝ≥0) (hp : p < rhoC d lam)
+lemma one_scale (hd : 1 ≤ d) {lam : ℝ} (hlam : 0 < lam) (p : ℝ≥0) (hp : p < rhoC d lam)
     {β C1 c1 : ℝ} (hβ : 0 < β) (hc1 : 0 < c1)
     (hdecay : ∀ (N : ℕ), 1 ≤ N → ∀ q : box d N → ℝ≥0, (∀ v, q v ≤ p) →
       ∀ i x : box d N, (∃ k, (N : ℤ) ≤ 8 * |(i : Site d) k - (x : Site d) k|) →

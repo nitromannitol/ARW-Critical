@@ -3,7 +3,7 @@
 [![CI](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-localization.yml/badge.svg)](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-localization.yml)
 [![Comparator audit](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-localization-comparator.yml/badge.svg)](https://github.com/nitromannitol/ARW-Critical/actions/workflows/arw-localization-comparator.yml)
 
-A Lean 4 formalization, with Mathlib, of the main theorem of this text **in dimension `d ≥ 2`**:
+A Lean 4 formalization, with Mathlib, of the main theorem of this text **in every dimension `d ≥ 1`**:
 
 > **AI-generated text, unverified.** *A subcritical odometer central limit theorem for activated random walk.*
 > Produced with AI agents run by A. Bou-Rabee. Version of 13 December 2026.
@@ -17,7 +17,11 @@ Activated random walk is a system of particles on `ℤ^d` that jump at random, f
 other. Below a critical density every site is left by only finitely many jumps. The theorem says that the number of
 jumps from a site is determined, up to a very small error, by what happens near that site. It also says that the sum of
 these numbers over a large box has Gaussian fluctuations. Nothing is assumed: the Lean theorem has no hypotheses beyond
-`d ≥ 2`, a positive sleep rate and a positive density below the critical one.
+`d ≥ 1`, a positive sleep rate and a positive density below the critical one.
+
+This folder also proves the case `d = 1` of the theorems of [`arw-spread`](../arw-spread) and
+[`sandpile-spread`](../sandpile-spread), whose own statements have `d ≥ 2`; see
+[The spread theorems in every dimension](#the-spread-theorems-in-every-dimension).
 
 ## The theorem
 
@@ -37,7 +41,7 @@ of jumps from `x` when only `B` is stabilized and particles are removed when the
 **The threshold.** Call a mean `p` *fixating* if `u(0)` is almost surely finite. The fixation threshold `ρ_c` is the
 supremum of the fixating means. It is positive.
 
-Let `d ≥ 2`, `λ > 0` and `0 < p < ρ_c`, and let `B_R(x)` be the box of radius `R` around `x`, with `B_R = B_R(0)`. The
+Let `d ≥ 1`, `λ > 0` and `0 < p < ρ_c`, and let `B_R(x)` be the box of radius `R` around `x`, with `B_R = B_R(0)`. The
 theorem states:
 
 * **Finiteness.** Almost surely `u(x)` is finite for every `x`, and `u(x)` has a finite second moment.
@@ -54,8 +58,11 @@ theorem.
 
 ## The main theorems in Lean
 
-The statement is `LocalizationARW` in [`Localization/Statements.lean`](Localization/Statements.lean), in the namespace
-`ArwLocalization`. The proof is `localizationARW_holds` in [`Localization/Main.lean`](Localization/Main.lean).
+The statement is `LocalizationAll` in [`SpreadLine/Statements.lean`](SpreadLine/Statements.lean), in the namespace
+`SpreadLine`. The proof is `localizationAll_holds` in [`SpreadLine/Main.lean`](SpreadLine/Main.lean). Its conclusions are
+those of the structure `Conclusions` of [`Localization/Statements.lean`](Localization/Statements.lean), in the namespace
+`ArwLocalization`. The statement `ArwLocalization.LocalizationARW` of that file, with `2 ≤ d`, is the special case
+`ArwLocalization.localizationARW_holds`.
 
 | Theorem 1.1 of the text | Part of the Lean statement |
 | --- | --- |
@@ -81,9 +88,10 @@ noncomputable def normSum (d : ℕ) (lam : ℝ) (p : ℝ≥0) (R : ℕ) (ω : St
 ```
 
 ```lean
-def LocalizationARW : Prop :=
-  ∀ d : ℕ, 2 ≤ d → ∃ β : ℝ, 0 < β ∧
-    ∀ (lam : ℝ), 0 < lam → ∀ p : ℝ≥0, 0 < p → p < rhoC d lam → Conclusions d lam p β
+def LocalizationAll : Prop :=
+  ∀ d : ℕ, 1 ≤ d → ∃ β : ℝ, 0 < β ∧
+    ∀ (lam : ℝ), 0 < lam → ∀ p : ℝ≥0, 0 < p → p < rhoC d lam →
+      ArwLocalization.Conclusions d lam p β
 ```
 
 How to read the statement:
@@ -97,11 +105,12 @@ How to read the statement:
   is the supremum of such `r`.
 * The two definitions of the threshold agree. This is `ArwDensity.fixates_iff_odometer_lt_top` in
   [`arw-density`](../arw-density/ArwDensity/StationaryDensity.lean).
-* That `0 < ρ_c`, so that there are densities below it, is part of `ArwSpread.spreadARW_holds`.
+* That `0 < ρ_c`, so that there are densities below it, is part of `SpreadLine.spreadARWAll_holds`.
 
 ## All numbered results
 
-The numbers are those of the PDF. Names beginning with `ArwLocalization` are in this folder. The others are in
+The numbers are those of the PDF. Names beginning with `ArwLocalization` or `SpreadLine` are in this folder. The others
+are in
 [`arw-spread`](../arw-spread), [`arw-point-source`](../arw-point-source) (`ArwPoint`),
 [`arw-thermodynamic`](../arw-thermodynamic), [`arw-stacks`](../arw-stacks) and
 [`arw-monotonicity`](../arw-monotonicity).
@@ -112,10 +121,10 @@ proved, and the files `Main.lean` supply them.
 
 | Text | Lean declaration | Content |
 | --- | --- | --- |
-| Theorem 1.1 | `ArwLocalization.localizationARW_holds` | the main theorem, `d ≥ 2` |
+| Theorem 1.1 | `SpreadLine.localizationAll_holds` | the main theorem, `d ≥ 1` |
 | Lemma 2.1 | `ArwStacks.GreenBasic_holds` | bounds on the Green function of a finite set; `d ≥ 2`. The bound on the exit time in continuous time and the formula in dimension one are not stated |
 | Lemma 2.2 | `ArwStacks.HarmDiff_holds` | differences of order `j` of discrete harmonic functions, on cubes of side at least `4 · 2^(j−1)`; the text has side at least 4 |
-| Lemma 2.3 | `ArwPoint.walkConc_holds` | concentration of visit counts of independent walks; `d ≥ 2`, deterministic starting numbers. The Poisson case is not stated |
+| Lemma 2.3 | `ArwPoint.walkConc_holds` | concentration of visit counts of independent walks; `d ≥ 1`, deterministic starting numbers. The Poisson case is not stated |
 | Lemma 3.1, existence | `ArwStacks.LeastExists_holds` | the equation for the jump counts has a least solution |
 | Lemma 3.1, monotonicity | `ArwStacks.LeastMonotone_holds` | the least solution increases with the source |
 | Lemma 3.1, restriction | `ArwStacks.LeastRestrict_holds` | the least solution on a subset, with the arrivals from outside as source |
@@ -135,41 +144,58 @@ proved, and the files `Main.lean` supply them.
 | Proposition 3.5 | `ArwStacks.TestARW_holds` | the test on disjoint cubes |
 | Lemma 3.6 | `ArwStacks.PotentialNet_holds` | a finite net of configurations in the norm of potentials |
 | Lemma 3.7 | `ArwStacks.GoodScale_holds` | quadratic approximation of a potential on many cubes of some scale |
-| Theorem 3.8 | `ArwThermodynamic.densityTheorem` | concentration of the stationary density on cubes, `d ≥ 2`. The limit is stated to be `ρ_c`, which the text identifies later |
+| Theorem 3.8 | `ArwThermodynamic.densityTheoremAll` | concentration of the stationary density on cubes, `d ≥ 1`. The limit is stated to be `ρ_c`, which the text identifies later |
 | Proposition 4.1 | `ArwPoint.highARW_holds` | high jump counts on a cube. **Weaker than the text**, see [Scope](#scope) |
-| Lemma 4.2 | `ArwPoint.blockS7_holds` | bounds on the noise from the directions of the jumps, `d ≥ 2` |
+| Lemma 4.2 | `ArwPoint.blockS7_holds` | bounds on the noise from the directions of the jumps, `d ≥ 1` |
 | Proposition 4.3 (i), compactness | `ArwPoint.blockCompact`* | rescaled jump counts have uniformly convergent subsequences |
 | Proposition 4.3 (i), equation | `ArwPoint.blockPde`* | the limit equation, in the sense of distributions only |
-| Proposition 4.3 (ii) | `ArwPoint.grow_holds` | off the threshold, bounded quadratic odometers are exponentially unlikely |
-| Theorem 4.4 | `ArwSpread.spreadARW_holds` | the tail of the odometer and confinement, `d ≥ 2` |
+| Proposition 4.3 (ii) | `SpreadLine.GrowPiece_holds`* | off the threshold, bounded quadratic odometers are exponentially unlikely, `d ≥ 1`; `ArwPoint.grow_holds` is the case `d ≥ 2` without hypotheses |
+| Theorem 4.4 | `SpreadLine.spreadARWAll_holds` | the tail of the odometer and confinement, `d ≥ 1` |
 | Lemma 5.1 (i) | `ArwLocalization.AddCone_holds` | adding a particle keeps the cone of measures and the mass. Commutation on measures is not stated as such |
 | Lemma 5.1 (ii), projections | `ArwLocalization.ConeFacts_holds` | `0 ≤ Q_i μ ≤ μ`, and the cone is kept. Not all of the other identities are stated |
 | Lemma 5.1 (ii), final laws | `ArwLocalization.PoissonCone_holds` | the final law is in the cone, for independent Poisson inputs; the text has deterministic inputs |
 | Lemma 5.1 (iii) | `ArwLocalization.Recursion_holds` | the recursion, for measures in the cone and tested against functions; the text says every measure |
 | Lemma 5.2, occupation | `ArwLocalization.Loss_holds` | the gain of occupation as a sum along a killed walk |
 | Lemma 5.2, jumps | `ArwLocalization.Visits_holds` | the expected number of jumps as such a sum, see [Scope](#scope) |
-| Lemma 6.1 | `ArwLocalization.Gain_holds`* | a cube of added particles raises the occupation; boxes `B_N`, `d ≥ 2` |
+| Lemma 6.1 | `ArwLocalization.Gain_holds`* | a cube of added particles raises the occupation; boxes `B_N`, `d ≥ 1` |
 | Lemma 6.2 | `ArwLocalization.Force_holds`* | every interior box contains a site where weight is lost |
-| Proposition 6.3 | `ArwLocalization.Decay_holds`* | stretched exponential decay of the effect of one added particle, `d ≥ 2`, see [Scope](#scope) |
+| Proposition 6.3 | `ArwLocalization.Decay_holds`* | stretched exponential decay of the effect of one added particle, `d ≥ 1`, see [Scope](#scope) |
 | Section 6, local approximation | `ArwLocalization.Local_holds`* | the second item of the theorem |
 | Section 7, variance | `ArwLocalization.Variance_holds` | summable covariances and the limit of the variances, given the local approximation |
 | Section 7, Gaussian limit | `ArwLocalization.Clt_holds`* | the central limit theorem, given the local approximation |
 | Section 7, positivity | `ArwLocalization.Positive_holds`* | `σ² > 0`, given the local approximation |
 
+## The spread theorems in every dimension
+
+The main theorem of the AI-generated text
+[on spread below the critical density](../../results/07-subcritical-behavior/spread.tex) is stated for every `d ≥ 1`. The
+folders [`arw-spread`](../arw-spread) and [`sandpile-spread`](../sandpile-spread) state it for `d ≥ 2`. The statements for
+every `d ≥ 1` are in [`SpreadLine/Statements.lean`](SpreadLine/Statements.lean), with the definitions of those two folders,
+and are proved without hypotheses in [`SpreadLine/Main.lean`](SpreadLine/Main.lean).
+
+| Theorem 1.1 of that text | Lean declaration | Statement over Mathlib only |
+| --- | --- | --- |
+| activated random walk | `SpreadLine.spreadARWAll_holds` | [`ArwSpreadAllAudit/`](ArwSpreadAllAudit/README.md) |
+| stochastic sandpile | `SpreadLine.spreadSandpileAll_holds` | [`SandpileSpreadAllAudit/`](SandpileSpreadAllAudit/README.md) |
+
+The steps of the two spread theorems and of the theorem here are proved in the folders beside this one, with `1 ≤ d` where
+dimension one needs them.
+
 ## Scope
 
 What the theorem does not cover:
 
-* The text states its theorem for every `d ≥ 1`. The Lean theorem is for `d ≥ 2`; dimension one is not covered.
-* The theorem is about activated random walk only, as is the text. Nothing here is about the stochastic sandpile.
+* The central limit theorem is about activated random walk only, as is its text. It says nothing about the stochastic
+  sandpile.
 * The process in continuous time is not formalized. The statement is about stacks of instructions.
 * No values are given for `C`, `c`, `β` or `σ²`, and no rate of convergence in the central limit theorem.
 
 Where a listed result differs from the text in more than a word:
 
 * **Proposition 4.1.** Lean asks for `k ≥ C (m² + log(2m) |Q|)` jumps at every site of a cube `Q` of side `m`; the text
-  asks for `k ≥ C₁ m²`. Lean bounds the probability by `3 π_Q(E)` plus an error, the text by `π_Q(E)` plus an error. The
-  proofs here use the Lean form only.
+  asks for `k ≥ C₁ m²`. In `d = 1` a cube has `|Q| = m`, so the condition is `k ≥ 2C m²`, as in the text up to the
+  constant. Lean bounds the probability by `3 π_Q(E)` plus an error, the text by `π_Q(E)` plus an error. The proofs here
+  use the Lean form only.
 * **Lemma 5.1.** The identities behind (i) and (ii) are `commuteW`, `stabUnique`, `projComm`, `projTwice` and
   `proj_idem` in `arw-monotonicity`.
 * **Lemma 5.2.** In Lean the quantity `H` of the text is *defined* as the supremum of the sum along the walk. Its tie to
@@ -181,6 +207,9 @@ Where a listed result differs from the text in more than a word:
 
 Where the proof differs from the text:
 
+* **Lemma 4.2 (i).** The text gets the decay in time by splitting the semigroup at half the time. For `d ≥ 2` Lean gets it
+  from the product form of the killed kernel. In dimension one Lean uses the energy identity of the killed Green function
+  instead.
 * In the proof of Proposition 6.3 the loss of weight is bounded with `Q_j 1 ≤ 1`. The bound `‖Q_i‖ ≤ 1/s` is not used.
 * The identity of the limiting density with `ρ_c`, and `ρ_c > 0`, come from the libraries beside this folder. See
   [`arw-spread`](../arw-spread/README.md).
@@ -197,16 +226,24 @@ Relation to the literature:
   repository or in the libraries that it requires.
 * T. Johnson and J. Richey, *Electron. Commun. Probab.* **31** (2026), no. 74
   ([arXiv:2510.05514](https://arxiv.org/abs/2510.05514)), prove matching upper and lower stretched exponential tails of
-  the odometer in dimension one, for Bernoulli initial particles. That is a different dimension from the theorem here.
+  the odometer in dimension one, for Bernoulli initial particles. The theorem here is for Poisson initial particles.
 
 ## Checking the proofs
 
 * The library contains no `sorry`. The theorems use only the axioms `propext`, `Classical.choice` and `Quot.sound`;
   `scripts/check_axioms.py` checks this.
-* [`ArwLocalizationAudit/`](ArwLocalizationAudit/README.md) restates the theorem using only Mathlib. Its file
-  `Challenge.lean` contains one intentional `sorry`, in place of the proof.
+* Three theorems are restated using only Mathlib, each in its own folder, with its own `Challenge.lean`,
+  `Solution.lean` and `comparator.json`:
+
+  | Theorem | Proved in the library as | Restated as | Folder |
+  | --- | --- | --- | --- |
+  | the central limit theorem of this folder | `SpreadLine.localizationAll_holds` | `ArwLocalizationAudit.localization_arw` | [`ArwLocalizationAudit/`](ArwLocalizationAudit/README.md) |
+  | spread of activated random walk below the critical density | `SpreadLine.spreadARWAll_holds` | `ArwSpreadAllAudit.spread_arw` | [`ArwSpreadAllAudit/`](ArwSpreadAllAudit/README.md) |
+  | spread of the stochastic sandpile below the critical density | `SpreadLine.spreadSandpileAll_holds` | `SandpileSpreadAllAudit.subcritical_sandpile` | [`SandpileSpreadAllAudit/`](SandpileSpreadAllAudit/README.md) |
+
+  Each `Challenge.lean` contains one intentional `sorry`, in place of the proof.
 * `./scripts/run_comparators.sh` checks with [leanprover/comparator](https://github.com/leanprover/comparator) that the
-  library proves this restated theorem. The workflow behind the second badge runs it.
+  library proves these restated theorems. The workflow behind the second badge runs it.
 * The workflow behind the first badge builds the library, scans it for forbidden tokens and checks the axioms.
 * No person has read the argument, and no person has yet compared the Lean statements with the text or with the
   literature.
@@ -221,13 +258,15 @@ lake build Localization ArwStacks
 python3 -I scripts/check_axioms.py
 ```
 
-The folders `arw-spread`, `arw-point-source`, `arw-thermodynamic` and `arw-stacks` are path requirements. They require
-[`arw-density`](../arw-density) and `arw-monotonicity` in the same way. The other dependency is
+The folders `arw-spread`, `sandpile-spread`, `arw-point-source`, `arw-thermodynamic` and `arw-stacks` are path
+requirements. They require [`sandpile-point-source`](../sandpile-point-source),
+[`critical-densities`](../critical-densities), [`arw-paired-d1`](../arw-paired-d1), [`arw-density`](../arw-density) and
+`arw-monotonicity` in the same way. The other dependency is
 [Lattice-Probability](https://github.com/nitromannitol/Lattice-Probability) at commit
 `22677ece398a7f064de9d76424a64e118ff97f79`.
 
-Apart from the intentional `sorry`, the files of this folder and of these four folders build without warnings. The
-library `arw-monotonicity` gives three: an unreferenced variable name in `ArwMonotonicity/Sampling.lean`, a deprecated
+Apart from the intentional `sorry`, the files of this folder and of the other folders named here build without warnings,
+except `arw-monotonicity`. That library gives three: an unreferenced variable name in `ArwMonotonicity/Sampling.lean`, a deprecated
 lemma name in `ArwMonotonicity/Root.lean`, and an unused simp argument in `ArwMonotonicity/BeforeCone.lean`.
 
 ## Repository layout
@@ -235,8 +274,12 @@ lemma name in `ArwMonotonicity/Root.lean`, and an unused simp argument in `ArwMo
 * `Localization/Statements.lean`: the definitions and the theorem.
 * `Localization/Pieces.lean`: the statements of the steps.
 * `Localization/Root.lean`: the steps give the theorem.
-* `Localization/Main.lean`: the theorem without hypotheses.
-* `ArwLocalizationAudit/`: the theorem restated over Mathlib, for the comparator.
+* `Localization/Main.lean`: the theorem for `d ≥ 2`; `Localization/LineMain.lean`: the theorem for every `d ≥ 1`
+  from the spread theorem for every `d ≥ 1`.
+* `SpreadLine/`: the three theorems for every `d ≥ 1`. `Statements.lean` states them, `Pieces.lean` the steps,
+  `Root.lean` derives the theorems from the steps, and `Main.lean` proves them without hypotheses.
+* `ArwLocalizationAudit/`, `ArwSpreadAllAudit/`, `SandpileSpreadAllAudit/`: the theorems restated over Mathlib, for the
+  comparator.
 * `scripts/`: the checks named above.
 * `formalization.yaml`: a description of the project in a standard format.
 

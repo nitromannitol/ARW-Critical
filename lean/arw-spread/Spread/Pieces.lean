@@ -13,7 +13,7 @@ namespace ArwSpread
 
 /-- P1, l.363: from the cubes `{0..n-1}^d`, all large `n`, to the boxes `B_R`, all `R ≥ 1`. -/
 def BallTransfer : Prop :=
-  ∀ (d : ℕ) (lam : ℝ), 2 ≤ d → 0 < lam → ∀ m δ : ℝ,
+  ∀ (d : ℕ) (lam : ℝ), 1 ≤ d → 0 < lam → ∀ m δ : ℝ,
     (∃ c : ℝ, 0 < c ∧ ∃ n0 : ℕ, ∀ n : ℕ, n0 ≤ n →
       ∑ x ∈ Finset.univ.filter (fun x : cube d n → Bool => δ < |(occ x : ℝ) / (n : ℝ) ^ d - m|),
           wired d lam (cube d n) x
@@ -57,16 +57,16 @@ def ScaleSum : Prop :=
 /-- P9, l.355-358: the tail of `u_V`, uniformly in the cube and the site. -/
 def BoxTail : Prop :=
   GrowAtRhoC → TameAE → ShiftCov → TupleBalance → SubStab → Doubling → ScaleSum →
-    ∀ (d : ℕ) (lam : ℝ), 2 ≤ d → 0 < lam → BoxTailAt d lam
+    ∀ (d : ℕ) (lam : ℝ), 1 ≤ d → 0 < lam → BoxTailAt d lam
 
 /-- P10, l.359, and part (ii): from the cubes to `ℤ^d`. -/
 def TailZd : Prop :=
-  TameAE → JumpsMono → ∀ (d : ℕ) (lam : ℝ), 2 ≤ d → 0 < lam → BoxTailAt d lam →
+  TameAE → JumpsMono → ∀ (d : ℕ) (lam : ℝ), 1 ≤ d → 0 < lam → BoxTailAt d lam →
     OdometerTail d lam
 
 /-- P11, l.71: the moments. -/
 def Moments : Prop :=
-  ∀ (d : ℕ) (lam : ℝ), 2 ≤ d → 0 < lam → OdometerTail d lam → OdometerMoments d lam
+  ∀ (d : ℕ) (lam : ℝ), 1 ≤ d → 0 < lam → OdometerTail d lam → OdometerMoments d lam
 
 /-- P12, l.403, first sentence: if no instruction is used in `B_{3R} \ B_{2R}`, then `ℤ^d` uses
 none outside `B_{2R}`. -/
@@ -93,6 +93,6 @@ def Segment : Prop :=
 /-- P15, l.402-404: part (iii). -/
 def ConfinementAssembly : Prop :=
   EmptyAtRhoC → TameAE → JumpsMono → ShiftCov → StableVolume → PathBack → Segment →
-    ∀ (d : ℕ) (lam : ℝ), 2 ≤ d → 0 < lam → BoxTailAt d lam → Confinement d lam
+    ∀ (d : ℕ) (lam : ℝ), 1 ≤ d → 0 < lam → BoxTailAt d lam → Confinement d lam
 
 end ArwSpread

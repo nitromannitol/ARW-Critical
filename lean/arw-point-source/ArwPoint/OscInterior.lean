@@ -15,10 +15,10 @@ open scoped Topology NNReal ENNReal Classical
 namespace ArwPoint
 
 theorem OscInterior_holds : OscInterior := by
-  intro hDir hGreen hHarm hRestr d _ hd m A M p hA hM hp s hs
+  intro hDir _ hHarm hRestr d _ hd m A M p hA hM hp s hs
   obtain ⟨hRtop, hR1, hstab, ⟨C1, hT1⟩, hT2⟩ := hs
   obtain ⟨CD0, hCD⟩ := hDir d hd M C1 hM
-  obtain ⟨CG, hCG0, hCG⟩ := hGreen d hd
+  obtain ⟨CG, hCG0, hCG⟩ := ArwStacks.GreenBasicAll_holds d hd
   obtain ⟨CH, hCH0, hCH⟩ := hHarm d (by omega) 1 le_rfl
   set CD := max CD0 0 with hCDdef
   have hCD0 : 0 ≤ CD := le_max_right _ _

@@ -53,7 +53,7 @@ def T4cond {d : ℕ} {m : Model d} (s : Seq m) (A M C6 : ℝ) : Prop :=
 
 /-- (T5), as asked in `Pde`. -/
 def T5cond {d : ℕ} {m : Model d} (s : Seq m) (A ρ : ℝ) : Prop :=
-  ∀ b γ : ℚ, 0 < b → 0 < γ → ∀ j : ℕ, ∀ᶠ k in atTop,
+  ∀ b γ : ℚ, 0 < b → 0 < γ → ∀ᶠ j : ℕ in atTop, ∀ᶠ k in atTop,
     T5 ⌈A * s.R k⌉₊ (s.R k) b γ (1 / (j + 1)) ρ (s.t k)
 
 /-- `ηb` is the weak limit of the occupations `η k` read at scales `R k`. -/
@@ -121,7 +121,7 @@ def StepApprox : Prop :=
 
 /-- The direction noise read at the odometer itself vanishes (l.876-882). -/
 def WeakDirC : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ (m : Model d) (A M p C6 : ℝ), 0 < A → 1 ≤ M →
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ (m : Model d) (A M p C6 : ℝ), 0 < A → 1 ≤ M →
     ∀ s : Seq m, s.Basic A M p → ∀ D : Set (E d → ℝ), (∀ φ ∈ D, IsTest A φ) → DenseC1 A D →
     T3cond s A M D → T4cond s A M C6 → ∀ U : E d → ℝ,
     TendstoLocallyUniformlyOn s.U U atTop (openCube d A) → ContinuousOn U (openCube d A) →
@@ -182,7 +182,7 @@ def CubeRiemann : Prop :=
 /-- The distributional equation with the limit density on the right, `e:dist_pde`
 (l.884-890). -/
 def DistPdeC : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ (m : Model d) (A M p : ℝ), 0 < A → 1 ≤ M → 0 ≤ p →
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ (m : Model d) (A M p : ℝ), 0 < A → 1 ≤ M → 0 ≤ p →
     ∀ s : Seq m, s.Basic A M p →
     (∀ φ : E d → ℝ, IsTest A φ →
       Tendsto (fun k => stepSum (m.arrow (s.ω k)) ⌈A * s.R k⌉₊ (s.R k) (s.t k).u φ) atTop (𝓝 0)) →
@@ -202,7 +202,7 @@ def DistPde : Prop :=
 
 /-- Where the limit odometer is positive the limit density is `ρ` (l.892-894). -/
 def EtaRhoC : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ (m : Model d) (A M p ρ : ℝ), 0 < A → 1 ≤ M →
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ (m : Model d) (A M p ρ : ℝ), 0 < A → 1 ≤ M →
     ∀ s : Seq m, s.Basic A M p → T5cond s A ρ →
     ∀ U : E d → ℝ, TendstoLocallyUniformlyOn s.U U atTop (openCube d A) →
       ContinuousOn U (openCube d A) →
@@ -257,7 +257,7 @@ def ZeroSetC : Prop :=
 def ZeroSet : Prop := CutLap → SecondDeriv → LevelSet → ZeroSetC
 
 /-- Proposition `pde` for every model. -/
-def PdeC : Prop := ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ m : Model d, Pde m
+def PdeC : Prop := ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ m : Model d, Pde m
 
 def PdeAsm : Prop :=
   InterpProps → LimitBounds → TestSet → FacesOutside → WeakDirC → DistPdeC → EtaRhoC →
@@ -273,7 +273,7 @@ def growEvent (d : ℕ) [NeZero d] (lam M : ℝ) (A R : ℕ) (p : ℝ≥0) (ρ :
 
 /-- The bad event is measurable and local (l.913). -/
 def EventMeasLocal : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ lam : ℝ, 0 < lam → ∀ M : ℝ, 1 ≤ M → ∀ A R : ℕ, 2 ≤ A → 1 ≤ R →
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ lam : ℝ, 0 < lam → ∀ M : ℝ, 1 ≤ M → ∀ A R : ℕ, 2 ≤ A → 1 ≤ R →
     ∀ (p : ℝ≥0) (ρ : ℝ), MeasurableSet (growEvent d lam M A R p ρ) ∧
       LocalOn (arwModel d lam) (nbox (0 : Site d) (A * R + 1)) (growEvent d lam M A R p ρ)
 
@@ -287,14 +287,14 @@ def DiagExtract : Prop :=
 
 /-- (T2) fails with exponentially small probability for the Poisson field (l.796-798). -/
 def PoissonPotC : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ lam : ℝ, 0 < lam → ∀ A : ℝ, 0 < A → ∀ (p : ℝ≥0) (δ : ℝ), 0 < δ →
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ lam : ℝ, 0 < lam → ∀ A : ℝ, 0 < A → ∀ (p : ℝ≥0) (δ : ℝ), 0 < δ →
     ExpSmall (poissonInput (arwModel d lam) p) fun R => {ω | ¬ T2 ⌈A * R⌉₊ R p δ ω.1}
 
 def PoissonPot : Prop := GreenBasic → PoissonPotC
 
 /-- The stabilizations on a small cube take few different inputs (l.818). -/
 def T5Cover : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ lam M : ℝ, 0 < lam → 1 ≤ M → ∀ R s : ℕ, 1 ≤ R → 1 ≤ s →
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ lam M : ℝ, 0 < lam → 1 ≤ M → ∀ R s : ℕ, 1 ≤ R → 1 ≤ s →
     ∀ z : Site d, ∃ F : Finset (Site d → ℕ),
       F.card ≤ (s + 1) ^ (2 * d) * (2 * d * ⌊M * (R : ℝ) ^ 2⌋₊ + 3) ^ (2 * d * s ^ (d - 1)) ∧
       ∀ (N : ℕ) (ν0 : Site d → ℕ) (ω : Site d → (arwModel d lam).α) (t : Tuple d),
@@ -384,7 +384,7 @@ def PosPropagateC : Prop :=
 def PosPropagate : Prop := WeakMax → PosPropagateC
 
 def GrowMaxC : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ (A M p ρ : ℝ), 0 < A → M < |p - ρ| * A ^ 2 / 4 →
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ (A M p ρ : ℝ), 0 < A → M < |p - ρ| * A ^ 2 / 4 →
     ∀ Ω : Set (E d), IsOpen Ω → Ω ⊆ openCube d A → ∀ U : E d → ℝ,
     ContinuousOn U (openCube d A) → (∀ x ∈ openCube d A, U x ∈ Set.Icc 0 M) →
     (∀ x ∈ openCube d A, x ∉ Ω → U x = 0) →
@@ -398,20 +398,21 @@ def GrowMaxC : Prop :=
 def GrowMax : Prop := WeakMax → PosPropagate → GrowMaxC
 
 /-- Proposition `grow` for activated random walk. -/
-def GrowC : Prop := ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ lam : ℝ, 0 < lam → Grow (arwModel d lam)
+def GrowC : Prop := ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ lam : ℝ, 0 < lam → Grow (arwModel d lam)
 
 /-- Proposition `compact` for every model. -/
-def CompactC : Prop := ∀ (d : ℕ), 2 ≤ d → ∀ m : Model d, Compact m
+def CompactC : Prop := ∀ (d : ℕ), 1 ≤ d → ∀ m : Model d, Compact m
 
 def GrowAsm : Prop :=
   InterpProps → EventMeasLocal → DiagExtract → CondListC → CompactC → PdeC → LimitDataC →
-    FacesCover → GrowMaxC → GrowC
+    FacesCover → GrowMaxC →
+      ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ lam : ℝ, 0 < lam → Grow (arwModel d lam)
 
 /-! ## The convergence of the killed odometer, `p:killed_conv` (l.1070-1172) -/
 
 /-- Stabilizations of finite sets are finite almost surely. -/
 def BoxFiniteC : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ lam : ℝ, 0 < lam → ∀ (V : Finset (Site d)) (h : Site d → ℕ),
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ lam : ℝ, 0 < lam → ∀ (V : Finset (Site d)) (h : Site d → ℕ),
     ∀ᵐ ins ∂instrMeasure d lam,
       (∀ y, {j | ins y j ≠ none}.Infinite) ∧ ∀ x, odoV d V (h, ins) x ≠ ⊤
 
@@ -423,7 +424,7 @@ are stated in `TupleFacts.lean`. -/
 
 /-- The stabilization of a cube is a tuple in the sense of (L1)-(L3). -/
 def KilledTupleC : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ lam : ℝ, 0 < lam → ∀ W : Finset (Site d), IsCube W →
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ lam : ℝ, 0 < lam → ∀ W : Finset (Site d), IsCube W →
     ∀ (h : Site d → ℕ) (ins : Site d → ℕ → Instr d), (∀ x, odoV d W (h, ins) x ≠ ⊤) →
     ∀ (N R : ℕ) (M : ℝ),
       (∀ x ∈ nbox (0 : Site d) (N + 1),
@@ -663,7 +664,7 @@ def DiscreteMax : Prop :=
 
 /-- Oscillation inside the domains (l.835-841). -/
 def OscInteriorC : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ (m : Model d) (A M p : ℝ), 0 < A → 1 ≤ M → 0 ≤ p →
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ (m : Model d) (A M p : ℝ), 0 < A → 1 ≤ M → 0 ≤ p →
     ∀ s : Seq m, s.Basic A M p → ∃ C : ℝ, ∀ δ : ℝ, 0 < δ → ∀ a0 : ℝ, 0 < a0 → a0 ≤ 1 →
     ∀ᶠ k in atTop, ∀ z : Site d,
       let a : ℕ := ⌊a0 * s.R k⌋₊
@@ -678,7 +679,7 @@ def OscInterior : Prop := DirLpBound → GreenBasic → HarmDiff → Restriction
 
 /-- The odometer is small near points outside the domains (l.843-849). -/
 def NearOutsideC : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ (m : Model d) (A M p : ℝ), 0 < A → 1 ≤ M → 0 ≤ p →
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ (m : Model d) (A M p : ℝ), 0 < A → 1 ≤ M → 0 ≤ p →
     ∀ s : Seq m, s.Basic A M p → ∃ C : ℝ, ∀ δ : ℝ, 0 < δ → ∀ a0 : ℝ, 0 < a0 → a0 ≤ 1 →
     ∀ᶠ k in atTop, ∀ x z : Site d,
       let a : ℕ := ⌊a0 * s.R k⌋₊
@@ -691,7 +692,7 @@ def NearOutside : Prop :=
 
 /-- Asymptotic equicontinuity of the rescaled odometers. -/
 def EquicontC : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ (m : Model d) (A M p : ℝ), 0 < A → 1 ≤ M → 0 ≤ p →
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ (m : Model d) (A M p : ℝ), 0 < A → 1 ≤ M → 0 ≤ p →
     ∀ s : Seq m, s.Basic A M p → ∀ Kc : Set (E d), IsCompact Kc → Kc ⊆ openCube d A →
     ∀ ε : ℝ, 0 < ε → ∃ θ : ℝ, 0 < θ ∧ ∀ᶠ k in atTop, ∀ x y : Site d, scaled (s.R k) x ∈ Kc →
       scaled (s.R k) y ∈ Kc → ‖scaled (s.R k) x - scaled (s.R k) y‖ ≤ θ →
@@ -755,7 +756,7 @@ def CapStab : Prop := CapStabC
 
 /-- Expected mass balance, `e:cap_bal` (l.982). -/
 def CapBalanceC : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ lam : ℝ, 0 < lam → ∀ (V : Finset (Site d)) (K : ℕ)
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ lam : ℝ, 0 < lam → ∀ (V : Finset (Site d)) (K : ℕ)
     (h : Site d → ℕ), (∀ x ∉ V, h x = 0) → ∀ x ∈ V,
     capR d lam V K h x
       = h x + (∑ e : Fin d × Bool, capM d lam V K h (nbr x e)) / (2 * d) - capM d lam V K h x
@@ -764,7 +765,7 @@ def CapBalance : Prop := CapStabC → CapBalanceC
 
 /-- Lemma `pair` (l.985-996). -/
 def CapPairC : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ lam : ℝ, 0 < lam → ∀ (V : Finset (Site d)) (K : ℕ), 1 ≤ K →
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ lam : ℝ, 0 < lam → ∀ (V : Finset (Site d)) (K : ℕ), 1 ≤ K →
     ∀ (h : Site d → ℕ) (x : Site d) (e : Fin d × Bool), x ∈ V → nbr x e ∈ V →
       lam / (1 + lam) / K * capM d lam V K h x
         ≤ capR d lam V K h x + capR d lam V K h (nbr x e)
@@ -788,7 +789,7 @@ def DKEvent (d K : ℕ) (x : Site d) : Set (Site d → ℕ → Instr d) :=
 
 /-- `e:DK_prob` (l.1018). -/
 def DKProbC : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ lam : ℝ, 0 < lam → ∃ C : ℝ, ∃ c1 : ℝ, 0 < c1 ∧
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ lam : ℝ, 0 < lam → ∃ C : ℝ, ∃ c1 : ℝ, 0 < c1 ∧
     ∀ K : ℕ, 2 ≤ K → ∀ x : Site d,
       instrMeasure d lam (DKEvent d K x)
         ≤ ENNReal.ofReal (C * K * Real.exp (-c1 * (K : ℝ) ^ ((3 : ℝ) / 2)))
@@ -797,7 +798,7 @@ def DKProb : Prop := CapStabC → CapBalanceC → CapPairC → CapBarrier → DK
 
 /-- A site with a jump, in an empty box where no site makes `K` jumps, has `D_K` (l.1020). -/
 def DKDetC : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ lam : ℝ, 0 < lam → ∀ K : ℕ, 2 ≤ K →
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ lam : ℝ, 0 < lam → ∀ K : ℕ, 2 ≤ K →
     ∀ (ins : Site d → ℕ → Instr d), (∀ y, {j | ins y j ≠ none}.Infinite) →
     ∀ (V : Set (Site d)) (h : Site d → ℕ) (x : Site d), (nbox x (K ^ 2) : Set (Site d)) ⊆ V →
     (∀ y ∈ nbox x (K ^ 2), h y = 0) →
@@ -813,7 +814,7 @@ def DependsOn {d : ℕ} (B : Finset (Site d)) (S : Set (Site d → ℕ → Instr
 /-- Step 1 of `p:empty_path` (l.1038-1050): a long empty path is covered by local events at dyadic
 scales. `K s z` is the event at scale `2^s R0` about `z`, of radius `b s`. -/
 def CoverC : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ lam : ℝ, 0 < lam →
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ lam : ℝ, 0 < lam → Grow (arwModel d lam) →
     ∀ ρ ∈ Set.Icc (0 : ℝ) 1, 0 < ρ → Concentrates d (arwModel d lam).nu ρ →
     ∃ A : ℕ, 2 ≤ A ∧ ∃ c8 : ℝ, 0 < c8 ∧ ∃ C8 : ℝ, ∃ R0min : ℕ, ∀ R0 : ℕ, R0min ≤ R0 →
       let b : ℕ → ℕ := fun j => 4 * (R0 ^ 4 + 2 + A * (2 ^ j * R0))
@@ -829,7 +830,7 @@ def CoverC : Prop :=
               ∀ x ∈ Γ, ∃ (j : ℕ) (z : Site d), x ∈ nbox z (b j) ∧ ins ∈ Kev j z
 
 def Cover : Prop :=
-  GrowC → DKProbC → DKDetC → BoxFiniteC → SubStab → ShiftInv → KilledTupleC → StabCongr → CoverC
+  DKProbC → DKDetC → BoxFiniteC → SubStab → ShiftInv → KilledTupleC → StabCongr → CoverC
 
 /-- A disjoint chain of balls inside a cover of a path (l.1052-1054). -/
 def VitaliChainC : Prop :=
@@ -846,7 +847,7 @@ def VitaliChain : Prop := VitaliChainC
 
 /-- The sum over chains of independent events (l.1056-1062). -/
 def PeierlsC : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ lam : ℝ, 0 < lam → ∀ A : ℕ, 2 ≤ A → ∀ c8 : ℝ, 0 < c8 →
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ lam : ℝ, 0 < lam → ∀ A : ℕ, 2 ≤ A → ∀ c8 : ℝ, 0 < c8 →
     ∀ C8 : ℝ, ∀ R0min : ℕ, ∃ R0 : ℕ, R0min ≤ R0 ∧ 2 ≤ R0 ∧
     let b : ℕ → ℕ := fun j => 4 * (R0 ^ 4 + 2 + A * (2 ^ j * R0))
     ∃ c : ℝ, 0 < c ∧ ∃ C : ℝ, ∀ Kev : ℕ → Site d → Set (Site d → ℕ → Instr d),
@@ -868,7 +869,9 @@ def Peierls : Prop := PeierlsC
 def EmptyPathC : Prop :=
   ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ lam : ℝ, 0 < lam → EmptyPath (arwModel d lam)
 
-def EmptyAsm : Prop := CoverC → VitaliChainC → PeierlsC → EmptyPathC
+def EmptyAsm : Prop := CoverC → VitaliChainC → PeierlsC →
+    ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ lam : ℝ, 0 < lam → Grow (arwModel d lam) →
+      EmptyPath (arwModel d lam)
 
 /-! ## Finiteness and the main theorem (l.1070-1213) -/
 

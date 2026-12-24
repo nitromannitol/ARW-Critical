@@ -16,8 +16,8 @@ namespace SandpilePoint
 
 /-- Proposition `empty_path` (l.1025-1062) for the woven lists. -/
 theorem EmptyPathPiece_holds : EmptyPathPiece := by
-  intro hcover hvitali hpeierls d _ hd ρ hρ hρ0 hconc
-  obtain ⟨A, hA, c8, hc8, C8, R0min, hcov⟩ := hcover d hd ρ hρ hρ0 hconc
+  intro hcover hvitali hpeierls d _ hd hgrow ρ hρ hρ0 hconc
+  obtain ⟨A, hA, c8, hc8, C8, R0min, hcov⟩ := hcover d hd hgrow ρ hρ hρ0 hconc
   obtain ⟨R0, hR0min, hR0, c, hc, C, hsum⟩ := hpeierls d hd A hA c8 hc8 C8 R0min
   set b : ℕ → ℕ := fun j => 4 * (R0 ^ 4 + 2 + A * (2 ^ j * R0)) with hb
   obtain ⟨Kev, hdep, hprob, hpath⟩ := hcov R0 hR0min

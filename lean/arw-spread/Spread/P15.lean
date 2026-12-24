@@ -52,10 +52,12 @@ private lemma poly_exp (d : ℕ) {κ : ℝ} (hκ : 0 < κ) :
     _ = d.factorial * (12 / κ) ^ d * (Real.exp X * Real.exp (-κ * R)) := by ring
     _ = _ := by rw [h3]; ring
 
-theorem ConfinementAssembly_holds : ConfinementAssembly := by
-  intro empty _ mono _ stable back segment d lam hd hlam tail p hp
-  have : NeZero d := ⟨by omega⟩
-  obtain ⟨θ, hθ, c2, hc2, H0, hH0, C2, hE⟩ := empty d hd lam hlam
+/-- `ConfinementAssembly` at one dimension and rate, from `p:empty_path` there. -/
+theorem confinement_at (d : ℕ) [NeZero d] (lam : ℝ) (empty : EmptyPathFor (arwModel d lam))
+    (mono : JumpsMono) (stable : StableVolume) (back : PathBack) (segment : Segment)
+    (hd : 1 ≤ d) (hlam : 0 < lam) (tail : BoxTailAt d lam) : Confinement d lam := by
+  intro p hp
+  obtain ⟨θ, hθ, c2, hc2, H0, hH0, C2, hE⟩ := empty
   obtain ⟨C1, c1, hc1, hT⟩ := tail p hp
   set μ := stackMeasure d lam p with hμ
   have : IsProbabilityMeasure μ := stackProb_holds d lam p (by omega) hlam
@@ -269,5 +271,10 @@ theorem ConfinementAssembly_holds : ConfinementAssembly := by
     _ ≤ C * Real.exp (-(κ / 2) * R) := by
         rw [← mul_assoc]
         exact mul_le_mul_of_nonneg_right (le_max_left _ _) (Real.exp_pos _).le
+
+theorem ConfinementAssembly_holds : ConfinementAssembly :=
+  fun empty _ mono _ stable back segment d lam hd hlam tail =>
+    have : NeZero d := ⟨by omega⟩
+    confinement_at d lam (empty d hd lam hlam) mono stable back segment hd hlam tail
 
 end ArwSpread

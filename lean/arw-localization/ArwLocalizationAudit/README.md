@@ -1,8 +1,7 @@
 # The statement with Mathlib only
 
-The theorem is the main theorem of the text for activated random walk, for `d ≥ 2`. It has no hypotheses beyond
-`d ≥ 2`, a finite sleep rate `lam > 0` and a density `p` with `0 < p < rhoC d lam`. The text also states it for `d = 1`;
-see the main README.
+The theorem is the main theorem of the text for activated random walk, for every `d ≥ 1`. It has no hypotheses beyond
+`d ≥ 1`, a finite sleep rate `lam > 0` and a density `p` with `0 < p < rhoC d lam`.
 
 It is restated here using nothing but Mathlib and proved from the library.
 [leanprover/comparator](https://github.com/leanprover/comparator) checks that what is proved from the library is what

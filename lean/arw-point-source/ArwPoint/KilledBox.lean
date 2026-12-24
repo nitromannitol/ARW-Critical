@@ -30,7 +30,7 @@ private lemma image_nbox {d : ℕ} (L : ℕ) (z : Site d) :
 theorem KilledBox_holds : KilledBox := by
   intro hinterp hEta hShift hTuple hCongr hCond hComp hPde d _ hd lam hlam K hK ρ hρ hρ0 hconc x0
     A hA hfar M hM
-  obtain ⟨D, hDc, hDt, -, hpde⟩ := hPde d hd (arwModel d lam) A M ((0 : ℝ≥0) : ℝ) ρ hA hM
+  obtain ⟨D, hDc, hDt, -, hpde⟩ := hPde d (by omega) (arwModel d lam) A M ((0 : ℝ≥0) : ℝ) ρ hA hM
     (NNReal.coe_nonneg _)
   obtain ⟨C6, T', hT', hCL⟩ := hCond d hd lam hlam A M hA hM 0 ρ hρ hconc D hDc hDt
   set zR : ℕ → Site d := fun R i => ⌊(R : ℝ) * x0 i⌋ with hzR
@@ -92,7 +92,7 @@ theorem KilledBox_holds : KilledBox := by
         rw [abs_neg, abs_sub_comm ((R j : ℝ) * x0 i)] at h6
         nlinarith
       simp only [hh', hh, Pi.single_eq_of_ne hne, Pi.zero_apply]
-    · refine hTuple d hd lam hlam (W' j) ⟨_, _, by omega, hW'c j⟩ (h' j) (ins' j)
+    · refine hTuple d (by omega) lam hlam (W' j) ⟨_, _, by omega, hW'c j⟩ (h' j) (ins' j)
         (fun x => ?_) _ _ M fun x hx => ?_
       · intro htop
         have h1 : (arwModel d lam).jumps (W' j) (h' j) (ins' j) x = ⊤ := ite_eq_left htop
@@ -127,7 +127,7 @@ theorem KilledBox_holds : KilledBox := by
     hCL (S τ) (hR.comp hτ) (fun k => hR1 _) (fun k => hstab _ (hτ0 k))
       (fun i => hτ.eventually (hbad i))
   have hτ0 : Tendsto (fun k => k + k0) atTop atTop := tendsto_add_atTop_nat k0
-  obtain ⟨ψ1, hψ1, U', hU1, hUc, hUm, -⟩ := hComp d hd (arwModel d lam) A M ((0 : ℝ≥0) : ℝ) hA hM
+  obtain ⟨ψ1, hψ1, U', hU1, hUc, hUm, -⟩ := hComp d (by omega) (arwModel d lam) A M ((0 : ℝ≥0) : ℝ) hA hM
     (NNReal.coe_nonneg _) (S fun k => k + k0) (hS' _ hτ0 fun k => Nat.le_add_left _ _).1 id
     strictMono_id
   obtain ⟨ψ2, hψ2, ηb, hηm, hη01, hweak⟩ := hEta d A hA (fun k => R (ψ1 k + k0))

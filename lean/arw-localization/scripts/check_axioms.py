@@ -5,7 +5,7 @@ Classical.choice and Quot.sound. Theorems inside a namespace, private ones excep
 import pathlib, re, subprocess, sys
 D = pathlib.Path(__file__).resolve().parent.parent
 names, mods = [], []
-for root, f in [(D, f) for f in sorted((D / "Localization").rglob("*.lean"))]:
+for root, f in [(D, f) for lib in ("Localization", "SpreadLine") for f in sorted((D / lib).rglob("*.lean"))]:
     stack = []
     mods.append(".".join(f.relative_to(root).with_suffix("").parts))
     for line in re.sub(r"/-.*?-/", "", f.read_text(), flags=re.S).splitlines():  # comments left out

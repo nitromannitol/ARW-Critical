@@ -6,6 +6,10 @@ Copied, with the law changed, from the files arw-point-source/ArwPoint/Cover.lea
 CoverAux.lean (`ae_odoV_finite`) and KilledBoxAux.lean (`poisson_zero_le`), at commit ad3ed2e.
 -/
 import SandpilePoint.Pieces
+import ArwPoint.CoverAux
+import ArwPoint.KilledBoxAux
+import ArwPoint.ShiftInv
+import ArwPoint.KilledEqCells
 
 open MeasureTheory Filter ProbabilityTheory ArwMonotonicity ArwDensity ArwStacks ArwPoint ArwHighDim
 open scoped Topology NNReal ENNReal Classical
@@ -16,7 +20,7 @@ variable {d : ℕ}
 
 /-- Almost surely every list has infinitely many jumps and every finite set has a finite
 odometer, for all initial configurations at once. -/
-private lemma woven_ae_odoV_finite [NeZero d] (hbf : BoxFiniteW) (hd : 2 ≤ d) :
+private lemma woven_ae_odoV_finite [NeZero d] (hbf : BoxFiniteW) (hd : 1 ≤ d) :
     ∀ᵐ ins ∂wovenMeasure d, (∀ y, {j | ins y j ≠ none}.Infinite) ∧
       ∀ (V : Finset (Site d)) (h : Site d → ℕ) (x : Site d), odoV d V (h, ins) x ≠ ⊤ := by
   have h1 : ∀ᵐ ins ∂wovenMeasure d, ∀ (V : Finset (Site d)) (g : Site d →₀ ℕ),
@@ -84,7 +88,7 @@ private lemma mem_nbox_self (c : Site d) (r : ℕ) : c ∈ nbox c r := by
 times as large on the whole cube puts the instructions there in the bad set of the growth
 estimate: in the cube it is a stabilization with particles coming from outside. -/
 private lemma mem_bad_of_cube [NeZero d] (hsub : SubStab) (hshift : ShiftInv)
-    (htuple : KilledTupleC) (hcongr : StabCongr) (hd : 2 ≤ d)
+    (htuple : KilledTupleC) (hcongr : StabCongr) (hd : 1 ≤ d)
     (ρ : ℝ) (hρ0 : 0 < ρ) (A s : ℕ) (W : Finset (Site d)) (h : Site d → ℕ)
     (ins : Site d → ℕ → Instr d)
     (hfin : ∀ (V : Finset (Site d)) (h : Site d → ℕ) x, odoV d V (h, ins) x ≠ ⊤)
@@ -169,10 +173,10 @@ private lemma dependsOn_union {B : Finset (Site d)} {S T : Set (Site d → ℕ �
   ⟨hS.1.union hT.1, fun ω ω' h => or_congr (hS.2 ω ω' h) (hT.2 ω ω' h)⟩
 
 theorem CoverPiece_holds : CoverPiece := by
-  intro hfacts hgrow hprob hdet hbf hsub hshiftW hshift htuple hcongr d _ hd ρ hρ hρ0 hconc
+  intro hfacts hprob hdet hbf hsub hshiftW hshift htuple hcongr d _ hd hgrow ρ hρ hρ0 hconc
   have := (hfacts d).1
   obtain ⟨A, hA, c, hc, C, hB⟩ :=
-    hgrow d hd ρ hρ hconc 0 (by simpa using hρ0.ne) 4 (by norm_num)
+    hgrow ρ hρ hconc 0 (by simpa using hρ0.ne) 4 (by norm_num)
   obtain ⟨C', c1, hc1, hDK⟩ := hprob d hd
   have hB' : ∀ R : ℕ, ∃ B : Set ((Site d → ℕ) × (Site d → ℕ → Instr d)), 1 ≤ R →
       MeasurableSet B ∧ LocalOn (wovenModel d) (nbox (0 : Site d) (A * R + 1)) B ∧

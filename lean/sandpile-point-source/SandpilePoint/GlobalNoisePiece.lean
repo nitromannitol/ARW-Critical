@@ -112,7 +112,7 @@ private lemma noise_tail [NeZero d] (hAz : ReadAzumaW) (hStab : ReadStab) (hFin 
     exact iSup_le fun m => (measure_mono (Set.biInter_subset_of_mem (le_refl m))).trans
       (hAz d next hnext V g hg0 hgsum _ hb hgb hgV m N t ht0 hN)
   refine (measure_mono_ae ?_).trans hlim
-  filter_upwards [hFin d hd V h] with ω hω hmem
+  filter_upwards [hFin d (by omega) V h] with ω hω hmem
   obtain ⟨hB, hbig⟩ := hmem
   set u : Site d → ℕ := fun x => ((arwModel d 1).jumps V h ω x).toNat with hu
   have huc : ∀ x, u x = ((Finset.range (odoV d V (h, ω) x).toNat).filter fun j =>

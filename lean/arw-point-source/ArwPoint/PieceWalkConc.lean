@@ -1,9 +1,11 @@
 /-
 Concentration of the number of visits of the walks to a site of a cube: Markov's inequality for the
-exponential moments, with the diagonal value of the Green function of order `log (2 m)`.
+exponential moments, with the diagonal value of the Green function of order `gBound d m`, which is `m` for `d = 1` and `log (2 m)` for
+`d ≥ 2`.
 -/
 import ArwPoint.PiecesA
 import ArwDensity.OdoVMeas
+import ArwStacks.GreenBasic
 
 open MeasureTheory ArwMonotonicity ArwDensity ArwStacks
 open scoped ENNReal
@@ -86,8 +88,8 @@ private lemma exponent_le (g k s : ℝ) (hg : 1 ≤ g) (hk : |k| ≤ g) (hs : |s
   linarith
 
 theorem PieceWalkConc_holds : PieceWalkConc := by
-  intro hmgf hgreen d _ hd
-  obtain ⟨C, hC, hG⟩ := hgreen d hd
+  intro hmgf _ d _ hd
+  obtain ⟨C, hC, hG⟩ := GreenBasicAll_holds d hd
   have hl2 : 0 < Real.log 2 := Real.log_pos one_lt_two
   set K := C + 1 / Real.log 2 with hK
   have hK0 : 0 < K := by positivity
@@ -97,9 +99,15 @@ theorem PieceWalkConc_holds : PieceWalkConc := by
   have hQ := (hG m hm z Q subset_rfl).2
   set G := greenMat d Q j j with hGdef
   have hgr : greenAt d Q j j = G := dite_eq_left ⟨j.2, j.2⟩
-  set L := Real.log (2 * (m : ℝ)) with hL
   have hm1 : (1 : ℝ) ≤ m := by exact_mod_cast hm
-  have hL2 : Real.log 2 ≤ L := Real.log_le_log two_pos (by linarith)
+  set L := gBound d m with hL
+  have hL2 : Real.log 2 ≤ L := by
+    rcases eq_or_lt_of_le hd with h1 | h2
+    · rw [hL, ← h1, gBound_one]
+      have := Real.log_le_sub_one_of_pos (x := (2 : ℝ)) two_pos
+      linarith
+    · rw [hL, gBound_of_two_le h2]
+      exact Real.log_le_log two_pos (by linarith)
   have hL0 : 0 < L := lt_of_lt_of_le hl2 hL2
   set g := K * L with hg
   have hg1 : 1 ≤ g := by

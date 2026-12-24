@@ -10,7 +10,7 @@ namespace ArwPoint
 
 variable (d : ℕ)
 
-private lemma dirBound_nbr_nbr (x : Site d) (i : Fin d) (b : Bool) :
+lemma dirBound_nbr_nbr (x : Site d) (i : Fin d) (b : Bool) :
     nbr (nbr x (i, b)) (i, !b) = x := by
   funext j
   by_cases h : j = i
@@ -47,7 +47,7 @@ private lemma mem_nbhd_of_nbr (Q : Finset (Site d)) (w : Site d) (hw : w ∈ Q)
     ⟨w, hw, Finset.mem_image.2 ⟨p, Finset.mem_univ _, rfl⟩⟩)
 
 /-- The change of variable `w = y + e`, for a weight which vanishes off `Q`. -/
-private lemma sum_shift (Q : Finset (Site d)) (ψ F : Site d → ℝ) (hψ : ∀ w ∉ Q, ψ w = 0)
+lemma dirBound_sum_shift (Q : Finset (Site d)) (ψ F : Site d → ℝ) (hψ : ∀ w ∉ Q, ψ w = 0)
     (e : Fin d × Bool) :
     ∑ w ∈ Q, ψ w * F (nbr w (e.1, !e.2)) = ∑ y ∈ nbhd Q, ψ (nbr y e) * F y := by
   have h1 : ∀ w : Site d, nbr (nbr w (e.1, !e.2)) e = w := by
@@ -96,7 +96,7 @@ theorem PieceDirBound_holds : PieceDirBound := by
   obtain ⟨Cg, hCg, hG⟩ := hgrad d hd
   set C1' := max C1 0 with hC1'
   have hC10 : 0 ≤ C1' := le_max_right _ _
-  have hd2 : (2 : ℝ) ≤ d := by exact_mod_cast hd
+  have hd1 : (1 : ℝ) ≤ d := by exact_mod_cast hd
   set q : ℝ := 2 * d with hq
   set p : ℝ := 2 * d / (2 * d - 1) with hp
   have hq0 : 0 < q := by positivity
@@ -124,7 +124,8 @@ theorem PieceDirBound_holds : PieceDirBound := by
       simp only [divE, Finset.mul_sum]
       rw [Finset.sum_comm]
       conv_rhs => rw [Finset.sum_comm]
-      exact Finset.sum_congr rfl fun e _ => sum_shift d Q ψ (fun y => disc a y e (u y)) hψ0 e
+      exact Finset.sum_congr rfl fun e _ =>
+        dirBound_sum_shift d Q ψ (fun y => disc a y e (u y)) hψ0 e
     rw [h1]
     refine Finset.sum_congr rfl fun y _ => ?_
     simp only [sub_mul, Finset.sum_sub_distrib]

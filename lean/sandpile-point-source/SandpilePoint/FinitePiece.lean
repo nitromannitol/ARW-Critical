@@ -187,7 +187,8 @@ private lemma walk_tail (hW : WalkConc) (hG : GreenBasic) [NeZero d] (hd : 2 ≤
       arrowMeasure d {a | ¬ walkOdo d (nbox (0 : Site d) (3 * r)) (Pi.single 0 n) a z
           ≤ (⌊θ * ((r / 10 : ℕ) : ℝ) ^ 2⌋₊ : ℕ∞)}
         ≤ ENNReal.ofReal (2 * Real.exp (-κ * r)) := by
-  obtain ⟨c, hc, hconc⟩ := hW d hd
+  obtain ⟨c, hc, hconc⟩ := hW d (by omega)
+  simp only [gBound_of_two_le hd] at hconc
   obtain ⟨C, hC, hgreen⟩ := hG d hd
   refine ⟨c * θ / 22400, by positivity, ?_⟩
   have hbig : ∀ᶠ r : ℕ in atTop, 11200 * n * C / θ ≤ (r : ℝ) :=
@@ -305,7 +306,7 @@ theorem FinitePiece_holds : FinitePiece := by
     (Measure.le_map_apply harr.aemeasurable S).trans_eq (DFunLike.congr_fun hmap S)
   have hgood : ∀ᵐ ins ∂wovenMeasure d, (∀ y, {j | ins y j ≠ none}.Infinite) ∧
       ∀ r x, odoV d (nbox (0 : Site d) (3 * r)) (Pi.single 0 n, ins) x ≠ ⊤ := by
-    have h := fun r => hB d hd (nbox (0 : Site d) (3 * r)) (Pi.single 0 n)
+    have h := fun r => hB d (by omega) (nbox (0 : Site d) (3 * r)) (Pi.single 0 n)
     filter_upwards [ae_all_iff.2 h] with ins hins
     exact ⟨(hins 0).1, fun r => (hins r).2⟩
   set bad : ℕ → Set (Site d → ℕ → Instr d) := fun r =>

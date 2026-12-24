@@ -37,8 +37,8 @@ theorem spreadARW_of_open
     (moments : Moments) : SpreadARW :=
   spreadARW_of ArwThermodynamic.densityTheorem rhoEqARW_holds grow empty BallTransfer_holds
     TameAE_holds JumpsMono_holds ShiftCov_holds TupleBalance_holds SubStab_holds Doubling_holds
-    ScaleSum_holds BoxTail_holds TailZd_holds moments StableVolume_holds PathBack_holds
-    Segment_holds ConfinementAssembly_holds
+    ScaleSum_holds boxTail_at TailZd_holds moments StableVolume_holds PathBack_holds
+    Segment_holds confinement_at
 
 /-- `t:main` for activated random walk. -/
 theorem spreadARW_holds : SpreadARW :=

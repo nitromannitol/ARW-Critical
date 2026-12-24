@@ -32,7 +32,7 @@ private lemma mem_nbox_self (c : Site d) (r : ℕ) : c ∈ nbox c r := by
 times as large on the whole cube puts the instructions there in the bad set of the growth
 estimate: in the cube it is a stabilization with particles coming from outside. -/
 private lemma mem_bad_of_cube [NeZero d] (hsub : SubStab) (hshift : ShiftInv)
-    (htuple : KilledTupleC) (hcongr : StabCongr) (hd : 2 ≤ d) (lam : ℝ) (hlam : 0 < lam)
+    (htuple : KilledTupleC) (hcongr : StabCongr) (hd : 1 ≤ d) (lam : ℝ) (hlam : 0 < lam)
     (ρ : ℝ) (hρ0 : 0 < ρ) (A s : ℕ) (W : Finset (Site d)) (h : Site d → ℕ)
     (ins : Site d → ℕ → Instr d)
     (hfin : ∀ (V : Finset (Site d)) (h : Site d → ℕ) x, odoV d V (h, ins) x ≠ ⊤)
@@ -117,9 +117,9 @@ private lemma dependsOn_union {B : Finset (Site d)} {S T : Set (Site d → ℕ �
   ⟨hS.1.union hT.1, fun ω ω' h => or_congr (hS.2 ω ω' h) (hT.2 ω ω' h)⟩
 
 theorem Cover_holds : Cover := by
-  intro hgrow hprob hdet hbf hsub hshift htuple hcongr d _ hd lam hlam ρ hρ hρ0 hconc
+  intro hprob hdet hbf hsub hshift htuple hcongr d _ hd lam hlam hgrow ρ hρ hρ0 hconc
   obtain ⟨A, hA, c, hc, C, hB⟩ :=
-    hgrow d hd lam hlam ρ hρ hconc 0 (by simpa using hρ0.ne) 4 (by norm_num)
+    hgrow ρ hρ hconc 0 (by simpa using hρ0.ne) 4 (by norm_num)
   obtain ⟨C', c1, hc1, hDK⟩ := hprob d hd lam hlam
   have hB' : ∀ R : ℕ, ∃ B : Set ((Site d → ℕ) × (Site d → ℕ → Instr d)), 1 ≤ R →
       MeasurableSet B ∧ LocalOn (arwModel d lam) (nbox (0 : Site d) (A * R + 1)) B ∧

@@ -81,7 +81,7 @@ theorem KilledEq_holds : KilledEq := by
       rw [Nat.cast_one, one_pow, mul_one]
       exact Finset.single_le_sum (f := fun z => (odoK lam (K * R k) (n k) (ins k) z : ℝ))
         (fun _ _ => Nat.cast_nonneg _) hy
-    have ht := htup d hd lam hlam _ (nbox_isCube (K * R k)) _ _ (hfin k) (K * R k) 1 _ hcap
+    have ht := htup d (by omega) lam hlam _ (nbox_isCube (K * R k)) _ _ (hfin k) (K * R k) 1 _ hcap
     have h0 : odoK lam (K * R k) (n k) (ins k) x = 0 := ht.vanish x (by simpa using hx)
     simp only [hu, h0, Nat.cast_zero]
   have huw : ∀ᶠ k in atTop, ∀ x ∈ nbox (0 : Site d) (K * R k), u k x ≤ w k x := by

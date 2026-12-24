@@ -92,8 +92,8 @@ theorem CondList_holds : CondList := by
   intro hT1 hT3 hT4 push hT2 hT5 d _ hd lam hlam A M hA hM p ρ hρ hconc D hD htest
   have hd0 : d ≠ 0 := NeZero.ne d
   have : Countable D := hD.to_subtype
-  obtain ⟨c1, hc1, C, C1, h1⟩ := hT1 d hd A M hA hM
-  obtain ⟨C6, h4⟩ := hT4 d hd A M hA hM
+  obtain ⟨c1, hc1, C, C1, h1⟩ := hT1 d (by omega) A M hA hM
+  obtain ⟨C6, h4⟩ := hT4 d (by omega) A M hA hM
   set P := poissonInput (arwModel d lam) p with hP
   let Adm (n : ℕ) (g : cells d A n → ℚ) (lev : Site d → ℚ) : Prop :=
     (∀ c, 0 ≤ lev c ∧ (lev c : ℝ) ≤ M) ∧ ∀ c : cells d A n, lev c = g c
@@ -118,12 +118,12 @@ theorem CondList_holds : CondList := by
     ⟨c1, hc1, C, fun R hR => (arrow_event push hlam p
       {a | ¬ T1 a ⌈A * R⌉₊ M R C1}).trans (h1 R hR)⟩
   have e2 : ∀ j, ExpSmall P (B2 j) := fun j =>
-    hT2 d hd lam hlam A hA p (1 / (j + 1)) (by positivity)
+    hT2 d (by omega) lam hlam A hA p (1 / (j + 1)) (by positivity)
   have e3 : ∀ n g φ j, ExpSmall P (B3 n g φ j) := by
     intro n g φ j
     by_cases h : 1 ≤ n ∧ ∃ lev, Adm n g lev
     · obtain ⟨hn, lev0, h0⟩ := h
-      obtain ⟨c, hc, C', hb⟩ := hT3 d hd A M hA hM n hn φ.1 (htest _ φ.2)
+      obtain ⟨c, hc, C', hb⟩ := hT3 d (by omega) A M hA hM n hn φ.1 (htest _ φ.2)
         (1 / (j + 1)) (by positivity)
       refine expSmall_of_pow (d := d) P hd0 (C := C') hc fun R hR => ?_
       refine le_trans (measure_mono ?_) ((arrow_event push hlam p _).trans (hb lev0 h0.1 R hR))
@@ -161,7 +161,7 @@ theorem CondList_holds : CondList := by
   have e5 : ∀ b γ j, ExpSmall P (B5 b γ j) := by
     intro b γ j
     by_cases h : 0 < b ∧ 0 < γ
-    · obtain ⟨c, hc, C', hb⟩ := hT5 d hd lam hlam A M hA hM p ρ hρ hconc b γ (1 / (j + 1))
+    · obtain ⟨c, hc, C', hb⟩ := hT5 d (by omega) lam hlam A M hA hM p ρ hρ hconc b γ (1 / (j + 1))
         (by exact_mod_cast h.1) (by exact_mod_cast h.2) (by positivity)
       exact ⟨c, hc, C', fun R hR => le_trans (measure_mono fun x hx => hx.2.2) (hb R hR)⟩
     · exact expSmall_empty P fun R => Set.eq_empty_of_forall_notMem fun x hx =>
@@ -199,7 +199,8 @@ theorem CondList_holds : CondList := by
     refine (av (Sum.inr (Sum.inr (Sum.inr (Sum.inl ⟨n, fun c => lev c, h⟩))))).mono
       fun k hk => not_lt.1 fun hlt => hk ?_
     exact ⟨hn, hh, lev, ⟨hlev, fun _ => rfl⟩, hlt⟩
-  · intro b γ hb hγ j
+  · intro b γ hb hγ
+    refine Eventually.of_forall fun j => ?_
     refine (av (Sum.inr (Sum.inr (Sum.inr (Sum.inr (b, γ, j)))))).mono
       fun k hk => by_contra fun h => hk ?_
     exact ⟨hb, hγ, s.t k, hst k, h⟩

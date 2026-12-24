@@ -41,7 +41,8 @@ private lemma meanVisits_single {V : Finset (Site d)} (h0 : (0 : Site d) ∈ V) 
 
 theorem GlobalBound_holds : GlobalBound := by
   intro hg hwc hdom hpush d _ hd lam hlam K hK
-  obtain ⟨c, hc, hW⟩ := hwc d hd
+  obtain ⟨c, hc, hW⟩ := hwc d (by omega)
+  simp only [gBound_of_two_le hd] at hW
   obtain ⟨hm, hmap⟩ := hpush d lam hlam
   have hK1 : (1 : ℝ) ≤ K := by exact_mod_cast hK
   set a := c / (12 * K) with ha

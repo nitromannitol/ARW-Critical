@@ -44,7 +44,7 @@ lemma discrete_eq [NeZero d] (hbp : LapByParts) (htup : KilledTupleC) (hd : 2 �
       (fun _ _ => Nat.cast_nonneg _) hx
     have h2 : (1 : ℝ) ≤ (R : ℝ) ^ 2 := one_le_pow₀ (by exact_mod_cast hR)
     exact h1.trans (le_mul_of_one_le_right (Finset.sum_nonneg fun _ _ => Nat.cast_nonneg _) h2)
-  have ht := htup d hd lam hlam _ (nbox_isCube L) _ _ hfin (L + 1) R _ hcap
+  have ht := htup d (by omega) lam hlam _ (nbox_isCube L) _ _ hfin (L + 1) R _ hcap
   have hv : ∀ x ∉ nbox (0 : Site d) L, odoK lam L n ins x = 0 := fun x hx =>
     ht.vanish x (by simpa using hx)
   refine ⟨hv, ?_⟩

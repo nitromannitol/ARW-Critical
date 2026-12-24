@@ -14,6 +14,10 @@ on:
       - 'lean/arw-stacks/**'
       - 'lean/arw-density/**'
       - 'lean/arw-monotonicity/**'
+      - 'lean/sandpile-spread/**'
+      - 'lean/sandpile-point-source/**'
+      - 'lean/critical-densities/**'
+      - 'lean/arw-paired-d1/**'
       - '.github/workflows/arw-localization.yml'
   workflow_dispatch:
 
@@ -49,14 +53,14 @@ jobs:
           exit 1
 
       - name: Forbidden tokens
-        run: python3 -I scripts/forbidden.py Localization Localization.lean ../arw-spread/Spread ../arw-point-source/ArwPoint ../arw-point-source/ArwPoint.lean ../arw-thermodynamic/Thermodynamic ../arw-stacks/ArwStacks ../arw-stacks/ArwStacks.lean
+        run: python3 -I scripts/forbidden.py Localization Localization.lean SpreadLine ../sandpile-spread/SandpileSpread ../sandpile-point-source/SandpilePoint ../critical-densities/HighDim ../arw-paired-d1/PairedD1 ../arw-spread/Spread ../arw-point-source/ArwPoint ../arw-point-source/ArwPoint.lean ../arw-thermodynamic/Thermodynamic ../arw-stacks/ArwStacks ../arw-stacks/ArwStacks.lean
 
       - name: Build, with no warning in this repository
         shell: bash
         run: |
           set -o pipefail
           lake build Localization ArwStacks 2>&1 | tee build.log
-          if grep -E '^(warning|error): ([^ :]*/)?(ArwStacks|ArwPoint|Thermodynamic|Spread|Localization)[./]' build.log; then
+          if grep -E '^(warning|error): ([^ :]*/)?(ArwStacks|ArwPoint|Thermodynamic|Spread|SandpileSpread|SandpilePoint|HighDim|PairedD1|SpreadLine|Localization)[./]' build.log; then
             echo "The build must have no warnings and no errors."
             exit 1
           fi

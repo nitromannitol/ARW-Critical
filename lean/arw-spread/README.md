@@ -22,7 +22,8 @@ positive sleep rate.
 
 The text states its theorem for activated random walk and for the stochastic sandpile, in every `d ≥ 1`. **The
 stochastic sandpile and dimension one are not in the theorem proved here.** The theorem for the stochastic sandpile and
-`d ≥ 2` is proved in [`sandpile-spread`](../sandpile-spread).
+`d ≥ 2` is proved in [`sandpile-spread`](../sandpile-spread), and both theorems for every `d ≥ 1` in
+[`arw-localization`](../arw-localization).
 
 ## The theorem
 
@@ -132,7 +133,7 @@ that takes other statements as hypotheses. All of these are proved, and the file
 | Theorem 1.1 | `ArwSpread.spreadARW_holds` | the main theorem, `d ≥ 2` |
 | Lemma 2.1 | `ArwStacks.GreenBasic_holds` | bounds on the Green function of a finite set; `d ≥ 2`. The bound on the exit time in continuous time is not stated |
 | Lemma 2.2 | `ArwStacks.HarmDiff_holds` | differences of order `j` of discrete harmonic functions, on cubes of side at least `4 · 2^(j−1)`; the text has side at least 4 |
-| Lemma 2.3 | `ArwPoint.walkConc_holds` | concentration of visit counts of independent walks; `d ≥ 2`, deterministic starting numbers. The Poisson case is not stated |
+| Lemma 2.3 | `ArwPoint.walkConc_holds` | concentration of visit counts of independent walks; `d ≥ 1`, deterministic starting numbers. The Poisson case is not stated |
 | Lemma 2.4 | not proved here | only the stochastic sandpile uses it; see [`sandpile-spread`](../sandpile-spread) |
 | Lemma 3.1 (i), existence | `ArwStacks.LeastExists_holds` | the equation for the jump counts has a least solution |
 | Lemma 3.1 (i), monotonicity | `ArwStacks.LeastMonotone_holds` | the least solution increases with the source |
@@ -153,11 +154,11 @@ that takes other statements as hypotheses. All of these are proved, and the file
 | Proposition 3.2, a first sequence | `ArwStacks.FirstARW_proved` | along some sequence of cubes the potential of the centered configuration is small; `d ≥ 2` |
 | Proposition 3.2, all cubes | `ArwStacks.ThermoARW_holds` | from such a sequence, concentration of the density on every large cube; `d ≥ 2` |
 | Proposition 3.2, on cubes | `ArwThermodynamic.densityTheorem` | the two together, with the limit identified as `ρ_c`; `d ≥ 2` |
-| Proposition 4.1 | `ArwPoint.highARW_holds` | high jump counts on a cube, `d ≥ 2` |
-| Lemma 4.2 | `ArwPoint.blockS7_holds` | bounds on the noise from the directions of the jumps, `d ≥ 2` |
+| Proposition 4.1 | `ArwPoint.highARW_holds` | high jump counts on a cube, `d ≥ 1` |
+| Lemma 4.2 | `ArwPoint.blockS7_holds` | bounds on the noise from the directions of the jumps, `d ≥ 1` |
 | Proposition 4.3 (i), compactness | `ArwPoint.blockCompact`* | rescaled jump counts have uniformly convergent subsequences |
 | Proposition 4.3 (i), equation | `ArwPoint.blockPde`* | the limit equation, in the sense of distributions only |
-| Proposition 4.3 (ii) | `ArwPoint.grow_holds` | off the threshold, bounded quadratic odometers are exponentially unlikely |
+| Proposition 4.3 (ii) | `ArwPoint.grow_holds` | off the threshold, bounded quadratic odometers are exponentially unlikely, `d ≥ 2` |
 | Lemma 5.1 | `ArwPoint.CapPair_holds`* | the pair estimate; the middle term of the text, with the probability of a visit, is not stated |
 | Proposition 5.2 | `ArwPoint.emptyPath_holds` | long paths through an empty region are unlikely; `d ≥ 2`, the height `H` is a natural number |
 | Section 5, tail of the odometer | `ArwSpread.BoxTail_holds`* | the tail in finite volume, uniform over lattice cubes and their sites |
@@ -168,7 +169,8 @@ What the theorem does not cover:
 
 * The main theorem of the text for the stochastic sandpile. For `d ≥ 2` it is proved in
   [`sandpile-spread`](../sandpile-spread).
-* Dimension one. In `arw-thermodynamic`, `densityTheoremAll` proves the concentration on cubes for every `d ≥ 1`.
+* Dimension one. The theorem for every `d ≥ 1` is `SpreadLine.spreadARWAll_holds` in
+  [`arw-localization`](../arw-localization), which builds on this folder.
 * Any process in continuous time, and `λ = ∞`. The statement is about stacks of instructions.
 * The values of `c` and `C`.
 * Measurability. The probabilities are bounded in outer measure, and no measurability is claimed.

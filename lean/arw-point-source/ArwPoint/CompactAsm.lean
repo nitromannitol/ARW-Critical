@@ -72,7 +72,7 @@ private lemma U_mem (hI : InterpProps) {m : Model d} (s : Seq m) {A M : ℝ} (k 
   exact ⟨div_nonneg h.1 (by positivity), (div_le_iff₀ (by positivity)).2 h.2⟩
 
 /-- The asymptotic equicontinuity of the odometers passes to their interpolations. -/
-private lemma U_equicont (hI : InterpProps) (hEq : EquicontC) [NeZero d] (hd : 2 ≤ d) (m : Model d)
+private lemma U_equicont (hI : InterpProps) (hEq : EquicontC) [NeZero d] (hd : 1 ≤ d) (m : Model d)
     {A M p : ℝ} (hA : 0 < A) (hM : 1 ≤ M) (hp : 0 ≤ p) (s : Seq m) (hs : s.Basic A M p)
     {Kc : Set (E d)} (hKc : IsCompact Kc) (hKO : Kc ⊆ openCube d A) {ε : ℝ} (hε : 0 < ε) :
     ∃ θ : ℝ, 0 < θ ∧

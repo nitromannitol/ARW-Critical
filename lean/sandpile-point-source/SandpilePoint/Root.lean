@@ -78,7 +78,7 @@ theorem stabilizes_iff {d : ℕ} [NeZero d] (N : ℕ) (M : ℝ) (R : ℕ) (ν0 :
 
 theorem t5Cover_woven (d : ℕ) [NeZero d] (hd : 2 ≤ d) : T5CoverFor (wovenModel d) := by
   intro M hM R s hR hs z
-  obtain ⟨F, hF, hcov⟩ := growPieces.t5Cover d hd 1 M one_pos hM R s hR hs z
+  obtain ⟨F, hF, hcov⟩ := growPieces.t5Cover d (by omega) 1 M one_pos hM R s hR hs z
   exact ⟨F, hF, fun N ν0 ω t hst => hcov N ν0 ω t ((stabilizes_iff N M R ν0 ω t).1 hst)⟩
 
 theorem eventMeasLocal_woven (d : ℕ) [NeZero d] (hd : 2 ≤ d) :
@@ -87,7 +87,7 @@ theorem eventMeasLocal_woven (d : ℕ) [NeZero d] (hd : 2 ≤ d) :
   have e : growEventFor (wovenModel d) M A R p ρ = growEvent d 1 M A R p ρ := by
     ext ω
     exact exists_congr fun t => and_congr_left' (stabilizes_iff _ M R ω.1 ω.2 t)
-  have h := growPieces.eventMeasLocal d hd 1 one_pos M hM A R hA hR p ρ
+  have h := growPieces.eventMeasLocal d (by omega) 1 one_pos M hM A R hA hR p ρ
   rw [e]
   exact h
 
@@ -111,9 +111,9 @@ theorem blockModel : ModelFactsW := I.modelFacts (blockFacts I) (blockPush I)
 
 theorem blockCondList : CondListW := by
   intro d _ hd
-  have hf := blockModel I d hd
+  have hf := blockModel I d (by omega)
   have hhigh : HighFor (wovenModel d) :=
-    I.high identPieces.weaveP sOdoBasics (blockMap I) highSSM d hd
+    I.high identPieces.weaveP sOdoBasics (blockMap I) highSSM d (by omega)
   exact identPieces.cond firstHalf.dirLpProb firstHalf.stepDirProb firstHalf.fluctDirProb
     (growPieces.poissonPot stageOne.greenBasic) d hd _ hf
     (identPieces.t5 d hd _ hf (fun _ => rfl) hhigh (t5Cover_woven d hd))
@@ -121,7 +121,8 @@ theorem blockCondList : CondListW := by
 theorem blockGrow : GrowW := fun d _ hd =>
   identPieces.grow pdePieces.interp growPieces.diagExtract compactC pdeC
     (growPieces.limitData growPieces.faceLimits growPieces.etaLimit) growPieces.facesCover
-    (growPieces.growMax growPieces.weakMax growPieces.posPropagate) d hd _ (blockModel I d hd)
+    (growPieces.growMax growPieces.weakMax growPieces.posPropagate) d (by omega) _
+    (blockModel I d (by omega))
     (eventMeasLocal_woven d hd) (blockCondList I d hd)
 
 theorem blockBoxFinite : BoxFiniteW :=
@@ -141,15 +142,15 @@ theorem blockKilled : KilledW :=
     (I.killedCompact box (blockGlobalBound I) greenSumsC (blockBoxFinite I)) killedEqC
     singularUniqueC
 
-theorem blockEmpty : EmptyPathW :=
+theorem blockEmpty : EmptyPathW := fun d _ hd =>
   have balance := I.capBalance capStabC I.entryIndep (blockFacts I)
   have pair := I.capPair capStabC I.entryIndep (blockFacts I)
   I.emptyPath
-    (I.cover (blockFacts I) (blockGrow I)
+    (I.cover (blockFacts I)
       (I.dkProb capStabC (blockFacts I) balance pair emptyPieces.capBarrier)
       (emptyPieces.dkDet killedPieces.subStab capStabC) (blockBoxFinite I) killedPieces.subStab
       (blockShift I) killedPieces.shiftInv killedTupleC killedPieces.stabCongr)
-    emptyPieces.vitali (I.peierls (blockFacts I))
+    emptyPieces.vitali (I.peierls (blockFacts I)) d (by omega) (blockGrow I d hd)
 
 theorem blockMain : MainW :=
   have fin : FiniteW := I.finite (blockEmpty I) firstHalf.walkConc stageOne.greenBasic

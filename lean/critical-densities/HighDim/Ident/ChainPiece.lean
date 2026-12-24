@@ -104,7 +104,7 @@ lemma chain_step [NeZero d] (hodo : SOdoBasics) (htup : SsmTupleC) (hd : 2 ≤ d
   have htr : ∀ y, sOdoV d W (shiftCfg x h, shiftCfg x a) y
       = sOdoV d (nbox 0 n) (h, a) (y + x) :=
     (hodo d).translate x (nbox 0 n) h a
-  have hst := htup d hd W (box_image_isCube n x) (shiftCfg x h) (shiftCfg x a)
+  have hst := htup d (by omega) W (box_image_isCube n x) (shiftCfg x h) (shiftCfg x a)
     (fun y => by rw [htr]; exact hfin _) (A * R) R 4 (fun y hy => by
       rw [htr]
       exact_mod_cast hcap y hy)

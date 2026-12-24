@@ -7,6 +7,7 @@ Copied, at commit ad3ed2e, from ArwPoint/CapBalance.lean, with the law of the wo
 lists in place of `instrLaw`; `arrowLaw_singleton` is from ArwPoint/ArrowPush.lean.
 -/
 import SandpilePoint.Pieces
+import ArwPoint.CapIndep
 import ArwStacks.S1c1
 
 open MeasureTheory ArwMonotonicity ArwDensity ArwStacks ArwPoint ArwHighDim

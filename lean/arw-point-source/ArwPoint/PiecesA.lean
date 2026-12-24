@@ -19,7 +19,7 @@ namespace ArwPoint
 
 /-- W3. The exponential moments of the visit counts (l.242-250). -/
 def WalkMgf : Prop :=
-  ∀ (d : ℕ) [NeZero d], 2 ≤ d → ∀ (V : Finset (Site d)) (h : Site d → ℕ) (j : V) (θ : ℝ),
+  ∀ (d : ℕ) [NeZero d], 1 ≤ d → ∀ (V : Finset (Site d)) (h : Site d → ℕ) (j : V) (θ : ℝ),
     (greenAt d V j j - 1) * (Real.exp θ - 1) < 1 →
       (∀ᵐ a ∂arrowMeasure d, walkOdo d V h a j ≠ ⊤) ∧
       ∫⁻ a, ENNReal.ofReal (Real.exp (θ * ((walkOdo d V h a j).toNat : ℝ))) ∂arrowMeasure d

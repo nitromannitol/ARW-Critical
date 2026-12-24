@@ -127,7 +127,7 @@ theorem KilledCompact_holds : KilledCompact := by
     refine ⟨1, one_pos, 0, fun R _ => ?_⟩
     have h : ∀ᵐ ins ∂instrMeasure d lam, ∀ n : ℕ, ∀ x,
         odoV d (nbox (0 : Site d) (K * R)) (Pi.single 0 n, ins) x ≠ ⊤ :=
-      ae_all_iff.2 fun n => (hbf d hd lam hlam _ _).mono fun ins h => h.2
+      ae_all_iff.2 fun n => (hbf d (by omega) lam hlam _ _).mono fun ins h => h.2
     have h0 : instrMeasure d lam (Tf R) = 0 := by
       refine measure_mono_null (fun ins hins => ?_) (ae_iff.1 h)
       obtain ⟨n, _, x, hx⟩ := hins

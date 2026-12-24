@@ -32,7 +32,7 @@ theorem spreadSandpile_of (I : SpreadPieces) : SpreadSandpile := by
   rw [e] at hρ hc
   have odo : SOdoBasics := odo_of identPieces
   have bt : BoxTailS d :=
-    I.boxTail odo (ssmTuple_of identPieces) d hd (grow_ssm identPieces d hd _ hρ hc)
+    I.boxTail odo (ssmTuple_of identPieces) d (by omega) (grow_ssm identPieces d hd _ hρ hc)
   have tail : OdometerTailS d := I.tail odo d bt
   have empty : EmptyPathFor (wovenModel d) :=
     blockEmpty sandpilePieces d hd _ hρ (by exact_mod_cast hpos) hc
