@@ -1,10 +1,12 @@
 # directed-limit: checks of the text
 
-These reports are by AI agents of the same family of models. Each is one reading by hand. Neither is a verification. No person has checked the proofs. There is no Lean proof of this text.
+These reports are by AI agents of the same family of models. Each is one reading by hand. Neither is a verification. No person has checked the proofs. Theorem 1.1 and Example 1.2 have a Lean proof in `lean/directed-sandpile`; neither reader has seen it.
 
-[directed-limit.tex](directed-limit.tex): source that was checked `7a9d841f26c2c5a5096414fa65ad9f211ebe4e4e036d343c06cbbf47326aef31`, file here `d6853a2f60e10c09976b7cd2d76dca0bd139a4c187782f5124893dc20067bd03`. Line numbers in the reports refer to the source.
+[directed-limit.tex](directed-limit.tex): source that was checked `7a9d841f26c2c5a5096414fa65ad9f211ebe4e4e036d343c06cbbf47326aef31`, file here `996cfe16fd4360a6bbb55e8784965825def52d3907f505f8a9ce66d91ea4f4c0`. Line numbers in the reports refer to the source.
 
 The file here differs from that source by three comment lines at the top, the paragraph on how to cite in the notice on page 1, and the section "Provenance of this text". No statement and no proof is changed. Names of files that are not posted are replaced by plain words, and what is left out is marked or is a remark on the organization of the work; the remarks on unchecked references are replaced by the last section.
+
+- The section "Provenance of this text" said that there is no Lean proof of the text. It now says that Theorem 1.1 and Example 1.2 have Lean proofs, in `lean/directed-sandpile`, which go another way than the text in places. The readers of the text have not seen the Lean proofs.
 
 ---
 
