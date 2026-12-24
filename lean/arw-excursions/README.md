@@ -18,7 +18,7 @@ of them sleep. The set of visited sites is close to a ball. The theorem says tha
 largest and the smallest distance from the origin to the boundary differ by at least a constant times `log n`, with
 probability tending to one. Nothing is assumed beyond dimension `d ≥ 2` and a positive sleep rate.
 
-The question is [entry 1 of `CONJECTURES.md`](../../CONJECTURES.md#1-fluctuations-of-the-point-source-shape), posed by
+The question is [entry 1 of `CONJECTURES.md`](../../CONJECTURES.md#1-fluctuations-of-the-point-source-shape-disproved-in-dimensions-three-and-higher-open-in-dimension-two), posed by
 Ahmed Bou-Rabee: are the fluctuations of this set of the same order as for internal DLA?
 
 ## The theorem
