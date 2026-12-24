@@ -5,168 +5,150 @@
 
 A formalization in Lean 4 with Mathlib of the paper
 
-> Ahmed Bou-Rabee,
-> [*Dynamic dimensional reduction in the Abelian sandpile*](https://arxiv.org/abs/2009.05968),
+> Ahmed Bou-Rabee, [*Dynamic dimensional reduction in the Abelian sandpile*](https://arxiv.org/abs/2009.05968),
 > Communications in Mathematical Physics 390 (2022), 933–958,
 > [doi:10.1007/s00220-022-04322-z](https://doi.org/10.1007/s00220-022-04322-z),
 
 and of further results on open problems of that paper.
 
-**The model.** A sandpile puts an integer number of chips on each site of a cube of side `N` in the
-lattice `ℤᵈ`. A site with at least `2d` chips is unstable: it topples by sending one chip to each
-of its `2d` neighbours, and chips sent off the cube are lost. All unstable sites topple at once, in
-rounds, until none is left. The *odometer* of a site counts how often it has toppled, up to a given
-round or in the end.
+**The model.** A sandpile puts an integer number of chips on each site of a cube of side `N` in the lattice `ℤᵈ`. A site
+with at least `2d` chips is unstable: it topples by sending one chip to each of its `2d` neighbours, and chips sent off
+the cube are lost. All unstable sites topple at once, in rounds, until none is left. The *odometer* of a site counts how
+often it has toppled, up to a given round or in the end.
 
-**The question.** Start with `2d` chips on every site. Simulations show that the middle slice of
-the `d`-dimensional process is exactly the `(d−1)`-dimensional process, at every round, and that
-near a corner the process on a large cube is exactly the process on a smaller cube for a long time.
-The first pattern is the dimensional reduction conjecture of Fey, Levine and Peres (2010) on the
-hypercube.
+**The question.** Start with `2d` chips on every site. In simulations the middle slice of the `d`-dimensional process is
+exactly the `(d−1)`-dimensional process, at every round. Near a corner, the process on a large cube is exactly the process
+on a smaller cube for a long time. The first pattern is the dimensional reduction conjecture of Fey, Levine and Peres
+(2010) on the hypercube.
 
-**What is proved.** Both patterns, for every dimension `d ≥ 2` and every side length `N ≥ 1`:
-this is Theorem 1.1 of the paper, and Lean proves every numbered result of the corrected paper.
-[Further results](#further-results-on-open-problems) concern open problems of the paper and a point
-source in the plane. Each of them answers less than the problem it is about.
-
-This folder continues the repository [Dynamic-Dimensional-Reduction](https://github.com/nitromannitol/Dynamic-Dimensional-Reduction), which holds the
-formalization of the paper without the further results. The corrected edition, with its figures,
-is there, in the folder `paper/corrected-arxiv`.
+**What is proved.** Both patterns, for every dimension `d ≥ 2` and every side length `N ≥ 1`. This is Theorem 1.1 of the
+paper, and Lean proves every numbered result of a corrected edition of the paper. Nothing is assumed. The
+[further results](#further-results-on-open-problems) concern open problems of the paper and a point source in the plane.
+Each of them answers less than the problem it is about. They follow these texts:
 
 > **AI-generated texts, unverified**, for the further results only.
-> *Self-similarity for every constant surplus in parallel toppling on cubes* (Problem 1.2);
-> *Full-dimensional regions of exact terminal reduction on the hypercube* (Problem 1.3);
+> *Self-similarity for every constant surplus in parallel toppling on cubes*
+> ([Problem 1.2](../../supplementary/abelian-sandpile/self-similarity.pdf));
+> *Full-dimensional regions of exact terminal reduction on the hypercube*
+> ([Problem 1.3](../../supplementary/abelian-sandpile/codimension-zero.pdf));
 > *Unbounded pure second differences on square sandpiles with initial heights zero and four*
-> (Problem 1.4);
+> ([Problem 1.4](../../supplementary/abelian-sandpile/bounded-data.pdf));
 > *An exterior interval of exact dimensional reduction for the planar point-source sandpile*
-> (point source).
+> ([point source](../../supplementary/abelian-sandpile/exterior-axis.pdf)).
 > Produced with AI agents run by A. Bou-Rabee. Versions of 20 December 2026.
-> The texts are in this repository: [self-similarity](../../supplementary/abelian-sandpile/self-similarity.pdf), [codimension-zero](../../supplementary/abelian-sandpile/codimension-zero.pdf), [bounded-data](../../supplementary/abelian-sandpile/bounded-data.pdf), [exterior-axis](../../supplementary/abelian-sandpile/exterior-axis.pdf).
 
-AI models wrote these texts, and no person has verified their proofs. AI agents directed by Ahmed
-Bou-Rabee wrote the Lean statements and proofs of the further results, and the Lean kernel checks
-every proof in this folder.
+AI models wrote these texts, and no person has verified their proofs. AI agents directed by Ahmed Bou-Rabee wrote the Lean
+statements and proofs of the further results, and the Lean kernel checks every proof in this folder.
 
-## The theorem of the paper
+## The paper
 
-Let `C_N^{(d)} ⊂ ℤᵈ` be the cube of side `N`. The *odometer* `v_t^{(d,N)}(x)` counts the
-topplings at `x` up to time `t`, and `v_∞^{(d,N)}` is its final value; the process stops after
-finitely many rounds. The sandpile at time `t` is `s_t = s_0 + Δv_t`, with `Δ` the graph Laplacian
-of the cube. The process is invariant under the symmetries of the cube, so it is determined by its
-values on the fundamental domain `S_M^{(d)} = {x : M ≥ x_1 ≥ ⋯ ≥ x_d ≥ 1}`, where `M = ⌈N/2⌉`.
+Let `C_N^{(d)} ⊂ ℤᵈ` be the cube of side `N`. The odometer `v_t^{(d,N)}(x)` counts the topplings at `x` up to time `t`,
+and `v_∞^{(d,N)}` is its final value; the process stops after finitely many rounds. The sandpile at time `t` is
+`s_t = s_0 + Δv_t`, with `Δ` the graph Laplacian of the cube. The process is invariant under the symmetries of the cube.
+So it is determined by its values on the fundamental domain `S_M^{(d)} = {x : M ≥ x_1 ≥ ⋯ ≥ x_d ≥ 1}`, where
+`M = ⌈N/2⌉`.
 
-Let `N ≥ 1`, `d ≥ 2`, `M = ⌈N/2⌉`, and let `v_t^{(d,N)}` be the odometer of
-`s_0 ≡ 2d`.
+Let `N ≥ 1`, `d ≥ 2`, `M = ⌈N/2⌉`, and let `v_t^{(d,N)}` be the odometer of `s_0 ≡ 2d`.
 
 **Theorem 1.1.**
 
-1. For every `t ≥ 1` and `x ∈ S_M^{(d−1)}`, `v_t^{(d,N)}(x, 1) = v_t^{(d−1,N)}(x)`. If every
-   coordinate of `x` is at least `2`, then `v_∞^{(d,N)}(x, 2) = v_∞^{(d−1,N)}(x)`.
-2. For every `j < M`, every `t ≤ τ_j` and every `x ∈ S_M^{(d)}` whose coordinates all exceed
-   `M − j`, `v_t^{(d,N)}(x) = v_t^{(d,2j)}(x − (M − j))`. Here `τ_j` is the first time `t ≥ 1`
-   at which some site of the inner boundary of `C_{2j}^{(d)}` has `v_t^{(d,2j)} ≥ j`, and
-   `τ_j = ∞` if there is none.
+1. For every `t ≥ 1` and `x ∈ S_M^{(d−1)}`, `v_t^{(d,N)}(x, 1) = v_t^{(d−1,N)}(x)`. If every coordinate of `x` is at least
+   `2`, then `v_∞^{(d,N)}(x, 2) = v_∞^{(d−1,N)}(x)`.
+2. For every `j < M`, every `t ≤ τ_j` and every `x ∈ S_M^{(d)}` whose coordinates all exceed `M − j`,
+   `v_t^{(d,N)}(x) = v_t^{(d,2j)}(x − (M − j))`. Here `τ_j` is the first time `t ≥ 1` at which some site of the inner
+   boundary of `C_{2j}^{(d)}` has `v_t^{(d,2j)} ≥ j`, and `τ_j = ∞` if there is none.
 
 **Corollary 1.1.** Let `s_t^{(d,N)} = 2d + Δv_t^{(d,N)}`, with final value `s_∞^{(d,N)}`.
 
-1. For every `x ∈ S_M^{(d−1)}` whose coordinates are all at least `2`,
-   `s_∞^{(d,N)}(x, 1) = s_∞^{(d−1,N)}(x) + 2`.
-2. For every `j < M`, every `t ≤ τ_j` and every `x ∈ S_M^{(d)}` whose coordinates all exceed
-   `M − j + 1`, `s_t^{(d,N)}(x) = s_t^{(d,2j)}(x − (M − j))`.
+1. For every `x ∈ S_M^{(d−1)}` whose coordinates are all at least `2`, `s_∞^{(d,N)}(x, 1) = s_∞^{(d−1,N)}(x) + 2`.
+2. For every `j < M`, every `t ≤ τ_j` and every `x ∈ S_M^{(d)}` whose coordinates all exceed `M − j + 1`,
+   `s_t^{(d,N)}(x) = s_t^{(d,2j)}(x − (M − j))`.
 
-Section 3 shows that dimensional reduction fails for `s_0 ≡ 2d + (d − 1)` on the cube of side
-`2`, and computes the odometer for this initial condition on the cube of side `4`. The proof of Theorem 1.1 is one induction over dimension,
+Section 3 shows that dimensional reduction fails for `s_0 ≡ 2d + (d − 1)` on the cube of side `2`, and computes the
+odometer for this initial condition on the cube of side `4`. The proof of Theorem 1.1 is one induction over dimension,
 side length and time, which carries along the regularity estimates of Proposition 4.1.
 
-## Further results on open problems
+### Further results on open problems
 
-Fourteen further statements are proved. None takes a hypothesis beyond those written in its Lean
-statement. The problem numbers are those of Section 1 of the paper. Below, `M = ⌈N/2⌉`, `T_j = j(j+1)/2`, and coordinates of a
-folded site run from `1` at the middle to `M` at the edge. Each result answers less than the
-problem it is about, and says so.
+Fourteen further statements are proved. None takes a hypothesis beyond those written in its Lean statement. The problem
+numbers are those of Section 1 of the paper. Below, `M = ⌈N/2⌉` and `T_j = j(j+1)/2`. A *folded site* is a site moved into
+the cube `[1, M]ᵈ` by reflections, so its coordinates run from `1` at the middle to `M` at the edge.
 
-**Terminal reduction near a face (Problem 1.3, for the terminal state from `s_0 = 2d`, on a fixed
-region near the centres of the faces).** For every `d ≥ 2` there is `c > 0` such that
-for all large `N`, at every site of the region `M + 1 − x_1 + Σ_{i≥2} (x_i − 1) ≤ cM`, and at its
-images under the symmetries of the cube, the final odometer in dimension `d` equals that in
-dimension `d − 1` after deleting a coordinate transverse to the face. The common value is
-`T_M − T_{x_1−1}`, and the final height is `2d − 1`, which is `2` more than in dimension `d − 1`.
-The region has at least `c′N^d` sites. This is about the final state on this region, not on the
-whole cube.
+**Terminal reduction near a face (Problem 1.3).** This is about the final state from `s_0 = 2d`, on a fixed region near
+the centres of the faces and not on the whole cube. For every `d ≥ 2` there is `c > 0` such that for all large `N` the
+following holds at every site of the region `M + 1 − x_1 + Σ_{i≥2} (x_i − 1) ≤ cM`, and at its images under the symmetries
+of the cube. The final odometer in dimension `d` equals that in dimension `d − 1` after deleting a coordinate transverse
+to the face. The common value is `T_M − T_{x_1−1}`. The final height is `2d − 1`, which is `2` more than in dimension
+`d − 1`. The region has at least `c′N^d` sites.
 
-**The same region during toppling (Problem 1.3).** Let `x` be a folded site. Let `d ≥ 2` and let
-`s ≤ r` be the two smallest of the distances `M + 1 − x_i` to the exterior, counted with repetition.
-If `r = M`, the
-odometer at `x` equals the one-dimensional one at distance `s` at every round. Otherwise the first
-round at which they differ is `r² + r − s + 2`; they can agree again later. For `c < 1/10` and
-large `N` the reduction by one dimension holds on the region up to round `⌊M²/2⌋`, for odometers
-and heights. In the square, the odometer at a folded site `x` equals the one-dimensional odometer
-after deleting coordinate `j` at every round if and only if `x_j = 1`. This compares odometers
-only, not heights. Nothing is claimed for later rounds on the region.
+**The same region during toppling (Problem 1.3).** Let `d ≥ 2`, let `x` be a folded site and let `s ≤ r` be the two
+smallest of the distances `M + 1 − x_i` to the exterior, counted with repetition. If `r = M`, the odometer at `x` equals
+the one-dimensional one at distance `s` at every round. Otherwise the first round at which they differ is `r² + r − s + 2`;
+they can agree again later. For `c < 1/10` and large `N` the reduction by one dimension holds on the region up to round
+`⌊M²/2⌋`, for odometers and heights. Nothing is claimed for later rounds on the region. In the square, the odometer at a
+folded site `x` equals the one-dimensional odometer after deleting coordinate `j` at every round if and only if `x_j = 1`.
+This last statement compares odometers only, not heights.
 
-**Second differences for bounded data (Problem 1.4).** The general bound asked for in the first
-sentence of the problem is false. For the data `b + 4·1{|x| > |y|}` on the square of side
-`2L − 1`, the second differences of the final odometer at the centre are at least
-`log L / 16 − b/2` in one direction and at most `−log L / 16 + (3 − b)/2` in the other, for all
-`L ≥ 2` and `b ≥ 0`. So in the plane no bound is uniform in the size and the time for data
-bounded by a constant. The second sentence of the problem, `s_0 ≡ 4` with bounds `−3` and `2`,
-is not addressed and stays open. Constant data, and data symmetric
-under exchange of the axes, are not treated.
+**Second differences for bounded data (Problem 1.4).** The general bound asked for in the first sentence of the problem is
+false. Take the data `b + 4·1{|x| > |y|}` on the square of side `2L − 1`. The second differences of the final odometer at
+the centre are at least `log L / 16 − b/2` in one direction and at most `−log L / 16 + (3 − b)/2` in the other, for all
+`L ≥ 2` and `b ≥ 0`. So in the plane no bound is uniform in the size and the time for data bounded by a constant. The
+second sentence of the problem, `s_0 ≡ 4` with bounds `−3` and `2`, is not addressed and stays open. Constant data, and
+data symmetric under exchange of the axes, are not treated.
 
-**Self-similarity for `2d + k` chips (Problem 1.2).** Let `s_0 ≡ 2d + k`, with `d ≥ 1`, `k ≥ 0`
-and `1 ≤ j < M`. At the folded sites `x` with all coordinates above `M − j`, the odometer on side
-`N` equals the odometer on side `2j` at `x − (M − j)`, up to and including the first round at
-which some site of the inner boundary of the cube of side `2j` has toppled at least `j` times.
-Only the self-similarity clause of the problem is proved; dimensional reduction for `2d + k`
-stays open.
+**Self-similarity for `2d + k` chips (Problem 1.2).** Let `s_0 ≡ 2d + k`, with `d ≥ 1`, `k ≥ 0` and `1 ≤ j < M`. At the
+folded sites `x` with all coordinates above `M − j`, the odometer on side `N` equals the odometer on side `2j` at
+`x − (M − j)`. This holds up to and including the first round at which some site of the inner boundary of the cube of side
+`2j` has toppled at least `j` times. Only the self-similarity clause of the problem is proved; dimensional reduction for
+`2d + k` stays open.
 
-**A point source in the plane.** With `2d − 2` chips everywhere and `n` more at the origin, there
-are `0 < λ < 1` and `C` such that for every `n ≥ 1` some `m ≥ 1` makes all but at most `C` sites
-`x` of the axis with `λ·rad < |x| ≤ rad` satisfy `σ_{n,2}(x, 0) = 2 + σ_{m,1}(x)`. Here
-`σ_{n,d}` is the final configuration, and `rad` is the radius of the smallest cube containing the
-sites whose final height under `σ_{n,2}` differs from the background; the set of sites with
-positive height, named in the 2010 paper, is unbounded in the plane, where the background is `2`.
-The final heights exist and differ from the background at finitely many sites (`d = 1, 2`), the
-radius is unbounded, and there are `ε ∈ (0,1)` and `R` such that, for every `n` with `rad ≥ R`,
-`σ_{n,2}(x, 0) = 3` for all `x` with `(1 − ε)·rad < |x| ≤ rad`, except possibly at one pair
-`x = ±p`.
-This is the case `d = 2` of the dimensional reduction conjecture of Fey, Levine and Peres (2010,
-arXiv:0901.3805) for a point source, where, unlike the hypercube above, `n` chips stand at the
-origin of the whole lattice on the background `2d − 2`; `d ≥ 3` stays open.
+**A point source in the plane.** Put `2d − 2` chips everywhere on `ℤᵈ` and `n` more at the origin, and let `σ_{n,d}` be
+the final configuration. This is the setting of the conjecture of Fey, Levine and Peres (2010,
+[arXiv:0901.3805](https://arxiv.org/abs/0901.3805)) for a point source; the case `d = 2` is proved, and `d ≥ 3` stays open.
+Let `rad` be the radius of the smallest cube containing the sites whose final height under `σ_{n,2}` differs from the
+background. The 2010 paper names the set of sites with positive height instead, which is unbounded in the plane, where the
+background is `2`.
 
-## The theorems in Lean
+- There are `0 < λ < 1` and `C` such that for every `n ≥ 1` some `m ≥ 1` has the following property. All but at most `C`
+  sites `x` of the axis with `λ·rad < |x| ≤ rad` satisfy `σ_{n,2}(x, 0) = 2 + σ_{m,1}(x)`.
+- The final heights exist and differ from the background at finitely many sites (`d = 1, 2`), and the radius is unbounded.
+- There are `ε ∈ (0,1)` and `R` such that, for every `n` with `rad ≥ R`, `σ_{n,2}(x, 0) = 3` for all `x` with
+  `(1 − ε)·rad < |x| ≤ rad`, except possibly at one pair `x = ±p`.
 
-The main theorems are in [`DimRed/MainTheorems.lean`](DimRed/MainTheorems.lean), with every
-other numbered result. Their only hypotheses are the ranges of `N`, `d`, `j`, `t` and `x` above.
+## The main theorems in Lean
 
-| Paper | Lean declaration |
+The theorems of the paper are in [`DimRed/MainTheorems.lean`](DimRed/MainTheorems.lean), in the namespace `DimRed`. Their
+only hypotheses are the ranges of `N`, `d`, `j`, `t` and `x` above. The further results are written out in
+[`DimRed/Later/Statements.lean`](DimRed/Later/Statements.lean), in the namespace `DimRed.Later`.
+
+| Result | Lean declarations |
 | --- | --- |
 | Theorem 1.1(i), first display | `DimRed.dimensional_reduction` |
 | Theorem 1.1(i), second display | `DimRed.terminal_dimensional_reduction` |
 | Theorem 1.1(ii) | `DimRed.self_similarity` |
 | Corollary 1.1(i) | `DimRed.sandpile_dimensional_reduction` |
 | Corollary 1.1(ii) | `DimRed.sandpile_self_similarity` |
+| Terminal reduction near a face | `codimZeroTerminal_closed`, `codimZeroAllFaces_closed`, `regionLarge_closed` |
+| The same region during toppling | `firstDeviation_closed`, `dynamicRegion_closed`, `squareOnlyCentral_closed` |
+| Second differences | `boundedDataDiff_closed`, `secondDiffUnbounded_closed`, `boundedSecondDiffFalse_closed` |
+| Self-similarity for `2d + k` | `selfSimilarityAll_closed`; `tau_eq_innerBoundary`: the hitting time is that of the whole inner boundary |
+| Point source | `pointSourceFinite_holds`, `radUnbounded_closed`, `outerAxis_closed`, `dimReductionBookTwo_closed` |
 
-How to read the statements:
+How to read the statements of the paper:
 
-- The odometer of `s_0 ≡ 2d` is `DimRed.odoUnif d N t`, a function on all of `ℤᵈ` that vanishes
-  off the cube.
-- The fundamental domain `S_M^{(d)}` is `DimRed.inSimplex d (DimRed.sideHalf N)`, with
-  `DimRed.sideHalf N = ⌈N/2⌉`.
-- In part 1 the dimension is written `d + 1` with `d ≥ 1`, and the point `(x, 1)` is
-  `Fin.snoc x 1`.
-- The final odometer `DimRed.odoInfUnif` is the supremum of `v_t` in `ℕ∞`, and `τ_j` is the
-  infimum `DimRed.toppleTime d j` in `ℕ∞`.
-- The sandpiles `DimRed.Corrected.pile` and `DimRed.Corrected.terminalPile` are functions on the
-  sites of the cube. The final sandpile reads `v_∞` through `ENat.toNat`. This loses nothing,
-  because `v_∞` is finite at every site (`DimRed.terminal_odometer_finite`).
+- The odometer of `s_0 ≡ 2d` is `DimRed.odoUnif d N t`, a function on all of `ℤᵈ` that vanishes off the cube.
+- The fundamental domain `S_M^{(d)}` is `DimRed.inSimplex d (DimRed.sideHalf N)`, with `DimRed.sideHalf N = ⌈N/2⌉`.
+- In part 1 the dimension is written `d + 1` with `d ≥ 1`, and the point `(x, 1)` is `Fin.snoc x 1`.
+- The final odometer `DimRed.odoInfUnif` is the supremum of `v_t` in `ℕ∞`, and `τ_j` is the infimum `DimRed.toppleTime d j`
+  in `ℕ∞`.
+- The sandpiles `DimRed.Corrected.pile` and `DimRed.Corrected.terminalPile` are functions on the sites of the cube. The
+  final sandpile reads `v_∞` through `ENat.toNat`. This loses nothing, because `v_∞` is finite at every site
+  (`DimRed.terminal_odometer_finite`).
 
-### All numbered results
+## All numbered results
 
-The table lists each numbered result of the corrected edition with the Lean declaration that
-proves it. Proposition 4.1 has five clauses, and Lemma 4.1 has two parts. Lemmas 4.1 and 5.1
-are new in the corrected edition: Lemma 4.1 is a remark of the published paper, which cites it
-from the literature, and Lemma 5.1 is used in the proof of Proposition 4.1.
+Each numbered result of the corrected edition, with the Lean declaration that proves it. In the rows for Proposition 4.1,
+`(x, a, 1)` is the point `(x_1, …, x_i, a, 1, …, 1)` with all `x_l ≥ 2`.
 
 | Paper | Lean declaration | Content |
 | --- | --- | --- |
@@ -194,53 +176,37 @@ from the literature, and Lemma 5.1 is used in the proof of Proposition 4.1.
 | Lemma 4.1, difference | `DimRed.one_terminal_derivative` | In dimension one, `v_∞(x) − v_∞(x+1) = x` for `1 ≤ x ≤ M`. |
 | Lemma 5.1 | `DimRed.strict_head_facet` | On `{1,…,M}ᵈ` with `s_0 ≡ 2d`, `v_t(x) − v_t(x + 2e_k) ≤ 2x_k` when `x_k` is not the largest coordinate, and a firing conclusion when `x_k = 1`. |
 
-In the rows for Proposition 4.1, `(x, a, 1)` is the point `(x_1, …, x_i, a, 1, …, 1)` with all
-`x_l ≥ 2`. [`CORRESPONDENCE.md`](CORRESPONDENCE.md) gives the lines and labels of the corrected
-edition that each statement follows.
-
-### The further results
-
-They are written out in [`DimRed/Later/Statements.lean`](DimRed/Later/Statements.lean), and
-`DimRed.Later.allStatements` is their conjunction.
-
-| Result | Lean declarations in `DimRed.Later` |
-| --- | --- |
-| Terminal reduction near a face | `codimZeroTerminal_closed`, `codimZeroAllFaces_closed`, `regionLarge_closed` |
-| The same region during toppling | `firstDeviation_closed`, `dynamicRegion_closed`, `squareOnlyCentral_closed` |
-| Second differences | `boundedDataDiff_closed`, `secondDiffUnbounded_closed`, `boundedSecondDiffFalse_closed` |
-| Self-similarity | `selfSimilarityAll_closed`; `tau_eq_innerBoundary`: the hitting time is that of the whole inner boundary |
-| Point source | `pointSourceFinite_holds`, `radUnbounded_closed`, `outerAxis_closed`, `dimReductionBookTwo_closed` |
+[`CORRESPONDENCE.md`](CORRESPONDENCE.md) links each statement to its place in the corrected edition.
 
 ## Corrections
 
-The Lean statements follow a corrected edition of the arXiv v2 source,
-[`paper/corrected-arxiv/dimred-corrected-arxiv.tex`](https://github.com/nitromannitol/Dynamic-Dimensional-Reduction/blob/93f9348ce6392ae733918b754f41c5dce1f90acb/paper/corrected-arxiv/dimred-corrected-arxiv.tex).
-It makes 25 changes, C01 to C25, listed with the published text, the corrected text and the
-reason in its final section, "Corrections to the published version". The unmodified arXiv v2
-source is [`paper/dimred-arxiv.tex`](https://github.com/nitromannitol/Dynamic-Dimensional-Reduction/blob/93f9348ce6392ae733918b754f41c5dce1f90acb/paper/dimred-arxiv.tex).
+The Lean statements follow a
+[corrected edition](https://github.com/nitromannitol/Dynamic-Dimensional-Reduction/blob/93f9348ce6392ae733918b754f41c5dce1f90acb/paper/corrected-arxiv/dimred-corrected-arxiv.tex)
+of the [arXiv v2 source](https://github.com/nitromannitol/Dynamic-Dimensional-Reduction/blob/93f9348ce6392ae733918b754f41c5dce1f90acb/paper/dimred-arxiv.tex).
+It makes 25 changes, C01 to C25. Its final section, "Corrections to the published version", gives the published text, the
+corrected text and the reason for each.
 
-- **C01** makes explicit the quantifier in the hitting time `τ_j` of Theorem 1.1(ii): "for some
-  site" of the inner boundary. Theorem 1.1 and Corollary 1.1 are otherwise as published.
-- Seven corrections change the statement of a numbered result: C02 (Lemma 2.1), C06
-  (Lemma 2.4), C08 (Corollary 2.1), C13 (Proposition 3.2) and C15, C16, C17 (Proposition 4.1).
-- C04 and C12 correct definitions: the process `v^S` of Lemma 2.3 and the block edges `a_t` of
-  Section 3.
-- C21 turns the one-dimensional profile, a remark of the published paper, into Lemma 4.1 with
-  its proof.
-- Eleven corrections change proofs only, and three add labels.
+- **C01** makes explicit the quantifier in the hitting time `τ_j` of Theorem 1.1(ii): "for some site" of the inner
+  boundary. Theorem 1.1 and Corollary 1.1 are otherwise as published.
+- Seven corrections change the statement of a numbered result: C02 (Lemma 2.1), C06 (Lemma 2.4), C08 (Corollary 2.1), C13
+  (Proposition 3.2) and C15, C16, C17 (Proposition 4.1).
+- C04 and C12 correct definitions: the process `v^S` of Lemma 2.3 and the block edges `a_t` of Section 3.
+- C21 turns the one-dimensional profile, a remark of the published paper, which cites it from the literature, into
+  Lemma 4.1 with its proof.
+- Eleven corrections change proofs only, and three add labels. Lemma 5.1, used in the proof of Proposition 4.1, is also
+  added in the corrected edition.
 
-## What is covered and what is not
+## Scope
 
-- **The cube.** The cube of side `N` is `[1 − ⌊N/2⌋, ⌈N/2⌉]ᵈ`, so odd and even `N` are covered,
-  and every function is `0` off it. As in the paper, Sections 2.5 to 5 work on even cubes
-  `N = 2M`. Theorem 1.1 and Corollary 1.1 are proved for every `N ≥ 1`.
-- **The initial condition.** The odometer is `v_0 = 0`, `v_{t+1} = v_t + 1{s_0 + Δv_t ≥ 2d}`.
-  Theorem 1.1, Corollary 1.1 and Proposition 4.1 use `s_0 ≡ 2d`. The lemmas of Section 2 are
-  stated for integer initial sandpiles that are bounded by `4d − 1`, symmetric or constant, as
-  each lemma requires. Section 3 uses `s_0 ≡ 2d + (d − 1)` and `2d + (d_0 − 1)`.
-- **Open problems.** Section 1 of the paper lists open problems. They are not settled here
-  beyond [the further results](#further-results-on-open-problems). The figures are not
-  formalized.
+- **The cube.** The cube of side `N` is `[1 − ⌊N/2⌋, ⌈N/2⌉]ᵈ`, so odd and even `N` are covered, and every function is `0`
+  off it. As in the paper, Sections 2.5 to 5 work on even cubes `N = 2M`. Theorem 1.1 and Corollary 1.1 are proved for
+  every `N ≥ 1`.
+- **The initial condition.** The odometer is `v_0 = 0`, `v_{t+1} = v_t + 1{s_0 + Δv_t ≥ 2d}`. Theorem 1.1, Corollary 1.1
+  and Proposition 4.1 use `s_0 ≡ 2d`. The lemmas of Section 2 are stated for integer initial sandpiles that are bounded by
+  `4d − 1`, symmetric or constant, as each lemma requires. Section 3 uses `s_0 ≡ 2d + (d − 1)` and `2d + (d_0 − 1)`.
+- **Open problems.** The open problems of Section 1 of the paper are not settled here beyond the further results above,
+  with the limits stated there.
+- **Figures.** The figures of the paper are not formalized.
 
 ## Checking the proofs
 
@@ -252,125 +218,76 @@ counts are generated from `ledger/manifest.yaml` by
 
 <!-- STATUS-END -->
 
-The 29 statements are the 23 numbered statements above and six that characterize the
-definitions they use.
+The 29 statements are the 23 numbered statements above and six that characterize the definitions they use.
 
-- **No `sorry`.** The library `DimRed/` has none, and the build emits no warning. The eight
-  comparator challenges under [`DimRedAudit/`](DimRedAudit/) contain 25 intentional `sorry`s,
-  one per challenge theorem, which the matching solutions prove.
-- **Standard axioms only.** [`DimRed/Meta/AxiomsAudit.lean`](DimRed/Meta/AxiomsAudit.lean)
-  prints the axioms of every result of `DimRed/MainTheorems.lean`, of the six definitional
-  statements, of the fourteen further results and of the three results of
-  `DimRed/Later/TauBoundary.lean`. [`scripts/check_axioms.py`](scripts/check_axioms.py) requires exactly `propext`,
-  `Classical.choice` and `Quot.sound` for each of them. [`CERTIFICATE.md`](CERTIFICATE.md)
-  records the axiom closures of the statements in the ledger.
-- **Independent check of the statements.** Eight comparator pairs in [`DimRedAudit/`](DimRedAudit/)
-  restate Theorem 1.1, Corollary 1.1, the five clauses of Proposition 4.1 and the fourteen
-  further results, with the finiteness of the terminal odometer, over definitions rebuilt from
-  mathlib alone. [leanprover/comparator](https://github.com/leanprover/comparator)
-  checks each pair with the Lean kernel and the nanoda kernel. The results of Sections 2 and 3
-  and Lemmas 4.1 and 5.1 have no comparator pair.
-- **Statement hashes.** The text of every statement in `DimRed/Frozen/` and the corrected
-  edition are fixed by their SHA-256 in [`ledger/manifest.yaml`](ledger/manifest.yaml).
-  `python3 tools/verify.py` checks the hashes, the correspondence with the paper and the axiom
-  closures, once the corrected edition is fetched (see [Building](#building)).
-- **Continuous integration.** The [CI workflow](https://github.com/nitromannitol/ARW-Critical/actions/workflows/dimensional-reduction.yml) builds the library with no warnings,
-  checks the axiom reports and runs `tools/verify.py`. The
-  [comparator workflow](https://github.com/nitromannitol/ARW-Critical/actions/workflows/dimensional-reduction-comparator.yml) runs the comparator on the eight pairs. Both run when this folder changes and can also be
-  started by hand.
-
-The library has 185 Lean files with 32,958 lines (`DimRed.lean` and `DimRed/`), built on
-mathlib and Lattice-Probability.
+- **No `sorry`.** The library `DimRed/` has none. The eight comparator challenges contain 25 intentional `sorry`s, one per
+  challenge theorem, which the matching solutions prove.
+- **Standard axioms only.** Every result uses exactly `propext`, `Classical.choice` and `Quot.sound`.
+  [`DimRed/Meta/AxiomsAudit.lean`](DimRed/Meta/AxiomsAudit.lean) prints the axioms, and
+  [`scripts/check_axioms.py`](scripts/check_axioms.py) checks them. [`CERTIFICATE.md`](CERTIFICATE.md) records
+  them for the 29 statements.
+- **Independent check of the statements.** Eight pairs in [`DimRedAudit/`](DimRedAudit/README.md) restate Theorem 1.1,
+  Corollary 1.1, the five clauses of Proposition 4.1, the finiteness of the terminal odometer and the fourteen further
+  results, over definitions rebuilt from Mathlib alone.
+  [leanprover/comparator](https://github.com/leanprover/comparator) checks each pair with the Lean kernel and the nanoda
+  kernel. The results of Sections 2 and 3 and Lemmas 4.1 and 5.1 have no comparator pair.
+- **Workflows.** [CI](../../.github/workflows/dimensional-reduction.yml) builds the library and runs the checks, and
+  [another workflow](../../.github/workflows/dimensional-reduction-comparator.yml) the comparator, when this folder changes.
+- **Comparison by people.** No person has yet compared the Lean statements of the further results with the texts.
 
 ## Building
 
-Install [elan](https://github.com/leanprover/elan). The toolchain is pinned in
-[`lean-toolchain`](lean-toolchain), and Lake fetches the dependencies. Run these commands in
-`lean/dimensional-reduction/`.
+Install [elan](https://github.com/leanprover/elan). The toolchain is Lean `v4.35.0-rc2`, with Mathlib at `065356127b1d`.
+Run these commands in `lean/dimensional-reduction/`:
 
 ```bash
 lake exe cache get                   # prebuilt Mathlib
 lake build                           # the library
 lake build DimRed.Meta.AxiomsAudit   # print the axioms of every result
 lake build DimRedAudit               # the comparator challenges and solutions
-python3 scripts/fetch_paper.py       # the TeX file that tools/verify.py reads
+python3 scripts/fetch_paper.py       # the corrected edition, which tools/verify.py reads
+python3 tools/verify.py              # statements against the corrected edition, and axioms
 ```
 
-Lattice-Probability has no prebuilt cache, so the first build compiles it as well as the library.
-It is a public repository, pinned in [`lake-manifest.json`](lake-manifest.json):
+The last command needs Python 3.10 or newer and PyYAML (`python3 -m pip install -r tools/requirements.txt`). The library
+also uses [Lattice-Probability](https://github.com/nitromannitol/Lattice-Probability) at commit `0b1a0e62b55d`. It has no
+prebuilt cache, so the first build compiles it as well. The comparator run is described in
+[`DimRedAudit/README.md`](DimRedAudit/README.md).
 
-- Lattice-Probability: `https://github.com/nitromannitol/Lattice-Probability` at
-  `0b1a0e62b55d566151dbef3fe9e99c594930e967`.
-
-The toolchain is Lean `v4.35.0-rc2`, with mathlib at `065356127b1dc0016f66b7283ce0ce2c4055aa55`.
-`import DimRed` loads the main theorems and what they use.
-
-`python3 tools/verify.py` runs the checks of this folder. It needs Python 3.10 or newer and PyYAML
-(`python3 -m pip install -r tools/requirements.txt`). The check needs the TeX file of the corrected
-edition, which is not in this folder; `scripts/fetch_paper.py` fetches it from the original
-repository at a fixed commit and checks its SHA-256. Comments in the Lean files name it by its old
-path `paper/corrected-arxiv/dimred-corrected-arxiv.tex`; the script puts it there.
-
-## Running the comparators
-
-Each pair `DimRedAudit/<X>/`, for `<X>` one of `DimensionalReduction`, `SelfSimilarity`,
-`Sandpile`, `Regularity`, `CodimensionZero`, `BoundedData`, `SelfSimilarityGeneral` and
-`PointSource`, has a configuration `comparator.json`. It permits exactly
-`propext`, `Classical.choice` and `Quot.sound` and enables the nanoda kernel. Build
-`leanprover/comparator`, `lean4export`, `nanoda` and `landrun` at the revisions pinned in
-[`dimensional-reduction-comparator.yml`](../../.github/workflows/dimensional-reduction-comparator.yml), then run from this
-folder
-
-```bash
-COMPARATOR_LANDRUN=<landrun> COMPARATOR_LEAN4EXPORT=<lean4export> COMPARATOR_NANODA=<nanoda_bin> \
-  lake env <comparator>/.lake/build/bin/comparator DimRedAudit/<X>/comparator.json
-```
-
-which prints `Your solution is okay!`. [`DimRedAudit/README.md`](DimRedAudit/README.md) describes
-the pairs.
-
-## Layout
+## Repository layout
 
 ```text
 DimRed.lean             the root module
 DimRed/
   MainTheorems.lean     every numbered result, stated in full
-  Frozen/               one statement per file: Main/, Prelim/, BaseCase/, Regularity/, Definitions/
+  Frozen/               one statement per file
   Support/              the definitions and the proofs
   Later/                the further results: statements and proofs
-  Meta/                 AxiomsAudit.lean
-DimRedAudit/            the comparator challenges, solutions and bridges
-paper/                  not in the repository: scripts/fetch_paper.py puts a TeX file here
-ledger/                 the statement manifest and the readings of the clauses
-CORRESPONDENCE.md       the statements and the lines of the corrected edition they follow
+  Meta/                 the axiom report
+DimRedAudit/            the comparator challenges and solutions
+ledger/                 the list of statements and the readings of their clauses
+CORRESPONDENCE.md       the statements and their places in the corrected edition
 ASSUMPTIONS.md          the cited results assumed (none)
-CERTIFICATE.md          the axiom closures and statement hashes
-scripts/                the axiom check and the script that fetches the corrected edition
-tools/                  verify.py and the checker package it runs
+CERTIFICATE.md          the axioms of each statement
+scripts/, tools/        the checks
 ```
 
-The TeX sources of the [corrected edition](https://github.com/nitromannitol/Dynamic-Dimensional-Reduction/blob/93f9348ce6392ae733918b754f41c5dce1f90acb/paper/corrected-arxiv/dimred-corrected-arxiv.tex)
-and of the [unmodified arXiv v2](https://github.com/nitromannitol/Dynamic-Dimensional-Reduction/blob/93f9348ce6392ae733918b754f41c5dce1f90acb/paper/dimred-arxiv.tex)
-are in the original repository.
+The repository [Dynamic-Dimensional-Reduction](https://github.com/nitromannitol/Dynamic-Dimensional-Reduction) holds the
+formalization of the paper without the further results, and the corrected edition with its figures.
 
-## How this was made
+## How this was built
 
-The Lean code was written with AI assistance, using models from Anthropic (Claude) and OpenAI
-(GPT), and DeepSeek models for auxiliary proof search, under the direction of Ahmed Bou-Rabee.
-Every proof is checked by the Lean kernel. The changes of the corrected edition, its corrections
-section and its new proofs were also drafted with these models and checked by the author of the
-paper; the corrected edition ends with a statement on the use of artificial intelligence.
+The Lean code was written with AI assistance, using models from Anthropic (Claude) and OpenAI (GPT), and DeepSeek models
+for auxiliary proof search, under the direction of Ahmed Bou-Rabee. Every proof is checked by the Lean kernel. The changes
+of the corrected edition, its corrections section and its added proofs were also drafted with these models and checked by
+the author of the paper. For the further results, AI agents directed by Ahmed Bou-Rabee wrote the Lean statements and
+proofs, using models from Anthropic (Claude). The models and tools are listed in
+[`formalization.yaml`](formalization.yaml).
 
-For the further results, AI agents directed by Ahmed Bou-Rabee wrote the Lean statements and
-proofs in `DimRed/Later/`, using models from Anthropic (Claude). The texts on Problems 1.2, 1.3 and 1.4
-and on the point source were written by AI models and have no author. No text of the further
-results is posted, and no person has yet compared their Lean statements with the texts. The models and tools are listed in [`formalization.yaml`](formalization.yaml), following
-the [mathlib-initiative](https://github.com/mathlib-initiative/formalization.yaml) standard.
+## Authors and citation
 
-## Author
-
-The Lean code and the arXiv paper are by **Ahmed Bou-Rabee**. The texts of the further results on
-Problems 1.2, 1.3 and 1.4 and on the point source were written by AI models and have no author. To cite the development, use
+The Lean code and the arXiv paper are by **Ahmed Bou-Rabee**. The texts of the further results on Problems 1.2, 1.3 and
+1.4 and on the point source were written by AI models and have no author. To cite the development, use
 [`CITATION.cff`](CITATION.cff).
 
 This formalization is built on [Lean 4](https://lean-lang.org),
@@ -379,5 +296,5 @@ This formalization is built on [Lean 4](https://lean-lang.org),
 
 ## License
 
-The Lean library, software and documentation are distributed under the
-[Apache License 2.0](LICENSE). Cited third-party works and dependencies retain their own licenses.
+The Lean library, software and documentation are distributed under the [Apache License 2.0](LICENSE). Cited third-party
+works and dependencies retain their own licenses.
