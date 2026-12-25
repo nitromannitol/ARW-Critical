@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Fail unless Challenge.lean and Solution.lean state the same theorem, comparator.json names exactly this theorem, and
-the challenge depends on nothing but Mathlib."""
+"""Fail unless Challenge.lean and Solution.lean state the same two theorems, comparator.json names
+exactly these, and the challenge depends on nothing but Mathlib."""
 import json, pathlib, re, sys
 D = pathlib.Path(__file__).resolve().parent.parent / "StoredChipsThresholdAudit"
 def statements(f):
@@ -18,7 +18,7 @@ while todo:
         elif m != "Mathlib": closed = False
 names = ["StoredChipsThresholdAudit." + n for n, _ in c]
 modules = cfg["challenge_module"], cfg["solution_module"]
-good = (len(c) == 1 and c == s and cfg["theorem_names"] == names
+good = (len(c) == 2 and c == s and cfg["theorem_names"] == names
         and modules == ("StoredChipsThresholdAudit.Challenge", "StoredChipsThresholdAudit.Solution")
         and cfg["enable_nanoda"] is True and closed)
 print(f"pair: {'OK' if good else 'DIFFERENT'} ({len(c)} theorems)"); sys.exit(not good)

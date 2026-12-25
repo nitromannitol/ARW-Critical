@@ -1,4 +1,4 @@
-import StoredChipsThresholdAudit.Vocabulary.Statements
+import StoredChipsThresholdAudit.Vocabulary.AlmostSure
 
 /-!
 # Particles with bounded storage: the Poisson threshold (statement over Mathlib only)
@@ -13,11 +13,11 @@ jumps from the origin in the centred cubes stay bounded almost surely.
   set, `rhoc R d` lies in `(0, B]`, and the average height on cubes concentrates at it.
 * `FixationThreshold`: for independent inputs of mean `p` with a finite exponential moment there is
   almost sure fixation for `p < rhoc R d`; for `p > rhoc R d`, if every value has positive
-  probability, fixation does not hold almost surely. That it then fails almost surely is a stronger
-  statement and is not claimed here.
+  probability, fixation does not hold almost surely.
+* `FixationThresholdFull`: in the last case fixation fails almost surely.
 
-To read this file one needs `Vocabulary/Statements.lean`, which imports only Mathlib. The proof is
-the one intentional `sorry` of the challenge. Permitted axioms: `propext`, `Classical.choice`,
+To read this file one needs the two files of `Vocabulary/`, which import only Mathlib. The proofs
+are the two intentional `sorry` of the challenge. Permitted axioms: `propext`, `Classical.choice`,
 `Quot.sound`.
 -/
 
@@ -32,6 +32,13 @@ threshold is the density of the stationary laws, and it separates almost sure fi
 failure for independent inputs with a general law. -/
 theorem threshold_and_fixation :
     ThresholdIsDensity ∧ FixationThreshold := by
+  sorry
+
+/-- **Fixation fails above the threshold.** For independent inputs with a general law, fixation
+holds almost surely below the threshold and, if every value has positive probability, fails almost
+surely above it. -/
+theorem fixation_threshold_full :
+    FixationThresholdFull := by
   sorry
 
 end StoredChipsThresholdAudit

@@ -243,8 +243,7 @@ def FixatesFor (R : Rule) (d : ℕ) [NeZero d] (ν : Measure ℕ) : Prop :=
 
 /-- **Fixation and the threshold.** With independent inputs of the law `ν` and mean `p` there is
 almost sure fixation for `p < ρ_c`; for `p > ρ_c`, if every value has positive probability, fixation
-does not hold almost surely. That it then fails almost surely is a stronger statement and is not
-claimed here. -/
+does not hold almost surely. `FixationThresholdFull` says that it then fails almost surely. -/
 def FixationThreshold : Prop :=
   ∀ (R : Rule) (d : ℕ) [NeZero d] (ν : Measure ℕ) (p : ℝ≥0), InputLaw ν p →
     ((p : ℝ) < StoredChips.rhoc R d → FixatesFor R d ν) ∧

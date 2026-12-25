@@ -1,3 +1,4 @@
+import StoredChipsThreshold.FixatesOrFails
 import StoredChipsThreshold.ThresholdFromInputClaims
 import StoredChipsThreshold.JumpCountFacts
 import StoredChipsThreshold.FreshUnread
@@ -170,5 +171,9 @@ theorem threshold_and_fixation : ThresholdIsDensity ∧ FixationThreshold :=
     (fixationBelow := fixationBelow_holds)
     (fixationFailsAbove := fixationFailsAbove_holds)
     (thresholdFromFixation := thresholdFromFixation_holds)
+
+/-- The fixation threshold in full: above it fixation fails almost surely. -/
+theorem fixation_threshold_full : FixationThresholdFull :=
+  fixationThresholdFull_of threshold_and_fixation.2 fixatesOrFails_holds
 
 end StoredChips

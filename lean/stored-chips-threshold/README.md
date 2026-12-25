@@ -4,8 +4,7 @@
 [![Comparator audit](https://github.com/nitromannitol/ARW-Critical/actions/workflows/stored-chips-threshold-comparator.yml/badge.svg?branch=main)](https://github.com/nitromannitol/ARW-Critical/actions/workflows/stored-chips-threshold-comparator.yml)
 
 A Lean 4 formalization, with Mathlib, of the part of **Theorem 1.1** of this text on the critical density
-(`ρ_c ∈ (0, B]` and concentration at `ρ_c`), and of its **Propositions 5.1 and 5.2** on fixation (above the threshold in
-a weaker form, see [Scope](#scope)):
+(`ρ_c ∈ (0, B]` and concentration at `ρ_c`), and of its **Propositions 5.1 and 5.2** on fixation:
 
 > **AI-generated text, unverified.** *Point-source balls for stochastic topplings with bounded storage.* Produced with
 > AI agents run by A. Bou-Rabee. Version of 15 December 2026.
@@ -16,8 +15,9 @@ AI models wrote the text, and no person has verified its proofs. AI agents direc
 statements and proofs, and the Lean kernel checks every proof in this folder.
 
 The folder [`stored-chips`](../stored-chips) shows that the driven chain of such a system has one density `ρ` in large
-cubes. This folder shows that `ρ` is also the critical value for independent particles on all of `ℤ^d`: there is almost
-sure fixation below it, and not above it.
+cubes. This folder shows that `ρ` is also the critical value for independent Poisson numbers of
+particles on all of `ℤ^d`: there is almost sure fixation below it, and fixation fails almost surely above it. For other
+independent inputs see [The theorem](#the-theorem), with its conditions.
 
 ## The model
 
@@ -45,17 +45,18 @@ For every rule and every `d ≥ 1`:
   `C exp(−c m^d)`.
 * **Fixation for other inputs.** Let the numbers of particles at the sites be independent with a common law of mean `p`
   that has a finite exponential moment. There is almost sure fixation for `p < ρ_c`; for `p > ρ_c`, if every value has
-  positive probability, fixation does not hold almost surely. That it then fails almost surely is a stronger statement
-  and is not claimed here.
+  positive probability, fixation fails almost surely.
 
 The Poisson law is one of these laws.
 
 ## The theorem in Lean
 
-The statement is in [`StoredChipsThreshold/Statements.lean`](StoredChipsThreshold/Statements.lean) and in
-[`StoredChipsThreshold/InputLaw.lean`](StoredChipsThreshold/InputLaw.lean), and the proof is
-`StoredChips.threshold_and_fixation` in [`StoredChipsThreshold/Main.lean`](StoredChipsThreshold/Main.lean). It has no
-hypotheses.
+The statements are in [`StoredChipsThreshold/Statements.lean`](StoredChipsThreshold/Statements.lean),
+[`StoredChipsThreshold/InputLaw.lean`](StoredChipsThreshold/InputLaw.lean) and
+[`StoredChipsThreshold/AlmostSure.lean`](StoredChipsThreshold/AlmostSure.lean). The proofs are
+`StoredChips.threshold_and_fixation` and `StoredChips.fixation_threshold_full` in
+[`StoredChipsThreshold/Main.lean`](StoredChipsThreshold/Main.lean). The second one says that fixation fails almost
+surely above the threshold. Neither has hypotheses.
 
 ```lean
 theorem threshold_and_fixation : ThresholdIsDensity ∧ FixationThreshold
@@ -68,6 +69,15 @@ def FixationThreshold : Prop :=
   ∀ (R : Rule) (d : ℕ) [NeZero d] (ν : Measure ℕ) (p : ℝ≥0), InputLaw ν p →
     ((p : ℝ) < StoredChips.rhoc R d → FixatesFor R d ν) ∧
     ((∀ n, ν {n} ≠ 0) → StoredChips.rhoc R d < p → ¬ FixatesFor R d ν)
+
+theorem fixation_threshold_full : FixationThresholdFull
+
+def FixationThresholdFull : Prop :=
+  ∀ (R : Rule) (d : ℕ) [NeZero d] (ν : Measure ℕ) (p : ℝ≥0), InputLaw ν p →
+    ((p : ℝ) < StoredChips.rhoc R d → FixatesFor R d ν) ∧
+    ((∀ n, ν {n} ≠ 0) → StoredChips.rhoc R d < p →
+      ∀ᵐ ω ∂(iidInput d ν).prod (StoredChips.stacksLaw R d),
+        ¬ ∃ M : ℕ, ∀ n : ℕ, StoredChips.jumps (centred 0 n) ω.1 ω.2 0 ≤ M)
 ```
 
 | Part of the theorem | Lean |
@@ -86,11 +96,10 @@ positive, so it is the least upper bound.
 
 What the theorem does not cover:
 
-* **Above the threshold.** The text says that for `p > ρ_c` fixation fails almost surely. Here we prove only that
-  fixation does not hold almost surely.
 * **The point source.** The ball, the limit of the jump counts and the limit of the final heights of Theorem 1.1 are not
   in this folder; see [`stored-chips-shape`](../stored-chips-shape).
-* **Theorem 7.1**, on correlated departures and the stationary variance, is not formalized here.
+* **Theorem 7.1**, on groups of particles that jump together. The part on stationary laws is in
+  [`stored-chips-groups`](../stored-chips-groups), which lists what is missing.
 * **Continuous time.** The process in continuous time is not constructed.
 * **Numbers.** `C` and `c` exist for every `δ`, with no value and no rate. `ρ_c` is not computed.
 
@@ -120,10 +129,10 @@ the whole class of rules; this does not show that there is none.
 
 ## Checking the proofs
 
-* The library has no `sorry`. The theorem uses only `propext`, `Classical.choice` and `Quot.sound`.
+* The library has no `sorry`. The theorems use only `propext`, `Classical.choice` and `Quot.sound`.
   `scripts/check_axioms.py` checks the axioms of the declarations.
-* [`StoredChipsThresholdAudit`](StoredChipsThresholdAudit) restates the theorem over Mathlib only. Its `Challenge.lean`
-  contains the one intentional `sorry`. `./scripts/run_comparators.sh` compares the restatement with what is proved.
+* [`StoredChipsThresholdAudit`](StoredChipsThresholdAudit) restates the theorems over Mathlib only. Its `Challenge.lean`
+  contains the two intentional `sorry`s. `./scripts/run_comparators.sh` compares the restatement with what is proved.
 * Two GitHub workflows run these checks: one builds the folder, one runs the comparator.
 
 ## Building

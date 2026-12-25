@@ -1,7 +1,7 @@
 import StoredChipsThreshold.Main
 
 /-!
-The statement of `Challenge.lean`, proved by the library.
+The statements of `Challenge.lean`, proved by the library.
 -/
 
 set_option autoImplicit false
@@ -16,5 +16,12 @@ failure for independent inputs with a general law. -/
 theorem threshold_and_fixation :
     ThresholdIsDensity ∧ FixationThreshold := by
   exact StoredChips.threshold_and_fixation
+
+/-- **Fixation fails above the threshold.** For independent inputs with a general law, fixation
+holds almost surely below the threshold and, if every value has positive probability, fails almost
+surely above it. -/
+theorem fixation_threshold_full :
+    FixationThresholdFull := by
+  exact StoredChips.fixation_threshold_full
 
 end StoredChipsThresholdAudit

@@ -128,13 +128,13 @@ How to read the statement:
 
 What the theorem does not cover:
 
-* **Above the critical density.** For Poisson input of mean `p > ρ_c` the folder `stored-chips-threshold` proves that
-  fixation does not hold almost surely. The text also proves that it then fails almost surely. This is a stronger
-  statement and is not claimed here.
+* **Above the critical density.** That fixation fails almost surely for Poisson input of mean `p > ρ_c` is proved in
+  [`stored-chips-threshold`](../stored-chips-threshold) and is not restated here.
 * **The obstacle problem.** The text remarks that `F` is the least nonnegative supersolution of an equation. The proof
   uses a uniqueness statement for the limit, and the theorem states only the formula for `F`.
 * **Correlated jumps.** Section 7 of the text (Theorem 7.1), on particles that travel in groups, on the variance of
-  their number and on rules with three distinct densities, is not formalized here.
+  their number and on rules with three distinct densities, is not in this folder. The part on stationary laws is in
+  [`stored-chips-groups`](../stored-chips-groups), which lists what is missing.
 * **Rates.** There is no estimate of the distance between the visited sites and the ball beyond `ε R`.
 * **Counts of topplings.** For a threshold `a` the text divides the number of jumps by `a`. This is not stated.
 * **A process in time.** The numbers of jumps are the largest numbers over all legal orders in which arrivals can be
