@@ -26,7 +26,7 @@ Lionel Levine posted seven [student research projects](https://math7710.wordpres
 |---|---|---|
 | Which of the five spinner rules have circular point-source limit shapes, and why? | All five have deterministic limit shapes: a disk for four rules, including the rule that sends two chips along a uniformly chosen axis, and an ellipse for the rule without rotational symmetry. | [spinner-shapes](../supplementary/stochastic-sandpile/spinner-shapes.pdf) |
 | Is the aggregate homogeneous? | Yes. The limiting density is constant, and it equals the wired stationary density and the Poisson fixation threshold. | [spinner-shapes](../supplementary/stochastic-sandpile/spinner-shapes.pdf), [markov-spinners](../supplementary/stochastic-sandpile/markov-spinners.pdf) |
-| What if the toppling type evolves by a local Markov chain? | The same shape and density theorems hold when the transition matrix is strictly positive. Deterministic alternation is open. | [markov-spinners](../supplementary/stochastic-sandpile/markov-spinners.pdf) |
+| What if the toppling type evolves by a local Markov chain? | The same shape and density theorems hold when the transition matrix is strictly positive. Deterministic alternation is open; the disk and the firing counts predicted by these theorems cannot both hold for it ([lean/alternating-spinners](../lean/alternating-spinners)). | [markov-spinners](../supplementary/stochastic-sandpile/markov-spinners.pdf) |
 
 ## Project 4: the revised hockey stick on the torus
 

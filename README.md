@@ -138,7 +138,7 @@ Many sandpile rules started from $n$ chips at the origin behave like ARW. The se
 
 **Questions on the line from Ahmed Bou-Rabee's 2019 notes.** Driving an interval from its ends cannot raise the stable density of the SSM ([boundary-line](supplementary/stochastic-sandpile/boundary-line.pdf)). From supercritical Poisson input on $[-L,L]$, the number of jumps from the origin, centered and divided by $L^{3/2}$, is asymptotically normal ([poisson-origin](supplementary/stochastic-sandpile/poisson-origin.pdf)). For the signed stack Dirichlet problem, no solution, a unique solution and many solutions all have positive probability, and there is a finite test for existence and uniqueness ([stack-dirichlet](supplementary/stochastic-sandpile/stack-dirichlet.pdf)).
 
-**Open.** A closed form, or a certified third decimal, for the four-chip density; spinner rules that alternate deterministically; and the Gaussian limit of [poisson-origin](supplementary/stochastic-sandpile/poisson-origin.pdf) in dimensions two and up.
+**Open.** A closed form, or a certified third decimal, for the four-chip density; spinner rules that alternate deterministically, for which the disk and the firing counts predicted by the Markov theorem cannot both hold, at any density below the largest stable height (formal proof in Lean, [lean/alternating-spinners](lean/alternating-spinners)); and the Gaussian limit of [poisson-origin](supplementary/stochastic-sandpile/poisson-origin.pdf) in dimensions two and up.
 
 ### 7. The abelian sandpile
 
