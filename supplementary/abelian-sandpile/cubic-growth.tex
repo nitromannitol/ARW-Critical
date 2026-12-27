@@ -1,0 +1,3419 @@
+% produced-by: Astra (Ahmed Bou-Rabee), GPT-6.3 Astra
+% summary: On the cubic lattice, the growth exponents above 6/5 of a point source on a periodic background are exactly the limits of computable rational sequences, and the two-sided powers above 6/5 are exactly the exponents computable to error 1/k in time exp(O(k)).
+% cites-repo: none
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{circuitstheorem}{Theorem}
+\newtheorem{circuitslemma}[circuitstheorem]{Lemma}
+\newtheorem{circuitscorollary}[circuitstheorem]{Corollary}
+\newtheorem{programstheorem}{Theorem}
+\newtheorem{programslemma}[programstheorem]{Lemma}
+\newtheorem{programscorollary}[programstheorem]{Corollary}
+\newtheorem{programsproposition}[programstheorem]{Proposition}
+\newtheorem{sweepstheorem}{Theorem}
+\newtheorem{sweepslemma}[sweepstheorem]{Lemma}
+\newtheorem{powerstheorem}{Theorem}
+\newtheorem{powerslemma}[powerstheorem]{Lemma}
+\newtheorem{powersproposition}[powerstheorem]{Proposition}
+\newtheorem{tiltstheorem}{Theorem}
+\newtheorem{tiltslemma}[tiltstheorem]{Lemma}
+\newtheorem{fareytheorem}{Theorem}
+\newtheorem{fareylemma}[fareytheorem]{Lemma}
+\newtheorem{fareyproposition}[fareytheorem]{Proposition}
+\renewcommand{\theHsection}{\thepart.\arabic{section}}
+\renewcommand{\theHequation}{\thepart.\arabic{equation}}
+\providecommand{\theHfigure}{}\renewcommand{\theHfigure}{\thepart.\arabic{figure}}
+\providecommand{\theHtable}{}\renewcommand{\theHtable}{\thepart.\arabic{table}}
+\title{Growth exponents above six fifths for periodic sandpiles on the cubic lattice}
+\author{}
+\date{27 December 2026}
+\usepackage{eso-pic,xcolor}
+\AddToShipoutPictureBG{\AtPageUpperLeft{\put(\LenToUnit{0.5\paperwidth},\LenToUnit{-0.42in}){\makebox[0pt]{\footnotesize\sffamily\color{red!55!black}AI-generated text, not verified by any person \textbullet\ see page 1 for the notice and for how to cite it}}}}
+\hypersetup{pdftitle={Growth exponents above six fifths for periodic sandpiles on the cubic lattice},pdfauthor={AI-generated text, unverified},pdfsubject={AI-generated, unverified},pdfkeywords={AI-generated, unverified}}
+\begin{document}
+\raggedbottom
+\maketitle
+\begin{abstract}
+Add $n$ chips at one site of a stable periodic background on the cubic lattice, one for which the sandpile always stabilizes, and let $T_n$ be the set of sites that topple. We determine which finite exponents above $6/5$ occur. A number $\beta>6/5$ is the limit of $\log|T_n|/\log n$ for some background if and only if it is the limit of a computable sequence of rationals. The estimate $|T_n|=\Theta(n^\beta)$ holds for some background if and only if a Turing machine can compute $\beta$ to error $1/k$ in time $\exp(O(k))$. Heights $0$, $4$ and $5$ suffice.
+\end{abstract}
+
+\begin{center}
+\fcolorbox{red!55!black}{red!3}{\parbox{0.95\textwidth}{\footnotesize
+\textbf{AI-generated and unverified.} The statements and proofs in this text were written by AI models and have been checked only by AI models. No person has verified the proofs. The text was produced under the direction of Ahmed Bou-Rabee, who ran the AI agents and released the result. Bou-Rabee is not its author and does not take responsibility for its correctness or clarity. Phrases such as ``we prove'' are the models' wording and are claims, not verified results. The section \emph{Provenance of this text} at the end says how the text was produced and what has been checked.\par\smallskip
+\textbf{How to cite this text.} Do not cite this text as a paper by Bou-Rabee. Cite it as follows:\par\smallskip
+{\leftskip=1.5em\relax AI-generated text, unverified. \emph{Growth exponents above six fifths for periodic sandpiles on the cubic lattice.} Produced with AI agents run by A.~Bou-Rabee. Version of 27 December 2026. \url{https://github.com/nitromannitol/ARW-Critical}\par}\smallskip
+A BibTeX entry is in the section \emph{Provenance of this text} at the end.}}
+\end{center}
+
+
+\section*{How this text is organized}
+The theorem is Theorem~\ref{farey:main} in Part~\ref{part:farey}. Apart from published theorems, everything its proof uses is proved in the text. Part~\ref{part:circuits} simulates finite systems of monotone rules by sandpiles, and the parts after it build such systems. Part~\ref{part:programs} classifies the finite limits of $\log|T_n|/\log n$ above $3/2$, and Part~\ref{part:sweeps} those above $4/3$. Part~\ref{part:powers} treats the estimate $|T_n|=\Theta(n^\beta)$ for $\beta\ge4/3$, and Part~\ref{part:tilts} treats both questions above $5/4$. The proof in Part~\ref{part:farey} uses Theorem~\ref{circuits:embed} of Part~\ref{part:circuits} and constructions from Parts~\ref{part:programs}, \ref{part:powers} and~\ref{part:tilts}. Part~\ref{part:sweeps} is used only in Parts~\ref{part:powers} and~\ref{part:tilts}. Each part uses only earlier parts. Sections, theorems and equations are numbered separately in each part. A reference such as [Part~\ref{part:programs}, Section~2] is to that section of that part, and a reference without a part is to the part in which it stands.
+
+%%%% circuits
+\begingroup
+\providecommand{\Z}{}\renewcommand{\Z}{\mathbb Z}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\dd}{}\renewcommand{\dd}{\Delta}
+\providecommand{\ind}{}\renewcommand{\ind}{\mathbf 1}
+\providecommand{\vol}{}\renewcommand{\vol}{\operatorname{vol}}
+\providecommand{\lgit}{}\renewcommand{\lgit}[1]{\log^{\circ #1}}
+\setcounter{section}{0}\setcounter{equation}{0}\setcounter{figure}{0}\setcounter{table}{0}
+\part{From monotone rules to point-source sandpiles in dimension three}\label{part:circuits}
+
+\noindent\textbf{Summary.} A finite family of translation-invariant monotone Boolean rules
+on the cubic lattice starts with all its signals set in a cube
+of radius $r$. We realize its ultimate size, up to fixed changes
+of scale, by adding $n$ chips to a single site of a stable periodic
+sandpile with $r$ of order $n^{1/3}$. All sites firing more than
+once are confined to a cube of this order. We obtain every power
+$n^{m/3}$ for integers $m\ge3$, and growth of any fixed iterated
+exponential order. In particular, finite growth from all finite
+seeds need not give even a polynomial bound on the growth from
+first topplings alone.
+
+
+
+\section{A comparison for the full point input}
+
+Use $Q_r=\{x\in\Z^3:\|x\|_\infty\le r\}$. Fix a nonempty finite
+index set $I$. A signal is a pair $(i,x)\in I\times\Z^3$,
+and a rule has the form
+\[
+  (i,x)\ \longleftarrow\
+             (i_1,x+v_1),\ldots,(i_a,x+v_a),
+       \qquad a\ge1,\qquad v_j\in\Z^3.
+\]
+The rule allows the signal on the left to turn on when all
+signals on the right are on. Signals stay on. A finite list of
+rules is used at every translate. Use $S(r)$ for the least closed
+set of signals containing $I\times Q_r$, and $N(r)=|S(r)|$.
+Equivalently, membership means the existence of a finite tree
+of applications with all leaves in the starting set.
+
+For the sandpile on $\Z^3$ the threshold is six and a toppling
+sends one chip to each nearest neighbor. Call a stable periodic
+background $h$ robust if adding $n$ chips at zero gives finite
+stabilization for every $n$. Write $T_n$ for the set of distinct
+sites toppled in such a stabilization.
+
+\begin{circuitstheorem}\label{circuits:embed}
+For each finite list of rules one can construct a periodic
+$h$ with values in $\{0,4,5\}$ which is robust if and only if
+$N(r)$ is finite for all $r$. In that case there are $c,C>0$
+such that for $R=n^{1/3}$ and all large $n$,
+\begin{equation}\label{circuits:comp}
+      cN(c R)\ \le\ |T_n|\ \le\ C N(C R).
+\end{equation}
+No site outside $Q_{CR}$ topples more than once.
+\end{circuitstheorem}
+
+Thus, for instance, if $N(r)$ has a logarithmic growth exponent
+$\mu$, possibly infinite, the sandpile has exponent $\mu/3$.
+Both lower and upper logarithmic limits obey the same
+transformation even without existence of a limit. This follows
+by monotonicity, since rounding $(r/c)^3$ or $(r/C)^3$ to the
+appropriate integer changes its logarithm by $o(1)$. Bounds
+$N(r)\asymp r^\mu$ transfer to $|T_n|\asymp n^{\mu/3}$.
+
+The finite gate design is based on the wires and diodes of
+Cairns \cite[Sections 2.1--2.3, also used for Theorem 3]{Cairns}.
+That theorem concerns a periodic background with a chosen
+finite disturbance. Here we give the details needed when the
+disturbance is an arbitrarily large point input, which can
+cause many topplings at individual sites and can start signals
+at any part of any gate near the source.
+
+\subsection*{The layout}
+
+First split long right sides into pairs using auxiliary signals
+at the output position, dedicated to individual rules. For
+example, compute successive conjunctions of prefixes of a rule,
+using the final conjunction as a rule for the original output.
+With auxiliary signals initially off the closure on the original
+signals is unchanged, by the tree description. Allowing every
+auxiliary signal in $Q_r$ to start on can only cause extra
+outputs at the same positions on its own rule, already among
+the original seeds. More formally a tree for an original signal
+can be compressed at each prefix expansion, replacing the output
+by a seed whenever it uses a seed of a dedicated auxiliary signal.
+Any auxiliary signal outside $Q_r$ entails at least one original
+signal on the corresponding right side at bounded distance,
+with bounded multiplicity. Thus including all auxiliaries changes
+the count by at most a fixed factor and leaves the finiteness
+criterion unchanged.
+
+Represent each signal by its own finite connected wire of
+sites of height 5, permitting branches of degree three. Each
+rule uses a gate at a single site, of height 4 for two inputs
+and 5 for one. The gate is adjacent to one end of the output
+wire and to one site on a separate input arm for each input.
+Each arm is a path of height 5 running to a diode at the source
+wire of the corresponding signal. This diode is a height-4 site
+adjacent to one end of the arm and two sites on the source wire.
+For an explicit diode center at zero, take an arm along $e_1$
+starting at $e_1$, and the wire coming along the negative
+first axis, including $-e_1,-e_1+e_2,e_2$. The last three
+sites are connected, and the first and last are the two contacts.
+Use separate diodes, arms and contacts also for repeated uses of
+one signal in the same rule. The other ends of the signal
+wire at incoming gates, the diode ends on outgoing uses, and
+a fixed representative site are all joined by a finite tree.
+Unused signals can be isolated sites. Call all these sites
+of positive height the circuit $W$. Put height zero off $W$.
+
+One can use a periodic layout with the following properties.
+Apart from wire and arm connections, the only adjacencies
+inside $W$ are as described. Sites of $W$ have at most five
+neighbors in $W$, and sites off $W$ have at most four.
+For completeness, embed the finite quotient graph in a
+three-dimensional torus. Choose small disjoint balls for
+the finitely many gates, branches, ends and diodes. In each
+ball use separated axis ports with the prescribed local planar
+layout, taking straight ports to the boundary. Join the
+ports by disjoint polygonal arcs with the indicated integer
+translations in the cover. Here one can first join by paths
+in the complement of the open balls with the given translations,
+since in the cover a compact path meets only finitely many
+balls and can detour around them. Keep small end pieces
+straight and otherwise at positive distance from the balls.
+Subdivide and perturb the polygonal paths slightly to avoid
+all unintended intersections, also with their translates.
+Indeed only finitely many translates need checking, and
+nonincident straight segments in three dimensions are disjoint
+for generic independent endpoint choices. The segments can be
+taken shorter than a quarter period, so translates of a segment
+or of incident pairs with a common displacement need no extra
+choice. The straight end pieces are already disjoint.
+
+Choose rational coordinates for the local layouts and ports.
+A fine cubical grid gives disjoint lattice paths, by following
+each arc within a small tube and erasing loops. For example,
+subdivide an arc into pieces shorter than the mesh, round
+their endpoints and join by axis steps. The tubes are disjoint
+outside the fixed port neighborhoods. After a further common
+large integer dilation, every bend and every junction is
+separated from the others beyond the neighbor scale. Install
+the unit diode motif at each diode port pair in its reserved
+neighborhood after dilation. Each near-neighborhood is then
+part of a planar path, branch, gate or the specified planar
+diode, proving the two neighbor bounds and the adjacency
+conditions. All choices can alternatively be found by finite
+search through increasing cubical periods with these local
+checks. The resulting period is fixed. Each site used by a
+signal or rule is within a fixed distance of the scaled
+position of that signal or rule.
+
+\subsection*{Two comparisons for the layout}
+
+A wire topples throughout if one of its sites topples, by
+final stability. Each true input supplies its arm via the
+two diode contacts. If all inputs are true, their arms supply
+the gate and hence the output. These implications hold
+regardless of extra firings.
+
+For the converse bound, let $S$ be any finite closed signal set,
+including auxiliary signals as necessary. Make a set $A$
+of circuit sites as follows.
+\begin{itemize}
+\item Include the wires of signals in $S$, and the diodes of
+these source wires.
+\item Include all gates whose output signal is in $S$.
+Include each input arm if its source signal or its gate's
+output signal is in $S$.
+\end{itemize}
+Then
+\begin{equation}\label{circuits:indicator}
+                   h+\dd\ind_A\le 5,\qquad
+                   h+\dd\ind_W\le4 ,
+\end{equation}
+where $\dd f(x)=\sum_{y\sim x}(f(y)-f(x))$.
+For the first assertion, included sites have nonpositive
+Laplacian. A missing diode sees at most one arm. A missing
+gate sees fewer active arms than its number of inputs by
+closedness. A missing wire or arm has no included neighbor.
+Sites off the circuit satisfy the bound by spacing.
+The second assertion uses just the two neighbor bounds.
+Also $|A|\le C|S|$, with a fixed constant since the layout
+per period and the number of uses of each signal are fixed.
+
+\subsection*{The point comparison}
+
+For the lower bound, in any finite stabilization the
+nonnegative odometer $u$, the number of topplings at each site, satisfies
+$\dd u\le5-n\ind_{\{0\}}$. For the lazy random walk
+$P=I+\dd/12$ this implies
+\[
+ u(x)\ \ge\ \frac{n}{12}\sum_{j=0}^{t-1}P^j(x,0)-t.
+\]
+Taking $t=\lfloor\epsilon R^2\rfloor$, the sum is at least
+$c_0t^{-1/2}$ for $|x|\le\sqrt t$ by its last half and the
+local central limit theorem \cite[Theorem 2.1.1]{LL}. With
+$\epsilon>0$ sufficiently small this proves $u>0$ on
+$Q_{c_1R}$. Thus every signal in a cube $Q_{c R}$ in the
+rule lattice has its wire toppled, for $c$ sufficiently
+small. By the implications above this holds on the entire
+closure. Counting distinct wire representatives gives the
+lower bound. In particular an infinite closure for some
+radius rules out robustness.
+
+For the upper bound assume all these closures finite.
+Let $v$ be the odometer on adding $n$ chips at zero on the
+constant background 4. Its support with its neighbors lies
+in $Q_{D R}$ for large $n$ by \cite[Theorem 1.1]{FLP}.
+Take $S$ to be the closure with all signals in $Q_{C R}$
+in rule coordinates on, including auxiliaries. Choose $C$
+large enough that $A$ agrees with $W$ throughout $Q_{D R+2}$.
+In this cube, wherever the stencil of $v$ meets its support,
+use the second bound in \eqref{circuits:indicator} and
+$4+\dd v+n\ind_{\{0\}}\le5$. Elsewhere use the first.
+Consequently
+\[
+                 h+\dd(v+\ind_A)+n\ind_{\{0\}}\le5 .
+\]
+Set $f=v+\ind_A$ and $\eta=h+n\ind_{\{0\}}$. Immediately
+before a first legal toppling exceeding $f$ at a site $p$,
+the counts $u$ would satisfy $u\le f$ and $u(p)=f(p)$. Hence
+\[
+   (\eta+\dd u)(p)\le(\eta+\dd f)(p)\le5,
+\]
+contradicting legality. Since $f$ is nonnegative, integer
+valued and finitely supported, there can be at most
+$\sum_p f(p)$ legal topplings. Continuing while any site
+is unstable therefore gives finite stabilization with
+odometer at most $f$. The same comparison works for smaller
+inputs. Since $N(r)\ge|Q_r|$,
+the support of $v$ and the auxiliary count are absorbed
+in the right side of \eqref{circuits:comp}. This proves
+Theorem~\ref{circuits:embed}. \qed
+
+\section{Every integer multiple of one third from one onwards}
+
+\begin{circuitstheorem}\label{circuits:powers}
+For each integer $m\ge 3$ there is a robust periodic background
+on the cubic lattice for which
+\[
+                            |T_n|\asymp n^{m/3}.
+\]
+\end{circuitstheorem}
+
+We construct the rule systems. In what follows $r$ is an
+integer. A statement that a signal set has specified box
+lengths means it contains a centered box with half-lengths
+at least constant multiples of these lengths and is contained
+in one with half-lengths at most constant multiples of them.
+Constants may depend on the system.
+
+\begin{circuitslemma}\label{circuits:polybox}
+For each integer $k\ge1$ there is a finite rule system with
+a distinguished signal having box lengths
+$(r^k,r^{k+1},r)$ and with $N(r)\asymp r^{2k+2}$.
+Every signal stays within $|z|\le r$.
+\end{circuitslemma}
+\begin{proof}
+Suppose we have an initial signal $D$ confined to $|z|\le r$
+and $|x|,|y|\le C r^k$, and containing
+\[
+             |x|\le c r^k,\qquad |y|,|z|\le c r.
+\]
+For $k=1$ take a signal with no rules, so it is on just in
+$Q_r$. For $k>1$ use the preceding construction with $x,y$
+interchanged. Keep its rules separate. Its total size is
+$O(r^{2k})$.
+
+Use two new signals $G,A$. Coordinates in the formulas refer
+to the indicated signal, and $\sigma,\tau$ independently
+range over $-1,1$. Use each displayed alternative as a rule.
+\begin{align*}
+ G(x,y,z)&\ \longleftarrow\ D(x,y,z),\\
+ G(x,y,z)&\ \longleftarrow\ A(x,y,z),\\
+ G(x,y,z)&\ \longleftarrow\ G(x+\sigma,y,z),G(x,y+\tau,z),\\
+ A(x,y,z)&\ \longleftarrow\ G(x,y,z+1),G(x,y,z-1),\\
+ A(x,y,z)&\ \longleftarrow\ A(x-1,y+\tau,z),A(x+1,y+\tau,z).
+\end{align*}
+No activation leaves $|z|\le r$ or $|x|\le W=\lceil C' r^k\rceil$
+for $C'$ large enough, as is seen by the first possible
+violation. Let $s=r-|z|$. In this layer we claim
+\[
+    G:\quad |y|\le (s+2)W,\qquad
+    A:\quad |y|+|x|\le(s+2)W .
+\]
+At $s=0$ the switch from $G$ to $A$ is impossible.
+In general one of its two prerequisites is from a layer
+with smaller $s$, giving $|y|\le(s+1)W$ by induction
+when the switch is possible. The last rule preserves
+the stated bound on $A$ since the larger of $|x-1|,|x+1|$
+is $|x|+1$ and $|y+\tau|\ge|y|-1$. Finally, $G$ cannot
+start a new $y$ row by its two-input rule, since it needs
+a neighbor in that row. These checks prove the bounds by
+induction in $s$ and in derivation length. In particular the
+total count is $O(r^{2k+2})$.
+
+For the reverse bound take $w=\lfloor c r^k\rfloor$,
+$l=\lfloor c r\rfloor$, reducing $c$ if necessary.
+For $0\le j\le l$ the signal $G$ fills
+\[
+        |z|\le l-j,\qquad |x|\le w,\qquad |y|\le l+jw .
+\]
+The initial case follows from $D$. At the next step the
+switch supplies $A$ throughout the old rectangle of $x,y$
+in the reduced range of $z$. The last rule adds a row on
+each side while reducing its $x$ half-width by one, and
+can be repeated up to $w$ times. Thus $A$ reaches $x=0$
+in each of the new rows. Use these sites to start $G$
+in the same rows. In order from the old rectangle outwards,
+fill each whole row up to $|x|\le w$ using the horizontal
+neighbor towards zero and the preceding full row. This
+proves the induction. Take $j=\lfloor l/2\rfloor$ for the
+desired box and count.
+\end{proof}
+
+For the odd powers of $r$ above three take one more signal
+$B$ with the rules
+\begin{align*}
+ B(x,y,z)&\ \longleftarrow\ G(x,y,z),\\
+ B(x,y,z)&\ \longleftarrow\ B(x+\sigma,y-1,z),B(x+\sigma,y+1,z).
+\end{align*}
+Here $G$ is from Lemma~\ref{circuits:polybox}. The bound
+$|x|+|y|\le C r^{k+1}$ is preserved, and $|z|\le r$.
+Starting with the long $y$ interval at $x=0$, each step in
+$x$ costs one unit of half-width in $y$, giving box lengths
+$(r^{k+1},r^{k+1},r)$. Hence $N(r)\asymp r^{2k+3}$.
+Together with the even powers from Lemma~\ref{circuits:polybox}
+and the signal with no rules for $m=3$, this gives every
+claimed power by Theorem~\ref{circuits:embed}. \qed
+
+\section{Arbitrary fixed heights of iterated exponentials}
+
+\begin{circuitstheorem}\label{circuits:tower}
+For every integer $a\ge1$ there is a robust periodic
+background on $\Z^3$ for which
+\[
+                      \lgit{a}|T_n|\asymp n^{1/3}.
+\]
+Here $\lgit{a}$ means $a$ successive natural logarithms.
+\end{circuitstheorem}
+
+Use two signals $A,B$ with the following rules for $A$,
+and their transposes interchanging both $x,y$ and $A,B$.
+\begin{align*}
+ A(x,y,z)&\ \longleftarrow\ B(x,y,z+1),B(x,y,z-1),\\
+ A(x,y,z)&\ \longleftarrow\ A(x-1,y+j,z),A(x+1,y+j,z)
+                  \qquad (j\in\{-2,-1,1,2\}).
+\end{align*}
+If seeded on $Q_r$, nothing leaves $|z|\le r$. In layer $z$
+with $s=r-|z|$ the bound
+\[
+                 2|x|+|y|\le 3r\,2^s
+\]
+holds on $A$, and its transpose on $B$. Indeed the
+second rule preserves this bound, and switching increases
+the controlling norm by at most a factor of two from a layer
+of lower $s$, just as in Lemma~\ref{circuits:polybox}.
+
+Conversely in each such layer $A$ fills
+\[
+                       2|x|+|y|\le 2r\,2^s
+\]
+and $B$ fills its transpose. For $s=0$ start $A$ on the
+segment $|x|\le r$, $y=0$. For $s>0$ the switch from $B$
+supplies the whole segment $|x|\le r\,2^s$, $y=0$
+in the new layer. Indeed both neighboring layers have index
+at least $s-1$ and for this statement the induction gives
+the claimed segment on all layers of index at least $s-1$
+at the preceding size. Formally induct on $j$ proving the
+lower bound with exponent $j$ simultaneously on all layers
+of index at least $j$. Each pair of new rows in one direction
+uses one unit of $x$ half-width, using steps of lengths one
+and two. This proves the lower bound.
+
+Add a signal $C$ taking input from $A$ on the same site and
+propagating to both sides in $z$ at the expense of $x$
+half-width by the rules
+\[
+       C(x,y,z)\ \longleftarrow\ C(x-1,y,z+\tau),C(x+1,y,z+\tau)
+                                \qquad(\tau=\pm1).
+\]
+All signals now lie in $Q_{C_0 r 2^r}$ for a fixed $C_0$,
+using the bound on $|x|+|z|$ for $C$. At $z=0$ the lower
+bound for $A$ gives a square of half-width at least $c r2^r$,
+so $C$ fills $Q_{c_0 r2^r}$ for some $c_0>0$.
+
+To iterate, start a fresh copy of all three signals, taking
+as additional inputs for them the preceding $C$ at their
+own site. Earlier rules do not use the new signals.
+By monotonicity each step transforms lower and upper
+containing cube scales $l,u$ to $\lfloor c_0 l 2^l\rfloor$
+and $\lceil C_0 u 2^u\rceil$, respectively. More precisely
+the new last signal contains the former cube, and every
+signal lies in the latter. After $a$ copies, the $a$-fold
+logarithms of both radii and of the total count are
+comparable to $r$. All radii are finite for every $r$.
+Theorem~\ref{circuits:embed} proves Theorem~\ref{circuits:tower}. \qed
+
+\subsection*{First topplings}
+
+For the layouts above even the closure of an arbitrary finite
+set of initially occupied sites under the first-toppling
+condition (at least $6-h$ occupied neighbors) is finite.
+Indeed for any robust background in any dimension, every
+fixed finite set topples for some point input, and final
+stability forces its whole closure to topple. For the
+constructed layouts the closure of all sites in $Q_r$
+contains the circuit wires reached from a cube of radius
+$c r$ in the rule system, by exactly the one-toppling
+implications used in the proof of Theorem~\ref{circuits:embed}.
+Thus the first-toppling closure already has the indicated
+superlinear examples in radius.
+\endgroup
+
+%%%% programs
+\begingroup
+\providecommand{\Z}{}\renewcommand{\Z}{\mathbb Z}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\N}{}\renewcommand{\N}{\mathbb N}
+\providecommand{\Q}{}\renewcommand{\Q}{\mathbb Q}
+\providecommand{\eps}{}\renewcommand{\eps}{\varepsilon}
+\providecommand{\ind}{}\renewcommand{\ind}{\mathbf 1}
+\providecommand{\clD}{}\renewcommand{\clD}{\mathcal D}
+\providecommand{\dist}{}\renewcommand{\dist}{\operatorname{dist}}
+\setcounter{section}{0}\setcounter{equation}{0}\setcounter{figure}{0}\setcounter{table}{0}
+\part{Limit-computable exponents of cubic sandpiles}\label{part:programs}
+
+\noindent\textbf{Summary.} We give a construction of stable periodic backgrounds in dimension
+three with prescribed logarithmic exponents for the number of sites
+toppled by a point input. In particular a finite cell can have a
+noncomputable exponent. The construction uses monotone rules in
+a finite region supplied by the growth itself. Angles in the lattice
+encode a computation. The analysis must allow every state of the
+computation to start throughout the seed, and every geometric test
+to have error comparable to the seed radius.
+
+
+
+
+\section{The range of exponents}
+
+Let $\clD$ consist of the finite limits of computable sequences of
+rational numbers. The sequence must converge, with no requirement
+of a computable rate. Write $T_n$ for the set of sites toppled by
+adding $n$ chips at zero in a stable periodic sandpile on $\Z^3$.
+We use threshold six and one chip sent to each nearest neighbor.
+Consider backgrounds for which all such inputs stabilize in
+finitely many topplings.
+
+\begin{programstheorem}\label{programs:main}
+In the open interval $(3/2,\infty)$ the possible finite limits
+\[
+                 \lim_{n\to\infty}\frac{\log|T_n|}{\log n}
+\]
+are exactly the members of $\clD$ in that interval. In the
+construction the only initial heights needed are $0,4,5$.
+\end{programstheorem}
+
+The necessity applies to every finite limit. An algorithm with
+the finite background table can simulate legal topplings,
+keeping a list of sites to check, until stabilization. Thus
+$|T_n|$ is computable, and one can approximate the displayed
+ratio for $n\ge6$ to within $1/n$ by rationals. Elementary
+logarithms here and below can for instance be approximated by
+scaling into $[1,2]$ and using
+$\log t=2\sum_{j\ge0}((t-1)/(t+1))^{2j+1}/(2j+1)$ with a
+geometric tail bound.
+
+In particular any claim that all such exponents can be evaluated
+to arbitrary precision, even without uniformity in the cell, is
+false. For example index the pairs of a finite program and an input by $i\ge1$
+in an effective listing and let $b_i$ indicate halting.
+The number $3+\sum_{i\ge1} b_i 4^{-i}$ is in $\clD$ by bounded
+simulations, but is not computable. Its digits would decide these
+halting tests since each digit's possible tail is at most a third
+of its place value, and the halting problem is undecidable, see for
+example \cite[Theorem 5.1]{Sipser}. Thus such an example cannot
+have two-sided bounds by the pure power with its exponent.
+In fact if $|T_n|\asymp n^\beta$, some fixed positive integer
+$C$ bounds the error of the log ratios by $C/\log n$ for $n\ge6$.
+Existence of such a $C$ suffices for computability of $\beta$.
+
+\subsection*{Plan of the construction}
+
+Use the monotone rules of [Part~\ref{part:circuits}, Theorem 1]. Thus we
+have finitely many types of signals at each point $(x,y,z)\in\Z^3$.
+Each rule allows a signal at a point to turn on if a specified
+nonempty finite list of signals at fixed displacements from that
+point are all on. Multiple rules for one signal are alternatives.
+Initially every signal in $Q_r=[-r,r]^3\cap\Z^3$ is on, including
+all auxiliary signals. We call this initial set the universal seed. We take the least closure, so every
+activation has a finite proof. Here $r$ is an integer at least
+one. All rules are independent of $r$. Let $N(r)$ be the
+number of signal-position pairs in the closure. By the cited
+theorem it suffices to obtain, for our prescribed $\beta$,
+\begin{equation}\label{programs:target}
+                 N(r)=r^{3\beta+o(1)}
+\end{equation}
+with finite closure for every $r$. The comparison in that
+theorem uses seed radii comparable to $n^{1/3}$ on either side
+of the actual volume.
+
+For $\beta=2$ we already have the construction of
+[Part~\ref{part:circuits}, Theorem 2]. Put
+\[
+                         q=1/(\beta-1).
+\]
+It remains to handle $0<q<1$ and $1<q<2$.
+We arrange a signal extending along the $x$ axis. To reach
+$x=rM$ it will need $M^{q+o(1)}$ uses of a rule requiring both
+adjacent layers in the $z$ coordinate. There are at most $r$
+such uses along a suitable branch of a derivation. A region
+with all three dimensions of order the largest reach will be
+filled.
+
+For $q<1$ the advancing signal uses a width $rM^{1-q+o(1)}$
+for the next extension. For $q>1$ the extension is by $r$,
+but a traverse in $y$ with $M^{q-1+o(1)}$ changes of color is
+required each time. Colors are prescribed by intervals of
+directions, with ambiguity controlled by another variable width.
+In both cases the essential step is to produce a width
+$rM^{\sigma+o(1)}$ for arbitrary $\sigma\in\clD\cap(0,1)$.
+The next sections prove all these assertions. Estimates as
+$M\to\infty$ are uniform in $r$, taking $r$ larger than a
+fixed constant for the constructive lower bounds. We will also
+use $M=x/r$ for an integer $x>0$, without assuming $M$ integral.
+
+\section{Geometric operations}
+
+\subsection*{A finite region for all auxiliary computations}
+
+The distinguished signal $I$ will be confined to
+\[
+                     x\ge-r,\quad |y|,|z|\le r .
+\]
+Fix any sufficiently large constant $K$. A signal $W$, called the workspace, can be
+formed from $I$ with the following properties.
+\begin{itemize}
+\item If $I$ is on at $(x,0,0)$ for $0\le x\le L$, $L\ge r$,
+then $W$ fills $Q_{K L}$ for large $r$.
+\item If $I$ stays in $Q_L$, $L\ge r$, then $W$ and all signals
+used to construct it stay in $Q_{C L}$.
+\end{itemize}
+Indeed a signal starting from a set can be extended along one
+axis, at the expense of transverse half-width in another axis. We call this a taper.
+For example along $y$, using width in $x$, use the rules
+\[
+         U(x,y,z)\ \longleftarrow\ U(x-1,y+j,z),U(x+1,y+j,z)
+                             \quad(1\le|j|\le b)
+\]
+for a fixed positive integer $b$. A bound on $|y|+b|x|$ is
+preserved. A segment of $x$ half-width $w$ gives $y$ half-width
+$bw$ at its midpoint, since after each unit lost at both ends
+of $x$ one can add $b$ consecutive rows on both sides.
+Start a new signal from $I$ and apply this operation with
+$b$ large compared to $K$, giving a $y$ segment at
+$x=\lfloor L/2\rfloor$, $z=0$. From it start a new signal
+extending in $x$ at the expense of $y$, then one extending
+in $z$ at the expense of $y$, both with $b=1$. The last
+one gives $W$, since the first $y$ segment can have half-width
+at least $(3K+3)L$. The preserved bounds and the fixed number
+of operations give the second property even with the universal
+seed at each stage.
+
+All the following auxiliary motions may be required to have
+$W$ at their destination. We call this a guard, meaning simply
+one more input to the rule. For upper estimates on what such
+motions certify, we can ignore the guard. It will ensure
+boundedness once $I$ is bounded. For lower estimates we check
+that all points used are inside a fixed multiple of the current
+reach, and choose $K$ accordingly. This convention applies to
+the auxiliary signals below, including tests of coordinates.
+No rule computing $W$ itself uses those auxiliary signals.
+
+\subsection*{Planes and projections}
+
+For each fixed rational plane through zero we can have a signal
+true on its lattice points and on points of any fixed bounded
+distance from it, in the range needed for the lower estimates.
+It is true only within $O(r)$ of the plane. Indeed propagate
+from the seed by steps in both directions of two independent
+integer vectors in the plane, with the guard. To cover a desired
+point within a fixed distance, round the coefficients in this
+basis of a projection onto the plane. The remaining bounded
+vector is an available seed. The steps stay within a fixed
+multiple of the desired distance from zero plus a constant.
+For half-spaces add an integer step into the half-space, using
+the same coefficient argument with the extra direction.
+Half-space tests have error $O(r)$ only on the outside.
+In particular the slab $|y|\le r$ is available with its exact
+width using just the two other coordinate steps, as is
+$|z|\le r$. The test for $x\ge-r$ can likewise be exact.
+Finite conjunctions allow rational wedges, including
+$0\le y\le x$ up to the stated errors.
+
+We record precisely how signals in two variables will be used.
+They are stored in $|z|\le r$, with an upper assertion about
+$(x,y)$ whenever the signal occurs at any such $z$. Lower
+assertions can hold for all $|z|\le r$ by extending a signal
+along the third axis, guarded by that slab. Thus conjunction
+at a given $(x,y)$ is permitted, with no loss in lower
+assertions. For a fixed rational linear map $L$ of $\R^2$,
+we may send a signal at $u=(x,y)$ to $Lu$, subject to the
+following conventions.
+\begin{enumerate}
+\item For lower estimates we may attain any integer point
+within a specified fixed distance of $Lu$.
+\item For upper estimates every target has the form
+$Lu+O(r)$ for an actual input $u$, or is itself $O(r)$.
+A guard imposed at the input holds at $u$, unless the
+target is $O(r)$.
+\end{enumerate}
+To implement a map $u\mapsto u+v\,l(u)$ for a rational vector
+$v$ and rational linear form $l$, first extend in $z$ to
+the plane $z=l(u)$. Test this plane, then extend along the
+line of direction $(v,-1)$ to the slab $|z|\le r$ and test
+the slab. Use integral steps clearing denominators along
+the line in both directions. The line is transverse, so
+the errors in the two tests give errors $O(r)$ at the target.
+A signal started spuriously in the seed in the middle of a
+motion can only yield a target of size $O(r)$ by the same
+transversality. In the lower construction round positions on
+the lines, taking the plane tests within a fixed distance as
+above. A fixed finite set of additional allowed displacements
+at the end absorbs rounding and permits the desired fixed
+tolerance. Normalize by extension within the last slab.
+The invertible maps needed below are products of such maps,
+using scalings of coordinates and shears. This proves the
+conventions also for each such product. All intermediate
+points for a lower transfer have size at most $C(|u|+r)$.
+Arbitrary activations of intermediate signals in the full
+seed are allowed by these conventions.
+
+In calculations at fixed $x$, a map on $t=y/x$ of the form
+$t\mapsto a t+b$ is the map $(x,y)\mapsto(x,a y+b x)$.
+Along a succession of these maps, the first coordinate may
+change by $O(r)$ per step in an upper estimate. For a lower
+construction we can keep it exactly fixed, choosing any
+bounded rounding shifts needed in the second coordinate.
+All motions are by fixed steps and use only finitely many
+signals for any fixed list of operations.
+
+\section{An adjustable width}\label{programs:width}
+
+\begin{programsproposition}\label{programs:cusp}
+For $\sigma\in\clD\cap(0,1)$ one can form a signal $J$,
+in the slab $|z|\le r$, such that the following hold.
+\begin{enumerate}
+\item Ignoring the guard $W$, at every occurrence of $J$
+we have $x\ge-r$, $|y|\le C(x+2r)$ and, for every $\eps>0$
+and all sufficiently large $M=x/r$,
+\begin{equation}\label{programs:cup}
+                         |y|\le r M^{\sigma+\eps}.
+\end{equation}
+\item For $r\le x\le L$ when $W$ fills $Q_{K L}$,
+$J$ is on at this $x$ for $|z|\le r$ and
+\begin{equation}\label{programs:clow}
+           |y|\le c_\eps r M^{\sigma-\eps}
+\end{equation}
+for each $\eps>0$, with $c_\eps>0$, $r$ sufficiently large.
+The guard constant $K$ is independent of $\eps$.
+\end{enumerate}
+\end{programsproposition}
+
+\subsection{A sequence of bits}
+
+We detail a programming fact to make clear the precision
+and time requirements. Use $k$ nonnegative integer counters
+and finite control, initially all zero in a specified starting
+state. Each step reads the state and the zero tests of the
+counters, emits a bit, changes state and changes each counter
+by at most one. We admit simultaneous changes and forbid a
+decrement of a zero counter.
+
+\begin{programslemma}\label{programs:bits}
+With one fixed number $k$ of counters, for any
+$\eta\in\clD\cap(0,1)$ such a program can have emitted bits
+$e_j$ of limiting average $\eta$, while every counter at
+time $j$ is $o(j)$.
+\end{programslemma}
+\begin{proof}
+First, a fixed number of counters, independent of the program,
+suffices to carry out a given algorithm. Represent the tape on
+either side of a Turing machine head by two stacks and each stack by
+an integer in a fixed base, see for example \cite[Theorem 1 and its proof]{Petersen}.
+
+In a computation part run a sequence of stages $m=1,2,\ldots$.
+In stage $m$ compute a rational approximation from the given
+convergent sequence, clipped to $[0,1]$, then an integer
+$0\le a_m\le m$ with $a_m/m$ within $1/m$ of it.
+Prepare two counters with $a_m,m-a_m$ units. Slow down
+this computation, including preparation and clearing, by
+interposing after its $j$-th elementary instruction a delay
+of at least $j$ steps. This can be done by transferring a
+growing number of units between two counters and increasing
+that number by one per transfer of the whole amount.
+At physical time $s$ at most $O(\sqrt s+1)$ instructions
+of the computation have taken place. All its counters,
+including the delay counters, have that same bound.
+Each stage takes finite time, with at least one instruction
+per stage.
+
+In parallel the output part repeats the word of $a_m$
+ones and $m-a_m$ zeros from the latest adopted stage,
+until a subsequent word is ready. To read a block, transfer
+its units one per step to a twin counter. Interchange the
+roles for the next period. The zero tests allow empty blocks
+and delimit the periods, using a bounded number of extra
+steps per word if desired. When a fresh pair is ready, adopt
+it at the end of the period, giving back the old bank for
+clearing. Two banks suffice. During a wait for adoption
+pause the computation part. An initial fixed word serves
+until the first stage is ready. All these operations are
+allowed since the two parts can step simultaneously and
+exchange finite control information. Output counters have
+size at most the stage index, hence $O(\sqrt s+1)$ as well.
+Every stage is eventually adopted. The average in full
+periods at late stages tends to $\eta$, including the possible
+bounded overhead per word, and the current incomplete
+period has length $O(\sqrt s+1)$. This proves the lemma.
+\end{proof}
+
+Fix $k$ as in Lemma~\ref{programs:bits} and distinct odd primes
+$p_1,\ldots,p_k$, and put $P=\prod_i p_i$. Choose $D$ a
+sufficiently large power of two, so $D>P$ and
+\[
+                    \delta=1-\sigma < \frac{\log(D/P)}{\log D}.
+\]
+Set $\Lambda=\log D/\delta$. Choose two integers $1<A_0<A_1$
+with $\log A_0<\Lambda<\log A_1$.
+Use the lemma with
+\[
+                \eta=\frac{\Lambda-\log A_0}{\log A_1-\log A_0}.
+\]
+This belongs to $\clD$ by rational approximation of the
+operations on a convergent sequence, with an arbitrary default
+at early zero denominators. Choices of constants satisfying
+strict inequalities are existential, and do not require a
+convergence rate. The fixed number of counters makes the
+choices independent of the size of the program used for
+$\eta$. In particular the number of prime factors in the code
+below is fixed before the bit sequence is programmed.
+
+Index steps by $j=0,1,\ldots$ and let $c_i(j)$ be the
+counters before step $j$. Write
+\begin{align}
+ t_j&=D^{-j}\prod_i p_i^{c_i(j)}, &
+ \lambda_j&=t_{j+1}/t_j, &
+ a_j&=\prod_{\ell=0}^{j-1} A_{e_\ell} .                  \label{programs:codes}
+\end{align}
+Here $a_0=1$, and $a_j$ from now on denotes just the last
+product. We have
+\begin{equation}\label{programs:speeds}
+     0<\lambda_j\le \lambda_*:=P/D<1,\qquad
+     \log t_j=-j\log D+o(j),\quad
+     \log a_j=\Lambda j+o(j).
+\end{equation}
+Each $\lambda_j$ comes from a fixed finite list of
+positive rationals, determined by the transition.
+The numbers $t_j$ will be slopes $y/x$.
+
+\subsection{Checks at a fixed first coordinate}\label{programs:static}
+
+Use the geometric operations of Section 2. Signals discussed
+here are in the slab $|z|\le r$. Impose the tests
+$0\le y\le x$ on the results of each slope operation,
+with the usual outside error $O(r)$. First create test
+signals for all the numbers
+\begin{equation}\label{programs:allcodes}
+           D^{-j}\prod_i p_i^{b_i},\qquad
+                     j\ge0,\qquad 0\le b_i\le j ,
+\end{equation}
+separating the patterns of which $b_i$ are zero.
+Start from $y=x$ with all flags zero. Take all maps
+$t\mapsto D^{-1}\prod_i p_i^{d_i}t$ with
+$d_i\in\{0,1\}$ and set the positive flags whose digit
+is one, keeping old positive flags. All choices are
+allowed at each stage. These give precisely the formal
+products in \eqref{programs:allcodes} with the designated pattern.
+
+Independently start a signal for the starting program state
+from $y=x$. At any program state, use conjunction with the
+test signal for each possible pattern of zero tests at that
+position. This conjunction is a signal for the corresponding
+transition. It supplies the next state at the image under
+$t\mapsto\lambda t$, with $\lambda=D^{-1}\prod_i p_i^{d_i}$
+for the prescribed counter changes $d_i\in\{-1,0,1\}$.
+All these maps are at fixed $x$ in the sense of Section 2.
+
+For lower estimates, for each integer $x\ge r$ the test
+signals are available at the nearest integers to $x$ times
+all products \eqref{programs:allcodes}, and the correct transition
+signals at the nearest integers to $x t_j$, using a common
+rounding convention. Indeed the maps are contractions and
+bounded rounding shifts are allowed. This follows by finite
+induction for each desired index, with points used within
+$Q_{Kx}$ for a fixed $K$. All assertions of availability
+are subject to the guard filling this cube.
+
+Here is the upper estimate that prevents spurious states.
+Choose constants
+\[
+            \delta<\tau<\tau'<\frac{\log(D/P)}{\log D}.
+\]
+If $M=x/r$ is sufficiently large and
+\begin{equation}\label{programs:high}
+                         y/x\ge M^{-\tau},
+\end{equation}
+every transition signal is within $C r$ in $y$ of $x t_j$
+for a unique index among the resolved codes below, and gives
+exactly step $j$ of the actual program.
+
+To see this, trace a finite derivation of a state or test
+back through its slope operations, for a state using the
+preceding state regardless of the extra test. Each step has
+\[
+                 x'=x+O(r),\qquad y'=\lambda y+O(r)
+\]
+in the forward direction with $0<\lambda\le\lambda_*$.
+The trace starts at $y=x+O(r)$, or at $|x|+|y|=O(r)$ due
+to the full seed or an intermediate start. These are
+the only possible origins by transversality of the
+projections. Set
+\[
+              J_*=\left\lceil\frac{\tau'\log M}{\log(D/P)}
+                         \right\rceil .
+\]
+The last $J_*$ operations alone would give
+$y\le C(x+J_* r)\lambda_*^{J_*}+C r$, contradicting
+\eqref{programs:high}. Here the wedge test at the earlier point
+bounds the input to these operations. Hence the trace is
+shorter, and $x$ throughout differs from the current one by
+$O(J_*r)$. It cannot have started at size $O(r)$.
+Any earlier state on the trace has second coordinate at least
+$y-C r$ by contraction. Thus each auxiliary test trace used
+along it also has length below $J_*$, by exactly the same
+bound, and starts at the correct diagonal.
+
+At each position of these traces, with its own first coordinate
+$u$, the second coordinate differs by at most $C r$ from
+$u$ times the product of the multipliers to that point.
+Indeed multiplication contracts the previous error and
+the new $O(r)$ first-coordinate error is multiplied by a
+product at most one. All products in \eqref{programs:allcodes} through
+time $J_*$ are distinct for distinct tuples $(j,b_1,\ldots,b_k)$
+by the power of two and odd primes. Their separation is
+at least $D^{-J_*}$, and
+\[
+                           M D^{-J_*}\longrightarrow\infty.
+\]
+Starting from the correct program state, induct along its
+trace. Given that the formal product currently represents
+the correct counters, the test product at that position
+must be the very same tuple by separation. The transition
+is therefore correct and gives the next true product.
+This proves the upper estimate, including the final
+transition test. The proof works also with any fixed
+positive factor multiplying the right side of \eqref{programs:high}.
+
+\subsection{Growth interleaved with the checks}
+
+Use a new signal $S$ with no starting rule apart from
+the universal seed. For each transition, from the conjunction
+of $S$ and its transition signal at the same point, give $S$
+at the image
+\begin{equation}\label{programs:scale}
+                 (x,y)\longmapsto (A_e x,A_e\lambda y),
+\end{equation}
+where $e$ is the emitted bit. Impose the same wedge and
+slab at the output. As before this is the fixed geometric
+construction, including the $O(r)$ errors in upper estimates
+and fixed rounding tolerances in lower ones.
+
+For the lower bound let $j$ be the smallest index with
+$a_j\ge 2x/r$, so $x/a_j\le r/2$ and $x/a_j\ge r/(2A_1)$
+when $x\ge r$. Use a starting seed near
+$(x/a_j,x/a_j)$. At step $i$ through $j$ use the nearest
+integer $x_i$ to $x a_i/a_j$ and the nearest integer $y_i$
+to $x_i t_i$. Consecutive points have bounded rounding
+errors in \eqref{programs:scale}. The correct transition is present
+by the preceding lower construction, which works also at
+these smaller positive first coordinates, using $Q_{Kx}$.
+All steps remain in the intended wedge and $S$ reaches
+$(x,y_j)$. By \eqref{programs:speeds},
+\begin{equation}\label{programs:Slo}
+               y_j=x\exp(-j\log D+o(j))+O(1)
+                     = r M^{\sigma+o(1)}\quad(M\to\infty).
+\end{equation}
+For $M$ in any fixed bounded interval $[1,C_0]$ we also
+obtain $y_j\ge c(C_0) r$ for large $r$.
+
+For the upper bound, suppose along a sequence $M\to\infty$
+that an $S$ point has
+\[
+                    y\ge r M^{\sigma+\eps}
+\]
+for some fixed small $\eps>0$. It must have come by
+\eqref{programs:scale}, with an input of first coordinate comparable
+to $x$ and slope satisfying \eqref{programs:high}. Hence its input
+was a true transition, at some time $j-1$. The output
+satisfies
+\[
+                  y=x t_j+O(r),\qquad
+          j\le (1-c_\eps)\frac{\log M}{\Lambda}
+\]
+for some $c_\eps>0$ by \eqref{programs:speeds} and $\delta\Lambda=\log D$.
+
+We justify tracing back exactly the prescribed steps without
+a loss of resolution. If the steps from time $i$ to $j$
+have been identified, the first coordinate $x_i$ on this
+trace is
+\[
+             x_i=x a_i/a_j+O(r)
+\]
+by the geometric sum of inverse scaling errors. Uniformly
+for $0\le i\le j$ this gives
+\begin{equation}\label{programs:room}
+       \log M_i\ \ge\ \Lambda i+c'_\eps\log M,\qquad M_i=x_i/r
+\end{equation}
+for large $M$. Indeed the errors $o(l)$ in $\log a_l$
+for $l\le j$ are uniformly $o(\log M)$, and the additive
+$O(r)$ in $x_i$ is then negligible. The second coordinate
+at this input is $x_i t_i+O(r)$ with a uniform constant
+from the static transition test. In particular its slope
+is much larger than $M_i^{-\tau}$ by \eqref{programs:room},
+$t_i\ge D^{-i}$ and $\tau\Lambda>\log D$.
+
+This $S$ point cannot be a seed or intermediate start.
+If supplied by another scaled step, the predecessor again
+passes \eqref{programs:high} and its transition must have been at
+some true time $l$ by Section~\ref{programs:static}. The resulting
+slope agrees with $t_{l+1}$ to $O(1/M_i)$. But among the
+$t_h$ only $t_i$ can have this agreement with $t_i$,
+since they decrease by factors at most $\lambda_*<1$
+and $M_i t_i\to\infty$ uniformly. Therefore $l+1=i$,
+establishing the induction and making the final backward
+step from $i=0$ impossible. This proves the claimed
+upper bound for $S$.
+
+Finally from $S$ fill downwards in $y$ with the half-space
+guard $y\ge0$, and take also the reflected range, constructed
+by the same rules with the $y$ coordinate reversed.
+Apply $x\ge-r$ and the slab guard $|z|\le r$, and extend
+within that slab. The extra seeds affect only $|x|\le r$
+and are covered by $|y|\le C(x+2r)$. This gives $J$
+as required and proves Proposition~\ref{programs:cusp}. \qed
+
+\section{Prescribing the number of changes of color}\label{programs:color}
+
+We give a construction for any $\omega\in\clD\cap(0,1)$.
+It is only needed for $q>1$. We use two signals $B_0,B_1$
+allowing the respective colors at $(x,y,z)$.
+At a fixed $x$ consider a traverse in unit increases of $y$
+from zero to $x$. For $x$ large relative to $r$, the rules
+will require about $(x/r)^\omega$ changes between these colors.
+
+\begin{programslemma}\label{programs:colors}
+For each $\eps>0$ the two signals can be chosen by a single
+construction independent of $\eps$ with these properties.
+\begin{enumerate}
+\item Even ignoring $W$, any coloring by allowed colors
+on the integers $r\le y\le x-2r$ requires at least
+$M^{\omega-\eps}$ changes for sufficiently large $M=x/r$.
+Here a color counts as allowed if it occurs for any $|z|\le r$.
+\item If $W$ fills $Q_{K L}$ and $r\le x\le L$, there is
+a coloring on $0\le y\le x$ with at most
+$C_\eps M^{\omega+\eps}$ changes, using colors present
+simultaneously at all $|z|\le r$. This holds for large $r$.
+\end{enumerate}
+\end{programslemma}
+
+\begin{proof}
+Choose an integer $m$ sufficiently large that
+\[
+         \rho=\frac{\log(m-3)}{\log m}>\omega,
+                     \qquad \sigma=1-\omega/\rho\in(0,1).
+\]
+In particular $\sigma\in\clD$, so we have
+Proposition~\ref{programs:cusp}.
+
+Here is a pair of closed subsets $E_0,E_1$ of the unit
+interval. Divide the interval into $m$ equal closed pieces
+numbered $0$ through $m-1$ from left to right. Pieces
+$1,2,3$ are terminal of colors $0,1,0$ respectively.
+In each other piece repeat the subdivision and the same
+choices. Use the closures of all terminal intervals of
+each color. These sets cover $[0,1]$, since any point
+remaining in nested nonterminal intervals is approached
+by terminal intervals of both colors. The interior of
+a terminal interval meets only its own color.
+
+First produce two signals for these sets of slopes without
+enlargement. Start each with its terminal intervals at the
+first subdivision using wedge tests. For each nonterminal
+digit $j$, give each signal also from itself by the
+fixed-coordinate image $t\mapsto(j+t)/m$, imposing
+$0\le y\le x$ as in the earlier tests.
+There is a constant $C$ such that every occurrence of
+color $b$ with $x>0$ satisfies
+\begin{equation}\label{programs:colorup}
+                       \dist(y,xE_b)\le C r .
+\end{equation}
+To check this, for $x$ within $O(r)$ of zero use the wedge
+bound directly. At any other image with input $(u,v)$,
+$u=x+O(r)>0$ and $y=(j u+v)/m+O(r)$.
+The distance in \eqref{programs:colorup} is bounded by
+$\dist(v,u E_b)/m+C' r$ because $(j+E_b)/m\subset E_b$.
+Induction on the finite derivation gives the assertion.
+The converse for lower purposes is that every nearest
+integer to $xE_b$ is supplied, for $x\ge r$ within the
+guarded range. Indeed each point of a terminal interval
+has a finite derivation with bounded rounding shifts at
+each step. At limit points use approximating terminal
+intervals sufficiently close to have rounding discrepancy
+at most one. Allow a further bounded shift at the end.
+All intermediate coordinates have size $O(x+r)$.
+
+Enlarge each of these color signals by the variable width
+of Proposition~\ref{programs:cusp} as follows. Give a signal in the
+$(x,z)$ plane using that proposition with the second
+coordinate replaced by $z$ and the third by $y$.
+Extend it freely in $y$ within $W$. This allows a test
+of $|z|$ against the specified width at $x$ regardless
+of $y$. From an original color point $(x,y,z_0)$,
+$|z_0|\le r$, extend along the line $(0,1,1)$ in both
+directions. Intersect with this width test, then project
+back along the $z$ axis to the slab $|z|\le r$, filling
+the slab there. The resulting signals are $B_b$. By
+\eqref{programs:cup} and \eqref{programs:colorup}, for any $\xi>0$,
+all their occurrences for sufficiently large $M$ satisfy
+\[
+                     \dist(y,x E_b)\le w_+,
+                    \qquad w_+=r M^{\sigma+\xi}.
+\]
+Indeed apply the width bound first with $\xi/2$ to absorb
+fixed constants and the $O(r)$ error. The intermediate
+motions preserve $x$, so their full seeds add no exceptions
+when $x>r$. Conversely at the required $x$ the signals
+fill up to distance
+\[
+                      w_-=c_\xi r M^{\sigma-\xi}
+\]
+from $xE_b$ for all $|z|\le r$, in the required workspace,
+for $0<\xi<\sigma$. Just start the diagonal extension at
+$z_0=0$ and use \eqref{programs:clow}, reducing $c_\xi$ to allow
+rounding. All used intermediate points remain in a fixed
+multiple of the range $x$, since we need the extension
+only to distances at most $x$.
+
+For the first assertion take the largest integer $j\ge0$
+with $x m^{-j}\ge 16m w_+$, taking $\xi<1-\sigma$.
+For each of the $(m-3)^j$ nonterminal intervals at depth
+$j$ the three terminal children have lengths at least
+$16w_+$ in the $y$ coordinate. Their centers rounded to
+integers force the three colors $0,1,0$ since their distance
+from the other closed set exceeds $w_+$. These centers are
+inside the prescribed range $[r,x-2r]$ for $M$ large
+(by the choice of terminal digits). The count is at
+least a fixed multiple of
+\[
+                   (x/w_+)^\rho=M^{\omega-\rho\xi}.
+\]
+For the second assertion stop instead at the first depth
+$j$ with $x m^{-j}\le w_-$. Each remaining interval can
+be covered by one color, since it contains points of that
+color before enlargement. Each earlier terminal interval
+likewise needs only one color. Assign endpoints consistently
+to one adjacent interval. There are $O((m-3)^j)$ intervals
+in all since $m-3>1$. This is at most a constant times
+$1+(x/w_-)^\rho=1+C M^{\omega+\rho\xi}$. Both assertions
+follow on taking $\rho\xi<\eps$.
+\end{proof}
+
+\section{Growth along the first axis}\label{programs:advance}
+
+We now specify the remaining rules and check both volume
+bounds. The construction has $I$ as in Section 2. Alongside
+it use $G$ and $A$, always with the rules
+\begin{align}
+ A(x,y,z)&\ \longleftarrow\ G(x,y,z+1),G(x,y,z-1),\label{programs:switch}\\
+ A(x,y,z)&\ \longleftarrow\ A(x-1,y-1,z),A(x-1,y+1,z),\label{programs:advanceA}\\
+ I(x,y,z)&\ \longleftarrow\ A(x,y,z),\ [|y|\le r].
+                                                           \label{programs:acceptI}
+\end{align}
+Brackets denote the slab signal constructed from the
+universal seed, guarded by $W$ as in Section 2. Use also
+the exact half-space test $x\ge-r$ when making $I$.
+Here and below the parameter $r$ in a test is supplied
+by the initial set alone. No rule refers to the value
+of $r$. The two rules for $A$ do not need a guard.
+The extra rules for $G$ in each case leave all three
+signals inside $|z|\le r$ by induction on the derivations.
+In particular these rules and \eqref{programs:acceptI} give
+the restrictions on $I$ assumed in Section 2.
+
+At any position write $s=r-|z|$. In tracing a derivation
+back through \eqref{programs:switch} we may choose the prerequisite
+with $s$ smaller by one. Through \eqref{programs:advanceA} we may
+trace in the direction of increasing $|y|$, gaining one
+in $|y|$ and losing one in $x$. These facts will give
+an upper bound on every finite derivation, even if the
+guard $W$ has no known bound yet. Once $I$ is confined
+to $Q_L$, its workspace is bounded by $Q_{C L}$, as are
+all guarded signals and their fixed displacements. The
+remaining signal $A$ is also bounded by such a cube,
+since $x+|y|$ cannot increase under \eqref{programs:advanceA}
+and $x$ cannot decrease. Conversely when $I$ reaches
+$(x,0,0)$ for $0\le x\le L$, $W$ alone contributes order
+at least $L^3$ to the count. Fix $K$ sufficiently large
+for all the preceding uses, including fixed multiples
+of $x$ in the projections and tests. The upper constants
+in the geometric tests do not use $K$.
+
+\subsection*{The case $0<q<1$}
+
+Take $\sigma=1-q$ and $J$ from Proposition~\ref{programs:cusp}.
+Give $G$ from $I$ at the same point, and from
+\[
+        G(x,y,z)\ \longleftarrow\ G(x,y\pm1,z),J(x,y,z),
+\]
+where the two signs denote separate rules. Thus every
+$G$ requires an $I$ at the same $x,z$, possibly at a
+different $y$, including the case of a seed.
+Given $0<\eps<\min(q,\sigma)$,
+\[
+              |y|\le C_\eps r(1+x_+/r)^{\sigma+\eps}
+                               \qquad\text{on }G,
+\]
+where $x_+=\max(x,0)$. This follows from the upper
+width bound and the fixed linear bound for $x/r$ bounded.
+
+Trace an $I$ point backwards until a seed, repeatedly
+using the choices of predecessors above, and following
+$G$ back to $I$ at the same $x,z$ when necessary.
+A segment tracing $A$ ends either at its own seed, in
+which case it started at $x\le2r$, or at a switch.
+In the latter case writing $x'$ for the previous $I$
+coordinate reached via the switch,
+\[
+                  x'\le x\le x'+C_\eps r(1+x'_+/r)^{\sigma+\eps}.
+\]
+The difference of $(1+x_+/r)^{q-\eps}$ from its value
+at $x'$ is bounded above by a constant, by concavity
+and $(q-\eps)-1=-(\sigma+\eps)$. There are at most $r$
+switches. Thus every activation of $I$ satisfies
+\begin{equation}\label{programs:Iup}
+                 1+x_+/r\le C_\eps(1+r)^{1/(q-\eps)}.
+\end{equation}
+
+For the other direction start with $X_0=r$. Suppose
+$I$ is on for $0\le x\le X_j$, $y=0$, $|z|\le r-j$.
+Its workspace supplies the entire computation needed
+at $x=X_j$. Thus $G$ fills the $y$ interval of half-width
+\[
+             w_j=\lfloor c_\eps r(X_j/r)^{\sigma-\eps}\rfloor
+\]
+in each of these layers, by propagation through $J$.
+By \eqref{programs:switch} and \eqref{programs:advanceA}, $I$ satisfies
+the next induction statement with $X_{j+1}=X_j+w_j$.
+This uses only already available workspace for
+\eqref{programs:acceptI}, since we can take $w_j\le X_j$.
+The increments of $(X_j/r)^{q+\eps}$ are bounded below
+by a positive constant for large $r$, using the derivative
+on $[X_j/r,2X_j/r]$ and the half-width formula.
+Consequently $X_r/r\ge c'_\eps r^{1/(q+\eps)}$.
+Together with \eqref{programs:Iup} and the volume comparison by
+$W$, this proves \eqref{programs:target} in this case.
+
+\subsection*{The case $1<q<2$}
+
+Take $\omega=q-1$ and the two color signals of
+Lemma~\ref{programs:colors}. To supply $G$ at a new $x$, require
+a traverse from the initial slab around $y=0$ to the
+diagonal $y=x$. For $b=0,1$ the traverse signals $U_b$
+use the following rules, each with the additional input
+$B_b(x,y,z)$.
+\begin{align*}
+ U_b(x,y,z)&\ \longleftarrow\ I(x,y,z),\\
+ U_b(x,y,z)&\ \longleftarrow\ U_b(x,y-1,z),\\
+ U_b(x,y,z)&\ \longleftarrow\
+              U_{1-b}(x,y-1,z+1), U_{1-b}(x,y-1,z-1).
+\end{align*}
+At either $U_b$ with the extra test of the plane $y=x$
+release a signal at the same site. For the plane test
+use just steps $(1,1,0)$ and $(0,0,1)$ and their negatives,
+so its outside error is at most $2r$ in $y-x$. Propagate
+the released signal along $y$ in both directions with
+guard $W$. It supplies $G$ in the slab $|y|\le r$.
+All extra motions preserve $x$ and stay within $|z|\le r$,
+including the possible seed activations. These rules
+complete the construction.
+
+To bound $I$, trace back as before. A switch now reaches
+a $G$ at $x'$ with $0\le x-x'\le r$, by the $y$ bound
+on $G$. If $x'>r$, the release requires $U_b$ within $2r$
+of $y=x'$. Trace that signal back, always decreasing $s$
+when a color change is used. The $y$ coordinate decreases
+by one per such step or continuation in the same color,
+until a starting $I$ is reached. At $x'>r$ no universal
+seed can interrupt this trace. The required color along
+the trace is always allowed at the corresponding $y$
+by the gate. Thus, counting the switch itself, at least
+\[
+               c_\eps(1+x'_+/r)^{\omega-\eps}
+\]
+units of $s$ are used in this part of the trace, for
+$0<\eps<\omega$, by Lemma~\ref{programs:colors}. Bounded $x'/r$
+only requires counting one. At $x'\le r$ we may stop
+since $x\le2r$. The increase in $(1+x_+/r)^{q-\eps}$
+from its value at $x'$ is bounded by a constant times
+this expenditure, using $x\le x'+r$ and $q-1=\omega$.
+Telescoping proves \eqref{programs:Iup} for this case also.
+
+For the lower bound start again at $X_0=r$. If $I$
+is on for $0\le x\le X_j$, $y=0$, $|z|\le l_j$ with
+$l_j\ge0$, the workspace permits the coloring at $x=X_j$
+from Lemma~\ref{programs:colors}. Use that coloring to traverse
+$y=0,\ldots,X_j$. A change requires both adjacent layers
+and uses one unit of the available half-width $l_j$.
+All other steps preserve it. The release then gives $G$
+on $|y|\le r$ in the remaining layers, at that same $x$.
+Allow one more layer for \eqref{programs:switch}. We can therefore
+take $X_{j+1}=X_j+r$ while decreasing $l_j$ by at most
+$C_\eps(1+j)^{\omega+\eps}$, whenever this much remains.
+Start from $l_0=r$. The sum of these costs through $J$
+steps is at most $C'_\eps J^{q+\eps}$, so we can take
+$J=\lfloor c'_\eps r^{1/(q+\eps)}\rfloor$ with a suitable
+constant. The resulting lower bound and \eqref{programs:Iup}
+prove \eqref{programs:target}.
+
+In both cases the uniform upper bounds imply finite closure
+for all large $r$ and hence for all $r$ by monotonicity.
+The volume estimates give
+\[
+       \lim_{r\to\infty}\frac{\log N(r)}{\log r}
+                 =3(1+1/q)=3\beta .
+\]
+By [Part~\ref{part:circuits}, Theorem 1] this completes the proof of
+Theorem~\ref{programs:main}. \qed
+\endgroup
+
+%%%% sweeps
+\begingroup
+\providecommand{\Z}{}\renewcommand{\Z}{\mathbb Z}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\eps}{}\renewcommand{\eps}{\varepsilon}
+\providecommand{\clD}{}\renewcommand{\clD}{\mathcal D}
+\setcounter{section}{0}\setcounter{equation}{0}\setcounter{figure}{0}\setcounter{table}{0}
+\part{Nested traversals in cubic sandpiles}\label{part:sweeps}
+
+\noindent\textbf{Summary.} A finite monotone rule system can require a traversal in one
+coordinate for each change of color in a traversal in another.
+The price is paid in the leading coordinate. We use this
+construction and an independent charge for forward steps to
+extend the realization of logarithmic exponents of periodic
+sandpiles in three dimensions.
+
+
+\section{Statement}
+Let $\clD$ be the set of finite limits of computable sequences
+of rationals. In the cubic nearest-neighbor sandpile with
+threshold six and a stable periodic background write $T_n$ for
+the set toppled from $n$ chips added at zero. We require finite
+stabilization for all $n$.
+\begin{sweepstheorem}
+The set of finite limits of $\log|T_n|/\log n$ in the range
+$(4/3,\infty)$ is precisely $\clD\cap(4/3,\infty)$. Heights
+$0,4,5$ suffice for all realizations in this range.
+\end{sweepstheorem}
+Necessity follows from simulating the stabilization, as
+in [Part~\ref{part:programs}, Section 1]. Fix such a limit $\beta$
+and put
+\[
+           a=\frac{1}{3(\beta-1)}\in(0,1)\cap\clD.
+\]
+The arithmetic preserves membership in $\clD$ since the
+denominator is positive in the limit. By
+[Part~\ref{part:circuits}, Theorem 1], it suffices to realize finite
+monotone rules on $\Z^3$ with finitely many signal types and
+\[
+               N(r)=r^{3+1/a+o(1)}
+\]
+total active signal-position pairs, where all types start
+active on $Q_r=[-r,r]^3\cap\Z^3$ and nowhere else. Each rule
+has a nonempty finite list of input signals at fixed offsets
+which jointly allow activation at its output. There may be
+several alternatives for the same output. Every activation has
+a finite derivation. We take $r$ integral and positive.
+
+A distinguished signal $I$ is confined to $x\ge-r$,
+$|y|,|z|\le r$. Write $M=X/r$ at a prospective maximum
+$X$ of its first coordinate. One way to advance $x$ by one
+erodes a stock of $y$ half-width by about $M^a$. To reset
+this width, two nested traversals require a signal farther
+out in $x$ by about $M^{2a}$. Thus near the overall maximum,
+the available $r$ must pay for about $M^{3a}$. The reverse
+inequality permits further growth. We give all the rules
+and verify that these bounds apply even with all the
+auxiliary signals seeded.
+
+\section{Geometric signals}
+
+Use the construction from [Part~\ref{part:programs}, Section 2]. Here
+and throughout we can require the exact slab and half-space
+conditions on $I$ by extra inputs propagated directly from
+the seed. A signal $W$ obtained from $I$ by three successive
+tapers has the following properties for any sufficiently
+large fixed $K$.
+\begin{itemize}
+\item If $I$ contains $(x,0,0)$ for $0\le x\le X$, $X\ge r$,
+then $W$ contains $Q_{KX}$ for all large $r$.
+\item If $I$ stays inside $Q_X$, $X\ge r$, all of $W$ and
+its construction stay inside $Q_{C X}$.
+\end{itemize}
+Except for the rules constructing $W$ we can and do require
+$W$ at every destination. For upper estimates its presence
+can be ignored. For lower estimates a fixed $K$ suffices.
+The tests $|u|\le r$ for $u=y,z$ are made by propagating
+along the other axes. For $|u-x|\le2r$ propagate along
+the diagonal and the unused axis. These tests imply the
+displayed inequalities exactly, even from intermediate
+seeds, and are available throughout the required part of
+$Q_{KX}$ when the inequalities hold. Indeed for the diagonal
+choose a seed whose two coordinates have the prescribed
+difference, then use diagonal steps and steps along the
+unused coordinate. No rule uses $r$ as a parameter.
+
+For $u=y,z$ use separate copies of the two color signals
+of [Part~\ref{part:programs}, Section 4, Lemma 4] with exponent $a$,
+in coordinates $(x,u)$. Extend freely in the unused
+coordinate with the guard $W$. We state the precise
+form needed here. A color is \emph{allowed} when its signal
+is present.
+\begin{sweepslemma}\label{sweeps:color}
+For every $\eps>0$ the following hold for the same finite
+system.
+\begin{enumerate}
+\item For $M=X/r$ sufficiently large, a coloring of the
+integers $r\le u\le X-3r$ requiring each color to be
+allowed at some $|x-X|\le r$, at any value of the
+unused coordinate, has at least $M^{a-\eps}$ changes.
+\item For $X\ge r$ and $W$ containing $Q_{KX}$ there is
+a coloring of $0\le u\le X$ with at most $C_\eps M^{a+\eps}$
+changes allowed simultaneously at every $r\le x\le X$
+with $X-x\le r$, and every absolute value at most $2X$
+of the unused coordinate. This holds for all sufficiently
+large $r$. The constant $K$ does not depend on $\eps$.
+\end{enumerate}
+\end{sweepslemma}
+\begin{proof}
+Here are details of the small adjustment to the cited lemma.
+Its two closed sets $E_b$ of angles, $b=0,1$, are obtained
+by subdividing $[0,1]$ into $m$ intervals, using the second
+through fourth as terminal intervals of colors $0,1,0$,
+and repeating in the $m-3$ other intervals. Take the closure
+of each union of terminal intervals. Choose $m$ large so
+$\rho=\log(m-3)/\log m>a$ and use the width exponent
+$\sigma=1-a/\rho$ in that construction. For $x/r$ large,
+the signals there allow only
+$\operatorname{dist}(u,x E_b)\le r(x/r)^{\sigma+\xi}$
+for any $\xi>0$. They supply, for all $x\ge r$, every
+integer up to distance $c_\xi r(x/r)^{\sigma-\xi}$ from
+$x E_b$ under the stated guard and seed assumptions.
+Thicken once more by $2r$ in $u$ for the lower assertion:
+from $|v|\le r$ in the unused coordinate $v$, propagate
+along $(\Delta u,\Delta v)=(1,1)$ in both directions to the
+same slab, then extend freely in $v$. The initial signals
+are available throughout the slab. A start in the seed on
+this extra line at $x\le r$ does not affect the upper
+assertion for large $M$.
+
+Since $|x-X|\le r$ changes $xE_b$ by at most $r$ in
+Hausdorff distance, the union for the first assertion
+lies within $C r M^{\sigma+\xi}$ of $X E_b$. The common
+colors for the second assertion include each integer
+within $c'_\xi r M^{\sigma-\xi}$ of $X E_b$, for
+$0<\xi<\min(\sigma,1-\sigma)$, using $x\ge X/2$.
+This proves the lemma by the same subdivision count.
+In detail, for the first part stop at the largest depth
+$j$ with $X m^{-j}\ge 16m C r M^{\sigma+\xi}$. Each of
+$(m-3)^j$ remaining intervals has three terminal
+children with centers forcing colors $0,1,0$, even after
+rounding. Those centers lie in the stated range. For
+the second part stop at the first depth with
+$X m^{-j}\le c'_\xi r M^{\sigma-\xi}$. Each remaining
+interval can take just one color, as can each earlier
+terminal interval, giving $O((m-3)^j)$ changes.
+Take $\rho\xi<\eps$ in both arguments.
+\end{proof}
+
+\section{Rules}
+
+In a traversal in $u$ each step increases $u$ by one,
+starting from the slab $|u|\le r$ and finishing at
+$|u-x|\le2r$. There are two signals, indexed by the
+current color. Starting, continuing and changing to a
+color always require its allowed-color signal at the
+destination. A finish, for either color, gives a separate
+signal there which can propagate in both directions of
+$u$ and can be read at $|u|\le r$. This return does not
+change any other coordinate. All specified conditions
+are just extra inputs. We now give the three traversals.
+\begin{enumerate}
+\item \textbf{Advance.} A $z$ traversal starts at $I$.
+Continuation takes the same color from $z-1$. A change
+takes the opposite color from both $(x,y-1,z-1)$ and
+$(x,y+1,z-1)$. The return signal is $A$. Use the rule
+\[
+ I(x+1,y,z)\ \longleftarrow\ A(x,y-1,z), A(x,y+1,z)
+\]
+with $|z|\le r$. Thus even if no color change is needed,
+one unit of $y$ half-width is spent.
+\item \textbf{Reset.} A $y$ traversal starts at $I$,
+and its two signals $B_b$ are read and produced only at
+$|z|\le r$. Continuation takes $B_b$ from $y-1$. A
+change to $B_b(x,y,z)$ requires $C_{1-b}(x,y-1,z)$,
+defined below. On finishing the $y$ traversal, its
+return supplies $I$ at the same point in $|y|,|z|\le r$.
+\item \textbf{Inner traversal.} For each $b$ a separate
+$z$ traversal starts at $B_b$. Continuation takes the same
+inner color from $z-1$. A change takes the opposite inner
+color from $(x+1,y,z-1)$. Its return is $C_b$.
+\end{enumerate}
+Every occurrence of $I$, including via a reset, is subject
+to its initial restrictions. The intermediate color signals
+in the advance also stay within $|y|\le r$ by induction.
+All motions are finite lists of rules with fixed offsets.
+
+\section{Two estimates}
+
+For the upper bound consider any new positive record $X$
+of $I$ in an order of activations respecting the rules.
+For example order by minimum derivation depth, breaking
+ties arbitrarily. All signals up to any depth involve
+only finitely many positions. Assume $M=X/r$ large,
+and take $0<\eps<a$. Trace the record backwards while
+the current $I$ is at $X-r\le x\le X$. Each advance
+reduces $x$ by one. Follow the prerequisite with larger
+$|y|$, and in the advance traversal follow that choice
+at every color change. The $x$ of this traversal is
+fixed. While it lies in $[X-r,X]$ the trace must pass
+through every $z$ from $X-3r$ down to $r$ and has at
+least $M^{a-\eps}$ changes by Lemma~\ref{sweeps:color}. A
+return cannot start spuriously at these first coordinates,
+since $X-r>r$. Thus at most
+\[
+                       r/M^{a-\eps}
+\]
+such advances can be traced before encountering a reset.
+In particular one must encounter it before exhausting
+even $r$ advances. No seed is possible there.
+
+Trace that reset. At a change of its outer color follow
+the return $C_b$ back through the inner traversal. Each
+inner change increases $x$ by one in the backward trace.
+This tracing from the reset is nondecreasing in $x$.
+It cannot exceed $X$ since it must finish at an earlier
+$I$ (no initial seed is possible at $x>r$). Thus
+Lemma~\ref{sweeps:color} applies to the entire outer coloring,
+and to each of the inner ones. At least $M^{a-\eps}$
+outer changes are required, with at least that many
+inner changes each. Consequently
+\[
+                     M^{2(a-\eps)}\le r/M^{a-\eps}.
+\]
+We have proved $X/r\le C_\eps r^{1/(3(a-\eps))}$,
+uniformly for all records. Therefore every signal is
+bounded by the workspace comparison, and $N(r)$ is
+finite and at most $C'_\eps r^{3+1/(a-\eps)}$.
+
+Conversely suppose $I$ is present at $(x,0,0)$ for
+$0\le x\le X$, starting with $X=r$. Set
+$H=\lceil C_\eps M^{a+\eps}\rceil\ge1$, taking the
+constant large enough for the second part of
+Lemma~\ref{sweeps:color}. We show that we can add $(X+1,0,0)$
+provided
+\[
+                          (H^2+1)(H+1)\le r.
+\]
+Prescribe the common coloring in $y$ over $0,\ldots,X$
+and the common coloring in $z$ there. Starting from
+$(X,0,0)$ run the reset using the former coloring.
+At each outer change run the inner traversal from
+$z=0$ through $X$ using the latter, returning to $z=0$.
+The first coordinate decreases by one per inner change.
+The total decrease $p$ is at most $H^2$. If $X-H^2\ge r$,
+all required colors are available, and all finishes meet
+the diagonal tests since $p\le r$. Thus $I$ fills
+$|y|\le r$ at $x=X-p$, $z=0$. If $X-H^2<r$, just
+use the seed row $x=r$ with that full width instead.
+
+From this full row one can perform at most $H^2+1$
+required advances to get to $X+1$. Each is started at
+$x\le X$. Use the prescribed common $z$ coloring in
+each, going to $z=X$ and back to zero for every $y$
+in the remaining range. Every change loses one unit
+at each end of the interval of available $y$ values,
+and the last rule of the advance loses another. Thus
+a half-width of at most $H+1$ per advance suffices.
+All these uses lie within the workspace from $X$.
+This proves the induction. It applies through
+$X=\lfloor c_\eps r^{1+1/(3(a+\eps))}\rfloor$ for
+a sufficiently small positive $c_\eps$ and large $r$.
+The resulting $W$ alone gives
+$N(r)\ge c'_\eps r^{3+1/(a+\eps)}$. Letting $\eps$
+tend to zero in the two estimates proves the theorem.
+\qed
+\endgroup
+
+%%%% powers
+\begingroup
+\providecommand{\Z}{}\renewcommand{\Z}{\mathbb Z}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\eps}{}\renewcommand{\eps}{\varepsilon}
+\providecommand{\clE}{}\renewcommand{\clE}{\mathcal E}
+\providecommand{\ind}{}\renewcommand{\ind}{\mathbf 1}
+\setcounter{section}{0}\setcounter{equation}{0}\setcounter{figure}{0}\setcounter{table}{0}
+\part{Two-sided power bounds for cubic sandpiles}\label{part:powers}
+
+\noindent\textbf{Summary.} We characterize the possible exponents above $4/3$ for
+two-sided bounds by a pure power. The condition on the exponent
+is computation to error $1/k$ in time $\exp(O(k))$. The main
+construction uses rectangular arrays of space and time indices
+in the plane of two transverse coordinates. Their numbers of
+rows and columns increase geometrically while their diameters
+decrease geometrically. One finite monotone rule system supports
+all these computations, with a precision estimate even when
+all signals start present in a large cube.
+
+
+
+\section{The condition on a power}
+
+Let $\clE$ be the set of real numbers $s$ for which some
+deterministic Turing machine on input $k\ge1$ returns a
+rational $s_k$ with
+\[
+           |s_k-s|\le 1/k
+                 \quad\text{in time at most }\exp(O(k)).
+\]
+Use unary input and binary integers for the output numerator
+and denominator. Equivalently one can use accuracy $2^{-j}$
+in time $\exp(O(2^j))$ by rounding $k$ up to a power of two.
+The set is closed under rational operations with nonzero
+denominators. Indeed one can use accuracy $1/(Ck)$ for
+sufficiently large fixed $C$, using local Lipschitz bounds and
+performing polynomially many bit operations in the lengths
+of the input rationals. Logarithms of positive integers are
+in $\clE$, by the convergent series in [Part~\ref{part:programs}, Section 1].
+
+Consider stable periodic heights $h:\Z^3\to\{0,\ldots,5\}$,
+one chip sent to each nearest neighbor on toppling at height
+at least six. Require finite stabilization for every addition
+of $n$ chips at the origin, and write $T_n$ for the set
+of sites that topple.
+
+\begin{powerstheorem}\label{powers:main}
+For every finite $\beta\ge4/3$, the existence of such a
+background with
+\[
+                         |T_n|=\Theta(n^\beta)
+\]
+is equivalent to $\beta\in\clE$. For sufficiency one can
+use just the heights $0,4,5$. Necessity holds without
+the lower cutoff on $\beta$.
+\end{powerstheorem}
+
+This differs from the condition for a logarithmic exponent,
+which in this range allows all limits of computable rational
+sequences [Part~\ref{part:programs}, Theorem 1], [Part~\ref{part:sweeps}, Theorem 1],
+with $4/3$ supplied by [Part~\ref{part:circuits}, Theorem 2].
+For instance, even among computable reals there are numbers
+outside $\clE$. Enumerate machines with positive integer
+time constants, running the $j$-th pair on $k_j=12\cdot4^j$
+for at most $2^{C_j k_j}$ steps, $j\ge1$. Treat failure
+to return a rational as returning zero. Starting with $s_0=2$,
+choose $s_j$ from $s_{j-1},s_{j-1}+4^{-j}$ to be farther
+from this output, resolving ties arbitrarily by a fixed rule.
+The limit is computable, but its distance from the $j$-th
+output is at least $(1/2-1/3)4^{-j}>1/k_j$.
+Every proposed algorithm in the definition has a sufficiently
+large clock included in this enumeration.
+
+\paragraph{Necessity.}
+The number of individual topplings can be bounded by a
+polynomial in $n+|T_n|$. Indeed the origin, all sites toppled and all their neighbors
+are at distance at most $|T_n|+1$ from zero by tracing first
+topplings back to the source. Each toppling increases the
+sum of squared distances of chips by six, counting the change
+on this finite set. The chips there number at most
+$n+5(1+7|T_n|)$. So a direct simulation takes polynomial time
+in $n+|T_n|$ even with a sequential list of changed sites.
+Under the two-sided power bounds, the log ratio differs from
+$\beta$ by at most $C/\log n$ for $n\ge 2$ with $T_n$ nonempty.
+Use $n=2^{c k}$ with sufficiently large fixed $c$. Both the
+simulation and approximation of the ratio to error $1/(2k)$
+take time $\exp(O(k))$. For example reduce the arguments of
+logarithms to $[1,2]$ by powers of two, then use the series
+of [Part~\ref{part:programs}, Section 1], whose argument is at most $1/3$ in absolute value.
+The constants can be built into the machine.
+
+\paragraph{Sufficiency.}
+For $4/3$ the case $m=4$ of [Part~\ref{part:circuits}, Theorem 2]
+suffices. For $\beta>4/3$ we use the construction of
+[Part~\ref{part:sweeps}], proving the following stronger width estimates
+than those needed there. We give details about the rules
+because the desired bounded multiplicative error requires
+substantially more computational time than a logarithmic limit.
+
+\section{Computations at decreasing scales}
+
+We use finitely many monotone rules with finite lists of input
+signals at fixed lattice offsets as in [Part~\ref{part:circuits}, Theorem 1].
+Every signal starts present on $Q_r=[-r,r]^3\cap\Z^3$ and
+every presence has a finite derivation. We use the workspace
+signal $W$ of [Part~\ref{part:programs}, Section 2]. All motions below
+require $W$ at their destinations. For upper implications we
+can ignore this guard. For lower claims at first coordinates
+$0\le x\le L$, $L\ge r$, assume $r$ sufficiently large
+and $W$ present on $Q_{K L}$ with fixed $K$ sufficiently large.
+All the motions will be within this cube.
+
+Here we construct signals at a given $x$ using $y,z$ as
+transverse coordinates. We use rational plane and half-space
+tests and the slabs of [Part~\ref{part:programs}, Section 2]. Thus a
+test is necessary up to an additive $O(r)$ error, and
+sufficient up to any desired fixed rounding tolerance.
+Slabs $|y|\le r$, $|z|\le r$ are available exactly.
+When using just $y$ for data, first store at $|z|\le r$,
+then extend in $z$ as needed. The two transverse coordinates
+can be interchanged. Distinct operations always have private
+intermediate signals, and a union of finitely many cases uses
+one rule for each alternative. We can perform a rational scaling $y\mapsto
+c y$ with errors $O(r)$, attaining any desired fixed rounding
+tolerance in the lower construction, keeping $x$ \emph{exactly}
+fixed. In fact the auxiliary projection uses the plane $z=y$
+followed by motion in direction $(\Delta y,\Delta z)=(c-1,-1)$,
+clearing denominators and ending at $|z|\le r$. We also
+use such motion from a specified $z$ to add a fixed rational
+multiple of $z$ to $y$. Bounded shifts in the transverse
+coordinates at the end are allowed. These are the projection
+rules of the cited section. All shifts and motions of data
+in this section have zero first coordinate, apart from the
+construction of the independent plane and half-space tests.
+In particular for $x>r$ there is no direct seed on any of
+these data channels.
+
+\begin{powerslemma}\label{powers:bits}
+Suppose $b_j$, $j=0,1,\ldots$, takes values in a fixed
+finite alphabet and is computable from unary $j$ in time
+$\exp(O(j+1))$. There is an even integer $F$ such that
+for any integer $D\ge64$ we can form signals indexed by this
+alphabet in $|z|\le r$ with the following properties.
+Put $\ell_j=x D^{-j}$.
+\begin{enumerate}
+\item Under the workspace assumption the signal of $b_j$
+is present at $y$ the nearest integer to $\ell_j$ for every
+$j$ and $1\le x\le L$, throughout the slab.
+\item For any $0<\tau<\log D/\log(DF)$ and all sufficiently
+large $M=x/r$, if a signal is present at $y\ge x M^{-\tau}$,
+then $y=\ell_j+O(r)$ for one $j$, and the symbol is $b_j$.
+The assertion still holds with any fixed positive factor
+multiplying the cutoff.
+\end{enumerate}
+\end{powerslemma}
+
+\begin{proof}
+We describe an array for each $j$, with
+$E^j$ columns for space and $F^j$ rows for time,
+where $E,F$ are fixed even integers, $2\le E<F$.
+The array lives in the square
+\[
+                      [\ell_j,2\ell_j]^2
+\]
+of transverse coordinates. For a lower construction round
+positions to nearest integers by a fixed convention.
+No disjointness of the rounded arrays is required for this
+construction. For the upper implication we prove that in any
+well separated array the computation is exact, regardless of
+what happens elsewhere.
+
+\paragraph{The finite computation.}
+On a line of $E^j$ sites use a tape with a finite alphabet,
+a state and head, an initially blank tape and a head at
+the left end. The ends are marked. First determine $j$ by
+halving the marked population of a work track repeatedly until
+one site remains. On each pass retain every other live site
+starting with the first. Use one unary tally mark on another
+track for each $\log_2 E$ halvings, taking $E$ a power of two.
+This takes $O((1+j\log E) E^j)$ time, using sweeps to count
+and write the tallies. The simulated program then computes
+$b_j$ and brings the result back to the left end.
+An ordinary machine can be taken to have one tape, since
+scanning all the tracks for a fixed number of tapes at every
+step costs at most a quadratic increase in time.
+Choose $E$ large enough to hold the simulated computation
+for $j\ge1$, since the number of cells touched is bounded
+by the time plus the input size. Then take $F$ even and large enough
+that $F^j-1$ steps suffice for $j\ge1$, padding with a fixed
+final state. For $j=0$ encode $b_0$ immediately on the
+single site with both end marks. These choices precede $D$.
+One machine step is a local update from three neighboring
+tape symbols including any head and state. A cell reads
+any incoming head from its neighbors and rewrites its own
+symbol if it held the head. At a missing neighbor use an
+end convention selected by the end mark. Thus the finite
+rectangular array admits entirely local verification by
+forward computation from row zero.
+
+\paragraph{Indexing the rows and columns.}
+Generate a marker at each $\ell_j$ starting from $y=x$
+and repeatedly scaling by $1/D$. In upper estimates every
+marker is within $C r$ of some $\ell_j$, by the geometric
+series of errors. In lower estimates all rounded positions
+are attained. Make the same construction for $z$.
+
+For each transverse coordinate separately use $B=E$ for
+columns or $B=F$ for rows. For index $i$, $0\le i<B^j$,
+use the center
+\[
+              \ell_j\left(1+\frac{i+1/2}{B^j}\right)
+\]
+and its two closed half intervals of length
+$\ell_j/(2B^j)$ on either side. Make separate signals
+for centers and the two kinds of intervals, with flags
+for parity, first, last and the one-cell array. These are
+all finite flags, including both values of each test.
+To see how to generate these sets, express a position
+as $\ell_j(1+u)$ for $0\le u\le1$. Start with the
+one-cell data at $j=0$ from the rational tests. Recursively
+apply, for $d=0,\ldots,B-1$,
+\begin{equation}\label{powers:refine}
+  u\longmapsto \frac{d+u}{B},\qquad
+  Y\longmapsto\frac{Y+(B+d-1)\ell_j}{BD},
+                          \quad Y=\ell_j(1+u).
+\end{equation}
+The new index is $d B^j+i$. Thus the new first flag
+requires the old first flag and $d=0$, with the analogous
+last test. For parity use the old parity when $j>0$,
+and that of $d$ at the first refinement.
+
+For implementation with $Y=y$, extend at fixed $y$ to the
+marker in $z$, requiring $z\le y\le2z$ there up to
+the plane test errors. Add $(B+d-1)z$ to $y$ by the
+projection above, then scale by $1/(BD)$. For $Y=z$
+exchange the axes. The required interval data include
+every integer between rounded endpoints, by induction.
+In fact each exact target is the image of a source in the
+previous interval. Rounding that source and the marker changes
+the required image by a bounded amount, absorbed by the
+fixed allowed shifts. The comparison to the marker also
+allows these rounding errors. These operations realize all
+the tags with the correct lower assertions, even for arrays
+much smaller than a lattice spacing.
+
+For use in the other direction there is a uniform $C$ such
+that each datum at $x>r$ either has $|Y|\le Cr$ or lies
+within $Cr$ of a position with exactly the stated flags in
+some true array. Here is the induction. With $Z$ the chosen
+marker, a step has errors bounded by $C_0r$ in each of
+\[
+       Z\le Y\le2Z,\qquad
+       Y'=\frac{Y+(B+d-1)Z}{BD}+O(r),
+\]
+and $|Z-\ell_k|\le C_0r$ for some $k$. Enlarge $C_0$
+to cover all initial tests. Choose $C\ge 10C_0$.
+If $|Y|\le 10Cr$, the comparison to $Z$ and $D\ge64$
+give $|Y'|\le Cr$. Otherwise the inductive index $j$
+for $Y$ must equal $k$, by the factor $D$ between levels.
+The output error is at most
+$Cr/(BD)+2C_0r/D+C_0r\le Cr$.
+This proves the claim for all finite derivations.
+
+\paragraph{Local communication.}
+On a coordinate axis join consecutive centers $i,i+1$
+by the union of the right half of $i$ and the left half
+of $i+1$. Use a separate signal for each parity of $i$,
+omitting nonexistent pairs using the first and last flags.
+Equivalently use right halves of nonlast cells of that
+parity and left halves of nonfirst cells of opposite parity.
+To pass a symbol to the next center, start a signal at the
+first center, move by units along this axis in the union
+for its parity and receive at a center of the opposite
+parity. Keep the other coordinate fixed. The start, every
+motion and reception require the interval-union signal,
+and the start and reception use the appropriate center
+flags. Give the rule allowing reception at the very point
+of emission too when the tests permit it. Leftward
+transmission is the reverse prescription with its own
+signals. At every use of a pair of coordinates require
+the comparison $y/2\le z\le 2y$ with the usual tolerance.
+The passive coordinate must be a center. No passage to
+the next center by jumping over a gap is allowed, as the
+motions are single steps.
+
+At pairs of centers in the first row supply the initial
+symbols by the column flags. At every pair use the current
+symbol and the two symbols transmitted horizontally from
+its neighbors, or the end flags where appropriate, to give
+the prescribed next symbol there. Pass this result up one
+row by a vertical transmission. The actual rule system uses
+one signal per possible symbol in each role, with separate
+rules for the acceptable input triples. Only the first row
+has initialization, and rows past the last are never needed.
+These are finite monotone rules. Under the lower assumptions
+all the indicated passages are possible by the rounded
+interval property. Even coincident rounded centers cause
+no difficulty because a true input remains present regardless
+of extra signals. Induction along the computation gives the
+true result at the leftmost center of the last row.
+
+For the upper claim consider an array where
+\begin{equation}\label{powers:resolve}
+                       x/(DF)^j\ge H r
+\end{equation}
+for a sufficiently large fixed $H$. Each coordinate tag in
+this array is from its stated index to within $Cr$ in
+position, in the sense that no other array can contribute
+a conflicting tag near these positions. Indeed, if a
+coordinate is between $\ell_j/4$ and $5\ell_j$, the
+one-dimensional estimate identifies level $j$. At a pair
+of centers or on a transmission, the comparison test makes
+both coordinates belong to the same level if one is from
+this array. Their center spacings are at least $H r$,
+so a center tag identifies one index. For a given parity
+the connecting intervals have gaps of at least $Hr$
+before errors. Their $Cr$ enlargements neither touch nor
+come within one step. Any received transmission traced to
+its source must have stayed on this same connection, since
+the passive coordinate was fixed and a direct seed is
+impossible. Its emitting center is the required one.
+Consequently induction on row number shows that every
+symbol present there is correct. Within a row the stages
+of sending, computing and passing to the next row have
+distinct signals, so the induction only uses the data
+of that row and earlier ones.
+
+\paragraph{Output.}
+From the leftmost last-row symbol extend horizontally to
+a $y$ marker at fixed $z$, requiring the coordinate
+comparison there. Then extend in $z$ to the slab $|z|\le r$
+and throughout it. This gives the asserted lower presence.
+All rounding, workspace and test constants are fixed,
+independent of the index and of the number of motions.
+In particular each projection starts and ends within
+$O(x+r)$ of zero, and its intermediate points have the
+same bound with a fixed constant, even when many operations
+are used.
+
+For a high output in the statement the marker has
+$\ell_j\ge c x M^{-\tau}$ for some $j$ and a fixed $c>0$,
+since $\tau<1$. This implies \eqref{powers:resolve} for large $M$,
+as
+\[
+                 M (DF)^{-j}
+                    \ge c' M^{1-\tau \log(DF)/\log D}.
+\]
+The comparison at the marker identifies the $z$ coordinate
+with this array, and the emitting pair of centers is itself
+in this array. This proves the upper claim.
+\end{proof}
+
+\section{A power with bounded multiplicative error}
+
+\begin{powersproposition}\label{powers:width}
+For $0<\sigma<1$ in $\clE$, the width signal
+of [Part~\ref{part:programs}, Proposition 2] can be taken to satisfy
+the following estimates with fixed positive constants.
+For $x\ge r$, $M=x/r$, in $|z|\le r$,
+\[
+           \text{presence implies } |y|\le C r M^\sigma.
+\]
+With the lower workspace assumptions it is present for
+$|y|\le c r M^\sigma$, $r\le x\le L$, throughout the slab.
+At all its positions $x\ge-r$ and $|y|\le C(x+2r)$.
+\end{powersproposition}
+
+\begin{proof}
+Set $\eta=1/(1-\sigma)>1$ and take $\eta_i$ approximating
+it to $1/i$ as in the definition of $\clE$. Use
+\[
+ w_j=j+\max\left(\{0\}\cup
+       \{\lfloor(\eta_i-1)i\rfloor:1\le i\le j\}\right),
+                  \qquad b_j=w_{j+1}-w_j .
+\]
+Then $w_0=0$, $w_j=\eta j+O(1)$, and the $b_j$ are
+positive integers in a fixed finite range. Computing all the
+required approximations and floors takes $\exp(O(j+1))$
+time. Use Lemma~\ref{powers:bits}, choosing its $F$ first and then
+$D$ large enough to allow a fixed
+\[
+                  1/\eta<\tau<\log D/\log(DF).
+\]
+
+Use a scaled signal $S$ as in [Part~\ref{part:programs}, Section 3],
+initialized only by the universal seed. The transition
+requires the intersection of $S$ and a symbol $b$ from
+Lemma~\ref{powers:bits}. The new $S$ position is the image
+\begin{equation}\label{powers:scaled}
+                   (x,y)\longmapsto(D^b x,D^{b-1} y)
+\end{equation}
+with the fixed projection and rounding rules of
+[Part~\ref{part:programs}, Section 2], in $|z|\le r$. Impose
+$0\le y\le x$ with the rational tests, and $x\ge-r$.
+In particular every occurrence at $x/r$ large has a
+predecessor and a symbol with $O(r)$ errors in
+\eqref{powers:scaled}. Spurious starts in the projections only
+produce $O(r)$ coordinates. All implicit constants can
+depend on the finite rule set.
+
+For the lower claim use the first $j$ with
+$D^{w_j}\ge 2x/r$. Starting near the seed diagonal, use
+at index $i=0,\ldots,j$ the nearest integer $x_i$ to
+$xD^{w_i-w_j}$ and $y_i$ the nearest integer to $x_iD^{-i}$.
+The initial coordinate is between a positive constant
+times $r$ and $r/2+1$, because the increments $b_i$ are
+bounded. All the transitions are available by Lemma~\ref{powers:bits}
+and bounded rounding shifts in \eqref{powers:scaled}. In particular
+\[
+                y_j=xD^{-j}+O(1)\asymp r M^{1-1/\eta}
+\]
+for all sufficiently large $r$, using $D^{w_j}\asymp M$.
+
+For the upper claim suppose along some sequence of occurrences
+that $y/(r M^\sigma)\to\infty$. Then $M\to\infty$ by the
+wedge. The last transition must have an input passing the
+high-output test of Lemma~\ref{powers:bits}, since its first
+coordinate is comparable to $x$ and
+$y/x\gg M^{-1/\eta}$. Thus the input has the true symbol
+for some $j-1\ge0$, and
+\[
+           y=xD^{-j}+O(r),\qquad
+           M D^{-w_j}\longrightarrow\infty .
+\]
+The second assertion follows from
+$M^{1/\eta}D^{-j}\to\infty$ and $w_j=\eta j+O(1)$.
+
+Trace back as long as the indices agree with this final
+index. At any such $i$ we have
+\[
+  x_i=x D^{w_i-w_j}+O(r),\qquad
+  y_i=x_i D^{-i}+O(r).
+\]
+The first error is uniform by the geometric series of
+inverse scalings. The second is uniform from the separate
+symbol test at the input to each step. Thus $M_i=x_i/r$
+satisfies $M_i/D^{w_i}\to\infty$ uniformly, so
+$D^{-i}M_i^\tau\to\infty$ uniformly too. In particular
+$x_i$ cannot come from a seed or an intermediate spurious
+start. Its predecessor must again pass the high-output
+test. If this predecessor has index $l$, then
+$|D^{-(l+1)}-D^{-i}|\le C/M_i$. The fixed ratio between
+successive powers and $D^{-i}M_i\to\infty$ give $l+1=i$.
+This continues the trace and makes it impossible to have
+the required predecessor at $i=0$. This proves the bound.
+
+Fill from $S$ down in $y$ with the half-space guard
+$y\ge0$ and use also the reflected construction. Impose
+the exact lower $x$ guard and the slab and extend in that
+slab, as at the end of [Part~\ref{part:programs}, Section 3]. Extra
+seeds have $|x|\le r$. This proves the proposition.
+\end{proof}
+
+\section{Completing the realization}
+
+Use $a=1/(3(\beta-1))\in\clE\cap(0,1)$ in
+[Part~\ref{part:sweeps}]. Choose a sufficiently large integer $m$ with
+$\rho=\log(m-3)/\log m>a$, and put
+$\sigma=1-a/\rho$. These operations preserve membership
+in $\clE$. With Proposition~\ref{powers:width} the color construction
+of [Part~\ref{part:programs}, Section 4] and [Part~\ref{part:sweeps}, Lemma 2]
+gives at least $c M^a$ changes in the upper test on reach
+and a common coloring with at most $C M^a$ changes in the
+lower test. Indeed the two distance tolerances about the
+closed color sets scaled by $X$, where $M=X/r$, now have
+orders $rM^\sigma$ on both sides. The extra allowance $2r$
+still absorbs changes of the first coordinate by at most $r$
+as in the cited proof. In the subdivision argument take
+the first depth at which the interval length is below
+a fixed multiple of $rM^\sigma$, or the preceding depth
+for the forced changes with a sufficiently large multiple.
+At either depth the number of remaining intervals is
+comparable to
+\[
+                (M/M^\sigma)^\rho=M^a .
+\]
+Bounded $M$ only requires the common upper bound on changes
+and is covered by increasing its constant.
+
+For clarity, the three traversals and both comparisons of
+[Part~\ref{part:sweeps}, Sections 3--4] use no error beyond these
+estimates. At a first record $X$ of the advancing signal,
+tracing toward smaller $x$ spends at least $cM^a$ units
+of transverse half-width per advance until a reset. This
+reset needs a previous position at least $c'M^{2a}$ farther
+out by two nested traversals. Hence $M^{3a}\le C r$.
+Conversely with $H=\lceil C M^a\rceil$ for the common
+colorings and $C$ large, the sufficient test for advancing
+from $X$ to $X+1$ is $(H^2+1)(H+1)\le r$. This holds up to
+$c r^{1+1/(3a)}$ for large $r$. The workspace upper
+and lower bounds therefore give for the total number of
+active pairs
+\[
+                         N(r)\asymp r^{3+1/a}=r^{3\beta}.
+\]
+The upper argument for records bounds all finite derivations
+for each $r$, hence closure is finite. Apply
+[Part~\ref{part:circuits}, Theorem 1] with its two radii comparable to
+$n^{1/3}$. This proves Theorem~\ref{powers:main}.
+\qed
+\endgroup
+
+%%%% tilts
+\begingroup
+\providecommand{\Z}{}\renewcommand{\Z}{\mathbb Z}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\eps}{}\renewcommand{\eps}{\varepsilon}
+\providecommand{\clE}{}\renewcommand{\clE}{\mathcal E}
+\providecommand{\clD}{}\renewcommand{\clD}{\mathcal D}
+\setcounter{section}{0}\setcounter{equation}{0}\setcounter{figure}{0}\setcounter{table}{0}
+\part{Two nearby rational rates in cubic sandpiles}\label{part:tilts}
+
+\noindent\textbf{Summary.} We give a realization of all finite logarithmic exponents
+strictly above $5/4$ that are limits of computable sequences of
+rationals. We also characterize two-sided power bounds in this
+range. The construction uses several simultaneous tests, each
+requiring motion at two different rational rates with consecutive
+denominators. A change in the leading coordinate on the return
+trip cancels most of the outward gain. The net gain has to pay
+for nested traversals.
+
+
+
+\section{The spectrum above \texorpdfstring{$5/4$}{5/4}}
+
+On $\Z^3$ use the nearest-neighbor sandpile with threshold
+six. Let $T_n$ be the distinct sites that topple after adding
+$n$ chips at zero to a stable periodic background. Require
+finite stabilization for every $n$. Let $\clD$ consist of
+limits of computable sequences of rationals, and $\clE$ of
+reals approximable to error $1/k$ by a deterministic Turing
+machine in time $\exp(O(k))$ on unary $k$.
+
+\begin{tiltstheorem}\label{tilts:main}
+For finite $\beta>5/4$ the following characterizations hold.
+\begin{enumerate}
+\item The limit $\log |T_n|/\log n\to\beta$ is attainable
+if and only if $\beta\in\clD$.
+\item The estimate $|T_n|=\Theta(n^\beta)$ is attainable
+if and only if $\beta\in\clE$.
+\end{enumerate}
+In both cases heights $0,4,5$ suffice.
+\end{tiltstheorem}
+
+Necessity in both cases follows from the simulation arguments
+in [Part~\ref{part:programs}, Section 1] and [Part~\ref{part:powers}, Section 1],
+which have no lower cutoff. Put
+\[
+                    a=\frac1{4(\beta-1)}\in(0,1).
+\]
+This belongs to the same class as $\beta$ for each sufficiency
+claim, since the denominator is positive. All estimates below
+use a parameter $\eps$. For the first claim take every sufficiently
+small $\eps>0$ with \emph{one fixed system}; for the second
+take $\eps=0$. Constants may depend on $\eps$.
+
+We use finite monotone rules in $\Z^3$ with finitely many signal
+types. All types start on in the integer cube $Q_r=[-r,r]^3$.
+At any point a rule can add its output when all its inputs
+at specified offsets are on, with at least one input.
+Different rules for one output are alternatives. Presence
+means a finite derivation. By [Part~\ref{part:circuits}, Theorem 1]
+it suffices to obtain a number of active type-position pairs
+between
+\begin{equation}\label{tilts:target}
+           c_\eps r^{3+3/(4(a+\eps))}
+       \quad\text{and}\quad C_\eps r^{3+3/(4(a-\eps))}
+\end{equation}
+for large integer $r$, with finite closure for all $r$.
+Indeed the transfer uses radii comparable to $n^{1/3}$.
+
+\paragraph{Idea.}
+Write $M=X/r$ near a prospective reach $X$ in $x$. Use an
+integer $D$ of order $M^a$, up to the stated power errors.
+For an advance we increase $x$ by one at a cost of $D$ steps
+in $y$. To return while resetting, use the rate of one unit
+in $x$ for $D+1$ in $y$. Measure progress by
+\[
+                         P=x-y/(D+1).
+\]
+Thus an advance gains $1/(D+1)$, and motion during reset
+preserves $P$ except for additional charges. The total gain
+between resets is $O(r/D^2)$ since the advances stay in a
+slab of width $2r$. A reset must cross a region of order $D$
+changes of color and each change costs $D$ in $x$.
+This accounts for the fourth power. In particular it matters
+that the same $D$ be used throughout. To enforce this with
+positive rules we require tests in \emph{all} of a range of
+bands indexed by $j$, in which $D$ is exactly $B^j$ for a
+fixed even $B$. The hardest necessary bands give the desired
+estimates. Each individual test can choose its own $y$,
+but the final first coordinate must be common.
+
+\section{The geometry of the tests}
+
+Our leading signal $I$ has $x\ge-r$ and $|y|,|z|\le r$.
+All auxiliary operations below take place with the workspace
+$W$ of [Part~\ref{part:programs}, Section 2]. It is obtained by three
+successive tapers from $I$. If $I(x,0,0)$ holds for
+$0\le x\le X$, $X\ge r$, then $W$ contains $Q_{KX}$ for
+large $r$, with $K$ as large a constant as desired. If
+$I$ is inside $Q_X$, all of $W$ and the signals constructing
+it are inside $Q_{C_K X}$. These upper assertions apply to
+any prefix of activations. Require $W$ at every destination
+apart from its own construction, retaining of course the
+universal seeds. For lower estimates we use a fixed sufficiently
+large $K$.
+
+Use also the geometric rules in that section. In particular
+the conditions $x\ge-r$, $|y|,|z|\le r$ separately, and
+$y\ge-r$ are exact tests from the seed by propagation within
+the workspace. The condition $|y-x|\le 2r$ is exact by diagonal
+propagation. Rational planes and half-spaces can be used
+with necessary error $O(r)$ and any fixed desired rounding
+tolerance sufficient. In each use the needed propagation fits
+inside a fixed multiple of the radius, as in the cited construction.
+All auxiliary stages have separate signals except for the
+explicit transmissions.
+
+\subsection{The bands and their counters}
+
+Fix $m=64$ and take an even integer $B$ so large that for
+\[
+       \lambda=\log_m B,\qquad \tau=a/\lambda,\qquad
+                          a+\tau<1
+\]
+the last inequality holds. We take $\eps$ sufficiently small
+that $a+\eps+(a+\eps)/\lambda<1$ as well.
+At $x>0$ put
+\[
+  L_j(x)=x m^{-j},\qquad J_j(x)=[L_j(x),2L_j(x)],\qquad
+              D_j=B^j,\qquad j=0,1,\ldots .
+\]
+These are bands in $z$. Use the one-dimensional indexing
+in the proof of [Part~\ref{part:powers}, Lemma 2] with subdivision base
+$B$ and scale factor $m$, at exactly fixed $x$.
+We recall details and state the implementation consequences.
+
+At level $j$ use $D_j$ equal cells of $J_j(x)$, numbered
+from zero. Have separate tags for centers and either closed
+half of a cell, with both values of flags for first, last,
+parity and being the only cell. Include also the union
+of all the halves as a band signal. The tags contain every
+intended point after rounding, including the full interval
+between rounded endpoints. Conversely at $x>r$, any tag
+is within $C r$ of the correct set with its indicated flags
+at some level, or has $|z|\le C r$. Only a finite alphabet
+is used, without $j$ itself. To recall the construction,
+markers $L_j$ are produced by repeated scaling by $1/m$.
+To send the normalized cell coordinate $u=z/L_j-1$
+to $(d+u)/B$, $0\le d<B$, select the marker $Y=L_j$
+in the other coordinate with the comparison $Y\le z\le2Y$
+and form
+\[
+                    \frac{z+(B+d-1)Y}{Bm}.
+\]
+The new index is $d B^j+i$ from $i$. Thus the flags update
+using only the old flags and $d$, as $B$ is even.
+All projections after the independent initial tests preserve
+$x$ exactly and have errors $O(r)$ with bounded rounding
+attainable. The contractions and the comparison to the marker
+give the tag bounds just stated, by the indexing argument in
+the cited proof. The tags are extended freely in $y$.
+In addition, use a gap signal on the intervals
+$[2L_{j+1},L_j]$ and $[2x,4x]$, with the same necessary
+errors or $|z|\le Cr$. This follows by the same contractions
+on the first interval starting at $[2x/m,x]$, and initial
+rational tests on the second.
+
+Positions of a test are stored in the bands and may extend
+by unit steps in $z$ inside the band signal. All its data
+motions require the band signal, including both starting
+and ending points. Below, a displayed operation with $D=D_j$
+is made in every band. Unit shifts of $x,y$ are ordinary
+rules, with a bounded shift of $z$ allowed for rounding.
+We will use in addition a displacement
+\[
+                         D(v_1,v_2)
+           \quad\text{in }(x,y),\qquad
+         (v_1,v_2)\in\{(0,1),(0,-1),(-1,0)\}.
+\]
+Here is its rule. Enter the first center, and at each
+center make the single step $(v_1,v_2)$, with any shift
+of $z$ of absolute value at most three, requiring a center
+with the same flags at both ends. If last, finish. Otherwise
+transmit to the next center at the new fixed $x,y$.
+For this use the right half of the current cell and the
+left half of the next, with separate unions for each
+parity of the first cell. Use the right halves of nonlast
+cells of this parity and the left halves of nonfirst cells
+of opposite parity. Require the union at each point, including
+the two endpoints. Move only by single steps, allowing also
+immediate reception when both center tests hold at one
+point. Receive at a center of opposite parity in this
+union. Use separate signals before and after the step and
+for the transmission. No extension to the whole band is
+made in the middle of this counter operation.
+
+For lower assertions choose nearest integer centers with a
+fixed tie convention. Each
+changes by at most two before rounding in one $x$ step,
+and the allowed shifts suffice. The true transmissions can
+be made even for coinciding rounded centers. A free shift
+of $x$ by one in the data at a band uses, for example,
+rounded left endpoints of the band. Consequently for every
+$j$ the indicated operations are possible on the desired
+coordinates, in the range of the workspace and with $x$
+remaining positive. Other presences do not hurt this
+assertion.
+
+For an upper assertion let $M=X/r\to\infty$, and fix a
+level $j$, possibly varying with $r$, for which
+\[
+                       X/(mB)^j\gg r,\qquad D_j=o(r),
+\]
+where $\gg$ in this display means that the ratio tends to
+infinity. At $x$ between $X/4$ and any fixed multiple of $X$
+the band is isolated: in $[L_j/2,3L_j]$ only tags from
+that level can occur. Even after the $O(r)$ errors, the distances
+from this band to other bands and the spacings of successive
+centers of this level tend to infinity in units of $r$. No unit
+move within the band signal or bounded shift of $z$ on a
+unit $x$ change can enter the band from another one.
+For a given parity the connections have intervening gaps
+of one cell before enlargement. A transmission into a center
+therefore comes from precisely its preceding center. The
+same-flag step changes no index. Tracing a completed counter
+operation backwards from $x\ge X/3$ in this band thus gives
+exactly $D_j$ steps, ending at a genuine input in the same
+band. This backward assertion needs no a priori bound
+on the number of steps made by the rules. In tracing the first
+$D_j$ steps the $x$ change is at most $D_j=o(r)$, so these
+separation estimates apply throughout, and no underlying
+signal at these coordinates is a seed. All traces use finite
+derivations. The assertion also applies to a fixed number
+of successive such operations and unit shifts.
+
+\subsection{Reading all the tests}
+
+Call the test signal $R_0(x,y,z)$, restricted to $|y|\le r$,
+$x\ge-r$ and the band signal. We give its rules in the next
+section. At fixed $x,z$ extend its success freely in $y$.
+At each $x$ scan upward by units in $z$ at fixed $y$ in the
+seed slab. Start at $|z|\le r$ and finish at the rational
+plane $z=3x$ with its usual tolerance. At every point
+including the start and finish require at least one of
+\begin{enumerate}
+\item success at this $x,z$,
+\item the gap signal,
+\item the width signal in $z$ of exponent $\sigma=1-\tau$.
+\end{enumerate}
+The width signal is that of [Part~\ref{part:programs}, Proposition 2],
+or [Part~\ref{part:powers}, Proposition 3] for two-sided bounds, extended
+in the unused variable. Indeed $\sigma$ is in the corresponding
+class, by closure under arithmetic here and the computability
+of the logarithms at the stated costs. On completion extend
+back in $z$ and supply $I$ in its specified slabs.
+
+We record the precise estimates for this scan.
+For $x\ge r$ write $M_x=x/r$. With the workspace present,
+the width supplies at least
+\[
+                  0\le z\le c_\xi x M_x^{-\tau-\xi},
+\]
+and it can supply only $|z|\le C_\xi x M_x^{-\tau+\xi}$.
+Here and in the rest of the proof, auxiliary small losses
+$\xi$ may be arbitrarily small fixed positives in the first
+claim and zero in the second. Consequently:
+\begin{itemize}
+\item For the lower direction of the proof, at $x\le X$,
+$x\ge r$, it suffices that there be a success at every
+$j$ with $D_j\le C_\eps M^{a+\eps}$, $M=X/r$.
+Indeed, a band with $2L_j$ plus rounding reaching past
+the supplied width must have $m^j\le C_\xi M_x^{\tau+\xi}$
+(up to changing the constant for large $r$).
+Use $\lambda\xi\le\eps$. Success at a single rounded
+point of a band gives the whole rounded band by extension,
+and the gaps are supplied. The scan can start at zero.
+\item Conversely, for $X\le x\le C_*X$ with fixed $C_*$,
+each success of $I$ at large $M$ requires $R_0$ at some
+$y$ in a specific band $j$ with
+\begin{equation}\label{tilts:J}
+          c_\eps M^{a-\eps}\le D_j\le C_\eps M^a,\qquad
+                    X/(mB)^j\gg r .
+\end{equation}
+The same $j$ works throughout this window. Take
+$j=\lfloor(\tau-\eps/\lambda)\log_m M\rfloor-J_0$ for
+a sufficiently large fixed $J_0$. Use $\xi<\eps/\lambda$
+in the first claim and $\xi=0$ in the second.
+Then at the nearest integer to $3L_j(x)/2$ neither a
+gap nor a width signal is possible. The separation in
+\eqref{tilts:J} follows from $a+\tau<1$. The scan must pass
+through this integer since $L_j/r\to\infty$ and the finish
+is at $3x+O(r)$. A spurious scan, return or success
+extension from a seed cannot start at such an $x$.
+\end{itemize}
+
+\subsection{A color test}
+
+Use the two colors of [Part~\ref{part:programs}, Section 4] as in
+[Part~\ref{part:sweeps}, Lemma 2], in $y$ at fixed $x$, extended in $z$,
+with target exponent $a$. We spell out the version for
+changing $x$. Choose $l$ large with $\rho=\log(l-3)/\log l>a$.
+Use exponent $1-a/\rho$ for the color broadening, using
+[Part~\ref{part:powers}, Proposition 3] for this width in the second
+claim. Put $\kappa=a/\rho<1$.
+The two closed sets $F_b$ of angles in $[0,1]$ are formed
+by dividing into $l$ equal intervals, terminating the second
+through fourth with colors $0,1,0$ in order and repeating
+in the others, and taking closures of the unions of the
+terminal intervals of each color. At $x\ge r$, presence of
+color $b$ requires
+\[
+             \operatorname{dist}(y/x,F_b)
+                         \le C_\xi M_x^{-\kappa+\xi}.
+\]
+Under the workspace assumption the color is supplied if
+the same distance is at most $c_\xi M_x^{-\kappa-\xi}$.
+These are exactly the upper and lower distance estimates
+in the cited constructions, before counting changes.
+\begin{tiltslemma}\label{tilts:colors}
+The following hold for large $r$.
+\begin{enumerate}
+\item For $x$ in $[r,C_*X]$, there is one coloring of
+$[0,1]$ with at most $C_\eps M^{a+\eps}$ changes whose
+color at $y/x$ is always supplied, assuming the workspace.
+\item For $X/3\le x\le C_*X$ with $M\to\infty$,
+a sequence of allowed colors at positions whose ratios
+$y/x$ go from $o(1)$ to $1+o(1)$ with successive differences
+bounded by $C r/X$ must have at least $c_\eps M^{a-\eps}$
+changes.
+\end{enumerate}
+\end{tiltslemma}
+\begin{proof}
+Use the common lower tolerance $c'_\xi M^{-\kappa-\xi}$
+and the union upper tolerance $C'_\xi M^{-\kappa+\xi}$.
+For the first part stop when a remaining interval fits
+within the common tolerance in length. Such an interval
+can be assigned just one color, since it contains points
+of that color. Keep the earlier terminal colors, assigning
+endpoints to one of the adjacent pieces. The number of
+pieces is $O_\xi(M^{\rho(\kappa+\xi)})$.
+
+For the other direction stop at the last depth with
+interval length at least $32 l C'_\xi M^{-\kappa+\xi}$.
+Within each remaining interval the middle halves of the
+three specified terminal children force the colors $0,1,0$.
+One may count just the remaining intervals inside the first
+child of the original interval and then inside its last
+child, both nonterminal. These are bounded away from both
+zero and one. For large $M$ their forced subintervals are
+much longer than $r/X$, so all the indicated visits are
+necessary, in order along a subsequence. The count is at
+least $c_\xi M^{\rho(\kappa-\xi)}$. Choose $\rho\xi\le\eps$,
+with $\xi<\min(\kappa,1-\kappa)$.
+\end{proof}
+
+\section{Rules for one test}
+
+All the following instructions run in the bands described
+above. They use no index as a rule parameter. The formulas
+refer to a band with $D=D_j$, using the counter operation
+and ordinary unit shifts. Throughout use $x\ge-r$ and
+$y\ge-r$ at the data positions. At all positions of $R_0$
+require also $|y|\le r$. Each multistep operation has its
+own intermediate signals, and all of them are guarded as in
+the band construction. Free extension inside a band does
+not alter $x$ or $y$.
+
+\begin{enumerate}
+\item From $R_0$ at $(x,y)$ one may give $R_0$ at
+$(x+1,y+D)$, or at $(x-1,y)$. Call the first an advance
+and the second a retreat.
+\item One may start an outward passage at $R_0$, storing
+no previous color initially. At a current position $(x,y)$
+choose an allowed color in the preceding color test.
+Move to
+\[
+                  (x+1-D b,\ y+D+1)
+\]
+where $b=1$ if there was a previous color and it differs
+from this one, and $b=0$ otherwise. Store the chosen color.
+Only the initial outward signal, before any step, can have
+the flag for no previous color. One may finish this passage
+at $|y-x|\le 2r$ and begin the return there.
+\item On return move as many times as desired by
+$(-1,-D-1)$. A return signal can give $R_0$ there subject
+to its guards. This completes a reset.
+\end{enumerate}
+For definiteness, in a step with several summands do the
+positive unit $x$ shift first if present, then the $y$
+motion, then any decrease of $x$. The colors are tested
+before the step, including before any shift.
+
+A cycle between successive positions of $R_0$ through an
+outward passage and return has net change $-D$ in
+$P=x-y/(D+1)$ per change of color. A retreat loses one,
+an advance gains $1/(D+1)$. These identities are exact,
+whatever the endpoints of a reset in the $y$ slab.
+In the upper estimates it is important to know which
+predecessor gives each displacement. For a backward trace
+within the separated band, follow the data input in each
+rule, through any extensions at fixed $x,y$. By the counter
+verification the trace recovers the displayed operations
+exactly at large first coordinates. In particular a passage
+cannot be supplied by the presence of a signal used only
+to test a color or a geometric condition.
+
+\section{Upper bound}
+
+Order activations by minimum derivation depth, breaking ties
+arbitrarily. Each depth involves only finitely many positions
+and we may choose a witnessing rule with earlier inputs.
+For a large constant $A$ put
+\[
+             X=\left\lceil A r^{1+1/(4(a-\eps))}\right\rceil,
+                  \qquad M=X/r .
+\]
+Suppose, for large $r$, that we have the first $I$ at
+some $x\ge X$. The taper bound up to that activation shows
+that all the positions in use have norm at most $C_* X$
+for a fixed $C_*$. Choose the band \eqref{tilts:J} for this
+window. Its $D=D_j$ satisfies $D=o(r)$ by taking
+$\eps$ small. That test has reached $R_0$ at the same $x$.
+
+Among the $R_0$ positions in this band up to this activation
+with $x\ge X/2$, take a maximum $P_*$ of $P$.
+Here membership in the band means $L_j/2\le z\le3L_j$,
+where $L_j$ is evaluated at the current $x$.
+We have $P_*\ge X-r$. Trace this maximum backwards through
+advances and retreats until a reset is found. Since retreats
+do not change $y$ and advances increase it by $D$, we can
+have at most $2r/D$ advances. Throughout this trace
+\[
+                     P\ge P_*-\frac{2r}{D(D+1)} .
+\]
+Thus $x\ge X-O(r)$, and the counter verification continues
+to apply. A seed is impossible, so by finiteness of the
+derivation a reset is encountered.
+
+Continue backwards through the reset. On its displayed steps
+$P$ can only increase in this tracing direction, and
+$y\ge-r$ at every data position. Thus $x\ge X-O(r)$
+continues to hold there. Within one step $x$ can differ
+from the starting or ending value by at most $D+1$,
+and the backward verification of that step is applicable
+before needing any estimate at the preceding data position.
+The reset therefore reaches an earlier $R_0$ in the same
+band at $x\ge X/2$.
+
+The outward passage, read forwards, begins at $|y|\le r$
+and ends at $|y-x|\le2r$. Thus its color tests cover
+ratios from $o(1)$ to $1+o(1)$. More explicitly $y$ is
+monotone, is bounded by $C_* X$ in absolute value, and
+each ratio change, including that of the last step, is
+$O((D+1)/X)=O(r/X)$. There must be a nonempty passage
+since the start and finish slabs are disjoint at these
+first coordinates. By Lemma~\ref{tilts:colors} there are at least
+$c_\eps M^{a-\eps}$ changes of color. The earlier $P$
+cannot exceed $P_*$, so
+\[
+         c_\eps D M^{a-\eps}\le\frac{2r}{D(D+1)},
+                   \qquad r\ge c'_\eps M^{4(a-\eps)} .
+\]
+This contradicts the choice of $X$ if $A$ is sufficiently
+large. The workspace bound now gives the upper bound of
+\eqref{tilts:target} and finiteness of the closure, which extends
+to all smaller seeds by inclusion.
+
+\section{Lower bound}
+
+Suppose $I(x,0,0)$ has been reached for all $0\le x\le X$,
+where $X\ge r$ is integral. To make the scan at $X+1$ we
+need only the tests
+\[
+                  D=B^j\le H=C_\eps M^{a+\eps},
+                        \qquad M=X/r,
+\]
+increasing the constant for replacing $X$ by $X+1$.
+Take $H\ge1$ large enough for the first part of
+Lemma~\ref{tilts:colors} up to $4(X+1)$. We show these tests
+succeed whenever
+\begin{equation}\label{tilts:small}
+                             r\ge 1000 H^4 .
+\end{equation}
+All the uses of the workspace in this induction need only
+$Q_{K X}$ for a sufficiently large fixed $K$, since the
+first coordinates required in lower constructions are at
+most $4(X+1)$, and each auxiliary construction uses a
+fixed multiple of this bound. In particular the choice
+of $K$ is independent of $\eps$.
+
+Fix one such band. At $x=r,y=0$ it has $R_0$ by the
+universal seed at a rounded $L_j(r)$, and the intended
+band is available by extension. Given $R_0$ at $(x,0)$
+with $r\le x\le X$ we construct it at $(x+1,0)$.
+Set
+\[
+                     p=\lceil D H\rceil+1,\qquad
+                     u=p(D+1).
+\]
+Make $u$ advances, reaching $(x+u,uD)$. Since
+$uD\le6 H^4\le r/100$, these are permitted.
+Start the outward passage and use the common coloring from
+Lemma~\ref{tilts:colors} at its current ratio $y/x$, stopping
+as soon as $y\ge x$ in current coordinates. Until stopping
+the ratio strictly increases, since the numerator increases
+by $D+1$ and the denominator by at most one, remaining
+positive. The total charge $D b$ over the steps is at most
+$D H$. To see that the coordinate restrictions used here
+hold without circularity, at each test the coloring so
+far has at most $H$ changes, and even including this test
+the cumulative charge is below $u$. Thus after the step
+the first coordinate is still at least the initial $x$.
+Also $y-x$ increases by at least $D$ each step. Consequently
+there are at most $(x+u)/D+1$ steps and the first coordinate
+is always at most $4(X+1)$. The final overshoot in $y-x$
+is at most $2D\le2r$, so we can return.
+
+Let the number of outward steps be $v$ and the number of
+changes be $k$. Make $v+pD$ return steps. They bring $y$
+exactly to zero since $uD=pD(D+1)$. The first coordinate
+is then
+\[
+                 x+u+v-Dk-v-pD=x+p-Dk\ge x+1 .
+\]
+All return positions are permitted since both coordinates
+decrease to these endpoints. Supply $R_0$ there and use
+retreats if necessary to get exactly $x+1$. This proves
+the test induction, including at levels with overlapping
+rounded cells. Different tests need not make the same
+choices, and no extra signal can remove a required presence.
+
+With all these successes the scan gives $I(X+1,0,0)$.
+This argument starts at $X=r$ and applies up to
+$\lfloor c_\eps r^{1+1/(4(a+\eps))}\rfloor$ with
+sufficiently small positive $c_\eps$, by \eqref{tilts:small}.
+The resulting workspace alone gives the lower bound of
+\eqref{tilts:target}. Theorem~\ref{tilts:main} follows.
+\qed
+\endgroup
+
+%%%% farey
+\begingroup
+\providecommand{\Z}{}\renewcommand{\Z}{\mathbb Z}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\eps}{}\renewcommand{\eps}{\varepsilon}
+\providecommand{\clE}{}\renewcommand{\clE}{\mathcal E}
+\providecommand{\clD}{}\renewcommand{\clD}{\mathcal D}
+\providecommand{\dist}{}\renewcommand{\dist}{\operatorname{dist}}
+\setcounter{section}{0}\setcounter{equation}{0}\setcounter{figure}{0}\setcounter{table}{0}
+\part{Cubic sandpile exponents above six fifths\\
+via pairs of neighboring fractions}\label{part:farey}
+
+\noindent\textbf{Summary.} We classify both logarithmic exponents and two-sided powers
+above $6/5$ for the number of sites toppled by a point source
+on a periodic background in dimension three. In particular
+we obtain two-sided power bounds at $5/4$. The main construction
+uses two functions of a slope, each testing proximity to
+rationals with odd denominators and a prescribed numerator parity.
+There are quadratically many close pairs with opposite parities.
+A repeated reduction of distances on circles evaluates the
+tests with nearly linear cost.
+
+
+
+\section{Statement}
+
+Use the nearest-neighbor sandpile on $\Z^3$, threshold six,
+with a fixed stable background of nonnegative integer
+heights, periodic in all three coordinate directions. Require finite stabilization for every addition of $n$
+chips at the origin. Write $T_n$ for the set of distinct
+sites toppled. Let $\clD$ consist of limits of computable
+sequences of rationals. Let $\clE$ consist of reals approximable
+by a rational to error $1/k$ on unary input $k$ in time
+$\exp(O(k))$ by a deterministic Turing machine.
+
+\begin{fareytheorem}\label{farey:main}
+For each finite real $\beta>6/5$ the following hold.
+\begin{enumerate}
+\item $\log |T_n|/\log n\to\beta$ is attainable if and
+only if $\beta\in\clD$.
+\item $|T_n|=\Theta(n^\beta)$ is attainable if and only
+if $\beta\in\clE$.
+\end{enumerate}
+In both constructions it suffices to use heights $0,4,5$.
+\end{fareytheorem}
+
+Necessity in fact holds without the lower cutoff. Use
+the simulation arguments in [Part~\ref{part:programs}, Section 1]
+and [Part~\ref{part:powers}, Section 1]. We prove sufficiency.
+The earlier construction of [Part~\ref{part:tilts}, Theorem 1]
+uses two nearby rates for each test. Here we use many
+pairs of neighboring fractions, with a common choice of
+rules for all the pairs.
+
+Use finite monotone rules in $\Z^3$. There are finitely
+many types, each with a finite list of rules. At any lattice
+point a rule can add its output type permanently when all
+its inputs are present, where inputs specify types at fixed
+integer displacements. Every rule has at least one input.
+Presence means a finite derivation, with \emph{every} type
+present initially in $Q_r=[-r,r]^3\cap\Z^3$. Write $N(r)$
+for the total number of type-position pairs present in the
+closure. By [Part~\ref{part:circuits}, Theorem 1] a system with finite
+$N(r)$ for every integer $r\ge1$ gives an allowed background
+as above with
+\[
+          c N(c n^{1/3})\le |T_n|\le C N(C n^{1/3})
+\]
+for positive constants and all large $n$. That theorem
+also gives finiteness of the sandpile process when $N(r)$ is
+finite for every $r$.
+
+Set
+\[
+             a=\frac{1}{5(\beta-1)}\in(0,1).
+\]
+It belongs to the same class as $\beta$ in each sufficiency
+claim. For $\clD$ use rational approximants eventually
+separated from one, and for $\clE$ request a fixed constant
+factor better precision using the same separation.
+It suffices to construct one system with
+\begin{equation}\label{farey:target}
+       c_\eps r^{3+3/(5(a+\eps))}
+               \le N(r)\le C_\eps r^{3+3/(5(a-\eps))}
+\end{equation}
+for all large $r$. Use every sufficiently small fixed
+$\eps>0$ for the first claim, and $\eps=0$ for the second.
+
+\paragraph{Plan.}
+At a prospective extent $X$ in coordinate $x$ put $M=X/r$.
+The decisive test uses an even integer $m$ about $M^a$,
+up to the indicated errors in the exponent. It takes place
+in the strip $|y|\le r$. Two sets in the strip have rules
+defined by min, max and integer translations, interpreted
+on their upper bounds in $x$. On affine bounds of slope $s$
+each rule is described by its change in intercept.
+There are two tests of the slope. At every slope one test
+permits advance, but changing tests costs $m$ in $x$.
+The critical width for sustained advance has order $m^5$.
+Each of order $m^2$ pairs of fractions contributes a length
+of order $m^3$, the cost $m$ divided by a slope difference
+of order $m^{-2}$. The third coordinate allows the evaluation
+of the rules for growing $m$ from one finite list. It is
+important here that the cost of evaluating the two functions
+of slope can be made at most $O(m^{1+\nu})$ for any $\nu>0$.
+
+\section{The two tests}
+
+Let $m\ge4$ be a power of two divisible by four. For $i=0,1$
+use the functions
+\begin{equation}\label{farey:functions}
+       d_i(s)=\min_{\substack{1\le j<m\\j\ {\rm odd}}}
+                            \dist(js,2\Z+i).
+\end{equation}
+They are $m$-Lipschitz. Also
+\begin{equation}\label{farey:separation}
+                      \max_i d_i(s)\ge1/(2m)
+                          \qquad(s\in\R).
+\end{equation}
+Indeed for odd $j,j'$ and integers $p,p'$ of opposite
+parity, $j p'-j'p$ is odd. Its absolute value would be
+less than one if both distances were below $1/(2m)$
+and these were minimizing choices.
+
+An expression acts on sets of integer pairs $(x,y)$.
+Use union for maximum, intersection for minimum and
+$T_{c,b}$ for a shift, with
+\[
+       (x,y)\in T_{c,b}U \ \Longleftrightarrow\
+                         (x-c,y+b)\in U .
+\]
+On real upper bounds $x\le F(y)$ these operations act by
+pointwise maximum, minimum and $F(y)\mapsto c+F(y+b)$.
+They act exactly on integer threshold sets cut out by real
+bounds. Rounding down at the end or after each operation
+gives the same set, by integrality of the shifts. On
+$F(y)=H+s y$ such a shift changes the intercept by $c+b s$.
+
+For now suppose we have expressions $D_i$ made of these
+operations with just one input $U$ (used repeatedly) such
+that
+\begin{align}
+ D_i(H+s y)&=H+s y+d_i(s) \quad (|s|\le1),\label{farey:aff}\\
+ \sum (|c|+|b|)&\le C_0m\quad\text{on each path to an input}.
+                                                        \label{farey:length}
+\end{align}
+In \eqref{farey:aff} the action is on real functions. We will
+construct the expressions with $C_0$ fixed. The tests have
+two sets $U_0,U_1$, adding to $U_i$ the outputs at $|y|\le r$
+of
+\begin{equation}\label{farey:rules}
+   \max\{ D_i(U_i),\ T_{-m,0}U_{1-i},\
+                      T_{-m/4,m}U_i,\ T_{-m/4,-m}U_i\}.
+\end{equation}
+All inputs $U_i$ themselves have $|y|\le r$, but
+intermediate operations in $D_i$ have no such restriction.
+Increase $C_0$ if needed to cover all paths in \eqref{farey:rules}.
+
+\begin{fareyproposition}\label{farey:width}
+There are constants $c_1>0$, $C_1<\infty$ such that for
+all large $m$ the following hold.
+\begin{enumerate}
+\item If $r\le c_1m^5$, for any $H\in\R$ there are functions
+$F_i$ on $[-r,r]$ satisfying $|F_i-H|\le r+m$ such that
+the sets $x\le F_i(y)$ in the strip are closed under
+\eqref{farey:rules}.
+\item If $r\ge C_1m^5$, from both types present on
+$1\le x\le r$, $|y|\le r$, every pair of either type
+with $r<x\le X$, $|y|\le r$, $X\ge r$ is obtained.
+For this assertion all $x$ used can be kept in $[1,3X]$
+and $|y|$ in $[0,2r]$, including intermediate shifts.
+\end{enumerate}
+\end{fareyproposition}
+
+\subsection{An upper bound using adjacent fractions}
+
+There are at least $c_2m^2$ disjoint ordered pairs of
+fractions
+\begin{equation}\label{farey:pairs}
+    0<\frac pq<\frac {p'}{q'}<1/4,\qquad
+    p'q-pq'=1,\qquad m/2<q,q'<m,\qquad
+    q,q'\ {\rm odd}.
+\end{equation}
+Here disjoint means their closed intervals are disjoint.
+We include the elementary count. Take $p$ even and $p'$
+odd, both in $[m/64,m/60]$. A positive proportion of such
+pairs are coprime. Indeed, writing $l$ for the interval
+length, the count is $l^2/4+O(l+1)$ before imposing
+coprimality. A common factor implies a common odd divisor
+$k\ge3$. Summing $(l/(2k)+1)^2$ through $m$ gives an upper
+bound on failures with main term at most
+$(l^2/4)\sum_{k\ge3} k^{-2}< l^2/8$ and error $O(m\log m)$.
+For each coprime pair take $q$ solving $p'q\equiv1\bmod p$.
+It is odd, and adding $p$ switches the parity of
+$q'=(p'q-1)/p$. We can therefore take $q$ in
+$[2m/3,3m/4]$ with $q'$ odd. The ratio bounds on
+$p'/p$ ensure $m/2<q'<m$ for large $m$.
+The fractions are reduced and no fraction of denominator
+at most $m$ lies strictly between them, since
+$z/t$ between them would satisfy
+\[
+                t=q'(qz-pt)+q(p't-q'z)\ge q+q'>m.
+\]
+Distinct pairs thus have disjoint interiors and we can
+keep at least half without common endpoints.
+
+Use these pairs from right to left on the slope axis.
+Divide $[-r,r]$ into that many successive equal intervals,
+of length $l_0\le m^3/32$ by taking $c_1$ small. Make
+a continuous concave piecewise linear $f$, with $f(0)=H$,
+using on each interval the midpoint slope of its pair.
+For each $i$, let $F_i$ on the line be the minimum of
+affine functions, one per interval, passing through $f$
+at its midpoint with slope from the pair having numerator
+of parity $i$.
+On the designated interval that line differs from $f$
+by at most $4l_0/m^2$ since the two slopes are within
+$4/m^2$. Outside the interval it cannot fall further below
+$f$ since all other pairs are disjoint and ordered.
+Consequently on the whole strip
+\[
+               |F_i-f|\le m/8,\qquad |F_i-H|\le r+m .
+\]
+Each line for $i$ is unchanged by $D_i$, by \eqref{farey:aff}
+and \eqref{farey:functions}, and cannot increase under either
+shift with $c=-m/4$ in \eqref{farey:rules}. Monotonicity gives
+the corresponding upper bounds for their minimum,
+including after restricting the input to the strip. The
+switch from the other type is allowed by $|F_0-F_1|\le m/4$.
+This proves part 1.
+
+\subsection{Sustained advance}
+
+Let $r\ge C_1 m^5$ and set $f(y)=-y^2/(4r)$,
+$s(y)=f'(y)=-y/(2r)$. Let $P(t)$ be $2m$ for
+$t\le1/(6m)$, zero for $t\ge1/(3m)$, and linear in
+between. Set
+\[
+                    f_i(y)=f(y)-P(d_i(s(y))).
+\]
+Use the order given by $x-f_i(y)$, smaller first.
+We claim that to prove either output in the strip we can
+use \eqref{farey:rules} with all required inputs $U_{i'}(x',y')$
+in the strip and
+\begin{equation}\label{farey:gain}
+                      x'-f_{i'}(y')\le x-f_i(y)-1/(12m).
+\end{equation}
+This means choosing a branch at every union and using both
+branches at each intersection.
+
+For $|y|\le r-C_0m$ and $d_i(s(y))\ge1/(6m)$ use
+$D_i$. The values of $f_i$ within $C_0m$ of $y$ differ
+from those of the affine function through $f_i(y)$ with
+slope $s(y)$ by at most
+\[
+                  C_0^2m^2/(4r)+6C_0m^4/r .
+\]
+This follows from the quadratic formula, the Lipschitz
+constant $12m^2$ of $P$ and the $m$-Lipschitz estimate.
+The error is at most $1/(12m)$ for $C_1$ large. The
+expression on the affine function gains $d_i(s(y))$,
+and the errors at leaves do not increase under min or
+max. Equivalently one can choose a maximizing branch
+using the affine values at every union. Every resulting
+leaf with total shift $(c,b)$ has
+$c+f_i(y+b)\ge f_i(y)+1/(12m)$, as required.
+When $d_i(s(y))<1/(6m)$ instead use the switch to the
+other type. The gain is $m$ by \eqref{farey:separation} and
+the two penalties. At $|y|> r-C_0m$ take the shift by
+$m$ in $y$ toward zero. Its gain on $f$, after the
+cost $m/4$, is at least $m/4-(2C_0+1)m^2/(4r)$.
+The penalty difference costs at most $6m^4/r$,
+giving \eqref{farey:gain} here as well.
+
+Starting from $r<x\le X$ continue backwards until
+$x'\le r$ at an input. All final inputs have $x'\ge1$
+since the total shift per application is at most $C_0m$.
+Before termination the order decreases uniformly and
+$x-f_i(y)>0$, so the resulting tree is finite. Since
+$-r/4-2m\le f_i\le0$, the stated bounds on intermediate
+positions follow using \eqref{farey:length}. This proves part 2,
+also for any $m\ge4$ under that size condition on $r$ after
+increasing $C_1$. \qed
+
+\section{A short evaluation of the two tests}
+
+We specify a finite set of register instructions. Each
+register holds a set of pairs $(x,y)$, and instructions
+copy registers, take minima or maxima of two registers, or
+shift by one in one coordinate. An instruction can also
+leave all registers unchanged. A word of instructions is
+executed from left to right, with $U_0,U_1$ kept throughout
+as inputs and outputs available at the end. Only initialized
+registers are read. All uses of a previous expression under
+different shifts can therefore share its value up to those
+shifts.
+
+\begin{fareylemma}\label{farey:program}
+Fix an integer $L\ge1$ and take $m=B^L$ with $B$ a power
+of two at least four. There exist words evaluating
+\eqref{farey:rules}, before restriction to the strip, with the
+following properties.
+\begin{enumerate}
+\item They use $O_L(1)$ registers and have length $O_L(m B^2)$.
+They satisfy \eqref{farey:aff} and \eqref{farey:length} with $C_0$
+depending only on $L$.
+\item Given $B$ in binary they can be written in order,
+with time polynomial in $\log B$ per instruction on a
+fixed number of tapes, including polynomial initialization
+and finalization times.
+\end{enumerate}
+\end{fareylemma}
+
+\begin{proof}
+We first specify computations on the intercept changes of
+a single input of slope $s$, $|s|\le1$. Thus the input
+represents zero, and using $T_{c,b}$ adds $c+b s$.
+Given a formula built from these translations, min and
+max, we can produce also the negative of its intercept
+change by reversing all translations and interchanging
+min and max. This only concerns the action on affine
+functions. All operations on sets are monotone.
+
+\paragraph{Two coordinates on a circle.}
+For $W>0$ put $D_W(t)=\dist(t,W\Z)$ and
+\[
+               Z_W(t)=(D_W(t),D_W(t-W/4)).
+\]
+Then
+\begin{equation}\label{farey:circle}
+ \min\{D_W(u-v),W/4\}
+         \ \le\ \|Z_W(u)-Z_W(v)\|_\infty
+         \ \le\ D_W(u-v).
+\end{equation}
+Indeed both functions are one-Lipschitz on the circle,
+and their corners alternate with spacing $W/4$.
+On any shorter arc having at most one corner in its
+interior one of the coordinates is linear with slope
+of magnitude one. If there are two corners in its interior,
+let $a,b$ be the two end lengths outside the intervening
+quarter. Then $a+b\le W/4$ and the absolute changes are
+$W/4+a-b$ and $W/4+b-a$. This proves \eqref{farey:circle}.
+
+With $W'=W/B$ it follows that
+\begin{equation}\label{farey:fold}
+ D_{W'}(u+d s-c)=
+       \min_{0\le k<B}
+        \|Z_W(u)-Z_W(c-d s+kW')\|_\infty.
+\end{equation}
+The nearest of these $B$ points on the old circle is
+at distance at most $W'/2\le W/4$, where \eqref{farey:circle}
+gives equality. No other point can give less.
+
+\paragraph{Successive smaller periods.}
+Use a tree of consecutive intervals of indices in
+$[0,m)$, starting with that interval and dividing into
+$B$ equal children until the length is one.
+At an interval of length $l>1$ starting at $j_0$ keep
+expressions for both signed coordinates
+(each coordinate and its negative) of
+\[
+                         Z_W(j_0 s),\qquad W=2l .
+\]
+Thus $W/4$ is integral. At the root these are the constants
+$0,\pm m/2$, made by shifts from the input. For a child
+starting at $j_0+d$ use \eqref{farey:fold}, first with $c=0$,
+then $c=W'/4$ if the child still has length greater
+than one. Compute both signs. At a leaf of odd index $j$
+use $c=i$ and $W'=2$, giving exactly $D_{W'}(js-i)=\dist(js,2\Z+i)$.
+Take the running minimum over the odd leaves for $D_i$,
+and use separate copies with input $U_i$ for $i=0,1$.
+
+Here is explicitly how to use \eqref{farey:fold} with the allowed
+instructions. The max norm is the maximum of four signed
+coordinate differences. Starting with a signed parent
+coordinate, add the required sign of
+\[
+                 D_W(c-d s+kW'-a_0),\qquad a_0=0,W/4 .
+\]
+It is a minimum of absolute values of
+$c-d s+kW'-a_0-hW$ over $-4\le h\le4$,
+since $|s|\le1$, $0\le d<l$, $0\le c\le W'$.
+Use maximum for each absolute value and the reversed
+operations for its negative. Adding this expression to
+a previous result is done by using that result as the input
+for every affine shift in the expression, since min and max
+commute with adding the same real number. Each shift
+is implemented by $O(W)$ unit operations with integer
+displacements. Thus computing a child from its parent
+costs $O(BW)$ instructions with only $O(1)$ extra registers
+for the running operations, and each dependence path
+uses total absolute shift at most $C W$.
+
+Visit the tree depth first, saving the parent registers
+until all its children have been processed. The number
+of registers is bounded in terms of $L$. At each internal
+depth the lengths of all parent intervals sum to $m$,
+so the $B$ children of every parent together give total
+cost $O(m B^2)$ at that depth. Along a dependence path
+the sum of parent lengths is at most $2m$. There are no
+further shifts in taking the running minimum, and the
+remaining options in \eqref{farey:rules} cost $O(m)$.
+This proves the size and path assertions. The word is
+generated by a fixed-depth traversal with boundedly many
+nested loops using counters of $O_L(\log B)$ bits. All
+shift counts, indices and tests are obtained by elementary
+integer arithmetic on these counters. Empty actions, such
+as skipping an even leaf, can use idle instructions.
+This gives the stated time bound.
+\end{proof}
+
+\section{Using the third coordinate}\label{farey:implementation}
+
+We give the details allowing one finite system to use the
+words of Lemma~\ref{farey:program} at many different sizes.
+Use a leading type $I$ confined to
+\[
+                       x\ge-r,\qquad |y|,|z|\le r .
+\]
+As in [Part~\ref{part:programs}, Section 2] use three successive
+tapers from $I$ to obtain a workspace signal $W$.
+Here $W$ denotes the signal, unrelated to the circumference
+in the preceding proof. If $I$ is present at $(x,0,0)$
+for $0\le x\le X$, $X\ge r$, the workspace fills $Q_{K X}$
+for any fixed $K$ chosen in advance, for large $r$.
+If up to some time $I$ stays in $Q_X$, all workspace
+signals including intermediates stay in $Q_{C_K X}$ up
+to that time. Require $W$ at every other destination,
+except of course for the universal seeds. We will choose
+$K$ sufficiently large once, independent of $\eps$.
+
+Use the exact slabs $|y|\le r$, $|z|\le r$, $x\ge-r$,
+and rational plane and half-space tests with error $O(r)$
+and sufficient coverage up to any fixed rounding tolerance.
+These are the propagation rules of [Part~\ref{part:programs}, Section 2].
+For an exact slab the condition is necessary, and the
+points required for lower estimates are supplied with the
+workspace present. In all lower uses the needed geometry
+at positions within a fixed multiple of the reach can
+be constructed within a further fixed multiple. Distinct
+operations use separate signals.
+
+\subsection{Choosing the scales}
+
+Fix $D=64$. Choose $L$ large and a power of two $A$
+sufficiently large. Put
+\[
+ E=A^{L+3},\qquad F=A^{L+4},\qquad
+ \lambda=L\log_D A,\qquad \tau=a/\lambda .
+\]
+We require
+\begin{equation}\label{farey:choice}
+             \tau(1+\log_D F)<1.
+\end{equation}
+This is possible since the left side is
+$a(1+4/L+1/\lambda)$ and $a<1$. In particular $0<\tau<1$.
+For $j=0,1,2,\ldots$ at fixed $x>0$ use bands in $z$ given by
+\[
+           l_j=xD^{-j},\qquad J_j=[l_j,2l_j].
+\]
+At $j\ge1$ use
+\[
+       B=A^j,\qquad m=m_j=B^L=D^{\lambda j}
+\]
+in Lemma~\ref{farey:program}. At $j=0$ simply supply success.
+The word at $j\ge1$ is padded to length $E^j$ by idle
+instructions. The length bound permits this by choosing
+$A$ large enough in terms of $L$.
+
+\subsection{Geometric signals and instructions}
+
+Subdivide $J_j$ in $z$ into $E^j$ columns of equal length.
+At the same $x$ subdivide the corresponding interval in
+$y$ into $F^j$ equal rows. Use center markers and the two
+closed halves of each interval with parity, first, last
+and only-cell flags, in separate signals. The construction
+and error proof are in [Part~\ref{part:powers}, proof of Lemma 2],
+with the two transverse axes named accordingly. For
+clarity, each one-dimensional family starts at $[x,2x]$,
+and the marker $l_j$ is obtained by repeated scaling by
+$1/D$. For $G=E$ or $F$ the subdivision operation on a
+coordinate $Y=l_j(1+u)$ takes it to
+\[
+               \frac{Y+(G+d-1)l_j}{GD},
+                    \qquad 0\le d<G .
+\]
+The new normalized coordinate is $(d+u)/G$, prepending
+a digit to the index. To select $l_j$ in the other
+coordinate use comparison to $Y$ within the factor two
+interval, with ordinary rounding tolerances. These
+projections preserve $x$ exactly and have errors $O(r)$.
+The resulting markers and intervals include the indicated
+rounded points and every integer between rounded interval
+ends for lower estimates. Conversely for $x>r$ they can
+occur only within $Cr$ of positions with those flags at
+some level, or within $Cr$ of zero. The contraction,
+and separation of the levels in the selection of $l_j$,
+give the uniform error, as proved there.
+
+Join consecutive centers along either coordinate by the
+union of the right halves of nonlast cells of the starting
+parity and left halves of nonfirst cells of the other
+parity. Use separate connections for the two choices of
+parity and for each direction. A transmission requires
+the connection at both ends and on each unit step, emitting
+and receiving at the corresponding centers. Allow also
+reception at the point of emission when all tests hold.
+For two-coordinate operations keep the passive coordinate
+fixed at a center and require $y/2\le z\le2y$ up to the
+plane test errors. Use the first and last flags where
+no neighbor is needed. This is exactly the local
+communication of [Part~\ref{part:powers}, proof of Lemma 2].
+
+Use the rows as successive times of a computation writing
+the instruction for column $k$ at that column in the final
+row. We explain the time and space. On a one-tape machine
+with a fixed number of tracks and $E^j$ cells with end flags
+one can first count the cells in binary by moving a block
+of $O(\log(E^j+1))$ bits one cell at a time, incrementing
+as one goes. Start with the leftmost cell marked as
+the last cell visited and count one. Move the marker one
+cell to the right at each increment, keeping the counter
+on a separate track in the visited cells with its right
+end at the marker. The binary length of the count fits
+there throughout. Return the
+final count to the start. From this length compute $j$
+and $B$ by binary arithmetic. The case $j=0$ has its own
+flag. Generate the instructions in order using the
+bounded number of counters in Lemma~\ref{farey:program}. Keep
+the working block next to the next output cell, moving it
+on its own tracks, with a pointer to that cell. When
+the block would meet the right end, leave it at the end
+and use the pointer within it. Thus the time is at most
+\[
+                    E^j\,\operatorname{poly}_L(1+\log(E^j))
+\]
+including padding, with constants independent of sufficiently
+large $A$ when $A$ is provided as binary digits in the
+initialization. Indeed those digits can be written by
+finite control in $O(\log A)$ steps. For $A$ sufficiently
+large the work block fits on the tape and the time fits
+in $F^j-1$ for every $j\ge1$, because $F^j/E^j=A^j$.
+Use a fixed final state after completion.
+
+A machine step is a finite local rule on three successive
+tape symbols, with the head and control state included
+in the symbols and the end flags used at missing neighbors.
+Use a different signal for each symbol, supplying the
+initial symbols by column flags in the first row.
+Pass symbols horizontally, compute from the triple and
+transmit the result to the next row. At each last-row
+center extend the instruction there freely in $y$ with
+$x,z$ fixed. For $j=0$ use the only-column flag directly.
+Under the workspace assumption the true symbols and
+instructions are supplied at rounded centers. Induction
+on row uses the rounded connections, even when centers
+coincide after rounding.
+
+Call a level resolved at a given $x>r$ if
+\begin{equation}\label{farey:resolved}
+                       x/(DF)^j\ge H_0 r
+\end{equation}
+for a sufficiently large fixed constant $H_0$.
+In $[l_j/2,3l_j]$ only that level can contribute any
+column markers, and at any two-coordinate operation there
+the other coordinate must also come from this level.
+The spacing in either coordinate is at least $H_0r$.
+The error enlargements of the connections for a given
+parity leave gaps of more than one step. Hence a reception
+requires the correct preceding center. By induction in
+the rows, the instruction at every resolved column is
+the correct one. This reasoning, as in the cited proof,
+does not assume the absence of spurious computations
+at unresolved levels. No signal of the fixed-$x$
+computation is itself a seed at $x>r$.
+
+\subsection{Executing the word}
+
+Keep $U_i$ at the first column center, with $|y|\le r$,
+using the flags for a level with more than one column.
+At the first center take these as inputs to the first
+instruction. Pass the register data from column to next
+column by the connections in $z$, now at arbitrary fixed
+$y$ with no row test. Require the column center, flags and
+instruction to execute the operation. A register indicates
+presence at the actual $x,y$. Copying uses a single
+prerequisite, minimum uses both and maximum uses either.
+Each unit shift is performed at a column center, allowing
+a change of at most three in $z$ and requiring the
+corresponding center and parity at both positions.
+Keep separate incoming and outgoing signals. Pass the
+two final outputs back to the first center by successive
+leftward connections without shifts, giving $U_i$
+there with the strip test. No other supplies of $U_i$
+are used except seeds. Thus the assignment of types,
+including the registers and transmissions, is finite and
+independent of $j$.
+
+For lower constructions use nearest integer centers at
+each $x$ with a fixed rounding convention. In a unit change
+of $x$ each true center changes by at most two before
+rounding, so every instruction can be executed on the
+rounded centers. Unshifted transmissions also hold there.
+In particular a derivation by \eqref{farey:rules} can be made in
+one level, with all input and output signals at rounded
+first centers. A leaf in $1\le x\le r$, $|y|\le r$ is
+available by the universal seed, since $j\ge1$ gives first
+center in the seed's $z$ range. The uses of \eqref{farey:rules}
+for part 2 of Proposition~\ref{farey:width} are within a fixed
+multiple of $X$ in each coordinate, including all
+intermediates. Hence the workspace suffices.
+
+For upper bounds we will fix a level $j$ such that,
+as $X/r\to\infty$,
+\begin{equation}\label{farey:safe}
+                  X/(DF)^j\gg r,\qquad m_j=o(r),
+\end{equation}
+where $\gg$ here means that the ratio tends to infinity.
+For $x\ge X/4$ the level is resolved. At an instruction
+a shift by at most three in $z$, together with at most a
+unit change of $x$, cannot change the column identity.
+Transmissions between columns have the same separation
+as in the computation of the word. Thus an occurrence of
+$U_i$ in this level with $x\ge X/3$ requires one genuine
+application of \eqref{farey:rules} with earlier inputs in the
+same level. Indeed trace its finite derivation back through
+the return, then through the instructions in reverse order
+until the inputs at the first column. On every path
+the total change in $x$ in absolute steps is bounded by
+$C_0m_j$, by Lemma~\ref{farey:program}. This bound also holds on
+prefixes, so the tracing never leaves $x\ge X/4$ before
+reaching the inputs. All auxiliary types in this trace are
+outside the seed. In particular an earlier input means an
+actual $U_i$ or $U_{1-i}$, even though the word uses many
+copies of a register in different expressions.
+
+\section{Testing a range of sizes}
+
+Here we use the scan of [Part~\ref{part:tilts}, Section 2.2], with
+$D,l_j,m_j$ here in place of $m,L_j,D_j$ there. We give
+its details with the new sizes. A success extended over
+a band is supplied at the first center by either $U_i$,
+or directly in level zero. Extend freely in $y$ and by
+unit steps in $z$ within the band signal (the union of
+the half intervals), preserving $x$. Supply also the
+gap intervals $[2l_{j+1},l_j]$ and $[2x,4x]$ in $z$,
+with the same rounding coverage and uniform necessary
+errors $O(r)$ or $|z|\le Cr$ as for bands. Use the
+rational tests and repeated contraction by $1/D$ from
+$[2x/D,x]$.
+
+For the remaining alternative use the width signal of
+[Part~\ref{part:programs}, Proposition 2], or [Part~\ref{part:powers}, Proposition 3]
+in the two-sided case, with exponent $\sigma=1-\tau$.
+This exponent belongs to the corresponding class since
+the scaling constants were chosen as powers of two.
+Use $z$ as width coordinate and extend the signal freely
+in $y$. For $x\ge r$ put $M_x=x/r$. For every small fixed
+$\xi>0$ in the first case, or $\xi=0$ in the second,
+the necessary and sufficient ranges for the width signal
+are respectively bounded as follows
+\[
+             |z|\le C_\xi xM_x^{-\tau+\xi},
+                 \qquad |z|\le c_\xi xM_x^{-\tau-\xi}.
+\]
+Here the second statement assumes the workspace, and
+the first follows even ignoring its guard, with a changed
+constant for bounded $M_x$.
+
+Scan by increasing $z$ in unit steps at fixed $x,y$
+with $|y|\le r$, $x\ge-r$, starting at $|z|\le r$
+and finishing on the plane test $z=3x$. Require at every
+position including start and finish a success, a gap or
+the width signal. Return freely along $z$ and supply
+$I$ with its slab restrictions. All rules used above
+have finitely many inputs at fixed offsets, and even an
+instruction without data such as the special level-zero
+case uses a geometric prerequisite.
+
+We need two consequences with $M=X/r$, $X\ge r$.
+\begin{enumerate}
+\item To supply $I$ at $x=X+1$, $y=z=0$ with workspace
+from reach $X$, it suffices to supply success at a rounded
+first center of every level $j\ge1$ with
+\begin{equation}\label{farey:suff}
+                          m_j\le C_\eps M^{a+\eps}.
+\end{equation}
+Indeed if $2l_j$ reaches beyond the supplied width up
+to rounding then $D^j\le C_\xi' M^{\tau+\xi}$.
+Use $m_j=D^{\lambda j}$ and $\lambda\xi\le\eps$.
+One success gives the full rounded band, and the other
+intervals are supplied, allowing the scan from zero.
+The factor from replacing $X$ by $X+1$ is bounded.
+\item For $M\to\infty$ and $X\le x\le C_*X$, with $C_*$
+any fixed constant, a success of $I$ requires $U_i$ for
+some $i$ and some $|y|\le r$ at this $x$ in a particular
+level $j\ge1$ satisfying
+\begin{equation}\label{farey:nec}
+           c_\eps M^{a-\eps}\le m_j\le C_\eps M^a,
+                  \qquad X/(DF)^j\gg r .
+\end{equation}
+Take
+$j=\lfloor(\tau-\eps/\lambda)\log_D M\rfloor-J_0$
+for a fixed sufficiently large integer $J_0$, and use
+$\xi<\eps/\lambda$ in the first case or $\xi=0$ in the
+second. The last assertion of \eqref{farey:nec} follows from
+\eqref{farey:choice}. At the nearest integer to $3l_j/2$
+neither a gap nor the width can be present, by the upper
+errors and the choice of $J_0$. The scan must pass that
+point because $l_j/r\to\infty$ and the finish is at
+$3x+O(r)$. Its success there must come from the same
+level by band separation. Neither the scan nor a return
+or success signal can start as a seed at this $x$.
+\end{enumerate}
+
+\section{Growth and finiteness}
+
+For the upper bound take
+\[
+             X=\left\lceil A_0 r^{1+1/(5(a-\eps))}\right\rceil
+\]
+with $A_0$ sufficiently large. Work at large $r$ and
+suppose that a first $I$ with $x\ge X$ occurs. Here we
+order all activations by least derivation depth and
+break ties arbitrarily, using rules with earlier inputs.
+Each depth involves only finitely many pairs.
+The workspace bounds give $x\le C_* X$ for this
+activation. Take the necessary level in \eqref{farey:nec}
+and put $m=m_j$. It satisfies \eqref{farey:safe}, since
+$M^a=O(r^{a/(5(a-\eps))})=o(r)$ for small $\eps$.
+Also
+\[
+               m^5\ge c_\eps^5 M^{5(a-\eps)}
+                    \ge c_\eps^5 A_0^{5(a-\eps)}r ,
+\]
+so $r\le c_1m^5$ by increasing $A_0$. Apply part 1
+of Proposition~\ref{farey:width} with $H=X/2$. Throughout
+the strip its bounds lie between $X/3$ and $2X/3$
+for large $r$. The required $U_i$ violates these bounds.
+But a first violation at this level in the resolved range
+$x\ge X/4$ has $x\ge X/3$ and by Section~\ref{farey:implementation}
+comes from an application with earlier inputs in this
+range obeying the bounds. This contradicts closedness.
+Thus $I$ stays within $Q_X$, and the workspace bounds
+give $N(r)=O(X^3)$, the desired upper bound. Finiteness
+extends to smaller seeds by inclusion.
+
+For the lower bound start with the universal seed
+and suppose $I(x,0,0)$ is present through $X\ge r$ for
+nonnegative $x$. For every $m=m_j$ in \eqref{farey:suff}
+the condition $r\ge C_1m^5$ holds provided
+\[
+              X\le c_3 r^{1+1/(5(a+\eps))}
+\]
+for sufficiently small $c_3>0$. Part 2 of
+Proposition~\ref{farey:width} now supplies success at $X+1$
+with the workspace from $X$, using the implementation
+in Section~\ref{farey:implementation}. The geometric, instruction
+and width computations use only fixed multiples of
+$X+1$, independent of $\eps$, so the initial choice
+of workspace factor suffices. The scan gives $I(X+1,0,0)$.
+Induction and the filled workspace cube give the lower bound
+in \eqref{farey:target}, finishing Theorem~\ref{farey:main}. \qed
+\endgroup
+
+
+\section*{Provenance of this text}
+
+\begingroup\sloppy\emergencystretch=3em
+\textbf{How the text was produced.} It was written by an AI agent (Astra, GPT-6.3 Astra) run by Ahmed Bou-Rabee, and is dated 27 December 2026.
+
+\textbf{Question and sources.} The question, which growth exponents occur for a point source on a periodic background of the cubic lattice, is Lionel Levine's. The simulation of rules by sandpiles follows Cairns~\cite{Cairns}.
+
+\textbf{This text.} The proof was first written as separate notes. This text puts six of them together as six parts, in an order in which each part uses only earlier ones. The proofs are those of the notes, word for word except for small clarifications that the reader asked for and two arguments for textbook facts, on the halting problem and on counters, which are now citations. The preambles changed, and the citations between the notes are now references to parts. The abstract and the section on the organization are new. The SHA-256 of each source is in the file \nolinkurl{cubic-growth-check.md}.
+
+\textbf{What has been checked.} The agent that wrote the notes checked its own proofs. A second AI agent (GPT-6.3 Astra, as referee), which did not write them, read the last note, Part~\ref{part:farey}, and what it uses from the others, and found the proof correct. An earlier report on Parts~\ref{part:circuits} and~\ref{part:programs} asked for one repair, a direct argument that the sandpile stabilizes in Part~\ref{part:circuits}. It is made here. Another AI agent (Claude) then compared this text with the notes and checked the references between the parts. The reports are in the file \nolinkurl{cubic-growth-check.md} beside this text. No person has verified the proofs.
+
+\textbf{How to cite this text.} Do not cite this text as a paper by Bou-Rabee, who is not its author. Cite it as an AI-generated text, with the repository and the version date:
+\begin{verbatim}
+@misc{ai-cubic-growth,
+  author       = {{AI-generated text, unverified}},
+  title        = {Growth exponents above six fifths for periodic
+                  sandpiles on the cubic lattice},
+  howpublished = {\url{https://github.com/nitromannitol/ARW-Critical}},
+  note         = {Produced with AI agents run by A. Bou-Rabee.
+                  Version of 27 December 2026},
+  year         = {2026}
+}
+\end{verbatim}
+The double braces around the author make BibTeX print it as a single label.\par\endgroup
+
+\begin{thebibliography}{99}
+\bibitem{FLP} A.~Fey, L.~Levine and Y.~Peres.
+\href{https://arxiv.org/pdf/0901.3805v2}{Growth rates and
+explosions in sandpiles}.
+\emph{J. Stat. Phys.} \textbf{138} (2010), 143--159.
+Numbering from arXiv:0901.3805v2.
+\bibitem{LL} G.~F. Lawler and V.~Limic.
+\href{https://www.math.uchicago.edu/~lawler/srwbook.pdf}
+{Random Walk: A Modern Introduction}.
+Cambridge University Press, 2010.
+\bibitem{Cairns} H.~Cairns.
+\href{https://arxiv.org/pdf/1508.00161v2}{Some halting
+problems for abelian sandpiles are undecidable in dimension
+three}. Numbering from arXiv:1508.00161v2.
+\bibitem{Petersen} H.~Petersen. \href{https://arxiv.org/pdf/1501.02212v1}{Efficient computation by three counter machines}, arXiv:1501.02212v1 (2015).
+\bibitem{Sipser} M.~Sipser. \emph{Introduction to the Theory of Computation}, third edition, Cengage Learning, 2013.
+\end{thebibliography}
+\end{document}
