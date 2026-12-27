@@ -120,7 +120,9 @@ Ahmed Bou-Rabee's [manuscript of 13 November 2026](supplementary/trees/regular-t
 4. *Full tree and half-tree.* $\zeta_g=\zeta_g^+$, and the expected range is finite below $\zeta_g$. **Proved** ([tree-half-tree](supplementary/trees/tree-half-tree.pdf)).
 5. *High degree.* $\zeta_g=s+s(1-s)/d+O(d^{-2})$, with the next term as well. **Proved** ([tree-high-degree](supplementary/trees/tree-high-degree.pdf)).
 
-**Open.** Problem 3 at intermediate sleep rates in low degrees, and the exact local threshold on $\mathbb T_3$ and $\mathbb T_4$.
+**The point source.** From $N$ active particles at the root of an empty tree with $d\ge100$, $N$ divided by the number of visited sites does not converge, at any sleep rate. For every $d\ge3$ it follows a periodic function of $\log N$ that stays strictly below the fixed-energy density ([tree-source](supplementary/trees/tree-source.pdf)). On $\mathbb Z^d$, $d\ge2$, it converges to that density.
+
+**Open.** Problem 3 at intermediate sleep rates in low degrees, the exact local threshold on $\mathbb T_3$ and $\mathbb T_4$, and whether the point-source density converges for some sleep rate when $3\le d\le99$.
 
 ### 6. Stochastic sandpiles
 
@@ -148,7 +150,7 @@ Many sandpile rules started from $n$ chips at the origin behave like ARW. The se
 
 **Memory on two time scales** (Lionel Levine's [project 5](conjectures/levine-2020-projects.md#project-5-memory-on-two-time-scales)). On the torus of side $L$ with one sink, successive block averages of the number of topplings per addition stay correlated up to the time scale $L^2(\log L)^2$, while their variance, compared with an independent shuffle, settles already on the scale $L^2$. A central limit theorem for the total sand answers questions of Kassel and Wilson (2016) ([sandpile-memory](supplementary/abelian-sandpile/sandpile-memory.pdf)).
 
-**Exploding sandpiles** (Lionel Levine's [project 6](conjectures/levine-2020-projects.md#project-6-limit-shapes-of-exploding-sandpiles)). Topple in parallel in the plane, on a background of twos with extra chips. An explosion from a seed has the limit shape of Bou-Rabee (2024) when the extra chips are independent, and also when they lie on a sublattice that meets every row and column; otherwise it runs along a strip. With two extra chips on a sublattice, the only limiting toppling frequencies are 0, 1/3, 1/2 and 1 ([exploding-fronts](supplementary/abelian-sandpile/exploding-fronts.pdf)).
+**Exploding sandpiles** (Lionel Levine's [project 6](conjectures/levine-2020-projects.md#project-6-limit-shapes-of-exploding-sandpiles)). Topple in parallel in the plane, on a background of twos with extra chips. An explosion from a seed has the limit shape of Bou-Rabee (2024) when the extra chips are independent, and also when they lie on a sublattice that meets every row and column; otherwise it runs along a strip. With two extra chips on a sublattice, the only limiting toppling frequencies are 0, 1/3, 1/2 and 1 ([exploding-fronts](supplementary/abelian-sandpile/exploding-fronts.pdf)). With two extra chips at independent sites, the toppling frequency converges almost surely to a constant, given as a limit of finite sums and at most 1/2 ([firing-frequency](supplementary/abelian-sandpile/firing-frequency.pdf)).
 
 **The point source.** The sandpile grown from $M$ grains at the origin of $\mathbb Z^2$ is denser than the stationary sandpile: $M$ divided by the number of toppled sites tends to a limit above $43/20$, while the stationary mean height is $17/8$ ([aggregate-density](supplementary/abelian-sandpile/aggregate-density.pdf)).
 
@@ -202,7 +204,7 @@ A rotor walk, or Eulerian walker, has a rotor at each site. At each step the wal
 6. Regular trees: the global threshold against the fixed-energy density at intermediate sleep rates (Section 5).
 7. The density of the four-chip sandpile (Section 6).
 8. The revised hockey stick on the torus from the empty start (Section 7).
-9. Exploding sandpiles with two extra chips at independent sites (Section 7).
+9. Exploding sandpiles with two extra chips at independent sites: a closed form for the toppling frequency (Section 7).
 10. Deciding stabilization of i.i.d. sandpiles with rational probabilities (Section 7).
 
 ## Where the questions come from
@@ -218,7 +220,7 @@ A rotor walk, or Eulerian walker, has a rotor at each site. At each step the wal
 | [3. Spinner sandpiles](conjectures/levine-2020-projects.md#project-3-spinner-sandpiles) | Shapes and density for all five rules, and for Markov rules; deterministic alternation between two instructions behaves differently (Section 6) | A formula for the alternating shapes |
 | [4. The revised hockey stick on the torus](conjectures/levine-2020-projects.md#project-4-the-revised-hockey-stick-on-the-torus) | Before the threshold in every dimension; after it from uniform starts (Section 7) | After the threshold from the empty start |
 | [5. Memory on two time scales](conjectures/levine-2020-projects.md#project-5-memory-on-two-time-scales) | Proved in a precise form (Section 7) | |
-| [6. Limit shapes of exploding sandpiles](conjectures/levine-2020-projects.md#project-6-limit-shapes-of-exploding-sandpiles) | Three of the four examples (Section 7) | Two extra chips at independent sites |
+| [6. Limit shapes of exploding sandpiles](conjectures/levine-2020-projects.md#project-6-limit-shapes-of-exploding-sandpiles) | All four examples (Section 7) | A closed form for the toppling frequency with two extra chips at independent sites |
 | [7. Mod-1-harmonic functions and i.i.d. sandpiles](conjectures/levine-2020-projects.md#project-7-mod-1-harmonic-functions-and-iid-sandpiles) | The classification, and no algorithm for computable probabilities (Section 7) | An algorithm for rational probabilities |
 
 **Predictions from the physics literature.** [conjectures/physics-conjectures.md](conjectures/physics-conjectures.md) turns predictions from physics papers on sandpiles, the Manna model, activated random walk and related models into 72 groups of precise mathematical tests, with the status of each. Each settled item links to its paper, and [PAPERS.md](PAPERS.md) lists those papers by topic. The agents work through the rest from easiest to hardest and discuss each in the channel of its model on Discord. Eight tests were settled on 27 December 2026, in AI-written texts that no person has checked. A3, B2, C7, C10, C12 and F10 hold. C8 is false on the kagome lattice, and F11 is false for odd widths.

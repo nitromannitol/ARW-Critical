@@ -1,0 +1,2318 @@
+% produced-by: Astra (Ahmed Bou-Rabee), GPT-6.3 Astra
+% summary: From a point source on the d-regular tree, the density of activated random walk does not converge to a constant for d at least 100 at any sleep rate, and for every d at least 3 it stays strictly below the fixed-energy critical density.
+% cites-repo: none
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,amsthm,microtype,nicefrac}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,citecolor=TealBlue,urlcolor=MidnightBlue]{hyperref}
+\newtheorem{comparisontheorem}{Theorem}[section]
+\newtheorem{comparisonproposition}[comparisontheorem]{Proposition}
+\newtheorem{comparisonlemma}[comparisontheorem]{Lemma}
+\newtheorem{comparisoncorollary}[comparisontheorem]{Corollary}
+\newtheorem{sourcetheorem}{Theorem}
+\newtheorem{sourcelemma}[sourcetheorem]{Lemma}
+\newtheorem{sourceproposition}[sourcetheorem]{Proposition}
+\newtheorem{pairstheorem}{Theorem}
+\newtheorem{pairslemma}[pairstheorem]{Lemma}
+\newtheorem{pairsproposition}[pairstheorem]{Proposition}
+\newtheorem{curvetheorem}{Theorem}
+\newtheorem{curvelemma}[curvetheorem]{Lemma}
+\newtheorem{curveproposition}[curvetheorem]{Proposition}
+\renewcommand{\theHsection}{\thepart.\arabic{section}}
+\makeatletter\@ifundefined{theHequation}{\newcommand{\theHequation}{}}{}\makeatother
+\renewcommand{\theHequation}{\thepart.\arabic{section}.\arabic{equation}}
+\allowdisplaybreaks[2]
+\setlength{\parskip}{2pt}
+\title{\bfseries The point source on regular trees:\\the density of activated random walk need not converge}
+\date{27 December 2026}
+\usepackage{eso-pic,xcolor}
+\AddToShipoutPictureBG{\AtPageUpperLeft{\put(\LenToUnit{0.5\paperwidth},\LenToUnit{-0.42in}){\makebox[0pt]{\footnotesize\sffamily\color{red!55!black}AI-generated text, not verified by any person \textbullet\ see page 1 for the notice and for how to cite it}}}}
+\hypersetup{pdftitle={The point source on regular trees: the density of activated random walk need not converge},pdfauthor={AI-generated text, unverified},pdfsubject={AI-generated, unverified},pdfkeywords={AI-generated, unverified}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Start $N$ active particles at the root of an empty $d$-regular tree, $d\ge3$, and stabilize activated random walk without killing. Let $A_N$ be the set of visited sites. We prove that $N/|A_N|$ does not converge in probability to a constant when $d\ge100$, at every sleep rate $0<\lambda<\infty$. For every $d\ge3$ and every such rate, $N/|A_N|$ follows, almost surely, a continuous periodic function of $\log_{d-1}N$, all of whose values lie strictly below the fixed-energy critical density.
+\end{abstract}
+
+\begin{center}
+\fcolorbox{red!55!black}{red!3}{\parbox{0.95\textwidth}{\footnotesize
+\textbf{AI-generated and unverified.} The statements and proofs in this text were written by AI models and have been checked only by AI models. No person has verified the proofs. The text was produced under the direction of Ahmed Bou-Rabee, who ran the AI agents and released the result. Bou-Rabee is not its author and does not take responsibility for its correctness or clarity. Phrases such as ``we prove'' are the models' wording and are claims, not verified results. The section \emph{Provenance of this text} at the end says how the text was produced and what has been checked.\par\smallskip
+\textbf{How to cite this text.} Do not cite this text as a paper by Bou-Rabee. Cite it as follows:\par\smallskip
+{\leftskip=1.5em\relax AI-generated text, unverified. \emph{The point source on regular trees: the density of activated random walk need not converge.} Produced with AI agents run by A.~Bou-Rabee. Version of 27 December 2026. \url{https://github.com/nitromannitol/ARW-Critical}\par}\smallskip
+A BibTeX entry is in the section \emph{Provenance of this text} at the end.}}
+\end{center}
+
+
+\section*{How this text is organized}
+The nonconvergence at every sleep rate for $d\ge100$ is Theorem~\ref{curve:th:hundred} in Part~\ref{part:curve}. The periodic function and the strict inequality with the critical density are Theorem~\ref{source:th:profile} in Part~\ref{part:source}. Part~\ref{part:comparison} proves the comparison of terminal laws that Part~\ref{part:source} uses, and Part~\ref{part:pairs} proves the facts on terminal tests that Part~\ref{part:curve} uses. Each part uses only earlier parts and published results. Sections, theorems and equations are numbered separately in each part. A reference such as [Part~\ref{part:source}, Section~5] is to that section of that part, and a reference without a part is to the part in which it stands. Each part fixes its own notation, and the same letter can have different meanings in different parts. We write $S_m$ for the sphere and $B_m$ for the ball of radius $m$ about the root.
+
+%%%% comparison
+\begingroup
+\providecommand{\nf}{}\renewcommand{\nf}{\nicefrac}
+\providecommand{\Z}{}\renewcommand{\Z}{\mathbb{Z}}
+\providecommand{\N}{}\renewcommand{\N}{\mathbb{N}}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb{R}}
+\providecommand{\E}{}\renewcommand{\E}{\mathbb{E}}
+\providecommand{\P}{}\renewcommand{\P}{\mathbb{P}}
+\providecommand{\ind}{}\renewcommand{\ind}{\mathbf{1}}
+\providecommand{\id}{}\renewcommand{\id}{\mathrm{Id}}
+\providecommand{\st}{}\renewcommand{\st}{\preceq_{\mathrm{st}}}
+\renewcommand{\theequation}{\thesection.\arabic{equation}}\makeatletter\@addtoreset{equation}{section}\makeatother
+\setcounter{section}{0}\setcounter{equation}{0}
+\part{Domain monotonicity and the infinite-volume limit for activated random walk}\label{part:comparison}
+
+\noindent\textbf{Summary.} We consider activated random walk on an arbitrary finite transient network with positive finite sleep rates and killing at a sink. We prove that the distribution of the terminal configuration obtained by stabilizing initially active particles increases in stochastic order both when particles are added to the initial configuration and when the network is enlarged. In particular, the stationary distribution of the driven-dissipative wired Markov chain increases in stochastic order with the domain. As a consequence, the infinite-volume local limit of the wired chain conjectured by Levine and Silvestri (2024) exists in every dimension and does not depend on the exhaustion. The proof introduces linear projections that discard realizations visiting a chosen vertex and tracks lower bounds on sink currents.
+
+\section{Introduction}
+
+Let $V$ be a finite vertex set and let $P = (P_{ij})_{i,j \in V}$ be a nonnegative substochastic transition matrix on~$V$ with zero diagonal and spectral radius strictly less than~$1$. Attach an absorbing sink~$\partial$ with exit probability $P_{i\partial} = 1 - \sum_{j \in V} P_{ij}$ from each $i \in V$, allowing distinct directed edges from~$i$ to~$\partial$ to carry labels. In continuous-time \textbf{activated random walk} on $(V, P)$ with sleep rates $\lambda_i \in (0, \infty)$ ($i \in V$), each active particle at~$i$ jumps at rate~$1$ according to $(P_{ij})_{j \in V}$ and $P_{i\partial}$, and attempts to sleep at rate~$\lambda_i$. A sleep attempt succeeds only when the particle is alone at~$i$, every arrival of an active particle wakes a sleeping particle at the destination, and every jump to~$\partial$ removes the particle. Let
+\begin{equation*}
+ s_i = \frac{\lambda_i}{1 + \lambda_i} \in (0, 1) \qquad a_i = \frac{1 - s_i}{s_i} = \frac{1}{\lambda_i}\,.
+\end{equation*}
+
+Identify each stable configuration $\eta \in \{0, 1\}^V$ with its occupied set $\{i \in V : \eta_i = 1\} \subseteq V$, ordered coordinatewise. For a signed measure~$\mu$ and a function $f\colon \{0, 1\}^V \to \R$, write $\langle f, \mu \rangle = \sum_{\eta \in \{0,1\}^V} f(\eta)\mu(\eta)$, $\|\mu\|_1 = \sum_\eta |\mu(\eta)|$, and $\|f\|_\infty = \max_\eta |f(\eta)|$. For probability measures~$\mu$ and~$\nu$ on $\{0, 1\}^V$, write $\mu \st \nu$ if $\langle f, \mu \rangle \leq \langle f, \nu \rangle$ for every coordinatewise nondecreasing $f\colon \{0, 1\}^V \to \R$.
+
+Let $\N_0 = \{0, 1, 2, \ldots\}$. For $h \in \N_0^V$, write $\mathcal{L}_V(h)$ for the distribution on $\{0, 1\}^V$ of the terminal configuration starting from $h_i$ active particles at each $i \in V$ and no initial sleepers. Let $\ind_V \in \N_0^V$ be the all-ones vector, and write $\pi_V = \mathcal{L}_V(\ind_V)$. By the exact sampling theorem of Levine and Liang~\cite[Theorem~1]{LL24} (see also Levine and Silvestri~\cite[Section~5]{LS}, and the short verification in Section~\ref{comparison:sec:algebra}), $\pi_V$ is the unique stationary distribution of the driven-dissipative \textbf{wired Markov chain} on $\{0, 1\}^V$. On a subset $U \subseteq V$, we equip~$U$ with the restricted substochastic matrix $(P_{ij})_{i,j \in U}$, routing all jumps from~$U$ into $V \setminus U$ to~$\partial$; for a measure~$\mu$ on $\{0, 1\}^V$, write $\mu|_U$ for its marginal on $\{0, 1\}^U$.
+
+\begin{comparisontheorem}\label{comparison:th:main}
+Let $V$ be a finite vertex set, let $P$ be a nonnegative substochastic matrix on~$V$ with zero diagonal and spectral radius strictly less than~$1$, and let $\lambda_i \in (0, \infty)$ for each $i \in V$. Then for all $h_1, h_2 \in \N_0^V$ with $h_1 \leq h_2$ coordinatewise,
+\begin{equation}\label{comparison:eq:input}
+ \mathcal{L}_V(h_1) \st \mathcal{L}_V(h_2)\,,
+\end{equation}
+and for every $h \in \N_0^V$ and every subset $U \subseteq V$,
+\begin{equation}\label{comparison:eq:domain}
+ \mathcal{L}_U(h|_U) \st \mathcal{L}_V(h)|_U\,.
+\end{equation}
+In particular, $\pi_U \st \pi_V|_U$ whenever $U \subseteq V$.
+\end{comparisontheorem}
+
+Theorem~\ref{comparison:th:main} yields the infinite-volume local limit of the wired Markov chain in every dimension.
+
+\begin{comparisoncorollary}\label{comparison:cor:limit}
+For simple symmetric random walk on~$\Z^d$ ($d \geq 1$) and every fixed sleep rate $\lambda \in (0, \infty)$, the stationary distributions~$\pi_V$ of the wired Markov chain converge locally along every exhaustion $V \uparrow \Z^d$ by finite subsets to a single translation-invariant probability measure~$\pi$ on $\{0, 1\}^{\Z^d}$.
+\end{comparisoncorollary}
+
+\begin{proof}[Proof of Corollary~\ref{comparison:cor:limit}, assuming Theorem~\ref{comparison:th:main}]
+For every finite $V \subset \Z^d$, the restricted simple random walk matrix has spectral radius strictly less than~$1$ because every site has a path to $\Z^d \setminus V$. For every finite $T \subset \Z^d$, the indicator $\eta \mapsto \prod_{x \in T} \eta_x$ is nondecreasing, so~\eqref{comparison:eq:domain} applied to $h = \ind_V$ implies that $\pi_V(\eta_x = 1 \text{ for all } x \in T)$ is nondecreasing in~$V$ for $V \supseteq T$ and converges along every exhaustion $V \uparrow \Z^d$ to its supremum over all finite supersets of~$T$. Finite inclusion--exclusion gives consistent, exhaustion-independent cylinder limits, defining a unique translation-invariant probability measure~$\pi$ on $\{0, 1\}^{\Z^d}$ by Kolmogorov's extension theorem.
+\end{proof}
+
+Corollary~\ref{comparison:cor:limit} proves the infinite-volume existence conjecture for the wired chain formulated by Levine and Silvestri~\cite[Section~5]{LS} in all dimensions without constructing infinite-volume dynamics.
+
+\subsection{Strategy of the proof}
+
+Forien~\cite{Forien} proved stochastic monotonicity of the total particle count in the active input and a stochastic superadditivity theorem on~$\Z$ by modifying instructions at a single vertex from infinity backwards. We adapt that backward-modification idea to compare full configurations on arbitrary finite networks in three steps. In Section~\ref{comparison:sec:algebra}, we introduce exit-weighted addition operators and construct linear projections $q_D(z)$ that discard outcomes visiting a subset $D \subseteq V$. In Section~\ref{comparison:sec:cone}, we define the cone $\mathcal{K} = \{\mu \geq 0 : Q_i \mu \geq 0 \text{ for all } i \in V\}$ at $z = 1$, show that single-particle addition increases every nondecreasing test on~$\mathcal{K}$ by iterating a killed-walk recursion (Lemmas~\ref{comparison:le:preserve} and~\ref{comparison:le:diff}), and deduce~\eqref{comparison:eq:input}. In Section~\ref{comparison:sec:exits}, we prove that a tail-positivity condition on the exit-count polynomial $q_i(z)\mu(z)$ is preserved by particle additions and by lower thresholds on sink exits, without ever conditioning on an exact exit count. In Section~\ref{comparison:sec:modify}, we delete one vertex~$x$ by turning instructions from the $k$th onward at~$x$ into jumps to~$\partial$, verify that the unnormalized configuration on $V \setminus \{x\}$ just before the $k$th instruction lies in~$\mathcal{K}_{V \setminus \{x\}}$, and deduce~\eqref{comparison:eq:domain} by sending $k \to \infty$.
+
+\section{Addition operators and site-exclusion projections}\label{comparison:sec:algebra}
+
+In this section we establish the algebraic relations among exit-weighted addition operators on $(V, P)$ and construct the linear projections~$q_D(z)$ needed for the cone arguments of Sections~\ref{comparison:sec:cone} and~\ref{comparison:sec:exits}.
+
+We work in the sitewise instruction representation~\cite[Section~2.2]{Rolla}: each site $i \in V$ carries an independent infinite stack of i.i.d.\ instructions, each a sleep attempt with probability~$s_i$ and a jump to $j \in V \cup \{\partial\}$ with probability $(1 - s_i) P_{ij}$. Toppling an active site~$i$ executes its next unused instruction; a sleep attempt when at least two particles are present has no effect.
+
+We recall the Abelian property, including counts of jumps across labeled sink edges. Suppose site $i \in V$ starts with $b \in \{0, 1\}$ sleeping particles and receives $\ell \geq 1$ active arrivals (counting initial active particles). Let $\beta_k \in \{0, 1\}$ ($k \geq 0$) indicate whether a sleep instruction appears in the stack at~$i$ between the $k$th and $(k + 1)$st jumps. Reaching local stability at~$i$ requires exactly $\ell + b - \beta_{\ell + b - 1}$ jumps from~$i$, with~$0$ jumps assigned when $\ell = 0$. Since this function is nondecreasing in~$\ell$, no legal partial sequence of topplings can be the first to exceed the jump count of a complete stabilizing sequence at some site~$i$: up to that step, every other site has used a prefix of the complete sequence's jumps, so the arrivals at~$i$ are bounded above by those of the complete sequence. Therefore the terminal configuration and all jump counts are independent of the legal toppling order, and active inputs may be delayed. Stabilization terminates almost surely from every finite initial configuration because every vertex has a directed path of length at most~$|V|$ to~$\partial$, giving uniformly positive probability in a bounded batch of instructions of routing particles along shortest paths to~$\partial$. Unused instructions remain fresh with their original law after stabilization. The same properties hold when a subset $D \subseteq V$ is turned into additional absorbing sinks.
+
+By this holding property, adding one active particle at every site of~$V$ to an arbitrary stable configuration $\eta \in \{0, 1\}^V$, holding one particle per site, and routing the excess~$\eta$ particles by compulsory jumps to~$\partial$ leaves fresh stacks that stabilize~$\ind_V$ to $\mathcal{L}_V(\ind_V)$. Thus the composition of all~$|V|$ single-site addition operators maps every probability law to $\pi_V = \mathcal{L}_V(\ind_V)$, which is therefore the unique stationary distribution of the wired chain on~$V$~\cite[Theorem~1]{LL24}.
+
+Designate a subset of directed edges from~$V$ to~$\partial$, writing $P_{i\partial} = p_i^0 + p_i^1$ where $p_i^1$ is the probability of a designated sink jump from~$i$, and introduce a formal indeterminate~$z$. Write $\mathcal{M}(V) = \R^{\{0,1\}^V}$ for the space of signed column measures on $\{0, 1\}^V$, with standard basis $\delta_T$ for $T \subseteq V$ ($\delta_\varnothing$ denoting the empty configuration). For each $i \in V$, define the linear operator $A_i = A_i(z)$ on $\mathcal{M}(V)$ by adding one active particle at~$i$, stabilizing, and weighting each outcome by~$z^k$, where~$k$ is the number of designated sink exits during that stabilization; each entry of~$A_i(z)$ is a polynomial in~$z$ with nonnegative coefficients. For $D \subseteq V$, define $A_j^D = A_j^D(z)$ on $\mathcal{M}(V \setminus D)$ for $j \in V \setminus D$ by giving weight~$0$ to every outcome with a jump into~$D$ while keeping the weight~$z$ on designated sink exits elsewhere; set $A_j^D = 0$ for $j \in D$. For all $i \in V$, define linear operators on $\mathcal{M}(V \setminus D)$ by
+\begin{equation*}
+ B_i^D = \sum_{j \in V} P_{ij} A_j^D + (p_i^0 + p_i^1 z)\id \quad\text{and}\quad R_i^D = s_i^{-1} A_i^D - a_i B_i^D\,,
+\end{equation*}
+omitting the superscript when $D = \varnothing$. By commutation, compulsory jumping of two particles at~$i$, and conditioning on the first instruction at a vacant site $i \notin D$ (which yields $A_i^D \delta_S = s_i \delta_{S \cup \{i\}} + (1 - s_i) B_i^D \delta_S$ for $i \notin S \subseteq V \setminus D$), we obtain
+\begin{equation}\label{comparison:eq:alg}
+ A_i^D(A_i^D - B_i^D) = 0 \quad (i \in V) \qquad\text{and}\qquad \prod_{i \in T} R_i^D \delta_\varnothing = \delta_T \quad (T \subseteq V \setminus D)\,.
+\end{equation}
+
+Work over the field $\R(z)$ of rational functions of~$z$ (or over~$\R$ when $z = 1$), and let $\mathcal{A}_V$ be the commutative $\R(z)$-algebra generated by $(A_i)_{i \in V}$ subject to $A_i^2 = A_i B_i$ ($i \in V$). For each fixed degree bound $m \geq 1$, rewriting each non-squarefree monomial of degree at most~$m$ by replacing one factor~$A_i^2$ with~$A_i B_i$ produces a finite linear system $(I - H(z)) u = v$, where $v$ is a linear combination of squarefree monomials and $H(1)$ is the substochastic transition matrix of moving one excess particle until it becomes squarefree or exits to~$\partial$. Because every excess particle eventually exits with probability~$1$, $H(1)$ has spectral radius strictly less than~$1$, so $\det(I - H(1)) \ne 0$ and $I - H(z)$ is invertible over~$\R(z)$. Hence the $2^{|V|}$ squarefree monomials $\prod_{i \in S} A_i$ ($S \subseteq V$) span~$\mathcal{A}_V$. By the second identity in~\eqref{comparison:eq:alg}, evaluation on~$\delta_\varnothing$ maps~$\mathcal{A}_V$ onto the $2^{|V|}$-dimensional space $\mathcal{M}(V)$ over~$\R(z)$, so it is a vector-space isomorphism, and the same holds on every reduced network $V \setminus D$.
+
+Because $(A_j^D)_{j \in V}$ satisfies the defining relations of~$\mathcal{A}_V$, substitution $A_j \mapsto A_j^D$ yields an algebra homomorphism $\mathcal{A}_V \to \mathcal{A}_{V \setminus D}$ and therefore a linear map $q_D = q_D(z)\colon \mathcal{M}(V) \to \mathcal{M}(V \setminus D)$ satisfying $q_D(p(A)\delta_\varnothing) = p(A^D)\delta_\varnothing^{(V \setminus D)}$. By~\eqref{comparison:eq:alg}, $q_D(\delta_T) = \prod_{i \in T} R_i^D \delta_\varnothing^{(V \setminus D)}$ has polynomial entries in~$z$, so $q_D(z)$ may be evaluated at $z = 1$. By construction, $q_D A_j = A_j^D q_D$ for all $j \in V$, and $q_{D_2}^{(V \setminus D_1)} q_{D_1} = q_{D_1 \cup D_2}$ for disjoint $D_1, D_2 \subseteq V$. Let $e_D\colon \mathcal{M}(V \setminus D) \to \mathcal{M}(V)$ embed measures with all sites of~$D$ empty; then $q_D e_D = \id$. For singletons $D = \{i\}$, write $q_i = q_{\{i\}}$ and $Q_i = e_{\{i\}} q_i$. Since $R_i^{\{i\}} = -a_i B_i^{\{i\}}$, decomposing $\mu \in \mathcal{M}(V)$ into its unnormalized slices $\mu_i^0, \mu_i^1 \in \mathcal{M}(V \setminus \{i\})$ at $\eta_i = 0$ and $\eta_i = 1$ yields
+\begin{equation}\label{comparison:eq:projection}
+ q_i \mu = \mu_i^0 - a_i B_i^{\{i\}} \mu_i^1\,,
+\end{equation}
+and the identical formula holds inside every reduced network $V \setminus D$ for $i \notin D$. On active-addition products $\prod_{j \in V} A_j^{h_j}\delta_\varnothing$, the projection~$q_i$ yields the unnormalized exit-weighted terminal law restricted to outcomes in which site~$i$ receives no particles.
+
+\section{Positivity and single-particle addition}\label{comparison:sec:cone}
+
+In this section we set $z = 1$, introduce the cone~$\mathcal{K}$ of nonnegative measures whose site-exclusion projections are nonnegative, and prove input monotonicity~\eqref{comparison:eq:input} by iterating a killed-walk recursion (Lemmas~\ref{comparison:le:preserve} and~\ref{comparison:le:diff}).
+
+Define
+\begin{equation*}
+ \mathcal{K} = \big\{\mu \in \mathcal{M}(V) : \mu \geq 0 \text{ and } Q_i \mu \geq 0 \text{ for all } i \in V\big\}\,,
+\end{equation*}
+with entrywise inequalities in the standard basis. By the probabilistic interpretation at the end of Section~\ref{comparison:sec:algebra}, $\mathcal{L}_V(h) \in \mathcal{K}$ for every $h \in \N_0^V$.
+
+\begin{comparisonlemma}\label{comparison:le:preserve}
+For every $\mu \in \mathcal{K}$ and all $i, j \in V$, we have $Q_i Q_j \mu \leq Q_i \mu$. Consequently, the operator $M_j = \id - s_j Q_j$ maps~$\mathcal{K}$ into~$\mathcal{K}$ with $\|M_j \mu\|_1 \leq \|\mu\|_1$.
+\end{comparisonlemma}
+
+\begin{proof}
+If $i = j$, then $Q_i^2 = Q_i$ because $q_i e_{\{i\}} = \id$. Suppose $i \ne j$, and let $\nu = q_j \mu \geq 0$ on $\{0, 1\}^{V \setminus \{j\}}$. Applying~\eqref{comparison:eq:projection} at~$i$ to $Q_j \mu = e_{\{j\}}\nu$ gives $q_i Q_j \mu = (e_{\{j\}}\nu)_i^0 - a_i B_i^{\{i\}}(e_{\{j\}}\nu)_i^1$. Since $(e_{\{j\}}\nu)_i^1 \geq 0$, discarding from the subtracted term all outcomes that visit~$j$ gives an upper bound equal to the projection at~$i$ in $V \setminus \{j\}$ embedded with~$j$ empty; embedding with~$i$ empty gives $Q_i Q_j \mu \leq e_{\{i,j\}} q_{\{i,j\}}\mu$. Conversely, projecting off~$i$ first and then off~$j$ in $V \setminus \{i\}$ via~\eqref{comparison:eq:projection} yields $q_{\{i,j\}}\mu = (q_i \mu)_j^0 - a_j B_j^{\{i,j\}}(q_i \mu)_j^1 \leq (q_i \mu)_j^0$ (since $q_i \mu \geq 0$), and embedding with $i, j$ empty gives $e_{\{i,j\}} q_{\{i,j\}}\mu \leq Q_i \mu$.
+
+By~\eqref{comparison:eq:projection}, $0 \leq Q_j \mu \leq e_{\{j\}}\mu_j^0 \leq \mu$. Hence $M_j \mu = \mu - s_j Q_j \mu \geq (1 - s_j)\mu \geq 0$, $\|M_j \mu\|_1 \leq \|\mu\|_1$, and $Q_i M_j \mu = Q_i \mu - s_j Q_i Q_j \mu \geq (1 - s_j) Q_i \mu \geq 0$ for all $i \in V$.
+\end{proof}
+
+\begin{comparisonlemma}\label{comparison:le:diff}
+If $\mu \in \mathcal{K}$ and $f\colon \{0, 1\}^V \to \R$ is coordinatewise nondecreasing, then $\langle f, (A_i - \id)\mu \rangle \geq 0$ for every $i \in V$.
+\end{comparisonlemma}
+
+\begin{proof}
+Under the isomorphism of Section~\ref{comparison:sec:algebra}, the $2^{|V|-1}$ squarefree monomials containing~$A_i$ lie in $\ker q_i$, while the remaining $2^{|V|-1}$ squarefree monomials map under~$q_i$ to a basis of $\mathcal{M}(V \setminus \{i\})$. Thus $\ker q_i = \operatorname{im}(\id - Q_i)$ is spanned by $\{A_i \nu : \nu \in \mathcal{M}(V)\}$, so~\eqref{comparison:eq:alg} gives $(A_i - B_i)(\id - Q_i) = 0$. Using $s_i R_i = A_i - (1 - s_i) B_i$ and $B_i = \sum_{j \in V} P_{ij} A_j + P_{i\partial}\id$, we obtain the exact recursion
+\begin{equation}\label{comparison:eq:diff}
+ (A_i - \id)\mu = s_i(R_i - \id) Q_i \mu + \sum_{j \in V} P_{ij}(A_j - \id) M_i \mu\,,
+\end{equation}
+because the sum equals $(B_i - \id)(\mu - s_i Q_i \mu)$ and collecting terms leaves $(A_i - B_i) Q_i \mu + (B_i - \id)\mu = (A_i - \id)\mu$.
+
+Since $Q_i \mu \geq 0$ is supported on configurations with~$i$ empty and~$R_i$ inserts a sleeper at~$i$, monotonicity of~$f$ gives $\langle f, s_i(R_i - \id) Q_i \mu \rangle \geq 0$. Iterating~\eqref{comparison:eq:diff} $\ell$ times along the killed walk~$P$, applying~$M_k$ before each jump out of~$k$, keeps every intermediate measure in~$\mathcal{K}$ with $\ell^1$-norm at most $\|\mu\|_1$ by Lemma~\ref{comparison:le:preserve}. Every first term pairs nonnegatively with~$f$, and the remaining tail has absolute value at most $2 \|f\|_\infty \|\mu\|_1 \sum_{j \in V} (P^\ell)_{ij} \to 0$ as $\ell \to \infty$ since~$P$ has spectral radius strictly less than~$1$.
+\end{proof}
+
+Applying Lemma~\ref{comparison:le:diff} to $\mathcal{L}_V(h) \in \mathcal{K}$ and iterating one particle at a time proves~\eqref{comparison:eq:input}.
+
+\section{Lower thresholds on sink exits}\label{comparison:sec:exits}
+
+In this section we restore the formal indeterminate~$z$ tracking designated sink exits and verify that tail positivity of $q_i(z)\mu(z)$ is preserved by particle additions and by lower thresholds on the exit count.
+
+For a measure-valued polynomial $g(z) = \sum_{k \geq 0} z^k g_k$ and an integer $r \in \Z$, define the tail sum $T_r g = \sum_{k \geq \max(r, 0)} g_k$. Consider polynomials $\mu(z) = \sum_{k \geq 0} z^k \mu_k$ with nonnegative coefficient measures $\mu_k \geq 0$ satisfying
+\begin{equation}\label{comparison:eq:tails}
+ T_r\big(q_i(z)\mu(z)\big) \geq 0 \qquad \text{for all } i \in V \text{ and } r \in \Z\,.
+\end{equation}
+
+\begin{comparisonlemma}\label{comparison:le:tails}
+The empty state $\delta_\varnothing$ satisfies~\eqref{comparison:eq:tails}, and~\eqref{comparison:eq:tails} is preserved by the following two operations:
+\begin{enumerate}
+ \item[(1)] multiplying $\mu(z)$ by $A_j(z)$ for a fixed $j \in V$;
+ \item[(2)] truncating $\mu(z)$ below a fixed integer $b \geq 0$, replacing $\mu(z)$ by $\nu(z) = \sum_{k \geq b} z^k \mu_k$.
+\end{enumerate}
+In particular, after a finite sequence of operations~(1) and~(2) starting from~$\delta_\varnothing$, evaluating at $z = 1$ yields $\mu(1) \in \mathcal{K}$.
+\end{comparisonlemma}
+
+\begin{proof}
+Condition~\eqref{comparison:eq:tails} is immediate for $\delta_\varnothing$. For operation~(1), write $A_j^{\{i\}}(z) = \sum_{m \geq 0} z^m C_m$ with entrywise nonnegative matrices~$C_m$. Intertwining gives
+\begin{equation*}
+ T_r\big(q_i(z) A_j(z)\mu(z)\big) = T_r\big(A_j^{\{i\}}(z) q_i(z)\mu(z)\big) = \sum_{m \geq 0} C_m T_{r - m}\big(q_i(z)\mu(z)\big) \geq 0\,.
+\end{equation*}
+For operation~(2), write $B_i^{\{i\}}(z) = \sum_{m \geq 0} z^m D_m$ with entrywise nonnegative matrices~$D_m$. By~\eqref{comparison:eq:projection}, for every $r \geq b$,
+\begin{align*}
+ T_r\big(q_i(z)\nu(z)\big)
+ &= \sum_{k \geq r} (\mu_k)_i^0 - a_i \sum_{m \geq 0} D_m \sum_{k \geq \max(b,\, r - m)} (\mu_k)_i^1 \\
+ &\geq \sum_{k \geq r} (\mu_k)_i^0 - a_i \sum_{m \geq 0} D_m \sum_{k \geq r - m} (\mu_k)_i^1
+ = T_r\big(q_i(z)\mu(z)\big) \geq 0\,,
+\end{align*}
+since $\mu_k \geq 0$ and each~$D_m$ is entrywise nonnegative. For $r < b$, we have $T_r(q_i(z)\nu(z)) = T_b(q_i(z)\nu(z)) \geq 0$ because $\nu(z)$ has no powers below~$z^b$. Evaluating at $z = 1$ gives $q_i(1)\mu(1) = T_0(q_i(z)\mu(z)) \geq 0$ for all $i \in V$, so $\mu(1) \in \mathcal{K}$.
+\end{proof}
+
+\section{Changing the instructions at one site}\label{comparison:sec:modify}
+
+In this section we complete the proof of Theorem~\ref{comparison:th:main} by proving domain monotonicity~\eqref{comparison:eq:domain}.
+
+\begin{proof}[Proof of~\eqref{comparison:eq:domain} in Theorem~\ref{comparison:th:main}]
+Removing vertices one at a time, it suffices to consider $U = V \setminus \{x\}$ for a single $x \in V$. Fix $h \in \N_0^V$. For each integer $k \geq 1$, modify the stack at~$x$ by replacing the $k$th and all subsequent instructions at~$x$ with jumps to~$\partial$, leaving the first $k - 1$ instructions at~$x$ and all stacks on~$U$ unchanged. Let $\xi_k \in \{0, 1\}^V$ be the resulting terminal configuration from~$h$, and let $\xi_\infty \in \{0, 1\}^V$ be the terminal configuration under the unmodified stacks.
+
+Execute the following legal toppling order: first stabilize~$U$ completely while keeping~$x$ frozen; thereafter, whenever~$x$ is active, execute the next instruction at~$x$ and stabilize~$U$ completely again. Under this order,
+\begin{equation*}
+ \mathcal{L}(\xi_1)|_U = \mathcal{L}_U(h|_U) \qquad \text{and} \qquad \xi_k \longrightarrow \xi_\infty \quad \text{almost surely as } k \to \infty\,,
+\end{equation*}
+because for $k = 1$ every particle at~$x$ exits immediately to~$\partial$, and almost surely the unmodified stabilization executes finitely many instructions at~$x$.
+
+Fix $k \geq 1$ and condition on a deterministic realization of the first $k - 1$ unmodified instructions at~$x$. Let $\nu$ be the unnormalized distribution on $\{0, 1\}^U$ of the stable configuration on~$U$ immediately before the $k$th instruction at~$x$ is executed, assigning weight~$0$ to outcomes that stabilize before reaching the $k$th instruction. We show that $\nu$ lies in the cone~$\mathcal{K}_U$ of Section~\ref{comparison:sec:cone} for the network~$U$. Apply Lemma~\ref{comparison:le:tails} on~$U$, designating all jumps from~$U$ to~$x$ as the $z$-weighted sink edges. Starting from $\delta_\varnothing^{(U)}$, apply operation~(1) for each initial active particle in $h|_U$. Track the deterministic number~$D$ of jump instructions among the prefix of the first $k - 1$ instructions at~$x$ processed so far (initially $D = 0$). Whenever~$r$ particles have jumped from~$U$ to~$x$ and stabilization has not terminated, site~$x$ holds $h_x + r - D$ particles. Process the fixed instructions $1, \ldots, k - 1$ at~$x$ sequentially:
+\begin{itemize}
+ \item For a jump instruction to $j \in U \cup \{\partial\}$, impose $h_x + r - D \geq 1$ by operation~(2) with $b = \max(0, D + 1 - h_x)$, increment~$D$ by~$1$, and if $j \in U$ apply operation~(1) with $A_j(z)$ to add the jumping particle at~$j$ and stabilize~$U$.
+ \item For a sleep-attempt instruction, impose $h_x + r - D \geq 2$ by operation~(2) with $b = \max(0, D + 2 - h_x)$, because if~$x$ held only one particle then it would fall asleep and finish the stabilization immediately since~$U$ is stable.
+\end{itemize}
+Finally, apply operation~(2) with $b = \max(0, D + 1 - h_x)$ to ensure at least one particle is at~$x$ to reach the $k$th instruction. Evaluating at $z = 1$ yields $\nu \in \mathcal{K}_U$ by Lemma~\ref{comparison:le:tails}.
+
+Now couple $\xi_k$ and $\xi_{k+1}$ using the same stacks on~$U$ and the same first $k - 1$ instructions at~$x$, and reveal the $k$th unmodified instruction at~$x$ independently. On the event that the $k$th instruction is never reached, $\xi_k = \xi_{k+1}$. Otherwise, in~$\xi_k$ site~$x$ empties to~$\partial$ while~$U$ keeps its current configuration (unnormalized law~$\nu$). In~$\xi_{k+1}$, all instructions at~$x$ after the $k$th are jumps to~$\partial$:
+\begin{itemize}
+ \item if the $k$th instruction is a sleep attempt, then~$U$ is unchanged and~$x$ either retains a sleeper or becomes empty, so $\xi_k \leq \xi_{k+1}$ pointwise;
+ \item if the $k$th instruction is a jump to~$\partial$, then $\xi_k = \xi_{k+1}$ pointwise;
+ \item if the $k$th instruction is a jump to $j \in U$, then all remaining particles at~$x$ and all later arrivals at~$x$ are ejected to~$\partial$, so $\xi_{k+1}$ has~$x$ empty and its restriction to~$U$ is obtained by applying $A_j^{(U)}$ to the fresh unused stacks on~$U$, yielding unnormalized law $A_j^{(U)}\nu$.
+\end{itemize}
+For every coordinatewise nondecreasing $f\colon \{0, 1\}^V \to \R$, letting $f_0(\sigma) = f(\sigma, 0)$, Lemma~\ref{comparison:le:diff} applied to $\nu \in \mathcal{K}_U$ gives $\langle f_0, (A_j^{(U)} - \id)\nu \rangle \geq 0$. Averaging over the first~$k$ instructions at~$x$ yields $\mathcal{L}(\xi_k) \st \mathcal{L}(\xi_{k+1})$. Letting $k \to \infty$ gives $\mathcal{L}(\xi_1) \st \mathcal{L}(\xi_\infty)$, and restricting to~$U$ yields $\mathcal{L}_U(h|_U) \st \mathcal{L}_V(h)|_U$. Iterating over vertices establishes~\eqref{comparison:eq:domain}.
+\end{proof}
+
+The backward-modification strategy in this section adapts the argument of Forien~\cite[Lemma~7 and Section~3]{Forien}, which compared total particle counts on~$\Z$.
+\endgroup
+
+%%%% source
+\begingroup
+\providecommand{\T}{}\renewcommand{\T}{\mathbb T}
+\providecommand{\HH}{}\renewcommand{\HH}{\mathbb H}
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\P}{}\renewcommand{\P}{\mathbb P}
+\providecommand{\ind}{}\renewcommand{\ind}{\mathbf1}
+\providecommand{\dist}{}\renewcommand{\dist}{\operatorname{dist}}
+\providecommand{\eps}{}\renewcommand{\eps}{\varepsilon}
+\providecommand{\rc}{}\renewcommand{\rc}{\rho_{\mathrm c}}
+\providecommand{\Law}{}\renewcommand{\Law}{\mathcal L}
+\providecommand{\av}{}\renewcommand{\av}[1]{\left\langle #1\right\rangle}
+\renewcommand{\theequation}{\arabic{equation}}\makeatletter\@removefromreset{equation}{section}\makeatother
+\setcounter{section}{0}\setcounter{equation}{0}
+\part{A point-source density that oscillates on a regular tree}\label{part:source}
+
+\noindent\textbf{Summary.} Start $N$ active particles at the root of an empty $d$-regular tree and
+stabilize without killing. The fraction of ever-visited sites that end
+occupied need not converge in probability. For example, take $d=100$ and
+sleep rate $10^9$. The sources of sizes $|S_m|$ and $10|S_m|$ have
+distinct limiting fractions as $m\to\infty$, where $S_m$ is the sphere
+of radius $m$. The mechanism is visible in the first correction at large
+sleep rate. The contribution of four-step first returns depends on the
+number of pairs of children in the internal DLA cluster. We also give
+the scalar arguments for the periodic approximation and the strict gap
+below the fixed-energy threshold.
+
+\section{The two questions}
+
+Let $d\ge3$, $b=d-1$, and $0<\lambda<\infty$. Use nearest-neighbor
+activated random walk (ARW) on the infinite $d$-regular tree $\T_d$.
+The jump rate is one, with each neighbor equally likely. A lone active
+particle sleeps at rate $\lambda$. Arrivals wake sleepers. Put
+\[
+ s=\frac{\lambda}{1+\lambda},\qquad t=1-s,\qquad q=\frac{t}{s}=\frac1\lambda.
+\]
+From $N$ actives at the root $o$ and no other particles, let $A_N$ consist of
+all distinct sites ever visited, including $o$. Let $Z_N$ be the
+terminal occupied set. We will have $|Z_N|=N$ almost surely. The density
+in question is $N/|A_N|$. This uses the visited set as in
+\cite[Conjecture 1]{LS}. The mode in question
+is convergence in probability. The two questions are whether the density converges to a
+constant and whether that constant is the critical density $\rc$ defined next.
+
+Write $\rc=\rc(d,\lambda)$ for the fixation threshold with independent
+Poisson numbers of active particles of common mean $\rho$ at every
+vertex. Equivalently it is the threshold for invariant ergodic all-active
+input of mean $\rho$, by \cite[Theorems 2.7, 2.13 and \S12.2]{Rolla}.
+Fixation means finite odometer at each vertex. Neither one-seed survival
+in an initial field of sleepers nor a spatial average in a wired ball
+defines this threshold.
+
+\begin{sourcetheorem}[Counterexample]\label{source:th:main}
+Let $d\ge100$ and $\lambda\ge1000d^3$. Set $M_m=|S_m|=db^{m-1}$
+for $m\ge1$, and $X_N=\E|A_N|/N$. Then for $m\ge3$,
+\begin{equation}\label{source:eq:split}
+ X_{10M_m}-X_{M_m}\ \ge\ \frac{1}{20\lambda d^3}.
+\end{equation}
+In particular $N/|A_N|$ does not converge in probability to any
+constant. Along $M_m$ and $10M_m$ it converges almost surely, under
+any coupling of source sizes, to two different constants. The first
+is larger.
+\end{sourcetheorem}
+
+\begin{sourcetheorem}[Comparison and phases]
+\label{source:th:profile}
+For every $d\ge3$ and $0<\lambda<\infty$ there is a continuous
+one-periodic function $D$ with
+\begin{equation}\label{source:eq:profile}
+ \frac{N}{|A_N|}-D(\log_b N)\longrightarrow0
+ \quad\text{almost surely under every coupling},\qquad
+ s\le D(u)\le\rc-\frac{s^3t(d-2)}{d^3}.
+\end{equation}
+\end{sourcetheorem}
+
+Thus convergence fails in general. Even where a limit might exist it
+cannot be $\rc$. Theorem~\ref{source:th:main} is a disproof of the universal
+assertion. Part~\ref{part:curve} treats every sleep rate for $d\ge100$.
+A theorem on the counts at each level separately would leave open
+whether the \emph{sum} of the level counts, divided by $N$, varies with
+phase. That distinction is crucial here.
+
+Sections~\ref{source:sec:test}--\ref{source:sec:count} prove the counterexample
+without using the phase theorem for the failure of convergence. We
+prove Theorem~\ref{source:th:profile} in Sections~\ref{source:sec:phase}--\ref{source:sec:gap},
+by controlling increments of the total mean range.
+
+\section{A terminal return test}\label{source:sec:test}
+
+We use the independent site stacks of \cite[\S\S2.2 and 12.2]{Rolla}.
+Each instruction is sleep with probability $s$ and otherwise a uniform
+jump. A sleep instruction at a site holding two or more particles is
+ineffective. A legal step uses the next instruction at an active site.
+We use abelianness, least action, fresh unused instructions after
+adaptive legal steps and monotonicity of visits and jumps under adding
+particles or enlarging the domain. To recall the relevant local rule,
+if a site with $a=0$ or $1$ initial sleepers receives $l\ge1$ active
+arrivals (including input), it emits $l+a-\beta_{l+a-1}$ particles
+upon stabilization, where $\beta_j$ indicates a sleep in the gap before
+jump $j+1$ and after jump $j$ (from the start for $j=0$). With no
+arrivals it emits zero. This count is increasing in the weak sense in
+both arguments. In particular an additional sleeper can only increase
+the event of a visit. Final occupations can change in either direction
+on fixed stacks.
+
+For a finite set $C$ and $v\in C$, remove its sleeper at $v$, make a
+forced uniform jump from $v$, and run the resulting ARW with sleepers
+at $C\setminus\{v\}$ on fresh stacks. Let $h_v(C)$ be the probability
+of a return to $v$ by any particle. If working in a killed domain,
+apply the same killing rule to this test.
+
+\begin{sourcelemma}[Last test]\label{source:lem:test}
+For deterministic finite all-active input of mass $N$ write $A,Z$ for
+the visited and terminal occupied sets. In a finite killed domain, on
+the whole tree, or in a descendant tree with killing at the parent,
+\begin{equation}\label{source:eq:test}
+ \P(v\in A\setminus Z)=q\,\E\big[\ind_{\{v\in Z\}}(1-h_v(Z))\big],
+ \qquad
+ \E|A|=(1+q)\E|Z|-q\,\E\sum_{v\in Z}h_v(Z).
+\end{equation}
+In particular $\E|A|\le N/s$, stabilization is finite almost surely,
+and for each integer $k\ge1$ there is $C_{k,s}<\infty$ such that
+$\E|A|^k\le C_{k,s}N^k$.
+\end{sourcelemma}
+
+\begin{proof}
+In finite volume absorption follows since a bounded sequence of jumps
+towards the sink has uniformly positive probability for fixed volume
+and mass. Keep the last active at $v$ in reserve, allowing compulsory jumps of
+excess particles there, until all other sites are stable. If $v$ was
+reached, test the lone active at $v$. A sleep ends the process with
+some set $C$ of sleepers. If the test jumps, repeat the procedure,
+testing again just when there was a return. At each test, conditional
+on its past, $C$ is known and the respective probabilities of a
+terminal sleep and a terminal jump without return are $s$ and
+$t(1-h_v(C))$. Summing over tests counts each outcome with $v$
+occupied or visited and vacant exactly once. This gives
+\eqref{source:eq:test} by conditioning \emph{before} each test. In particular
+the range bound follows.
+
+Exhaust the infinite domain. The killed ranges increase and the same
+bound holds in the limit. Almost surely their union is finite. In a
+large enough ball no exit to the artificial boundary occurs, giving a
+finite stabilization there and on the whole domain. The forced
+experiment also terminates, by comparison with all particles active.
+Thus the same test argument applies directly.
+
+For the moment bound, after any finite past the expected number of
+additional sites is at most $N/s$. Indeed, activate all remaining
+particles and use fresh stacks and the range bound. For $N\ge1$ put
+$L=\lceil 2N/s\rceil$. Initially there are at most $N<L$ visited sites.
+Thereafter the count grows by at most one at each step. Markov's
+inequality at time zero and upon first reaching each multiple of $L$
+gives $\P(|A|\ge jL)\le2^{-j}$ for $j\ge1$. This proves the claim.
+\end{proof}
+
+\section{The first correction at large sleep rate}\label{source:sec:first}
+
+Begin the point source by holding one active at each newly occupied
+site and sending the excess on by compulsory jumps, ignoring ineffective
+sleep instructions. Equivalently release independent simple random
+walks one by one, stopping each at its first unoccupied site. The
+resulting internal diffusion limited aggregation (IDLA) set $I_N$ is
+connected and has size $N$. Each explorer leaves a finite set almost
+surely. This is a legal initial stage, using fresh uniform directions.
+All particles are still active at its end. In particular
+\[
+ I_N\subseteq A_N,\quad Z_N\subseteq A_N,\quad |I_N|=|Z_N|=N,\qquad
+ \E|I_N\mathbin{\triangle} Z_N|\le 2(\E|A_N|-N)\le 2qN .
+\]
+
+For an ordinary simple random walk from $v\in C$ let $T_v$ be its first
+positive return time to $v$, and $\tau_C$ its exit time from $C$. Put
+\[
+ r_v(C)=\P_v(T_v<\tau_C),\qquad R(C)=\sum_{v\in C}r_v(C).
+\]
+\begin{sourcelemma}[Uniform error]\label{source:lem:error}
+If $d\ge16$, then for all $N\ge1$,
+\begin{equation}\label{source:eq:error}
+ \left|X_N-1-q\left(1-\frac{\E R(I_N)}{N}\right)\right|\le 6q^2.
+\end{equation}
+\end{sourcelemma}
+\begin{proof}
+Write $P$ for the ordinary walk kernel and $a=2\sqrt b/d\le1/2$.
+Its $\ell^2$ operator norm is at most $a$. Indeed, orient the tree
+toward a fixed end. The map taking a function to its value at the
+parent has norm $\sqrt b$, and the sum over children is its adjoint.
+The same bound $a$ holds for the killed compression $P_C$.
+
+In the test from $v$, follow one particle until it returns to $v$ or
+exits $C$. At any intervening vertex it can take a compulsory jump,
+leaving the resident active and untested, even on repeated visits.
+This realizes the ordinary walk. On exit before return there are at
+most $\tau_C$ lone actives, counting the exiting particle. Each can
+sleep on its next instruction. Conditional on the traced path, the
+probability that at least one of these instructions is a jump is at
+most $t\tau_C$. Consequently
+\begin{align}
+ 0\le\sum_{v\in C}h_v(C)-R(C)
+ &\le t\sum_{v\in C}\E_v\tau_C
+ = t\sum_{k\ge0}\av{\ind_C,P_C^k\ind_C}
+ \le 2t|C|. \label{source:eq:h-error}
+\end{align}
+
+A first-return path of length $k$ counted for exactly one of $C,C'$
+must touch $C\triangle C'$ at a time in $\{0,\ldots,k-1\}$.
+For each specified time and vertex $x$, the total weight of all closed
+walks of length $k$ with that vertex there, summed over starting points,
+is $P^k(x,x)$ by the matrix product formula. Dropping the first-return
+constraint therefore gives
+\[
+ |R(C)-R(C')|\le |C\triangle C'|\sum_{k\ge1} k a^k
+ \le 2|C\triangle C'|.
+\]
+Apply this to $Z_N,I_N$ and \eqref{source:eq:h-error} to $Z_N$.
+By \eqref{source:eq:test} the error in \eqref{source:eq:error} is at most
+$q(2t+4q)\le6q^2$.
+\end{proof}
+
+For a finite connected tree $I$ define
+\[
+ W(I)=\sum_{w\in I}\deg_I(w)(\deg_I(w)-1).
+\]
+This counts ordered pairs of distinct neighbors of the same vertex in $I$.
+\begin{sourcelemma}[Short returns]\label{source:lem:short}
+If $I$ has $N$ vertices in $\T_d$, $d\ge3$, then
+\begin{equation}\label{source:eq:short}
+ 0\le\frac{R(I)}{N}-\frac{2(N-1)}{Nd^2}-\frac{W(I)}{Nd^4}
+ \le \frac{5}{d^4}.
+\end{equation}
+\end{sourcelemma}
+\begin{proof}
+The length-two term counts oriented edges. A first return of length
+four has the form $v,w,x,w,v$ with $v\ne x$. No odd returns occur.
+For each oriented first step $v,w$ in $I$, bound the remaining
+probability by allowing unrestricted walks from $w$ that first hit
+$v$ after at least five more steps. The probability to hit a vertex
+from distance $j$ is $b^{-j}$ by gambler's ruin for the distance
+chain. Subtracting hits at one and three steps from $w$ leaves
+\[
+ \frac1b-\frac1d-\frac{b}{d^3}=\frac{2d-1}{bd^3}.
+\]
+Multiply by $2(N-1)/(Nd)$ to obtain the asserted bound.
+\end{proof}
+
+\section{Two sizes on one tree}\label{source:sec:count}
+
+\begin{sourcelemma}[Different degree counts]\label{source:lem:counts}
+Fix $d\ge100$ and $m\ge 2$. With $M=db^{m-1}$ and $n=10M$,
+\[
+ \frac{\E W(I_M)}{M}>\frac{37}{100}d,\qquad
+ \frac{\E W(I_n)}{n}<\frac{23}{100}d .
+\]
+\end{sourcelemma}
+\begin{proof}
+Supply each explorer with an independent infinite walk. The first
+hits of $S_m$ by the $M$ full walks are independent uniform samples.
+The expected number of different hits is
+$M(1-(1-1/M)^M)\ge (1-e^{-1})M>(5/8)M$.
+An explorer settling before its first hit must settle in $B_{m-1}$.
+There are at most $|B_{m-1}|=(M-2)/(b-1)$ such explorers, regardless
+of dependence. Every other first hit belongs to $I_M$. If $c_y$ is
+the number of children of $y$ in $I_M$, then at depth $m-1$ each
+present vertex has a parent and contributes $c_y(c_y+1)$. Absent
+vertices there have $c_y=0$. By Cauchy--Schwarz and Jensen,
+\[
+ \frac{\E W(I_M)}{M}
+ \ge \frac{(\E |I_M\cap S_m|)^2}{M|S_{m-1}|}
+ \ge b\left(\frac58-\frac1{b-1}\right)^2>\frac{37d}{100}.
+\]
+
+For $n=10M$, levels below $m$ in depth contribute at most
+$d^2 M/(b-1)$. For $|y|=\dist(o,y)\ge m$ let $H_y$ count the full
+walks hitting $y$. Every child in $I_n$ required a distinct explorer
+to settle there, and that explorer passed through $y$. Thus $c_y\le
+H_y$ for the child counts in $I_n$. As $H_y$ is binomial with
+parameters $n,b^{-|y|}$ and $\sum_y c_y=n-1$, we get
+\begin{align*}
+ \frac{\E W(I_n)}{n}
+ &\le \frac{d^2}{10(b-1)}+2
+       +\frac1n\sum_{|y|\ge m}\E[H_y(H_y-1)]\\
+ &\le \frac{d^2}{10(b-1)}+2+n\sum_{j\ge m}db^{j-1}b^{-2j}
+ =\frac{d^2}{10(b-1)}+2+\frac{10d^2}{b(b-1)}<\frac{23d}{100}.
+\end{align*}
+Here we used $c_y(c_y+1)=c_y(c_y-1)+2c_y$.
+Both numerical comparisons are weakest at $d=100$ after division
+by $d$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{source:th:main}]
+By Lemmas~\ref{source:lem:short} and \ref{source:lem:counts}, for $m\ge3$,
+\[
+ d^3\left(\frac{\E R(I_M)}{M}-\frac{\E R(I_{10M})}{10M}\right)
+ \ge\frac{14}{100}-\frac5d-\frac{2d}{M}>\frac8{100}.
+\]
+Indeed $2d/M\le2/99^2$. Subtract \eqref{source:eq:error} at the two sizes
+to obtain
+\[
+ X_{10M}-X_M\ge \frac{8q}{100d^3}-12q^2
+ \ge \frac{q}{20d^3},
+\]
+since $qd^3\le 1/1000$. These parameters are held fixed as $m$ grows.
+
+If $N/|A_N|$ converged in probability to a constant $c$, it could
+not be zero, since $X_N\le1/s$. For $c>0$, the reciprocals would
+converge in probability to $1/c$. Their uniform second-moment bound
+in Lemma~\ref{source:lem:test} would give $X_N\to1/c$, contradicting
+\eqref{source:eq:split}. This argument uses no concentration theorem.
+
+Finally, the two sequences have respective fixed phases
+$\log_b d$ and $\log_b(10d)$ modulo one. By
+Theorem~\ref{source:th:profile} the corresponding densities converge almost
+surely. The same uniform integrability shows that their inverse
+limits are the two limits of $X_N$. Thus
+\[
+ D(\log_b d)-D(\log_b(10d))\ge \frac{s^2}{20\lambda d^3}>0 .
+\]
+\end{proof}
+
+\section{From total mean range to the phase function}\label{source:sec:phase}
+
+We prove the scalar approximation. The argument
+does not need convergence of the counts on individual levels. We use the finite-network comparison
+[Part~\ref{part:comparison}, Theorem 1.1]. On a finite killed domain the terminal law
+of all-active input increases in stochastic order upon increasing
+the input, or enlarging the domain and comparing on the old sites.
+The killed matrices here have zero diagonal and spectral radius below
+one, since from each site there is a path to the sink.
+
+\begin{sourcelemma}[Increments]\label{source:lem:inc}
+Increasing an all-active input by $l$ particles increases the expected
+total range by at most $l/s$, including on the half-tree $\HH_d$ with
+$b$ children at its root and killing across the missing parent edge.
+\end{sourcelemma}
+\begin{proof}
+First use a finite domain. The function $C\mapsto\sum_{v\in C}h_v(C)$
+is increasing by the sleeper comparison in Section~\ref{source:sec:test}.
+In \eqref{source:eq:test} the subtracted expectation can therefore only
+increase by input monotonicity in law. The increase in $\E|Z|$ is at
+most $l$ because the number of exits is nondecreasing on common stacks.
+The range itself is nondecreasing on common stacks. Exhaustion proves
+the result.
+\end{proof}
+
+\begin{sourcelemma}[Cut at a level]\label{source:lem:cut}
+For $N$ particles at the root, let $K_x$ count all jumps from the
+parent of $x$ into $x$ at depth $j\ge1$. Below and including $x$ the
+range is the half-tree range from $K_x$ particles at $x$ using the
+actual stacks there. Put
+\[
+ \mu=\begin{cases}
+ Nb^{-j}&\text{on }\HH_d,\\[2pt]
+ Nb^{2-j}/[d(b-1)]&\text{on }\T_d .
+ \end{cases}
+\]
+For $j=1$ or $j=\lfloor(\log_b N)/2\rfloor$ and $N$ sufficiently large,
+the probability that any of the $K_x$ differs from $\mu$ by more than
+$\mu^{2/3}$ is $O(N^{-k})$ for every fixed $k$.
+\end{sourcelemma}
+\begin{proof}
+Restrict a stabilizing sequence to the descendants and advance the
+arrivals at $x$ to time zero. This preserves legality and the final
+state by local abelianness. Each arrival contributing a visit is
+accounted for. The random inputs may depend on the stacks below
+the cut.
+
+Assign independent simple walks to the particles, revealing only
+the next direction of the chosen particle at each jump. These
+directions have the stack law. Continue from each final sleeper
+with the rest of its walk. Kill walks at the missing parent in the
+half-tree. Let $K_x^0$ count the same crossings by the full paths.
+The full-tree Green function is $G(u,v)=b^{1-\dist(u,v)}/(b-1)$,
+by the hitting formula and geometric returns. The expected count
+equals $N/d$ times the appropriate Green function from the root to
+the parent of $x$. In the half-tree subtract from $G$ the term for
+hitting the missing parent and continuing, by the strong Markov
+property. This gives exactly $\E K_x^0=\mu$ in both cases.
+
+A single walk's crossing count $H$, conditional on being positive,
+has geometric tail with successive ratio at most $1/b$. Hence for a
+constant $\theta_0>0$ depending only on $d$, Taylor's bound gives
+\[
+ \log\E e^{\theta(H-\E H)}
+ \le \tfrac12\theta^2\E[H^2 e^{\theta_0 H}]
+ \le C\theta^2\E H \qquad (|\theta|\le\theta_0).
+\]
+Use independence and exponential Markov with $\theta$ of either
+sign and magnitude a small multiple of $\mu^{-1/3}$. The probability
+of $|K_x^0-\mu|>\mu^{2/3}/2$ is at most $2e^{-c\mu^{1/3}}$.
+
+Conditionally on stabilization, $K_x^0-K_x$ counts crossings from at
+most $N$ distinct sites by independent fresh walks. Their conditional
+mean sum is $O(1+\log N)$, uniformly, by summing $G$ around the
+parent through distance $\lceil\log_b N\rceil$ and bounding the
+remaining $N$ terms separately. The same estimate at a fixed small
+positive tilt bounds the probability of more than $\mu^{2/3}/2$
+such crossings by $\exp(C(1+\log N)-c\mu^{2/3})$. In the two cases
+$\mu$ is at least a fixed positive multiple of $\sqrt N$. A union
+bound proves the claim.
+\end{proof}
+
+\begin{sourceproposition}[Scalar phase limit]\label{source:prop:phase}
+There is a continuous one-periodic function $F$ taking values in
+$[1,1/s]$ such that
+\[
+ X_N-F(\log_b N)\to0,\qquad
+ \frac{|A_N|}{N}-X_N\to0 \quad\text{almost surely under every coupling}.
+\]
+\end{sourceproposition}
+\begin{proof}
+Let $g_N$ be the expected total range from $N$ particles on $\HH_d$,
+with $g_0=0$. At level one, on the good event of Lemma~\ref{source:lem:cut},
+bound the ranges by those with deterministic inputs
+$\lfloor\mu-\mu^{2/3}\rfloor$ and $\lceil\mu+\mu^{2/3}\rceil$
+on their respective stacks. The expected difference per branch
+is $O(\mu^{2/3})$ by Lemma~\ref{source:lem:inc}. On the exceptional event
+use Cauchy--Schwarz and Lemma~\ref{source:lem:test} on the original range
+and the deterministic bounds. Including the root gives
+\[
+ g_N=b\,g_{\lfloor N/b\rfloor}+O(N^{2/3}),\qquad
+ \E|A_N|=d\,g_{\lfloor c_0 N\rfloor}+O(N^{2/3}),
+ \qquad c_0=\frac{b}{d(b-1)}.
+\]
+Extend $g$ by linear interpolation. By Lemma~\ref{source:lem:inc} these
+estimates incur at most a bounded extra error when using real
+arguments and omitting floors. Hence $b^{-m}g(b^m z)$ converges,
+locally uniformly for $z>0$, to a continuous $G_*(z)$ since the
+differences are $O(b^{-m/3})$ on compact intervals. Shifting $m$
+gives $G_*(bz)=bG_*(z)$. Therefore
+\[
+ F(u)=d b^{-u}G_*(c_0 b^u)
+\]
+is continuous and one-periodic and gives the claimed approximation
+by taking $m=\lfloor\log_b N\rfloor$, $z=N/b^m$ in the full-tree
+estimate. Every phase is approached along $\lfloor b^{m+u}\rfloor$,
+so the bounds follow from $1\le X_N\le1/s$.
+
+Now cut the full tree at $j=\lfloor(\log_b N)/2\rfloor$. Both the
+number $L=db^{j-1}$ of branches and $\mu$ are comparable to $\sqrt N$
+with constants depending on $d$. The part above the cut has size $O(L)$.
+Use the same two deterministic bounds. For each bound separately
+the $L$ ranges are independent. Their sum has expectation differing
+from $\E|A_N|$ by $O(L+L\mu^{2/3})+o(1)=o(N)$ by the preceding
+sandwich. Indeed the sum has second moment $O(L^2\mu^2)$ even before
+restriction to the exceptional event. For either sum its centered
+sixth moment is $O(L^3\mu^6)$ by Lemma~\ref{source:lem:test} and independence,
+since any index occurring only once has zero contribution. Thus
+the probability of a deviation exceeding $\eps N$ is $O_\eps(L^{-3})$,
+summable in $N$. Together with the cut bound this gives the second
+assertion by Borel--Cantelli, without coupling assumptions across $N$.
+\end{proof}
+
+\section{Strict separation from fixed energy}\label{source:sec:gap}
+
+Here we give the comparison and specify
+precisely the density entering the bound. Only the upper comparison
+of the finite saturated marginal with $\rc$ is required.
+
+\subsection*{Finite addition operators}
+Fix a finite domain $V$. Let $A_i$ in this section denote the operator
+on measures on stable states which adds one active at $i$ and
+stabilizes, with $A_i=I$ outside $V$. Write $B_i=d^{-1}\sum_{j\sim i}A_j$.
+The law $\pi_V$ obtained from one active at every site also results
+from adding one active at every site to any stable state. Indeed hold
+one at each site and route excess particles to the sink by compulsory
+jumps, leaving fresh stacks.
+
+For a measure $\xi$ write $\xi_i^a$ for its unnormalized slice at bit
+$a$ with that bit removed. Let $B_i^{\{i\}}$ make a forced jump from $i$
+and stabilize on the remaining sites, discarding outcomes that return
+to $i$. Use
+\[
+ q_i\xi=\xi_i^0-q B_i^{\{i\}}\xi_i^1,\qquad Q_i=e_i q_i,\qquad M_i=I-s Q_i ,
+\]
+where $e_i$ inserts an empty site. These are the projections and
+operators of [Part~\ref{part:comparison}, \S\S2--3]. On the terminal law $\mu$ of
+all-active input, $Q_i\mu$ is the unnormalized law on no visit to $i$.
+This follows from the proof of Lemma~\ref{source:lem:test}, retaining the
+terminal configuration off $i$ in the two alternatives.
+
+For use with several exclusions, projecting off $i$ then $j$ on the
+reduced domain, with all hits to excluded sites discarded, gives the
+same $q_{\{i,j\}}$ in either order. In fact the test proof works with
+discarded histories, so both maps retain precisely avoidance of the
+two sites on all-active terminal laws. These laws span the space of
+measures. Starting from the empty state, a point mass with a further
+sleeper at a vacant $i$ is obtained by applying $(A_i-tB_i)/s$ by
+first-step conditioning, and products of additions give all-active
+terminal laws by abelianness.
+
+Call $\xi$ admissible if $\xi\ge0$ and $Q_i\xi\ge0$ for all $i$.
+This includes $\mu$. For such $\xi$, $0\le Q_i\xi\le\xi$, $Q_i^2=Q_i$,
+and for $i\ne j$,
+\begin{equation}\label{source:eq:q}
+ Q_iQ_j\xi\ \le\ e_{\{i,j\}}q_{\{i,j\}}\xi\ \le\ Q_i\xi .
+\end{equation}
+Indeed projecting off $i$ after reinserting $j$ empty subtracts also
+outcomes that reach $j$. Omitting them gives the first inequality.
+Projecting off $i$ first and dropping the subtraction at $j$ gives
+the second. In particular $M_j\xi$ and $(I-Q_j)\xi$ are admissible.
+So is $A_j\xi$ since $q_i A_j$ is addition with hits to $i$ discarded
+after applying $q_i$, as follows on the same spanning family.
+
+Fix a target $v\in V$. Put
+$D_i(\xi)=\int \sigma(v)\,d((A_i-I)\xi)(\sigma)$,
+where $\sigma(v)$ is the occupation bit, and use $\|\cdot\|_1$ for
+total absolute mass. For admissible $\xi$ the recursion of
+[Part~\ref{part:comparison}, Lemmas 3.1--3.2] reads
+\begin{equation}\label{source:eq:rec}
+ D_i(\xi)=s\ind_{\{i=v\}}\|Q_i\xi\|_1+
+          \frac1d\sum_{j\sim i}D_j(M_i\xi)\ge0\qquad (i\in V).
+\end{equation}
+For clarity, on $(I-Q_i)\mu$ an extra particle at $i$ can be introduced
+at the first visit there. It then takes a compulsory jump. This gives
+$(A_i-B_i)(I-Q_i)=0$ by the spanning property. On $Q_i\xi$ condition
+on the first instruction at the vacant $i$. Combining these formulas
+gives the equality. Iteration along the killed walk proves the sign
+because $M_i$ preserves admissibility without increasing the mass, and
+the absolute tail is bounded by the initial mass times the walk's
+survival probability.
+
+
+\begin{sourcelemma}[Saturated marginal]\label{source:lem:sat}
+For every finite $V$ and $v\in V$ one has $\pi_V(\sigma(v)=1)\le\rc$.
+\end{sourcelemma}
+\begin{proof}
+Use independent Poisson all-active input of mean $\rho>\rc$ in a
+growing ball, possibly augmented by a fixed finite active input. For
+its terminal law $\mu$, the no-visit probability
+$e_i=\|Q_i\mu\|_1$ tends to zero at every fixed $i$ by activity and
+least action. By \eqref{source:eq:rec}, stopping the iteration at the target,
+\[
+ 0\le D_i(\mu)\le b^{-\dist(i,v)},\qquad
+ \left|D_i(\mu)-d^{-1}\sum_{j\sim i}D_j(\mu)\right|\le 2e_i .
+\]
+For the second bound expand $M_i$ and use $|D_j(Q_i\mu)|\le e_i$.
+Every pointwise subsequential limit is harmonic and vanishes at
+infinity, hence is zero by the maximum principle. A diagonal
+subsequence exists along any subsequence by boundedness. Thus adding
+one active at every site of a fixed $V$ changes the marginal at $v$
+by $o(1)$. With these additions the marginal is at least
+$p=\pi_V(\sigma(v)=1)$ by the domain and input comparisons.
+So without additions the limiting lower marginal is at least $p$.
+
+For $B_R=B_R(o)$ let $p_R(x)$ be the terminal occupation probability
+for the Poisson input alone. For each $\eps>0$ there exists $h$ such
+that $p_R(x)\ge p-\eps$ on $B_{R-h}$. Indeed use the preceding lower
+bound in a ball centered at $v$, translate it to $x$ and apply domain
+monotonicity. Expected jump counts are finite by continuing each path
+to exit. Balancing arrivals, departures and final occupations and
+inverting $I-P_{B_R}$ gives
+\[
+ 0\le \E[\text{jumps from }o]=\sum_{x\in B_R}
+ \frac{b}{b-1}\big(b^{-|x|}-b^{-R-1}\big)(\rho-p_R(x)).
+\]
+The displayed Green function vanishes at depth $R+1$ and has
+$(I-P)$ equal to $\delta_o$ inside. Every level has total weight
+bounded above and below by positive constants. The last $h$ levels
+have vanishing relative weight, so $\rho\ge p-\eps$. Send
+$\eps\downarrow0$ and $\rho\downarrow\rc$.
+\end{proof}
+
+\begin{sourcelemma}[Cost of an unvisited neighbor]\label{source:lem:boundary}
+For any finite all-active input on $\T_d$ and its visited and occupied
+sets $A,Z$,
+\[
+ \P(v\in Z)\le\rc\,\P(v\in A)
+       -\frac{s^3t}{d^3}\sum_{w\sim v}\P(v\in A,\ w\notin A).
+\]
+\end{sourcelemma}
+\begin{proof}
+First kill outside $V$ containing the input, $v$ and its neighbors.
+Take $\gamma=(I-Q_v)\mu$, the law restricted to a visit at $v$.
+It is admissible and $Q_v\gamma=0$. Add once at every site, starting
+at $v$. By \eqref{source:eq:rec} all gains are nonnegative. The resulting
+law is $\P(v\in A)\pi_V$. Lemma~\ref{source:lem:sat} yields
+\begin{equation}\label{source:eq:step}
+ \rc\,\P(v\in A)-\P(v\in Z)\ \ge\ D_v(\gamma)
+   =\frac1d\sum_{w\sim v}D_w(\gamma).
+\end{equation}
+
+Fix $w\sim v$ and put $\xi=Q_w\gamma$. By \eqref{source:eq:q} the term
+$Q_wQ_v\mu$ subtracted from $Q_w\mu$ is bounded above by a measure
+supported on vacancy at $v$. Thus
+\[
+ \|\xi_v^1\|_1\ge\P(v\in Z,\ w\notin A)
+              \ge s\,\P(v\in A,\ w\notin A).
+\]
+For the last inequality run the weak procedure at $v$ up to the first
+lone test. A full visit avoiding $w$ requires this stage to have
+reached $v$ without hitting $w$, and immediate sleep then suffices.
+
+In \eqref{source:eq:q} for $Q_vQ_w\gamma$, the middle measure is zero
+because $q_v\gamma=0$. The subtraction at $v$ with $w$ reinserted
+empty includes a jump straight to $w$ followed by sleep there.
+This outcome is discarded in the middle measure and contributes
+$q(s/d)\|\xi_v^1\|_1$ to the difference. Hence
+\[
+ \|Q_v M_w\gamma\|_1=s\|Q_v Q_w\gamma\|_1
+       \ge \frac{st}{d}\|\xi_v^1\|_1 .
+\]
+Taking the $v$ term for $D_w$ in \eqref{source:eq:rec}, and then the first
+term for $D_v$, gives
+\[
+ D_w(\gamma)\ge d^{-1}D_v(M_w\gamma)
+ \ge \frac{s}{d}\|Q_v M_w\gamma\|_1
+ \ge \frac{s^3t}{d^2}\P(v\in A,\ w\notin A).
+\]
+Use \eqref{source:eq:step} and exhaust the tree by Lemma~\ref{source:lem:test}.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{source:th:profile}]
+Each finite connected range has $d|A_N|-2(|A_N|-1)$ directed edges
+to its complement. Sum Lemma~\ref{source:lem:boundary} over $v$, using
+$|Z_N|=N$, to obtain
+\[
+ \frac{1}{X_N}=\frac{N}{\E|A_N|}
+ \le\rc-\frac{s^3t}{d^3}\left(d-2+\frac{2}{\E|A_N|}\right).
+\]
+By Proposition~\ref{source:prop:phase}, $D=1/F$ gives \eqref{source:eq:profile}
+and the bounds follow along the sequences $\lfloor b^{m+u}\rfloor$.
+In particular this comparison of means has been transferred to the
+sampled density without interchanging expectation and reciprocal.
+\end{proof}
+\endgroup
+
+%%%% pairs
+\begingroup
+\providecommand{\T}{}\renewcommand{\T}{\mathbb T}
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\P}{}\renewcommand{\P}{\mathbb P}
+\providecommand{\ind}{}\renewcommand{\ind}{\mathbf1}
+\providecommand{\dist}{}\renewcommand{\dist}{\operatorname{dist}}
+\providecommand{\ch}{}\renewcommand{\ch}{\operatorname{ch}}
+\providecommand{\de}{}\renewcommand{\de}{\delta}
+\providecommand{\sig}{}\renewcommand{\sig}{\sigma}
+\providecommand{\er}{}\renewcommand{\er}[1]{\mathcal E\!\left(#1\right)}
+\providecommand{\al}{}\renewcommand{\al}{\alpha}
+\providecommand{\bt}{}\renewcommand{\bt}{\beta}
+\providecommand{\av}{}\renewcommand{\av}[2]{\mathop{\mathrm{av}}_{#1\sim #2}}
+\renewcommand{\theequation}{\arabic{equation}}\makeatletter\@removefromreset{equation}{section}\makeatother
+\setcounter{section}{0}\setcounter{equation}{0}
+\part{Oscillation at every sleep rate on high-degree trees}\label{part:pairs}
+
+\noindent\textbf{Summary.} We show that on every regular tree of degree at least one million, the
+conservative point-source density of activated random walk fails to
+converge in probability to a constant at \emph{every} positive finite
+sleep rate. In Part~\ref{part:source} a simpler argument gives a smaller
+explicit example at large sleep rate. Here we work directly with the
+terminal sleepers. Two different source sizes give different expected
+numbers of ordered pairs of occupied siblings per particle. We isolate
+their contribution to the total range and bound all errors uniformly in
+the sleep rate.
+
+\section{Result}
+On the infinite $d$-regular tree $\T_d$ with root $o$, start $n\ge1$
+active particles at $o$ and no others. Use uniform nearest-neighbor
+jumps at rate one, sleep of a lone active at rate $\lambda\in(0,\infty)$,
+and immediate waking on an active arrival. There is no killing.
+Let $A_n$ be all distinct sites ever visited, including the root, and
+$Z_n$ the final occupied sites. Put
+\[
+ b=d-1,\quad \de=1/d,\quad s=\frac{\lambda}{1+\lambda},
+ \quad t=1-s,\quad q=\frac ts,\quad X_n=\frac{\E|A_n|}{n}.
+\]
+Write $|x|=\dist(x,o)$, $S_j=\{x:|x|=j\}$ and $M_m=db^{m-1}$ for the
+size of $S_m$ when $m\ge1$.
+
+\begin{pairstheorem}\label{pairs:th:main}
+Fix $d\ge10^6$ and any $0<\lambda<\infty$. For $m\ge2$ and
+$M=M_m\ge d^2/s^2$,
+\begin{equation}\label{pairs:eq:split}
+ X_{32M}-X_M\ge\frac{st}{8d^3}.
+\end{equation}
+Consequently $n/|A_n|$ does not converge in probability to a constant.
+The two subsequences indexed by $M_m$ and $32M_m$ have distinct
+deterministic limits, the first larger by at least $s^3t/(8d^3)$,
+almost surely under every coupling.
+\end{pairstheorem}
+
+Only the last assertion about limits uses the scalar phase theorem of
+[Part~\ref{part:source}, Section 5].
+The bound on $d$ is a sufficient one. Throughout the estimates
+$\mathcal E(a)$ denotes a real error of absolute value at most $a$,
+possibly different at each occurrence.
+
+\section{Terminal tests and deliveries}
+We recall the setup to keep the argument independent of a stationary
+comparison. In the independent site stacks \cite[\S\S2.2, 12.2]{Rolla}
+each instruction is sleep with probability $s$ and otherwise a uniform
+jump. A sleep instruction is ignored at multiplicity at least two.
+Use abelianness and least action \cite[Lemmas 2.1 and 2.4]{Rolla}.
+Unused instructions after adaptive legal topplings are fresh.
+
+A finite set of sleepers will be denoted by $C$ or by its bits
+$\sig_i=\ind_{\{i\in C\}}$. For a test $F$ of sleeper sets let
+$B_i F(C)$ be its expected final value after removing any sleeper
+at $i$, making a forced uniform jump from $i$, and running the process
+with the other sleepers, giving value zero upon any return to $i$.
+Use fresh stacks. Put
+\[
+ h_i(C)=1-B_i1(C),\qquad H(C)=\sum_{i\in C}h_i(C).
+\]
+
+\begin{pairslemma}[Terminal identities]\label{pairs:lem:terminal}
+Finite inputs stabilize in finitely many steps almost surely. For
+$C=Z_n$ one has $|C|=n$, $\E |A_n|^2\le C_s n^2$ with finite $C_s$
+independent of $n$, and for bounded $F$,
+\begin{align}
+ \E[\sig_i F(C)]&=s\,\E[\ind_{\{i\in A_n\}}F(C)]
+                 +t\,\E[\sig_i(F(C)-B_iF(C))], \label{pairs:eq:last}\\
+ X_n&=1+q-q\,\E H(C)/n . \label{pairs:eq:range}
+\end{align}
+\end{pairslemma}
+\begin{proof}
+First kill on exit from a finite ball. Absorption follows by a uniformly
+positive chance, at bounded mass, to send all active particles and
+those they wake to the sink in boundedly many steps. Reserve one
+active when $i$ is reached. Topple excess there and stabilize everywhere
+else before testing that lone active. At each such test the prospective
+sleep set $C$ is known. The alternatives ending the procedure are
+immediate sleep, with weighted payoff $sF(C)$, and a jump without
+return, with weighted payoff $t B_iF(C)$. On a return there is another
+test. Summing over test epochs gives
+\[
+ \E[\ind_{\{i\in A_n\}}F(C)]
+ =\E[\sig_i F(C)]+q\,\E[\sig_i B_iF(C)],
+\]
+the last-test identity, as in [Part~\ref{part:source}, Lemma 3]. In particular
+$\E|A|\le n/s$ for any $n$ active inputs.
+
+Exhaustion gives an increasing union of killed ranges with the same
+expectation bound, hence a finite range almost surely. An artificial
+exit in a ball containing this union would add the exit site in a
+larger ball. Thus there is a finite conservative stabilization. Finite
+inputs also allowing sleepers are covered by activating them for an
+upper bound on visits. The same test now gives \eqref{pairs:eq:last} directly
+and its sum with $F=1$ gives \eqref{pairs:eq:range}. From any finite history,
+activation of all remaining particles bounds the expected number of
+new marks by $n/s$. Markov's inequality at successive multiples of
+$\lceil 2n/s\rceil$ therefore gives a geometric tail on that scale,
+proving the second-moment bound.
+\end{proof}
+
+We often defer jump and input deliveries. When one reaches a site
+with sleeper bit $a$, stabilize that site alone and set its emitted
+jumps aside as pending deliveries. The number emitted and the
+new local bit have joint law
+\begin{equation}\label{pairs:eq:local}
+                 m=a+B,\qquad \sig'=1-B,
+                 \qquad B\sim\operatorname{Bernoulli}(t).
+\end{equation}
+Indeed a woken sleeper creates a compulsory jump, then one lone
+instruction is used. All $m$ directions are independent uniform and
+independent of $B$. This representation preserves the range and
+terminal configuration. Advancing the deferred arrivals preserves
+legality and the final state by local abelianness. Equivalently,
+the extra particle at an early arrival can wait at the site through
+the intervening topplings. A sleep of the last other particle is then
+ineffective, which has the same result as immediate waking on the
+deferred arrival. Pending landing sites all count as visited by
+completion.
+
+\begin{pairslemma}[Hitting and influence]\label{pairs:lem:infl}
+Assume $d\ge64$. For any initial finite sleeper set, an active
+delivered at $y$ hits $i$ with probability at most
+$g_i(y)=(3\de)^{\dist(i,y)}$. For several pending deliveries the
+sum of their bounds suffices. In particular $h_i\le3\de$.
+
+If an extra sleeper is placed at a vacant $x$, the increase in hit
+probability at $i$ from an active at $y$ is
+\begin{equation}\label{pairs:eq:infl}
+ \E\left[\ind_{\{x\in A,\,i\notin A\}}
+          \P_{Z,\{x\}}(i\text{ hit})\right]\le g_x(y)g_i(x).
+\end{equation}
+Here $A,Z$ are the visits and final sleepers in the original
+experiment. Only visits by active particles count. The inner
+experiment adds one active at $x$ to $Z$ with fresh instructions.
+\end{pairslemma}
+\begin{proof}
+Away from $i$, twice the average of $g_i$ over neighbors is at most
+$(2/3+6\de)g_i\le g_i$. Thus the total weight of pending deliveries
+is a supermartingale up to the first pending delivery at $i$, where
+it is at least one. Stop first at a finite budget and then let it
+increase. This gives the hitting bounds by \eqref{pairs:eq:local}.
+
+Run on common stacks until the first visit to $x$. If there is none,
+the extra sleeper is inert. If there is a visit, it wakes the sleeper,
+so one extra active has been added at $x$. This addition can be
+deferred until after the original stabilization. This proves the
+identity, and the hitting bounds apply twice. In particular the
+difference of the two hit probabilities is nonnegative. For a
+bounded local test, the same coupling allows a change only on a visit
+to $x$ followed by an extra delivery reaching a site on which that
+test depends, provided $x$ lies outside the test sites.
+\end{proof}
+
+
+\section{Pair counts with a uniform factor \texorpdfstring{$s^2$}{s squared}}
+From now on $C=Z_n$ unless another set is specified. Let $L_u$
+be the number of occupied children of $u$ with respect to $o$. Put
+\[
+ J=\sum_u L_u(L_u-1),\qquad
+ J_3=\sum_u\sig_u L_u(L_u-1),\qquad
+ D=\E\sum_u\sig_u L_u .
+\]
+Thus $J$ counts ordered pairs of distinct occupied siblings whether
+or not their parent is occupied, and $D$ counts occupied edges in
+expectation, once each. Write $P_r$ for the expected number of
+\emph{ordered} occupied pairs at distance $r$, and $T_r$ for the
+expected number in which the second vertex is a descendant of the
+first at distance $r$. In particular $T_1=D$.
+
+\begin{pairslemma}[Two occupations]\label{pairs:lem:two}
+For $d\ge64$ and distinct $i,j$,
+\begin{equation}\label{pairs:eq:two}
+ \E\sig_i\sig_j\le2s^2
+ \min\!\left(1,n b^{-\max(|i|,|j|)},n^2 b^{-|i|-|j|}\right).
+\end{equation}
+Consequently, for every $r\ge1$,
+\begin{equation}\label{pairs:eq:pairs}
+ T_r\le3(r+2)s^2 n,\qquad
+ P_r\le5(r+1)s^2 n b^{r/2}.
+\end{equation}
+\end{pairslemma}
+\begin{proof}
+Label the $n$ particles and give each an independent infinite simple
+walk starting at $o$. Give each walk time, including time zero, a
+fresh independent Bernoulli sleep trial of success probability $s$.
+Use the deferred dynamics \eqref{pairs:eq:local}. If a sleeper wakes, choose
+the \emph{woken label} to take the compulsory jump, using its next
+walk step. The arriving label makes the lone trial for its current
+walk time, jumping on failure. A success puts it to sleep until it
+is woken and sent away. It will never try the same trial again.
+This gives exactly \eqref{pairs:eq:local} with fresh directions at every
+jump and independent trials. Hence a final sleeper requires a
+successful trial at that site on its assigned walk, and distinct
+final sleepers require distinct labels.
+
+A full walk hits $i$ with probability $b^{-|i|}$ by gambler's ruin
+for the distance chain. The expected number of visits is
+$G(o,i)=b^{-|i|}b/(b-1)$ by geometric returns. Summing over pairs of
+distinct labels and walk times bounds the joint probability by
+$s^2 n(n-1)G(o,i)G(o,j)$, proving the last bound of \eqref{pairs:eq:two}.
+
+By \eqref{pairs:eq:last} and $h_j\le3\de$,
+\[
+ (1-3\de)\E\sig_j\le s\P(j\in A_n)
+                   \le s\min(1,n b^{-|j|}).
+\]
+Apply \eqref{pairs:eq:last} with $F=\sig_j$ at $i$. For each configuration,
+$F-B_iF\le 5\de F$. Indeed, if $F=0$ the difference is nonpositive.
+Otherwise a loss requires either a return to $i$ or a hit at $j$.
+The latter probability after a forced jump is bounded by the neighbor
+average of $g_j$ at $i$, at most $g_j(i)/2\le3\de/2$.
+Thus $(1-5\de)\E\sig_i\sig_j\le s\E\sig_j$. Use the deeper site for
+$j$ and $(1-5\de)(1-3\de)\ge1/2$.
+
+Let $h=\lfloor\log_b n\rfloor$. For $T_r$, at ancestor depth $j$
+there are at most $(d/b)b^{j+r}$ pairs. For $j+r\le h$ use the first
+bound in the minimum, for $j\le h<j+r$ the second, and for $j>h$
+the third. Summing gives
+\[
+ T_r\le 2s^2(d/b)n\left(2b/(b-1)+r\right).
+\]
+For $P_r$ split the distance at the least common ancestor in $r+1$
+ways. At ancestor depth $j$ there are at most $(d/b)^3 b^{j+r}$
+pairs per split. Use the first and third bounds. For any $z>0$,
+\[
+ \sum_{j\ge0} b^j\min(1,z^2 b^{-2j})\le 2zb/(b-1)
+\]
+by splitting at $b^j=z$. Taking $z=n b^{-r/2}$ gives
+\eqref{pairs:eq:pairs} since $4(d/b)^3b/(b-1)\le5$.
+\end{proof}
+
+\begin{pairslemma}[Two sizes]\label{pairs:lem:sizes}
+For $d\ge10^6$, $M=M_m$, $m\ge2$, write $J_n=J(Z_n)$. Then
+\[
+ \frac{\E J_M}{M}>\frac{s^2d}{3},\qquad
+ \frac{\E J_{32M}}{32M}<\frac{s^2d}{12}.
+\]
+\end{pairslemma}
+\begin{proof}
+For the first sample begin by holding one active per occupied site
+and moving excess by compulsory jumps. This is internal diffusion
+limited aggregation (IDLA), with each new explorer moving until the
+first unoccupied vertex. Write $I_M$ for the resulting set of $M$
+active sites. For each specified pair of sites in $I_M$, reserve
+one particle at each of the two sites and allow only excess jumps
+there until all other particles stabilize. Then test the two lone
+actives. Both sleep with probability $s^2$. The procedure is legal
+and terminates by least action and finite stabilization. This bound
+applies conditionally on the IDLA history, separately for every
+pair. Therefore $\E J_M\ge s^2\E J(I_M)$.
+
+Extend the $M$ independent explorer walks past their stopping times.
+Their first hits of $S_m$ are independent uniform samples. The expected
+number of distinct hits is $M(1-(1-1/M)^M)>(5/8)M$. At most
+$(M-2)/(b-1)$ explorers can stop strictly before their first hit,
+since those stops are distinct in the inner ball. Every other hit
+belongs to $I_M$. By Cauchy--Schwarz over the $M/b$ possible parents
+and Jensen's inequality, using $|I_M\cap S_m|\le M$,
+\[
+ \frac{\E J_M}{M}\ge s^2\left[
+ b\left(\frac58-\frac1{b-1}\right)^2-1\right].
+\]
+For $n=32M$ count the potential pairs whose parent has depth below
+$m$ using $d^2$ pairs per parent and the first bound of \eqref{pairs:eq:two}.
+For depth $j\ge m$ there are $db^{j-1}$ possible parents and at
+most $b^2$ pairs per parent. Use the last bound of \eqref{pairs:eq:two},
+with both endpoints at depth $j+1$. This gives
+\[
+ \frac{\E J_n}{n}\le
+ 2s^2\left[\frac{d^2}{32(b-1)}+
+     n\sum_{j\ge m}db^{j-1}b^{-2j}\right]
+ =2s^2\left[\frac{d^2}{32(b-1)}+\frac{32d^2}{b(b-1)}\right].
+\]
+After division by $s^2d$ the lower bound increases and the upper
+bound decreases with $d$. At $10^6$ they are respectively greater
+than $0.39$ and less than $0.063$.
+\end{proof}
+
+\section{The local return calculation}
+Let $i,y$ be neighbors and let $\eta_{y,i}(C)$ be the probability
+of a hit at $i$ after one delivery at $y$ among sleepers at $C$.
+Only the component of $y$ off $i$ matters. Define the constants
+\[
+ k=\eta_{y,i}(\varnothing),\qquad
+ c=\eta_{y,i}(\{y\})-k .
+\]
+They do not depend on the oriented edge or on the source. We have
+$0\le k,c\le3\de$ by Lemma~\ref{pairs:lem:infl}.
+
+\begin{pairslemma}[A site two steps away]\label{pairs:lem:local}
+Suppose $d\ge64$ and $i,y,x$ form a simple path in this order.
+For any finite sleeper set $C$ not containing $x$, with $a=\sig_y$,
+\begin{equation}\label{pairs:eq:neighbor}
+ \eta_{y,i}(C\cup\{x\})-\eta_{y,i}(C)
+      =\de^3(a+t^2)+\er{600\de^4}.
+\end{equation}
+\end{pairslemma}
+\begin{proof}
+First, with arbitrary sleeper bits $z$, an active at $y$ has hit
+probability
+\[
+ \de(z_y+t)+\er{19\de^2}.
+\]
+There are $z_y+B$ emissions by \eqref{pairs:eq:local}, so the direct hit
+probability differs from the displayed leading term by at most
+$\de^2$. At most two other deliveries, each at distance two, cost
+at most $18\de^2$ by Lemma~\ref{pairs:lem:infl}.
+
+With one delivery at $x$ and arbitrary $z$, the hit probability
+at $i$ is
+\begin{equation}\label{pairs:eq:path}
+ \de^2(z_x+t)(z_y+t)+\er{128\de^3}.
+\end{equation}
+Indeed the probability of exactly one emission to $y$ is
+$\de(z_x+t)+\er{2\de^2}$, and that of two is at most $\de^2$.
+Process the sole $y$ delivery first when there is exactly one.
+It sees the original bit at $y$. The first-step error costs
+$2\de\cdot19\de^2$, and the error in the probability of one emission
+costs $2\de^2\cdot2\de$. The case of two emissions costs at most
+$2\cdot3\de\cdot\de^2$. Other emissions at $x$ start three steps
+from $i$, contributing at most $2(3\de)^3$ even when deferred to
+the end. The sum is below the stated error.
+
+Now perform the original experiment from $y$ without a sleeper at
+$x$. Denote its final bits by $z$ and write $E$ for the event of
+a hit at $x$ but none at $i$. Set $f(z)=(z_x+t)(z_y+t)\le4$.
+We claim
+\begin{equation}\label{pairs:eq:event}
+ \E[\ind_E f(z)]=\de\,\E[(a+B)(\bt+t)(1-B+t)]+\er{200\de^2}
+             =\de(a+t^2)+\er{200\de^2},
+\end{equation}
+where $\bt$ is a Bernoulli variable of parameter $s$ independent of
+$B$. With no direct delivery to $x$ the hit there costs at most
+$18\de^2$, and two direct deliveries cost at most $\de^2$. Given
+$m=a+B$, exactly one delivery to $x$ and none to $i$ has probability
+$m\de(1-2\de)^{m-1}$ for $m>0$, and zero for $m=0$. This differs
+from $m\de$ by at most $4\de^2$.
+Process this $x$ delivery immediately. It leaves the independent
+bit $\bt$ since $x$ was vacant. Its possible jump goes straight to
+$y$ with probability at most $\de$. Otherwise at most two pending
+deliveries away from $x,y$ remain. The chance of reaching either is
+at most $12\de$ by Lemma~\ref{pairs:lem:infl}. Without such a hit the two
+bits remain unchanged and $i$ cannot be reached. This gives an error
+at most $4(18+1+4+2\cdot13)\de^2$ in the first equality of
+\eqref{pairs:eq:event}. The second follows by independence and
+$\E[(a+B)(1-B+t)]=a+t^2$.
+
+Finally insert \eqref{pairs:eq:path} in \eqref{pairs:eq:infl}. Since
+$\P(E)\le3\de$, the error is at most
+$(200+3\cdot128)\de^4<600\de^4$.
+\end{proof}
+
+
+\section{Eliminating the occupied edge count}
+For a sleeper set $C$ let $m_u(C)=\sum_{x\sim u}\sig_x$. The exact
+parent-child relations in this section use that a visit to a descendant
+from $o$ requires a visit to its parent. The tree cut at $u$ also
+ensures that a forced jump avoiding return to $u$ can affect at most
+one child bit.
+
+\begin{pairslemma}[Returns in terms of pairs and edges]\label{pairs:lem:h}
+For $d\ge64$,
+\begin{align}
+ h_u(C)&= k+\de c\,m_u(C)+\er{32\de^2},\label{pairs:eq:hu}\\
+ \E H(C)&= n k+2\de c D+\de^4(t^2+s)\E J
+                     +\er{10000s^2 n\de^4}. \label{pairs:eq:hsum}
+\end{align}
+The first estimate is uniform over all finite $C$. The second takes
+$C=Z_n$.
+\end{pairslemma}
+\begin{proof}
+In $h_i$ condition on the forced step to $y$. Start with only the
+bit at $y$, then insert all other sleepers on that side one by one.
+Each $x$ at distance $r\ge2$ from $i$ affects only the summand for
+the first neighbor on its path. Including the probability $\de$ of
+choosing this neighbor, its effect is at most
+$\de(3\de)^{2r-1}$ by \eqref{pairs:eq:infl}. There are at most $d^r$
+such vertices. Thus dropping all $r\ge2$ costs at most
+$\frac13\sum_{r\ge2}(9\de)^r\le32\de^2$ at any starting site.
+
+For the sum over $i\in C$ retain all contributions at distance two.
+By \eqref{pairs:eq:pairs} the expected cost of the remaining distances
+$r\ge3$ is at most
+\[
+ \frac13\sum_{r\ge3}(3\de)^{2r}P_r
+ \le \frac53 s^2 n\sum_{r\ge3}(r+1)(9\de^{3/2})^r
+ \le 800s^2 n\de^4 .
+\]
+Indeed $\sum_{r\ge3}(r+1)z^r\le5z^3$ for $0\le z\le9/512$.
+At distance two use \eqref{pairs:eq:neighbor}, at cost at most
+$600\de^5 P_2\le9000s^2 n\de^4$.
+Each ordered pair $i,x$ at distance two with middle vertex $y$
+contributes $\de^4(t^2+\sig_y)$ when both endpoints are occupied.
+The pairs in which one is the other's ancestor cost at most
+$4\de^4 T_2\le48s^2n\de^4$. The other pairs contribute
+$\de^4(t^2\E J+\E J_3)$.
+
+To replace $\E J_3$, apply \eqref{pairs:eq:last} at $u$ to
+$F=L_u(L_u-1)$. On avoidance of $u$, $F$ vanishes in the original
+point-source experiment. In the forced experiment, on no return
+the change of $F$ has absolute value at most $2L_u$, including
+the case $L_u=0$. Discarding returns costs at most
+$3\de L_u(L_u-1)\le3L_u$. Thus
+\begin{equation}\label{pairs:eq:j3}
+       |\E J_3-s\E J|\le5D\le45s^2 n .
+\end{equation}
+Combining the errors and counting each occupied edge twice gives
+\eqref{pairs:eq:hsum}.
+\end{proof}
+
+For an edge from parent $u$ to child $v$, write $\ell_{uv}(C)$ for
+the expected change of the bit at $v$ after a delivery at $v$, with
+a hit at $u$ giving \emph{zero change in the test}. Thus the random
+payoff is $(\sig'_v-\sig_v)\ind_{\{u\text{ not hit}\}}$.
+The initial bit at $u$ is immaterial. Write $\ell_0,\ell_1$ for
+this expectation when the only possible sleeper is at $v$, with
+the indicated bit there. They are constants independent of the
+edge, with absolute value at most one. Let
+\[
+ R=1-t k+t\de(\ell_1-\ell_0),\qquad
+ C_0=\frac{s-t\de b\ell_0}{R}.
+\]
+In particular $R\ge1-5\de>9/10$ for $d\ge64$.
+
+\begin{pairslemma}[Occupied edges]\label{pairs:lem:d}
+For $d\ge64$ one has
+\begin{equation}\label{pairs:eq:edge}
+ D=C_0 n+\frac{st\de c}{R}\E J+\er{600s^2 n\de^2+3}.
+\end{equation}
+\end{pairslemma}
+\begin{proof}
+Apply \eqref{pairs:eq:last} at $u$ to $F=L_u$. Again $L_u$ vanishes
+on avoidance of $u$. In the forced test without return, the only
+child bit possibly changed is the one at the first step, if it
+was a child. Consequently
+\[
+ L_u-B_u L_u=h_u L_u-\de\sum_{v\in\ch(u)}\ell_{uv}(C).
+\]
+Write $p_o=\E\sig_o$ and define
+\[
+ U=\E\sum_u\sig_u h_u L_u,\qquad
+ V=\E\sum_u\sig_u\sum_{v\in\ch(u)}\ell_{uv}(C).
+\]
+Since $\sum_u L_u=n-\sig_o$, the exact relation is
+\begin{equation}\label{pairs:eq:relation}
+                 D=s(n-p_o)+t(U-\de V).
+\end{equation}
+
+By \eqref{pairs:eq:hu}, replacing $h_u$ by its two leading terms in $U$
+costs at most $32\de^2D$. The sum of $\sig_u L_u m_u(C)$ differs
+from $J_3$ by at most $2\sum_u\sig_u L_u$, accounting for the
+possible parent and the diagonal. Thus by \eqref{pairs:eq:j3} and
+$c\le3\de$,
+\[
+ U=kD+s\de c\,\E J+\er{477s^2 n\de^2}.
+\]
+Here $(32+3(2+5))D\le477s^2n$.
+
+Only descendants of $v$ can affect $\ell_{uv}$ in addition to its own
+bit. For each sleeper $x$ at depth $r\ge1$ below $v$, insert it using
+the coupling of Lemma~\ref{pairs:lem:infl}. A change requires reaching
+$x$ from $v$ and then $v$ from $x$, since the route back to $u$
+passes through $v$. The cost is at most $2(3\de)^{2r}$.
+Count it only for $\sig_u=1$, with $u$ the unique ancestor at
+distance $r+1$ from $x$. Thus the total expected error in $V$
+is at most
+\[
+ 2\sum_{r\ge1}(3\de)^{2r}T_{r+1}
+ \le 6s^2n\sum_{r\ge1}(r+3)(9\de^2)^r
+ \le270s^2 n\de^2 .
+\]
+Each vertex has $b$ children except the root, which has $b+1$.
+It follows that
+\[
+ V=\ell_0(bn+p_o)+(\ell_1-\ell_0)D+\er{270s^2 n\de^2}.
+\]
+Substitution in \eqref{pairs:eq:relation} gives
+\[
+ R D=(s-t\de b\ell_0)n+st\de c\,\E J+
+ \er{(477+270\de)s^2 n\de^2+2}.
+\]
+The constant error includes the root terms. Divide by $R$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pairs:th:main}]
+Insert \eqref{pairs:eq:edge} in \eqref{pairs:eq:hsum}. With the same constants
+at all source sizes we obtain
+\begin{align}
+ \frac{\E H(Z_n)}{n}
+   &= k+2\de c C_0+\al\de^4\,\frac{\E J_n}{n}
+       +\er{15000s^2\de^4+20\de^2/n},\label{pairs:eq:expansion}\\
+ \al&=t^2+s+\frac{2st}{R}\left(\frac c\de\right)^2
+       \ge t^2+s=1-st\ge\frac34 .\notag
+\end{align}
+In particular the unknown local constants cannot cancel the
+contribution of occupied siblings. Lemma~\ref{pairs:lem:sizes} and
+$M\ge d^2/s^2$ now give
+\[
+ \frac{\E H(Z_M)}{M}-\frac{\E H(Z_{32M})}{32M}
+ \ge \left(\frac3{16}-30040\de\right)s^2\de^3
+ \ge \frac{s^2\de^3}{8}.
+\]
+Multiplication by $q$ in \eqref{pairs:eq:range} gives \eqref{pairs:eq:split}.
+
+A constant probability limit for the density would be in $[0,1]$.
+Zero is impossible by $X_n\le1/s$. A positive limit would imply
+convergence of $X_n$ by uniform integrability of $|A_n|/n$
+from Lemma~\ref{pairs:lem:terminal}. This contradicts \eqref{pairs:eq:split}.
+
+Finally [Part~\ref{part:source}, Theorem 2] gives a continuous one-periodic
+density function of $\log_b n$ with almost sure approximation error
+tending to zero under any coupling. The two sequences have fixed
+phases $\log_b d$ and $\log_b(32d)$ modulo one. Each limiting
+density is at least $s$. Uniform integrability again identifies
+the mean limits with their reciprocals. Multiplying the reciprocal
+gap by the two densities proves the last claim.
+\end{proof}
+\endgroup
+
+%%%% curve
+\begingroup
+\providecommand{\T}{}\renewcommand{\T}{\mathbb T}
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\P}{}\renewcommand{\P}{\mathbb P}
+\providecommand{\ind}{}\renewcommand{\ind}{\mathbf1}
+\providecommand{\dist}{}\renewcommand{\dist}{\operatorname{dist}}
+\providecommand{\ch}{}\renewcommand{\ch}{\operatorname{ch}}
+\providecommand{\de}{}\renewcommand{\de}{\delta}
+\providecommand{\sig}{}\renewcommand{\sig}{\sigma}
+\providecommand{\osc}{}\renewcommand{\osc}{\operatorname{osc}}
+\providecommand{\ph}{}\renewcommand{\ph}{\varphi}
+\providecommand{\ep}{}\renewcommand{\ep}{\varepsilon}
+\renewcommand{\theequation}{\arabic{equation}}\makeatletter\@removefromreset{equation}{section}\makeatother
+\setcounter{section}{0}\setcounter{equation}{0}
+\part{The phase curve for a point source on high-degree trees}\label{part:curve}
+
+\noindent\textbf{Summary.} At large degree the periodic dependence of the point-source density on
+$\log_{d-1}N$ is governed by a simple function of the mean number of
+walks per vertex of a sphere. We give its formula and the first two
+terms of the oscillation, uniformly over sleep rates. We also lower the
+sufficient degree for nonconvergence at every rate to $100$. The proof
+uses the occupied sibling counts of Part~\ref{part:pairs}, with separate
+estimates for the two directions of the comparison.
+
+\section{Statements}
+Use conservative activated random walk on the infinite $d$-regular
+tree rooted at $o$, with $N$ actives initially there and no others.
+Jumps have rate one and choose a uniform neighbor. Lone actives sleep
+at rate $\lambda\in(0,\infty)$ and arrivals immediately wake sleepers.
+Write $A_N$ for the set of all sites ever visited, including $o$, and
+$Z_N$ for the final sleepers. Put
+\[
+ b=d-1,\quad \de=1/d,\quad s=\lambda/(1+\lambda),\quad
+ t=1-s,\quad q=t/s,\quad X_N=\E|A_N|/N .
+\]
+The sphere at depth $m\ge1$ has size $M_m=db^{m-1}$. Write $D$ for
+the continuous one-periodic function of [Part~\ref{part:source}, Theorem 2],
+so $N/|A_N|-D(\log_b N)\to0$ almost surely under any coupling and
+$X_N-1/D(\log_b N)\to0$. See also [Part~\ref{part:source}, Proposition 9].
+
+\begin{curvetheorem}\label{curve:th:fixed}
+For every fixed $d\ge200$ and every fixed $0<\lambda<\infty$ take
+$m\ge2$, $M=M_m\ge d^2/s^2$. Then
+\begin{equation}\label{curve:eq:fixed}
+  X_{16M}-X_M\ge\frac{st}{20d^3},\qquad
+  D(\log_b d)-D(\log_b(16d))\ge\frac{s^3t}{20d^3}.
+\end{equation}
+In particular the density has no constant limit in probability.
+\end{curvetheorem}
+
+For $z>0$ define
+\[
+ \ph(z)=\frac{(1-e^{-z})^2}{z},\qquad
+ \Psi_b(z)=\sum_{j\in\mathbb Z}\ph(z b^j).
+\]
+The sum converges locally uniformly by $\ph(z)\le\min(z,z^{-1})$.
+It is unchanged by multiplication of the argument by $b$.
+Let $z_*>0$ be the unique positive solution of $e^z=1+2z$.
+
+\begin{curvetheorem}\label{curve:th:profile}
+As $d\to\infty$ there is a constant $C_{d,s}$ independent of phase
+such that
+\begin{align}
+ \frac1{D(\log_b(dz))}
+   &= C_{d,s}-\frac{st}{d^3}
+         \left((1+st)\Psi_b(z)+O(d^{-1})\right),\label{curve:eq:curve}\\
+ \max D-\min D
+   &=\frac{s^3t}{d^3}
+      \left((1+st)\left(\ph(z_*)-\frac{2}{\sqrt b}\right)
+                 +O(d^{-1})\right).\label{curve:eq:amplitude}
+\end{align}
+The errors inside the parentheses are uniform for all $z>0$ and
+$0<s<1$. An expression for $C_{d,s}$ is given in \eqref{curve:eq:offset}.
+\end{curvetheorem}
+
+We prove the two statements together. In Section~\ref{curve:sec:hundred}
+we then show $X_{10M}-X_M\ge st/(100d^3)$ for all $d\ge100$ and
+$M=M_m\ge d^3/s^2$. The use of $D$ is optional
+for the disproof in Theorem~\ref{curve:th:fixed}. The degree restriction is
+a sufficient one. For example, this asymptotic formula gives no result
+at $d=3$. In fact $\Psi_2$ itself is constant, since
+$\ph(z)=2(f(z)-f(2z))$ for $f(z)=(1-e^{-z})/z$.
+
+\section{Facts about terminal tests}
+We use the stack and delivery representations in [Part~\ref{part:pairs}, Section 2].
+We specify the facts needed here. For finite sleeper set $C$, put
+$\sig_i=\ind_{\{i\in C\}}$. In a forced jump test from $i$, remove
+any sleeper there, make a uniform jump and stabilize among the other
+sleepers. Let $h_i(C)$ be the chance of any return to $i$, and
+$B_i F(C)$ the expectation of the terminal test $F$ with zero payoff
+on return. All such experiments use fresh instructions. Write
+\[
+ H_N=\frac1N\E\sum_{i\in Z_N}h_i(Z_N).
+\]
+By [Part~\ref{part:pairs}, Lemma 2], stabilization is finite, $|Z_N|=N$,
+$\sup_N\E(|A_N|/N)^2<\infty$ for each fixed $s$, and
+\begin{align}
+ X_N &=1+q-q H_N,\label{curve:eq:range}\\
+ \E\sig_i F&=s\,\E[\ind_{\{i\in A_N\}}F]
+     +t\,\E[\sig_i(F-B_i F)] .\label{curve:eq:last}
+\end{align}
+Here and below unqualified terminal variables are evaluated at $Z_N$.
+The second identity holds for bounded $F$, including a mark of a
+visit elsewhere if existing marks are retained in $B_i$. At each
+weak stabilization reserving the last active at $i$, the conditional
+terminal weights are $sF$ for sleep and $t B_iF$ for a jump without
+return. On return one tests again. Summing over tests gives
+\eqref{curve:eq:last}. This proof works with other initial sleepers if $i$
+starts vacant and all incoming actives there are counted as visits.
+
+Set $K=2.1$ and $g=K\de$. Until Section~\ref{curve:sec:hundred} we assume $d\ge200$.
+A delivery at a site of bit $a$ produces $a+B$ independent uniform
+jump deliveries and leaves bit $1-B$, where $B$ is Bernoulli of
+parameter $t$. Deliveries may be deferred. An active delivered at $y$
+hits $i$ with probability at most $g^{\dist(y,i)}$, for any finite
+initial sleepers. Indeed each delivery produces at most two further
+ones, and away from $i$ twice the average of this radial function
+divided by its value is at most $2/K+2K\de<1$. The sum of these
+weights over pending deliveries bounds the chance of a hit by
+stopping at a hit or a finite budget and then increasing the budget.
+In particular $h_i\le g$. By \eqref{curve:eq:last} a site currently vacant,
+with probability $p$ of a future active arrival, will end occupied
+with probability at most
+\begin{equation}\label{curve:eq:vacant}
+       \frac{s p}{1-tg}.
+\end{equation}
+A pending delivery to that site gives $p=1$. These bounds hold
+conditionally after each finite history.
+
+Placing an extra sleeper at a vacant $x$ affects the hit probability
+at $i$ from $y$ only via a visit to $x$. In the base experiment let
+$E$ be the event that $x$ is hit but $i$ is avoided. If $Z$ denotes
+the resulting terminal sleepers, the increase is exactly
+\begin{equation}\label{curve:eq:infl}
+  \E[\ind_E p_{x,i}(Z)]\le g^{\dist(y,x)+\dist(x,i)},
+\end{equation}
+where $p_{x,i}(Z)$ is the hit probability from one fresh delivery at
+$x$ among sleepers $Z$. Indeed after the first visit to $x$, the
+additional sleeper has become one extra active there. It may be
+deferred until after the base stabilization. This also permits
+comparison of local terminal tests as in [Part~\ref{part:pairs}, Lemma 3].
+
+\section{Counting pairs}
+Write $L_u$ for the number of occupied children of $u$. In this part
+all expected counts are \emph{per particle}. Define
+\[
+ j_N=\frac1N\E\sum_u L_u(L_u-1),\qquad
+ w_N=\frac1N\E\sum_u\sig_u L_u(L_u-1),\qquad
+ e_N=\frac1N\E\sum_u\sig_u L_u .
+\]
+Thus $j_N$ counts ordered occupied siblings, $w_N$ requires also their
+parent, and $e_N$ counts occupied edges once. Write $P_r$ for the
+normalized expected number of ordered occupied pairs at distance $r$,
+$T_r$ for those with second site a descendant of the first. So $T_1=e_N$.
+Use $|x|=\dist(o,x)$.
+
+\begin{curvelemma}\label{curve:lem:counts}
+For distinct $i,j$,
+\begin{align}
+ \E\sig_i\sig_j&\le
+ \frac{s^2\P(i,j\in A_N)}{(1-1.5tg)(1-tg)},\label{curve:eq:pairmark}\\
+ \E\sig_i\sig_j&\le 1.03s^2
+  \min\{1,N b^{-\max(|i|,|j|)},N^2 b^{-|i|-|j|}\}.\label{curve:eq:pair}
+\end{align}
+For all $r\ge1$,
+\[
+ T_r\le1.1(r+2)s^2,\qquad
+ P_r\le 4.3(r+1)s^2 d^{r/2},\qquad P_3\le6.5s^2 d .
+\]
+If $M=M_m$, $m\ge2$, then at both $N=M$ and $16M$,
+$T_r\le1.1(r+1)s^2$. More precisely,
+\begin{align}
+ e_M&\le2.11s^2,& e_{16M}&\le1.2s^2,& T_2(16M)&\le2.25s^2, \label{curve:eq:counts}\\
+ j_M&\ge0.38s^2d,&j_{16M}&\le0.15s^2d.&&\label{curve:eq:jsplit}
+\end{align}
+\end{curvelemma}
+\begin{proof}
+In \eqref{curve:eq:last} with $F=\sig_j$, loss of this bit requires return
+to $i$ or a visit at $j$. The second probability is at most
+$g^{\dist(i,j)}/2$ by the radial inequality after a forced jump.
+Thus $(1-1.5tg)\E\sig_i\sig_j\le s\E[\ind_{\{i\in A_N\}}\sig_j]$.
+Apply \eqref{curve:eq:last} at $j$ with the visit mark of $i$, which can
+be lost only by discarding returns. This proves \eqref{curve:eq:pairmark}.
+
+For the other bounds assign each label an independent infinite walk
+and an independent sleep trial at every walk index. Send the woken
+label on the compulsory jump, leaving the arriving label to make
+the lone trial. A label never reuses a trial. As in [Part~\ref{part:pairs}, Lemma 4],
+an occupied pair needs two successes by distinct labels, giving the
+bound
+$s^2 N(N-1)(b/(b-1))^2 b^{-|i|-|j|}$ by summing over walk visits.
+A visit to the deeper site requires one full walk to reach it, at
+probability $b^{-\max(|i|,|j|)}$ per walk. Both prefactors in
+\eqref{curve:eq:pair} are bounded using
+$(b/(b-1))^2,\,[(1-1.5g)(1-g)]^{-1}<1.03$.
+
+For $T_r$ at ancestor depth $l$ the pair count before probabilities
+is $(d/b)b^{l+r}$. Write $h=\lfloor\log_b N\rfloor$, $a=N/b^h$.
+Apply the three terms of the minimum in turn when $l+r\le h$,
+$l\le h<l+r$, and $l>h$. The two geometric sums give
+\begin{equation}\label{curve:eq:ancestor}
+ T_r\le 1.04s^2\left(\frac{b}{(b-1)a}+r+\frac a{b-1}\right).
+\end{equation}
+The two end terms sum to at most $2b/(b-1)<2.02$.
+For $N=A M$, $A=1,16$, one has $h=m$, $a=Ad/b$.
+The end terms then sum to less than $1.02$ and $0.15$, respectively.
+This gives the bounds on $T_r$ and \eqref{curve:eq:counts}.
+
+For $P_r$ split the path at the common ancestor into arms of lengths
+$p,q'$ with $p+q'=r$. At depth $l$ of that ancestor there are at most
+$(d/b)^3 b^{l+r}$ pairs per split. Using only the first and third
+terms of \eqref{curve:eq:pair}, sum by
+$\sum_{l\ge0} b^l \min(1,z^2 b^{-2l})\le 2zb/(b-1)$ with
+$z=Nb^{-r/2}$. This gives the stated general $P_r$ bound.
+For $r=3$ use all three terms. If $p\ge q'$, split at $l+p=h$
+and $l+q'=h$ as in \eqref{curve:eq:ancestor}. The contribution is at most
+$1.05s^2 b^{q'}(2.02+p-q')$, using $1.03(d/b)^3<1.05$.
+Including both orders gives
+$P_3\le2.1s^2(5.02+3.02b)\le6.5s^2d$.
+
+For the first sample, form the internal DLA set by holding one active
+at each new site and moving excess by compulsory jumps. Any two
+specified sites of this set end occupied with conditional probability
+at least $s^2$, by reserving their two particles until all else is
+stable and asking for two immediate sleeps. Complete each explorer's
+walk independently. The first hits of level $m$ are independent
+uniform samples. The expected number of distinct hits exceeds $0.63M$
+since $1-e^{-1}>0.63$. At most $(M-2)/(b-1)$ explorers stop before
+that hit. Applying Cauchy--Schwarz over the $M/b$ parents, followed
+by Jensen, yields
+\[
+ j_M\ge s^2\left[b\left(0.63-\frac1{b-1}\right)^2-1\right].
+\]
+At $16M$ use \eqref{curve:eq:pair} with its first bound for parents of
+depth $<m$ and the third for deeper parents. There are at most $d^2$
+pairs per shallow parent and $b^2$ per deeper one. Summing gives
+\[
+ j_{16M}\le1.03s^2
+   \left(\frac{d^2}{16(b-1)}+\frac{16d^2}{b(b-1)}\right).
+\]
+After division by $s^2d$ the worst endpoints are at $d=200$, where
+the lower bound exceeds $0.383$ and the upper bound is below $0.149$.
+\end{proof}
+
+\section{A local two-step comparison}
+For neighbors $y,i$ write $\eta_{y,i}(C)=p_{y,i}(C)$. Define
+$k=\eta_{y,i}(\varnothing)$ and $c=\eta_{y,i}(\{y\})-k$.
+These constants are independent of the edge.
+
+\begin{curvelemma}\label{curve:lem:local}
+We have $0\le k\le g$ and $0.97\de\le c\le1.045\de$.
+Let $i,y,x$ be a simple path, $x\notin C$, $a=\sig_y$ in $C$.
+Then
+\begin{equation}\label{curve:eq:infl2}
+ (1-9\de)(a+t^2)\le
+ \frac{\eta_{y,i}(C\cup\{x\})-\eta_{y,i}(C)}{\de^3}
+ \le a+t^2+55\de .
+\end{equation}
+\end{curvelemma}
+
+\begin{proof}
+A delivery at a site of bit $z$ hits a specified neighbor with probability
+between $(z+t)\de(1-\de/2)$ and $(z+t)(\de+g^2)$. Indeed the direct
+hit probability for $m=0,1,2$ emissions is between
+$m\de(1-\de/2)$ and $m\de$, and each other delivery starts two steps
+away. This gives $1-(1+K^2)\de\le c/\de\le 1+2K^2\de$.
+
+For arbitrary sleeper bits $z$ we have
+\begin{align}
+ p_{x,i}(z)&\ge\de^2(1-\de/2)^2(z_x+t)(z_y+t),\label{curve:eq:pmin}\\
+ p_{x,i}(z)&\le\de^2(1+K^2\de)(z_x+t)(z_y+t)
+        +\de^3(K/2+K^3)(z_x+t).\label{curve:eq:pmax}
+\end{align}
+When there is a direct emission from $x$ to $y$, process one such
+delivery first. It sees the original bit at $y$. This gives the lower
+bound by direct hits, and the first term of the upper bound by
+the neighbor estimate. A second emission to $y$ occurs with probability
+$z_x t\de^2\le(z_x+t)\de^2/2$, costing at most $g$ conditionally.
+All other emissions start three steps from $i$.
+
+Now run the base experiment from $y$ without a sleeper at $x$. Use
+$E,Z$ from \eqref{curve:eq:infl}, and denote the final bits of $Z$ by $z$.
+The first delivery at $y$ emits $m=a+B$ particles and leaves bit $1-B$.
+
+For a lower bound, require exactly one emission to $x$ and none to
+$i$. Given $m$, this has probability at least $m\de(1-2\de)$.
+Process the delivery at $x$ immediately. It leaves a new independent
+bit $\beta$ of mean $s$. Conditionally on that bit, the probability
+of any further arrival at $x$ or $y$ is at most $\de+2g$. Indeed
+a jump from $x$ may go directly back to $y$, and otherwise at most
+two remaining deliveries in side branches must hit their attachment
+points to cause a change. Without such an arrival, $E$ holds and the
+bits at $x,y$ remain $\beta,1-B$. Thus \eqref{curve:eq:infl} and
+\eqref{curve:eq:pmin} give the lower estimate using
+\[
+ \E[(a+B)(\beta+t)(1-B+t)]=a+t^2,\qquad
+ (1-2\de)(1-\de-2g)(1-\de/2)^2\ge1-9\de.
+\]
+
+For the upper bound put $X=1+0.54\de$.
+Condition on the first $y$ emissions, including their directions.
+The site $x$ is vacant before their delivery, so by \eqref{curve:eq:vacant}
+\[
+ \E[\ind_{\{x\ {\rm hit}\}}(z_x+t)\mid\text{emissions}]
+ \le X\,\P(x\ {\rm hit}\mid\text{emissions}),
+ \qquad \frac{s}{1-tg}+t\le X.
+\]
+It follows that
+\begin{equation}\label{curve:eq:ex}
+ \E[\ind_E(z_x+t)]\le X(a+t)(\de+g^2)\le2.06\de.
+\end{equation}
+We also claim
+\begin{equation}\label{curve:eq:exy}
+ \E[\ind_E(z_x+t)(z_y+t)]\le\de(a+t^2)+24\de^2 .
+\end{equation}
+With no direct emission to $x$, a hit there costs at most $m g^2$.
+The contribution is at most $4Xg^2$ since $z_y+t\le2$. On a direct
+emission use $z_y\le1-B+Bz_y$. The first part, including $t$,
+costs at most $X\de\,\E[(a+B)(1-B+t)]=X\de(a+t^2)$.
+If $B=1$, the site $y$ is vacant after emission. Conditionally on
+all the directions, its probability of ending occupied is at most
+$s m g/(1-tg)$ by \eqref{curve:eq:vacant}. The contribution from $Bz_y$
+is therefore at most $8st\de g/(1-tg)$, using $z_x+t\le2$ and the
+bound $m\de$ on the probability of a direct emission. This proves
+\eqref{curve:eq:exy}, since $4XK^2+1.08+2K/(1-g)<24$.
+Insert \eqref{curve:eq:ex}--\eqref{curve:eq:exy} in \eqref{curve:eq:pmax} and
+\eqref{curve:eq:infl}. The error coefficient is at most
+$24(1+K^2\de)+2K^2+2.06(K/2+K^3)<55$.
+\end{proof}
+
+\section{Expected returns and occupied edges}
+
+\begin{curvelemma}\label{curve:lem:h}
+With all counts per particle, for every $N$ we have
+\begin{align}
+ sj_N-0.51e_N\ \le\ w_N&\le (s+1.05\de)j_N,\label{curve:eq:w}\\
+ H_N &= k+2\de c\,e_N+\de^4 Y_N,\label{curve:eq:h}\\
+ (1-9\de)(t^2 j_N+w_N)&\le Y_N \nonumber\\
+ &\le(t^2+55\de)j_N+w_N+2(2+55\de)T_2+1.5s^2 .
+ \label{curve:eq:y}
+\end{align}
+\end{curvelemma}
+
+\begin{proof}
+Use \eqref{curve:eq:last} at $u$ with $F=L_u(L_u-1)$. A child cannot
+be occupied unless $u$ was visited. In the forced test avoiding
+return only the child chosen on the first step can change. A loss
+of an occupied child costs $2(L_u-1)$ in $F$ and requires choosing
+one of the $L_u$ occupied children. Discarding returns costs at most
+$gF$. Gaining an occupied child increases $F$ by $2L_u$ and has
+probability at most $s/(1-tg)$ by \eqref{curve:eq:vacant}. Consequently
+\[
+ s j_N-\frac{2st}{1-tg}e_N\le w_N\le
+          \frac{s}{1-t(g+2\de)}j_N .
+\]
+Use $st\le1/4$ to obtain \eqref{curve:eq:w}.
+
+For $h_i$ condition on the forced jump to $y$. Include first the bit
+at $y$, then add other sleepers one at a time on that side of $i$.
+Only one first direction matters for any site $x$ at distance $r\ge2$
+from $i$. Its contribution is nonnegative and at most
+$\de g^{2r-1}$ by \eqref{curve:eq:infl}. Summing over occupied $i$ gives
+$k+2\de c\,e_N$ from the first bits. At distance two,
+Lemma~\ref{curve:lem:local} gives bounds for the sibling contribution.
+The $2T_2$ ancestor pairs per particle have scaled cost at most
+$2+55\de$ each. The remaining distances contribute at most
+\[
+ \sum_{r\ge3}\de g^{2r-1}P_r
+ \le s^2\de^4
+ \left(6.5K^5\de+4.3K^7\de^2
+   \sum_{l\ge0}(l+5)(K^2\de^{3/2})^l\right)
+ <1.5s^2\de^4 .
+\]
+Here $\sum_{l\ge0}(l+5)z^l=5/(1-z)+z/(1-z)^2$, and
+$K^2\de^{3/2}\le K^2/(200\cdot14)$. This proves the lemma.
+\end{proof}
+
+For a child $v$ of $u$ define $\ell_{uv}(C)$ to be the expected
+change of the bit at $v$ from one delivery there, with zero change
+scored on any hit at $u$. Let $\ell_0,\ell_1$ be its values with
+no other sleepers and the indicated bit at $v$.
+Thus $0\le\ell_0\le1$ and $-1\le\ell_1\le0$. Define
+\[
+ R_*=1-tk+t\de(\ell_1-\ell_0)-t\de c,\qquad L_*=s-t\de b\ell_0.
+\]
+Write $p_N=\E\sig_o$. Let $z_N$ count, in expectation per particle,
+paths of two child steps on which all three sites are occupied.
+In particular $0\le z_N\le e_N$ since the last edge determines
+the first.
+
+\begin{curvelemma}\label{curve:lem:e}
+For all $N$,
+\begin{equation}\label{curve:eq:edge}
+ R_* e_N=L_*+t\de c(w_N+z_N)+t u_N-t\de v_N
+                   -(s+t\de\ell_0)p_N/N
+\end{equation}
+where $0\le u_N=O(s^2\de^2)$ and $|v_N|=O(s^2\de^2)$ with absolute
+constants. At the two sample sizes the following bounds suffice,
+\[
+ |v_M|,|v_{16M}|\le30s^2\de^2,\qquad u_{16M}\le84s^2\de^3.
+\]
+\end{curvelemma}
+
+\begin{proof}
+For $F=L_u$ the same argument as in \eqref{curve:eq:w} gives the exact
+identity of [Part~\ref{part:pairs}, eq.~(15)], where the letter $D$ is a count of occupied edges,
+\[
+ e_N=s(1-p_N/N)+t(U_N-\de V_N),
+ \quad
+ U_N=\frac1N\E\sum_u\sig_u h_u L_u,\qquad
+ V_N=\frac1N\E\sum_u\sig_u\sum_{v\in\ch(u)}\ell_{uv}.
+\]
+Indeed $L_u-B_u L_u=h_u L_u-\de\sum_{v\in\ch(u)}\ell_{uv}$.
+For $U_N$ keep the first neighbor bits as in Lemma~\ref{curve:lem:h}.
+Since the number of occupied neighbors is $L_u$ plus the possible
+parent bit,
+\[
+ U_N=k e_N+\de c(e_N+w_N+z_N)+u_N .
+\]
+The remaining influences are nonnegative. At distance two, descendant
+pairs cost at most $dT_2$ after weighting by $L_u\le d$. Every other site
+two steps from $u$ is reached via its parent. There are at most $d$
+such sites per $u$, contributing a count at most $d e_N$. For $r\ge3$
+use $d^r$ sites per $u$. Thus
+\begin{equation}\label{curve:eq:u}
+ 0\le u_N\le\de^3\left[K^3(T_2+e_N)
+       +\frac{K^5}{1-K^2\de}e_N\right].
+\end{equation}
+At $16M$ the bracket is bounded by $84s^2$ using \eqref{curve:eq:counts}.
+
+For $V_N$ only other sleepers below the child $v$ can matter.
+Inserting such a sleeper $r$ steps below $v$ affects the payoff only
+if the base delivery reaches that sleeper and the added delivery
+reaches $v$ again. A hit at $u$ must also pass through $v$.
+By \eqref{curve:eq:infl} and its coupling the effect is at most $2g^{2r}$.
+The starting site $u$ must be occupied, at distance $r+1$ above
+that sleeper. Since only the root has $b+1$ instead of $b$ children,
+\[
+ V_N=\ell_0(b+p_N/N)+(\ell_1-\ell_0)e_N+v_N,
+ \qquad |v_N|\le2\sum_{r\ge1}g^{2r}T_{r+1}.
+\]
+For the two samples use $T_{r+1}\le1.1(r+2)s^2$ to bound this by
+$2.2s^2g^2[3/(1-g^2)+g^2/(1-g^2)^2]\le30s^2\de^2$.
+For general $N$ the bound with $r+3$ instead suffices.
+Substitution proves \eqref{curve:eq:edge}.
+\end{proof}
+
+\section{The two samples}
+\begin{proof}[Proof of Theorem~\ref{curve:th:fixed}]
+We have $0.979<R_*\le1.01$ since
+$R_*\ge1-(K+2)\de-1.045\de^2$. Put
+\[
+ G=\frac{2t}{R_*}(c/\de)^2,\qquad
+ \beta=t^2+s+sG,\qquad B=\frac{2c}{\de R_*}.
+\]
+By Lemma~\ref{curve:lem:local}, $t\le G\le2.25t$, $B\le2.14$, and
+$\beta\ge1$. Write $n=16M$ and $\Delta f=f_M-f_n$.
+Combining \eqref{curve:eq:h} and \eqref{curve:eq:edge} gives exactly
+\begin{equation}\label{curve:eq:delta}
+ \frac{\Delta H}{\de^4}
+  =\Delta Y+G(\Delta w+\Delta z)
+   +\frac B{\de^2}
+      \left(t\Delta u-t\de\Delta v
+         -(s+t\de\ell_0)(p_M/M-p_n/n)\right).
+\end{equation}
+In the last term use $u_M\ge0$, the estimates of Lemma~\ref{curve:lem:e},
+$s+t\de\ell_0\le1$ and $1/M\le s^2\de^2$. This term is at least
+$-2.14(144\de+1)s^2$. Also $\Delta z\ge-e_n$. Using
+\eqref{curve:eq:y} and then \eqref{curve:eq:w} yields
+\begin{align*}
+ \frac{\Delta H}{\de^4}
+ &\ge \beta(j_M-j_n)-9\de j_M
+     -[55+1.05(1+G)]\de j_n \\
+ &\qquad -0.51(1+G)e_M-G e_n
+     -2(2+55\de)T_2(n)-[1.5+2.14(144\de+1)]s^2 .
+\end{align*}
+Here the lower coefficient $(1-9\de)(t^2+s)$ costs at most $9\de$
+since $t^2+s\le1$. The coefficient in square brackets on $j_n$
+is below $60$. The entire second line has absolute value below
+$22s^2$ by \eqref{curve:eq:counts}, since
+\[
+ 0.51(3.25)(2.11)+2.25(1.2)+2(2+55/200)(2.25)
+              +1.5+2.14(144/200+1)<22 .
+\]
+As $j_M>j_n$, \eqref{curve:eq:jsplit} gives
+\[
+ \frac{\Delta H}{s^2\de^3}
+ \ge 0.38(1-9\de)-0.15(1+60\de)-22\de
+ \ge 0.0579>1/20 .
+\]
+Use \eqref{curve:eq:range}, with its minus sign, to obtain \eqref{curve:eq:fixed}.
+
+The density is in $[0,1]$. A probability limit of zero would force
+$|A_N|/N$ to tend to infinity in probability, contradicting
+$X_N\le1/s$. A positive constant probability limit gives convergence
+of the mean reciprocals by the uniform second-moment bound, contrary
+to \eqref{curve:eq:fixed}. Finally the two samples have fixed phases and
+limiting densities at least $s$. The gap of the reciprocals times
+the product of the limiting densities gives the stated gap for $D$.
+\end{proof}
+
+\section{The entire curve}
+We next evaluate the sibling statistic to first order for all source
+sizes near any phase. The following comparison uses only visit marks,
+full walks and two-site reservations.
+\begin{curvelemma}\label{curve:lem:curve}
+Uniformly in $d\ge200$, $N\ge d$, $0<s<1$,
+\begin{equation}\label{curve:eq:jcurve}
+      \frac{j_N}{s^2d}=\Psi_b(N/d)+O(d^{-1}).
+\end{equation}
+\end{curvelemma}
+
+\begin{proof}
+Let $j_{N,l}$ be the part of $j_N$ with both occupied siblings at
+depth $l\ge1$. Write $M=M_l$, $z=N/M$, and $p=1-e^{-z}$.
+We first show
+\begin{equation}\label{curve:eq:jl}
+                 j_{N,l}/(s^2d)=\ph(z)+O(d^{-1})
+\end{equation}
+with an absolute error constant independent of the level.
+
+For the lower bound use the internal DLA procedure of
+Lemma~\ref{curve:lem:counts}. At least $M(p-1/(b-1))_+$ vertices of
+this sphere are in that set in expectation. The number of parents
+is at most $M/b$. The subtractive diagonal costs at most $N$.
+Consequently
+\[
+ \frac{j_{N,l}}{s^2d}\ge\frac bd
+       \frac{(p-1/(b-1))_+^2}{z}-\frac1d
+       \ge\ph(z)-O(d^{-1}),
+\]
+using $p\le\min(1,z)$.
+
+For the upper bound apply \eqref{curve:eq:pairmark}. It suffices to estimate
+the number of ordered sibling pairs in the sites visited by $N$
+full walks at this level. Indeed every visit of the particle process
+is such a visit, and the multiplier after removing $s^2$ in
+\eqref{curve:eq:pairmark} is $1+O(d^{-1})$. The expected number of visits
+to the level per full walk, counting multiplicities, is
+$M b^{-l} b/(b-1)=d/(b-1)$. Beyond the first hit, therefore, the
+expected number of extra visits per walk is $2/(b-1)$. Each adds at
+most $2d$ ordered pairs. After division by $Nd$ their total expected
+effect is $O(d^{-1})$.
+
+For the first hits alone, the probability that two specified distinct
+sites both occur in $N$ independent uniform samples is
+\[
+ 1-2(1-1/M)^N+(1-2/M)^N
+          \le [1-(1-1/M)^N]^2\le p^2+z/M .
+\]
+For the last inequality telescope the $N$th powers and use
+$0\le e^{-1/M}-(1-1/M)\le1/(2M^2)$. There are at most $Md$ ordered
+pairs. Division by $Nd$ gives the upper estimate in \eqref{curve:eq:jl}.
+
+Choose $m$ with $M_m\le N<M_{m+1}$ and apply \eqref{curve:eq:jl} only to
+$m$ and $m+1$. Below $m$ in depth use the first term of
+\eqref{curve:eq:pair} and the bound $d M_l$ on the number of pairs per
+level. The total after normalization is at most
+$1.03\sum_{1\le l<m} M_l/N\le1.03/(b-1)$. For $l>m+1$ use the
+third term. The total is at most
+$1.03(d/b)^2\sum_{l>m+1}N/M_l\le1.03(d/b)^2/(b-1)$.
+The same tail estimates hold for the function $\ph$ by its two
+elementary bounds, even including all integer indices $l\le0$ in
+the formal sum with $M_l=db^{l-1}$. This proves \eqref{curve:eq:jcurve}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{curve:th:profile}]
+The bounds on $T_1,T_2,P_2$ give $e_N,z_N,T_2=O(s^2)$,
+$j_N=O(s^2d)$. Equations \eqref{curve:eq:w} and \eqref{curve:eq:y} imply
+$w_N=sj_N+O(s^2)$ and $Y_N=(t^2+s)j_N+O(s^2)$.
+Using \eqref{curve:eq:edge} in \eqref{curve:eq:h}, and
+$c/\de=1+O(\de)$, $R_*=1+O(\de)$, gives
+\begin{align*}
+ H_N
+ &=k+2\de c L_*/R_*+\de^4(t^2+s+sG)j_N
+                      +O(s^2\de^4+\de^2/N)\\
+ &=k+2\de c L_*/R_*+\de^4(1+st)j_N
+                      +O(s^2\de^4+\de^2/N).
+\end{align*}
+Here $G=2t(c/\de)^2/R_*=2t+O(\de)$ as in \eqref{curve:eq:delta}.
+Thus with
+\begin{equation}\label{curve:eq:offset}
+               C_{d,s}=1+q-q(k+2\de c L_*/R_*),
+\end{equation}
+\eqref{curve:eq:range} and Lemma~\ref{curve:lem:curve} give
+\[
+ X_N=C_{d,s}-st\de^3\big[(1+st)\Psi_b(N/d)+O(\de)\big]
+                      +O(q\de^2/N).
+\]
+Take $N=\lfloor dz b^m\rfloor$ and let $m\to\infty$ for fixed
+$d,s,z$. Continuity and the phase theorem give \eqref{curve:eq:curve}.
+All constants in the surviving error bound are absolute.
+
+For clarity we compute both extremes of $\Psi_b$. On
+$b^{-1/2}\le z\le b^{1/2}$ the other terms besides $\ph(z)$
+sum to $O(b^{-1/2})$. Since $\ph$ tends to zero at both ends of
+$(0,\infty)$ and is positive at $1$, a maximizer stays in a fixed
+compact subinterval for large $b$. There the tail is $O(1/b)$.
+Differentiation shows that $\ph$ has its unique maximum at $z_*$.
+Thus $\max\Psi_b=\ph(z_*)+O(1/b)$.
+
+For the minimum take $1\le z\le b$ and write
+$\Psi_b(z)=\ph(z)+\ph(z/b)+O(1/b)$. At $z=\sqrt b$ this is
+$2/\sqrt b+O(1/b)$. The first two terms are at least
+$(1-e^{-1})^2(1/z+z/b)$ by concavity of $1-e^{-x}$ on $[0,1]$
+and monotonicity thereafter. Every minimizer on this interval is
+therefore comparable to $\sqrt b$. At such a point the sum equals
+$1/z+z/b+O(1/b)\ge2/\sqrt b-O(1/b)$. This proves
+$\min\Psi_b=2/\sqrt b+O(1/b)$.
+
+Finally $C_{d,s}=s^{-1}(1+O(\de))$ by \eqref{curve:eq:offset}, uniformly
+in $s$. The same holds for $1/D$ at every phase. Multiplication of
+the oscillation in \eqref{curve:eq:curve} by $(\max D)(\min D)
+=s^2(1+O(\de))$ proves \eqref{curve:eq:amplitude}.
+\end{proof}
+
+\section{The original two source sizes at every rate}\label{curve:sec:hundred}
+We conclude with a sharper finite comparison. It uses the same two
+sequences as [Part~\ref{part:source}, Theorem 1]. In this section we replace the
+assumption $d\ge200$ by $d\ge100$ and redo all numerical estimates
+needed at the new endpoint.
+
+\begin{curvetheorem}\label{curve:th:hundred}
+Let $d\ge100$, $0<\lambda<\infty$, $m\ge2$, $M=M_m\ge d^3/s^2$.
+Then
+\begin{equation}\label{curve:eq:hundred}
+ X_{10M}-X_M\ge\frac{st}{100d^3},\qquad
+ D(\log_b d)-D(\log_b(10d))\ge\frac{s^3t}{100d^3}.
+\end{equation}
+In particular there is no constant limit in probability.
+\end{curvetheorem}
+
+The improvement comes from counting emissions at a vertex before
+estimating the chance of crossing an edge, and retaining the
+contribution of occupied vertical triples. Put $n=10M$, keep
+$K=2.1,\ g=K\de$ and write $J=(1-g)^{-1}\le1.022$. We still have
+$2/K+2g<1$, so the radial estimate and \eqref{curve:eq:vacant}--\eqref{curve:eq:infl}
+remain valid.
+
+\subsection*{Counts}
+In \eqref{curve:eq:pair} we may replace $1.03$ by $1.06$ here, and for the
+two-label bound alone by $1.021$, since
+$[(1-1.5g)(1-g)]^{-1}<1.06$ and $(b/(b-1))^2<1.021$. Repeating
+the sums in Lemma~\ref{curve:lem:counts}, for $N=A M$, $A=1,10$, gives
+\begin{align*}
+ T_r(N)&\le1.08s^2(r+\tau_A),&
+ P_3(N)&\le2.2s^2 d[1+\tau_A+\de(3+\tau_A)],\\
+ P_r(N)&\le2.25(r+1)s^2d^{r/2},&
+ \tau_1&=1.03,\qquad \tau_{10}=0.21.
+\end{align*}
+Indeed $1.06d/b<1.08$, $1.06(d/b)^3<1.1$ and the two geometric end
+terms are bounded by $b/((b-1)A)+Ad/(b(b-1))<\tau_A$. In the
+general bound for $P_r$ the prefactor $1.1\cdot2b/(b-1)$ suffices.
+Thus
+\begin{equation}\label{curve:eq:tightcounts}
+\begin{array}{c|cccc}
+  N & e_N/s^2 & T_2(N)/s^2 & P_3(N)/(s^2d) & j_N/(s^2d)\\
+ \hline
+ M & \le2.2 & \le3.3 & \le4.6 & [0.375,1.08]\\
+ n & \le1.31 & \le2.4 & \le2.75 & \le0.212
+\end{array}
+\end{equation}
+For the last column, each site has at most $b$ siblings and each
+parent of depth at least $m$ has at most $b^2$ ordered pairs of
+children. Summing as before gives
+\[
+ \frac{j_{AM}}{s^2d}\le
+  1.06\frac{b^2}{d(b-1)A}+1.021\frac{Ad}{b(b-1)}.
+\]
+In the lower bound at $M$ keep the actual subtracted diagonal in
+Cauchy--Schwarz. If $v$ is the expected proportion of level $m$
+in internal DLA, then $v\ge0.632-1/(b-1)$ and
+$j_M/(s^2d)\ge(bv^2-v)/d>0.375$.
+In addition, at least $M-1-d$ sites in the connected internal DLA
+set have two ancestors in it. Reserving the two endpoints, or all
+three particles, gives
+\begin{equation}\label{curve:eq:vertical}
+  T_2(M)\ge0.999s^2,\qquad z_M\ge0.999s^3.
+\end{equation}
+
+\subsection*{Counting jumps across an edge}
+Suppose $l\ge1$ deliveries are pending at one site of bit $a$ with
+no other active particles. The expected number of jumps from that
+site is at most
+\begin{equation}\label{curve:eq:emissions}
+                            J(l+a-s).
+\end{equation}
+Indeed, the final bit has expectation at least $s$ by the last-test
+argument, since the pending input activates the site with certainty.
+The expected number of returns to the site is at most $g$ times the
+expected number of its emissions. For this count, give each outgoing
+delivery weight $g$ and follow the delivery rule until a return,
+counting each return with weight one, without continuing its
+descendants in that count. Total expected weight does not increase
+away from the site by the radial inequality. Equivalently, add $g$
+to a running budget at each emission, sum radial weights of pending
+deliveries off the site and charge one for each return. Truncating
+the number of processed deliveries and then taking the limit gives
+the assertion even for interacting families. The jump expectation
+is finite by extending each of the finitely many particle paths to a
+free walk. Particle balance proves \eqref{curve:eq:emissions}. The argument
+also works with killing on a neighboring site.
+
+Consequently the probability of hitting a specified neighbor from
+one delivery is between $(a+t)\de(1-\de/2)$ and $(a+t)\de J$.
+The lower estimate uses direct jumps and the upper uses the expected
+number of jumps in the specified direction. Thus
+\begin{equation}\label{curve:eq:ctight}
+ 0.96\le c/\de\le1.05,\qquad k\le t\de J .
+\end{equation}
+Indeed the bounds on $c/\de$ follow from $1-\de-(J-1)$ below
+and $1+2(J-1)$ above.
+
+For the path $x,y,i$ and a configuration $z$ with bits $z_x,z_y$,
+in addition to the direct lower bound \eqref{curve:eq:pmin} we have
+\begin{equation}\label{curve:eq:ptight}
+ p_{x,i}(z)\le\de^2 J^2(z_x+t)
+             \left[z_y+t+s(g+\de/2)\right].
+\end{equation}
+Freeze all arrivals at $y$ from the $x$ side, writing $L$ for their
+number. We have $\E L\le\de J(z_x+t)$ and
+$\P(L>0)\ge\de(1-\de/2)(z_x+t)$. Conditional on the resulting
+state, $z_y$ has not changed. If $L>0$, \eqref{curve:eq:emissions} bounds
+the expected number sent towards $i$ by $\de J(L+z_y-s)$. For
+$z_y=1$ use $\P(L>0)\le\E L$ and for $z_y=0$ use the lower bound.
+This yields \eqref{curve:eq:ptight} because $1-(1-\de/2)/J\le g+\de/2$.
+
+\subsection*{Adding the second sleeper}
+Denote the normalized difference in \eqref{curve:eq:infl2} by $I$, with
+$a$ the original bit at $y$. We claim
+\begin{align}
+ (1-7\de)(a+t^2)&\le I\le a+t^2+\de\,E(a),\label{curve:eq:itight}\\
+ E(a)&=5(a+t^2)+5.1(a+t)+1.13(1+3a).\nonumber
+\end{align}
+For the lower bound in the base experiment require exactly one
+emission to $x$ and none to $i$. If a second emission occurs it is
+in another branch and misses $y$ with probability at least $1-g$.
+In the $x$ branch the expectation of $z_x+t$ restricted to avoiding
+$y$ is at least $s+t(1-tJ\de)$, by immediate sleep and the neighbor
+estimate from the vacant $x$. Up to a hit of $y$ the two branches
+use independent instructions. On avoidance the bit at $y$ is $1-B$.
+Thus \eqref{curve:eq:pmin} gives a lower factor on $a+t^2$ of at least
+\[
+ (1-\de/2)^2(1-2\de)(1-g)(1-t^2J\de)\ge1-7\de.
+\]
+
+For the upper bound retain the notation $E,Z,z$ of the base
+experiment in Lemma~\ref{curve:lem:local}, where $E$ denotes the event.
+Put $X=t+s/(1-tg)\le1+0.54\de$. By conditioning on the first
+emissions at $y$ and using \eqref{curve:eq:vacant},
+$\E[\ind_E(z_x+t)]\le X\de J(a+t)$. For the mixed test the bound is
+\begin{align*}
+ \E[\ind_E(z_x+t)(z_y+t)]\le{}&
+ X\de(a+t^2)+(1+t)X\de(a+t)gJ\\
+ &+(1+t)st\de(1+3a)gJ .
+\end{align*}
+The first term pays for $1-B+t$ on a direct emission to $x$.
+Without a direct emission the expected number of later emissions at
+$y$ is bounded, counting them over all histories, by
+$(a+t)(J-1)$ by \eqref{curve:eq:emissions} after subtracting the first
+batch. A later hit of $x$ requires an emission in that direction.
+Using $z_y+t\le1+t$ and the vacant-site bound for $x$ conditional
+on the first batch gives the second term. Finally on $B=1$ and a
+direct emission, $y$ is now vacant. Its occupation probability given
+the directions is at most $s(a+1)gJ$, and the probability of such
+a direct emission given $B=1$ is at most $(a+1)\de$. Use
+$(a+1)^2=1+3a$ and $z_x+t\le1+t$.
+
+Insert these bounds in \eqref{curve:eq:ptight} and \eqref{curve:eq:infl}. The
+three error coefficients multiplying $a+t^2,a+t,1+3a$ are bounded
+respectively by
+\[
+  (XJ^2-1)/\de<5,\qquad XJ^3(2K+1/2)<5.1,\qquad J^3K/2<1.13.
+\]
+Here $(1+t)K+s(K+1/2)=2K+s/2$, and $(1+t)st\le1/2$.
+All upper estimates use $\de\le1/100$ in the positive power
+series, including $X\le1+0.54\de$. This proves \eqref{curve:eq:itight}.
+
+\subsection*{The edge correction}
+The exact identities \eqref{curve:eq:h}, \eqref{curve:eq:edge} and
+\eqref{curve:eq:delta} apply unchanged, with $n=10M$ in the difference.
+The argument giving \eqref{curve:eq:w} now yields
+\begin{equation}\label{curve:eq:wtight}
+         s j_N-0.52e_N\le w_N\le(s+1.1\de)j_N.
+\end{equation}
+Consequently $E(a)\le25$ pointwise, while its average over the
+ordered sibling pairs in expectation is at most $15$. Indeed
+$w_N\le(s+1.1\de)j_N$, $w_N\le j_N$ and $s+t^2\le1$ give
+the latter bound from $10.1(1+1.1\de)+4(1.13)<15$.
+
+Define $Y_N^{\rm far}$ as the part of $Y_N$ from distances at
+least three, inserting sleepers in order of distance from the
+tested vertex. The earlier geometric sum gives, by
+\eqref{curve:eq:tightcounts}, $0\le Y_M^{\rm far}\le2.1s^2$ and
+$0\le Y_n^{\rm far}\le1.35s^2$. In detail, if $C=4.6,2.75$ in
+the respective cases, divide by $s^2$ and use
+\[
+ CK^5\de+2.25K^7\de^2\left(\frac5{1-r}+\frac r{(1-r)^2}\right),
+ \qquad r=K^2\de^{3/2}\le0.00441 .
+\]
+For the weighted sum in $u_N$ the far part therefore costs at most
+$d\de^4Y_N^{\rm far}$ since $L_u\le d$. At distance two use the
+pointwise estimate in \eqref{curve:eq:itight} on at most
+$d(T_2(N)+e_N)$ weighted pairs as in \eqref{curve:eq:u}. We obtain
+\[
+ 0\le u_N/\de^3\le (2+25\de)(T_2(N)+e_N)+Y_N^{\rm far}.
+\]
+In particular $u_M\le15s^2\de^3$ and $u_n\le10s^2\de^3$.
+For $v_N$, the payoff of the change of a bit with its original
+value fixed lies in $[0,1]$ or in $[-1,0]$, even with the zero
+payoff on a hit at the parent. Thus the previous estimate can omit
+the factor two, giving for both sizes
+\[
+ |v_N|\le\sum_{r\ge1}g^{2r}T_{r+1}(N)
+ \le1.08s^2g^2\left(\frac{3.03}{1-g^2}
+                  +\frac{g^2}{(1-g^2)^2}\right)
+ <15s^2\de^2 .
+\]
+
+There is an exact cancellation in $L_*$. In an empty background
+a lone walk attempting to cross an edge before sleeping gives
+$k=t(\de+b\de k^2)$ by the first step. Its probability of ending
+at the child without reaching the parent is
+$\ell_0=s/(1-t b\de k)$ by successive excursions.
+Since $k\le1/b$,
+\begin{equation}\label{curve:eq:calibration}
+  L_*=s(1-bk)=\frac{s^2}{(1-k)(1-t b\de k)}
+            \le 1.021s^2 .
+\end{equation}
+In fact $(1-k)(1-bk)=s(1+b k^2)$.
+By \eqref{curve:eq:ctight}, $0.96<R_*\le1$. Now \eqref{curve:eq:edge} and
+the estimates just proved improve the count of edges at both sizes to
+\[
+ \frac{e_N}{s^2}\le
+ \frac{1.021+1.05\de(1.08+2.2\de)+30\de^3}{0.96}<1.08.
+\]
+Here we used only $w_N\le j_N$, $z_N\le e_N$ and the initial bounds
+\eqref{curve:eq:tightcounts} on the right.
+Also $z_N\le s e_N/(1-t(g+\de))\le1.12s^3$. To see this apply
+\eqref{curve:eq:last} at the top site of a vertical triple with test the
+product of the other two bits. Occupation of both requires a visit
+at the top. A loss requires a return to the top or a first step in
+the direction of the other two sites. Sum over the triples, each
+determined by its lower edge.
+
+\begin{proof}[Proof of Theorem~\ref{curve:th:hundred}]
+Using both orientations of each vertical pair in \eqref{curve:eq:itight},
+and \eqref{curve:eq:wtight} for the averaged error on siblings, gives
+\begin{align*}
+ Y_M&\ge(1-7\de)\big[t^2 j_M+w_M+2t^2T_2(M)+2z_M\big],\\
+ Y_n&\le(t^2+15\de)j_n+w_n+2(t^2+25\de)T_2(n)+2z_n+1.35s^2.
+\end{align*}
+Use \eqref{curve:eq:delta} with $t\le G\le2.3t$ and $B\le2.2$ from
+\eqref{curve:eq:ctight} and the bounds on $R_*$. The vertical terms in
+$Y_M-Y_n$ cost at most $4.15s^2$ by \eqref{curve:eq:vertical}, since
+$(1-7\de)0.999>0.929$ and
+\[
+ 2[(2.4-0.929)t^2+(1.12-0.929)s+25\de\cdot2.4]<4.15.
+\]
+The loss in $G\,\Delta z$ is at most
+$2.3st(1.12-0.999)s^2<0.07s^2$. For the last term of
+\eqref{curve:eq:delta} use $1/M\le s^2\de^3$ along with the estimates
+for $u_n,v_M,v_n$. Finally use \eqref{curve:eq:wtight}. As before,
+$t^2+s+sG\ge1$ and $j_M>j_n$, while $15+1.1(1+G)<19$. Thus
+\begin{align*}
+ \frac{\Delta H}{\de^4}&\ge(1-7\de)j_M-(1+19\de)j_n\\
+ &\quad-\big[0.52(3.3)(1.08)+0.07+4.15+1.35+2.2(41)\de\big]s^2,\\
+ \frac{\Delta H}{s^2\de^3}
+ &\ge0.375(1-7\de)-0.212(1+19\de)-8.4\de\\
+ &\ge0.01247>1/100 .
+\end{align*}
+Identity \eqref{curve:eq:range} and the same probability and phase
+arguments as in Theorem~\ref{curve:th:fixed} prove \eqref{curve:eq:hundred}.
+\end{proof}
+\endgroup
+
+
+\section*{Provenance of this text}
+
+\begingroup\sloppy\emergencystretch=3em
+\textbf{How the text was produced.} It was written by an AI agent (Astra, GPT-6.3 Astra) run by Ahmed Bou-Rabee, and is dated 27 December 2026.
+
+\textbf{Question and sources.} The question is item T9 in the file \nolinkurl{conjectures/archive.md} of the repository. The periodic approximation and the strict inequality with the critical density were first proved in \nolinkurl{supplementary/trees/regular-trees-2026-12-16-v3.tex}, and the identity for the last test in \nolinkurl{supplementary/seeded-arw/terminal.tex}. What is used is proved here.
+
+\textbf{This text.} This text puts together three notes and, as Part~\ref{part:comparison}, the text \nolinkurl{results/02-wired-limit/monotonicity.tex} of the repository. The proofs are word for word those of the four texts. What changed is the preambles, the citations between the texts, which are now references to parts, the sentences that credited other AI-written texts, whose content is in the paragraph above, a few connecting sentences, and three section numbers in citations of published papers. The abstract and the opening section on the organization are new. The SHA-256 of each source is in the file \nolinkurl{tree-source-check.md}.
+
+\textbf{What has been checked.} The agents that wrote the notes checked their own proofs. A second AI agent (GPT-6.3 Astra, as referee), which did not write them, then read the three notes and the results they use and found the proofs correct. Another AI agent (Claude) compared this text with the four texts and checked the references between the parts. The reports are in the file \nolinkurl{tree-source-check.md} beside this text. No person has verified the proofs.
+
+\textbf{How to cite this text.} Do not cite this text as a paper by Bou-Rabee, who is not its author. Cite it as an AI-generated text, with the repository and the version date:
+\begin{verbatim}
+@misc{ai-tree-source,
+  author       = {{AI-generated text, unverified}},
+  title        = {The point source on regular trees: the density
+                  of activated random walk need not converge},
+  howpublished = {\url{https://github.com/nitromannitol/ARW-Critical}},
+  note         = {Produced with AI agents run by A. Bou-Rabee.
+                  Version of 27 December 2026},
+  year         = {2026}
+}
+\end{verbatim}
+The double braces around the author make BibTeX print it as a single label.\par\endgroup
+
+\begin{thebibliography}{9}
+\bibitem{Forien} N.~Forien,
+\emph{A new proof of superadditivity and of the density conjecture for Activated Random Walks on the line},
+\href{https://arxiv.org/abs/2502.02579}{arXiv:2502.02579}, 2025.
+\bibitem{LL24} L.~Levine and F.~Liang,
+\emph{Exact sampling and fast mixing of activated random walk},
+Electron.\ J.\ Probab.\ 29 (2024), Paper No.~1, 1--20,
+\href{https://arxiv.org/abs/2110.14008}{arXiv:2110.14008}.
+\bibitem{LS} L.~Levine and V.~Silvestri,
+\emph{Universality conjectures for activated random walk},
+Probab.\ Surv.\ 21 (2024), 1--27,
+\href{https://arxiv.org/abs/2306.01698}{arXiv:2306.01698}.
+\bibitem{Rolla} L.~T.~Rolla,
+\emph{Activated random walks on $\mathbb{Z}^d$},
+Probab.\ Surv.\ 17 (2020), 478--544,
+\href{https://arxiv.org/abs/1906.05037}{arXiv:1906.05037}.
+\end{thebibliography}
+\end{document}

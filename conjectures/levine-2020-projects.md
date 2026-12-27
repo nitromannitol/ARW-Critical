@@ -52,7 +52,7 @@ Parallel toppling on $\mathbb Z^2$ from a background of twos plus extra chips.
 | Independent extra chips ($2+\beta$, with $\beta$ Bernoulli) and a seed at the origin. | Every seed at or above the explosion threshold gives the limit shape of Ahmed Bou-Rabee's first-explosion theorem. | [exploding-fronts](../supplementary/abelian-sandpile/exploding-fronts.pdf) |
 | Extra chips on a sublattice ($2+\mathbf 1_L$) and a seed at the origin. | The same limit shape when the sublattice has full rank and meets every row and column. When it misses some rows, the explosion runs along a horizontal strip at an explicit rational speed. | [exploding-fronts](../supplementary/abelian-sandpile/exploding-fronts.pdf) |
 | Two extra chips on a sublattice ($2+2\cdot\mathbf 1_L$): the limit of $u_t/t$. | The only limiting toppling frequencies are 0, 1/3, 1/2 and 1. | [exploding-fronts](../supplementary/abelian-sandpile/exploding-fronts.pdf) |
-| Two extra chips at independent sites ($2+2\beta$): the limit of $u_t/t$. | **Open.** | |
+| Two extra chips at independent sites ($2+2\beta$): the limit of $u_t/t$. | It exists almost surely and is a constant, given as a limit of finite sums. A closed form is open. | [firing-frequency](../supplementary/abelian-sandpile/firing-frequency.pdf) |
 
 ## Project 7: mod-1-harmonic functions and i.i.d. sandpiles
 

@@ -118,9 +118,9 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Statement.** Lionel Levine's project 6. On $\mathbb Z^2$ with parallel toppling, start from twos with two extra chips at independent Bernoulli sites, $2+2\beta$. Does the number of topplings $u_t$ at a site after $t$ parallel updates satisfy $u_t/t\to$ a constant almost surely, and what is it?
 
-**Proved here.** [exploding-fronts](supplementary/abelian-sandpile/exploding-fronts.pdf) settles the other three examples in the project: the limit shape from any seed at or above the explosion threshold on $2+\beta$, the limit shape or a strip on sublattice backgrounds $2+\mathbf 1_L$, and the limiting frequencies 0, 1/3, 1/2 and 1 on $2+2\cdot\mathbf 1_L$. See also [conjectures/levine-2020-projects.md](conjectures/levine-2020-projects.md#project-6-limit-shapes-of-exploding-sandpiles).
+**Proved here.** [exploding-fronts](supplementary/abelian-sandpile/exploding-fronts.pdf) settles the other three examples in the project: the limit shape from any seed at or above the explosion threshold on $2+\beta$, the limit shape or a strip on sublattice backgrounds $2+\mathbf 1_L$, and the limiting frequencies 0, 1/3, 1/2 and 1 on $2+2\cdot\mathbf 1_L$. On $2+2\beta$, $u_t/t$ converges almost surely to a constant, given as a limit of finite sums: [firing-frequency](supplementary/abelian-sandpile/firing-frequency.pdf). See also [conjectures/levine-2020-projects.md](conjectures/levine-2020-projects.md#project-6-limit-shapes-of-exploding-sandpiles).
 
-**Open.** The background $2+2\beta$.
+**Open.** A closed form for the constant on $2+2\beta$.
 
 **Working on it.** No Astra agent is working on this problem now.
 
