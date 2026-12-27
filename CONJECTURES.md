@@ -37,7 +37,7 @@ A longer list of conjectures, predictions and questions from Ahmed Bou-Rabee's n
 
 **Posed by** Ahmed Bou-Rabee, 13 February 2025, in a personal note.
 
-**Outcome.** Answered, no, in [extremal-interval](supplementary/stationary-state/extremal-interval.pdf), with initial particles counted as visits and one fixed set of stacks shared by all inputs. At every finite sleep rate $X_n/n\to x$ and $Y_n/n\to y$ almost surely with $0<x<\rho<y\le1$; moreover $y=1$ for $\lambda\ge1/2$ and $y<1$ for $\lambda<1/7$. Where $y$ first equals one is open.
+**Outcome.** Answered, no, in [extremal-interval](supplementary/stationary-state/extremal-interval.pdf), with initial particles counted as visits and one fixed set of stacks shared by all inputs. At every finite sleep rate $X_n/n\to x$ and $Y_n/n\to y$ almost surely with $0<x<\rho<y\le1$; moreover $y=1$ for $\lambda\ge1/2$ and $y<1$ for $\lambda<1/7$. There is one sleep rate from which on $y=1$, between $0.19$ and $0.29$ ([interval-onset](supplementary/stationary-state/interval-onset.pdf)); a closed form is open.
 
 **Setting.** Run activated random walk on the interval $\{1,\dots,n\}$ with particles killed when they leave it, using one fixed set of instruction stacks. Let $X_n$ be the least number $k$ such that some initial configuration of $k$ active particles visits every site of the interval. Let $Y_n$ be the greatest number $k$ such that some initial configuration of $k$ active particles never visits either endpoint.
 

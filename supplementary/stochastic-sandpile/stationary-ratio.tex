@@ -1,0 +1,1609 @@
+% produced-by: Astra (Ahmed Bou-Rabee), GPT-6.3 Astra
+% summary: The logarithm of the ratio of the largest to the smallest stationary weight of the stochastic sandpile on an interval of length N, divided by N log N, converges to the stationary density.
+% cites-repo: none
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1.05in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=PineGreen,urlcolor=MidnightBlue,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={The empty state of the stochastic sandpile on an interval},pdfsubject={Stationary weights for independent pair topplings}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf1}
+\newcommand{\zero}{\mathbf0}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\KL}{\operatorname{Ent}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\raggedbottom
+\title[The empty state of the stochastic sandpile]{The empty state of the stochastic sandpile on an interval}
+\date{27 December 2026}
+\usepackage{eso-pic,xcolor}
+\AddToShipoutPictureBG{\AtPageUpperLeft{\put(\LenToUnit{0.5\paperwidth},\LenToUnit{-0.42in}){\makebox[0pt]{\footnotesize\sffamily\color{red!55!black}AI-generated text, not verified by any person \textbullet\ see page 1 for the notice and for how to cite it}}}}
+\hypersetup{pdftitle={The empty state of the stochastic sandpile on an interval},pdfauthor={AI-generated text, unverified},pdfsubject={AI-generated, unverified},pdfkeywords={AI-generated, unverified}}
+\begin{document}
+\begin{abstract}
+For the stationary stochastic sandpile on an interval of $N$ sites, with two
+independent fair jumps at each toppling, we obtain
+$\pi_N(\zero)=\exp\{-(\rho+o(1))N\log N\}$.
+The constant $\rho$ is the limiting mean fraction of occupied sites.
+It is also the coefficient of $N\log N$ in the log ratio of the largest
+to the smallest stationary mass. Finite stationary laws give upper and
+lower bounds converging to this coefficient. We use a description by stacks read
+backwards. A bias of order the inverse square root of the stack index
+gives one bound. For the other, we bound the entropy cost of conditioning
+on the absence of any nonzero admissible system of stack counts.
+\end{abstract}
+\maketitle
+\begin{center}
+\fcolorbox{red!55!black}{red!3}{\parbox{0.95\textwidth}{\footnotesize
+\textbf{AI-generated and unverified.} The statements and proofs in this text were written by AI models and have been checked only by AI models. No person has verified the proofs. The text was produced under the direction of Ahmed Bou-Rabee, who ran the AI agents and released the result. Bou-Rabee is not its author and does not take responsibility for its correctness or clarity. Phrases such as ``we prove'' are the models' wording and are claims, not verified results. The section \emph{Provenance of this text} at the end says how the text was produced and what has been checked.\par\smallskip
+\textbf{How to cite this text.} Do not cite this text as a paper by Bou-Rabee. Cite it as follows:\par\smallskip
+{\leftskip=1.5em\relax AI-generated text, unverified. \emph{The empty state of the stochastic sandpile on an interval.} Produced with AI agents run by A.~Bou-Rabee. Version of 27 December 2026. \url{https://github.com/nitromannitol/ARW-Critical}\par}\smallskip
+A BibTeX entry is in the section \emph{Provenance of this text} at the end.}}
+\end{center}
+
+
+\section{Result and outline}
+
+Use the sites $1,\ldots,N$ and sinks $0,N+1$. Add a grain at a uniform
+site and stabilize before repeating. A toppling at a site of height at
+least two sends two grains independently to fair nearest neighbours.
+Write $\pi_N$ for the stationary law on $\{0,1\}^N$, and
+$|\eta|=\sum_i\eta_i$. All logarithms are natural.
+Sadhu and Dhar \cite[model A, Fig.~2 and \S7]{sd} fitted the coefficient
+of $N\log N$ in the log ratio by $0.94$ using lengths through twelve.
+The question is which states are extreme and whether a positive finite
+limiting coefficient exists.
+
+\begin{theorem}\label{main}
+For the independent two-grain rule,
+\[
+ \lim_{N\to\infty}\frac{\log(\max_\eta\pi_N(\eta)/\min_\eta\pi_N(\eta))}
+                              {N\log N}
+ =\lim_{N\to\infty}\frac{-\log\pi_N(\zero)}{N\log N}
+ =\rho:=\lim_{N\to\infty}\frac{\E_{\pi_N}|\eta|}{N}
+ \ \in [9/17,1).
+\]
+\end{theorem}
+
+Here the largest mass is $\pi_N(\one)$ and the smallest is
+$\pi_N(\zero)$ by Campailla, Kaiser, Sava-Huss and \"Uberbacher
+\cite[Lemma 4.6]{cksu}. Their $m$ is $N+1$. Allowing drive at the sinks
+just inserts a constant holding probability. We recall the proof below.
+Since $2^{-N}\le\pi_N(\one)\le1$, it suffices to estimate the empty mass.
+Section~\ref{brackets} gives the stated bounds on $\rho$ and a way to
+specify it to arbitrary accuracy using finite chains. No numerical
+identification of $\rho$ with the fitted decimal is assumed.
+
+\subsection*{Method}
+We give the finite stack and density arguments in detail. These parts
+draw on the exact sampler of Campailla and Forien \cite[Theorem 2.3]{cf}
+and on signed stacks, a density estimate and changes of origin. We need only exponential concentration at each fixed
+density tolerance. We give a proof using averages on nested intervals.
+No identification of the density with an infinite-volume threshold is needed.
+
+In stacks of independent fair signs let $X_i(n)$ be the number of right arrows
+among the first $2n$ at site $i$, minus $n$. We shall see that
+$(N+1)\pi_N(\zero)$ is the probability that no nonzero choice of
+nonnegative counts $n_i$ satisfies
+\[
+ 2n_i\le 1+\text{number of arrivals at $i$ from these prefixes}.
+\]
+The net rightward flux increases by at most one per site. In a block
+high up the stacks the effective bound is $\rho$ per site, in a sense
+made precise in Section~\ref{blocks}. The two directions of this estimate
+serve different purposes. Bounding the flux of \emph{all} possible
+prefixes lets us exclude solutions under a suitable change of law.
+Constructing prefixes that attain nearly this flux lets us produce a
+solution when the entropy cost of the change of law is too small.
+
+Here is the origin of the sharp constant. With horizontal scale $r$,
+pair counts of order $r^2$ and fluxes of order $r$, the relevant
+mean of $X_i(r^2 h)/r$ is a field $B(x,h)$. The cost in a height band
+is bounded below by the integral of $B_h^2$. An obstruction to
+constructing a nonzero solution imposes a differential inequality
+on an auxiliary function $d$,
+\[
+ d_x+(2B+d)d_h\le -c,\qquad c<\rho .
+\]
+We obtain this inequality for smooth approximations by following
+curves from both ends. Integration with weight $1/h$ and completion
+of a square give a lower bound of $c/2$ per unit of log height
+per unit of horizontal length. The scales used in the bound reach
+pair counts of order $N^{2-o(1)}$ as the range of scales increases.
+Conversely $B=b\sqrt h$, $b>\sqrt{2\rho}$, costs $b^2/2$ per site per
+unit of $\log N$ and suffices to exclude nonzero solutions with
+probability tending to one under the biased law. The comparison
+of discrete paths with the curves, including the possibility that
+conditioning spoils specially chosen paths, occupies
+Sections~\ref{scale}--\ref{flights}.
+
+\section{Reversing the stacks}\label{reverse}
+
+The chain is irreducible. Add at an occupied bit and send the pair
+together to the left sink to clear that bit alone, then build any pile
+from empty. Stabilization terminates almost surely since the sum over
+grains of $i(N+1-i)$ drops by two in conditional expectation per toppling.
+One can stop at a deterministic cap and bound the expected stopped
+number by half the initial sum. With fixed stacks, a legal sequence
+cannot first exceed the counts of a stabilizing one at a site, since
+at that point its arrivals there are no greater. This proves order
+independence for fixed stacks, and stabilizing two additions successively is a legal
+order for their sum. Unused instructions are fresh. Thus each fixed-site
+kernel commutes with the uniform kernel and preserves its unique stationary
+law. An addition at a vacant bit fills it with probability one, so
+$\pi_N(\eta+e_i)\ge\pi_N(\eta)$ when $\eta_i=0$, by retaining just
+the contribution from $\eta$ in the stationary equation at $\eta+e_i$.
+Summing over $\eta$ with $\eta_i=0$ gives $\E_{\pi_N}|\eta|\ge N/2$
+after summing over sites.
+
+\subsection{The equation}
+The counts in the rest of this section refer to individual arrows.
+At each site use an independent two-sided list of arrows with indices
+in $\Z$, index one first. Write $L_i(q),R_i(q)$ for the left and right
+counts among the first $q$ arrows. For negative $q$ take minus the counts
+at indices $q+1,\ldots,0$. Use
+\[
+ C_i(q)=R_{i-1}(q_{i-1})+L_{i+1}(q_{i+1})
+\]
+with missing terms zero. For a parity vector $u$ and integer vector $s$,
+consider the coordinatewise greatest $q\in\Z^N$ satisfying
+\begin{equation}\label{reverseQ}
+ q_i\equiv u_i\pmod2,\qquad D_i=q_i-C_i(q)-s_i\le1.
+\end{equation}
+Such a vector exists almost surely, simultaneously for all data. Indeed
+with $P$ the killed walk matrix and $G=(I-P)^{-1}$, symmetry and the strong law give
+$C(q)=Pq+o(\norm q_\infty)$ at infinity. Large negative multiples of
+$G\one$ rounded to the parities are candidates. Candidates are closed
+under maximum by monotonicity of $C$. Those above any one candidate are bounded, since an
+unbounded sequence would after normalization give $0\ne v\ge0$ with
+$v\le Pv$, impossible by $G\ge0$. At the maximum $D_i\in\{0,1\}$,
+since otherwise $q_i$ can be increased by two. Increasing $s$ increases
+the greatest vector weakly. Its restriction to an interval is the
+greatest vector for the induced inputs including deliveries across
+the two cuts. Indeed a larger local vector would still be admissible
+after insertion. We always distinguish the two endpoint inputs, even
+on a single site where they add.
+
+All maps so defined are measurable by countability.
+For a fixed bit vector $z$ let $\cG_z$ be the event that there is no
+nonzero even $w\ge0$ satisfying
+\begin{equation}\label{good}
+                w\le \one-z+C(w).
+\end{equation}
+Write $\cT$ for the event that the first arrows form no directed cycle.
+On an interval they must point left up to a cut and right thereafter, so
+$\P(\cT)=(N+1)2^{-N}$. All unqualified lists are independent fair lists.
+
+\begin{lemma}\label{reverseLaw}
+Take independent uniform parities. Conditional on $\cT$, for every fixed
+$s$ the output $D$ in \eqref{reverseQ} has law $\pi_N$, and
+\begin{equation}\label{normal}
+                  \P(\cG_z)=(N+1)\pi_N(z).
+\end{equation}
+If $s\ge0$, conditional on $D$ under $\cT$, the counts $q$ and their
+directional totals are those of ordinary independent walks from $D+s$
+to the sinks. Under unconditioned lists, for $s\ge0$ the same law holds
+with the addition of balanced prefixes, with no change of $D$ or of the
+exit counts. The balanced prefixes are independent of the subsequent counts
+and $D$. Their lengths $\kappa_i$ satisfy
+$\P(\kappa_i\ge t)\le \exp(-t/(2N))$ for integers $t\ge1$.
+\end{lemma}
+
+\begin{proof}
+\emph{Change of variables.}
+Shift the origin of each list by $q_i$, so its new first arrow was
+at $q_i+1$. Replace $u$ by $D$. If $C'$ counts the shifted arrows,
+then $C(q+w)=C(q)+C'(w)$ even for signed counts. Thus a candidate
+with binary $D$ is greatest exactly when the shifted lists belong
+to $\cG_D$. Indeed an even increment $w\ge0$ is admissible exactly
+when $w\le\one-D+C'(w)$, and any competing candidate can be
+maximized with $q$.
+
+Conversely, given new lists in $\cG_D$, read them backwards starting
+with index zero. Write $\widehat C(v)=-C'(-v)$ for their count map.
+To recover $q$ solve the ordinary equation
+\[
+                q=s+D+\widehat C(q)
+\]
+by its least supersolution (left side at least right side).
+Here there is no parity restriction. Large positive multiples of
+$G\one$ give supersolutions after rounding. Supersolutions are closed
+under minimum and those below any fixed one are bounded below by
+the same normalization argument applied to the negatives. Minimality
+forces equality. For a solution, leastness is equivalent to acyclicity of
+the arrows at indices $q_i$ of these backwards lists. Indeed a smaller
+supersolution subtracts nonnegative counts $w\ne0$ whose arrows,
+taken backwards from these indices, give at least $w$ arrivals.
+Summing forces all to stay within the support, giving a cycle of the
+first such arrows. A cycle conversely allows subtraction of its
+indicator. The backwards arrows at indices $q_i$ have shifted
+indices $1-q_i$, hence are precisely the first arrows after undoing
+the shifts. Also $\widehat C(q)$ counts exactly $C(q)$ in the
+recovered lists. Thus undoing the shifts and taking $u=q\bmod 2$
+inverts the map on $\cT$.
+
+On each piece of fixed $q,u,D$ the translation preserves product weight
+including the uniform bits. Hence the map sends the product measure
+restricted to $\cT$ bijectively to that restricted to $\cG_D$ with
+uniform bits $D$, up to null sets. In particular the conditional law of
+$D$ is independent of $s$.
+
+\emph{Nonnegative input.} For $s\ge0$ the inverse uses fresh arrows
+since $\cG_D$ sees only the new positive indices. Ordinary walks to
+absorption give the least solution. Indeed
+the last arrows at visited sites cannot form a cycle, by the order of
+the last departures, and they cannot point to an unvisited nonsink.
+A cycle among the unvisited sites would use the arrows at backwards
+index zero, namely the shifted first arrows. There all bits $D_i$
+would be zero, and two arrows per site of the cycle would witness \eqref{good} since its first
+arrows already supply one arrival each. This proves leastness even
+among signed supersolutions.
+
+\emph{Stationarity.} To identify the law, take $s=-\one-a$ for $a\ge0$. On $\cT$ any
+candidate has $q\le0$, since $q_+\le C(q_+)$ would otherwise force
+a cycle. In the original lists read backwards from zero, $y=-q$ is
+the least nonnegative vector with parity $u$ and $y\ge a+C_{\rm back}(y)$.
+It can be found by first sending $u_i$ grains from one grain per site
+and then stabilizing in pairs, with $a$ extra grains included.
+Indeed every further pair is sent when the height
+$1+a_i+C_{{\rm back},i}(y)-y_i$ exceeds one, so the counts fit
+any such vector by first excess. The final heights are $D$.
+These arrows are independent of $\cT$. Delaying the extra grains
+until after stabilization with $a=0$ gives the same result by the
+same comparison. Thus the common law is stationary and equals $\pi_N$.
+The measure identity gives \eqref{normal}.
+
+\emph{Unconditioned lists.} Take the greatest ordinary $w\ge0$ with
+$w\le C(w)$, hence equality by summing. Its prefixes are balanced
+and have no sink arrows. A prescribed balanced prefix is this greatest
+one exactly when the next arrows are acyclic. A further nonzero candidate
+would force a cycle and a cycle would allow an extension. Thus the
+remaining positive lists have law conditioned on $\cT$, independently
+of the deleted prefixes. Adjusting the uniform parity by $w$ preserves
+its law. We can extend the remaining positive lists with fresh
+nonpositive entries. For $s\ge0$ the solution on these lists is
+nonnegative as proved above and thus depends only on the positive
+lists, by maximizing with it. Appending it to $w$ gives the greatest
+solution on the full lists. Any larger one would contradict maximality on the
+remaining lists.
+
+For completeness, the sum of weights of balanced prefixes is
+$1/\det(I-P)$ by the preceding partition. The same holds if a row
+of $P$ is multiplied by $v\in[0,1]$ and the missing mass killed.
+The greatest balanced prefix still exists, since killing extra
+arrows can only shrink the set $0\le w\le C(w)$. Each prescribed
+balanced prefix now has its weight multiplied by $v^{w_i}$.
+Inclusion-exclusion over disjoint cycles gives the determinant
+as the acyclicity probability, by the permutation expansion.
+Thus
+\[
+ \E v^{\kappa_i}
+ =\frac{\det(I-P)}{\det(I-P+(1-v)e_i e_i^{\mathsf T}P)}
+ =\frac1{1+(1-v)(G_{ii}-1)}.
+\]
+This gives $\P(\kappa_i\ge t)=(1-1/G_{ii})^t$. The tail bound follows since
+$G_{ij}=2\min(i,j)(N+1-\max(i,j))/(N+1)$, as one checks by
+second differences. In particular $1\le G_{ii}\le 2N$.
+\end{proof}
+
+For the empty bits and $s=0,u=0$, zero is admissible. We call any
+nonzero nonnegative even candidate a witness. The event whose probability
+we have to estimate is $\cG_{\zero}$, absence of a witness.
+For general bits, a witness on a subinterval extends by zero.
+Consequently, for any partition into consecutive intervals of sizes
+$n_j$,
+\begin{equation}\label{partition}
+        \pi_N\le\frac{\prod_j(n_j+1)}{N+1}\bigotimes_j\pi_{n_j}
+\end{equation}
+pointwise, by \eqref{normal} and independence.
+
+\section{Density on long intervals}\label{density}
+
+We give a proof of the density estimate used in the changes of origin.
+
+\begin{proposition}\label{concentration}
+There is $\rho\in[1/2,1]$ such that for every $\delta>0$ there are
+$C,c>0$ with
+\[
+              \pi_n\{\,\abs{|\eta|-\rho n}>\delta n\,\}\le C e^{-cn}.
+\]
+\end{proposition}
+
+\subsection{Local tests}
+Write $G_A$ for the killed Green matrix of an interval $A$, and
+extend its potentials by zero at both exterior neighbours. On $A$,
+$G_A v$ has second difference $-2v$. In particular restriction of a
+larger potential $f=G_N z$ equals $G_A z|_A$ plus the affine
+interpolation of the two exterior values of $f$. For a $k$-vector set
+$\norm{v}_* = k^{-3}\sum_i |v_i|$. Constants below are absolute.
+
+Under unconditioned lists and fair independent parities, for nonnegative
+endpoint inputs whose sum is at most $C_0 N^2$, with probability $1-o(1)$
+even given $D$, the counts $q$ on $N$ sites differ from $G_N(D+s)$
+by at most $O_{C_0}(N^{3/2}\log^2(2N))$ in sup norm, and the left and right
+counts differ from half of this potential by the same
+error. To check this, use Lemma~\ref{reverseLaw}. At a site $i$ the
+number of visits of one walk is a hitting indicator times a geometric
+variable of mean $G_{ii}\le 2N$ conditional on hitting. The sum of
+the means is $(G_N(D+s))_i=O_{C_0}(N^2)$ since each endpoint column
+is bounded by two. For $m\ge2$ the $m$-th moment of each count is
+bounded by its mean times $m!(C N)^{m-1}$, by the geometric series.
+The same bound holds for the counts of either direction using the
+visit mean, and their means are half the visit mean by revealing
+each step on departure. Expanding the exponential for independent
+walks gives a centered log moment bound $C' N^3 t^2$ for
+$|t|\le c/N$. The claimed estimate follows by exponential Markov,
+a union bound and the geometric tail for the extra prefixes.
+
+Let $k\to\infty$ and $k\le N\le k^{11/10}$. Take $s=0$ globally.
+Fix $z^*\in\{0,1\}^N$ with $f^*=G_N z^*$ and pairwise disjoint
+$k$-intervals $A$. Suppose that for the outputs $z=D$ of interest
+\begin{equation}\label{close}
+             |G_N z-f^*|\le\tau k^2
+       \quad\text{on each $A$ and its two exterior neighbours},
+\end{equation}
+where $\tau>0$ is fixed. On each $A$ solve two local problems using
+the \emph{same} local stacks and parities in both. For the lower
+and upper solutions $q^-,q^+$ use the two values of $f^*/2$ at the
+exterior neighbours, shifted down and up respectively by $3\tau k^2$,
+rounded outwards and clipped below at zero. The corresponding local
+outputs are $D^-,D^+$. For $z$ satisfying \eqref{close}, with conditional
+probability at least $1/2$ for large $k$, on every listed block
+\begin{equation}\label{localtest}
+             q^- -2\tau k^2 \one \le f^*|_A\le q^+ +2\tau k^2\one .
+\end{equation}
+Indeed the global approximation just proved has error $o(k^2)$,
+and the actual inputs bracketed this way determine the restriction.
+If $\mathcal E$ is the class and $E_A$ denotes \eqref{localtest},
+independence of the local tests on disjoint blocks gives
+\begin{equation}\label{producttest}
+            \pi_N(\mathcal E)\le 2\P\Big(\bigcap_A E_A\Big)
+                                =2\prod_A\P(E_A).
+\end{equation}
+The estimate before the product uses the conditional global
+approximation, with no union bound over the size of $\mathcal E$.
+
+Each $D^\pm$ has law $\pi_k$ by Lemma~\ref{reverseLaw}. Since the
+endpoint inputs are $O(N^2)$, the same moment argument on $k$ sites
+has error $O((N\sqrt{k}+k)\log^2(2N))=o(k^2)$. The contribution of
+the endpoint inputs to the potential is the linear interpolation
+of twice those inputs. It follows that success of \eqref{localtest}
+requires, except on a set of probability $o(1)$,
+\begin{equation}\label{onesided}
+    G_A D^- - C\tau k^2\one \le G_A z^*|_A
+       \le G_A D^+ + C\tau k^2\one .
+\end{equation}
+Also $\E\norm{q^+-q^-}_*\le C\tau$ by ordering and the difference
+of expectations, since the balanced prefix means cancel. In fact
+$\E(q^+-q^-)=G_A(s^+-s^-)$ where $s^\pm$ are the two input
+vectors, since $\E D^+=\E D^-$. Thus
+for any fixed $v>0$ the test probability is at most
+\begin{equation}\label{twosided}
+ \pi_k\{\norm{G_A(\eta-z^*|_A)}_*\le v+C\tau\}+C\tau/v+o(1)
+\end{equation}
+by comparing $q^-$ to both sides of \eqref{localtest} on
+$\{\norm{q^+-q^-}_*\le v\}$ and applying Markov's inequality.
+All error probabilities here are uniform
+in the representative and block. In using \eqref{onesided} or
+\eqref{twosided} we bound each factor of a product separately.
+
+\subsection{A subsequence}
+We show that for some $k\to\infty$ and some $\rho$,
+$\norm{G_k(\eta-\rho\one)}_*\to0$ in probability under $\pi_k$.
+Otherwise by compactness of $[0,1]$ and the uniform bound on
+$\norm{G_k\one}_*$, there are $v,p>0$ such that for every large $k$
+and every $d\in[0,1]$,
+\begin{equation}\label{nonconc}
+       \pi_k\{\norm{G_k(\eta-d\one)}_*\le 3v\}\le 1-p .
+\end{equation}
+Choose $\tau$ so small that \eqref{twosided} is at most $1-p/2$
+whenever $\norm{G_A(z^*|_A-d\one)}_*\le v$ for some $d$.
+We decrease $\tau$ further below if necessary.
+
+Here are two elementary details of the covering argument.
+On $N$ sites, with $M$ dividing $N$, sample $f=G_N z$ at multiples
+of $M$ starting at zero and round to mesh $\lambda M^2$,
+$0<\lambda<1$. The log number of records is
+$O((N/M)\log(C/\lambda))$. The first difference has $O(1+N/(\lambda M))$
+possibilities by the slope bound $O(N)$, and each further second
+difference has $O(1/\lambda)$ possibilities since $|\Delta^2 f|\le2$.
+The extra end value $f(N+1)=0$ is known. One can also record the
+value one site past each mesh point within the domain, at the same
+cost, by the same argument on the displaced grid (the first value
+has $O(1+N/(\lambda M^2))$ choices).
+
+Next, in any block $U$ of length $M$, divide into equal subblocks
+of length $m$. Let $d$ be the average bit in $U$. If the mean absolute
+difference of the subblock averages from $d$ is at most $\lambda$,
+\begin{equation}\label{approxquad}
+    \norm{G_U(z|_U-d\one)}_\infty\le C(\lambda+m/M)M^2 .
+\end{equation}
+Indeed the deviations of the averages contribute at most $2\lambda M^2$,
+and the remaining bits centered on each subblock sum to zero there.
+The Green entries vary by at most $2m$ within that subblock.
+Equivalently the potential on $U$ is close to the quadratic obtained
+from the two exterior values and curvature $-2d$.
+
+Take $K$ a large fixed power of two and $N$ an arbitrarily large
+power of two. Set $\lambda=c_1\tau/K^2$ with a sufficiently small
+absolute $c_1$ and take a power of two $J$ with $1/J\le\lambda$.
+At one of the levels $M=N,N/J,\ldots,N/J^{B-1}$, at least half of
+the $M$-blocks satisfy the hypothesis of \eqref{approxquad} with
+$m=M/J$. Here $B>2/\lambda^2$ is fixed. Indeed the differences of
+successive block averages, viewed as functions on the $N$ sites,
+are orthogonal in mean square and their squared norms sum to at most
+one. At a level with mean square at most $1/B$, the assertion follows
+by Cauchy--Schwarz and Markov. All sizes can be taken sufficiently
+large for fixed $K,\tau,J,B$.
+
+At this level record the two grids just described, the selected
+blocks and the $d$'s there to precision $\lambda$. In each class
+pick one actual $z^*$. Put $k=M/K$. On the selected blocks including
+their exterior neighbours all class members satisfy \eqref{close}
+by \eqref{approxquad} and the choice of $c_1$. For each constituent
+$k$-block $A$, subtracting its own linear interpolation shows
+$\norm{G_A(z^*|_A-d\one)}_*\le C\tau\le v$, using the representative's
+parent average. By \eqref{nonconc} and the tests, all classes at that
+level thus have total probability at most
+\[
+     2\exp\{C(N/M)\log(CK/\tau)\}(1-p/2)^{KN/(2M)} .
+\]
+Summing over the levels, even bounding by the sum over all dyadic
+$N/M$, gives less than one if $K$ is sufficiently large. This is
+a contradiction and proves the subsequence assertion.
+
+\subsection{Amplification}
+For $|w_i|\le1$ a positive average at least $\delta$ implies
+$\norm{(G_k w)_+}_*\ge c_\delta>0$ for all sufficiently large $k$.
+To see this take a concave function $\psi$ on $[0,k+1]$ equal to
+one except within distance $s=\delta k/8$ of an endpoint, where it is
+$1-(1-t/s)^2$ in terms of the endpoint distance $t$. Then
+$0\le (I-P)\psi\le C_\delta/k^2$ and
+$\sum_i \psi_i w_i\ge\delta k/2$. Transfer $I-P$ to $\psi$ in
+the pairing with $G_k w$. The negative version follows by negation.
+
+Use the subsequence just obtained and set $N=k\lfloor k^{1/10}\rfloor$.
+For fixed $\delta>0$ consider the event that the mean on $N$ sites
+exceeds $\rho+\delta$. At least a fraction $\delta/2$ of the
+$k$-blocks have mean exceeding $\rho+\delta/2$ (weak inequalities
+at the threshold suffice). Cover by records giving \eqref{close}
+everywhere at a fixed small $\tau$. Their log number is
+$O_\tau(N/k)$ by taking mesh spacing $\lfloor c\sqrt{\tau}\,k\rfloor$,
+rounding to precision at most $\tau k^2/4$ and interpolating linearly
+using the second difference bound. A shorter last mesh interval
+with known right endpoint causes no change. Choose representatives
+in the event. For each of their high blocks, \eqref{onesided}
+and the positive-part estimate force
+$\norm{G_A(D^+-\rho\one)}_*\ge c_{\delta/2}/2$ outside error $o(1)$,
+if $\tau$ is small enough. Thus the probability of the test on
+each such block is $o(1)$. In \eqref{producttest} the resulting
+factor $o(1)^{\delta N/(2k)}$ absorbs the number of records. The lower tail uses $D^-$. We obtain probability
+at most $e^{-N/k}$ for an absolute deviation greater than $\delta$,
+along these $N$.
+
+Finally fix a sufficiently large such $N$ at tolerance $\delta/2$.
+Partition an arbitrary much larger interval into $N$-blocks and a
+remainder. An absolute deviation greater than $\delta$ forces at
+least a fraction $\delta/4$ of the full blocks to deviate by more
+than $\delta/2$. By \eqref{partition} and a union bound, for $b$
+full blocks the probability is at most
+$(N+1)^{b+1}2^b e^{-(\delta/4)b N/k}$. For sufficiently large fixed $N$ this decays exponentially in the
+length since $(N/k)/\log N\to\infty$ along the choices for $N$. Convergence of expectations and the
+earlier lower bound on them complete Proposition~\ref{concentration}.
+\qed
+
+\section{Changing the origin in a block}\label{blocks}
+
+In a row of ordinary fair arrows put
+\[
+ X_i(n)=R_i(2n)-n,\qquad L_i(2n)=n-X_i(n).
+\]
+Set $X_i(0)=0$ and use linear interpolation between integers.
+The right direction always refers to the order in which we traverse
+a block. Reversing this order interchanges left and right and negates
+the discrepancy $X$.
+For a string of sites write $a_i=L_i(2n_i)$, $b_i=R_{i-1}(2n_{i-1})$
+and $F_{i-1}=b_i-a_i$. For exterior inputs $b,c$ on a block of
+length $k$, set $b_1=b$ and $a_{k+1}=c$. Then with no other inputs
+\begin{equation}\label{flux}
+ F_i-F_{i-1}=D_i,\qquad
+ a_{i+1}=a_i+2X_i(n_i)-F_i .
+\end{equation}
+Indeed $D_i=2n_i-b_i-a_{i+1}$. In particular
+\begin{equation}\label{exitbalance}
+    \sum_{i=1}^k D_i=L_1(2n_1)+R_k(2n_k)-b-c .
+\end{equation}
+This last identity also holds with signed counts $q_i$ in place
+of $2n_i$. For fixed inputs and parities, every candidate has total
+$D$ at most that of the greatest one by monotonicity of the two
+exit counts.
+
+We use the following form of Hoeffding's inequality
+\cite[Theorem 2 and the extensions at (2.17)--(2.18)]{hoeffding}.
+For martingale differences $\xi_j$ bounded in absolute value by two,
+\[
+ \P\left\{\max_{1\le m\le n}\left|\sum_{j=1}^m\xi_j\right|\ge u\right\}
+        \le 2\exp(-u^2/(8n)),\qquad u>0 .
+\]
+This includes all the bounded-sum estimates below.
+
+\begin{lemma}\label{exits}
+On $k$ sites, with fair parities and all first arrows conditioned
+to point left, the greatest vector at zero input is nonnegative.
+With probability tending to one as $k\to\infty$, both its exit counts
+are in $[(\rho/2-\delta)k,(\rho/2+\delta)k]$, for every fixed
+$\delta>0$.
+\end{lemma}
+\begin{proof}
+The conditioning adds a factor at most $k+1$ relative to $\cT$.
+Under $\cT$ use Lemma~\ref{reverseLaw}. The conditional mean number
+of exits to the right is $\sum_i iD_i/(k+1)$ by the elementary
+linear hitting probability, and the exits are independent Bernoulli
+trials given $D$. The displayed mean divided by $k$ differs from
+$\rho/2$ by less than any fixed tolerance outside exponentially
+small probability. Indeed partition into a large fixed number of
+nearly equal intervals, approximate the weights by constants and
+use Proposition~\ref{concentration} and \eqref{partition}, whose
+loss is polynomial here. Apply the bounded-sum exponential bound
+to the exits and argue identically on the left.
+\end{proof}
+
+\subsection{An outward construction}
+At the entrance to a block suppose the previous site supplies $b$
+right arrows and requires at least $a$ left arrows from the block.
+Use $p=a-b$, the negative of the incoming flux if the requirement
+is met exactly. We will choose a new requirement and supply at the
+other end, sufficient to make all intervening inequalities $D_i\le1$
+hold. Surplus arrivals are allowed. In a single row one can always
+take the first even prefix with at least $a>0$ left arrows. Its left
+count is either $a$ or $a+1$. If the right count is $w$, supply $w$
+and require $w+p$ from the next site. Indeed $2n-b-(w+p)\le1$.
+A nonpositive requirement permits stopping with zero further counts.
+We call this the single-row rule.
+
+Fix $0<g<\rho$ and choose $\eps>0$ small. For a large fixed block
+length $k$, put $j=\lfloor(\rho/2-\eps)k\rfloor$, with $2j>gk$.
+Start with $\ell_1=a-j$. In successive rows cut just before the
+$(\ell_i+1)$-st left arrow, put $w_i$ equal to the number of rights
+before it, and set
+\begin{equation}\label{anchor}
+       q_i^0=\ell_i+w_i,\qquad
+       \ell_{i+1}=w_i+p-j.
+\end{equation}
+Here the index $i$ is local to the block. The reference counts
+have zero divergence with left input $b$ and right input $\ell_{k+1}$.
+In fact $\ell_1-b=p-j$ and $\ell_{i+1}-w_i=p-j$ on every cut.
+In the lists starting at the cuts look for a vector of nonnegative
+counts $v_i\le W$ with parities $q_i^0\bmod2$, satisfying
+\eqref{reverseQ} with zero input and with both exit counts at least
+$j$. This is a finite test. On success use the even counts $q_i^0+v_i$,
+taking the first successful vector in a fixed order. They meet the
+left requirement. With new supply $b'=w_k+R_k^{\rm cut}(v_k)$ one
+can require $a'=b'+p'$ for \emph{any} integer $p'\ge p-2j$,
+since $a'\ge w_k+j+p-2j=\ell_{k+1}$. To check the inequalities,
+using exactly $\ell_{k+1}$ as right input gives residual divergences
+$v_i-C_i^{\rm cut}(v)\le1$. Increasing either supply only helps.
+On failure revert to the single-row rule
+through the block, keeping $p$ fixed. We also revert if the required
+cuts do not exist, an $\ell_i$ is negative or an intermediate
+reference requirement $\ell_{i+1}$ is nonpositive.
+
+\begin{lemma}\label{fresh}
+For any prescribed $\beta>0$ the constants $k,W$ can be fixed so
+that the following finite test fails with probability at most $\beta$.
+In each row, an arbitrary initial prefix has already been given and is
+followed by an interval of fresh independent fair arrows. Use
+\eqref{anchor} starting from given $a,p$. Count a failure only if
+each cut requires at least $m_0$ further left arrows past its
+given prefix and all cuts and tests fit within the fresh intervals.
+The constant $m_0$ may be taken sufficiently large depending on $k,W,\beta$.
+Here the tests must actually be reached to count a failure.
+\end{lemma}
+\begin{proof}
+Extend the fresh intervals independently. If the number of further
+left arrows required is too small, one may substitute $m_0$ for
+purposes of bounding the probability, ignoring that trial in the
+actual count. The numbers of right arrows before successive lefts
+are independent with law $2^{-l-1}$ at $l\ge0$. For the parity of
+their sum the absolute sign expectation is at most $3^{-m_0}$.
+Conditional on all earlier rows the cut parity in this extended
+experiment is therefore within
+$3^{-m_0}$ of fair, and the shifted row begins with a left followed
+by fresh arrows independent of this parity. Successive coupling
+costs at most $k3^{-m_0}$. The joint event of a valid test and a
+failure is contained in the failure event for this extended
+experiment. By Lemma~\ref{exits} one can first fix
+$k$ large and then $W$ large so the greatest zero-input solution
+passes the finite test with probability at least $1-\beta/2$ under
+the ideal law. This proves the assertion.
+\end{proof}
+
+We record the displacement with $k,W$ fixed. On a successful block
+we have $\ell_{k+1}-\ell_1=k(p-j)+\sum_i(w_i-\ell_i)$,
+$a-\ell_1=j$ and $a'-\ell_{k+1}=R_k^{\rm cut}(v_k)+p'-p+j$.
+Consequently
+\begin{equation}\label{blockinc}
+     a'-a=kp+\sum_{i=1}^k (w_i-\ell_i)+O_{k,W}(1)
+\end{equation}
+for $p-2j\le p'\le p$. Each $w_i-\ell_i$ equals
+$2X_i(q_i^0/2)$ up to an absolute constant, by interpolation.
+The analogous formula holds under the single-row rule, with the
+even counts used there, because the overshoot per row is at most one. Uniformity of this approximation on the
+scales needed below will be checked explicitly.
+
+\subsection{A uniform upper bound after a small change of probabilities}
+Here $a$ is a large integer and $k=\lfloor a^{1/4}\rfloor$.
+We state a version allowing a prescribed beginning to each row.
+Let $m\le a/8$. Suppose the first $2m$ arrows are fixed, with
+$|X_i(m)|\le a^{0.55}$, and subsequent signs are independent,
+with absolute means at most $C/\sqrt{t}$ at individual indices $t$.
+
+\begin{lemma}\label{capacity}
+For fixed $\delta>0$ and all sufficiently large $a$, except with
+probability at most $C_\delta\exp(-c_\delta a^{0.08})$, the following
+holds on the $k$ rows. For every pair of exterior inputs between zero
+and $5a$ and every profile $|n_i-a|\le a^{0.9}$ satisfying $D_i\le1$,
+\[
+                    \sum_{i=1}^k D_i\le(\rho+\delta)k .
+\]
+\end{lemma}
+\begin{proof}
+With the indicated probability of exception, all rows have
+$|X_i(n)|\le 3a^{0.56}$ for $m\le n\le 3a$ by bounded-sum
+concentration, since the accumulated extra drift is $O(\sqrt a)$.
+Make the cuts in \eqref{anchor} with $\ell_1=\lfloor a-a^{0.95}\rfloor$
+and constant $\ell_{i+1}-w_i=0$. On the concentration event,
+each $\ell_i$ differs from $\ell_1$ by $O(ka^{0.56})$, by induction
+using the discrepancy bound also for odd counts. Consequently
+$q_i^0=2a-2a^{0.95}+o(a^{0.95})$. Each profile in the statement is
+above the cuts and uses at most $M=\lceil4a^{0.95}\rceil$ more
+arrows in each row. Subtracting the reference counts gives a
+candidate in the shifted lists with the same $D$ and parities
+$q_i^0\bmod2$. The two new inputs are the original inputs minus
+$\ell_1,w_k$ respectively, hence bounded in absolute value by $6a$.
+
+We compare the cut parities and the first $M$ arrows from the cuts
+with independent fair parities and rows starting with a left followed
+by fair arrows. For this comparison restrict to cuts with
+$3a/4\le\ell_i\le5a/4$ and $q_i^0\ge a/2$, dropping other trials.
+We bound this restricted law as a subprobability, without conditioning
+on the concentration event. Given the preceding rows, the probability
+of either parity together with validity of the cut is at most
+$1/2+o(1)$, uniformly.
+Indeed just before the last $\lceil\log a\rceil$ required lefts,
+at least $a/2$ arrows have been read. The next
+$\lceil(\log a)^2\rceil$ arrows couple to fair ones with error
+$O((\log a)^2/\sqrt a)$, and suffice with probability $1-o(1)$.
+The geometric-gap parity calculation in Lemma~\ref{fresh} applies.
+The first arrow of the shifted row is left. Conditional on the
+cut position the rest are fresh with absolute means $O(a^{-1/2})$.
+Their likelihood ratio with respect to fair arrows has second moment
+at most $\exp(CM/a)$, since a sign of mean $v$ contributes $1+v^2$.
+For either parity let $m_z$ be its probability together with
+validity and let $f_z$ be the density of the corresponding mixture
+of windows conditional on it. By convexity of the square,
+$\int f_z^2\le\exp(CM/a)$ relative to the comparison window law.
+The squared norm of the joint restricted density is therefore at most
+$2\sum_{z=0,1} m_z^2\exp(CM/a)\le(1+o(1))\exp(CM/a)$.
+This holds conditional on the full previous history, hence also
+when averaging over any hidden parts of that history. Successive
+integration of the squared density gives $\exp(o(k))$ for all rows
+together since $M/a=o(1)$.
+
+In the comparison law extend the lists on both sides with independent
+fair arrows. At any fixed shifted inputs the total $D$ of any
+candidate is at most that of the greatest signed solution. The
+probability that this exceeds $(\rho+\delta)k$ is at most
+$(k+1)C_\delta e^{-c_\delta k}$ by Lemma~\ref{reverseLaw},
+conditioning on all first arrows left, and
+Proposition~\ref{concentration}. Take a union bound over the
+$O(a^2)$ possible shifted inputs. The event of a violating candidate
+within the finite windows is measurable there, so Cauchy--Schwarz
+and the density bound prove the claim after including the
+concentration exceptions.
+\end{proof}
+
+\section{A lower bound on the empty mass}\label{bias}
+
+We prove
+\begin{equation}\label{lower}
+       \limsup_N\frac{-\log\P(\cG_{\zero})}{N\log N}\le\rho .
+\end{equation}
+Fix $\sqrt{2\rho}<b<2$, so $b>1$. We change the law of the signs,
+a right arrow having sign $+1$. The following details specify a
+short initial portion of each stack where stronger bias is cheap.
+Let
+\[
+ m=\lceil(\log N)^{200}\rceil,\quad A=\log\log N,\quad
+ n_0=\lceil A^2\rceil,\quad H=\lceil 100N^2\rceil .
+\]
+All assertions here concern sufficiently large $N$.
+In each row condition fair signs up to $2m$ on the event
+\begin{equation}\label{early}
+ \text{the first $2n_0$ arrows go right},\qquad
+  (A/2)\sqrt n\le X_i(n)\le 2A\sqrt n
+                  \quad(n_0\le n\le m).
+\end{equation}
+Its negative log probability is $o(\log N)$. Indeed force the
+specified initial run and then take independent signs of mean
+$A/\sqrt{2t}$ at index $t$ up to $2m$. Their mean discrepancy
+is $n_0+A(\sqrt n-\sqrt{n_0})+O(1)=A\sqrt n+O(1)$, by summing
+the decreasing function. The failure probability is at most
+$2m\exp(-cA^2)=o(1)$. Relative to fair signs the cost in entropy is
+$O(n_0+A^2\log m)=o(\log N)$. We used the elementary binary
+entropy bound
+\begin{equation}\label{binary}
+    Q(E)\log(1/P(E))\le\KL(Q\mid P)+\log 2 ,
+\end{equation}
+which follows by grouping the relative entropy on $E,E^c$.
+
+After $2m$ take independent signs of means $b/\sqrt{2t}$ to index
+$2H$, and fair signs thereafter. Rows are independent throughout.
+For this law $Q$,
+\begin{equation}\label{tiltcost}
+ \KL(Q\mid\P)=(b^2/2+o(1))N\log N,
+\end{equation}
+since the entropy per sign of mean $v$ is
+$\tfrac12((1+v)\log(1+v)+(1-v)\log(1-v))=v^2/2+O(v^4)$.
+
+\subsection{Regular estimates under the new law}
+The following properties hold together with $Q$-probability $1-o(1)$.
+Throughout the proof all $o(1)$ bounds in the properties are uniform
+over the indicated rows, counts and blocks.
+\begin{enumerate}
+\item $|X_i(n)|\le n^{0.55}$ for $n\ge m/4$, and for smaller
+$n$ one has $|X_i(n)|\le 2(A+1)\sqrt n$.
+\item For each integer $m/2\le a\le 4N^2$, each block of
+$k=\lfloor a^{1/4}\rfloor$ consecutive rows and all choices
+$|n_i-a|\le a^{0.9}$,
+\begin{equation}\label{biasmean}
+ \frac1k\sum_i X_i(n_i)\ge (b-o(1))\sqrt a.
+\end{equation}
+For $a\le8m$ one may replace $b$ on the right by $b+3$.
+\item For the same blocks with $a\ge8m$, the conclusion of
+Lemma~\ref{capacity} holds at a fixed $\delta>0$ satisfying
+$\rho+\delta<b^2/2$.
+\end{enumerate}
+To verify these claims, condition on the initial portions in
+\eqref{early}. Up to $H$ the conditional mean for $n\ge m$ is
+$X_i(m)+b(\sqrt n-\sqrt m)+O(1)$. Thereafter it is constant.
+The first assertion follows from the bounded-sum estimate and
+$N\sum_{n\ge m} C e^{-c n^{0.1}}=o(1)$. For the second, let $M_i(n)$
+be the centered part of $X_i(n)$ after this conditioning, zero for
+$n\le m$. With probability $1-o(1)$,
+\[
+   \left|k^{-1}\sum_i M_i(a)\right|\le a^{0.48},
+       \qquad |M_i(n)-M_i(a)|\le a^{0.48}\quad(|n-a|\le a^{0.9}).
+\]
+For each fixed choice the bounds on failure are
+$2\exp(-c k a^{-0.04})$ and $2\exp(-c a^{0.06})$, respectively.
+Thus a polynomial union bound suffices. The conditional means
+give \eqref{biasmean}, with the stronger assertion by
+\eqref{early} and $A\to\infty$. Another polynomial union bound gives
+the third assertion.
+
+\subsection{Exclusion of a witness}
+Suppose a witness exists and take the greatest one. Its $D_i$ are
+bits. Put $R_0=L_{N+1}=0$ in the notation of \eqref{flux}.
+Then $F_i\le N$, and the first active site $s$ has $F_{s-1}=-a_s$.
+Thus $a_{s+1}=2n_s-D_s\ge1$ and $F_s\le1$.
+Starting at $i=s+1$ we will propagate
+\begin{equation}\label{barrier}
+                   a_i\ge1,\qquad F_{i-1}\le b\sqrt{a_i}
+\end{equation}
+in steps of one or more sites, maintaining positive $a$ throughout
+each step. This contradicts $a_{N+1}=0$.
+
+Write $a=a_i$. If $F_{i-1}<0$, then $F_i\le0$ and the first pair
+goes right, so one step works. If $a<m/2$, then $n_i<m$ by the
+first regular estimate. Since $a>0$, $n_i>n_0$ and
+$X_i(n_i)\ge(A/2)\sqrt a$. Hence
+$a_{i+1}\ge a+(A-b)\sqrt a-1\ge(\sqrt a+1/b)^2$ and
+$F_i\le b\sqrt a+1$. If $a>4N^2$, the first estimate yields
+$n_i=(1+o(1))a$ and $a_{i+1}\ge a/2$, ample since $F_i\le N$.
+
+It remains to take $m/2\le a\le4N^2$ and $0\le F_{i-1}\le b\sqrt a$.
+Use a block of length $k=\lfloor a^{1/4}\rfloor$. Throughout this
+block, or up to $N+1$ if earlier, the left counts differ from $a$
+by $O(k a^{0.55})$ and all the pair counts within the block differ
+from $a$ by at most $a^{0.9}$. Indeed as long as the left count
+lies in $[a/2,2a]$ the first estimate and $a_i=n_i-X_i(n_i)$ give
+$n_i=O(a)$ and $|X_i(n_i)|=O(a^{0.55})$. Equation~\eqref{flux}
+then gives this step bound since $F$ stays between zero and
+$b\sqrt a+k$. This induction precludes a zero left count even
+inside a partial block. For a complete block,
+\[
+ a_{i+k}-a\ge (b-o(1))k\sqrt a,\qquad
+ b(\sqrt{a_{i+k}}-\sqrt a)\ge (b^2/2-o(1))k
+\]
+by \eqref{biasmean} and \eqref{flux}. The gain in $F$ is at most
+$(\rho+\delta)k$ for $a\ge8m$, since both boundary inputs are
+at most $5a$ (they are $a+F_{i-1}$ and $a_{i+k}$).
+For $a\le8m$ the stronger bias adds $6$ to the
+coefficient $b$ in the first inequality and $3b$ in the second,
+so the trivial gain bound $k$ suffices. This proves
+\eqref{barrier} at the next block boundary and excludes the witness.
+Now \eqref{binary} and \eqref{tiltcost} give \eqref{lower} by
+letting $b$ decrease to $\sqrt{2\rho}$.
+
+\section{Selecting a scale under conditioning}\label{scale}
+
+We now assume for contradiction that along a sequence tending to infinity
+\begin{equation}\label{cheap}
+   \KL(Q_N\mid\P)=-\log\P(\cG_{\zero})\le\alpha N\log N,
+       \qquad Q_N=\P(\,\cdot\mid\cG_{\zero}),\qquad \alpha<\rho .
+\end{equation}
+Only positive list indices are used. Fix
+\[
+        \alpha<\alpha'<c_0<c<g<\rho,\qquad
+        0<\theta<1/2,\qquad \alpha/(1-2\theta)<\alpha'.
+\]
+All these constants can be chosen positive.
+
+\subsection{The tests to be controlled simultaneously}
+Choose $0<\omega<1-c/g$. Fix $\beta>0$ so small that
+$1+(e-1)\beta\le e^\omega$. Fix the constants of
+Lemma~\ref{fresh} for $g,\beta$, and set $m_*=\lceil gk\rceil\le 2j$.
+In consecutive $k$-blocks use the outward construction with integer
+initial $p_0$, initial requirement $a>0$ and supply $a-p_0\ge0$.
+After $l$ blocks let $p_l$ be the current value. After success put
+\begin{equation}\label{schedule}
+      p_{l+1}=\max\{p_l-m_*,\ \lfloor p_0-c(l+1)k\rfloor\}.
+\end{equation}
+After failure keep $p_{l+1}=p_l$. Stop if the requirement becomes
+nonpositive. The direction may be either orientation of the interval.
+For each $l$ before stopping,
+$\lfloor p_0-clk\rfloor\le p_l\le p_0$ and $-m_*\le p_{l+1}-p_l\le0$.
+The margin $m_*/k>c$ allows later successes to recover a previous deficit.
+
+Take $r$ consecutive rows and use coordinates $x$ in units of $r$ sites
+and $h$ in units of $r^2$ pairs. For an integer $d\ge2$ consider the
+band $[1/d,d]$ of heights. A rectangle consists of consecutive rows and
+an interval of individual indices contained in this band (index $t$
+has height $t/(2r^2)$). In that rectangle one can test any specified
+number of consecutive whole blocks with the above rule from any given
+integer entrance data and schedule offset, using only arrows up to
+the top of the rectangle, including the full prefixes below it.
+Specify an integer starting requirement, the current $p_l$, the
+initial $p_0$, the block offset $l$, the orientation and $J$ consecutive
+scheduled whole blocks. Bound all integer data in absolute value by
+$r^4$ and require these blocks to fit among the rows of the rectangle.
+
+Within a scheduled block, seek the cuts in \eqref{anchor}. Terminate
+the test without recording a failure in that block if a cut is invalid,
+a cut requires fewer than $m_0$ further left arrows beyond the lower
+edge, or the cut and the first $W$ arrows of its shifted list do not
+fit in the rectangle. Otherwise record one failure precisely when the
+finite test of Lemma~\ref{fresh} finds no such $v$. Continue according
+to \eqref{schedule}, using the single-row rule on failure. Terminate
+if the update exceeds the available lists or the requirement becomes
+nonpositive. Unrun blocks contribute no failures. Write $F$ for the
+number of recorded failures. The penalty $\omega J$ always uses
+\emph{all scheduled blocks}, including any unrun suffix.
+
+Under fresh fair arrows within the rectangle, conditional on arbitrary
+lower prefixes and the preceding blocks, the probability of a recorded
+failure in a scheduled block is at most $\beta$ by Lemma~\ref{fresh}.
+This is a bound on the joint event that the trial fits and fails.
+By successive conditioning,
+\begin{equation}\label{rectmgf}
+          \E_{\rm fair}\exp(F-\omega J)\le1 .
+\end{equation}
+For any fixed collection of pairwise disjoint rectangles the same
+bound holds with the sum of the exponents, conditional on the prefixes
+below the band. Indeed integrate first over the rectangle with highest
+upper edge. Any other rectangle sharing rows with it is below it.
+The bound holds given the remaining arrows outside that rectangle.
+Repeat in decreasing order. The boundary data for each test in this
+argument are fixed.
+
+\subsection{An entropy and compactness lemma}
+Let $a_*\in(0,1)$ be a fixed number of the form $4^{-K}$, to be chosen
+small. The constants denoted by $C$ in the next statement can be chosen
+independently of $a_*$. Write $\|U\|_{H,x}=\sup_{0\le h\le H}|U(x,h)|$.
+When $r$ rows are selected, use cells $[(i-1)/r,i/r)$ in their
+natural order, numbered locally from one. On the $i$-th cell set
+\[
+                    Y_r(x,h)=X_i(r^2h)/r .
+\]
+Here and below a reflected row uses the negative discrepancy.
+Integrals and regularity in $x$ use Lebesgue measure.
+
+\begin{lemma}\label{compact}
+Under \eqref{cheap} there are deterministic samples without a witness,
+selected intervals of $r\to\infty$ rows, and a field $B(x,h)$ on
+$[0,1]\times[0,\infty)$ with the following properties.
+\begin{enumerate}
+\item For almost every $x$, $B(x,\cdot)$ is continuous, zero at zero,
+locally absolutely continuous away from zero, with $B_h$ square
+integrable on each band bounded away from zero. Moreover
+\begin{equation}\label{upperenergy}
+ \int_0^1\int_{a_*}^1 |B_h|^2\dd h\dd x
+       \le \frac{\alpha'}2\log(1/a_*).
+\end{equation}
+For all $H>0$,
+\begin{equation}\label{supbounds}
+ \int_0^1\|B\|_{H,x}^2\dd x\le C(H^{1/2}+H^{3/2}),\qquad
+ \int_0^1\|B\|_{a_*,x}^2\dd x\le C a_* .
+\end{equation}
+The first bound holds also for $Y_r$ for each fixed $H$ and all
+sufficiently large $r$.
+\item There are $\gamma_j\downarrow0$ such that
+\begin{equation}\label{zero}
+     \sup_{I\subset[0,1],\,|I|\le\gamma_j}
+          \int_I\|B\|_{\gamma_j,x}\dd x=o(\gamma_j)
+\end{equation}
+where the supremum is over intervals.
+\item Let $I\subset[0,1]$ be a compact interval. Suppose measurable $h_r:I\to[0,\infty)$ converge uniformly to a continuous $h:I\to[0,\infty)$. Then
+\begin{equation}\label{avg}
+      \int_I Y_r(x,h_r(x))\dd x\ \longrightarrow\
+      \int_I B(x,h(x))\dd x.
+\end{equation}
+Moving the endpoints by $o(1)$ is harmless for uniformly bounded
+heights.
+\item For each fixed $d\ge2$ there is a finite $C_d$ such that for
+every fixed $M$, eventually every collection of at most $M$ pairwise
+disjoint test rectangles in that band, with arbitrary allowed data,
+satisfies
+\begin{equation}\label{rectcost}
+                    \sum(F-\omega J)\le C_d r .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Under $Q_N$, order the individual signs $\sigma_{it}$ by depth $t$
+and then by site $i$, and let $\mu_{it}$ be their conditional means
+given all preceding signs. Denote the expected single-sign relative
+entropies by $e_{it}$. The chain rule on finite prefixes and
+monotonicity under restriction give
+\[
+   \frac12\sum_{i,t}\E_{Q_N}\mu_{it}^2
+       \le\sum_{i,t}e_{it}\le\alpha N\log N.
+\]
+The scalar inequality follows by differentiating the binary entropy
+formula twice. Put $U_i(n)=\tfrac12\sum_{t\le2n}\mu_{it}$ at integers
+and interpolate. On every pair interval the squared slope is at most
+half the sum of the two squared means. Set $B_r(x,h)=U_i(r^2h)/r$
+on the corresponding cell and $Z_r=Y_r-B_r$.
+
+Independently choose $r=2^l$ with $l$ uniform on the integers between
+$\theta\log_2 N$ and $(1-\theta)\log_2 N$. Choose the starting site
+uniformly, provisionally wrapping cyclically, an event of probability
+$o(1)$ which will be discarded. Expectations for the next estimates
+include these choices. For fixed integer $s$ and $H=4^s$, every pair
+interval belongs to at most one band $[r^2H/4,r^2H]$ as $l$ varies,
+apart from shared endpoints, and for large $N$ those endpoints are
+integers. Changing variables yields
+\begin{equation}\label{oneband}
+ \E\int_0^1\int_{H/4}^{H}|(B_r)_h|^2\dd h\dd x
+       \le \frac{\alpha\log 2}{1-2\theta}+o(1).
+\end{equation}
+In detail, for a fixed row the rescaled energy on the band is
+$\int_{r^2H/4}^{r^2H}|U_i'(v)|^2\dd v$. Averaging the spatial location
+gives the mean over the $N$ sites. Summing over scales charges each
+derivative at most once before dividing by the number of choices of
+$l$, which is $(1-2\theta)\log_2 N+O(1)$.
+The same bound holds also for bands
+whose scaled endpoints are not integers, by integrating the piecewise
+constant squared slopes over the disjoint real intervals. Summing
+$K$ bands shows that the expected energy in \eqref{upperenergy} for
+$B_r$ is at most $(\alpha/(1-2\theta)+o(1))\log(1/a_*)/2$.
+Thus the desired upper bound for $B_r$ holds with probability at least
+a fixed $p_*>0$, independent of $a_*$ for sufficiently large $N$.
+Cauchy--Schwarz on each descending band and summation of the square
+roots of the lengths in $L^2$ give
+\begin{equation}\label{firstsup}
+            \E\int_0^1\|B_r\|_{H,x}^2\dd x\le C H .
+\end{equation}
+The same estimate for $Z_r$ follows from the martingale maximal
+bound for the centered signs in one row. For $H<r^{-2}$ one can
+also use interpolation directly.
+
+Here are details of the compactness estimates for the centered terms.
+For fixed $H$ the expected integral in $x$ of the vertical modulus of
+continuity of $Z_r$ at spacing $\xi$ on $[0,H]$ tends to zero with
+$\xi$, uniformly for large $r$. Indeed on a mesh of spacing $\xi$
+the fourth moment of the maximal oscillation in each doubled mesh
+interval is at most $C(\xi+r^{-2})^2$, by the bounded martingale
+difference exponential bound and integration of its tail. Take the
+fourth root after summing over at most $2+H/\xi$ intervals.
+When $\xi<r^{-2}$ one can just bound the modulus by
+$2r\xi\le2\sqrt\xi$ using interpolation.
+For a fixed rational height the integral of $Z_r$ over a fixed
+rational interval has second moment $O_H(1/r)$ by orthogonality
+of the martingale differences in the full ordering. The random
+scale and location here are independent of the signs. These
+estimates allow us to require convergence to zero for all such
+integrals, and integrated moduli tending to zero on each bounded
+height interval, along selected samples.
+
+For \eqref{zero} consider $V_N=\|B_r\|_{1,x}$ at a further independent
+uniform point $x$. Along a subsequence its law converges weakly to a
+nonnegative $V$ with finite second moment by \eqref{firstsup}.
+For fixed $\gamma=4^{-j}$ the law of
+$\|B_r\|_{\gamma,x}/\sqrt\gamma$ has the same limit, since this
+just shifts the logarithmic scale by $j$ at a uniform site.
+The uniform second moment bounds give convergence of first moments
+of positive parts above fixed thresholds. Therefore, for each $\eta>0$,
+\[
+ \lim_{\gamma\downarrow0}\lim_{N\to\infty}
+ \gamma^{-1}\E\int_0^1(\|B_r\|_{\gamma,x}-\eta)_+\dd x
+     =\lim_{\gamma\downarrow0}\gamma^{-1/2}
+                         \E(V-\eta/\sqrt\gamma)_+=0
+\]
+along these powers, by the second moment of $V$. Take $\eta_j\downarrow0$
+and successively choose $\gamma_j$ so small that, except for a summable
+sequence of arbitrarily small probabilities, these positive-part
+integrals are at most $\eta_j\gamma_j$ for each fixed $j$ and large $N$.
+
+For \eqref{rectcost} condition on all prefixes below the band in the
+entire system. Given $r$ and the location, the expected relative entropy
+of the law of the selected arrows in the band relative to fresh signs
+is at most the sum of $e_{it}$ there. This follows from the conditional
+chain rule, since omitting unselected signs from the conditioning
+can only decrease the expected single-sign cost. Averaged over location
+and scale, this cost divided by $r$ is bounded by a constant depending
+on $d$, since each depth occurs at $O_d(1)$ scales. Under fresh arrows,
+\eqref{rectmgf} and a union bound show that violation of
+\eqref{rectcost} by any collection of at most $\lfloor\sqrt r\rfloor$
+rectangles has probability at most
+$\exp(-C_d r+O_d(\sqrt r\log r))$. Indeed each test has polynomially
+many parameters. By \eqref{binary} the probability of violation
+averaged under the conditioned law can be made arbitrarily small
+by taking $C_d$ large.
+
+To specify the selection, allocate a total exceptional probability
+less than $p_*/2$ among the auxiliary bounds. Use Markov's inequality
+in \eqref{oneband} on countably many fixed bands with increasing
+thresholds, and in \eqref{firstsup} and its centered analogue with
+thresholds $C(H^{1/2}+H^{3/2})$ on powers of four, plus $Ca_*$ at
+$a_*$. These give summable costs with a sufficiently large $C$
+independent of $a_*$. For the moduli use a sequence of mesh sizes
+tending to zero sufficiently fast on each fixed interval and apply
+the fourth moment estimate. Use the positive-part estimates for
+$\gamma_j$ and the rectangle estimates with summable exceptional
+probabilities. Impose successively longer finite initial lists of
+these requirements and convergence of the rational integrals,
+taking $N$ sufficiently large each time. Discard wraparound.
+This gives samples satisfying also the energy bound.
+
+On every fixed positive height band the $B_r$ are bounded in
+$L^2_x H^1_h$, so a diagonal subsequence converges weakly there.
+Point evaluation in the height variable is continuous on $H^1$
+in one dimension. Thus all the asserted energy, supremum and
+positive-part bounds for $B$ pass by weak lower semicontinuity
+(convex continuous functionals on each band, then monotone limits
+at zero). In particular the bounds on decreasing geometric bands
+give the continuous extension by zero at almost every $x$, and
+the positive-part bounds imply \eqref{zero} since on any interval of
+length at most $\gamma_j$ the integral is bounded by
+$\eta_j\gamma_j$ plus the positive-part integral over $[0,1]$. For step functions
+with rational levels and intervals \eqref{avg} follows from weak
+convergence and the rational integral estimates for $Z_r$.
+The integrated vertical moduli for $B_r$ tend to zero uniformly
+along the subsequence by Cauchy--Schwarz on positive bands and the
+small-height supremum bound. The same is true for $B$ and we already
+imposed it for $Z_r$. Approximation by step functions proves
+\eqref{avg}. The endpoint assertion follows by Cauchy--Schwarz.
+\end{proof}
+
+\section{Comparison with paths from the two ends}\label{flights}
+
+We use the deterministic sequence supplied by Lemma~\ref{compact}.
+Here is the main consequence of absence of a witness.
+
+\begin{proposition}\label{nopath}
+Fix $0<l<x_0<u<1$. It is impossible to have two nonnegative
+absolutely continuous functions, one on $[l,x_0]$ with value zero
+at $l$, the other on $[x_0,u]$ with value zero at $u$, both satisfying
+\begin{equation}\label{reference}
+        h'(x)=2B(x,h(x))+c_0(x_0-x)
+\end{equation}
+almost everywhere and both strictly positive at $x_0$. Their values
+at $x_0$ need not coincide.
+\end{proposition}
+
+We explain two points of the proof. First, starting at the cut $x_0$,
+one can try the outward construction simultaneously in both directions
+with a common height below the two positive values. If each direction
+can stop, their prefixes together supply a witness. Second, failure
+of the construction on a specially selected path can be cheap. We
+vary the starting data and use \eqref{rectcost} for disjoint portions
+of finitely many attempts. This step is needed even though the success
+probability in Lemma~\ref{fresh} can be taken arbitrarily high.
+
+\subsection{Limits of the discrete construction}\label{pathlimits}
+
+Use a cut at the closest cell boundary to $x_0$. The outward time is
+distance from the cut in units of $r$. Write $e=1$ on the right and
+$e=-1$ on the left, and put
+\[
+     W_e(t,h)=2eB(x_0+et,h),\qquad
+     S_+=1-x_0,\quad S_-=x_0,\quad T_+=u-x_0,\quad T_-=x_0-l .
+\]
+Take initial requirement $\lfloor r^2 y\rfloor$ and
+$p_0=\lfloor r\lambda\rfloor$, with $y$ in a fixed compact subinterval
+of $(0,\infty)$ and $0<\lambda\le1$. The supply is the requirement
+minus $p_0$. Run \eqref{schedule} in both directions on the
+full lists, using a fresh block of rows at each step. Stop successfully if the requirement becomes nonpositive,
+including inside a block on the single-row rule. Otherwise run as many
+whole blocks as fit. If both directions stop successfully, the first
+site of each supplies at least what the opposite construction assumed.
+All the inequalities \eqref{good} for $z=0$ hold, using zero counts
+elsewhere, and at least one count is positive. Consequently one
+direction must survive to the last whole block.
+
+Along a subsequence with fixed surviving direction, interpolate the
+entrance requirements divided by $r^2$ and the values of $p_l/r$
+linearly at times $lk/r$, extending constantly by a vanishing length
+at an endpoint if needed. There is a further subsequence with uniform
+limits $h,p$ on $[0,S_e]$ satisfying
+\begin{equation}\label{pathlim}
+ \begin{split}
+ h(0)&=y,\qquad h\ge0,\qquad h'=W_e(t,h)+p,\\
+ p(t)&=\lambda-ct+D(t),\qquad D(0)=0,\quad D\ge0,\quad
+                 -m_*/k\le p'\le0 .
+ \end{split}
+\end{equation}
+In this section $D(t)$ denotes the excess of $p(t)$ over the prescribed
+value $\lambda-ct$. It is Lipschitz. The functions $h$ are uniformly bounded
+and equicontinuous over the indicated starting data.
+
+Here are details justifying compactness and the equation. The
+velocity bounds follow from \eqref{schedule}. Up to any fixed bound
+$H$ on rescaled entrance height, every row used, including in an
+attempted cut, has pair count at most $2(H+1)r^2$ for large $r$.
+Indeed \eqref{supbounds} for $Y_r$ bounds the maximum raw discrepancy
+up to that level by $O_H(r^{3/2})=o(r^2)$, by using the width $1/r$
+of a cell. Thus a required left count is attained, with its pair
+count differing by $o(r^2)$ from the requirement. The same applies
+to the first even prefix attaining a requirement. Since $k,W$ are
+fixed, all counts within a block are within $o(r^2)$ in pair units
+of its entrance requirement. Over any sequence of such blocks the
+absolute displacement divided by $r^2$ is bounded by a constant
+times the time length plus
+\[
+              2\int_{\text{corresponding cells}}
+                         \|Y_r\|_{2(H+1),x}\dd x +o(1)
+\]
+by \eqref{blockinc} and the single-row formula. The integral is
+$O(1+H^{3/4})$ even on the whole interval. Taking $H$ large rules
+out a first excess, and Cauchy--Schwarz gives equicontinuity.
+The displacement formula now converges by \eqref{avg}, because the
+pair heights at which it evaluates the discrepancies converge
+uniformly to the limiting $h$ in outward coordinates. More explicitly, after division by $r^2$, the $kp_l$ terms are
+Riemann sums for $p$, the discrepancy terms are twice the integral
+in \eqref{avg} with the appropriate sign, and the total of the
+$O_{k,W}(1)$ errors is $O_{k,W}(1/r)$. This proves the integral
+form of \eqref{pathlim} and absolute continuity of $h$. Reflection only changes the sign of the discrepancy
+and reverses the order of the cells. All these limit selections
+can be made simultaneously for any fixed finite set of starting
+parameters.
+
+We need the following consequence for such simultaneous limits.
+Consider finitely many closed time intervals $I_i=[v_i,w_i]$ of
+these paths in one direction, with graphs in the $(x,h)$ plane
+pairwise disjoint, heights strictly inside a band $(1/d,d)$,
+and $D_i(t)>0$ on the indicated intervals. Then
+\begin{equation}\label{sumd}
+        \sum_i (D_i(w_i)-D_i(v_i))\le m_* C_d .
+\end{equation}
+Indeed the finitely many compact graph pieces have positive mutual
+distances. Subdivide each into finitely many shorter pieces so
+they fit in rectangles with room vertically above and below them,
+disjoint across the pieces of distinct graphs. For consecutive
+time portions of the same piece use disjoint consecutive whole
+blocks by rounding subdivision points to block boundaries.
+Rectangles may use half-open horizontal intervals. The vertical
+limits can be rounded to arrow indices. For large $r$ all cuts,
+tests and single-row updates along a piece fit, and each cut has
+at least $m_0$ additional left arrows to read from the lower edge.
+This last fact follows from the $o(r^2)$ discrepancy and the fixed
+positive margin in height. The original entrance data and offsets
+are among those allowed, so the rectangle tests count the actual
+failures. While $D_i$ stays positive each success drops $p_l$ by
+exactly $m_*$, since the slack is of order $r$. Over $J$ blocks
+the rescaled discrepancy therefore increases by
+\[
+       \frac1r\{ckJ-m_*(J-F)\}
+              \le\frac{m_*}r(F-\omega J).
+\]
+Sum and pass to the limit in \eqref{rectcost} to get \eqref{sumd}.
+No estimate conditional on a path chosen from the sample is used.
+
+\subsection{A small-height observation}
+If $h\ge0$ solves $h'=W_e(t,h)+p$ with $p\le-\nu<0$ on an interval,
+it cannot start that interval at zero and remain nonnegative for
+positive time. In fact, if $h(t)\le\gamma_j/2$ then, up to its
+first rise to $\gamma_j$, on a time interval of length
+$2\gamma_j/\nu$ the integral of $|W_e|$ is $o(\gamma_j)$ by
+\eqref{zero}, splitting into a bounded number of intervals.
+It cannot rise to $\gamma_j$ and must become negative if that much
+time remains. This also shows that on compact portions with a fixed
+amount of time remaining such paths are uniformly bounded away
+from zero. The two proposed reference functions, in outward time
+$H_e(t)$, solve
+\[
+             H_e'=W_e(t,H_e)-c_0t,\quad H_e(T_e)=0 .
+\]
+They are strictly positive for $0\le t<T_e$ by the observation and
+their assumed starting values.
+
+Choose $y_0>0$ and initially restrict $y$ to $[y_0,2y_0]$ strictly
+below both starting values $H_e(0)$. By equicontinuity take
+$t_0>0$ smaller than both $T_e$ such that up to $t_0$ all the
+surviving limit paths are separated below the respective reference
+and above $y_0/2$. Fix a nondegenerate closed interval
+$\Lambda\subset(0,1)$ of sufficiently small positive $\lambda$,
+and $\delta_0>0$ small enough that
+\[
+        \max\Lambda+\delta_0 < (c-c_0)t_0/2 .
+\]
+We henceforth set $y=y(\lambda)=y_0(1+\lambda)$.
+
+For each surviving limit path, $D$ must reach $\delta_0$ by time
+$T_e$. Otherwise, after $t_0$ one has $p\le-c_0t-\nu$ with some
+fixed $\nu>0$. The path cannot first touch the reference at a
+positive height. Indeed on a neighbourhood of a proposed contact,
+with heights bounded away from zero, the positive gap $z=H_e-h$
+satisfies $z'\ge\nu-A(t)\sqrt z$ with $A\in L^2$, by
+Cauchy--Schwarz in height applied to $B_h$. Hence
+$z'\ge\nu/2-A(t)^2 z/(2\nu)$, precluding first contact by an
+integrating factor. Thus $h(T_e)=0$ by continuity, impossible by
+the small-height observation since $p$ is nonincreasing and
+$T_e<S_e$.
+
+Moreover all portions up to first reaching $\delta_0$ lie in a
+single band $(1/d,d)$, with a common positive margin. The upper
+bound follows from compactness. If first reaching $\delta_0$
+takes at least $t_0$, then $p(t_0)\le-\nu$ and the small-height
+observation applies up to $T_e$, with at least $S_e-T_e$ time
+left. Before $t_0$ the uniform lower bound was already ensured.
+Increase $d$ if necessary in both directions.
+
+\subsection{Separating the paths}\label{separate}
+
+We give the analytic estimate used for this last part of the
+comparison. For a locally integrable function on the line write
+$\mathcal M f$ for the supremum of averages of $|f|$ over intervals
+containing the point. We use the Hardy--Littlewood inequality
+$\|\mathcal M f\|_2\le C\|f\|_2$ \cite[Theorems 7, 9 and 10]{hl}.
+Indeed the average on any such interval is at most the larger of
+the two one-sided averages obtained by splitting at the point.
+
+Extend $W_e(t,\cdot)$ constantly outside $[1/d,d]$ using the two
+endpoint values. Let $V_e$ be smooth approximations with
+\[
+  \int_0^{T_e}\sup_{h\in\R}|V_e(t,h)-W_e(t,h)|\dd t\le \varepsilon,
+ \qquad \int_0^{T_e}\int_\R |(V_e)_h|^2\dd h\dd t\le C_d' .
+\]
+Such approximations follow by convolution in time and height
+after extending by zero in time. The vertical derivative bound
+follows by convolution, and the supremum error tends to zero
+by one-dimensional $H^1$ control on a slightly larger band,
+including the constant extensions. Use the smooth solutions
+\begin{equation}\label{smoothpaths}
+    U_e'=V_e(t,U_e)+\lambda-ct,\qquad U_e(0,\lambda)=y(\lambda).
+\end{equation}
+There are constants $K_1,K_2$ independent of $\varepsilon\le1$
+and a measurable subset $\Lambda_0\subset\Lambda$ of measure at
+least $|\Lambda|/2$ such that for both directions and
+$\lambda,\lambda'\in\Lambda_0$,
+\begin{align}
+ |U_e(t,\lambda)-U_e(t,\lambda')|&\ge K_1^{-1}|\lambda-\lambda'|,
+                   &&0\le t\le T_e,\label{separation}\\
+ |h(t)-U_e(t,\lambda)|&\le K_2\Big(\varepsilon+\int_0^t D(v)\dd v\Big)
+                    &&\text{up to first reaching $\delta_0$}.\label{tracking}
+\end{align}
+
+To verify this, $J=\partial_\lambda U_e$ starts at $y_0$ and solves
+$J'=(V_e)_h(t,U_e)J+1$, so $J>0$. All $U_e$ have bounded range
+uniformly by the integrated supremum bound. Put
+$A=\int_\Lambda\int_0^{T_e} J^{-1}\dd t\dd\lambda$. Integrating
+$(\log J)'=(V_e)_h(t,U_e)+1/J$ gives
+\[
+ A\le C+\iint |(V_e)_h(t,U_e)|\dd\lambda\dd t
+      \le C+\sqrt{C_d' A}.
+\]
+Indeed $\int_\Lambda \log J(T_e,\lambda)\dd\lambda$ is bounded above
+by the range bound and $\log s\le s$,
+and the second inequality uses Cauchy--Schwarz with weight $J$ and
+change of variables. Apply the same weighted inequality to the
+vertical maximal function $\mathcal M |(V_e)_h|$ to see that its
+integral along the curves, averaged in $\lambda$, is uniformly
+bounded. On a common subset of at least half the measure this
+time integral is bounded in both directions. Along any such curve
+the absolute difference of the field from its value at another
+height is at most that height distance times this maximal function.
+An integrating factor for the difference of two ordered curves
+(the larger parameter has the larger forcing) proves
+\eqref{separation}. Gronwall applied to \eqref{pathlim} and
+\eqref{smoothpaths} proves \eqref{tracking}.
+
+\subsection{Finishing the comparison}
+Fix a small $\tau\in(0,1/2)$. Choose an integer $M>1/\tau$ and
+levels $\eta_i=\delta_0\tau^i$ for $0\le i\le M$.
+Choose the approximation error $\varepsilon\le\tau\eta_M$.
+Take a finite $\tau\eta_M$-net in $\Lambda_0$ with centres in
+$\Lambda_0$, and select simultaneous subsequential surviving
+paths for these finitely many parameters as in
+Section~\ref{pathlimits}. For each path consider the first hitting
+times of the levels. Some pair of consecutive first hitting times,
+from $\tau\eta$ to $\eta$ with $\eta\in\{\eta_0,\ldots,\eta_{M-1}\}$,
+is separated by at most $\tau$, since the sum of the time lengths
+is at most one. Take the piece from the \emph{last} hit of
+$\tau\eta$ before that first hit of $\eta$ to the latter hit.
+Its discrepancy is positive throughout, increasing by
+$(1-\tau)\eta$ between its ends. Throughout this piece
+$\int_0^t D\le 2\tau\eta$, because before the first hit of
+$\tau\eta$ the discrepancy stayed below that level.
+Thus its height is within $3K_2\tau\eta$ of its smooth curve.
+
+Around each parameter take an interval of radius $K_3\tau\eta$,
+where $K_3>1+3K_1K_2$ is fixed. Select disjoint intervals greedily
+in decreasing order of radius. Their triples cover all original
+intervals, whose union covers $\Lambda_0$. For the selected intervals
+the corresponding graph pieces in each direction are disjoint
+by \eqref{separation} and \eqref{tracking}. Hence \eqref{sumd}
+gives
+\[
+      |\Lambda|/2\le6K_3\tau\sum_{\rm selected}\eta
+            \le \frac{12K_3\tau m_* C_d}{1-\tau}.
+\]
+The constants are independent of $\tau$. Sending $\tau$ to zero
+is impossible. This proves Proposition~\ref{nopath}.
+\qed
+
+\section{The energy inequality}\label{energy}
+
+Choose $0<l<u<1$ and $0\le\chi\le1$ smooth with compact support
+in $(l,u)$, such that $c_0\int\chi>\alpha'$. We prove, with a
+constant independent of $a_*$,
+\begin{equation}\label{energyineq}
+ c_0\left(\int\chi\right)\log(1/a_*)\le
+       2\int_0^1\int_{a_*}^1 |B_h|^2\dd h\dd x+C .
+\end{equation}
+Together with \eqref{upperenergy} this contradicts the choice
+of constants for sufficiently small $a_*=4^{-K}$.
+
+\subsection{Two families of curves}
+Use smooth approximations $B^n$ with $B^n(x,0)=0$. We specify the
+approximation to avoid any assumption on the height derivative at
+zero. Choose a large fixed $H>2$ and extend by constants above $H$,
+oddly across height zero, and by zero outside the spatial interval.
+Convolve in both variables with smooth compactly supported approximate
+identities even in height. On $0\le h\le H$ we have convergence
+in $L^2_x C_h$ since the continuous height functions have square
+integrable supremum. For example, approximate by heightwise linear
+interpolation on a fine grid using dominated convergence, then use
+continuity of translations in $L^2$ on the finitely many coefficients.
+The derivatives in height converge strongly in $L^2$ on $[a_*,1]$
+in height by local Sobolev regularity. Choose $H$ large enough that
+$2\int_0^1\|B\|_{H,x}\dd x+c_0+1<H$ by \eqref{supbounds}.
+Then curves below with parameter zero stay below $H$ for all large $n$.
+
+Fix $n$ temporarily, writing $V=B^n$. For $l<x<u$ and $p\ge0$
+let $U(x,p)$ be the value at $x$ of the solution starting at
+$h(l)=0$ of
+\[
+            h'(s)=2V(s,h(s))+p+c_0(x-s),\qquad l\le s\le x .
+\]
+Let $\widetilde U(x,p)$ be the value at $x$ obtained by starting
+at $h(u)=0$ and integrating backwards with $-p$ in place of $p$.
+In their respective directions both trajectories are nonnegative
+since $V(s,0)=0$. Both endpoint values have strictly positive
+$p$-derivatives by the linear variation equation, and tend to
+infinity with $p$ since $V$ is bounded. Define $L(x,h)$ to be the
+inverse in $p$ of $U$, set equal to zero for $h\le U(x,0)$, and
+$R(x,h)$ similarly for $\widetilde U$.
+
+On the support of $\chi$,
+\begin{equation}\label{overlap}
+         \sup_{x\in\operatorname{supp}\chi}\min\{U(x,0),\widetilde U(x,0)\}\longrightarrow0
+                    \quad\text{as }n\to\infty .
+\end{equation}
+Otherwise take a converging sequence of such points with both
+values bounded below by the same positive number. The corresponding
+curves are uniformly bounded by $H$, and equicontinuous by the
+integrated supremum bound, extending constantly beyond their
+moving ends. Uniform limits solve \eqref{reference} on the two
+limiting intervals by the convergence in $L^2_x C_h$ and dominated
+convergence for $B$. This contradicts Proposition~\ref{nopath}.
+
+For clarity, the inverse equations follow by differentiating
+$U(x,p)$ in its final time and its forcing. Specifically,
+$U_x=2V(x,U)+p+c_0 U_p$, and
+$\widetilde U_x=2V(x,\widetilde U)-p-c_0\widetilde U_p$.
+Hence, on their positive regions,
+\[
+    L_x+(2V+L)L_h=-c_0,\qquad
+    R_x+(2V-R)R_h=c_0 .
+\]
+The clipped inverses are locally Lipschitz and nondecreasing in
+$h$. Their first derivatives vanish almost everywhere on their
+zero sets. For $d=L-R$, adding the first equation and the negative
+of the second where both are positive gives two extra terms
+$-R L_h-L R_h\le0$ in $d_x+(2V+d)d_h$. Where just one is positive
+the same expression equals $-c_0$. Thus for all sufficiently large
+$n$, by \eqref{overlap},
+\begin{equation}\label{ineq}
+           d_x+(2V+d)d_h\le -c_0
+\end{equation}
+almost everywhere on $\operatorname{supp}\chi\times[a_*,1]$.
+
+\subsection{Bounds at the edges of the integral}
+Let $S$ be a closed subinterval of $(l,u)$ containing the support
+of $\chi$. For $x\in S$ and $0<h\le1$,
+\begin{equation}\label{dmax}
+  L(x,h)+R(x,h)\le C_S\sqrt h+
+                  4\mathcal M_x\big(\|V\|_{h,\cdot}\big)(x),
+\end{equation}
+using zero extension of the supremum in space if needed.
+For $L=p>0$ look back over distance
+$\min(\sqrt h,\operatorname{dist}(S,\{l,u\}))$ on the arriving
+trajectory. If it stays below or at $h$, integrate the equation,
+whose forcing is at least $p$, and use nonnegativity at the start
+of this portion. Otherwise integrate from its last earlier crossing
+of $h$, with the two endpoint heights equal. If crossings accumulate
+at the end, or it approaches from above, its terminal derivative
+is nonpositive and the bound follows directly. The right family
+obeys the same estimate in the opposite direction.
+
+The maximal inequality therefore gives
+\begin{equation}\label{d2}
+      \int_S d(x,h)^2\dd x
+           \le C_S\left(h+\int_0^1\|V\|_{h,x}^2\dd x\right)
+\end{equation}
+with a harmless change of constant if the maximal function is
+taken after restriction to $[l,u]$. In particular, in the limit
+superior as $n\to\infty$, the right side is bounded by $C a_*$
+at $h=a_*$ and by $C$ at $h=1$. Also
+\[
+  \limsup_n\int_{a_*}^1\int_S |d(x,h)|\dd x\,\frac{\dd h}{h}
+       \le C\int_{a_*}^1 h^{1/4}\frac{\dd h}{h}\le4C .
+\]
+Here first take $n\to\infty$ for fixed $a_*$ using
+$\|\|V-B\|_{1,\cdot}\|_2\to0$, then apply \eqref{supbounds}.
+All constants in these bounds are independent of $a_*$.
+
+\subsection{Integration}
+Multiply \eqref{ineq} by $\chi(x)/h$ and integrate over $x$ and
+$a_*\le h\le1$. After integration by parts the left side is
+\begin{align*}
+ &-\iint \chi'(x)d/h\dd h\dd x
+ +\int\chi(x)\left[\frac{d^2/2+2Vd}{h}\right]_{a_*}^{1}\dd x\\
+ &\hspace{12mm}+\iint\chi(x)
+     \left\{\frac{d^2}{2h^2}
+            +2\left(\frac{V}{h}-V_h\right)\frac{d}{h}\right\}
+                  \dd h\dd x .
+\end{align*}
+The first two terms have absolute value bounded in the limit superior
+independently of $a_*$ by \eqref{d2}, the preceding bounds and
+Cauchy--Schwarz. The braces are at least $-2(V_h-V/h)^2$, and
+\[
+       \int_{a_*}^1(V_h-V/h)^2\dd h
+          =\int_{a_*}^1 V_h^2\dd h-\left[V^2/h\right]_{a_*}^{1}.
+\]
+The term at the lower end is controlled by \eqref{supbounds}.
+Pass to the limit in the derivative integral. This proves
+\eqref{energyineq}, ruling out \eqref{cheap}. Combining with
+\eqref{lower}, \eqref{normal} and the pointwise ordering completes
+the equalities of Theorem~\ref{main}. \qed
+
+\section{Bounds from finite chains}\label{brackets}
+
+Here we finish the bounds on $\rho$ and give a characterization
+that can be evaluated using only finite arithmetic to any prescribed
+accuracy. The size of the required chains may be large.
+
+\begin{corollary}\label{approx}
+For $k\ge1$ and $v>0$ put
+\[
+       M_k(v)=\sum_\eta \pi_k(\eta)v^{|\eta|}.
+\]
+Then, with $k$ ranging over positive integers and $z$ over rationals greater than one,
+\[
+  \rho=\sup_{k,z}\frac{-\log((k+1)M_k(1/z))}{k\log z}
+       =\inf_{k,z}\frac{\log((k+1)M_k(z))}{k\log z},
+       \qquad \frac9{17}\le\rho<1.
+\]
+\end{corollary}
+
+\begin{proof}
+Apply \eqref{partition} on $b$ blocks of length $k$ to the exponential
+moments at $z$ and $1/z$. Jensen's inequality and $b\to\infty$
+give the two bounds on $\rho$. For sharpness, given a tolerance
+$\delta>0$, take $0<\log z<c_\delta/2$ using the exponential rate in
+Proposition~\ref{concentration}. On the event of density within
+$\delta$ of $\rho$, the two powers are bounded above respectively by
+$z^{k(\rho+\delta)}$ and $z^{-k(\rho-\delta)}$. The contributions of
+the complement are exponentially smaller than these bounds.
+Now let $k\to\infty$ and then $\delta\downarrow0$. At each $k$ the
+transition probabilities are rational, by solving the absorbing
+chain on configurations of mass at most $k+1$, hence so is $\pi_k$.
+Comparisons of either bound with a rational number reduce to comparing
+positive rational powers after clearing denominators of exponents.
+Enumerating the pairs $(k,z)$ and refining rational bounds thus
+terminates for every positive rational tolerance.
+
+For $k=2$ the event $\cG_{\one}$ fails exactly if the first pair
+at each site goes entirely to the other. Indeed a witness must have
+no exits. Thus $3\pi_2(\one)=15/16$ and $3M_2(z)<z^2$ for large $z$.
+For the lower bound let $p_i=\pi_N(\eta_i=1)$. In addition to
+deterministic filling at $i$, when $i$ is occupied and $i+2$ is
+vacant, a pair sent to $i+1$ followed by a split restores occupation
+at $i$ with probability at least $1/8$. The same holds to the left
+with disjoint first moves. By pointwise order,
+$\pi_N(\eta_i=1,\eta_j=0)\ge(1-p_j)/2$ for $j\ne i$.
+Stationarity at $i$ therefore gives
+\[
+         2p_i-1\ \ge\ \frac1{16}
+                \sum_{1\le j\le N,\,|j-i|=2}(1-p_j).
+\]
+Sum over $i$, divide by $N$ and let $N\to\infty$ to get
+$2\rho-1\ge(1-\rho)/8$.
+\end{proof}
+
+
+\section*{Provenance of this text}
+
+\begingroup\sloppy\emergencystretch=3em
+\textbf{How the text was produced.} It was written by an AI agent (Astra, GPT-6.3 Astra) run by Ahmed Bou-Rabee, and is dated 27 December 2026.
+
+\textbf{Question and sources.} The question is the second half of test A3 in the file \nolinkurl{conjectures/physics-conjectures.md} of the repository. The signed stacks, the density estimate and the changes of origin follow two AI-written texts of the repository, \nolinkurl{results/03-hyperuniformity-in-one-dimension/paired.tex} and \nolinkurl{stored-chips.tex}. The forms used are proved here.
+
+\textbf{This copy.} The SHA-256 of the source that was reviewed is
+\begin{center}\footnotesize\texttt{331a6b06842cf09e0a6b118008b534457602b54a1992b0cdded46d0935443a1c}.\end{center}
+This copy differs from it by the comment lines at the top, the label at the top of each page, the notice on page 1, this section, the document data, a few sentences that named other AI-written texts, whose content is now in the paragraph above, and their entries in the bibliography. No theorem and no step of a proof is changed.
+
+\textbf{What has been checked.} The agent that wrote the text checked its own proof. A second AI agent (GPT-6.3 Astra, as referee), which did not write the text, then read the reviewed source and found the proof correct. Its report is in the file \nolinkurl{stationary-ratio-check.md} beside this text. No person has verified the proofs.
+
+\textbf{How to cite this text.} Do not cite this text as a paper by Bou-Rabee, who is not its author. Cite it as an AI-generated text, with the repository and the version date:
+\begin{verbatim}
+@misc{ai-stationary-ratio,
+  author       = {{AI-generated text, unverified}},
+  title        = {The empty state of the stochastic sandpile on
+                  an interval},
+  howpublished = {\url{https://github.com/nitromannitol/ARW-Critical}},
+  note         = {Produced with AI agents run by A. Bou-Rabee.
+                  Version of 27 December 2026},
+  year         = {2026}
+}
+\end{verbatim}
+The double braces around the author make BibTeX print it as a single label.\par\endgroup
+
+\begin{thebibliography}{9}
+\bibitem{cf} C.~Campailla and N.~Forien,
+\emph{Stochastic Sandpile Model: exact sampling and complete graph},
+\arx{2507.01572v2}.
+\bibitem{cksu} C.~Campailla, R.~Kaiser, E.~Sava-Huss and J.~\"Uberbacher,
+\emph{Stochastic sandpile on $\mathbb Z$ mixes in linear time},
+\arx{2612.07571v1}.
+\bibitem{sd} T.~Sadhu and D.~Dhar, \emph{Steady state of stochastic
+sandpile models}, \arx{0809.2615v1}.
+\bibitem{hoeffding} W.~Hoeffding,
+\emph{Probability inequalities for sums of bounded random variables},
+\href{https://doi.org/10.1080/01621459.1963.10500830}{J. Amer. Statist. Assoc.
+\textbf{58} (1963), 13--30}.
+\bibitem{hl} G.~H.~Hardy and J.~E.~Littlewood,
+\emph{A maximal theorem with function-theoretic applications},
+\href{https://doi.org/10.1007/BF02547518}{Acta Math. \textbf{54} (1930), 81--116}.
+\end{thebibliography}
+\end{document}

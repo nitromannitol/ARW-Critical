@@ -1,0 +1,532 @@
+% produced-by: Astra (Ahmed Bou-Rabee), GPT-6.3 Astra
+% summary: In every bounded smooth simply connected planar domain with wired boundary, the predicted linear relation between the height probabilities of the abelian sandpile holds with error of order the cube of the mesh.
+% cites-repo: none
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=26mm,vmargin=23mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,tikz}
+\definecolor{ink}{HTML}{134C62}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={A boundary relation for the square-lattice sandpile heights}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\tr}{^{\mathsf{T}}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\A}{\mathfrak{a}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv\space #1}}
+\newcommand{\comb}{\mathcal{L}}
+\newcommand{\annulus}[4]{%
+  \draw[black!45] (0,0) circle (.77) (0,0) circle (1.4);
+  \draw[densely dashed,black!70] (#1:.77) -- (#1:1.4);
+  \draw[ink,line width=1.3pt,line cap=round,line join=round]
+    (#2:.77) -- (#2:1.06) arc (#2:#3:1.06) -- (#3:.77)
+    (#4:.77) -- (#4:1.4);
+  \foreach \i in {0,1,2,3}{
+    \fill (90*\i:.77) circle (1.6pt);
+    \node at (90*\i:.49) {$\i$};}
+  \fill (#4:1.4) circle (1.6pt);
+  \node at (#4:1.65) {$s$};
+}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\usepackage{eso-pic,xcolor}
+\AddToShipoutPictureBG{\AtPageUpperLeft{\put(\LenToUnit{0.5\paperwidth},\LenToUnit{-0.42in}){\makebox[0pt]{\footnotesize\sffamily\color{red!55!black}AI-generated text, not verified by any person \textbullet\ see page 1 for the notice and for how to cite it}}}}
+\hypersetup{pdftitle={A boundary relation for the square-lattice sandpile heights},pdfauthor={AI-generated text, unverified},pdfsubject={AI-generated, unverified},pdfkeywords={AI-generated, unverified}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A boundary relation for the\\[3pt] square-lattice sandpile heights\par}
+\vspace{7pt}
+{\small 27 December 2026}
+\end{center}
+
+\begin{abstract}
+We prove the one-point relation predicted by Jeng, Piroux and Ruelle for wired
+square grids in smooth simply connected domains. The error is bounded by a
+constant times the inverse cube of the interior distance in lattice units.
+Deleting the observation site puts its four neighbors on one face.
+The Panova--Wilson formula then expresses the relevant three-tree counts
+as quadratic polynomials in two-tree counts. An alternating choice of
+charges on the four neighbors exposes a cancellation that avoids the
+need to estimate the higher heights individually.
+\end{abstract}
+\begin{center}
+\fcolorbox{red!55!black}{red!3}{\parbox{0.95\textwidth}{\footnotesize
+\textbf{AI-generated and unverified.} The statements and proofs in this text were written by AI models and have been checked only by AI models. No person has verified the proofs. The text was produced under the direction of Ahmed Bou-Rabee, who ran the AI agents and released the result. Bou-Rabee is not its author and does not take responsibility for its correctness or clarity. Phrases such as ``we prove'' are the models' wording and are claims, not verified results. The section \emph{Provenance of this text} at the end says how the text was produced and what has been checked.\par\smallskip
+\textbf{How to cite this text.} Do not cite this text as a paper by Bou-Rabee. Cite it as follows:\par\smallskip
+{\leftskip=1.5em\relax AI-generated text, unverified. \emph{A boundary relation for the square-lattice sandpile heights.} Produced with AI agents run by A.~Bou-Rabee. Version of 27 December 2026. \url{https://github.com/nitromannitol/ARW-Critical}\par}\smallskip
+A BibTeX entry is in the section \emph{Provenance of this text} at the end.}}
+\end{center}
+
+
+\section{The relation}
+
+Let $U$ be a bounded smooth simply connected plane domain, $z\in U$, and
+$o_h$ a nearest site to $z$ in $h\Z^2$. Use the grid in $U$ with each
+outgoing edge wired to a common sink, retaining multiplicities. Write $P_j$
+for the probability of height $j$ at $o_h$ under the uniform recurrent law,
+with stable heights $0,1,2,3$. Write $P_j^\infty$ for the corresponding
+probability in the weak limit of centered wired boxes and put
+$D_j=P_j-P_j^\infty$. Define
+\[
+ \lambda=\frac{48-12\pi+5\pi^2-\pi^3}{2(\pi-2)},\qquad
+ \comb(v)=\lambda v_0+(\pi-8)v_1+2(\pi-2)v_2 .
+\]
+
+\begin{theorem}\label{thm:main}
+For each such $U,z$ and any choice in a nearest-site tie,
+\[
+ \frac{48-12\pi+5\pi^2-\pi^3}{2(\pi-2)}D_0
+       +(\pi-8)D_1+2(\pi-2)D_2=o(h^2).
+\]
+In fact $\comb(D)=O_{U,z}(h^3)$.
+\end{theorem}
+
+This is the wired one-point test of \cite[(8.17) and the ensuing discussion]{JPR},
+with their height labels decreased by one. See also \cite[p.~57]{Jarai}
+and the minimal-height result of \cite[Theorem~1.1]{EJ}.
+Poncelet and Ruelle \cite[\S4]{PR} use annular groves for single-site
+probabilities. We work with one deleted graph and allow the four
+directions to have different forest counts. The key is to combine the
+counts for a singleton and its complementary triple. Their indicators
+have opposite projections onto the space of vectors with zero sum.
+
+Translate $o_h$ to $o=0$ and scale to unit mesh. We prove the estimate
+\begin{equation}\label{eq:finite}
+ \comb(P)=\frac{(\pi-2)(\pi-1)}{\pi}+O(R^{-3})
+\end{equation}
+when the grid is intact in the Euclidean ball of radius $R$ about $o$,
+including the edges incident to sites in the ball, and the wiring is planar
+outside it. All nonsinks have four edges, one for each lattice direction.
+A step not retained in the grid goes to the sink. Constants in this estimate
+are absolute for sufficiently large $R$.
+
+We first count forests with at most three components in the graph
+obtained by removing $o$. Up to order $R^{-2}$ we express the height
+probabilities in terms of the ordinary Green function and one bounded
+forest count $A$. For the alternating charges $(1,-1,1,-1)$ on the four
+neighbors, the potential decays quadratically. This makes the coefficient
+of $A$ in the proposed relation $O(R^{-3})$. The remaining terms
+of order $R^{-2}$ cancel against the normalization by the number of trees.
+
+\newpage
+\section{Removing the observation site}
+
+Let $\Gamma$ be the finite graph, $s$ its sink, and $H=\Gamma\setminus\{o\}$
+with the four incident edges removed. Write $\tau$ for the number of spanning
+trees and $\rho=\tau(H)/\tau(\Gamma)$. The four neighbors
+$n_0,n_1,n_2,n_3$ are east, north, west and south in this order. They are
+joined by the surrounding eight-cycle. Thus any path through $o$ can be
+rerouted and $H$ is connected. The four neighbors lie on a common face.
+We can embed $H$ on an annulus with these nodes on the inner circle and
+$s$ alone on the outer
+circle. Indeed, on the sphere remove a disk in the vacant face touching
+the four neighbors and a disk in a face incident to $s$ touching only $s$.
+
+Use the labels $0,1,2,3$ for the neighbors, with subscripts taken modulo four.
+Brackets denote numbers of spanning forests of $H$ divided by $\tau(H)$.
+There is one component per displayed block, with all unlisted vertices
+unrestricted. For example, $[0\mid 13\mid 2s]$ has three components.
+In forests with two components, let $a_i,b_i,d_i$ be the normalized
+counts according as the set of marked neighbors in the component away from
+$s$ is exactly
+\[
+ \{i\},\qquad \{i,i+1\},\qquad
+ \{0,1,2,3\}\setminus\{i\},
+\]
+respectively. An opposite pair alone is impossible. Capping the outer
+boundary gives a disk in which the two trees would join alternating
+boundary nodes by disjoint paths. Set
+\[
+ A=\sum_i a_i,\qquad B=\sum_i b_i,\qquad
+ t_{ij}=[i\mid j\mid kls],\qquad T=\sum_{i<j}t_{ij},
+\]
+where $k,l$ are the other two neighbors.
+
+\begin{lemma}\label{lem:heights}
+The height probabilities satisfy
+\begin{equation}\label{eq:heights}
+ (P_0,P_1,P_2)=\rho\,(1,\ 1+A,\ 1+A+2B+T).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By the burning bijection in the form of \cite[\S2, Lemma~5]{LP},
+each spanning forest of $\Gamma$ with two trees separating $o,s$
+and with $k$ neighbors in the tree of $o$ contributes one tree for
+each height $k,\ldots,3$. These classes of trees partition the spanning
+trees, by deletion of the first edge from $o$ toward $s$.
+For $k=0$ the site is isolated in the forest. For $k=1$ its only incident
+edge goes to the unique neighbor in its tree. For $k=2$ the two neighbors
+may stay connected on deleting $o$, giving two choices of attachment and
+the count $2B$. If they separate, both attachments are required, giving $T$.
+All these counts are in units of $\tau(H)$.
+\end{proof}
+
+Let $G$ be the four-by-four restriction of the inverse sink-reduced
+combinatorial Laplacian of $H$. It has the representation
+\begin{equation}\label{eq:green}
+ G_{ij}=\sum_{S\supseteq\{i,j\}} z_S ,
+\end{equation}
+where $z_S$ denotes the two-tree count with exact neighbor set $S$ away
+from $s$. Indeed, adding an edge of variable weight from $i$ to $s$ and
+using the matrix-tree theorem gives $G_{ii}$ as the normalized count
+separating $i,s$. Adding one from $i$ to $j$ gives
+$G_{ii}+G_{jj}-2G_{ij}$ as the count separating $i,j$.
+This proves \eqref{eq:green} by subtraction.
+
+\begin{lemma}\label{lem:grove}
+Put $p_i=a_i+d_i$. Then
+\begin{equation}\label{eq:T}
+ T=\sum_{i<j}(a_i a_j-d_i d_j)
+       +\sum_i b_i(p_i+p_{i+1}+b_{i+1}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For distinct $i,j,k,l$ let $W_{ik}=[i\mid jl\mid ks]$ and
+$R_{ij,k}=[i\mid j\mid ks]$, with $l$ unrestricted in the latter.
+We use the identities
+\begin{equation}\label{eq:split}
+ t_{ij}=R_{ij,k}-W_{ik}-W_{jk},\qquad
+ R_{ij,k}=
+ \det\begin{pmatrix}
+ G_{ii}&G_{ij}&1\\
+ G_{ji}&G_{jj}&1\\
+ G_{ki}&G_{kj}&1
+ \end{pmatrix}.
+\end{equation}
+The first follows by splitting according to the tree of $l$. We derive
+the determinant and evaluate the $W$'s using the same grove formula.
+
+In Panova and Wilson \cite[Theorem~1.1, (5), and \S1.1]{PW}, fix the
+inner nodes in cyclic order and cut the list just before its first node.
+Keep the cut fixed when a node is left unlisted. With the outer
+node paired and at most one further pair, the Dyck path has length zero
+or two. Thus there is just one term with coefficient one.
+In all the orders used below, the further pair, when present, surrounds
+the mate of $s$ in the linear list after removing singletons and unlisted
+nodes. The three letters are then $\mathsf{D\,F\,U}$.
+The normalized count is the Pfaffian of the following skew matrix.
+\begin{itemize}
+\item Drop unlisted nodes. Keep each other inner node $i$ and insert
+a second symbol $i'$ immediately after it for each singleton. Put $s$ last.
+\item The ordinary inner indices carry a common skew matrix $J$
+(the negative line-bundle Green derivative for the chosen cut).
+The entry in row $i$ and column $j'$ is $G_{ij}$, and that in row $i$
+and column $s$ is $1$. Entries among the primed indices and $s$ vanish.
+\end{itemize}
+Indeed the ordinary inner symbols all become circles in the notation
+of \cite[pp.~4--5]{PW}, and the primed indices and $s$ become dotted
+circles. For $R_{ij,k}$ the two singleton blocks and the pair give
+the interleaved list $i,i',j,j',k,s$, up to moves of two-symbol blocks.
+The three special columns must match the ordinary indices. In this
+interleaved order each matching has the sign of its permutation, giving
+the determinant in \eqref{eq:split}.
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\annulus{-45}{90}{-90}{180}
+\node[anchor=west,align=left] at (1.62,0)
+  {$W_{02}=[0\mid13\mid2s]$\\[3pt]$\mathsf{S\,D\,F\,U}$};
+\begin{scope}[xshift=7.25cm]
+\annulus{225}{180}{270}{90}
+\node[anchor=west,align=left] at (1.62,0)
+  {$W_{01}=[0\mid23\mid1s]$\\[3pt]$\mathsf{D\,S\,F\,U}$};
+\end{scope}
+\end{tikzpicture}
+\par\small Read counterclockwise from the dashed cut. The letter $\mathsf{S}$ marks the singleton.
+\end{center}
+
+For inner indices $i,j,k$ in the chosen linear order, write
+$h_{ijk}=[ik\mid js]$, leaving the fourth neighbor unlisted. The same
+rule gives $h_{ijk}=J_{ij}-J_{ik}+J_{jk}$, using the same $J$ for all
+sublists of the order. Expanding along $0'$ for $W_{02}$ and $W_{01}$
+in the respective lists $0,0',1,2,3,s$ and $3,0,0',1,2,s$ gives
+\begin{align*}
+ W_{02}&=G_{00}h_{123}-G_{10}h_{023}+G_{20}h_{013}-G_{30}h_{012},\\
+ W_{01}&=G_{00}h_{312}-G_{30}h_{012}-G_{10}h_{302}+G_{20}h_{301}.
+\end{align*}
+The four $h$'s in the first line are $d_2,b_3+d_2,b_3+d_1,d_1$.
+In the second they are $b_2+d_1,d_1,b_2+d_0,d_0$. Thus \eqref{eq:green}
+yields
+\begin{align*}
+ W_{02}&=a_0d_2-b_0b_3+d_1d_3,\\
+ W_{01}&=b_2(a_0+b_3+d_1)+d_1(a_0+b_0+d_3)+d_0(d_1-d_2-b_0).
+\end{align*}
+These identities can be relabeled cyclically or by reflecting the
+embedding, always carrying a $b$ with its unordered adjacent pair.
+
+For clarity, the two determinants used in \eqref{eq:split} expand to
+\begin{align*}
+ R_{01,2}&=(a_0+b_3+d_1)(a_1+b_0+d_2)+(a_1+b_1+d_0)(b_0+d_2-d_1),\\
+ R_{02,1}&=(a_0+b_0+b_3+d_2)(a_2+b_2+d_1)+(a_2+b_1+b_2+d_0)(d_1-d_2-b_0).
+\end{align*}
+Subtracting $W_{02}+W_{12}$ and $W_{01}+W_{21}$, respectively, gives
+\begin{align*}
+ t_{01}&=a_0a_1+b_0(p_0+p_1+b_1+b_3)-d_0d_1,\\
+ t_{02}&=a_0a_2-b_0b_1-b_2b_3+d_0d_2-2d_1d_3 .
+\end{align*}
+Summing over the four adjacent and two opposite pairs proves \eqref{eq:T}.
+\end{proof}
+
+\section{Estimates near the marked site}
+
+Let $\one=(1,1,1,1)\tr$ and let $\Pi=I-\one\one\tr/4$ project orthogonally
+onto $\one^\perp$. Write $C=\Pi G\Pi$ on this space. Use the vectors
+\[
+ x=(1,0,-1,0)\tr,\quad y=(0,1,0,-1)\tr,\quad u=(1,-1,1,-1)\tr
+\]
+and the orthonormal basis $x/\sqrt2,y/\sqrt2,u/2$ of $\one^\perp$.
+Put
+\[
+ \alpha=\frac{\pi-2}{2},\qquad \beta=\frac{4-\pi}{2(\pi-2)} .
+\]
+
+\begin{lemma}\label{lem:green}
+The tree ratio and the Green matrix satisfy
+\begin{gather}
+ \rho^{-1}=4\det(I+C),\qquad \one\tr G u=O(R^{-2}),\label{eq:rho}\\
+ C=\diag(\alpha,\alpha,\beta)+
+ \begin{pmatrix}
+ O(R^{-2})&O(R^{-2})&O(R^{-3})\\
+ O(R^{-2})&O(R^{-2})&O(R^{-3})\\
+ O(R^{-3})&O(R^{-3})&O(R^{-3})
+ \end{pmatrix}.\label{eq:C}
+\end{gather}
+\end{lemma}
+\begin{proof}
+Let $L_H$ be the sink-reduced Laplacian of $H$, and $E$ the injection
+of vectors on the four neighbors into vectors on the nonsinks of $H$.
+Eliminating the diagonal $4$ at $o$ from the sink-reduced Laplacian
+of $\Gamma$ gives the Schur complement $L_H+E\Pi E\tr$. The matrix-tree
+theorem and the determinant identity for a finite-rank update give
+$\rho^{-1}=4\det(I+\Pi G)=4\det(I+C)$, the latter determinant on
+$\one^\perp$. Let $K$ be the four-neighbor restriction of the full graph's
+Dirichlet inverse. Thus $K=E\tr(L_H+E\Pi E\tr)^{-1}E$, and $K=G-G\Pi K$.
+Writing $F=\Pi K\Pi$ on $\one^\perp$ gives
+\begin{equation}\label{eq:resolvent}
+ I+C=(I-F)^{-1},\qquad \one\tr G\Pi=\one\tr K\Pi(I+C).
+\end{equation}
+
+Use the square-lattice potential kernel $\A$ in the combinatorial
+normalization. For $L=4I-\mathrm{Adj}$ on $\Z^2$, it satisfies
+$L\A=-\delta_0$, $\A(0)=0$, and
+\[
+ \A(e_1+e_2)=\frac1\pi,\qquad
+ \A(2e_1)=1-\frac2\pi,\qquad
+ \A(w)=\frac{1}{2\pi}\log|w|+c+O(|w|^{-2}),
+\]
+by \cite[(23)]{Jarai} and \cite[Lemma~7.1]{KW}, with coordinate
+unit vectors $e_1,e_2$. Define $K^*_{ij}=-\A(n_i-n_j)$.
+By square symmetry $K^*$ preserves $\one^\perp$, where it has matrix
+\begin{equation}\label{eq:eigen}
+ F^*=\diag(1-2/\pi,\ 1-2/\pi,\ 4/\pi-1).
+\end{equation}
+
+For $v=x,y,u$ the function
+$\phi_v(w)=-\sum_i v_i\A(w-n_i)$ solves the full-lattice equation
+with charges $v_i$ at $n_i$. Set $m(x)=m(y)=1$ and $m(u)=2$.
+Then $\phi_v(w)=O(|w|^{-m(v)})$ at large distance, since
+$\sum v_i=0$ and also $\sum u_i n_i=0$ in the Taylor expansion of
+the logarithm. Let $\psi_v$ be the finite Dirichlet solution on $\Gamma$
+for the same charges. The difference $f_v=\psi_v-\phi_v$ is discrete
+harmonic with boundary datum $-\phi_v(\xi)$ at the lattice endpoint
+$\xi$ of each step sent to the sink. This statement uses a separate
+boundary value for each such directed step, even when its nominal
+endpoint is a site of the grid. All those endpoints are at distance
+at least $R-1$. The maximum principle gives
+$\|f_v\|_\infty=O(R^{-m(v)})$.
+
+\pagebreak[1]
+For any function $f$ harmonic in the intact ball, its values at the
+four neighbors differ by at most $c_1\|f\|_\infty/R$. To see this, reflect
+a simple random walk from one neighbor to another across their perpendicular
+bisector. Stop on hitting the bisector or exiting the ball of radius $R/2$.
+The signed coordinate $Y$ normal to the bisector can be taken to be
+one coordinate or a sum or difference of two coordinates, with sign
+chosen so $Y_0=1$. It cannot skip zero, and its step variance is at
+least $1/2$. At the stopping time $\sigma$,
+$0\le Y_\sigma\le c_2 R$ and $\mathbb E Y_\sigma=1$.
+Hence $\mathbb E Y_\sigma^2=O(R)$ and $\mathbb E\sigma=O(R)$
+by the squared-coordinate martingale. These stopping arguments also
+follow by truncating $\sigma$ first. The squared-distance martingale
+then bounds the probability of exiting before meeting by $O(R^{-1})$.
+The reflected walks agree on hitting the bisector, which proves the
+claim by harmonicity.
+
+The four values of $f_v$ form $(K-K^*)v$. For $w=x,y,u$ it follows that
+\[
+ w\tr(K-K^*)v=O(R^{-m(v)-1}),\qquad
+ \one\tr K v=O(R^{-m(v)}).
+\]
+Thus $F-F^*$ has the error bounds in \eqref{eq:C}, using symmetry for
+the last row. Since $I-F^*$ is invertible, the first-order expansion
+of $(I-F)^{-1}$ has remainder $O(R^{-4})$ and its linear term
+is $(I-F^*)^{-1}(F-F^*)(I-F^*)^{-1}$. The diagonal factors preserve
+the orders of the entries. Equations \eqref{eq:resolvent} and
+\eqref{eq:eigen} give \eqref{eq:C}. The last column of $I+C$ has
+first two entries $O(R^{-3})$ and bounded last entry. The second
+identity in \eqref{eq:resolvent} now gives $\one\tr G u=O(R^{-2})$.
+\end{proof}
+
+\section{Summation and cancellation}
+
+Set $p=\frac14\sum_i p_i$ and $B_*=2(\alpha-\beta)$.
+\begin{lemma}\label{lem:sum}
+We have
+\begin{align}
+ p&=\beta+O(R^{-3}),\qquad B=B_*+O(R^{-2}),\qquad A=O(1),\label{eq:basic}\\
+ T&=3pA-6p^2+2pB+B^2/4+O(R^{-3}),\label{eq:Tmain}\\
+ \rho^{-1}&=4(1+p)(1+p+B/2)^2+O(R^{-4}).\label{eq:rmain}
+\end{align}
+\end{lemma}
+\begin{proof}
+By \eqref{eq:green}, $G=\sum_S z_S\one_S\one_S\tr$, with $\one_S$
+the indicator column of $S$. Projecting an indicator of three sites
+gives the negative of the projection of the missing site's indicator.
+Consequently $C$ in the chosen basis is exactly
+\begin{equation}\label{eq:exactC}
+ \begin{pmatrix}
+ (p_0+p_2+B)/2 & (b_0-b_1+b_2-b_3)/2 & (p_0-p_2)/\sqrt8\\
+ (b_0-b_1+b_2-b_3)/2 & (p_1+p_3+B)/2 & (p_3-p_1)/\sqrt8\\
+ (p_0-p_2)/\sqrt8 & (p_3-p_1)/\sqrt8 & p
+ \end{pmatrix}.
+\end{equation}
+The diagonal and \eqref{eq:C} give \eqref{eq:basic} since $0\le A\le4p$.
+The first two diagonal entries average to $p+B/2$ and differ by
+$O(R^{-2})$. The off-diagonal entries affect the determinant only
+quadratically or higher, proving \eqref{eq:rmain} by \eqref{eq:rho}.
+
+Put $\delta=(p_0-p_1+p_2-p_3)/4$. The diagonal difference and the
+last column of \eqref{eq:exactC} show that
+\[
+ \delta=O(R^{-2}),\qquad p_i=p+(-1)^i\delta+O(R^{-3}).
+\]
+One must also control the alternating sum of the $a_i$. By \eqref{eq:green},
+\[
+ \one\tr G u=\sum_i(-1)^i(a_i-3d_i)
+ =4\sum_i(-1)^i a_i-12\delta .
+\]
+It follows from \eqref{eq:rho} that $\sum_i(-1)^i a_i=O(R^{-2})$.
+Hence $\sum_i p_i a_i=pA+O(R^{-3})$ and
+$\sum_{i<j}p_i p_j=6p^2+O(R^{-4})$. Substituting $d_i=p_i-a_i$ gives
+\[
+ \sum_{i<j}(a_i a_j-d_i d_j)
+   =4pA-\sum_i p_i a_i-\sum_{i<j}p_i p_j
+   =3pA-6p^2+O(R^{-3}).
+\]
+Finally $p_i+p_{i+1}=2p+O(R^{-3})$ and
+$\sum_i b_i b_{i+1}=(b_0+b_2)(b_1+b_3)=B^2/4+O(R^{-4})$
+by the first off-diagonal entry of \eqref{eq:exactC}.
+Now \eqref{eq:T} proves \eqref{eq:Tmain}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $\kappa=(\pi-2)(\pi-1)/\pi$. By Lemmas~\ref{lem:heights}
+and~\ref{lem:sum}, we may replace $p$ by $\beta$ at cost $O(R^{-3})$
+when computing the difference with a common denominator. We obtain
+\begin{align*}
+ \rho^{-1}\big(\comb(P)-\kappa\big)
+ &=\lambda+(\pi-8)(1+A)\\
+ &\quad+2(\pi-2)\big(1+A+2B+3\beta A-6\beta^2+2\beta B+B^2/4\big)\\
+ &\quad-4\kappa(1+\beta)(1+\beta+B/2)^2+O(R^{-3})\\
+ &=-\tfrac12(B-B_*)^2+O(R^{-3}).
+\end{align*}
+Indeed the coefficient of $A$ is $\pi-8+2(\pi-2)(1+3\beta)=0$.
+Using $1+\beta=\pi/(2(\pi-2))$ and $B_*=\pi(\pi-3)/(\pi-2)$,
+the coefficients of $B^2,B,1$ are $-1/2,B_*,-B_*^2/2$.
+The square is $O(R^{-4})$ and $\rho=P_0\le1$, proving \eqref{eq:finite}.
+
+For centered wired boxes, \eqref{eq:finite} gives
+$\comb(P^\infty)=\kappa$ by the box limit
+\cite[Theorem~1]{AJ}, with heights shifted down by one.
+It remains to apply \eqref{eq:finite} in $U$. The radius
+$R=\operatorname{dist}(z,\partial U)/(2h)$ works for all sufficiently
+small $h$, independently of the nearest-site choice.
+
+For the convention wiring all steps to exterior lattice sites, these
+exterior sites are connected by grid paths for small $h$. Here are
+details. A compact smooth Jordan boundary has a tubular neighborhood
+in which signed distance, positive outside, is smooth with unit gradient.
+From an exterior site within $3h$ of the boundary, a coordinate step
+with outward directional derivative at least $1/\sqrt2$ increases signed
+distance by at least $h/2$ for small $h$. Repeat to reach distance $3h$
+or more. The exterior at distance at least $3h$ is path connected by
+pushing the exterior collar out along normals. A path there between
+grid sites can be sampled in increments of length less than $h/2$ and
+rounded to nearest grid sites. Consecutive rounded sites differ by at
+most one step per coordinate, and resolving a diagonal into two steps
+keeps the resulting sites outside $U$. Thus we can contract the exterior
+to a sink in a planar drawing, using just a finite connected part that
+contains all outgoing endpoints.
+
+If instead every directed step meeting $\partial U$ is wired, as in
+\cite[\S1]{EJ}, draw the step up to its first boundary hit and contract
+the boundary curve to the sink. The retained grid segments lie in $U$.
+Both drawings give the required planar wiring and intact ball.
+Subtracting the box limit in \eqref{eq:finite} proves the theorem.
+\end{proof}
+
+
+\section*{Provenance of this text}
+
+\begingroup\sloppy\emergencystretch=3em
+\textbf{How the text was produced.} It was written by an AI agent (Astra, GPT-6.3 Astra) run by Ahmed Bou-Rabee, and is dated 27 December 2026.
+
+\textbf{Question and sources.} The question is test C7 in the file \nolinkurl{conjectures/physics-conjectures.md} of the repository.
+
+\textbf{This copy.} The SHA-256 of the source that was reviewed is
+\begin{center}\footnotesize\texttt{dac6df5f3a0f7d2cc84d0c5b454c67fc78466936845a5646a3e1677f5b1797c8}.\end{center}
+This copy differs from it by the comment lines at the top, the label at the top of each page, the notice on page 1, this section, the document data. No theorem and no step of a proof is changed.
+
+\textbf{What has been checked.} The agent that wrote the text checked its own proof. A second AI agent (GPT-6.3 Astra, as referee), which did not write the text, then read the reviewed source and found the proof correct. Its report is in the file \nolinkurl{boundary-heights-check.md} beside this text. No person has verified the proofs.
+
+\textbf{How to cite this text.} Do not cite this text as a paper by Bou-Rabee, who is not its author. Cite it as an AI-generated text, with the repository and the version date:
+\begin{verbatim}
+@misc{ai-boundary-heights,
+  author       = {{AI-generated text, unverified}},
+  title        = {A boundary relation for the square-lattice
+                  sandpile heights},
+  howpublished = {\url{https://github.com/nitromannitol/ARW-Critical}},
+  note         = {Produced with AI agents run by A. Bou-Rabee.
+                  Version of 27 December 2026},
+  year         = {2026}
+}
+\end{verbatim}
+The double braces around the author make BibTeX print it as a single label.\par\endgroup
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{AJ}
+S.~R.~Athreya and A.~A.~J\'arai.
+\emph{Infinite volume limit for the stationary distribution of Abelian
+sandpile models}. \href{https://www.isid.ac.in/~statmath/2003/isid200316.pdf}{ISID/MS/2003/16}.
+\bibitem{EJ}
+M.~W.~Elvidge and A.~A.~J\'arai.
+\emph{Scaling and partial universality of the height zero probability in the
+2D Abelian sandpile}. \arx{2607.26169v1}.
+\bibitem{Jarai}
+A.~A.~J\'arai. \emph{Sandpile models}. \arx{1401.0354v3}.
+\bibitem{JPR}
+M.~Jeng, G.~Piroux and P.~Ruelle.
+\emph{Height variables in the Abelian sandpile model: scaling fields and
+correlations}. \arx{cond-mat/0609284v2}.
+\bibitem{KW}
+R.~W.~Kenyon and D.~B.~Wilson.
+\emph{Spanning trees of graphs on surfaces and the intensity of loop-erased
+random walk on planar graphs}. \arx{1107.3377v2}.
+\bibitem{LP}
+L.~Levine and Y.~Peres. \emph{The looping constant of $\Z^d$}. \arx{1106.2226v3}.
+\bibitem{PW}
+G.~Panova and D.~B.~Wilson. \emph{Pfaffian formulas for spanning tree
+probabilities}. \arx{1407.3748v1}.
+\bibitem{PR}
+A.~Poncelet and P.~Ruelle. \emph{Multipoint correlators in the Abelian
+sandpile model}. \arx{1707.09296v2}.
+\end{thebibliography}
+\end{document}

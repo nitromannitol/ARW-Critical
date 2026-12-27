@@ -1,0 +1,2381 @@
+% produced-by: Astra (Ahmed Bou-Rabee), GPT-6.3 Astra
+% summary: Spinner sandpiles that alternate deterministically between two instructions do not spread to a disk of constant density for the horizontal-vertical and cardinal-diagonal rules, and with independent first instructions they have deterministic limit shapes with straight sides.
+% cites-repo: none
+% Work on the deterministic two-letter question in ARW-Critical.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,booktabs,microtype}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=OliveGreen,urlcolor=MidnightBlue]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Point sources in alternating spinner sandpiles},
+  pdfsubject={Deterministic alternation in four two-letter sandpile models},
+  pdfkeywords={spinner sandpiles, deterministic alternation, limit shape, odometer}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title[Alternating spinner sandpiles]{Point sources in alternating spinner sandpiles}
+\date{27 December 2026}
+\usepackage{eso-pic,xcolor}
+\AddToShipoutPictureBG{\AtPageUpperLeft{\put(\LenToUnit{0.5\paperwidth},\LenToUnit{-0.42in}){\makebox[0pt]{\footnotesize\sffamily\color{red!55!black}AI-generated text, not verified by any person \textbullet\ see page 1 for the notice and for how to cite it}}}}
+\hypersetup{pdftitle={Point sources in alternating spinner sandpiles},pdfauthor={AI-generated text, unverified},pdfsubject={AI-generated, unverified},pdfkeywords={AI-generated, unverified}}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+The homogeneous ellipse theorem for mixing spinner stacks fails for
+deterministic alternation. In the horizontal--vertical and cardinal--diagonal
+models, a bound from a single column contradicts the predicted profile for
+\emph{every} initial field, including stationary random phases. We give the
+actual almost sure limit for independent identically distributed initial
+phases in all four two-letter models by a deterministic equation with a
+finite-volume definition of its operator. The density is nonconstant for
+the two equal-cost models and for all four spatially constant starts.
+Three of the constant-start shapes have straight boundary segments. Both
+equal-cost shapes have straight sides even with independent fair phases.
+The limit equation also works for periodically varying probabilities.
+A single prescribed binary field gives uncountably many subsequential
+mass limits in each of the four menus.
+\end{abstract}
+\maketitle
+\begin{center}
+\fcolorbox{red!55!black}{red!3}{\parbox{0.95\textwidth}{\footnotesize
+\textbf{AI-generated and unverified.} The statements and proofs in this text were written by AI models and have been checked only by AI models. No person has verified the proofs. The text was produced under the direction of Ahmed Bou-Rabee, who ran the AI agents and released the result. Bou-Rabee is not its author and does not take responsibility for its correctness or clarity. Phrases such as ``we prove'' are the models' wording and are claims, not verified results. The section \emph{Provenance of this text} at the end says how the text was produced and what has been checked.\par\smallskip
+\textbf{How to cite this text.} Do not cite this text as a paper by Bou-Rabee. Cite it as follows:\par\smallskip
+{\leftskip=1.5em\relax AI-generated text, unverified. \emph{Point sources in alternating spinner sandpiles.} Produced with AI agents run by A.~Bou-Rabee. Version of 27 December 2026. \url{https://github.com/nitromannitol/ARW-Critical}\par}\smallskip
+A BibTeX entry is in the section \emph{Provenance of this text} at the end.}}
+\end{center}
+
+
+\section{The question and a short disproof}\label{sec:short}
+
+Place $n$ chips at the origin of $\Z^2$. A letter specifies a set of
+destinations, one chip to each. The sets H and V are the two horizontal
+and two vertical nearest neighbors, A their union, B the four diagonals,
+and C the union of A and B. At each site prescribe a first letter and
+alternate the two letters in the chosen menu forever. A firing is legal
+if the current cost, the number of destinations, can be paid. The letter
+changes only upon firing. A phase field is the field of first letters.
+Write $k_n$ for the firing counts, $z_n$ for the final heights and $S_n,V_n$
+for the fired and ever-occupied sites. Use one field for all $n$ unless
+specified otherwise.
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Menu & Costs $c,e$ & $W=\diag(w_1,w_2)$ & Height bound $B_*=e-1$\\
+\midrule
+HV & $2,2$ & $\diag(1,1)$ & 1\\
+AB & $4,4$ & $\diag(3,3)$ & 3\\
+AC & $4,8$ & $\diag(4,4)$ & 7\\
+HA & $2,4$ & $\diag(2,1)$ & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The entries of $W$ are half the sums of squared displacements in one
+\emph{pair} of firings. Levine's project~3 \cite{Levine}
+asks about circularity and homogeneity and introduces local Markov
+chains. Of the five menus, HVA has three letters. The other four are the
+two-letter menus studied here. When the letters at each site are chosen by
+a Markov chain with strictly positive transition matrix, the expected answer is an
+ellipse of constant density. We do not use that statement. Exact
+alternation is the deterministic chain, which we call the flip. We test
+whether the same description extends to it, with independent fair first
+letters and with an arbitrary field of first letters.
+
+Let $s=\sqrt n$, $q(x)=|W^{-1/2}x|$, $D=\sqrt{\det W}$, and for $\rho>0$
+put $r=(\pi D\rho)^{-1/2}$. Measured per firing instead of per pair of firings, $D,q,r$ become
+$D/2,\sqrt2\,q,\sqrt2\,r$. In units of \emph{cycles}, write
+$u_n=k_n/2$, allowing half integers. The proposed extension would give
+the ellipse $\{q<r\}$, mass density $\rho$ there, and $u_n(\lfloor sx\rfloor)/n$
+converging locally uniformly off the pole to
+\begin{equation}\label{eq:profile}
+ U_\rho(x)=
+ \begin{cases}
+ (2\pi D)^{-1}\log(r/q(x))+\rho(q(x)^2-r^2)/4,&0<q(x)<r,\\
+ 0,& q(x)\ge r .
+ \end{cases}
+\end{equation}
+Here $\rho$ would be the limiting stationary mean for addition at uniform
+sites of a wired square. In particular $0<\rho<B_*$. Below we give a
+short independent verification of this strict bound for any subsequential
+stationary mean.
+
+\begin{theorem}[Failure of the extension]\label{thm:short}
+For HV and AB, for every phase field, the proposed set inclusions and
+locally uniform firing profile are incompatible for every $0<\rho<B_*$.
+This holds even on a subsequence and with the field chosen anew for each
+$n$. In fact the weak mass limit $\rho\one_{\{q<r\}}\,dx$ alone is
+impossible in this range.
+\end{theorem}
+
+Here is the entire disproof of the joint assertions. It uses a comparison
+of the kind used for the ordinary sandpile in \cite[\S2]{Kal}.
+Put $w=w_1=w_2=B_*$, and $R=\sqrt w\,r$. For integers $0<j\le X$,
+a firing anywhere in column $X$ implies
+\begin{equation}\label{eq:column}
+ \max_y k_n(j,y)>(X-j)(X-j+1).
+\end{equation}
+In fact put $K(i,y)=(X-i)(X-i+1)$. This is nonnegative and even.
+At these counts, each letter has been used $K/2$ times at each site,
+independently of the phases. Away from the source the resulting height
+is $w$, because the centered second difference of $K/2$ in $i$ is one.
+If the inequality in \eqref{eq:column} fails, on the right of column $j$
+there can be no first firing in excess of $K$. Indeed, at such a firing
+the site's own count is $K$, and incoming deliveries are bounded by those
+at $K$, even from column $j$. Thus the available height is at most $w$,
+one short of the cost. Yet $K(X,y)=0$. This argument applies to every
+finite legal history.
+
+The proposed profile in \emph{individual firings} at Euclidean distance
+$t\in(0,R)$ is
+\[
+ P(t)=\frac{\rho}{w}\left(R^2\log(R/t)+(t^2-R^2)/2\right).
+\]
+It is decreasing there and zero beyond $R$. For $0<a<b<R$, use $j=\lceil as\rceil$
+and $X=\lfloor bs\rfloor$. The inner inclusion gives a firing at $(X,0)$,
+and the outer inclusion keeps the maximizing sites of \eqref{eq:column}
+in a fixed scaled compact annulus. Passing to the limit gives
+$(b-a)^2\le P(a)$. First let $b\uparrow R$ and then $a\uparrow R$.
+Since $P(a)/(R-a)^2\to\rho/w<1$, this is impossible.
+This proves the negative answer for both phase conventions. The
+mass-only assertion follows in Section~\ref{sec:compact}.
+
+\subsection*{An elementary check on the stationary parameter}
+On a wired $m$-square let $L_j$ be the cost times identity minus adjacency
+for letter $j$, with zero exterior, and $L=L_1+L_2$. Let $\sigma$ indicate
+that the current letter is the first in table order. Under stabilization
+the class of $z-L_1\sigma$ in $G=\Z^{m^2}/L\Z^{m^2}$ changes only by the
+added input. Indeed the difference of the two firing multiplicities is
+the initial indicator minus the terminal one. The induced addition chain
+has uniform stationary distribution since the site generators generate
+this finite group. Hence any individual state has stationary mass at most
+$1/\det L$.
+
+For $M=m^2$ we have $(\det L)^{1/M}\ge5/2$. The cycle contains all
+cardinal steps, so it suffices to use the cardinal Laplacian. Its eigenvalues
+are $\lambda_i+\lambda_j$ for $\lambda_i=2-2\cos(\pi i/(m+1))$,
+$1\le i,j\le m$, by the sine basis. The one-dimensional determinant is
+$m+1$, by the tridiagonal recurrence. Convexity of
+$t\mapsto\log(\lambda_i+\exp t)$ gives
+$\prod_j(\lambda_i+\lambda_j)\ge(\lambda_i+1)^m$.
+The product $\prod_i(\lambda_i+1)$ is the determinant with diagonal $3$
+and off-diagonal $-1$. Its successive ratios start at $3$ and evolve by
+$a\mapsto3-1/a$, staying above $5/2$.
+For either $b(z)=z$ or $b(z)=B_*-z$, and $0<t<1$, the stationary
+probability of $\sum b(z_i)\le\delta M$ is consequently bounded by
+\[
+ \left(\frac{2t^{-\delta}}{(5/2)(1-t)}\right)^M.
+\]
+Take $t$ small and then $\delta>0$ small. This proves the strict bounds
+independently of existence or continuity of the stationary limit.
+No assertion concerning fixation is needed here.
+
+\section{What replaces the ellipse}\label{sec:actual}
+
+Here and below a scaled lattice function denotes its piecewise constant
+extension by the coordinatewise floor. Set $\cL=\tr(WD^2)$ and
+$\Phi(x)=(2\pi D)^{-1}\log(1/q(x))$, so $\cL\Phi=-\delta_0$.
+The effective operator $F$ in the next theorem has an independent
+definition by finite signed stabilization on balls, given in
+\eqref{eq:cell}. In particular its definition does not involve taking
+a limit of the original point-source experiment.
+
+\begin{theorem}[Independent first letters]\label{thm:limit}
+For any of the four menus suppose the first letters are independent
+with the same distribution, including a point mass. Define $F$ by
+\eqref{eq:cell}. There is a unique nonnegative compactly supported
+function $U$, with $U(0)=+\infty$, $U-\Phi$ admitting a continuous extension
+to the whole plane with bounded distributional $\cL$, such that
+\begin{equation}\label{eq:obstacle}
+ F(D^2U)=0 \qquad\text{almost everywhere on } O=\{U>0\}.
+\end{equation}
+Set $K=\overline O$ and $f=\cL U+\delta_0$. Then $K$ has a positive
+Lipschitz radial function, $K^\circ=O$, and
+$\tfrac14\one_O\le f\le B_*\one_O$ almost everywhere. Almost surely
+\[
+ n^{-1}u_n(\lfloor s\cdot\rfloor)\longrightarrow U
+ \quad\text{in }L^1(\R^2)\text{ and locally uniformly off }0,
+ \qquad
+ n^{-1}\sum_x z_n(x)\delta_{x/s}\ \Longrightarrow\ f\,dx .
+\]
+For every $0<\eps<1$, almost surely eventually
+\[
+ (1-\eps)sK\cap\Z^2\ \subset S_n\ \subset V_n\
+       \subset (1+\eps)sK .
+\]
+In particular the limiting mean per fired site is $1/|K|$, with $|K|$
+denoting area.
+\end{theorem}
+
+\begin{theorem}[Further failures]\label{thm:more}
+\leavevmode
+\begin{enumerate}
+\item For HV and AB with any i.i.d.\ first-letter law, $f$ is not
+constant on $O$. The same holds for all four menus with either spatially
+constant first letter, and for laws sufficiently close to either
+constant choice as shown in Corollary~\ref{cor:continuity}.
+\item For spatially constant first letters, $K$ has straight boundary
+segments in HV, AB and HA. Their normals can be taken to be diagonal in
+HV, both axial and diagonal in AB, and vertical in HA. The axial
+AB conclusion holds for
+every i.i.d.\ first-letter law. In HV every nondegenerate i.i.d.\
+first-letter law gives axial straight boundary segments.
+\item There exists a single prescribed binary field, indicating the
+first or second letter in table order, such that in \emph{each} menu
+the rescaled mass measures have uncountably many distinct subsequential
+weak limits.
+\end{enumerate}
+\end{theorem}
+
+We distinguish these conclusions. In particular the equation specifies
+the shape and density for fair HA and AC without deciding whether they
+simplify to the proposed formula. Nonconstant density by itself does
+not decide circularity, nor does it decide equality of the \emph{average}
+with a stationary parameter.
+
+\subsection*{Relation to earlier work}
+Dhar \cite[\S5.2]{Dhar} describes the periodic horizontal--vertical
+rule. Fey-den Boer and Redig \cite[\S2.3, Figure 2]{FR} discuss related double
+routers. The two parts of Liang's Conjecture~27 \cite[pp.~98--99]{Liang}
+distinguish alternating and independently resampled instructions. The
+disk prediction there concerns the resampled rule. For alternation
+Liang asks about weak convergence for ergodic initial states. Our
+i.i.d.\ result does not cover all ergodic fields. In particular a
+globally continuous representative for the limiting height is impossible
+here because of the positive lower bound up to the boundary.
+The local central limit
+argument for occupation counts of a Markov stack is unavailable at the
+flip, where the difference of the two counts has absolute value at most one.
+
+For the deterministic limit we use the comparison principle of
+Pegden and Smart \cite[Propositions 2.4--2.5]{PS}, as in the theory of
+random sandpiles \cite{BR}. We use a signed ball comparison, a
+geometric argument across scales and a backward
+tracing of labels, all given below. In this problem the letters
+need not have the same cost or displacement set. Two features make
+the argument work. Affine changes by whole cycles are exact. A change
+in one column of phases is absorbed by an explicit correction with
+linear growth. The tests for straight sides adapt the sector and
+triangle arguments of \cite[\S3]{Kal}.
+
+
+\section{Deterministic comparisons}\label{sec:comparisons}
+
+For each letter let $E_j$ be its set of steps. Now use the
+positive-second-difference convention
+\[
+ \Delta_j v(x)=\sum_{\xi\in E_j}(v(x+\xi)-v(x)),\qquad
+ \Delta_*=\Delta_1+\Delta_2.
+\]
+Thus $-\Delta_*$ with zero exterior was $L$ above. For $k\in\Z$,
+the number $N_j(k)$ at a site counts uses through $k$, extended to
+negative indices by alternation, so $N_j(0)=0$ and
+$N_j(k+2)=N_j(k)+1$. Each $N_j$ is nondecreasing. It depends on the
+site's phase. For counts in cycles $v=k/2$, put
+$\delta_j=N_j(2v)-v$, so $|\delta_j|\le1/2$. With input $b$ the height
+computed from the counts is
+\begin{equation}\label{eq:balance}
+ z=b+\Delta_*v+E,\qquad E=\Delta_1\delta_1+\Delta_2\delta_2 .
+\end{equation}
+This follows because the step sets are symmetric. A supersolution
+has values in $\tfrac12\Z$ and has $z$ strictly below the cost of the
+next letter everywhere under test. There is no lower test on $z$.
+On a finite set we specify counts on the exterior layer of neighbors,
+called the collar. We always specify phases there as well.
+
+\begin{lemma}[Least counts]\label{lem:least}
+On a finite set with fixed integer input and prescribed half-integral
+collar values there is a least signed supersolution. It has $0\le z\le B_*$,
+is nondecreasing in the input and collar, and restricts to the least
+signed solution on every subset with its actual collar values.
+Adding an integer affine function to the collar adds that function
+to the solution. For nonnegative input and nonnegative collar, ordinary
+legal stabilization gives the least nonnegative supersolution and has
+the same order and restriction properties. On the plane the point-source
+stabilization is finite and independent of order for every field.
+\end{lemma}
+
+\begin{proof}
+The killed $-\Delta_*$ is positive definite with nonnegative inverse,
+by the Dirichlet form and the maximum principle using the cardinal
+steps. The error $E$ in \eqref{eq:balance} is bounded by a menu constant.
+Hence every supersolution is bounded below on a fixed set by applying
+that inverse, and large positive multiples of its row sums rounded to
+integers give supersolutions. Pointwise minima preserve the upper test,
+since at a retained count only incoming deliveries can decrease.
+Discreteness gives the least vector. A negative height there would allow
+one fewer firing at that site, since undoing it adds exactly the new
+cost. Monotonicity follows from the same incoming comparison.
+Replacing the counts on a subset by smaller admissible ones would give
+a smaller supersolution on the original set. An integer affine change
+adds the same number of uses of each letter at each site and has zero
+cycle difference, so the signed comparison works both ways.
+
+For ordinary counts exterior deliveries can be supplied initially.
+No legal history can first exceed a nonnegative supersolution, by the
+incoming comparison. A finite set therefore stabilizes and the terminal
+counts are least. For the whole plane, label the $n$ chips and trace a
+visited chip backwards. Whenever any output of a firing is being traced,
+replace the traced outputs of that firing by all its inputs and retain the
+other traced chips. The traced chips are distinct and simultaneous.
+If their number does not increase, the convex hull cannot expand because
+the common input location is the average of all the outputs. Otherwise
+the maximum sup distance from the visit increases by at most one.
+All traced labels started at zero, so every visit is within sup distance
+$n-1$ of zero. Each firing increases the sum of squared Euclidean
+distances by at least two. Thus any legal history must stop after
+boundedly many steps, and the first-excess argument gives uniqueness.
+\end{proof}
+
+\begin{lemma}[Local mass and growth]\label{lem:growth}
+On each $2$ by $2$ square in a signed least solution the total height
+is at least one. This also holds in an ordinary pile if all four sites
+have fired. There are constants $m_0,C,\gamma>0$, depending only on
+the menu, such that, in a point-source stabilization, if $u_n(x)=m\ge m_0$
+and $|x|>C\sqrt m$, some $y$ with $|x-y|\le C\sqrt m$ satisfies
+$u_n(y)>(1+\gamma)m$.
+\end{lemma}
+
+\begin{proof}
+At each site of the small square its previous letter sends at least
+one chip within the square. Select one such arrow per site. If all
+heights are zero, reverse one firing at every site on a directed cycle
+of the arrows. Each reversed site regains the cost of its new current
+letter and loses at least one incoming chip. This contradicts leastness.
+
+For a Euclidean lattice ball $B_l=\{|i|<l\}$ let $v$ be a signed solution
+with zero input and constant integer collar $b$. Since
+$|\Delta_* v|\le C_0$ and $\Delta_* |i|^2=2\tr W$, comparison with
+quadratics gives
+\begin{equation}\label{eq:ballbound}
+ |v(i)-b|\le C_1((l+2)^2-|i|^2)\qquad(i\in B_l).
+\end{equation}
+We claim $v(0)\le b-\kappa l^2$ for all sufficiently large $l$, uniformly
+in the phases. Average \eqref{eq:balance} over translates by
+$\{0,\ldots,H-1\}^2$ with a fixed large even $H$. The averaged $z$
+is at least $1/4$ when that square is inside the ball. The averaged
+$E$ is bounded in absolute value by $C/H$, by cancellation except at
+the edges. Hence the average $\bar v$ satisfies
+$\Delta_*\bar v\ge1/8$ in $B_{l-3H}$. Its collar values there are at
+most $b+C_H l$ by \eqref{eq:ballbound}. Subtract
+$|i|^2/(16\tr W)$ and apply the maximum principle. This bounds
+$\bar v(0)$ by $b-c_1 l^2$ for large $l$. To transfer this estimate
+to $v(0)$, use $v\le b$ throughout the ball, since
+the constant $b$ itself is a supersolution.
+Some site within distance $2H$ has deficit at least $c_1 l^2$.
+For the nonnegative deficit $b-v$ its weighted neighbor sum is at most
+$(c+e)(b-v)+C_0$. Along a bounded path of cardinal steps this transmits
+a fixed fraction of that deficit to the center for large $l$.
+
+Take $l=\lfloor\alpha\sqrt m\rfloor$ with $\alpha>0$ sufficiently small
+in \eqref{eq:ballbound}, and $b=\lceil(1+\gamma)m\rceil$ with
+$\gamma>0$ sufficiently small relative to $\kappa\alpha^2$.
+The signed comparison solution is nonnegative throughout and is
+strictly below $m$ at its center for large $m$. If the translated ball
+misses zero and all collar values of $u_n$ are at most $(1+\gamma)m$,
+ordinary comparison contradicts $u_n(x)=m$. Increase $C,m_0$ as needed.
+\end{proof}
+
+\begin{lemma}[Visits force large counts]\label{lem:visit}
+There are constants $C_3,c_3>0$ with the following property. If $x$
+is visited, $l\ge C_3$ and $|x|\ge 2l$, then
+$\max_{|y-x|\le l}u_n(y)\ge c_3 l^2$.
+\end{lemma}
+\begin{proof}
+First use a fixed large square $\{|y-x|_\infty<L\}$, away from the source.
+If all collar counts are below $m_0$ cycles, at most $h=16\lceil m_0\rceil$
+chips per inner boundary site can enter. Supply them there initially and
+replay all interior firings, killing at exits. A visit to $x$ persists
+in this replay. The sum over the chips of $L-|y-x|_\infty$ cannot
+increase, by concavity with zero value at the exit layer. Initially
+it is at most $8Lh$. Trace the visit backwards in the replay up to
+the first time a traced chip is at distance $\lfloor L/2\rfloor$ in
+sup norm. At that time there are at least $\lfloor L/2\rfloor+1$ traced
+chips, all within that distance, by the argument of Lemma~\ref{lem:least}.
+Their sum alone is at least $L^2/4$, a contradiction for $L>32h$.
+Hence at bounded distance a count reaches $m_0$.
+
+Use Lemma~\ref{lem:growth} repeatedly until a count is at least
+$c_3 l^2$. Including the step to the first such count, the sum of step
+lengths is at most $C\sqrt{c_3}l/(1-(1+\gamma)^{-1/2})$.
+Choose $c_3$ small and $C_3$ large so that this and the initial bounded
+distance total less than $l$ and each growth test misses the source.
+Strict geometric increase in a finite pile forces the stopping condition.
+\end{proof}
+
+\begin{lemma}[Changing phases]\label{lem:column}
+If two phase fields differ on one vertical line, the corresponding
+least signed counts with the same data in a ball or square of radius
+$R\ge1$ differ by at most $C R$. This includes changes on the collar.
+The assertion also holds for ordinary counts.
+\end{lemma}
+
+\begin{proof}
+Suppose the line is $i_1=h$ and meets the domain or its collar, and use
+centered coordinates. For fixed counts the change in $z$ and in the
+next cost is bounded independently of the counts and is supported on
+$|i_1-h|\le1$. To an old solution, including its collar, add the
+nonnegative integer function
+\[
+ p(i)=J\sum_{j=h-1}^{h+1}\big(2R+6-|i_1-j|\big)
+\]
+with integer $R$ (round it up if necessary) and fixed large integer $J$.
+The additional change in the balance is exactly
+$\Delta_*p=-2Jw_1\one_{\{|i_1-h|\le1\}}$. This gives a supersolution for
+the new field with dominating collar. Use leastness and interchange
+the fields. This estimate adds over changed columns.
+\end{proof}
+
+
+\section{Compactness for arbitrary fields}\label{sec:compact}
+
+No stationarity or independence is used in this section. We include the
+estimates on a correction to the counts, since we will need a bound on
+its first differences even when the phases vary rapidly.
+
+\begin{lemma}[Potential and correction]\label{lem:kernel}
+There is a potential $A$ on the lattice with $\Delta_* A=\one_{\{0\}}$
+and
+\[
+ A(i)=\frac{\log q(i)}{2\pi D}+\kappa_0+o(1)\qquad (|i|\to\infty).
+\]
+For a point-source pile let $M=1+\max_{i\in V_n}|i|_\infty$.
+With $E$ as in \eqref{eq:balance}, put $P=A*E$ and $w=u_n+P$.
+Then for either coordinate first difference $D_i$,
+\[
+ \|P\|_\infty\le CM,\qquad \|D_i P\|_\infty\le C,\qquad
+ \Delta_* w=z_n-n\one_{\{0\}} .
+\]
+For $T>0$ set $A_T=(2\pi D)^{-1}\log T+\kappa_0-A$. Then
+\begin{equation}\label{eq:rep}
+ w=n A_T-A_T*z_n .
+\end{equation}
+\end{lemma}
+\begin{proof}
+On the torus $[-\pi,\pi]^2$ set
+$p_j(\theta)=\sum_{\xi\in E_j}(1-\cos(\xi\cdot\theta))$ and
+$p=p_1+p_2$. The cardinal steps give $p\asymp|\theta|^2$, and
+$p=\theta^TW\theta+O(|\theta|^4)$. Take
+\[
+ A(i)=(2\pi)^{-2}\int_{[-\pi,\pi]^2}
+       \frac{1-\cos(i\cdot\theta)}{p(\theta)}\,d\theta .
+\]
+Applying $\Delta_*$ gives the asserted point mass. Replacing $1/p$,
+extended by zero, by $e^{-a}/a$ on $\R^2$, $a=\theta^TW\theta$,
+changes the integral by a constant plus $o(1)$ by integrability of
+the difference and the Riemann--Lebesgue lemma. Integrating
+$e^{-a}/a=\int_1^\infty e^{-ta}\,dt$ against the numerator by Gaussian
+integration gives
+\[
+ (4\pi D)^{-1}\int_1^\infty(1-e^{-q(i)^2/(4t)})\,\frac{dt}{t}.
+\]
+Substitution of $q(i)^2/(4t)$ gives the asymptotic.
+
+We have $P=\sum_j(\Delta_j A)*\delta_j$ and $\Delta_j A$ has Fourier
+coefficients given by the multiplier $p_j/p$, in the sense that the
+lattice kernel is its inverse transform. This ratio is bounded. Thus
+$\Delta_j A$ is square summable and the first bound follows by
+Cauchy--Schwarz since $\|\delta_j\|_2\le CM$. For the second bound,
+the multiplier $(e^{\mathrm i\theta_i}-1)p_j/p$ has derivatives of
+order $m$ bounded near zero by $C_m|\theta|^{1-m}$. Use a smooth
+partition into dyadic annuli of radius $\lambda=2^{-k}$ near zero,
+obtained by differencing rescaled smooth cutoffs. The contribution
+of one annulus to the inverse transform at $x$ is bounded by
+$C\lambda^3(1+\lambda|x|)^{-4}$, using the absolute integral or four
+integrations by parts in a largest coordinate of $x$. Its $\ell^1$
+norm is $O(\lambda)$. The remaining smooth periodic part has summable
+coefficients as well. This proves the first difference bound against
+bounded $\delta_j$. Finally $A*(\Delta_*u_n)=u_n$ by finite support,
+so $u_n+P=A*(z_n-n\one_{\{0\}})$. Conservation gives \eqref{eq:rep}.
+\end{proof}
+
+\begin{proposition}[Subsequential limits]\label{prop:compact}
+There is a uniform $C$ with $M\le C\sqrt n$. Along any subsequence
+on which $n^{-1}\sum z_n(i)\delta_{i/s}$ converges weakly, the limit
+is $f\,dx$ with $0\le f\le B_*$, $\int f=1$. Put
+\begin{equation}\label{eq:potential}
+ U=\Phi-\Phi*f,\qquad U(0)=+\infty,\qquad O=\{U>0\},\qquad K=\overline O.
+\end{equation}
+Then $U$ is nonnegative and compactly supported, $U-\Phi$ is $C^1$,
+$\cL U=f-\delta_0$, and $n^{-1}u_n(\lfloor s\cdot\rfloor)$ converges
+to $U$ locally uniformly off zero and in $L^1$. We have
+\begin{equation}\label{eq:lower}
+ \tfrac14\one_O\le f\le B_*\one_O\quad\text{almost everywhere}.
+\end{equation}
+Every compact subset of $O$, scaled by $s$ and intersected with the
+lattice, eventually fires. The greatest scaled distance of visits from
+$K$ tends to zero.
+\end{proposition}
+\begin{proof}
+For $|i|\le C'T$ and $T\ge1$ we have
+\[
+ A_T(i)=\frac1{2\pi D}\log\frac{T}{1+|i|}+O(1).
+\]
+Use $T=M$ in \eqref{eq:rep}. When $M/2\le |i|\le 2M$,
+$A_M(i)$ is bounded and $A_M(i-j)$ is bounded below on the support
+of $z_n$. It follows that $u_n(i)\le Cn+CM$ there. For $M$ large
+use Lemma~\ref{lem:visit} at a farthest visit in sup norm with
+$l=\lfloor M/4\rfloor$. It gives $cM^2\le Cn+CM$, as required.
+
+Consequently the measures are relatively compact. The height bound
+and Riemann sums give the density bound. Use $T=s$ in
+\eqref{eq:rep}. The first term after scaling converges to $\Phi$ off
+zero, uniformly on compact subsets there. In the convolution we may
+discard a ball of scaled radius $\eta$ about the singularity at cost
+$O(\eta^2(1+|\log\eta|))+o(1)$, uniformly for the center in any
+bounded set. Indeed sum the logarithmic bound over lattice shells,
+using $z_n\le B_*$. The same integral bound holds in the limit.
+With a continuous cutoff the convergence of the convolution is
+uniform on compact sets by weak convergence and equicontinuity of
+the translates of the truncated continuous kernel. Moreover
+$\|P\|_\infty/n=O(1/s)$. This proves local convergence off zero and
+divergence to $+\infty$ along points tending to zero, even at the
+source. The same logarithmic sum near the pole and confinement give
+$L^1$ convergence. The limit has the asserted sign and support.
+Since $\nabla\Phi$ is locally integrable, its convolution against
+bounded compactly supported $f$ is continuous. This proves the
+regularity and the equation follows by taking $\cL$.
+
+Inner firing follows at once, including near zero. Tiling interior
+squares by $2$ by $2$ squares and using Lemma~\ref{lem:growth} gives
+$f\ge1/4$ almost everywhere in $O$. We use the elementary regularity
+statement of \cite[Proposition 2.4]{PS} after the linear change
+$x=W^{1/2}y$. A continuous function with bounded distributional
+Laplacian is twice differentiable almost everywhere, with the
+prescribed trace there. At a density point of the zero set where $U$
+is twice differentiable its Hessian is zero. Indeed the linear term
+vanishes by nonnegativity and any nonzero quadratic term would exclude
+a cone from the zero set at all small scales. This proves
+\eqref{eq:lower}. Finally, a visit a fixed positive scaled distance
+from $K$ yields, by Lemma~\ref{lem:visit} with $l$ a small fixed
+multiple of $s$, a count at least a fixed positive multiple of $n$
+a positive scaled distance from $K$. This contradicts local convergence
+and confinement.
+\end{proof}
+
+\begin{corollary}\label{cor:homogeneous}
+If $f$ is constant almost everywhere on $O$, then $U=U_\rho$ and
+$f=\rho\one_{\{q<r\}}$ for that constant $\rho$. Conversely this mass
+limit forces the same $U$ and the set inclusions of the proposed
+extension.
+\end{corollary}
+\begin{proof}
+The profile \eqref{eq:profile} has zero normal derivative at $q=r$
+and $\cL U_\rho=\rho\one_{\{q<r\}}-\delta_0$. If $f=\rho\one_O$,
+then $U-U_\rho$ extends continuously across the pole and is subharmonic
+for $\cL$ on its positive set, including at zero if appropriate.
+Apply the maximum principle and interchange the functions. Conversely
+equality of the two mass measures already gives equality of the
+profiles, by compact support and harmonicity of the difference.
+Proposition~\ref{prop:compact} gives both inclusions for an ellipse.
+This completes Theorem~\ref{thm:short}.
+\end{proof}
+
+
+\section{Identification for independent first letters}\label{sec:limit}
+
+Fix any common law for the phases, sampled independently at distinct
+sites. We give the construction and proof. In particular we will
+only take expectations of finite problems.
+
+\subsection{The operator}
+For a symmetric real $2$ by $2$ matrix $A$, let
+$Q_A(x)=x^TAx/2$. Write $v_{l,A}$ for the least signed solution with
+zero input on $B_l$, integer collar $\lfloor Q_A\rfloor$ in cycles,
+and the sampled field on the ball and its collar. For positive integers
+$l$ put
+\begin{equation}\label{eq:cell}
+ F_l(A)=l^{-2}\E v_{l,A}(0),\qquad F(A)=\lim_{l\to\infty}F_l(A).
+\end{equation}
+This is a finite prescription at each $l$. For example the signed
+problem can be solved by bounded search using \eqref{eq:quadbound}
+below.
+
+\begin{proposition}\label{prop:F}
+The limit in \eqref{eq:cell} exists locally uniformly, with error
+$O(l^{-1/4})$ on bounded sets. The operator $F$ is nondecreasing in
+the positive semidefinite order, is $1/2$-Lipschitz in operator norm,
+and satisfies
+\[
+ F(A+t I)=F(A)+t/2,\qquad F(0)<0 .
+\]
+Almost surely for each rational symmetric $A$ the center value in
+each translated ball $x+B_l$, with collar
+$a+p\cdot i+\lfloor Q_A(i)\rfloor$ at $x+i$, equals
+$a+l^2 F(A)+O_A(l^{7/4})$ for all sufficiently large $l$,
+simultaneously for $|x|\le l^4$, $a\in\Z$ and $p\in\Z^2$.
+\end{proposition}
+\begin{proof}
+As in \eqref{eq:ballbound}, $|\Delta_* (v_{l,A}-Q_A)|\le C_A$
+gives
+\begin{equation}\label{eq:quadbound}
+ |v_{l,A}(i)-Q_A(i)|\le 1+C_A((l+2)^2-|i|^2)
+ \qquad(i\in B_l).
+\end{equation}
+The constants here and in the scale comparisons are uniform for bounded
+$A$. For the random deviation, reveal the $O(l)$ independent columns.
+By Lemma~\ref{lem:column} the differences in the martingale of
+conditional expectations of $v_{l,A}(0)$ have absolute value at most
+$Cl$. A centered variable in $[-b,b]$ has exponential moment at
+$\lambda$ bounded by $\cosh(\lambda b)\le e^{\lambda^2 b^2/2}$,
+by convexity and the series. Iterating conditionally and optimizing
+the exponential bound gives
+\[
+ \Prob\big\{|v_{l,A}(0)-l^2 F_l(A)|>l^{7/4}\big\}
+ \le 2e^{-c_0\sqrt l}.
+\]
+For each fixed $A$ the same estimate holds simultaneously at all
+centers within $l^4$ with failure probability at most
+$C l^8 e^{-c_0\sqrt l}$. Integer affine shifts change the answer
+exactly by the shift at the center.
+
+Take $l^2\le N\le l^4$ and $v=v_{N,A}$. For bounded $t$, consider a
+maximum on $B_N$ of
+\[
+ v(i)-Q_A(i)-t(N^2-|i|^2).
+\]
+At a maximizer $x$ with $|x|\le N-2l$ the collar of $x+B_l$ satisfies
+\[
+ v(x+i)\le v(x)+((A-2tI)x)\cdot i+Q_A(i)-t|i|^2 .
+\]
+Choose the nearest integer slope. Since $l\le |i|<l+2$ there, one
+can majorize this collar by a test from the proposition with integer
+constant $a=v(x)-tl^2+O_A(l)$, allowing for all rounding. Restriction
+and comparison therefore yield, on the simultaneous event,
+\[
+ v(x)\le a+l^2F_l(A)+l^{7/4}
+ \quad\Longrightarrow\quad t\le F_l(A)+l^{-1/4}+O_A(l^{-1}).
+\]
+A minimum gives $t\ge F_l(A)-l^{-1/4}-O_A(l^{-1})$. For
+$t=F_l(A)+2l^{-1/4}$ at the maximum and $t=F_l(A)-2l^{-1/4}$ at
+the minimum, both extrema must be in the outer strip for large $l$.
+There \eqref{eq:quadbound} at scale $N$ costs $O_A(Nl)$. Combining,
+\[
+ |v(i)-Q_A(i)-F_l(A)(N^2-|i|^2)|\le C_A N^2 l^{-1/4}
+ \qquad(i\in B_N).
+\]
+At zero take expectations, using \eqref{eq:quadbound} on failure.
+Thus $|F_N(A)-F_l(A)|\le C_A l^{-1/4}$. For any $N\ge l^2$ go up
+through $l,l^2,l^4,\ldots$ to $r$ with $r^2\le N\le r^4$ and use
+the last comparison to $N$. Summing gives the same order of error.
+This is a uniform Cauchy estimate on every bounded matrix set.
+Summability of the deviation probabilities and countable intersection
+now give the asserted center estimates.
+
+Order follows from the collars. Replacing $A$ by $A+tI$ changes
+the collar by $tl^2/2+O_t(l+1)$, so bounding it by integer translates
+gives the shift identity. Order and the shift give the Lipschitz
+constant. The signed drop proved in Lemma~\ref{lem:growth} gives
+$F(0)<0$.
+\end{proof}
+
+\subsection{The equation and uniqueness}
+Work on the event of Proposition~\ref{prop:F}, on any convergent
+subsequence of Proposition~\ref{prop:compact}. Fix $x\in O\setminus\{0\}$
+where $U$ has a second order expansion, with Hessian $A$. Take $y$
+a lattice site nearest $sx$, $l=\lfloor\delta s\rfloor$ for small
+$\delta>0$. For large $s$ the ball $y+B_l$ misses the source and
+the actual collar counts are at least $s^2 U(x)/2$. Their signed
+solution is nonnegative, by comparison with the rounded-down constant
+minimum and \eqref{eq:ballbound}, if $\delta$ is small enough.
+It therefore coincides with the ordinary restriction by leastness.
+
+Given a rational symmetric matrix $A'$ near $A$, bracket the actual
+collar by two of the tests of Proposition~\ref{prop:F}, using this
+matrix and the nearest integer slope to $s\nabla U(x)$. The two
+integer constants can be chosen within
+\[
+ s^2\!\left(o_\delta(\delta^2)+C\|A-A'\|\delta^2+o_s(1)\right)
+       +O_x(s+1)
+\]
+of $u_n(y)$. This follows by the expansion on the scaled collar
+and local uniform convergence, keeping $\delta$ fixed first.
+The center lies between the responses. Subtract $u_n(y)$ and divide
+by $l^2$. Let $s\to\infty$, then $\delta\downarrow0$, then $A'\to A$.
+This gives $F(A)=0$. The single probability-one event covers every
+such point and subsequence. By the regularity used in
+Proposition~\ref{prop:compact} we obtain \eqref{eq:obstacle}.
+
+We detail the continuum comparison. Suppose $v_1,v_2$ are twice
+differentiable almost everywhere, $w=v_1-v_2$ is continuous with
+locally bounded distributional $\cL$, and
+\[
+ F(D^2v_1)\ge F(D^2v_2)\quad\text{a.e.\ on }\{w>0\}.
+\]
+A positive value of $w$ is impossible if all its strictly positive
+superlevel sets $\{w\ge h\}$ are compact in the domain. Indeed fix
+$0<h<\sup w$. After the linear coordinate change for $\cL$, use
+\cite[Proposition 2.5]{PS} on a large ball with $h+\chi(w-h)$,
+extended by $h$, where $0\le\chi\le1$ is a smooth cutoff supported
+in the domain and one near $\{w\ge h\}$. The distributional
+Laplacian is bounded there, since $w$ is locally $C^1$ by the
+logarithmic potential representation up to a harmonic function.
+We get a set of positive measure above $h$ with strictly negative
+definite Hessian, a property unchanged by the coordinate change.
+There $F(D^2v_1)<F(D^2v_2)$ at common points of twice differentiability,
+by order and the identity for shifts by $tI$. This is a contradiction.
+
+For two candidates in Theorem~\ref{thm:limit}, cancel their poles in
+the difference. Wherever the first is greater it has operator value
+zero almost everywhere and the second has value zero or $F(0)<0$,
+since a nonnegative function has zero Hessian almost everywhere on
+its zero set as above. Comparison both ways proves uniqueness.
+It follows that the limits are deterministic and convergence along
+the entire sequence holds almost surely.
+
+\subsection{Geometry and symmetries}\label{sub:geometry}
+For $1<t\le2$ put $U_t(x)=t^2 U(x/t)$. This solves the same equation
+on its positive set away from its pole. On a sufficiently small
+sphere $|x|=b$ the derivative
+\[
+ \partial_t U_t(x)=t(2U(y)-y\cdot\nabla U(y)),\qquad y=x/t,
+\]
+is bounded below by a strictly positive constant for all $1\le t\le2$,
+by the logarithmic singularity and the $C^1$ remainder.
+The gradient bound on a fixed annulus now gives, for some $0<a<b/2$,
+\[
+ U_t(x-z)\ge U(x)\qquad (|x|=b,\ |z|\le a(t-1)).
+\]
+Choose $b$ with $B_{2b}\subset O$ in continuum notation. Comparison
+extends the inequality to the exterior since both poles are inside.
+Inside the sphere $U_t(x-z)>0$. Thus $O+\overline B_{a(t-1)}\subset tO$
+and by approximation
+\begin{equation}\label{eq:collar}
+ K+\overline B_{a(t-1)/2}\subset tO .
+\end{equation}
+Repeated contractions put the open radial segments to all points of
+$K$ in $O$. If $R(\theta)$ is the farthest radius in unit direction
+$\theta$, it is bounded above by some $L$ and bounded away from zero.
+For nearby $\theta,\theta'$ take $t=1+2L|\theta-\theta'|/a$ in
+\eqref{eq:collar}. We get $R(\theta)\le tR(\theta')$ and the reverse
+with directions interchanged. This proves Lipschitz continuity,
+$K^\circ=O$ and zero boundary area. Proposition~\ref{prop:compact}
+and \eqref{eq:collar} give the inclusions. Counting lattice sites and
+using conservation gives the mean in Theorem~\ref{thm:limit}, completing
+its proof.
+
+We record additional symmetries used below. The operator is invariant
+under conjugation by either coordinate reflection because the steps
+and the phase law are. The same holds for interchange of coordinates
+in AB and AC, and in HV for fair phases. In any of the four menus the
+two constant starting phases give the same $F$. To see this, shift
+the first stack choice by one firing everywhere. Adding that firing
+to the counts throughout, including the collar, contributes zero net
+height because the extra letter is spatially constant. This bijects
+the signed tests with a half-cycle collar shift. Bracketing by zero
+and one whole cycle of shift costs at most one at the center. Thus
+coordinate exchange also preserves $F$ for constant HV phases.
+
+Each of these symmetries preserves $U$ by uniqueness. In addition
+$U$ is nonincreasing away from the symmetry line on perpendiculars
+to it. In fact reflect in any parallel line at positive distance
+from the pole, and on the half-plane away from zero compare $U$
+with its reflection. On the line they agree and near the reflected
+pole the reflected function dominates. Exterior comparison, removing
+a small disk around this pole, proves the assertion. In particular
+the maximum on a line of fixed first or second coordinate occurs on
+the corresponding axis. For constant HV phases the maximum at fixed
+$x_1+x_2$ occurs at $x_1=x_2$.
+
+
+\section{Tests for homogeneity}\label{sec:density}
+
+We prove the first part of Theorem~\ref{thm:more}. There are two
+different issues. A global comparison excludes densities below a
+threshold. A local integer test excludes the remaining interval.
+
+\subsection{Global tests}
+By Corollary~\ref{cor:homogeneous} we need only test \eqref{eq:profile}.
+For HV and AB, Theorem~\ref{thm:short} leaves only $\rho=B_*$.
+For constant HA and AC phases, we may take the more expensive letter
+first by Section~\ref{sub:geometry}. Write $T(j)=j(j+1)/2$.
+Use the following integer cycle counts $v$, with zero input, as
+supersolutions on the entire lattice.
+\begin{itemize}
+\item In HA take $v(i)=3T(i_2)$. The height is $3$.
+\item In AC take $v(i)=a(i_1+i_2)$ where $a$ is an integer sequence
+with second differences $d_j=a(j-1)+a(j+1)-2a(j)$ repeating $1,1,0$.
+Choose $a(0)=a(1)=0$ and extend by the recurrence in both directions.
+The height at level $j$ is $6d_j+d_{j-1}+d_{j+1}\le7$.
+\end{itemize}
+These have $v=Q_M+O(1+|i|)$ for a positive semidefinite rank-one
+matrix $M$ with $\tr(WM)=3$ and $16/3$, respectively. Indeed
+$a(j)=j^2/3+O(1+|j|)$ by summing the periodic differences.
+
+Such a test excludes $D^2U(x)<M$ in the strict matrix order at a
+twice differentiable positive point off the pole. Take a quadratic
+of Hessian $M$ with the value and gradient of $U$ at $x$. On a
+sufficiently small sphere about $x$ it exceeds $U$ by a positive
+margin. Lower its constant slightly, still keeping it positive on
+the closed ball and above $U$ on the sphere, and now strictly below
+$U$ at $x$. The lattice test $v$ plus an integer affine shift,
+rounding the scaled linear and constant coefficients, approximates
+this quadratic uniformly there after division by $s^2$, with error
+$O(1/s)$. It is a nonnegative supersolution on the scaled ball for
+large $s$ and dominates the actual collar. This contradicts
+comparison at the center.
+
+In coordinates $y=W^{-1/2}x$ the inner radial and tangential second
+derivatives of $U_\rho$ are
+\begin{equation}\label{eq:hessian}
+ \rho/2+(2\pi D|y|^2)^{-1},\qquad
+ \rho/2-(2\pi D|y|^2)^{-1}.
+\end{equation}
+Take the radius along the positive eigendirection of $W^{1/2}MW^{1/2}$.
+Just inside the boundary the tangential second derivative is strictly
+negative and the radial second derivative approaches $\rho$. Thus
+$\rho<\tr(WM)$ is impossible.
+
+
+For clarity, these global tests already rule out the wired prediction
+for constant starts in both unequal-cost models, without the finite
+inequalities below. For HA this follows from the strict bound of
+Section~\ref{sec:short}. In AC we also have
+\begin{equation}\label{eq:acstat}
+ \limsup_{m\to\infty}\E_{\rm wired}\left[m^{-2}\sum_i z_i\right]
+   \le \log_2(270/7)<16/3 .
+\end{equation}
+Indeed for positive definite matrices of size $M$ the map
+$A\mapsto(\det A)^{1/M}$ is superadditive. For $A+B$, factor out $A$
+and use convexity of $\log(1+e^t)$ on the logs of the eigenvalues
+of $A^{-1/2}BA^{-1/2}$. The paired AC matrix is the sum of two
+cardinal Laplacians and the Laplacians along the two diagonal
+directions. Each direction alone has positive integer determinant
+by decomposition into killed paths. Thus $(\det L)^{1/m^2}\ge
+2(5/2)+2=7$ by Section~\ref{sec:short}. The sum of $2^z$ over all
+possible local stable pairs (height, next letter) is
+$(2^4-1)+(2^8-1)=270$. Using the single-state probability bound of
+Section~\ref{sec:short}, the chance of mean at least $h$ is at most
+$(270/(7\cdot2^h))^{m^2}$. This proves \eqref{eq:acstat}.
+
+
+
+\subsection{A density defined by the ball problems}
+The identification has a useful equivalent form. Write
+\[
+ g(A)=\tr(WA)-2\tr(W)F(A).
+\]
+This is the limiting density in the interior of the signed ball test,
+and $f(x)=g(D^2U(x))$ almost everywhere in $O$. The following criterion
+separates the question of homogeneous density from the question of
+existence of a limit.
+
+\begin{proposition}\label{prop:criterion}
+For each i.i.d.\ phase law, $1/4\le g(A)\le B_*$, and $g$ is unchanged
+by addition of a scalar matrix or by addition of any symmetric integer
+matrix $M$ with $\tr(WM)=0$. The point-source density is constant on
+$O$ almost everywhere if and only if $g$ is constant on the space of
+symmetric matrices. In that case the common value is the point-source
+density on $O$ and the potential is \eqref{eq:profile}.
+\end{proposition}
+\begin{proof}
+For fixed $A$, use the estimate inside the proof of
+Proposition~\ref{prop:F} with $l=\lfloor\sqrt N\rfloor$.
+Summability shows that the scaled signed counts $v_{N,A}/N^2$
+converge uniformly on scaled sites in the unit ball to
+$Q_A(x)+F(A)(1-|x|^2)$. Test \eqref{eq:balance} against any smooth
+function supported strictly inside the unit ball and divide the sum
+by $N^2$. By symmetry the discrete differences move onto the test
+function. After multiplication by $N^2$ their sum tends uniformly
+to $\cL$ of the test function. The bounded discrepancies $\delta_j$
+contribute $O(N^{-2})$ after summation and normalization. Thus the
+limiting height is the constant $g(A)$ in the interior. The height
+bound and the $2$ by $2$ lower test give its bounds.
+The formula for $f$ follows from \eqref{eq:obstacle}.
+
+Scalar invariance follows from the shift identity. For the integer
+matrix use the integer polynomial
+$M_{11}T(i_1)+M_{22}T(i_2)+M_{12}i_1i_2$. Its $\Delta_*$ is
+$\tr(WM)=0$. Shifting the signed solution by this many cycles
+preserves heights and next letters, in both directions. The new
+collar differs from $\lfloor Q_{A+M}\rfloor$ by $O_M(N+1)$, which
+is negligible by the constant shift comparison. Hence $F$ and $g$
+are unchanged by this shift.
+
+Suppose the density in $O$ is $\rho$. By
+Corollary~\ref{cor:homogeneous} and continuity, $F(D^2U_\rho)=0$
+at \emph{every} interior point off zero. Formula~\eqref{eq:hessian}
+shows that the Hessians run through all $A$ with $\tr(WA)=\rho$
+and $\det A<0$. Indeed the transformed Hessian
+$W^{1/2}AW^{1/2}$ has eigenvalues with sum $\rho$ and smaller
+eigenvalue ranging from $-\infty$ to zero, with arbitrary orthogonal
+eigendirections. Any $A$ of that trace can be shifted to negative
+determinant by adding a large integer multiple of
+$\diag(w_2,-w_1)$. Thus $g=\rho$ on the whole trace plane, and
+scalar invariance extends the equality to every $A$. The converse
+follows from the formula for $f$.
+\end{proof}
+
+
+\subsection{A local test at a minimum}
+On a patch of constant phase let $h,v$ be the numbers of uses of
+the first and second letters in table order, adding one to $h$
+throughout the patch if the stack starts with the second letter.
+Thus
+\[
+ h-v\in\{0,1\},\qquad
+ z_n=\Delta_1h+\Delta_2v
+\]
+at interior sites away from the source. The next cost is $c$ in the
+case of equality and $e$ otherwise. Each count differs from $u_n$ by
+at most two.
+
+Suppose $U=U_\rho$. On the positive horizontal axis choose a point
+where $U_{11}=L$ as in the table below. It exists by
+\eqref{eq:hessian} since $L>\rho/w_1$. At that point $U_{12}=0$ and
+$U_{22}=(\rho-w_1 L)/w_2$. Let $A$ be this Hessian. Put
+$g(i)=m_1 T(i_1)+m_2 T(i_2)$, and set
+$\tau=w_1m_1+w_2m_2-(e-1)$. The choices give
+\begin{equation}\label{eq:gap}
+ A>\diag(m_1,m_2)+\diag(9,-b)/100 .
+\end{equation}
+
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+Menu & Remaining $\rho$ & $L$ & $(m_1,m_2)$ & $\tau$ & $b$ & Rounds\\
+\midrule
+HV & $1$ & $11/10$ & $(1,0)$ & 0 & 11 & 7\\
+AB & $3$ & $11/10$ & $(1,0)$ & 0 & 11 & 5\\
+HA & $3$ & $21/10$ & $(2,-1)$ & 0 & 21 & 3\\
+AC & $[16/3,7]$ & $21/10$ & $(2,0)$ & 1 & 78 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}\label{lem:contact}
+In any row of the table it is impossible for $h-g$ to have a
+lower contact with a real quadratic of Hessian $\diag(9,-b)/100$
+on a square of lattice radius four centered at the contact.
+Here a lower contact means equality at the center and that the
+quadratic lies below or at $h-g$ throughout the square. We require
+the above constant phase and the upper stability test on the
+interior with no source.
+\end{lemma}
+\begin{proof}
+Translate the contact to zero. Subtract $g$ and then the same
+integer affine function from both counts, making the first count
+zero at the origin and rounding the two components of the supporting
+slope to nearest integers. Reflect the coordinates as needed, so the
+remaining slopes belong to $[0,1/2]$. Call the residual counts $H,V$.
+With $I=\sum_{\xi\in E_1}H(i+\xi)+\sum_{\xi\in E_2}V(i+\xi)$, stability
+requires
+\[
+ e-1+\tau+I-cH(i)-eV(i)
+ \le \begin{cases}c-1,&H(i)=V(i),\\e-1,&H(i)=V(i)+1.\end{cases}
+\]
+The two cases imply the inequalities
+\begin{equation}\label{eq:update}
+ H(i)\ge\left\lceil\frac{I+\tau+e-c}{c+e}\right\rceil,\qquad
+ V(i)\ge\left\lceil\frac{I+\tau-c}{c+e}\right\rceil .
+\end{equation}
+At an offset $(i,j)$ the contact gives the following initial lower
+bounds for $H,V$, respectively,
+\[
+ l(i,j)=\left\lceil \frac{9i^2-bj^2}{200}
+        +\frac{\min(i,0)+\min(j,0)}2\right\rceil,\qquad l(i,j)-1.
+\]
+Indeed we minimized the linear part over all remaining slopes.
+
+For clarity, the finite arithmetic giving the last column of the
+table uses the following full loop. At each update keep the larger
+of the old and new lower bounds. Both are valid by monotonicity.
+\begin{quote}\small
+On $[-4,4]^2$ initialize $(H,V)=(l,l-1)$. For each round make a
+copy of the two arrays. For every $-3\le i,j\le3$ compute $I$ at
+$(i,j)$ from the old arrays. In the copies replace the two entries
+by their respective maxima with the right sides of \eqref{eq:update}.
+Use the copies for the next round. Stop at the first positive $H(0,0)$.
+\end{quote}
+This gives $7,5,3,6$ rounds in the displayed order, contradicting
+$H(0,0)=0$. All entries use only integer additions, multiplications,
+comparisons and divisions with directed rounding. The short verifier
+\texttt{check\_contacts.py} also gives these numbers by increasing
+the counts a firing at a time until the stability inequality holds
+with the stated minimum receipts.
+\end{proof}
+
+For a globally constant phase take a lower quadratic with the
+right-hand Hessian of \eqref{eq:gap}, tangent to $U_\rho$ at the
+chosen point. There is a strict local minimum of the difference
+by \eqref{eq:gap}. On a sufficiently small closed ball the scaled
+difference for $h$ must attain a minimum away from its rim for all
+large $n$, by local uniform convergence. In unscaled coordinates,
+subtract $g$, which removes precisely the first diagonal matrix
+in \eqref{eq:gap}. Adjust the constant for equality and apply
+Lemma~\ref{lem:contact}. This proves the constant-phase assertion.
+
+We will also use this quantitative consequence. For the matrix $A$
+in a fixed row and fixed $\rho$, there are $\eta>0$ and $J_0$ such
+that on a constant-phase square $[-J,J]^2$, $J\ge J_0$, with the
+same source-free stability condition, $h$ cannot be within $\eta J^2$
+uniformly of $Q_A$ plus any real affine function. Indeed replace
+$A$ in the approximant by the strictly smaller right side of
+\eqref{eq:gap}, keeping the affine term. In the outer half of the
+square the difference from the original quadratic is at least
+$\lambda J^2/8$, with $\lambda$ the smallest eigenvalue of the gap.
+For $\eta<\lambda/16$ the minimum is in the inner half. This leaves
+the required four lattice steps on all sides for large $J$.
+
+
+\subsection{The maximal height with independent phases}
+It remains to exclude $\rho=B_*$ for HV and AB under a nondegenerate
+i.i.d.\ law. Here the first difference bound in
+Lemma~\ref{lem:kernel} is useful. It allows an affine approximation to
+the correction on fixed large squares with errors small compared with
+the square of the side.
+
+Suppose the limiting profile is $U=U_{B_*}$. In the interior away
+from the pole let $g_s(i)=w(i)-s^2U(i/s)$ with $w$ from
+Lemma~\ref{lem:kernel}. On any closed ball there, in lattice counting
+norms on the rescaled ball,
+\begin{equation}\label{eq:gsmall}
+ \|g_s\|_\infty=o(s^2),\qquad \|\Delta_* g_s\|_2=o(s).
+\end{equation}
+Indeed the first bound follows from convergence and the correction
+bound. For the second, $\Delta_* w=z_n$ there, and the lattice
+difference of the smooth scaled profile tends uniformly to $B_*$.
+The sum of $B_*-z_n$ over these sites is $o(s^2)$ by weak convergence
+and zero area of the sphere, and the deficits are bounded and
+nonnegative.
+
+On a strictly smaller ball we claim for each pair of forward
+coordinate differences that
+\begin{equation}\label{eq:d2}
+ \|D_iD_j g_s\|_2=o(s).
+\end{equation}
+To see this, let $\chi$ be a smooth cutoff sampled on scale $s$,
+supported in the larger ball and one on an intermediate ball.
+Use the Dirichlet form of $-\Delta_*$ with $\chi^2g_s,g_s$.
+On each edge with endpoint values $a,b$ for $g_s$ and $p,q$
+for $\chi$, use
+\[
+ (p^2a-q^2b)(a-b)=(pa-qb)^2-ab(p-q)^2 .
+\]
+This bounds the sum of squared step differences of $g_s$ on the
+intermediate ball by
+$C(\|g_s\|_\infty\|\Delta_*g_s\|_1+s^{-2}\sum |g_s|^2)=o(s^4)$,
+using \eqref{eq:gsmall}. Now use a second smooth cutoff $\psi$
+supported in that intermediate ball, one near the smaller ball.
+The product difference formula gives
+$\|\Delta_*(\psi g_s)\|_2=o(s)$, since the cross terms have a first
+difference of $\psi$ of order $s^{-1}$ and
+$\|\Delta_*\psi\|_\infty=O(s^{-2})$. On the whole lattice the symbol
+of any $D_iD_j$ has modulus at most $C p(\theta)$ for the symbol
+in Lemma~\ref{lem:kernel}. Plancherel gives \eqref{eq:d2}.
+
+Choose a large fixed $J$ and a small ball about the point used in
+\eqref{eq:gap}, so that $D^2U$ throughout is within $\eps$ of $A$.
+By \eqref{eq:d2}, at all but $o(s^2)$ lattice centers in a smaller
+ball the second differences of $w$ on the square of radius $J+2$
+are within $3\eps$ of the entries of $A$, for large $s$. Indeed,
+each exceptional site excludes only a fixed number of centers.
+On such a square, sum differences of $w-Q_A$ along coordinate paths,
+first for the gradients and then for the values. On the concentric
+square of radius $J$, $w$ is within $C\eps J^2$ of $Q_A$ plus an
+affine function in local coordinates.
+
+Almost surely a positive fraction of the centers in the ball have
+all phases equal to the first letter in the square of radius $J+2$.
+One can pack disjoint squares on a fixed sublattice there. Their
+independent indicators have a fixed positive mean, so the exponential
+bound used in Proposition~\ref{prop:F} gives a summable failure
+probability. This holds for every fixed $J$ and rational subball,
+and requires no independence from $w$. Choose a center having both
+properties. Subtracting $P$ costs at most $CJ$ beyond its constant
+value at the center by Lemma~\ref{lem:kernel}. Thus $h$ on the
+square of radius $J$ has error at most $C\eps J^2+CJ+2$ from $Q_A$
+plus an affine function. Taking $\eps$ small and $J$ large, both
+fixed before the limit in $n$, contradicts the quantitative consequence
+of Lemma~\ref{lem:contact}. This proves the asserted endpoint and equal-cost cases of Theorem~\ref{thm:more}(1).
+
+
+\section{Straight boundary segments for aligned starts}\label{sec:edge}
+
+Here we adapt the supporting-line argument of \cite[\S\S2--3]{Kal}.
+The new local issue is that the two letter counts have a joint
+stability test. In the two diagonal comparisons the individual
+counts have a nonconstant parity.
+
+\subsection{Comparison at a supporting line}
+Assume constant phases and make the indicated choice of first letter,
+which does not change $U$. In the table, $t$ is an integer linear
+functional, $M=\max_{i\in S_n}t(i)$ and $k^0$ is a comparison count
+in individual firings.
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+Menu & First & $t(i)$ & $k^0(i)$ & $\kappa$\\
+\midrule
+AB & A & $i_1$ & $2T(M-t(i))$ & $1/2$\\
+AB & A & $i_1+i_2$ & $T(M-t(i))$ & $1/2$\\
+HA & A & $i_2$ & $6T(M-t(i))$ & $3/2$\\
+HV & H & $i_1+i_2$ & $T(M-t(i))$ & $1/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+With zero input each comparison leaves precisely $B_*$ everywhere.
+For HV, from each adjacent level one horizontal and one vertical
+neighbor contribute a total of its individual firing count, so the
+balance is the second difference of $T$. For diagonal AB, writing
+$t'=M-t(i)$ and $b=T(t')\bmod2$, the letter counts are $(T+b)/2$
+and $(T-b)/2$. Write $D_h^2$ for the centered second difference
+of step $h$ on the line of levels. The height is
+\[
+ 2D_1^2((T+b)/2)+D_2^2((T-b)/2)=3 .
+\]
+Indeed the periodic sequence $b=0,1,1,0$ satisfies
+$D_2^2 b=2D_1^2 b$. Thus every comparison height is strictly
+below the next cost. The largest step in levels is one except for
+diagonal AB where it is two. Let this step bound be $h$. For every
+$0<j\le M-h+1$, some site of the $h$ levels starting at $j$ has
+$k_n>k^0$. Otherwise the same first-excess argument as in
+\eqref{eq:column} works beyond this strip, contradicting a firing at
+level $M$ where $k^0$ vanishes.
+
+Let $\nu=\nabla t/|\nabla t|$, $a=\max_{x\in K}\nu\cdot x$ and take
+coordinates $d=a-\nu\cdot x$, $y=\nu^\perp\cdot x$ near $a\nu$.
+Theorem~\ref{thm:limit} gives $M/s\to a|\nabla t|$. On each line
+of fixed $d$ the maximum of $U$ is at $y=0$ by Section~\ref{sub:geometry}.
+Taking levels tending on scale $s$ to $|\nabla t|(a-d)$ for small
+$d>0$, the preceding comparison and $u_n=k_n/2$ give
+\[
+ U(d,0)\ge \kappa d^2,\qquad
+ \kappa=B_*/(2\nu^T W\nu).
+\]
+In this section functions of $(d,y)$ mean functions in these translated
+orthogonal coordinates. The factor $|\nabla t|^2=2$ in the two diagonal cases is included
+in the table. We have $U=0$ for $d\le0$ by support and continuity.
+
+Put $w=U-\kappa d^2$. In a neighborhood of the chosen point,
+$\cL w\le0$, $w\ge-\kappa d^2$, and $w$ is nonnegative on both rays
+of the quadrant $d,y\ge0$. It is even in $y$. We first show
+\begin{equation}\label{eq:little}
+ \sup_{d,y\ge0,\ d^2+y^2\le r^2}(-w)_+=o(r^2).
+\end{equation}
+Rescale $d,y$ separately to make the operator the Laplacian, writing
+$\kappa'$ for the new quadratic coefficient. This is possible since
+$\nu$ is an eigenvector of $W$. Use the new coordinates only for
+this estimate. For $d<\eta y$ the deficit is at most
+$\kappa'\eta^2 r^2$. In the sector from $y=0$ to $d=\eta y$, of angle
+$\theta_0<\pi/2$, $w+\kappa'\eta d y$ is superharmonic and nonnegative
+on its rays. For $2<p<\pi/\theta_0$ the harmonic function
+$r^p\cos(p(\theta-\theta_0/2))$ is positive away from the vertex in
+the closed sector. Adding a sufficiently large multiple makes the
+sum nonnegative on a fixed small outer arc. The minimum principle
+therefore bounds the deficit on the sector of radius $r$ by
+$\kappa'\eta r^2/2+C_\eta r^p$. Send $r$, then $\eta$, to zero.
+This proves \eqref{eq:little}, also in the original coordinates.
+
+\subsection{The local comparison in a triangle}
+Return to physical distances. Suppose $w(d_0,y_0)<0$ at points of
+the quadrant arbitrarily close to its vertex. Both coordinates must
+be positive. Write $r=d_0+y_0$ and take
+\[
+ P(d,y)=-\lambda(d+y-r)^2-\eps d y,\qquad
+ \lambda=1/1000,\qquad 0<\eps<\lambda .
+\]
+On the boundary of the triangle $d,y\ge0$, $d+y\le2r$ we have
+$P\le w$ for small $r$, using \eqref{eq:little} on the slanted
+side. For $\eps$ sufficiently small $P>w$ at $(d_0,y_0)$.
+
+Subtract the two letter counts of the comparison $k^0$ from the
+actual letter counts. For HA include the extra one in the first
+count for both as in Section~\ref{sec:density}. Each residual divided
+by $s^2$ converges uniformly on the triangle to $w$, since $M/s$
+converges. We can obtain a lower contact of \emph{either} residual
+with a translated copy of the scaled $P$ on every fixed lattice
+square about an interior minimizer. Indeed minimize the residual
+minus $s^2 P$ evaluated in scaled coordinates. The minimum stays
+a positive scaled distance from the boundary because its limiting
+value after division by $s^2$ is strictly negative. Adjust the
+constant to equality at the minimum. Translate to the origin and
+remove the same integer affine function from both counts so that
+the contacted residual is zero at the origin and the remaining
+slope $b$ belongs to $[-1/2,1/2]^2$.
+
+For an offset $z$ write $D,Y$ for its orthogonal components along
+increasing $d,y$. The quadratic remainder in unscaled lattice units is
+$-\lambda(D+Y)^2-\eps DY$. It is greater than $-1/4$ for
+$|z|_\infty\le6$, since $(D+Y)^2\le144$ and $|DY|\le36$. It is
+strictly positive on $D+Y=0$ off zero. In each test below let $H$
+be the contacted residual and $V$ the other. For a polygon of
+possible slopes with vertices $\mathcal V$, put
+$m(z)=\min_{b\in\mathcal V}b\cdot z$. The initial lower bound for $H$ is
+\begin{equation}\label{eq:edgelower}
+ l(0)=0,\quad l(z)=
+ \begin{cases}
+ \lfloor m(z)\rfloor+1,&D+Y=0,\ z\ne0,\\
+ \lceil m(z)\rceil,&D+Y\ne0 .
+ \end{cases}
+\end{equation}
+Indeed $m(z)$ is a multiple of $1/4$ in every case, so the allowed
+strict loss of less than $1/4$ cannot decrease its ceiling.
+We give all the integer checks.
+
+\paragraph{Axial AB and HA}
+Contact the residual of the first letter in table order. The two
+comparison letter counts differ only by a possible constant, so use
+the same baseline for both residuals, namely $k^0/2$. In HA this
+means keeping the added one in the actual first count and omitting it
+from the baseline, an irrelevant constant in the scaled limit.
+Then $H-V\in\{0,1\}$ and \eqref{eq:update} holds with $\tau=0$.
+By orienting the lattice axes by reflections, $D+Y=0$ becomes
+$i+j=0$ for $z=(i,j)$, without exchanging the two coordinates of
+the steps. Reverse both signs if necessary to have $b_1\ge b_2$.
+Cover this half-square of slopes with the four triangles listed
+below, giving the vertices multiplied by two. Initialize
+$(H,V)=(l,l-1)$ on the square of radius $5$ for AB and $3$ for HA.
+Update all interior sites simultaneously as in Lemma~\ref{lem:contact},
+leaving the rim fixed. The entries are the first rounds with $H(0)>0$.
+\begin{center}
+\begin{tabular}{ccc@{\qquad}cc}
+\toprule
+\multicolumn{3}{c}{Doubled vertices} & AB & HA\\
+\midrule
+$(-1,-1)$ & $(0,-1)$ & $(0,0)$ & 7&4\\
+$(0,-1)$ & $(1,-1)$ & $(1,0)$ & 4&4\\
+$(0,-1)$ & $(0,0)$ & $(1,0)$ & 6&4\\
+$(0,0)$ & $(1,0)$ & $(1,1)$ & 7&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Diagonal HV and AB}
+The comparison letter counts are $\lceil k^0/2\rceil$ and
+$\lfloor k^0/2\rfloor$, with difference $d_0'=k^0\bmod 2$.
+The line $D+Y=0$ is parallel to a coordinate axis. If horizontal,
+contact the first residual. If vertical, interchange coordinates,
+also interchanging letters and contacting the second residual in HV.
+In AB keep the letter order and contact the first residual, since
+each letter separately is invariant under interchange of coordinates.
+The line is now $j=0$.
+The constraint on the residuals at offset $(i,j)$ is
+\[
+ H-V\in\{-d',1-d'\},\qquad
+ d'=T(p+i+\sigma j)\bmod 2,\quad p\in\{0,1,2,3\},\quad
+ \sigma\in\{1,-1\}.
+\]
+Indeed the HV letter interchange replaces $d_0'$ by $1-d_0'$, achieved by shifting
+the argument of $T$ by two modulo four. Reflect signs individually
+to put the remaining slopes in $[0,1/2]^2$. Since $T(-t)=T(t-1)$,
+the sign of $i$ can always be taken positive in the parity formula.
+
+The comparison leaves one less than the common cost $c$. With $I$
+the sum of first-letter $H$ and second-letter $V$ receipts, we have
+$I\le c(H+V)$. Using the constraint gives
+\begin{equation}\label{eq:hvupdate}
+ H\ge\left\lceil(I-cd')/(2c)\right\rceil,\qquad
+ V\ge\left\lceil(I+cd'-c)/(2c)\right\rceil .
+\end{equation}
+Take the four squares of slopes of side $1/4$ with lower left
+corner $(a,b)/4$ as below. On the lattice square of radius six
+initialize $(H,V)=(l,l-1+d')$. Use the same simultaneous interior
+update, now with \eqref{eq:hvupdate}. The rounds to $H(0)>0$ follow,
+first for HV then for AB.
+\begin{center}
+\begin{tabular}{c@{\quad}rrrr@{\qquad}rrrr}
+\toprule
+&\multicolumn{4}{c}{$\sigma=1$}&\multicolumn{4}{c}{$\sigma=-1$}\\
+$(a,b)\ \backslash\ p$&0&1&2&3&0&1&2&3\\
+\midrule
+$(0,0)$&2&8&12&2&2&8&14&2\\
+$(0,1)$&1&7&8&1&1&6&11&1\\
+$(1,0)$&2&10&10&2&2&10&12&2\\
+$(1,1)$&1&9&9&1&1&10&12&1\\
+\midrule
+$(0,0)$&2&4&5&2&2&4&5&2\\
+$(0,1)$&1&4&4&1&1&4&5&1\\
+$(1,0)$&2&6&6&2&2&6&6&2\\
+$(1,1)$&2&6&6&2&2&6&6&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+The verifier \texttt{check\_contacts.py} includes both edge tables.
+
+All cases contradict equality at the contact. Thus $U\ge\kappa d^2$
+in a small inward half-disk. By evenness this holds on both sides of
+the inward normal. Its diameter lies on the boundary of $K$.
+This proves the constant-phase part of Theorem~\ref{thm:more}(2).
+
+\section{Straight sides for AB with independent phases}\label{sec:ab}
+
+We now remove the alignment assumption in the AB conclusion of
+Section~\ref{sec:edge}. This gives a disproof involving \emph{only
+the shape}, even for the stationary phase law. Take an i.i.d.\ phase
+law giving both letters positive probability. The first part of
+Section~\ref{sec:edge} still applies to the axial supporting point
+of AB. The even comparison count works for every field, and the
+continuum reflections and the sector estimate \eqref{eq:little} hold
+unchanged. A lower contact as in the second part now allows three
+values of the difference of the letter counts. We will show that such
+contacts at sufficiently small curvature occur too sparsely.
+
+\subsection{A bounded correction in AB}
+In this section $X,Y$ are the negative horizontal and vertical second
+differences, $J=X+Y$, and $L=-\Delta_*=3J-XY$ since
+$-\Delta_1=J$, $-\Delta_2=2J-XY$ in AB. We use the same notation
+for a translation invariant operator and its convolution kernel.
+
+\begin{lemma}\label{lem:smallkernel}
+There is an absolutely summable kernel $R$ with
+\[
+ LR=XY,\qquad \|R-XY/9\|_1<2/5 .
+\]
+\end{lemma}
+\begin{proof}
+Let $p_k$ be the one-dimensional $k$-step law for independent uniform
+steps in $\{-1,0,1\}$ from zero and let $D$ denote the negative second
+difference on the line. Since $L=9(I-p_1\otimes p_1)$ take
+\[
+ R=\frac19\sum_{k=0}^{\infty} Dp_k\otimes Dp_k .
+\]
+The first term is $XY/9$ and absolute convergence will justify telescoping.
+
+Here are details of the small constant. Each $p_k$ is symmetric and
+unimodal by convolution with $p_1$, so its first difference has
+$\ell^1$ norm $2p_k(0)$. For $k\ge2$,
+$p_k(0)\le 1/\sqrt{3k}$. Indeed on $[0,2\pi/3]$,
+$(1+2\cos t)/3\le e^{-t^2/3}$. The logarithmic derivative inequality
+is $3\sin t\ge t(1+2\cos t)$, obtained by differentiation using
+$\tan(t/2)\le t$ on this interval. Beyond $2\pi/3$ up to $\pi$
+the absolute value of the characteristic function is at most $1/3$.
+Fourier inversion gives the upper bound
+$\sqrt3/(2\sqrt{\pi k})+3^{-k}/3\le 1/\sqrt{3k}$.
+Split $k$ in two as evenly as possible and take a first difference
+of each convolution factor. For $k\ge7$ this gives
+$\|Dp_k\|_1\le 8/(3\sqrt{k^2-1})$.
+For $k=1,\ldots,6$ convolution with $(1,1,1)/3$ gives the norms
+\[
+ 4/3,\quad 4/9,\quad 4/9,\quad 8/27,\quad 20/81,\quad 160/729 .
+\]
+The sum of their squares divided by nine, plus the tail bound
+$\tfrac{64}{81}\sum_{k=7}^\infty(k^2-1)^{-1}
+=\tfrac{32}{81}(1/6+1/7)$, is less than $2/5$.
+\end{proof}
+
+Let $H,V$ denote counts of A and B after subtracting from both
+$T(M-i_1)$ and any common integer affine function. They are defined
+on the whole plane. Set
+\[
+ \theta=H-V\in\{-1,0,1\},\qquad C=H+2V,\qquad S=C+R*\theta .
+\]
+In a source-free region the height is $3-LV-J\theta$, whence
+\begin{equation}\label{eq:rigid}
+ LS=LC+XY\theta=3(3-z_n)\ge0 .
+\end{equation}
+The correction to $C$ has absolute value less than three, regardless
+of the phases. Use $Q_m=\{z\in\Z^2:|z|_\infty\le m\}$ for squares
+in this section.
+
+\begin{lemma}[Consequence of a lower contact]\label{lem:rare}
+There are absolute constants $\alpha,\gamma>0$ and $l_0$ such that
+the following holds for $l\ge l_0$. Work in coordinates centered at
+a source-free contact, with \eqref{eq:rigid} valid throughout $Q_{2l}$.
+Suppose
+\begin{align*}
+ \min(H(0),V(0))&=0,\\
+ \min(H(z),V(z))&\ge b\cdot z-10|z|^2/l^2 \qquad(z\in Q_{2l}),\\
+ \min(H(z),V(z))&> b\cdot z\qquad
+              (z=(1,-1),(-1,1)),
+\end{align*}
+where $b\in[-1/2,1/2]^2$. The strict test can instead be on the
+other diagonal. For $m=\lfloor l^\alpha\rfloor$ we have $z_n=3$
+on $Q_m$, $|H|+|V|\le C_1 m$ on $Q_{m+1}$, and
+$\#\{z\in Q_m:\theta(z)\ne0\}\ge\gamma |Q_m|$.
+\end{lemma}
+
+\begin{proof}
+The function $S(z)-3b\cdot z+250$ is nonnegative on $Q_{2l}$,
+superharmonic for the walk choosing uniformly among the eight steps,
+and at most $255$ at zero. On $Q_{m+2}$ we have, with $\alpha$ a
+sufficiently small fixed positive number,
+\begin{equation}\label{eq:constant}
+ |S(z)-3b\cdot z-S(0)|\le1/1000 .
+\end{equation}
+Indeed from zero the probability of missing $z$ before exiting $Q_l$
+is at most
+\[
+ \frac{A(-z)}{\min_{i\in Q_{l+1}\setminus Q_l}A(i-z)}
+ \le 2\alpha
+\]
+for large $l$, using the kernel of Lemma~\ref{lem:kernel} stopped at
+$z$ or exit, and its logarithmic asymptotic. The same argument works
+from $z$ to zero. These stops are almost surely finite by the positive
+probability of successive steps in one direction, and the functions
+on the stopped walk are bounded. Apply the two hitting bounds to the
+nonnegative superharmonic function. Its values at $z$ and zero
+each dominate $1-2\alpha$ times the other. This proves
+\eqref{eq:constant}, for instance with $\alpha=10^{-7}$.
+Consequently $|LS|<1$ on $Q_m$, giving the exact height claim by
+\eqref{eq:rigid}. The count bound follows from the definitions.
+
+We give the details showing that $\theta$ cannot be sparse. If the
+assertion fails, take $l\to\infty$ with the fraction of nonzero
+$\theta$ on $Q_m$ tending to zero. On $Q_{\lfloor m/2\rfloor}$ the
+mean of $|R*\theta|$ then tends to zero by absolute summability
+(split at distance $m/2$). At all but a vanishing fraction of these
+sites $\theta=0$, $C\in3\Z$ and $|R*\theta|<1/1000$. Thus
+\[
+ \dist(S(0)+3b\cdot z,3\Z)\le 2/1000
+\]
+there, by \eqref{eq:constant}. For each $h\in Q_{\lfloor m/4\rfloor}$
+two such good sites have difference $h$, by overlap. Therefore
+$\dist(3b\cdot h,3\Z)\le4/1000$ for all these $h$.
+The nearest multiple of three must stay zero, since it starts at
+zero and each step changes the argument by at most $3/2$. Using
+one good site in the smaller square gives
+$\dist(S(0),3\Z)\le6/1000$. In particular
+$|S-3k|<1/50$ throughout this square for one integer $k$.
+
+Write $a=C-3k$. Lemma~\ref{lem:smallkernel} gives the \emph{integer}
+constraint
+\begin{equation}\label{eq:pattern}
+ |9a+XY\theta|<4,\quad
+ XY\theta=4\theta-2\sum_{\mathrm{cardinal}}\theta+
+                        \sum_{\mathrm{diagonal}}\theta,\quad
+ a\equiv\theta\pmod 3 .
+\end{equation}
+We use this only within bounded distance of the center. Since
+$|XY\theta|\le16$, we have $|a|\le2$. For $\theta=0$ this gives
+$a=0$. For $\theta=1$ the possibilities are $a=-2$ and $a=1$.
+The former requires $XY\theta\ge15$, forcing \emph{every} cardinal
+neighbor to have value $-1$.
+
+We exclude $a=1$. It requires $XY\theta\le-6$, or
+$2A_1-B_1\ge10$ for the two neighbor sums in \eqref{eq:pattern},
+in the order printed. Thus $A_1=3$ or $4$, and at least three
+cardinal neighbors have value one. Each of those also has $a=1$,
+since the center prevents the other possibility. Each therefore
+requires at least three cardinal neighbors with value one.
+If $A_1=3$, all four diagonals are $-1$, leaving each of those
+cardinal neighbors with two negative neighbors, impossible.
+If $A_1=4$ each cardinal neighbor can have at most one adjacent
+diagonal different from one. Counting incidences shows at most two
+diagonals can differ from one, so $B_1\ge0$, also impossible.
+Sign reversal excludes $a=-1$.
+
+Hence a nonzero $\theta$ forces the opposite sign at every cardinal
+neighbor, while a zero forces zeros at all cardinal neighbors.
+At both diagonal offsets in the strict test the values of
+$\theta$ and $a$ must be the same as at zero. This determines $H,V$
+there and makes their minimum zero, impossible since $b\cdot z$
+is nonnegative at one of the offsets. This rules out the sparse
+sequence and proves the lemma.
+\end{proof}
+
+
+\subsection{Counting possible contacts}
+For each large $m$ call a center exceptional if its phases in $Q_m$
+allow the three conclusions of Lemma~\ref{lem:rare}. More explicitly
+we require integer $H,V$ bounded as there, $\theta=H-V$ with entries
+in $\{-1,0,1\}$, at least $\gamma |Q_m|$ nonzero entries inside, and
+\[
+ LV+J\theta=0\quad\text{inside}
+\]
+using the given collar values. At each nonzero $\theta$ in the
+square the first letter must be A for $+1$, B for $-1$. The event
+places no other requirements on the phases. We claim its probability
+is at most $\exp(-c m^2)$ for all sufficiently large $m$.
+
+Indeed, fix the collar values, in at most $\exp(O(m\log m))$ ways.
+Write $b_0=2m+1$. For zero exterior on this square the matrices
+$X,Y$ commute, and $L=3J-XY$ remains exact, since the product
+only combines horizontal and vertical steps. In
+$G=\Z^{b_0^2}/L\Z^{b_0^2}$ the class of $J\theta$ is fixed by the
+collar. The kernel of $J$ on $G$ has size $[G:JG]$, bounded by
+$\det X^2=(b_0+1)^{2b_0}$, since $X^2=(X-3I)J+L$.
+Ternary vectors inject into $G$. For a nonzero integer $v$, negate
+if needed and choose a positive maximum maximizing an irrationally
+sloped linear functional with no step perpendicular to its gradient.
+Four neighbors are strictly lower, so $Lv\ge4$ there, whereas two
+ternary vectors differ by at most two at every site. Thus only
+$\exp(O(m\log m))$ different $\theta$ are possible. For each, the
+cost in probability is at most $\beta^{\gamma b_0^2}$ where
+$\beta<1$ is the larger first-letter probability. This proves the
+claim.
+
+For every fixed $m$ the fraction of exceptional centers in any fixed
+open square with rational endpoints, dilated by $s$, tends almost
+surely to this probability. Partition the centers into residue
+classes modulo $2m+1$ in each coordinate. Events in each class
+are independent, and the exponential estimate of
+Proposition~\ref{prop:F} for bounded variables is summable at any
+fixed positive tolerance. Intersect the events over $m$, rational
+squares and rational tolerances. A square with real endpoints can
+also be used, by inner and outer approximations.
+
+\subsection{From rarity to the side}
+Continue with $w$ of Section~\ref{sec:edge} and write
+\[
+ M(r)=\max_{d,y\ge0,\ d+y\le r}(-w)_+ .
+\]
+This is continuous and nondecreasing, $M(0)=0$, and $M(r)=o(r^2)$
+by \eqref{eq:little}. Suppose it is positive for every small $r$.
+Let $r_j$ be the first radius with $M(r_j)=\mu_j=2^{-j}$, for large
+$j$, and write $\delta_j=\mu_j/r_j^2\to0$. Along infinitely many $j$,
+\begin{equation}\label{eq:scales}
+ r_{j-1}-r_j\ge \delta_j^{1/4}r_j .
+\end{equation}
+Otherwise summing the reverse inequalities from $j$ to infinity
+would give
+$r_{j-1}\le\sum_{i\ge j}2^{-i/4}\sqrt{r_i}
+ \le C2^{-j/4}\sqrt{r_j}$,
+contradicting $\delta_j\to0$.
+
+Fix such a large $j$ and omit the subscript. In the triangle
+$d,y\ge0$, $d+y\le(1+\delta^{1/4})r$, use
+\[
+ P=-4\sqrt\delta\,(d+y-r)^2-\delta d y .
+\]
+On the axes $P\le w$ and on the slanted side $P\le-4\mu\le w$
+by \eqref{eq:scales}. At a point attaining $M(r)$ we have $d+y=r$
+by the first-radius choice, and $w-P\le-3\mu/4$. These inequalities
+give an interior minimum strictly below all boundary values even
+after adding any linear term of slope norm at most $\delta r/16$
+to $P$. There is a uniform positive separation from the boundary
+for minimizers, by compactness of the family and the strict gap.
+
+Use the minimum of the two residual counts, initially subtracting
+only $T(M_{\rm edge}-i_1)$, where $M_{\rm edge}$ is the largest
+fired first coordinate. After scaling this minimum converges uniformly
+to $w$ on the triangle. Therefore for large $n$ each perturbed
+polynomial gives an interior lattice minimum as in
+Section~\ref{sec:edge}, uniformly separated from the boundary in
+scaled units. Normalize the constant and round the slope as there.
+The quadratic remainder is bounded below by
+$-9\sqrt\delta\,|z|^2$ and strictly positive on one diagonal off
+zero. Thus Lemma~\ref{lem:rare} applies with
+$l=\lfloor\delta^{-1/4}\rfloor$, fixed before $n\to\infty$.
+All these centers are exceptional for $m=\lfloor l^\alpha\rfloor$.
+
+One lattice site accounts for an area at most $C/s^2$ of the
+perturbing slopes. To verify this, before rounding let $p$ be the
+total slope in lattice units there, and subtract just the common
+integer minimum from the two residual counts. At zero these now
+belong to $\{0,1\}$ and sum to at most one. At a neighbor $z$ both
+are at least $p\cdot z-1$ for small $\delta$. The sum of the four
+cardinal first counts and four diagonal second counts is at most
+four by stability. Since the eight linear parts sum to zero, each
+summand is at most its own linear part plus eleven. In particular
+the first counts at the positive unit offsets constrain both components
+of $p$ to fixed-length intervals. The perturbation of $p$ is $s$
+times the continuum slope perturbation up to an orthogonal change.
+This proves the area bound.
+
+Covering the disk of perturbations now needs at least $c_2\delta^2 r^2s^2$
+different centers inside a square of side $4rs$ about the supporting
+point. Send $n\to\infty$ for this fixed $j$. The limiting fraction
+bound implies
+\[
+ c_3\delta^2\le \exp(-c m^2),\qquad
+ m=\big\lfloor\lfloor\delta^{-1/4}\rfloor^\alpha\big\rfloor .
+\]
+This fails as $j\to\infty$ along \eqref{eq:scales}. Consequently
+$w\ge0$ in an inward half-neighborhood, as in the constant case.
+Thus the AB limit has axial straight boundary segments for every
+i.i.d.\ phase law, including independent fair phases.
+
+
+
+\section{Straight sides for HV with independent phases}\label{sec:hv}
+
+We prove the axial side conclusion for HV with any nondegenerate i.i.d.\
+law of the first letters. This uses a different comparison from the diagonal one for
+a constant field. Use $M_{\rm edge}=\max_{i\in S_n}i_1$, subtract
+$T(M_{\rm edge}-i_1)$ from \emph{both} letter counts, and also allow a
+common integer affine subtraction. Denote the residuals by $H,V$.
+The even count $2T(M_{\rm edge}-i_1)$ works for all phases by
+\eqref{eq:column}. Thus the axial estimate $U(d,0)\ge d^2/2$ and the
+sector bound \eqref{eq:little} hold with $w=U-d^2/2$.
+
+In this section $L=X+Y$, the negative cardinal Laplacian. Write
+$\sigma,\tau$ for the indicators of an initial and a terminal H.
+Define $\theta=H-V=\sigma-\tau$. At sites other than the source,
+\begin{equation}\label{eq:hvbalance}
+ LV+X\theta=XH+YV=1-z_n\in\{0,1\}.
+\end{equation}
+For HV, ternary vectors need not inject into the quotient by $L$.
+We give a counting lemma that takes account of collisions.
+
+\subsection{A count in the cardinal quotient}
+\begin{lemma}\label{lem:bits}
+Take an $N$ by $N$ square, $L$ with zero exterior, and any
+$t\in G=\Z^{N^2}/L\Z^{N^2}$. For independent bits $\sigma$ whose
+individual atom probabilities are bounded above by a fixed $\beta<1$,
+the probability that a binary vector $\tau$ exists with
+\[
+ [\sigma-\tau]=t,\qquad \#\{\sigma\ne\tau\}\ge k
+\]
+is at most $\exp(-c_\beta k/\log N)$ for all sufficiently large $N$ and
+$(\log N)^3\le k\le N^2$, uniformly in $t$.
+\end{lemma}
+\begin{proof}
+We first note a useful injectivity statement for pairs in this class.
+Fix \emph{either} the $\sigma$ bit or the $\tau$ bit at each site,
+choosing the locations in advance. This determines the pair if it exists.
+Indeed for two possible pairs the difference
+$(\sigma-\tau)-(\sigma'-\tau')=Lg$ would have absolute value at most
+one everywhere. A nonzero integer $g$ with zero exterior has, after
+possible negation, a positive maximum at whose northeast extreme at
+least two neighbors are lower. Thus $g=0$, and equality of differences
+plus the specified bits gives equality of pairs.
+
+Set $a=-\log_2\beta>0$, $h=\lceil16(\log_2 N)/a\rceil$.
+For each residue $r$ of the first
+coordinate modulo $h$, let $P_r$ be all sites of that residue.
+Mark a site of $P_r$ if the next $h-1$ sites to its right are in
+the square and the $\tau$ bits on them are all equal. Put
+$B=\lceil a k/(100h\log_2 N)\rceil$. For fixed $r$ the blocks tested
+are disjoint. Fix $B$ proposed marks and condition on $\sigma$ off
+their blocks. Inside them the terminal bits have only $2^B$ choices.
+By the injectivity just proved this leaves at most $2^B$ assignments
+of the unknown initial bits. The probability of at least $B$ marks
+for this residue is therefore at most
+\[
+ (N^2\,2\beta^{h-1})^B .
+\]
+We may discard all such pairs over the $h$ choices at cost
+$\exp(-c_1 k/\log N)$ in probability, with $c_1$ depending on $\beta$.
+
+Among the remaining pairs choose a residue with at least $k/h$
+differences. Fix this residue, its set of marks, and the bits of
+$\sigma$ everywhere except on the unmarked sites of $P_r$.
+We claim that the difference vector is now fixed. Otherwise take
+two such pairs and write
+\[
+ Lg=(\sigma-\tau)-(\sigma'-\tau')
+\]
+with nonzero integer $g$ and zero exterior. Interchange the pairs
+to obtain a positive maximum. In the highest row attaining it,
+take any maximal consecutive segment of maxima. At each endpoint
+$Lg\ge2$, and a singleton would give $Lg\ge3$, impossible.
+Both endpoints must therefore be unmarked sites of $P_r$, since
+elsewhere $\sigma=\sigma'$. They are separated by at least $h$.
+At the $h-1$ positions immediately to the right of the left endpoint,
+$Lg\ge1$ by the neighbor above. The initial bits at these positions
+are identical between the two pairs, forcing $\tau=0$ and $\tau'=1$
+throughout the block. This marks the left endpoint, a contradiction.
+
+Thus at least $k/h-B$ of the unspecified initial bits are forced by
+the common difference vector. For each proposed marked set, condition
+only on the specified initial bits, using independence for the rest.
+Summing over the residue and the marked set, the remaining probability
+is at most
+\[
+ h(B+1)N^{2B}\beta^{k/h-B}.
+\]
+The choice of $h,B$ and the lower bound on $k$ give the claim.
+\end{proof}
+
+\subsection{A contact is rare}
+\begin{lemma}\label{lem:hvrare}
+For a fixed center, take the lower-contact inequalities of
+Lemma~\ref{lem:rare} with $H,V$ now as in HV. Require that
+$\theta=H-V=\sigma-\tau$ for some binary $\tau$ and that
+$LV+X\theta\in\{0,1\}$ on $Q_{2l}$, allowing arbitrary residual
+counts on the collar. For the fixed nondegenerate i.i.d.\ law, the probability
+of the existence of such integer arrays and a slope $b$ is at most
+$\exp(-l^{c})$ for some $c>0$ and all sufficiently large $l$.
+\end{lemma}
+\begin{proof}
+Call $1-z_n$ in \eqref{eq:hvbalance} the deficit, using this name
+also for the abstract test $LV+X\theta$. All estimates will hold
+for every admissible set of arrays. The event is local, involving
+only a finite set of initial bits.
+
+\paragraph{A correction and a first bound.}
+Let $K=-XA$ with $A$ from Lemma~\ref{lem:kernel} for HV, so $LK=X$
+as convolution operators. The multiplier $p_{\rm H}/p$ has modulus
+at most one and
+\begin{equation}\label{eq:decay}
+ |K(i)|\le C(1+|i|)^{-2}.
+\end{equation}
+Indeed in the dyadic argument of that lemma the undifferenced ratio
+gives a bound $C\lambda^2(1+\lambda|i|)^{-4}$ per annulus, which
+sums to \eqref{eq:decay}. Cut $\theta$ off to $Q_{2l}$ by extending
+by zero, and put $P=K*(\theta\one_{Q_{2l}})$,
+$W_0=V+P-b\cdot i$. On $Q_l$, $LW_0$ is the deficit.
+On $Q_{l+1}$ the correction costs $O(\log l)$ in absolute value, so
+$W_0\ge-C\log l$ there and $W_0(0)\le C\log l$ by the lower contact
+and $|H-V|\le1$.
+
+There are only $O(1)$ deficit sites in $Q_{\lfloor\sqrt l\rfloor}$,
+and $|V(i)-b\cdot i|+|H(i)-b\cdot i|\le C\log l$ there.
+Here are the details. For the cardinal walk $Z$ from zero with exit
+time $\xi$ from $Q_l$, the Dirichlet Green function of $L$ is
+\[
+ G(0,i)=\E A(Z_\xi-i)-A(-i).
+\]
+It equals one quarter of the expected visits by summing the one-step
+increments of $A$. It is at least $c_2\log l$ for $|i|_\infty\le\sqrt l$
+by the asymptotic in Lemma~\ref{lem:kernel}. The sum of $G(0,i)$
+times the deficits is $W_0(0)-\E W_0(Z_\xi)\le C\log l$.
+This proves the deficit bound. To bound the counts use
+$W_0+C\log l\ge0$ and stop at $i$ or exit. The hitting probability
+is bounded away from zero by the argument of Lemma~\ref{lem:rare}
+with radius $\sqrt l$ in place of $l^\alpha$. These stopping
+identities hold on finite domains with finite expected exit time.
+
+\paragraph{Sparsity at intermediate scales.}
+Fix a small $\eta>0$, to be specified below. Except on an event of
+probability at most $\exp(-l^{c_\eta})$, every square $x+Q_j$ with
+$j\ge l^\eta$ contained together with its collar in
+$Q_{\lfloor\sqrt l\rfloor}$ satisfies
+\begin{equation}\label{eq:sparse}
+ \#\{i\in x+Q_j:\theta(i)\ne0\}\le j^{5/4}.
+\end{equation}
+In fact the collar counts and the $O(1)$ deficit positions can be
+specified in $\exp(O(j\log l))$ ways by the first bound. For each
+choice \eqref{eq:hvbalance} fixes the class of $X\theta$ in the
+zero-exterior quotient of that square. Since $X$ commutes with $L$,
+the possible classes of $\theta$ number at most
+$[G:XG]\le\det X=(2j+2)^{2j+1}$. Apply Lemma~\ref{lem:bits} to each
+and sum over the data and the polynomial number of squares. This
+proves \eqref{eq:sparse} with the claimed exception probability.
+
+\paragraph{An exactly harmonic region.}
+Take $R=\lfloor\sqrt l/4\rfloor$. Redefine $P=K*(\theta\one_{Q_R})$
+and $W_0=V+P-b\cdot i$. For $i\in Q_{\lfloor R/2\rfloor}$,
+\[
+ |P(i)|\le C_2(1+\eta\log l),
+\]
+where $C_2$ is independent of $\eta$. Sum \eqref{eq:decay} directly
+up to $2l^\eta$, then sum on dyadic shells of radii $j$ using
+\eqref{eq:sparse}, at cost $O(j^{-3/4})$ per shell. One can use
+\eqref{eq:sparse} up to $2R$ at these centers. Apply the preceding
+Green function argument on $Q_{\lfloor R/3\rfloor}$, where the new
+$LW_0$ is still the deficit. Each deficit in
+$Q_D$, $D=\lfloor l^{1/4}\rfloor$, would cost at least $c_4\log l$,
+whereas the total is at most $C_3(1+\eta\log l)$ by the contact
+bound and this estimate of $P$. Fix $0<\eta<1/100$ so small that
+$C_3\eta<c_4/2$. It follows that $W_0$ is exactly harmonic on $Q_D$.
+There $|W_0|\le C\log l$ by the first bound.
+
+Put $m=\lfloor l^{1/16}\rfloor$. We have
+\begin{equation}\label{eq:flatnear}
+ \sup_{i\in Q_m}|W_0(i)-W_0(0)|=o(1).
+\end{equation}
+For an elementary verification use the lazy walk which picks a
+coordinate uniformly and makes a step $-1,0,1$ in it with respective
+probabilities $1/4,1/2,1/4$. Harmonicity is unchanged. Starting in
+$Q_m$, the probability of leaving $Q_D$ within $D$ steps is $O(1/D)$
+by the squared displacement stopped at exit. Comparing expectations
+at $D$ steps of the bounded function extended by zero outside $Q_D$
+thus costs $O((\log l)/D)$, with the same bound on the collar from
+the first estimate. Conditional on the two coordinate step counts,
+each coordinate displacement after $a$ of its steps is a centered
+$\operatorname{Bin}(2a,1/2)$. Its law changes in total variation by
+at most $C/\sqrt{a+1}$ under a unit shift, by unimodality and the
+central binomial coefficient bound (also by induction on $a$).
+Except with probability $O(1/D)$ both counts are at least $D/4$
+by Chebyshev's inequality. Shifting by $i\in Q_m$ thus costs at most
+$C(\log l)(m/\sqrt D+1/D)=o(1)$ in expectation. This proves
+\eqref{eq:flatnear}.
+
+
+\paragraph{A nearly constant pair of integer counts.}
+In $Q_m$, the part of $P$ from outside $Q_{2m}$ is $O(m^{-3/4})$
+uniformly by the same shell estimate. The part from $Q_{2m}$ has
+squared $\ell^2$ norm $O(m^{5/4})$ by \eqref{eq:sparse} and the
+unit multiplier bound. Consequently, except at $O(m^{5/4})$ sites,
+\[
+ H(i)=V(i),\qquad
+ |V(i)-W_0(0)-b\cdot i|\le1/1000 \qquad (i\in Q_m)
+\]
+for large $l$, using \eqref{eq:flatnear}. The overlap argument in
+Lemma~\ref{lem:rare} now gives an integer $a$ such that
+\begin{equation}\label{eq:oneinteger}
+ |W_0(0)+b\cdot i-a|<1/50\qquad (i\in Q_{\lfloor m/2\rfloor}).
+\end{equation}
+Explicitly the distance of $b\cdot h$ to an integer is at most
+$2/1000$ for all $h$ in this half-square, by taking two good sites.
+Consecutive values differ by at most $1/2$, so the nearest integer
+is zero. One good site in the half-square then suffices.
+Thus $H=V=a$ there except at $O(m^{5/4})$ sites, and all counts in
+$Q_m$ are $O(m)$ by the first bound.
+
+\paragraph{A second count with much less boundary information.}
+There is $m/4\le j\le m/2$ for which the rim of $Q_j$ has only
+$O(m^{1/4})$ exceptions to $H=V=a$, by summing over the disjoint rims.
+On $Q_j$ construct an integer function $u$ with
+\[
+ Xu=-V,\qquad Yu=H
+\]
+wherever the respective three-point stencils fit inside the square.
+Fix $u$ at the four sites of a bottom corner unit cell to be zero,
+then extend on the bottom two rows by the first recurrence and on
+all columns by the second. The first recurrence persists on every
+row because $Y(Xu+V)=XH+YV=0$ in the interior. These one-dimensional
+recurrences also give $|u|\le C m^4$ (first $O(m^3)$ on the bottom
+rows, then at most another factor of order $m$).
+The boundary values of $u$ on the rim are determined by the four
+corner values and the tangential second differences on each side.
+These differences are specified by the corresponding $H$ or $V$
+values on the rim. Thus, including the choice of $a,j$, there are
+at most $\exp(O(m^{1/4}\log m))$ possible boundary data.
+
+In the interior $Q_{j-1}$ we have $Lu=H-V=\theta$. The stated
+boundary data therefore fix the class of $\theta$ in the quotient of
+the interior, with no kernel-size factor. Lemma~\ref{lem:bits} and
+the union bound now show, outside a further event of probability
+at most $\exp(-m^{1/3})$ for large $m$, that
+\[
+ \#\{i\in Q_{\lfloor m/8\rfloor}:\theta(i)\ne0\}\le m^{1/2}.
+\]
+Reapply the $\ell^2$ argument, keeping the same $P$ but cutting its
+near part at $m/8$. On $Q_{\lfloor m/32\rfloor}$ the far contribution
+is still $O(m^{-3/4})$ by \eqref{eq:sparse}, and the near contribution
+has squared norm at most $m^{1/2}$. By \eqref{eq:oneinteger} and
+\eqref{eq:flatnear} all but $O(m^{1/2})$ sites in this smaller square
+have $H=V=a$.
+
+\paragraph{Two consecutive rims.}
+We can now find two consecutive square rims surrounding the contact
+and its nearest diagonals on which $H=V=a$ identically. Retain
+$H-a,V-a$ inside, setting them zero outside. Denote the resulting
+finitely supported functions by $h,v$. The two zero rims ensure
+$Xh+Yv=0$ on the whole plane and $|h-v|\le1$. As above there exists
+an integer $u$ with $Xu=-v$, $Yu=h$. It can be taken finitely
+supported. Start with zero on two rows below the support and integrate
+upwards by $Yu=h$. The horizontal equation follows by the same
+recurrence, and all columns outside the horizontal range remain
+zero. Above the support $Xu=0$ on each row, so that row also vanishes
+by finite horizontal support. Now $|Lu|=|h-v|\le1$ is impossible for
+nonzero finitely supported integer $u$ by the northeast maximum
+argument. Hence $h=v=0$. This contradicts the strict test on the two
+opposite diagonal offsets, since both counts are constant near the
+contact. Summing the two exception probabilities proves the lemma.
+\end{proof}
+
+\subsection{Applying the count}
+Use the triangles and the slope disk of Section~\ref{sec:ab} with
+the HV comparison at the start of this section. All the lower-contact
+inequalities of Lemma~\ref{lem:rare} hold for
+$l=\lfloor\delta^{-1/4}\rfloor$ by the identical quadratic remainder.
+For one center, after subtracting the common integer minimum, the
+incoming sum is at most two since the sum of the center counts is at
+most one. The four linear parts again sum to zero, and all summands
+are at least their linear part minus one. The horizontal positive
+unit offset for $H$ and the vertical positive unit offset for $V$
+thus give the same $O(s^{-2})$ bound on slope area. The probability
+bound of Lemma~\ref{lem:hvrare} is for a local event on $Q_{2l}$
+with unrestricted collar. The same residue-class argument gives its
+almost sure limiting frequency in each scaled square. The required
+fraction at least $c_3\delta^2$ contradicts
+$\exp(-\lfloor\delta^{-1/4}\rfloor^c)$ as $\delta\to0$.
+This proves that the HV shape also has axial straight sides under
+every nondegenerate i.i.d.\ law, and completes Theorem~\ref{thm:more}(2).
+
+
+\section{Distinguishing different initial fields}\label{sec:splice}
+
+We now separate the mass limits of different fields in each of the
+four menus. The construction of one fixed field visiting all these
+limits will follow in Section~\ref{sec:continuity}.
+
+\subsection{Saturation and the HA field}
+First note a consequence of
+Sections~\ref{sec:edge}--\ref{sec:hv} for the supporting points treated there.
+On a sufficiently small ball at the supporting point,
+\[
+ U=\kappa(d_+)^2,\qquad f=B_*\one_{\{d>0\}}\quad\text{a.e.}
+\]
+Indeed $U-\kappa(d_+)^2$ is nonnegative and $\cL$-superharmonic there,
+equals zero at the supporting point, and hence vanishes by the strong
+minimum principle. There is no boundary term in the second derivative
+of $(d_+)^2$. In particular the constant A start in HA has limiting
+height three on a nonempty open set.
+
+\begin{lemma}\label{lem:fair}
+In HA with independent fair phases the limiting density satisfies
+$f\le3-1/16$ almost everywhere.
+\end{lemma}
+\begin{proof}
+On an $m$ by $m$ square write $X,Y$ for the negative horizontal and
+vertical second differences with exterior zero, $L=2X+Y$.
+Let $\sigma,\tau$ indicate respectively an initial and a terminal H
+letter, and let $a$ be the number of A firings at each site. The
+number of H firings is $a+\sigma-\tau$. Let $s_0$ record the source
+and all deliveries from outside the square. The height vector inside is
+\[
+ z=s_0-La-X(\sigma-\tau).
+\]
+We count the possible initial $\sigma$ for fixed $s_0,z,\tau$.
+In the finite abelian group $G=\Z^{m^2}/L\Z^{m^2}$, multiplication
+by $X$ is well defined since $X,Y$ commute. Its kernel has size
+$[G:XG]\le\det X=(m+1)^m$, by the one-dimensional tridiagonal
+determinant. Distinct binary vectors represent different classes.
+Indeed for any nonzero integer vector $w$, after negating if necessary,
+choose a positive maximum farthest northeast, maximizing the sum of
+coordinates among maxima. The eastern and northern neighbors, with
+zero exterior, are both at least one lower. There $Lw\ge3$. Thus
+$Lw$ cannot be the difference of binary vectors. The displayed
+kernel bound therefore also bounds the number of possible initial
+binary vectors.
+
+A terminal pair (height, next letter) at height three must be
+$(3,\mathrm A)$. At a lower height there are at most six choices.
+If the mean height is at least $3-1/16$, at most $m^2/16$ sites have
+lower height. Weighting each such site by $1/32$ gives at most
+\[
+ \big(32^{1/16}(1+6/32)\big)^{m^2}
+\]
+choices of $(z,\tau)$, with base strictly less than two. For input
+size $n$, the possible $s_0$ number at most $\exp(Cm\log(2n))$.
+Only the rim can receive exterior deliveries and every firing count
+is $O(n\log(2n))$ by Lemma~\ref{lem:kernel} and confinement.
+The input itself is fixed. These counts require no independence
+between terminal data and initial phases.
+
+Take $m=\lfloor n^{1/4}\rfloor$. Each initial binary vector has
+probability $2^{-m^2}$. Multiplying the three bounds gives probability
+at most $\exp(-c_1m^2)$ of the stated high mean for large $n$. Sum
+over all squares in a fixed scaled box containing the pile with a
+margin, and over $n$. Almost surely eventually none has such a mean.
+Tiling by these squares, whose scaled diameters vanish, gives the
+claimed upper bound by testing against nonnegative continuous functions.
+\end{proof}
+
+This distinguishes the fair and constant HA limits by their densities
+on an open patch, using the equality of the two constant-phase
+potentials in Section~\ref{sub:geometry}.
+
+\subsection{Which Hessians can attain the height bound?}
+
+For the two equal-cost menus we can determine all matrices giving
+maximal density in the signed ball tests under a nondegenerate
+independent phase law. The maximal value of $g$ also occurs in the
+point-source problem, on the axial patches just proved.
+
+\begin{lemma}\label{lem:integer}
+In HV or AB, suppose the initial letters are i.i.d.\ and both letters
+have positive probability. On the plane $\tr(WA)=B_*$,
+\[
+              g(A)=B_*\quad\Longleftrightarrow\quad
+              A\text{ has integer entries}.
+\]
+In particular the mass limit differs from the constant-phase one.
+\end{lemma}
+\begin{proof}
+If $A$ has integer entries, the integer polynomial of
+Proposition~\ref{prop:criterion} with matrix $A$ has cycle height
+$B_*$. It is a supersolution in every field, and differs from $Q_A$
+by a linear term. A constant shift of order $N$ makes it dominate
+the collar in the ball of radius $N$. Thus $F(A)\le0$ and the bound
+$g(A)\le B_*$ gives equality.
+
+Conversely suppose $g(A)=B_*$. Then $F(A)=0$. Use the signed ball
+test on $B_N$ from Proposition~\ref{prop:criterion}. Its scaled
+counts converge to $Q_A$ and its heights to the constant $B_*$
+weakly in the interior. Let $a,v$ be the individual counts of the
+two letters in table order, so $\theta=a-v=\sigma-\tau$ is the
+initial minus final first-letter indicator. Put $L=-\Delta_*$,
+$L_1=-\Delta_1$ and let $A_0$ denote the potential of
+Lemma~\ref{lem:kernel}. With $\theta$ extended by zero off $B_N$,
+set
+\[
+ K_1=-L_1A_0,\qquad P=K_1*\theta,\qquad w=v+P .
+\]
+Away from the collar, $\Delta_* w=z$ by $LK_1=L_1$.
+Here $\|P\|_\infty=O(N)$ and each first and second coordinate
+difference of $K_1$ is summable by Lemma~\ref{lem:kernel}.
+The interior energy argument of \eqref{eq:gsmall}--\eqref{eq:d2},
+with scale $N$ and $Q_A$ in place of the point profile, gives
+\[
+       \|D_iD_j(w-Q_A)\|_{\ell^2(B_{N/2})}=o(N).
+\]
+Indeed the uniform error is $o(N^2)$ and the bounded deficits
+$B_*-z$ have squared norm $o(N^2)$ in $B_{3N/4}$.
+
+Suppose $\delta=\dist(A_{ij},\Z)>0$ for some $i,j$. Fix a large
+integer $m$. Around all but $o(N^2)$ centers in $B_{N/3}$, the
+translated $Q_{m+3}$ has zero deficits and all second differences of
+$w-Q_A$ of absolute value below $\delta/2$. This uses a fixed number
+of offsets, with $m$ fixed first. Since the second differences of $v$
+are integers, on each such translated square $|D_iD_jP|\ge\delta/2$.
+Consequently
+\[
+             \#\{\theta\ne0\text{ in } Q_m\}\ge c_\delta m^2
+\]
+in coordinates at this center. Indeed on the concentric half-square
+the contribution to $D_iD_jP$ from outside $Q_m$ is uniformly less
+than $\delta/4$ for large $m$, by summability. Sum the remaining
+absolute bound over the half-square and use the $\ell^1$ norm of
+$D_iD_jK_1$. Also, after a common integer affine subtraction,
+$|v|+|a|\le C_A m^2$ on the square and its collar. All second
+differences of $v$ are bounded there by the estimates on $w$ and
+$P$. Subtract its value and forward slopes at the center and sum
+along coordinate paths.
+
+The probability of such local data tends to zero as $m\to\infty$.
+To see this, enumerate collar values in $\exp(O_A(m\log m))$ ways.
+On $Q_m$ the equation $Lv+L_1\theta=-B_*$ fixes the class of
+$L_1\theta$ modulo the zero-exterior $L$. In AB the count in
+Section~\ref{sec:ab} bounds the number of ternary vectors by
+$\exp(O(m\log m))$, since the value of the fixed class is immaterial.
+Each forces at least $c_\delta m^2$ specified initial bits. In HV
+the number of classes of $\theta$ is at most $(2m+2)^{2m+1}$ as
+in Section~\ref{sec:hv}. Lemma~\ref{lem:bits} gives probability
+at most $\exp(-c m^2/\log m)$ for each class with this many
+differences. These bounds give the claim after summation.
+For a sufficiently large fixed $m$ the local event thus has
+probability less than $1/2$. By the residue-class argument of
+Section~\ref{sec:ab} its frequency tends almost surely to this
+probability in a fixed scaled square inside $B_{N/3}$. This contradicts
+frequency tending to one. Thus all entries of $A$ are integers.
+
+At a diagonal side of a constant-start pile the inner half-ball has
+$U=d^2/2$, with Hessian $\nu\nu^T$ for
+$\nu=(1,1)/\sqrt2$. Its weighted trace is $B_*$ and its entries are
+not integers. If the two limiting mass measures coincided, their
+potentials would coincide by \eqref{eq:potential}. Equation
+\eqref{eq:obstacle} for the nondegenerate law on this open patch
+would then give $g(\nu\nu^T)=B_*$, which we just excluded.
+\end{proof}
+
+\subsection{Constant and periodic AC fields}
+
+\begin{lemma}\label{lem:stripes}
+In AC a spatially constant start has $f\le13/2$ almost everywhere.
+For the field starting on C at $i_1\equiv0\bmod3$ and on A elsewhere,
+no subsequential weak limit can equal this constant-start limit.
+\end{lemma}
+\begin{proof}
+First suppose the starting phase is constant. We exclude any point
+of second order expansion in $O\setminus\{0\}$ where $4\tr D^2U>13/2$.
+Write its Hessian as $A$. Exchange axes and subtract an integer
+diagonal matrix of trace zero so that the half-difference of the
+remaining diagonal entries is $u\in[0,1/2]$. Subtract also a matrix
+with zero diagonal and integer off-diagonal entries to put the
+remaining mixed entry $t$ in $[-1/2,1/2]$. Include the identity
+matrix in the subtraction and denote the total integer matrix by
+$M$, of trace two. Then
+\[
+ A-M>
+ B(u,t)=
+ \begin{pmatrix}-3/16+u&t\\t&-3/16-u\end{pmatrix},
+\]
+since $\tr A/2>13/16$. As in Lemma~\ref{lem:contact}, take a lower
+contact with the scaled quadratic of Hessian $M+B(u,t)$ for the
+first letter count $h$. From both counts subtract the integer
+polynomial of Proposition~\ref{prop:criterion} of Hessian $M$.
+This subtracts height eight. Normalize the integer affine part at
+the contact and reflect axes to put the two remaining slopes $a,b$
+in $[0,1/2]$. Reflections only change the sign of $t$ in $B$.
+
+Here are the full finite inequalities excluding the contact. Partition
+each of the ranges of $a,b,u,t$ into intervals of length $1/4$, giving
+$32$ boxes. For each box use the lattice square $[-3,3]^2$ with
+\[
+ l(i,j)=\left\lceil -3(i^2+j^2)/32+
+  \min_{\rm vertices}\{ai+bj+u(i^2-j^2)/2+tij\}\right\rceil .
+\]
+The expression minimized is linear in the four parameters, so this
+is a lower bound for the first count. Start at $(l,l-1)$ and use
+\eqref{eq:update} on the interior, retaining earlier bounds, with
+$c=4,e=8,\tau=1$. Equivalently the two updates are
+$\lceil(I+5)/12\rceil,\lceil(I-3)/12\rceil$.
+The first positive center rounds, grouped by multiplicity, are
+\[
+\begin{array}{c|rrrrr}
+\text{round}&1&2&3&4&7\\ \hline
+\text{number of boxes}&3&11&16&1&1 .
+\end{array}
+\]
+The verifier \texttt{check\_contacts.py} includes this calculation
+with all sixteen vertices of each box. Thus no such contact exists.
+This proves the density bound by almost-everywhere second order
+expansion and \eqref{eq:lower}.
+
+Now use the specified periodic field. Write
+$\sigma(i)=\one_{\{i\not\equiv0\bmod3\}}$ for the initial A bit in
+column $i$. Let $M_0$ be the largest multiple of three not exceeding
+the largest fired first coordinate, for large $n$ with this coordinate
+positive. Let $v$ be the integer sequence with $v(M_0)=v(M_0+1)=0$
+and centered second differences $1+\sigma$. It is nonnegative.
+The two trial letter counts in column $i$ are
+\[
+             h(i)=v(i)+\sigma(i),\qquad v(i).
+\]
+The next letter is C everywhere. The trial height with no input is
+$4(1+\sigma(i))+\sigma(i-1)+\sigma(i+1)-2\sigma(i)$, equal to
+six on the multiples of three and seven elsewhere. Also
+$v(i)=\tfrac56(i-M_0)^2+O(1+|i-M_0|)$ by summing differences.
+A firing must occur in column $M_0$ when $M_0>0$, since successive
+visits trace back to the source in steps changing column by at most
+one. Both trial counts vanish there. The first-excess comparison
+therefore gives, for $0<j\le M_0$,
+\[
+                 \max_y k_n(j,y)>2v(j)+\sigma(j).
+\]
+
+Suppose a subsequential weak limit of this field coincides with the
+constant-start limit. By Proposition~\ref{prop:compact} the potential
+is the constant-start $U$ and $M_0/s\to a_0=\max_{x\in K}x_1$,
+by interior firing and exterior confinement. Its maximum at fixed
+first coordinate occurs on the horizontal axis. Thus, in coordinates
+$d=a_0-x_1,\ y=x_2$, the last display gives
+$U(d,0)\ge5d^2/6$ for small $d>0$. Put $w=U-5(d_+)^2/6$.
+By the first part $\Delta U\le13/8<5/3$ near this point, with
+$\Delta U=0$ outside the supporting half-plane. Consequently $w$
+is superharmonic. The sector proof of \eqref{eq:little} gives
+$w\ge-o(r^2)$ on the circle of radius $r$, using evenness and
+$w=0$ on $d\le0$. But $w+(d_+)^2/48$ is still superharmonic since
+$2(5/6-1/48)=13/8$. Its mean on the circle is at most its value
+zero at the center, giving mean $w\le-r^2/192$. This contradiction
+proves the second part.
+\end{proof}
+
+\section{Periodic probabilities and prescribed fields}\label{sec:continuity}
+
+Fix a positive integer $h$ and prescribe one probability in $[0,1]$
+for each residue pair modulo $h$. Use independent first letters at
+the sites, with these probabilities of the first letter in table
+order. This includes every deterministic periodic field, by taking
+probabilities zero and one. Denote the probability vector by $p$.
+
+\begin{proposition}\label{prop:periodic}
+Theorem~\ref{thm:limit} holds for these fields with the same definition
+\eqref{eq:cell} at the origin. The limit is unaffected by translating
+the probability array. The rate of Proposition~\ref{prop:F} holds
+with constants uniform in $p$ for fixed $h$.
+\end{proposition}
+\begin{proof}
+The only issue in the scale comparison is the variation of the
+expected response with the residue of the center. We show that
+translating by a bounded vector $b$ costs at most $O_{A,h}(l^{3/2})$
+in a ball of radius $l$, for $|b|\le 2h$. Use the same field for
+both centers. Write $v$ for the solution at zero and $v'$ for that
+on $b+B_l$ with the quadratic collar centered at $b$. Restrict to
+$B_{l-3h-3}$ for large $l$. On its collar, both solutions are
+within $O_{A,h}(l)$ of $Q_A$ by \eqref{eq:quadbound} and the bounded
+translation. Thus $|v'(b)-v(b)|=O_{A,h}(l)$ by comparison.
+
+We include the elementary interior estimate
+$|v(b)-v(0)|=O_{A,h}(l^{3/2})$. The bounds
+$\|v\|_\infty\le C_A l^2$ and $|\Delta_* v|\le C_A$ hold in $B_l$.
+Use the walk that stays put with probability $1/2$ and otherwise
+chooses uniformly from the cycle steps with multiplicities.
+From either start stop at time $l$ or upon leaving $B_{l/2}$.
+The expectation of $v$ at the stop differs from its initial value
+by at most $C_A l$ by summing the one-step drift. The chance of
+stopping early is $O_h(1/l)$ by the stopped second moment of
+displacement, so using time $l$ instead, with a bounded extension
+by zero, costs $O_{A,h}(l)$ in expectation.
+
+The laws at time $l$ from starts one unit apart have total variation
+distance $O(l^{-1/2})$. In each step split off a fixed positive
+probability of an equal choice between zero and the indicated
+positive unit step. Conditional on the choices of component and
+the other increments, this gives a binomial displacement, with
+at least $cl$ trials except with probability $O(1/l)$ by Chebyshev.
+As in Section~\ref{sec:hv} a unit translate costs at most the
+largest binomial atom. Summing along a bounded path of starts gives
+the asserted estimate and therefore the uniform bound on the
+change of expectation.
+
+Independence of columns still gives the same concentration.
+The difference just estimated is smaller than the $l^{7/4}$
+tolerance up to an absolute factor for large $l$. The proof of
+Proposition~\ref{prop:F} therefore works with every local expectation
+replaced by the one at zero, increasing fixed error constants.
+The limit is unchanged under translation. Identification, comparison,
+radial geometry and the inclusions in Section~\ref{sec:limit} use
+only that center estimate and the deterministic comparisons.
+No invariance under coordinate reflection is needed for these
+conclusions. The bounds and invariances for $g$ in
+Proposition~\ref{prop:criterion} hold by the same proof.
+\end{proof}
+
+Use subscripts $p$ on $F,U,K,f,g$, and write $d_H$ for Hausdorff
+distance between compact sets.
+
+\begin{corollary}\label{cor:continuity}
+Uniformly for $p,p'\in[0,1]^{h^2}$ within any one menu and fixed
+period, with $\|\,\cdot\,\|$ the maximum norm,
+\[
+ \sup_A |F_p(A)-F_{p'}(A)|+
+ \sup_{x\ne0}|U_p(x)-U_{p'}(x)|\le C\|p-p'\|^{1/5},
+ \qquad d_H(K_p,K_{p'})\le C \|p-p'\|^{1/10}.
+\]
+The measures $f_p\,dx$ are weakly continuous in $p$. In each of the
+four menus there are nondegenerate i.i.d.\ laws, including every
+sufficiently biased one, for which the density in the positive set is
+nonconstant. For HA sufficiently biased laws also fail to give an
+ellipse of the proposed aspect ratio.
+\end{corollary}
+\begin{proof}
+The rate in Proposition~\ref{prop:periodic} is uniform in the phase probabilities,
+since all deterministic bounds and the concentration constants are.
+At radius $l$ couple the two fields using the same independent uniform
+random variables. The expected number of changed sites in the ball
+and collar is at most $C l^2 \|p-p'\|$. Each change costs at most
+$Cl$ in the center value by Lemma~\ref{lem:column}. Dividing by
+$l^2$ and using the rate for both laws bounds the operator difference
+on a bounded set by $C(l^{-1/4}+l\|p-p'\|)$. The difference is invariant
+under scalar shifts and under the integer shifts in
+Proposition~\ref{prop:criterion}. These reduce every matrix to a fixed
+bounded set. Indeed first put its $W$-trace at zero, then subtract
+integer multiples of $\diag(w_2,-w_1)$ and of the matrix with
+off-diagonal entries one and diagonal entries zero. For $p\ne p'$
+take $l=\lceil \|p-p'\|^{-4/5}\rceil$.
+
+Write $\zeta=\sup_A |F_p(A)-F_{p'}(A)|$ and choose a common ball
+$B_L$ containing all supports with a positive margin by
+Proposition~\ref{prop:compact}. In that ball compare $U_p$ with
+$U_{p'}+\zeta(L^2-|x|^2)$. The latter has $F_p$ at most zero almost
+everywhere, by the scalar shift and $F_{p'}(D^2U_{p'})\le0$ a.e.
+The former has $F_p=0$ almost everywhere where it is larger. The
+poles cancel, and comparison in Section~\ref{sec:limit} followed by
+interchange gives the asserted uniform bound. The distributional
+equation for $f$ yields weak continuity by uniform support and
+mass bounds.
+
+For $x\in O_p$ with $\delta=\dist(x,K_{p'})>0$, necessarily
+$|x|\ge\delta$. Use a sequence of fired sites converging to $x$ on
+scale $s$, and apply Lemma~\ref{lem:visit} with
+$l=\lfloor\delta s/4\rfloor$. Local uniform convergence and compactness
+give a value of $U_p$ at least $c\delta^2$ within $\delta/2$ of $x$,
+where $U_{p'}=0$. Taking the closure and interchanging the laws gives
+the Hausdorff bound.
+
+For common probabilities, nonconstancy of $g$ at the endpoints persists by testing the same two
+matrices and using continuity. Apply Proposition~\ref{prop:criterion}.
+For HA, centered ellipses of the stated aspect ratio with radii in a
+fixed compact positive interval are closed for Hausdorff convergence.
+The possible radii are bounded above by confinement and away from
+zero by the height bound and unit mass. The constant-phase side
+precludes these ellipses at the endpoints and therefore nearby.
+\end{proof}
+
+
+\subsection{One fixed field for all four menus}
+We finish Theorem~\ref{thm:more}(3). Use period three and let
+$p(t)$, $0\le t\le1$, be the piecewise linear path through
+\[
+ p(0)\equiv\tfrac12,\qquad p(1/2)\equiv1,\qquad
+ p(1)(i_1,i_2)=\one_{\{i_1\not\equiv0\bmod3\}} .
+\]
+In each menu the curve of limiting mass measures $f_{p(t)}\,dx$ is
+continuous and nonconstant. Indeed the midpoint gives a spatially
+constant start. The first endpoint gives a different measure in HA
+by Lemma~\ref{lem:fair} and the saturated patch, and in HV and AB
+by Lemma~\ref{lem:integer}. In AC the last endpoint differs by
+Lemma~\ref{lem:stripes}. A continuous nonconstant curve of measures
+takes uncountably many values, as seen by testing against one
+continuous compactly supported function separating two of its values.
+
+Choose a sequence $t_j$ in which every rational of $[0,1]$ occurs
+infinitely often. For each such rational fix one binary realization
+with the conclusions of Proposition~\ref{prop:periodic} simultaneously
+in the four menus. This is possible by taking an intersection of four
+events of probability one, with the same bit interpreted in table
+order. Let $L_0=2$ and $L_{j+1}=L_j^4$. Define a single binary field
+using the realization for $t_j$ on
+$L_{j-1}<|i|_\infty\le L_j$, $j\ge1$, and any choice in the central
+square. Keep it unchanged for all input sizes.
+
+For $n_j=L_j$ the scale is $s_j=L_{j-1}^2$. In a square of radius
+$\lceil C s_j\rceil$ containing both the new pile and the pure
+$t_j$ pile with a vacant margin, the fields differ on at most
+$2L_{j-1}+1$ columns for large $j$. This uses uniform confinement
+and $\lceil C s_j\rceil+2<L_j$. By Lemma~\ref{lem:column} the cycle
+counts differ by at most $O(s_j L_{j-1})=o(n_j)$.
+For a fixed rational $t$, take the subsequence with $t_j=t$.
+By Proposition~\ref{prop:compact} every weak limit has the potential
+of the pure field. Applying $\cL$ identifies the mass limit itself.
+Thus all rational parameter values give subsequential limits. The
+set of such limits is closed by a diagonal argument for weak
+convergence on a common compact set. By continuity it contains the
+entire curve, in each of the four menus.
+
+\subsection*{Scope and attribution}
+The contradiction in Section~\ref{sec:short} uses no numerical tests
+and no limiting equation. The identification of the limit in
+Theorem~\ref{thm:limit} is also independent of the finite contact
+tables. The tests at maximum density and at constant-phase sides use the
+indicated finite inequalities. The fair-phase proofs for AB and HV in
+Sections~\ref{sec:ab}--\ref{sec:hv} are independent of those tables.
+The distinction of phase laws uses the diagonal tables in HV and
+AB, the density test in Lemma~\ref{lem:stripes} for AC and the
+vertical side in HA. For the HA distinction even the sector bound
+\eqref{eq:little} suffices in place of the edge tables. In HA rescale the horizontal distance by $1/\sqrt2$ at the
+top of the constant-start pile. The circular mean at radius $r$ is
+at least $3r^2/8-o(r^2)$ by \eqref{eq:little} and nonnegativity on
+the other half. A bound $f\le3-1/16$ there would give an upper mean
+$(3-1/16)r^2/8$, by comparison with $(3-1/16)(d_+)^2/2$ using
+subharmonicity of the difference. Thus the two pure limits must
+differ even by this shorter argument.
+
+
+
+\section*{Provenance of this text}
+
+\begingroup\sloppy\emergencystretch=3em
+\textbf{How the text was produced.} It was written by an AI agent (Astra, GPT-6.3 Astra) run by Ahmed Bou-Rabee, and is dated 27 December 2026.
+
+\textbf{Question and sources.} The question is asked in \nolinkurl{markov-spinners.tex} beside this text, which treats the Markov case. The backward tracing of labels is adapted from \nolinkurl{spinner-shapes.tex}, and the signed comparisons across scales and the geometric comparison from \nolinkurl{renewal-shapes.tex}, all AI-written texts in this folder. The arguments are carried out here for alternating letters.
+
+\textbf{This copy.} The SHA-256 of the source that was reviewed is
+\begin{center}\footnotesize\texttt{d7a2e8e5ad013865755237cb7f105bf5df61b7588d1879163295eb3a0e4ee5cc}.\end{center}
+This copy differs from it by the comment lines at the top, the label at the top of each page, the notice on page 1, this section, the document data, a few sentences that named other AI-written texts, whose content is now in the paragraph above, and their entries in the bibliography. No theorem and no step of a proof is changed.
+
+\textbf{What has been checked.} The agent that wrote the text checked its own proof. A second AI agent (GPT-6.3 Astra, as referee), which did not write the text, then read the reviewed source and found the proof correct. Its report is in the file \nolinkurl{alternating-spinners-check.md} beside this text. No person has verified the proofs.
+
+\textbf{How to cite this text.} Do not cite this text as a paper by Bou-Rabee, who is not its author. Cite it as an AI-generated text, with the repository and the version date:
+\begin{verbatim}
+@misc{ai-alternating-spinners,
+  author       = {{AI-generated text, unverified}},
+  title        = {Point sources in alternating spinner sandpiles},
+  howpublished = {\url{https://github.com/nitromannitol/ARW-Critical}},
+  note         = {Produced with AI agents run by A. Bou-Rabee.
+                  Version of 27 December 2026},
+  year         = {2026}
+}
+\end{verbatim}
+The double braces around the author make BibTeX print it as a single label.\par\endgroup
+
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{BR}
+A.~Bou-Rabee, \emph{Convergence of the random Abelian sandpile},
+Ann. Probab. 49 (2021), 3168--3196, \arx{1909.07849v2}.
+\bibitem{Dhar}
+D.~Dhar, \emph{The Abelian sandpile and related models},
+\arx{cond-mat/9808047v2}.
+\bibitem{FR}
+A.~Fey-den Boer and F.~Redig, \emph{Limiting shapes for deterministic
+centrally seeded growth models}, \arx{math/0702450v2}.
+\bibitem{Kal}
+N.~Kalinin, \emph{Straight boundary segments in the limiting shapes of
+Abelian sandpiles}, \arx{2611.38060}.
+\bibitem{Levine}
+L.~Levine, \href{https://math7710.wordpress.com/2020/10/13/october-13-student-research-projects/}{\emph{Student Research Projects}}, MATH 7710,
+Cornell University, 13 October 2020, project 3.
+\bibitem{Liang}
+F.~Liang, \emph{Mixing Time and Limit Shapes of Abelian Networks},
+PhD dissertation, Cornell University, 2022,
+\href{https://doi.org/10.7298/tdbb-6w15}{doi:10.7298/tdbb-6w15}.
+\bibitem{PS}
+W.~Pegden and C.~K.~Smart, \emph{Convergence of the Abelian sandpile},
+\arx{1105.0111v2}.
+\end{thebibliography}
+\end{document}

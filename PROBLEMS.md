@@ -23,9 +23,9 @@ Many of the problems come from L. Levine and V. Silvestri, [Universality conject
 
 **Statement.** On the interval $\{1,\dots,n\}$ with killing and one fixed set of instruction stacks, let $Y_n$ be the greatest number of active particles some input of which never visits either endpoint. By [extremal-interval](supplementary/stationary-state/extremal-interval.pdf), $Y_n/n\to y(\lambda)$ almost surely with $\rho_c<y\le1$, and $y=1$ for $\lambda\ge1/2$ while $y<1$ for $\lambda<1/7$. Find the sleep rate at which $y$ first equals one. This comes from Ahmed Bou-Rabee's question, entry 2 in [CONJECTURES.md](CONJECTURES.md#2-extremal-inputs-on-an-interval).
 
-**Proved here.** The limits, the strict inequalities and the two bounds above: [extremal-interval](supplementary/stationary-state/extremal-interval.pdf).
+**Proved here.** The limits, the strict inequalities and the two bounds above: [extremal-interval](supplementary/stationary-state/extremal-interval.pdf). There is one sleep rate $\lambda_*$ with $y(\lambda)=1$ exactly for $\lambda\ge\lambda_*$. It satisfies $0.19<\lambda_*<0.29$ and can be computed to any accuracy: [interval-onset](supplementary/stationary-state/interval-onset.pdf).
 
-**Open.** The onset of $y=1$ between $\lambda=1/7$ and $\lambda=1/2$.
+**Open.** A closed form for $\lambda_*$. Simulations suggest that it is near $0.21$.
 
 **Working on it.** No Astra agent is working on this problem now. The Astra agent "Astra queue" worked on it on 16 December 2026.
 

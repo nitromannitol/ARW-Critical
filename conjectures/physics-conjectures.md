@@ -52,7 +52,9 @@ For the chain in A2, Sadhu and Dhar, Fig. 2 and §7, identify the most likely st
 $$
 \pi(\mathbf0)\le\pi(\eta)\le\pi(\mathbf1)
 $$
-for every stable $\eta$ and every $L$. Their data through $L=12$ also suggest that $\log(\max_\eta\pi(\eta)/\min_\eta\pi(\eta))/(L\log L)$ has a finite strictly positive limit, fitted near $0.94$. This is a separate asymptotic question. Exact half-toppling sampling in [Campailla and Forien](https://arxiv.org/abs/2507.01572v2), Theorem 2.3, does not by itself identify either extremizer. Both tests remain candidates.
+for every stable $\eta$ and every $L$. Their data through $L=12$ also suggest that $\log(\max_\eta\pi(\eta)/\min_\eta\pi(\eta))/(L\log L)$ has a finite strictly positive limit, fitted near $0.94$. This is a separate asymptotic question. Exact half-toppling sampling in [Campailla and Forien](https://arxiv.org/abs/2507.01572v2), Theorem 2.3, does not by itself identify either extremizer.
+
+**Settled in the repository.** [stationary-extremes](../supplementary/stochastic-sandpile/stationary-extremes.pdf) proves both inequalities, strictly for $L\ge2$. [stationary-ratio](../supplementary/stochastic-sandpile/stationary-ratio.pdf) proves that the second limit exists and equals the stationary density.
 
 ### A4. Density profile and the approach to infinite volume
 
@@ -118,9 +120,11 @@ The corresponding finite-depth test is $E S_H^q=H^{(7q-3)/4+o(1)}$ for each fixe
 
 At depth $t$ given $T>t$, the proposed powers for $Z_t$, number of distinct toppled sites, number of sites with odd arrivals and mean number of topplings per toppled site are respectively $3/4,1/2,1/2,1/4$, in conditional probability on a logarithmic scale. The odd arrivals give exact independent fair signs in the flux increment, conditional on the routing to that layer. The claim about how many there are, the passage to continuous noise and the first-passage scaling require further work.
 
-[Alcaraz and Rittenberg](https://arxiv.org/abs/0806.1303v1), (83)–(84) and Fig. 9, found effective duration **density** exponents near $1.78$ for a different rule that can leave one grain at the toppling site (see Aneva and Brankov, (1), as distinguished from (2)). They explicitly allow for larger-scale corrections. [Aneva and Brankov](https://arxiv.org/abs/1101.2822v1), introduction, (2) and discussion, contrast this with $7/4$ and give exact finite transition and extremal calculations. **Open.** The tail predictions do not follow from those finite calculations.
+[Alcaraz and Rittenberg](https://arxiv.org/abs/0806.1303v1), (83)–(84) and Fig. 9, found effective duration **density** exponents near $1.78$ for a different rule that can leave one grain at the toppling site (see Aneva and Brankov, (1), as distinguished from (2)). They explicitly allow for larger-scale corrections. [Aneva and Brankov](https://arxiv.org/abs/1101.2822v1), introduction, (2) and discussion, contrast this with $7/4$ and give exact finite transition and extremal calculations. The tail predictions do not follow from those finite calculations.
 
 **Tests of universality.** [Pastor-Satorras and Vespignani](https://arxiv.org/abs/cond-mat/0007131v1), §II, Fig. 1 and Table I, support the same two-dimensional exponents for two grains sampled either with or without replacement from three consecutive children. Use the same tail and moment tests for each. In total dimension $d\ge3$ take the $2(d-1)$ nearest transverse neighbors in the next layer and send a fixed batch of $b$ grains independently uniformly at threshold $b$. Test $b=2$ and $b=2(d-1)$ separately. The mean-field prediction of Kloster et al., p. 4, reads $P(T>t)=t^{-1+o(1)}$, $P(S>s)=s^{-1/2+o(1)}$, $E S_H^q=H^{2q-1+o(1)}$ for $q\ge1$, allowing logarithms in dimension three. Paczuski and Bassler use the second batch convention in their higher-dimensional extension. Their revised analysis just before “Averaging over Noise” counts only transverse dimensions and gives $D=2$ at two transverse dimensions.
+
+**Settled in the repository.** [random-routing](../supplementary/stochastic-sandpile/random-routing.pdf) proves the tails and moments in dimension two with matching bounds, for all the rules above, and the higher-dimensional bounds with their logarithms in dimension three.
 
 ### B3. Neighboring large avalanches
 
@@ -210,6 +214,8 @@ $$
 $$
 Their evidence includes half-plane calculations with open and closed boundaries and a conformal field identification. [Elvidge and Járai](https://arxiv.org/abs/2607.26169v1), Theorem 1.1 and Remark 2, prove $D_0=2c h^2/\operatorname{rad}(U,z)^2+O(h^3)$ for a positive square-lattice constant $c$ and conformal radius $\operatorname{rad}$. They also identify limits of universality under changes of lattice. Their result leaves the higher-height relation to test.
 
+**Settled in the repository.** [boundary-heights](../supplementary/abelian-sandpile/boundary-heights.pdf) proves the relation in this class of domains, with error $O(h^3)$.
+
 ### C8. Logarithms in planar height correlations
 
 On the square, honeycomb or kagome lattice with nearest-neighbor distance one, use stable labels **starting at one**. For fixed sublattices and a sequence of sites $x,y$ with $r=|x-y|\to\infty$, let $C_{ab}(x,y)$ be the covariance of the indicators of height $a$ at $x$ and height $b$ at $y$. A strong test of [Liu et al.](https://arxiv.org/abs/2609.10352v1), (12)–(14), Tables 3, 5, 7–8 and discussion, is that
@@ -221,6 +227,8 @@ $$
 Use one matrix per lattice, independent of direction and choice of sublattice. Testing fixed directions separately is stronger than a radial average. The source combines logarithmic conformal field theory and uniform spanning tree simulations. Its comparisons for higher labels include terms with one minimal height and the pair $(2,2)$.
 
 For the square lattice [Poncelet and Ruelle](https://arxiv.org/abs/1707.09296v2), (5.9)–(5.12), calculate correlations with one minimal label. The minimal-height field also has a rigorous finite-domain scaling theory in [Chiarini, Cipriani, Rapoport and Ruszel](https://arxiv.org/abs/2309.08349v1), Theorem 1.2 and Corollary 3.7. That theory concerns separated points as the mesh vanishes. The general higher-label limits on the kagome and honeycomb lattices remain open.
+
+**Settled in the repository for the kagome lattice, where the test fails.** [kagome-heights](../supplementary/abelian-sandpile/kagome-heights.pdf) shows that already for the minimal height the limit depends on the direction. The higher labels, and the square and honeycomb lattices, remain open.
 
 ### C9. The identity on even and odd squares
 
@@ -234,7 +242,9 @@ Write $e_k$ for the recurrent identity on the wired $k\times k$ square. Return t
 
 In the plane start with height $h=0$, $h=1$, or $h(x)=(x_1+x_2)\bmod 2$. Add $n$ grains at the origin. Scale the set of toppled sites by $n^{-1/2}$. Including all sites reached changes bounded distances by at most one lattice spacing. Dhar's 1999 lectures, §12, p. 42 and Fig. 14, suggest a deterministic Hausdorff limit in each case, with nontrivial straight boundary segments, and three different shapes. This is a geometric interpretation of the simulations.
 
-[Pegden and Smart](https://arxiv.org/abs/1105.0111v2), Theorem 1.1, establish a scaling limit for the heights at zero background. [Bou-Rabee](https://arxiv.org/abs/1909.07849v2), Theorem 9.2, treats the odometer for stationary ergodic backgrounds, including a uniform random phase of this checkerboard. [Kalinin](https://arxiv.org/abs/2611.38060v1), Theorem 1, proves the straight pieces for **every** subsequential limit at either constant background. These references distinguish convergence of fields from convergence of sets. Comparison of all three shapes and the facet question for the checkerboard remain open.
+[Pegden and Smart](https://arxiv.org/abs/1105.0111v2), Theorem 1.1, establish a scaling limit for the heights at zero background. [Bou-Rabee](https://arxiv.org/abs/1909.07849v2), Theorem 9.2, treats the odometer for stationary ergodic backgrounds, including a uniform random phase of this checkerboard. [Kalinin](https://arxiv.org/abs/2611.38060v1), Theorem 1, proves the straight pieces for **every** subsequential limit at either constant background. These references distinguish convergence of fields from convergence of sets. They leave the comparison of all three shapes and the facet question for the checkerboard.
+
+**Settled in the repository.** [straight-segments](../supplementary/abelian-sandpile/straight-segments.pdf) proves that all three limits exist, are different, and have straight boundary segments.
 
 ### C11. Random multiplicities with equal transfer in all directions
 
@@ -251,7 +261,9 @@ In the stationary chain on an interval or a square of side $L$, add at independe
 $$
  P(\mathcal T>t\bar M)\longrightarrow e^{-t}\qquad(t\ge0).
 $$
-They also simulate cylinders in dimension two. The identity $E\mathcal T=\bar M$ follows by counting particle-time. The general exponential law uses a diffusion approximation with jump rate proportional to local mean activity. Their exact end-drive analysis has different input. The abelian property of the heights does not imply order independence for a labeled grain. The general case remains open.
+They also simulate cylinders in dimension two. The identity $E\mathcal T=\bar M$ follows by counting particle-time. The general exponential law uses a diffusion approximation with jump rate proportional to local mean activity. Their exact end-drive analysis has different input. The abelian property of the heights does not imply order independence for a labeled grain.
+
+**Settled in the repository.** [residence-time](../supplementary/abelian-sandpile/residence-time.pdf) proves the exponential law for both rules, on intervals and squares.
 
 ## D. Fixed energy and the choice of initial condition
 
@@ -570,6 +582,8 @@ The data collapses suggest $(\beta,\nu_\perp,\sigma)$ near $(0.639,0.799,2.229)$
 
 For fixed $M\ge2$ and integer particle numbers with $N/(ML)\to\rho\in(\rho_*,1)$, test whether **a single active communicating class** has uniform probability tending to one. This makes precise the authors' presumption about inaccessible and absorbing configurations, motivated by agreement between simulations and a transfer matrix calculation. A question for a more specific initialization is whether the large class also contains a typical arrangement of uniformly placed full columns with the remaining columns chosen uniformly subject to maximal vacancy number in each and no adjacent vacancies. Use counts for which the prescription is feasible.
 
+**Settled in the repository.** [strip-sector](../supplementary/abelian-sandpile/strip-sector.pdf) answers both questions yes, with exponentially small error.
+
 ### F11. Width dependence of the activity
 
 Use the same uniform stationary distribution. For fixed width take the limit of the expected fraction of sites having a particle eligible to hop, first $L\to\infty$ at density $\rho$, then $\rho\downarrow\rho_*$. The claim of Chatterjee and Mohanty, §§II–III, especially (49)–(55), is
@@ -582,6 +596,8 @@ $$
  \end{cases}
 $$
 **Check needed for odd widths.** Fig. 3 tests one selected three-column configuration. Equation (55) concerns total activity. The assertion before (52) that no triple of minimum-particle columns can be active fails already at $M=3$. Put the single vacancies of three successive columns in rows $1,0,1$ respectively. The central particle in row $2$ can jump vertically. To decide the exponent one needs the limiting probability of these patterns.
+
+**Settled in the repository. The claim fails for odd widths.** [strip-activity](../supplementary/abelian-sandpile/strip-activity.pdf) proves the exponents for even $M$, and that $A_M(\rho)\to1/(2M)$ as $\rho\downarrow\rho_*$ for odd $M\ge3$.
 
 ## G. Random organization and density fluctuations
 

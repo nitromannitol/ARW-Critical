@@ -14,7 +14,7 @@ A firing is legal when the site has enough chips to send one to each indicated n
 
 Excluded is the joint prediction: the inner and outer disk bounds on the fired sites together with the radial upper bound for the rescaled firing counts on an annulus. It is excluded for every choice of first letters, also depending on n, for every finite legal prefix, and along subsequences: for HV with 0 < rho < 1 and for AB with 0 < rho < 3.
 
-Left open: the true limiting shape and density, and whether the shape alone is a disk. The deterministic alternation stays an open problem.
+Not formalized: the true limiting shape and density, and whether the shape alone is a disk. An AI-written text that no person has checked, [alternating-spinners](../../supplementary/stochastic-sandpile/alternating-spinners.pdf), proves that with independent first letters a limiting shape exists and is not a disk. A formula for the shape is open.
 
 ## Exact statement
 
