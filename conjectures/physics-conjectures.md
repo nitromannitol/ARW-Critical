@@ -322,6 +322,8 @@ Put $\lfloor u L^2\rfloor$ grains independently uniformly on the torus. Run dete
 * At $u=4.25$ does $P(P_L=8)\to1$, along even $L$? The authors suggest period selection from a growing histogram peak. This remains open.
 * Does $E_u a_L+E_{7-u}a_L\to1$ for each fixed $0<u<7$? The update exactly complements activity under $z\mapsto7-z$, but this map need not take one random allocation law to the other. The authors note the gap. This test concerns those allocation laws, including the rounding above.
 
+For a different initial law, uniform on the chip-firing classes of the given mass, the limiting activity is a continuous nondecreasing function of $u$ with a plateau at every rational value in $(0,1)$: [torus-staircase](../supplementary/abelian-sandpile/torus-staircase.pdf).
+
 ### D6. A critical random cycle
 
 On a cycle of length $n\ge3$, choose the initial word **uniformly among** words in $\{0,1,2,3\}^n$ of sum $n$. At every parallel step each site at height at least two sends one grain to each neighbor. Write $P_n$ for the least period reached. [Dall’Asta](https://arxiv.org/abs/cond-mat/0601267v1), pp. 1–4 and Fig. 3, conjectures
